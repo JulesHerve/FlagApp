@@ -1,5 +1,10 @@
 {
   "version": 1,
+  "freePacks": [
+    "world-countries",
+    "territories",
+    "us-states"
+  ],
   "sections": [
     {
       "id": "national",

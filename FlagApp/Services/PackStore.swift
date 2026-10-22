@@ -21,7 +21,16 @@ final class PackStore {
         catalog.sections.flatMap(\.packs).filter(\.available).map(\.id)
     }
 
-    func entry(id: String) -> Catalog.Entry? {
+    /// Number of regions in each available pack.
+    var packSizes: [String: Int] {
+        var sizes: [String: Int] = [:]
+        for entry in catalog.sections.flatMap(\.packs) where entry.available {
+            sizes[entry.id] = entry.regionCount
+        }
+        return sizes
+    }
+
+        func entry(id: String) -> Catalog.Entry? {
         catalog.sections.flatMap(\.packs).first { $0.id == id }
     }
 

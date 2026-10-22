@@ -11,21 +11,24 @@
      "title": "Countries of the World",
      "subtitle": "193 UN members and 2 observer states",
      "regionCount": 195,
-     "available": true
+     "available": true,
+     "premium": false
     },
     {
      "id": "territories",
      "title": "Territories & Special Regions",
      "subtitle": "Dependencies, crown dependencies, SARs and autonomous regions",
      "regionCount": 42,
-     "available": true
+     "available": true,
+     "premium": false
     },
     {
      "id": "partially-recognised",
      "title": "Partially Recognised & De Facto States",
      "subtitle": "States with limited international recognition",
      "regionCount": 5,
-     "available": true
+     "available": true,
+     "premium": true
     },
     {
      "id": "crown-dependencies",
@@ -59,6 +62,7 @@
      "country": "AL",
      "regionCount": 12,
      "available": true,
+     "premium": true,
      "countryFlag": "Countries/Albania"
     },
     {
@@ -68,6 +72,7 @@
      "country": "AD",
      "regionCount": 7,
      "available": true,
+     "premium": true,
      "countryFlag": "Countries/Andorra"
     },
     {
@@ -77,6 +82,7 @@
      "country": "AT",
      "regionCount": 9,
      "available": true,
+     "premium": true,
      "countryFlag": "Countries/Austria"
     },
     {
@@ -86,6 +92,7 @@
      "country": "BY",
      "regionCount": 7,
      "available": true,
+     "premium": true,
      "countryFlag": "Countries/Belarus"
     },
     {
@@ -95,6 +102,7 @@
      "country": "BE",
      "regionCount": 11,
      "available": true,
+     "premium": true,
      "countryFlag": "Countries/Belgium"
     },
     {
@@ -104,6 +112,7 @@
      "country": "HR",
      "regionCount": 21,
      "available": true,
+     "premium": true,
      "countryFlag": "Countries/Croatia"
     },
     {
@@ -113,6 +122,7 @@
      "country": "CZ",
      "regionCount": 14,
      "available": true,
+     "premium": true,
      "countryFlag": "Countries/Czechia"
     },
     {
@@ -122,6 +132,7 @@
      "country": "DK",
      "regionCount": 5,
      "available": true,
+     "premium": true,
      "countryFlag": "Countries/Denmark"
     },
     {
@@ -131,6 +142,7 @@
      "country": "EE",
      "regionCount": 15,
      "available": true,
+     "premium": true,
      "countryFlag": "Countries/Estonia"
     },
     {
@@ -140,6 +152,7 @@
      "country": "FI",
      "regionCount": 18,
      "available": true,
+     "premium": true,
      "countryFlag": "Countries/Finland"
     },
     {
@@ -149,6 +162,7 @@
      "country": "FR",
      "regionCount": 18,
      "available": true,
+     "premium": true,
      "countryFlag": "Countries/France"
     },
     {
@@ -158,6 +172,7 @@
      "country": "DE",
      "regionCount": 16,
      "available": true,
+     "premium": true,
      "countryFlag": "Countries/Germany"
     },
     {
@@ -167,6 +182,7 @@
      "country": "HU",
      "regionCount": 20,
      "available": true,
+     "premium": true,
      "countryFlag": "Countries/Hungary"
     },
     {
@@ -176,6 +192,7 @@
      "country": "IE",
      "regionCount": 4,
      "available": true,
+     "premium": true,
      "countryFlag": "Countries/Ireland"
     },
     {
@@ -185,6 +202,7 @@
      "country": "IT",
      "regionCount": 20,
      "available": true,
+     "premium": true,
      "countryFlag": "Countries/Italy"
     },
     {
@@ -194,6 +212,7 @@
      "country": "LI",
      "regionCount": 11,
      "available": true,
+     "premium": true,
      "countryFlag": "Countries/Liechtenstein"
     },
     {
@@ -203,6 +222,7 @@
      "country": "LT",
      "regionCount": 10,
      "available": true,
+     "premium": true,
      "countryFlag": "Countries/Lithuania"
     },
     {
@@ -212,6 +232,7 @@
      "country": "MT",
      "regionCount": 68,
      "available": true,
+     "premium": true,
      "countryFlag": "Countries/Malta"
     },
     {
@@ -221,6 +242,7 @@
      "country": "MD",
      "regionCount": 36,
      "available": true,
+     "premium": true,
      "countryFlag": "Countries/Moldova"
     },
     {
@@ -230,6 +252,7 @@
      "country": "ME",
      "regionCount": 21,
      "available": true,
+     "premium": true,
      "countryFlag": "Countries/Montenegro"
     },
     {
@@ -239,6 +262,7 @@
      "country": "NL",
      "regionCount": 15,
      "available": true,
+     "premium": true,
      "countryFlag": "Countries/Netherlands"
     },
     {
@@ -248,6 +272,7 @@
      "country": "MK",
      "regionCount": 80,
      "available": true,
+     "premium": true,
      "countryFlag": "Countries/NorthMacedonia"
     },
     {
@@ -257,6 +282,7 @@
      "country": "NO",
      "regionCount": 15,
      "available": true,
+     "premium": true,
      "countryFlag": "Countries/Norway"
     },
     {
@@ -266,6 +292,7 @@
      "country": "PL",
      "regionCount": 16,
      "available": true,
+     "premium": true,
      "countryFlag": "Countries/Poland"
     },
     {
@@ -275,6 +302,7 @@
      "country": "PT",
      "regionCount": 20,
      "available": true,
+     "premium": true,
      "countryFlag": "Countries/Portugal"
     },
     {
@@ -284,6 +312,7 @@
      "country": "RO",
      "regionCount": 42,
      "available": true,
+     "premium": true,
      "countryFlag": "Countries/Romania"
     },
     {
@@ -293,6 +322,7 @@
      "country": "RU",
      "regionCount": 83,
      "available": true,
+     "premium": true,
      "countryFlag": "Countries/Russia"
     },
     {
@@ -302,6 +332,7 @@
      "country": "SM",
      "regionCount": 9,
      "available": true,
+     "premium": true,
      "countryFlag": "Countries/SanMarino"
     },
     {
@@ -311,6 +342,7 @@
      "country": "SK",
      "regionCount": 8,
      "available": true,
+     "premium": true,
      "countryFlag": "Countries/Slovakia"
     },
     {
@@ -320,6 +352,7 @@
      "country": "SI",
      "regionCount": 192,
      "available": true,
+     "premium": true,
      "countryFlag": "Countries/Slovenia"
     },
     {
@@ -329,6 +362,7 @@
      "country": "ES",
      "regionCount": 19,
      "available": true,
+     "premium": true,
      "countryFlag": "Countries/Spain"
     },
     {
@@ -338,6 +372,7 @@
      "country": "SE",
      "regionCount": 21,
      "available": true,
+     "premium": true,
      "countryFlag": "Countries/Sweden"
     },
     {
@@ -347,6 +382,7 @@
      "country": "CH",
      "regionCount": 26,
      "available": true,
+     "premium": true,
      "countryFlag": "Countries/Switzerland"
     },
     {
@@ -356,6 +392,7 @@
      "country": "UA",
      "regionCount": 27,
      "available": true,
+     "premium": true,
      "countryFlag": "Countries/Ukraine"
     },
     {
@@ -365,6 +402,7 @@
      "country": "GB",
      "regionCount": 4,
      "available": true,
+     "premium": true,
      "countryFlag": "Countries/UnitedKingdom"
     },
     {
@@ -453,6 +491,7 @@
      "country": "JP",
      "regionCount": 47,
      "available": true,
+     "premium": true,
      "countryFlag": "Countries/Japan"
     },
     {
@@ -462,6 +501,7 @@
      "country": "US",
      "regionCount": 51,
      "available": true,
+     "premium": false,
      "countryFlag": "Countries/UnitedStates"
     },
     {
@@ -471,6 +511,7 @@
      "country": "CA",
      "regionCount": 13,
      "available": true,
+     "premium": true,
      "countryFlag": "Countries/Canada"
     },
     {

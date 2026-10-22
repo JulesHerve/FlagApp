@@ -70,15 +70,17 @@ struct RegionDetailView: View {
                     }
                 }
 
-                Section("On the map") {
-                    RegionMapView(
-                        pack: pack,
-                        geometry: geometry,
-                        fill: { $0.id == region.id ? MapPalette.selected : MapPalette.region },
-                        focus: region
-                    )
-                    .frame(height: 240)
-                    .listRowInsets(EdgeInsets())
+                if pack.showsMap {
+                    Section("On the map") {
+                        RegionMapView(
+                            pack: pack,
+                            geometry: geometry,
+                            fill: { $0.id == region.id ? MapPalette.selected : MapPalette.region },
+                            focus: region
+                        )
+                        .frame(height: 240)
+                        .listRowInsets(EdgeInsets())
+                    }
                 }
             }
             .navigationTitle(region.name)

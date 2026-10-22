@@ -2,6 +2,7 @@
 *.xcodeproj
 *.xcworkspace
 FlagApp/Info.plist
+FlagWidget/Info.plist
 xcuserdata/
 DerivedData/
 build/

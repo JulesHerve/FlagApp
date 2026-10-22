@@ -26,9 +26,14 @@ private struct PackDetailContent: View {
     let geometry: PackGeometry
 
     @Environment(\.modelContext) private var context
+    @Environment(PackStore.self) private var store
+    @Environment(StoreService.self) private var storeService
     @Query private var records: [ReviewRecord]
     @State private var selectedRegion: Region?
     @State private var quizRequest: QuizRequest?
+    @State private var studyRequest: StudyLaunch?
+    @State private var isShowingPaywall = false
+    @State private var isSharing = false
     @State private var sort = Sort.name
     @State private var isConfirmingReset = false
 
@@ -45,26 +50,75 @@ private struct PackDetailContent: View {
         let mastery = Dictionary(records.map { ($0.regionID, Mastery($0.state)) },
                                  uniquingKeysWith: { first, _ in first })
 
+        let isLocked = store.entry(id: pack.id).map(storeService.isLocked) ?? false
+        let states = Dictionary(records.map { ($0.regionID, $0.state) }, uniquingKeysWith: { first, _ in first })
+
         List {
+            if isLocked {
+                Section {
+                    Button {
+                        isShowingPaywall = true
+                    } label: {
+                        Label {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Unlock this pack").font(.headline)
+                                Text("Browse for free; unlock all packs to study and play.")
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                            }
+                        } icon: {
+                            Image(systemName: "lock.open.fill")
+                        }
+                    }
+                }
+            }
+
             Section {
-                RegionMapView(
-                    pack: pack,
-                    geometry: geometry,
-                    fill: { (mastery[$0.id] ?? .new).color },
-                    onTap: { selectedRegion = $0 }
-                )
-                .frame(height: 320)
-                .listRowInsets(EdgeInsets())
+                if pack.showsMap {
+                    RegionMapView(
+                        pack: pack,
+                        geometry: geometry,
+                        fill: { (mastery[$0.id] ?? .new).color },
+                        onTap: { selectedRegion = $0 }
+                    )
+                    .frame(height: 320)
+                    .listRowInsets(EdgeInsets())
+                }
 
                 MasteryLegend(counts: counts(mastery))
             } footer: {
-                Text("Tap a region to see its flag.")
+                if pack.showsMap {
+                    Text("Tap a region to see its flag.")
+                }
+            }
+
+            Section("Study") {
+                Button {
+                    if isLocked {
+                        isShowingPaywall = true
+                    } else {
+                        studyRequest = StudyLaunch(pack: pack, regions: pack.regions)
+                    }
+                } label: {
+                    Label {
+                        VStack(alignment: .leading) {
+                            Text("Flashcards").foregroundStyle(.primary)
+                            Text(studySummary(states: states)).font(.caption).foregroundStyle(.secondary)
+                        }
+                    } icon: {
+                        Image(systemName: "rectangle.on.rectangle.angled")
+                    }
+                }
             }
 
             Section("Play") {
-                ForEach(GameMode.allCases) { mode in
+                ForEach(pack.gameModes) { mode in
                     Button {
-                        quizRequest = QuizRequest(pack: pack, mode: mode)
+                        if isLocked {
+                            isShowingPaywall = true
+                        } else {
+                            quizRequest = QuizRequest(pack: pack, mode: mode)
+                        }
                     } label: {
                         Label {
                             VStack(alignment: .leading) {
@@ -121,6 +175,11 @@ private struct PackDetailContent: View {
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 Menu {
+                    if pack.showsMap {
+                        Button("Share mastery map", systemImage: "square.and.arrow.up") {
+                            isSharing = true
+                        }
+                    }
                     Button("Reset progress", systemImage: "arrow.counterclockwise", role: .destructive) {
                         isConfirmingReset = true
                     }
@@ -141,6 +200,26 @@ private struct PackDetailContent: View {
             RegionDetailView(pack: pack, geometry: geometry, region: region)
         }
         .quizLauncher($quizRequest)
+        .fullScreenCover(item: $studyRequest) { launch in
+            StudyView(launch: launch)
+        }
+        .sheet(isPresented: $isShowingPaywall) {
+            PaywallView()
+        }
+        .sheet(isPresented: $isSharing) {
+            ShareMasterySheet(pack: pack, geometry: geometry, mastery: mastery)
+        }
+    }
+
+    private func studySummary(states: [String: ReviewState]) -> String {
+        let due = StudyDeck.dueCount(regions: pack.regions, states: states)
+        let new = pack.regions.filter { states[$0.id]?.lastReviewed == nil }.count
+        switch (due, new) {
+        case (0, 0): return "All caught up. Review upcoming cards."
+        case (0, _): return "\(new) new"
+        case (_, 0): return "\(due) due for review"
+        default: return "\(due) due · \(new) new"
+        }
     }
 
     private func counts(_ mastery: [String: Mastery]) -> [Mastery: Int] {

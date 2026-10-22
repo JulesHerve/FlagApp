@@ -23,7 +23,7 @@ struct QuizSetupView: View {
             Form {
                 Section("Game mode") {
                     Picker("Game mode", selection: $config.mode) {
-                        ForEach(GameMode.allCases) { mode in
+                        ForEach(pack.gameModes) { mode in
                             Label {
                                 VStack(alignment: .leading) {
                                     Text(mode.title)

@@ -1,8 +1,18 @@
 import Foundation
 import SwiftData
 
+/// Told about local changes so they can be synced. Called on the main thread.
+protocol ProgressObserver: AnyObject {
+    func reviewRecorded(_ snapshot: ReviewSnapshot)
+    func favoriteChanged(_ ref: RegionRef, isFavorite: Bool)
+    func progressReset(packID: String)
+}
+
 /// Reads and writes learning progress and favourites in SwiftData.
 enum ProgressStore {
+    /// Set by `SyncService` while signed in.
+    static weak var observer: ProgressObserver?
+
     static func record(_ grade: ReviewGrade, for ref: RegionRef, in context: ModelContext, now: Date = .now) {
         let record = reviewRecord(for: ref, in: context) ?? {
             let record = ReviewRecord(ref: ref, now: now)
@@ -16,6 +26,7 @@ enum ProgressStore {
             record.incorrectCount += 1
         }
         try? context.save()
+        observer?.reviewRecorded(record.snapshot)
     }
 
     static func reviewRecord(for ref: RegionRef, in context: ModelContext) -> ReviewRecord? {
@@ -37,17 +48,30 @@ enum ProgressStore {
     }
 
     static func toggleFavorite(_ ref: RegionRef, in context: ModelContext) {
+        let isFavorite: Bool
         if let existing = favorite(for: ref, in: context) {
             context.delete(existing)
+            isFavorite = false
         } else {
             context.insert(FavoriteFlag(ref: ref))
+            isFavorite = true
         }
         try? context.save()
+        observer?.favoriteChanged(ref, isFavorite: isFavorite)
     }
 
     static func resetProgress(forPack packID: String, in context: ModelContext) {
         try? context.delete(model: ReviewRecord.self, where: #Predicate { $0.packID == packID })
         try? context.save()
+        observer?.progressReset(packID: packID)
+    }
+
+    /// Saves a finished quiz or study session.
+    @discardableResult
+    static func saveResult(_ result: QuizResultRecord, in context: ModelContext) -> QuizResultRecord {
+        context.insert(result)
+        try? context.save()
+        return result
     }
 
     private static func favorite(for ref: RegionRef, in context: ModelContext) -> FavoriteFlag? {

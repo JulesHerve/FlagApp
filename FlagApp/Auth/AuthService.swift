@@ -166,11 +166,23 @@ final class AuthService {
         }
     }
 
-    /// Permanently deletes the Firebase account. Local progress and favourites stay on
-    /// the device.
-    func deleteAccount() async {
+    /// Permanently deletes the account and the data synced with it (`deleteData` is
+    /// given the user ID). Progress on this device is kept.
+    ///
+    /// For Sign in with Apple users this first re-runs Apple sign-in and revokes their
+    /// token, as Apple requires (App Store Review Guideline 5.1.1(v)). That also counts
+    /// as a recent sign-in, so Firebase allows the deletion.
+    func deleteAccount(deleteData: (String) async throws -> Void) async {
         guard isConfigured, let user = Auth.auth().currentUser else { return }
+        let uid = user.uid
+        let usesApple = user.providerData.contains { $0.providerID == "apple.com" }
         await perform {
+            if usesApple {
+                let apple = try await AppleReauthenticator().reauthenticate()
+                _ = try await user.reauthenticate(with: apple.credential)
+                try await Auth.auth().revokeToken(withAuthorizationCode: apple.authorizationCode)
+            }
+            try await deleteData(uid)
             do {
                 try await user.delete()
                 GIDSignIn.sharedInstance.signOut()

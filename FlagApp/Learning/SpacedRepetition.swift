@@ -14,7 +14,7 @@ enum ReviewGrade: Int, Codable {
     var isCorrect: Bool { self != .again }
 }
 
-struct ReviewState: Equatable {
+struct ReviewState: Equatable, Sendable {
     static let initialEase = 2.5
     static let minimumEase = 1.3
 

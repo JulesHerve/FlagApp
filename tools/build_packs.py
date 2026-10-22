@@ -556,6 +556,7 @@ def build_pack(manifest, report, notes, flag_sources):
         "country": manifest.get("country"),
         "camera": manifest.get("camera") or camera_for(regions),
         "ignoredWords": manifest.get("ignoredWords", []),
+        "hasMap": False if manifest.get("source") == "none" else None,
         "disputedNote": manifest.get("disputedNote"),
         "flagNote": manifest.get("flagNote"),
         "attribution": [ATTRIBUTION_NE, flag_attribution],
@@ -603,9 +604,22 @@ def flag_for_country(built, iso):
     return region["flag"].get("asset") if region else None
 
 
+def build_flag_of_the_day(built):
+    """Flags the home-screen widget cycles through (its bundle has these folders only)."""
+    flags = []
+    for pack_id in ("world-countries", "territories"):
+        pack = built.get(pack_id)
+        for region in (pack or {}).get("regions", []):
+            if "asset" in region["flag"] and not region.get("excludeFromQuiz"):
+                flags.append({"name": region["name"], "asset": region["flag"]["asset"], "packID": pack_id,
+                              "regionID": region["id"], "packTitle": pack["title"], "note": region.get("note")})
+    return sorted(flags, key=lambda f: f["asset"])
+
+
 def build_catalog(built):
     with open(os.path.join(HERE, "catalog.json"), encoding="utf-8") as f:
         catalog = json.load(f)
+    free = set(catalog.pop("freePacks", []))
     for section in catalog["sections"]:
         for entry in section["packs"]:
             pack = built.get(entry["id"])
@@ -615,6 +629,9 @@ def build_catalog(built):
                 entry["country"] = pack.get("country")
                 entry["regionCount"] = len(pack["regions"])
                 entry["available"] = True
+                entry["premium"] = entry["id"] not in free
+                if pack.get("hasMap") is False:
+                    entry["hasMap"] = False
             else:
                 entry["available"] = False
             country_flag = flag_for_country(built, entry.get("country"))
@@ -672,6 +689,9 @@ def main(argv):
 
     with open(os.path.join(OUT_PACKS, "basemap.json"), "w", encoding="utf-8") as f:
         json.dump(build_basemap(), f, separators=(",", ":"))
+
+    with open(os.path.join(OUT_PACKS, "flag-of-the-day.json"), "w", encoding="utf-8") as f:
+        json.dump(build_flag_of_the_day(built), f, ensure_ascii=False, separators=(",", ":"))
 
     with open(os.path.join(OUT_PACKS, "catalog.json"), "w", encoding="utf-8") as f:
         json.dump(build_catalog(built), f, ensure_ascii=False, indent=1)

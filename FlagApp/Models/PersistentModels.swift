@@ -48,6 +48,12 @@ final class ReviewRecord {
         incorrectCount = 0
     }
 
+    /// A plain copy for syncing.
+    var snapshot: ReviewSnapshot {
+        ReviewSnapshot(packID: packID, regionID: regionID, state: state,
+                       correctCount: correctCount, incorrectCount: incorrectCount)
+    }
+
     var state: ReviewState {
         get {
             ReviewState(ease: ease, intervalDays: intervalDays, repetitions: repetitions,
@@ -64,22 +70,62 @@ final class ReviewRecord {
     }
 }
 
-/// One finished quiz, for history and stats.
+/// One finished quiz or study session, for history, streaks and achievements.
 @Model
 final class QuizResultRecord {
+    /// Stable ID used as the document ID when syncing.
+    var syncID: String = UUID().uuidString
     var packID: String
+    /// A `GameMode` raw value, or "study" for flashcards.
     var mode: String
     var correct: Int
     var total: Int
     var bestStreak: Int
     var date: Date
+    var isDaily: Bool = false
+    var isSprint: Bool = false
 
-    init(packID: String, mode: String, correct: Int, total: Int, bestStreak: Int, date: Date = .now) {
+    init(packID: String, mode: String, correct: Int, total: Int, bestStreak: Int,
+         date: Date = .now, isDaily: Bool = false, isSprint: Bool = false, syncID: String = UUID().uuidString) {
+        self.syncID = syncID
         self.packID = packID
         self.mode = mode
         self.correct = correct
         self.total = total
         self.bestStreak = bestStreak
         self.date = date
+        self.isDaily = isDaily
+        self.isSprint = isSprint
     }
+
+    static let studyMode = "study"
+}
+
+/// An achievement the player has earned.
+@Model
+final class AchievementUnlock {
+    @Attribute(.unique) var achievementID: String
+    var unlockedAt: Date
+
+    init(achievementID: String, unlockedAt: Date = .now) {
+        self.achievementID = achievementID
+        self.unlockedAt = unlockedAt
+    }
+}
+
+enum AppSchema {
+    static let models: [any PersistentModel.Type] = [
+        FavoriteFlag.self, ReviewRecord.self, QuizResultRecord.self, AchievementUnlock.self,
+    ]
+}
+
+/// A value copy of a `ReviewRecord`, safe to pass between actors.
+struct ReviewSnapshot: Sendable, Equatable {
+    let packID: String
+    let regionID: String
+    let state: ReviewState
+    let correctCount: Int
+    let incorrectCount: Int
+
+    var ref: RegionRef { RegionRef(packID: packID, regionID: regionID) }
 }

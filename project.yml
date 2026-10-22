@@ -40,9 +40,14 @@ targets:
         type: folder
       - path: FlagApp/Resources/Packs
         type: folder
+      # Code shared with the widget (flag of the day, seeded random numbers).
+      - path: Shared
     dependencies:
+      - target: FlagWidget
       - package: Firebase
         product: FirebaseAuth
+      - package: Firebase
+        product: FirebaseFirestore
       - package: GoogleSignIn
         product: GoogleSignIn
       - package: GoogleSignIn
@@ -67,11 +72,15 @@ targets:
           - UIInterfaceOrientationPortraitUpsideDown
           - UIInterfaceOrientationLandscapeLeft
           - UIInterfaceOrientationLandscapeRight
-        # Google Sign-In redirects back to the app through this URL scheme.
         CFBundleURLTypes:
+          # Google Sign-In redirects back to the app through this URL scheme.
           - CFBundleURLName: google-sign-in
             CFBundleURLSchemes:
               - $(GOOGLE_REVERSED_CLIENT_ID)
+          # Links from the widget: flagapp://flag/<packID>/<regionID>
+          - CFBundleURLName: flagapp
+            CFBundleURLSchemes:
+              - flagapp
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.julesherve.flagapp
@@ -80,6 +89,32 @@ targets:
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         # Replace with REVERSED_CLIENT_ID from your GoogleService-Info.plist.
         GOOGLE_REVERSED_CLIENT_ID: com.googleusercontent.apps.REPLACE-ME
+
+  FlagWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: FlagWidget
+      - path: Shared
+      - path: FlagApp/Resources/Packs/flag-of-the-day.json
+        buildPhase: resources
+      # Only the flags the widget can show; they land at the bundle root.
+      - path: FlagApp/Resources/Flags/Countries
+        type: folder
+      - path: FlagApp/Resources/Flags/Territories
+        type: folder
+    info:
+      path: FlagWidget/Info.plist
+      properties:
+        CFBundleDisplayName: Flag of the Day
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.julesherve.flagapp.widget
+        TARGETED_DEVICE_FAMILY: "1,2"
 
   FlagAppTests:
     type: bundle.unit-test
@@ -101,6 +136,8 @@ schemes:
         FlagAppTests: [test]
     run:
       config: Debug
+      # Lets you test the "All Packs" purchase in the simulator without App Store Connect.
+      storeKitConfiguration: FlagApp/StoreKit/FlagApp.storekit
     test:
       config: Debug
       targets:

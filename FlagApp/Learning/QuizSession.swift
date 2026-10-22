@@ -190,7 +190,11 @@ final class QuizSession {
     }
 
     private func makeQuestions(count: Int?, now: Date) -> [Question] {
-        QuestionPicker.pick(from: pool, states: states, count: count, now: now)
+        if let ids = config.fixedRegionIDs, !config.isSprint {
+            let byID = Dictionary(pool.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+            return ids.compactMap { byID[$0] }.map { makeQuestion(for: $0, isRetry: false) }
+        }
+        return QuestionPicker.pick(from: pool, states: states, count: count, now: now)
             .map { makeQuestion(for: $0, isRetry: false) }
     }
 

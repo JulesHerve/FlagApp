@@ -1,13 +1,15 @@
 import SwiftData
 import SwiftUI
 
-/// The Account tab: sign in, profile, stats and credits.
+/// The Account tab: sign in and sync, reminders, purchases and credits.
 struct AccountView: View {
     @Environment(AuthService.self) private var auth
-    @Query private var records: [ReviewRecord]
-    @Query private var results: [QuizResultRecord]
-    @Query private var favorites: [FavoriteFlag]
+    @Environment(SyncService.self) private var sync
+    @Environment(StoreService.self) private var store
+    @Environment(ActivityCenter.self) private var activity
+    @Environment(\.modelContext) private var context
     @State private var isConfirmingDelete = false
+    @State private var isShowingPaywall = false
 
     var body: some View {
         NavigationStack {
@@ -18,17 +20,29 @@ struct AccountView: View {
                     SignInSection()
                 }
 
-                Section("Your stats") {
-                    LabeledContent("Flags studied", value: "\(records.filter { $0.lastReviewed != nil }.count)")
-                    LabeledContent("Flags mastered", value: "\(records.filter { Mastery($0.state) == .mastered }.count)")
-                    LabeledContent("Quizzes played", value: "\(results.count)")
-                    LabeledContent("Favourites", value: "\(favorites.count)")
+                ReminderSection()
+
+                Section("Purchases") {
+                    if store.hasFullAccess {
+                        Label("All packs unlocked", systemImage: "checkmark.seal.fill")
+                            .foregroundStyle(MapPalette.correct)
+                    } else {
+                        Button {
+                            isShowingPaywall = true
+                        } label: {
+                            Label("Unlock all packs", systemImage: "lock.open.fill")
+                        }
+                    }
+                    Button("Restore Purchases") {
+                        Task { await store.restore() }
+                    }
                 }
 
-                Section {
+                Section("About") {
                     NavigationLink("Data sources & licences") { CreditsView() }
-                } footer: {
-                    Text("Progress and favourites are stored on this device.")
+                    Link("Privacy Policy", destination: AppLinks.privacyPolicy)
+                    Link("Terms of Use", destination: AppLinks.termsOfUse)
+                    Link("Support", destination: AppLinks.support)
                 }
             }
             .navigationTitle("Account")
@@ -39,10 +53,17 @@ struct AccountView: View {
             }
             .confirmationDialog("Delete your account?", isPresented: $isConfirmingDelete, titleVisibility: .visible) {
                 Button("Delete account", role: .destructive) {
-                    Task { await auth.deleteAccount() }
+                    Task {
+                        await auth.deleteAccount { uid in
+                            try await sync.deleteRemoteData(uid: uid)
+                        }
+                    }
                 }
             } message: {
-                Text("This permanently deletes your sign-in. Progress on this device is kept.")
+                Text("This permanently deletes your account and the progress synced to it. Progress on this device is kept.")
+            }
+            .sheet(isPresented: $isShowingPaywall) {
+                PaywallView()
             }
         }
     }
@@ -73,12 +94,109 @@ struct AccountView: View {
                 }
             }
             .padding(.vertical, 4)
+
+            HStack {
+                SyncStatusLabel(status: sync.status)
+                Spacer()
+                Button("Sync now") {
+                    Task { await sync.syncNow() }
+                }
+                .disabled(sync.status == .syncing)
+            }
+        } footer: {
+            Text("Progress, favourites and achievements are synced to your account.")
         }
 
         Section {
             Button("Sign out") { auth.signOut() }
             Button("Delete account", role: .destructive) { isConfirmingDelete = true }
+        } footer: {
+            if account.providers.contains("apple.com") {
+                Text("Deleting asks you to confirm with Apple once more, so your Sign in with Apple link can be removed.")
+            }
         }
+    }
+}
+
+private struct SyncStatusLabel: View {
+    let status: SyncService.Status
+
+    var body: some View {
+        switch status {
+        case .signedOut:
+            Label("Not syncing", systemImage: "icloud.slash")
+                .foregroundStyle(.secondary)
+        case .syncing:
+            Label("Syncing…", systemImage: "arrow.triangle.2.circlepath.icloud")
+        case .synced(let date):
+            Label {
+                Text("Synced \(date, format: .relative(presentation: .named))")
+            } icon: {
+                Image(systemName: "checkmark.icloud")
+            }
+            .foregroundStyle(MapPalette.correct)
+        case .failed(let message):
+            Label(message, systemImage: "exclamationmark.icloud")
+                .foregroundStyle(MapPalette.wrong)
+                .lineLimit(2)
+        }
+    }
+}
+
+/// Daily reminder on/off and time.
+private struct ReminderSection: View {
+    @Environment(ActivityCenter.self) private var activity
+    @Environment(\.modelContext) private var context
+    @AppStorage(ReminderScheduler.Keys.enabled) private var isEnabled = false
+    @AppStorage(ReminderScheduler.Keys.hour) private var hour = ReminderScheduler.defaultHour
+    @AppStorage(ReminderScheduler.Keys.minute) private var minute = 0
+    @State private var isDenied = false
+
+    private var time: Binding<Date> {
+        Binding(
+            get: { Calendar.current.date(bySettingHour: hour, minute: minute, second: 0, of: .now) ?? .now },
+            set: { date in
+                let components = Calendar.current.dateComponents([.hour, .minute], from: date)
+                hour = components.hour ?? ReminderScheduler.defaultHour
+                minute = components.minute ?? 0
+                reschedule()
+            }
+        )
+    }
+
+    var body: some View {
+        Section {
+            Toggle("Daily reminder", isOn: Binding(
+                get: { isEnabled },
+                set: { enabled in
+                    Task {
+                        if enabled {
+                            let granted = await ReminderScheduler.requestAuthorization()
+                            isDenied = !granted
+                            isEnabled = granted
+                        } else {
+                            isEnabled = false
+                        }
+                        await activity.refreshReminders(in: context)
+                    }
+                }
+            ))
+            if isEnabled {
+                DatePicker("Time", selection: time, displayedComponents: .hourAndMinute)
+            }
+        } header: {
+            Text("Reminders")
+        } footer: {
+            if isDenied {
+                Text("Notifications are turned off for FlagApp. You can allow them in Settings.")
+            } else {
+                Text("A nudge to play the daily challenge. Skipped on days you've already practised.")
+            }
+        }
+    }
+
+    private func reschedule() {
+        Task { await activity.refreshReminders(in: context) }
     }
 }
 

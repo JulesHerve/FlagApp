@@ -18,6 +18,10 @@ struct Catalog: Codable {
         let countryFlag: String?
         let regionCount: Int?
         let available: Bool
+        /// Needs the "All Packs" purchase.
+        let premium: Bool?
+        /// Packs without boundaries (e.g. historical flags) have no map or map mode.
+        let hasMap: Bool?
     }
 
     let version: Int

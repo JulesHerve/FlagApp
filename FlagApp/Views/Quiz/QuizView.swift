@@ -8,6 +8,7 @@ struct QuizView: View {
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var context
+    @Environment(ActivityCenter.self) private var activity
     @State private var session: QuizSession?
     @State private var savedSessionID: ObjectIdentifier?
 
@@ -16,7 +17,8 @@ struct QuizView: View {
             Group {
                 if let session {
                     if session.isFinished {
-                        QuizResultsView(session: session, onPlayAgain: start, onDone: { dismiss() })
+                        QuizResultsView(session: session, onPlayAgain: session.config.isDaily ? nil : start,
+                                        onDone: { dismiss() })
                     } else {
                         QuizPlayView(session: session, geometry: geometry)
                     }
@@ -24,7 +26,7 @@ struct QuizView: View {
                     ProgressView()
                 }
             }
-            .navigationTitle(launch.config.mode.title)
+            .navigationTitle(launch.config.isDaily ? "Daily Challenge" : launch.config.mode.title)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -69,14 +71,15 @@ struct QuizView: View {
     private func saveResult() {
         guard let session, session.answeredCount > 0, savedSessionID != ObjectIdentifier(session) else { return }
         savedSessionID = ObjectIdentifier(session)
-        context.insert(QuizResultRecord(
+        activity.record(QuizResultRecord(
             packID: session.pack.id,
             mode: session.config.mode.rawValue,
             correct: session.correctCount,
             total: session.answeredCount,
-            bestStreak: session.bestStreak
-        ))
-        try? context.save()
+            bestStreak: session.bestStreak,
+            isDaily: session.config.isDaily,
+            isSprint: session.config.isSprint
+        ), in: context)
     }
 }
 

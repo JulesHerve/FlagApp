@@ -20,6 +20,8 @@ struct Pack: Codable, Identifiable, Hashable {
     let country: String?
     let camera: Camera
     let ignoredWords: [String]
+    /// False for packs without boundaries (e.g. historical flags): no map, no map mode.
+    let hasMap: Bool?
     let disputedNote: String?
     /// Caveat about the pack's flags, e.g. when divisions have no official flags.
     let flagNote: String?
@@ -28,6 +30,12 @@ struct Pack: Codable, Identifiable, Hashable {
 
     func region(id: String) -> Region? {
         regions.first { $0.id == id }
+    }
+
+    var showsMap: Bool { hasMap ?? true }
+
+    var gameModes: [GameMode] {
+        showsMap ? GameMode.allCases : GameMode.allCases.filter { $0 != .findOnMap }
     }
 
     static func == (lhs: Pack, rhs: Pack) -> Bool { lhs.id == rhs.id && lhs.version == rhs.version }
@@ -133,9 +141,10 @@ enum FlagSource: Codable, Hashable {
 }
 
 /// Identifies a region within a pack. The same flag can appear in more than one pack.
-struct RegionRef: Hashable, Codable {
+struct RegionRef: Hashable, Codable, Identifiable, Sendable {
     let packID: String
     let regionID: String
 
     var key: String { "\(packID)/\(regionID)" }
+    var id: String { key }
 }

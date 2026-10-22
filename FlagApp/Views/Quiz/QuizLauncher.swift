@@ -28,6 +28,7 @@ private struct QuizLauncherModifier: ViewModifier {
     @Binding var request: QuizRequest?
 
     @Environment(PackStore.self) private var store
+    @Environment(StoreService.self) private var storeService
     @Environment(\.modelContext) private var context
     @State private var pending: QuizLaunch?
     @State private var active: QuizLaunch?
@@ -35,24 +36,32 @@ private struct QuizLauncherModifier: ViewModifier {
     func body(content: Content) -> some View {
         content
             .sheet(item: $request, onDismiss: startPending) { request in
-                let favoriteIDs = favoriteRegionIDs(in: request.pack)
-                QuizSetupView(
-                    pack: request.pack,
-                    mode: request.mode,
-                    favoriteCount: favoriteIDs.count,
-                    favoritesOnly: request.favoritesOnly
-                ) { config in
-                    let regions = config.favoritesOnly
-                        ? request.pack.regions.filter { favoriteIDs.contains($0.id) }
-                        : request.pack.regions
-                    pending = QuizLaunch(pack: request.pack, config: config,
-                                         regions: regions.isEmpty ? request.pack.regions : regions)
-                    self.request = nil
+                if store.entry(id: request.pack.id).map(storeService.isLocked) ?? false {
+                    PaywallView()
+                } else {
+                    setup(for: request)
                 }
             }
             .fullScreenCover(item: $active) { launch in
                 QuizView(launch: launch, geometry: store.geometry(for: launch.pack))
             }
+    }
+
+    private func setup(for request: QuizRequest) -> some View {
+        let favoriteIDs = favoriteRegionIDs(in: request.pack)
+        return QuizSetupView(
+            pack: request.pack,
+            mode: request.mode,
+            favoriteCount: favoriteIDs.count,
+            favoritesOnly: request.favoritesOnly
+        ) { config in
+            let regions = config.favoritesOnly
+                ? request.pack.regions.filter { favoriteIDs.contains($0.id) }
+                : request.pack.regions
+            pending = QuizLaunch(pack: request.pack, config: config,
+                                 regions: regions.isEmpty ? request.pack.regions : regions)
+            self.request = nil
+        }
     }
 
     private func startPending() {

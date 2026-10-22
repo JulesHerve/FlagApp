@@ -1,8 +1,11 @@
 import SwiftData
 import SwiftUI
 
-/// The Learn tab: every pack in the catalog, grouped by category.
+/// The Learn tab: today's challenge and flag, then every pack in the catalog.
 struct PacksView: View {
+    /// Packs shown per section before "See all".
+    static let previewCount = 6
+
     @Environment(PackStore.self) private var store
     @Query private var records: [ReviewRecord]
     @State private var searchText = ""
@@ -12,17 +15,27 @@ struct PacksView: View {
 
         NavigationStack {
             List {
+                if searchText.isEmpty {
+                    Section {
+                        DailyChallengeCard()
+                        FlagOfTheDayCard()
+                    } header: {
+                        Label("Today", systemImage: "sun.max.fill")
+                    }
+                }
+
                 ForEach(store.catalog.sections) { section in
                     let entries = section.packs.filter(matchesSearch)
                     if !entries.isEmpty {
                         Section {
-                            ForEach(entries) { entry in
-                                if entry.available {
-                                    NavigationLink(value: entry.id) {
-                                        PackRow(entry: entry, progress: progress[entry.id] ?? 0)
-                                    }
-                                } else {
-                                    PackRow(entry: entry, progress: nil)
+                            let shown = searchText.isEmpty ? Array(entries.prefix(Self.previewCount)) : entries
+                            ForEach(shown) { entry in
+                                PackLink(entry: entry, progress: progress[entry.id])
+                            }
+                            if shown.count < entries.count {
+                                NavigationLink(value: SectionLink(id: section.id)) {
+                                    Text("See all \(entries.count) packs")
+                                        .foregroundStyle(.tint)
                                 }
                             }
                         } header: {
@@ -35,6 +48,9 @@ struct PacksView: View {
             .searchable(text: $searchText, prompt: "Search packs")
             .navigationDestination(for: String.self) { packID in
                 PackDetailView(packID: packID)
+            }
+            .navigationDestination(for: SectionLink.self) { link in
+                SectionPacksView(sectionID: link.id, progress: progress)
             }
         }
     }
@@ -52,13 +68,53 @@ struct PacksView: View {
             familiar[record.packID, default: 0] += 1
         }
         var result: [String: Double] = [:]
-        for section in store.catalog.sections {
-            for entry in section.packs {
-                guard let total = entry.regionCount, total > 0 else { continue }
-                result[entry.id] = Double(familiar[entry.id] ?? 0) / Double(total)
-            }
+        for (packID, total) in store.packSizes where total > 0 {
+            result[packID] = Double(familiar[packID] ?? 0) / Double(total)
         }
         return result
+    }
+}
+
+struct SectionLink: Hashable {
+    let id: String
+}
+
+/// Every pack in one catalog section.
+struct SectionPacksView: View {
+    let sectionID: String
+    let progress: [String: Double]
+
+    @Environment(PackStore.self) private var store
+    @State private var searchText = ""
+
+    var body: some View {
+        let section = store.catalog.sections.first { $0.id == sectionID }
+        let entries = (section?.packs ?? []).filter {
+            searchText.isEmpty || $0.title.localizedCaseInsensitiveContains(searchText)
+        }
+        List(entries) { entry in
+            PackLink(entry: entry, progress: progress[entry.id])
+        }
+        .navigationTitle(section?.title ?? "Packs")
+        .searchable(text: $searchText, prompt: "Search")
+    }
+}
+
+/// A pack row that opens the pack, or a disabled row for packs not built yet.
+private struct PackLink: View {
+    let entry: Catalog.Entry
+    let progress: Double?
+
+    @Environment(StoreService.self) private var storeService
+
+    var body: some View {
+        if entry.available {
+            NavigationLink(value: entry.id) {
+                PackRow(entry: entry, progress: progress ?? 0, isLocked: storeService.isLocked(entry))
+            }
+        } else {
+            PackRow(entry: entry, progress: nil, isLocked: false)
+        }
     }
 }
 
@@ -66,6 +122,7 @@ private struct PackRow: View {
     let entry: Catalog.Entry
     /// `nil` for packs that aren't available yet.
     let progress: Double?
+    let isLocked: Bool
 
     var body: some View {
         HStack(spacing: 12) {
@@ -93,7 +150,11 @@ private struct PackRow: View {
                 }
             }
             Spacer(minLength: 0)
-            if let count = entry.regionCount {
+            if isLocked {
+                Image(systemName: "lock.fill")
+                    .foregroundStyle(.secondary)
+                    .accessibilityLabel("Locked")
+            } else if let count = entry.regionCount {
                 Text("\(count)")
                     .font(.subheadline.monospacedDigit())
                     .foregroundStyle(.secondary)

@@ -1,0 +1,35 @@
+{
+  "identifier" : "9C1F2B7E",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "4.99",
+      "familyShareable" : true,
+      "internalID" : "6740000001",
+      "localizations" : [
+        {
+          "description" : "Unlock every map pack, historical flags and all future packs.",
+          "displayName" : "All Packs",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.julesherve.flagapp.allpacks",
+      "referenceName" : "All Packs",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_failTransactionsEnabled" : false,
+    "_locale" : "en_US",
+    "_storefront" : "USA"
+  },
+  "subscriptionGroups" : [
+
+  ],
+  "version" : {
+    "major" : 3,
+    "minor" : 0
+  }
+}

@@ -19,8 +19,10 @@ final class PackDataTests: XCTestCase {
 
             for region in pack.regions {
                 XCTAssertTrue(region.flag.exists, "\(id)/\(region.id) has no flag")
-                XCTAssertNotNil(region.labelCoordinate, "\(id)/\(region.id) has no label point")
-                XCTAssertTrue(!region.polygons.isEmpty || region.showsMarker, "\(id)/\(region.id) can't be tapped")
+                if pack.showsMap {
+                    XCTAssertNotNil(region.labelCoordinate, "\(id)/\(region.id) has no label point")
+                    XCTAssertTrue(!region.polygons.isEmpty || region.showsMarker, "\(id)/\(region.id) can't be tapped")
+                }
                 if case .asset = region.flag {
                     XCTAssertNotNil(FlagImageLoader.bundledImage(for: region.flag), "Missing bundled flag for \(id)/\(region.id)")
                 }

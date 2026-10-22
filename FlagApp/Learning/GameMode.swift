@@ -51,6 +51,9 @@ struct QuizConfig: Hashable {
     var favoritesOnly = false
     /// Wrong answers are asked again at the end of the round.
     var retryMistakes = true
+    /// Ask exactly these regions, in this order (used by the daily challenge).
+    var fixedRegionIDs: [String]?
+    var isDaily = false
 
     static let sprintDuration: TimeInterval = 60
     static let optionCount = 4

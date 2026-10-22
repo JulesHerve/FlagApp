@@ -2,7 +2,8 @@ import SwiftUI
 
 struct QuizResultsView: View {
     let session: QuizSession
-    let onPlayAgain: () -> Void
+    /// `nil` hides the button (e.g. after the daily challenge).
+    let onPlayAgain: (() -> Void)?
     let onDone: () -> Void
 
     private var accuracy: Int {
@@ -12,6 +13,7 @@ struct QuizResultsView: View {
 
     private var headline: String {
         if session.config.isSprint { return "Time's up!" }
+        if session.config.isDaily && accuracy == 100 { return "Perfect daily!" }
         switch accuracy {
         case 100: return "Perfect round!"
         case 80...: return "Great work!"
@@ -57,12 +59,14 @@ struct QuizResultsView: View {
                 }
 
                 VStack(spacing: 12) {
-                    Button(action: onPlayAgain) {
-                        Label("Play again", systemImage: "arrow.counterclockwise")
-                            .frame(maxWidth: .infinity)
+                    if let onPlayAgain {
+                        Button(action: onPlayAgain) {
+                            Label("Play again", systemImage: "arrow.counterclockwise")
+                                .frame(maxWidth: .infinity)
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .controlSize(.large)
                     }
-                    .buttonStyle(.borderedProminent)
-                    .controlSize(.large)
 
                     Button(action: onDone) {
                         Text("Done").frame(maxWidth: .infinity)
