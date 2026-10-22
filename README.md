@@ -242,6 +242,9 @@ label, review notes, listing copy, screenshots) and `docs/privacy-policy.md`.
 
 ## Getting started
 
+For a full walkthrough (build, testing checklist, Firebase, purchases, TestFlight) see
+[docs/setup-guide.md](docs/setup-guide.md).
+
 Requirements: a Mac with Xcode 16 or later, and [XcodeGen](https://github.com/yonaskolb/XcodeGen).
 
 ```sh
