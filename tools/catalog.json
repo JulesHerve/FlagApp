@@ -6,29 +6,236 @@
       "title": "Current National",
       "symbol": "globe.europe.africa.fill",
       "packs": [
-        { "id": "world-countries" },
-        { "id": "territories" },
-        { "id": "partially-recognised" },
-        { "id": "crown-dependencies", "title": "Crown Dependencies & SARs", "subtitle": "Jersey, Guernsey, Isle of Man, Hong Kong, Macau" },
-        { "id": "autonomous-regions", "title": "Autonomous Regions", "subtitle": "Greenland, Faroes, Åland, Azores, Madeira and more" },
-        { "id": "antarctic", "title": "Antarctic Flags", "subtitle": "Proposed and territorial flags of Antarctica" }
+        {
+          "id": "world-countries"
+        },
+        {
+          "id": "territories"
+        },
+        {
+          "id": "partially-recognised"
+        },
+        {
+          "id": "crown-dependencies",
+          "title": "Crown Dependencies & SARs",
+          "subtitle": "Jersey, Guernsey, Isle of Man, Hong Kong, Macau"
+        },
+        {
+          "id": "autonomous-regions",
+          "title": "Autonomous Regions",
+          "subtitle": "Greenland, Faroes, Åland, Azores, Madeira and more"
+        },
+        {
+          "id": "antarctic",
+          "title": "Antarctic Flags",
+          "subtitle": "Proposed and territorial flags of Antarctica"
+        }
+      ]
+    },
+    {
+      "id": "europe",
+      "title": "Subnational — Europe",
+      "symbol": "map.circle.fill",
+      "packs": [
+        {
+          "id": "al-counties"
+        },
+        {
+          "id": "ad-parishes"
+        },
+        {
+          "id": "at-states"
+        },
+        {
+          "id": "by-regions"
+        },
+        {
+          "id": "be-provinces"
+        },
+        {
+          "id": "hr-counties"
+        },
+        {
+          "id": "cz-regions"
+        },
+        {
+          "id": "dk-regions"
+        },
+        {
+          "id": "ee-counties"
+        },
+        {
+          "id": "fi-regions"
+        },
+        {
+          "id": "fr-regions"
+        },
+        {
+          "id": "de-states"
+        },
+        {
+          "id": "hu-counties"
+        },
+        {
+          "id": "ie-provinces"
+        },
+        {
+          "id": "it-regions"
+        },
+        {
+          "id": "li-municipalities"
+        },
+        {
+          "id": "lt-counties"
+        },
+        {
+          "id": "mt-local-councils"
+        },
+        {
+          "id": "md-districts"
+        },
+        {
+          "id": "me-municipalities"
+        },
+        {
+          "id": "nl-provinces"
+        },
+        {
+          "id": "mk-municipalities"
+        },
+        {
+          "id": "no-counties"
+        },
+        {
+          "id": "pl-voivodeships"
+        },
+        {
+          "id": "pt-districts"
+        },
+        {
+          "id": "ro-counties"
+        },
+        {
+          "id": "ru-federal-subjects"
+        },
+        {
+          "id": "sm-castelli"
+        },
+        {
+          "id": "sk-regions"
+        },
+        {
+          "id": "si-municipalities"
+        },
+        {
+          "id": "es-autonomous-communities"
+        },
+        {
+          "id": "se-counties"
+        },
+        {
+          "id": "ch-cantons"
+        },
+        {
+          "id": "ua-oblasts"
+        },
+        {
+          "id": "gb-countries"
+        },
+        {
+          "id": "ba-cantons",
+          "title": "Bosnia and Herzegovina — Entities & Cantons",
+          "subtitle": "Flags or boundaries not available yet",
+          "country": "BA"
+        },
+        {
+          "id": "bg-provinces",
+          "title": "Bulgaria — Provinces",
+          "subtitle": "Flags or boundaries not available yet",
+          "country": "BG"
+        },
+        {
+          "id": "cy-districts",
+          "title": "Cyprus — Districts",
+          "subtitle": "Flags or boundaries not available yet",
+          "country": "CY"
+        },
+        {
+          "id": "gr-regions",
+          "title": "Greece — Regions",
+          "subtitle": "Flags or boundaries not available yet",
+          "country": "GR"
+        },
+        {
+          "id": "is-regions",
+          "title": "Iceland — Regions",
+          "subtitle": "Flags or boundaries not available yet",
+          "country": "IS"
+        },
+        {
+          "id": "lv-municipalities",
+          "title": "Latvia — Municipalities",
+          "subtitle": "Flags or boundaries not available yet",
+          "country": "LV"
+        },
+        {
+          "id": "lu-cantons",
+          "title": "Luxembourg — Cantons",
+          "subtitle": "Flags or boundaries not available yet",
+          "country": "LU"
+        },
+        {
+          "id": "rs-districts",
+          "title": "Serbia — Districts",
+          "subtitle": "Flags or boundaries not available yet",
+          "country": "RS"
+        },
+        {
+          "id": "gb-counties",
+          "title": "United Kingdom — Counties",
+          "subtitle": "Flags or boundaries not available yet",
+          "country": "GB"
+        }
       ]
     },
     {
       "id": "subnational",
-      "title": "Subnational",
+      "title": "Subnational — Rest of the World",
       "symbol": "map.fill",
       "packs": [
-        { "id": "jp-prefectures" },
-        { "id": "us-states" },
-        { "id": "ca-provinces" },
-        { "id": "de-states", "title": "Germany — States", "subtitle": "16 Länder", "country": "DE" },
-        { "id": "ch-cantons", "title": "Switzerland — Cantons", "subtitle": "26 cantons", "country": "CH" },
-        { "id": "au-states", "title": "Australia — States & Territories", "subtitle": "8 states and territories", "country": "AU" },
-        { "id": "br-states", "title": "Brazil — States", "subtitle": "26 states and the Federal District", "country": "BR" },
-        { "id": "in-states", "title": "India — States", "subtitle": "28 states and 8 union territories", "country": "IN" },
-        { "id": "gb-counties", "title": "UK — Counties", "subtitle": "Historic and ceremonial counties", "country": "GB" },
-        { "id": "us-cities", "title": "US — City Flags", "subtitle": "Flags of major US cities", "country": "US" }
+        {
+          "id": "jp-prefectures"
+        },
+        {
+          "id": "us-states"
+        },
+        {
+          "id": "ca-provinces"
+        },
+        {
+          "id": "au-states",
+          "title": "Australia — States & Territories",
+          "subtitle": "8 states and territories",
+          "country": "AU"
+        },
+        {
+          "id": "br-states",
+          "title": "Brazil — States",
+          "subtitle": "26 states and the Federal District",
+          "country": "BR"
+        },
+        {
+          "id": "in-states",
+          "title": "India — States",
+          "subtitle": "28 states and 8 union territories",
+          "country": "IN"
+        },
+        {
+          "id": "us-cities",
+          "title": "US — City Flags",
+          "subtitle": "Flags of major US cities",
+          "country": "US"
+        }
       ]
     },
     {
@@ -36,12 +243,37 @@
       "title": "Historical",
       "symbol": "building.columns.fill",
       "packs": [
-        { "id": "former-countries", "title": "Former Countries", "subtitle": "USSR, Yugoslavia, East Germany and more" },
-        { "id": "soviet-republics", "title": "Soviet & Yugoslav Republics", "subtitle": "Defunct subdivisions" },
-        { "id": "jp-han", "title": "Japan — Han Domains", "subtitle": "Feudal domain flags", "country": "JP" },
-        { "id": "hre-states", "title": "Holy Roman Empire States", "subtitle": "Duchies, electorates and free cities" },
-        { "id": "princely-states", "title": "Indian Princely States", "subtitle": "Flags of the princely states" },
-        { "id": "colonial", "title": "Colonial & Imperial Flags", "subtitle": "Flags of former empires and colonies" }
+        {
+          "id": "former-countries",
+          "title": "Former Countries",
+          "subtitle": "USSR, Yugoslavia, East Germany and more"
+        },
+        {
+          "id": "soviet-republics",
+          "title": "Soviet & Yugoslav Republics",
+          "subtitle": "Defunct subdivisions"
+        },
+        {
+          "id": "jp-han",
+          "title": "Japan — Han Domains",
+          "subtitle": "Feudal domain flags",
+          "country": "JP"
+        },
+        {
+          "id": "hre-states",
+          "title": "Holy Roman Empire States",
+          "subtitle": "Duchies, electorates and free cities"
+        },
+        {
+          "id": "princely-states",
+          "title": "Indian Princely States",
+          "subtitle": "Flags of the princely states"
+        },
+        {
+          "id": "colonial",
+          "title": "Colonial & Imperial Flags",
+          "subtitle": "Flags of former empires and colonies"
+        }
       ]
     },
     {
@@ -49,9 +281,21 @@
       "title": "Organisations & International",
       "symbol": "flag.2.crossed.fill",
       "packs": [
-        { "id": "international-bodies", "title": "International Bodies", "subtitle": "UN, EU, AU, ASEAN and more" },
-        { "id": "maritime", "title": "Maritime Signal Flags", "subtitle": "The international code of signals" },
-        { "id": "naval-ensigns", "title": "Naval Ensigns", "subtitle": "Military and civil ensigns" }
+        {
+          "id": "international-bodies",
+          "title": "International Bodies",
+          "subtitle": "UN, EU, AU, ASEAN and more"
+        },
+        {
+          "id": "maritime",
+          "title": "Maritime Signal Flags",
+          "subtitle": "The international code of signals"
+        },
+        {
+          "id": "naval-ensigns",
+          "title": "Naval Ensigns",
+          "subtitle": "Military and civil ensigns"
+        }
       ]
     },
     {
@@ -59,8 +303,16 @@
       "title": "Heads of State",
       "symbol": "crown.fill",
       "packs": [
-        { "id": "royal-standards", "title": "Royal Standards", "subtitle": "Monarchs' personal flags" },
-        { "id": "presidential-standards", "title": "Presidential Standards", "subtitle": "Flags of presidents and governors-general" }
+        {
+          "id": "royal-standards",
+          "title": "Royal Standards",
+          "subtitle": "Monarchs' personal flags"
+        },
+        {
+          "id": "presidential-standards",
+          "title": "Presidential Standards",
+          "subtitle": "Flags of presidents and governors-general"
+        }
       ]
     },
     {
@@ -68,8 +320,16 @@
       "title": "Bonus",
       "symbol": "sparkles",
       "packs": [
-        { "id": "micronations", "title": "Micronations", "subtitle": "Sealand, Seborga and friends" },
-        { "id": "fictional", "title": "Fictional Flags", "subtitle": "Flags from books, films and games" }
+        {
+          "id": "micronations",
+          "title": "Micronations",
+          "subtitle": "Sealand, Seborga and friends"
+        },
+        {
+          "id": "fictional",
+          "title": "Fictional Flags",
+          "subtitle": "Flags from books, films and games"
+        }
       ]
     }
   ]

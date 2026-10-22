@@ -1,0 +1,39 @@
+{
+  "id": "mk-municipalities",
+  "title": "North Macedonia — Municipalities",
+  "subtitle": "Municipalities of North Macedonia",
+  "category": "subnational",
+  "country": "MK",
+  "group": "Municipalities",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "MK",
+  "simplify": "10%",
+  "minIslandKm2": 0,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "NorthMacedonianMunicipalities",
+  "ignoredWords": [
+    "municipality"
+  ],
+  "matchNames": true,
+  "codeMap": {
+    "MK-85": "MK-810",
+    "MK-50": "MK-607",
+    "MK-28": "MK-40",
+    "MK-57": "MK-40",
+    "MK-15": "MK-40",
+    "MK-31": "MK-40"
+  },
+  "overrides": {
+    "MK-810": {
+      "name": "Petrovec"
+    },
+    "MK-40": {
+      "name": "Kičevo",
+      "aliases": [
+        "Kicevo"
+      ]
+    }
+  }
+}

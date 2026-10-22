@@ -1,0 +1,65 @@
+{
+  "id": "ie-provinces",
+  "title": "Ireland — Provinces",
+  "subtitle": "The 4 provinces",
+  "category": "subnational",
+  "country": "IE",
+  "group": "Provinces",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "IE",
+  "simplify": "10%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "IrishProvinces",
+  "ignoredWords": [
+    "province"
+  ],
+  "codeMap": {
+    "IE-DL": "IE-U",
+    "IE-CN": "IE-U",
+    "IE-MN": "IE-U",
+    "IE-LM": "IE-C",
+    "IE-G": "IE-C",
+    "IE-MO": "IE-C",
+    "IE-SO": "IE-C",
+    "IE-RN": "IE-C",
+    "IE-LH": "IE-L",
+    "IE-D": "IE-L",
+    "IE-WW": "IE-L",
+    "IE-WX": "IE-L",
+    "IE-KK": "IE-L",
+    "IE-KE": "IE-L",
+    "IE-CW": "IE-L",
+    "IE-LS": "IE-L",
+    "IE-OY": "IE-L",
+    "IE-WH": "IE-L",
+    "IE-LD": "IE-L",
+    "IE-MH": "IE-L",
+    "IE-WD": "IE-M",
+    "IE-CO": "IE-M",
+    "IE-KY": "IE-M",
+    "IE-LK": "IE-M",
+    "IE-CE": "IE-M",
+    "IE-TA": "IE-M"
+  },
+  "overrides": {
+    "IE-C": {
+      "name": "Connacht",
+      "aliases": [
+        "Connaught"
+      ]
+    },
+    "IE-L": {
+      "name": "Leinster"
+    },
+    "IE-M": {
+      "name": "Munster"
+    },
+    "IE-U": {
+      "name": "Ulster",
+      "note": "Three of Ulster's nine counties are in Ireland; six are in Northern Ireland."
+    }
+  }
+}

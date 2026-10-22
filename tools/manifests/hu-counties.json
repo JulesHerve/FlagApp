@@ -1,0 +1,26 @@
+{
+  "id": "hu-counties",
+  "title": "Hungary — Counties",
+  "subtitle": "19 counties and Budapest",
+  "category": "subnational",
+  "country": "HU",
+  "group": "Counties",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "HU",
+  "simplify": "10%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "HungarianCounties",
+  "ignoredWords": [
+    "county",
+    "megye"
+  ],
+  "absorbTypes": [
+    "Urban county"
+  ],
+  "famous": [
+    "HU-BU"
+  ]
+}

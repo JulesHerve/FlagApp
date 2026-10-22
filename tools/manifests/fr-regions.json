@@ -1,0 +1,125 @@
+{
+  "id": "fr-regions",
+  "title": "France — Regions",
+  "subtitle": "13 metropolitan and 5 overseas regions",
+  "category": "subnational",
+  "country": "FR",
+  "group": "Regions",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "FR",
+  "simplify": "8%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "camera": {
+    "center": [
+      46.6,
+      2.4
+    ],
+    "span": [
+      12,
+      14
+    ]
+  },
+  "flags": "subdivision",
+  "folder": "FrenchRegions",
+  "ignoredWords": [
+    "region"
+  ],
+  "groupBy": "region_cod",
+  "groupMap": {
+    "FR-COR": "FR-20R",
+    "FR-GUF": "FR-973",
+    "FR-MTQ": "FR-972",
+    "FR-GUA": "FR-971",
+    "FR-LRE": "FR-974",
+    "FR-MAY": "FR-976"
+  },
+  "famous": [
+    "FR-IDF",
+    "FR-20R",
+    "FR-BRE",
+    "FR-NOR",
+    "FR-PAC"
+  ],
+  "overrides": {
+    "FR-ARA": {
+      "name": "Auvergne-Rhône-Alpes"
+    },
+    "FR-BFC": {
+      "name": "Bourgogne-Franche-Comté",
+      "aliases": [
+        "Burgundy-Franche-Comté"
+      ]
+    },
+    "FR-BRE": {
+      "name": "Brittany",
+      "aliases": [
+        "Bretagne"
+      ]
+    },
+    "FR-CVL": {
+      "name": "Centre-Val de Loire"
+    },
+    "FR-20R": {
+      "name": "Corsica",
+      "aliases": [
+        "Corse"
+      ]
+    },
+    "FR-GES": {
+      "name": "Grand Est"
+    },
+    "FR-HDF": {
+      "name": "Hauts-de-France"
+    },
+    "FR-IDF": {
+      "name": "Île-de-France"
+    },
+    "FR-NOR": {
+      "name": "Normandy",
+      "aliases": [
+        "Normandie"
+      ]
+    },
+    "FR-NAQ": {
+      "name": "Nouvelle-Aquitaine"
+    },
+    "FR-OCC": {
+      "name": "Occitania",
+      "aliases": [
+        "Occitanie"
+      ]
+    },
+    "FR-PDL": {
+      "name": "Pays de la Loire"
+    },
+    "FR-PAC": {
+      "name": "Provence-Alpes-Côte d'Azur",
+      "aliases": [
+        "PACA"
+      ]
+    },
+    "FR-973": {
+      "name": "French Guiana",
+      "aliases": [
+        "Guyane"
+      ]
+    },
+    "FR-972": {
+      "name": "Martinique"
+    },
+    "FR-971": {
+      "name": "Guadeloupe"
+    },
+    "FR-974": {
+      "name": "Réunion",
+      "aliases": [
+        "Reunion"
+      ]
+    },
+    "FR-976": {
+      "name": "Mayotte"
+    }
+  }
+}

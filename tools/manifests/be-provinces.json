@@ -1,0 +1,35 @@
+{
+  "id": "be-provinces",
+  "title": "Belgium — Provinces",
+  "subtitle": "10 provinces and the Brussels-Capital Region",
+  "category": "subnational",
+  "country": "BE",
+  "group": "Provinces",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "BE",
+  "simplify": "10%",
+  "minIslandKm2": 0,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "BelgianProvinces",
+  "ignoredWords": [
+    "province"
+  ],
+  "overrides": {
+    "BE-WLG": {
+      "name": "Liège",
+      "aliases": [
+        "Liege",
+        "Luik"
+      ]
+    },
+    "BE-BRU": {
+      "name": "Brussels",
+      "aliases": [
+        "Brussels-Capital Region",
+        "Bruxelles"
+      ]
+    }
+  }
+}

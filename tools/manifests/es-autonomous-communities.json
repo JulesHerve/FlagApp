@@ -1,0 +1,152 @@
+{
+  "id": "es-autonomous-communities",
+  "title": "Spain — Autonomous Communities",
+  "subtitle": "17 communities and 2 autonomous cities",
+  "category": "subnational",
+  "country": "ES",
+  "group": "Autonomous Communities",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "ES",
+  "simplify": "10%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "camera": {
+    "center": [
+      35.5,
+      -7.0
+    ],
+    "span": [
+      19,
+      26
+    ]
+  },
+  "flags": "subdivision",
+  "folder": "SpanishAutonomousCommunities",
+  "groupBy": "region_cod",
+  "groupMap": {
+    "ES.PM": "ES-IB",
+    "ES.LO": "ES-RI",
+    "ES.MU": "ES-MC",
+    "ES.NA": "ES-NC"
+  },
+  "codeMap": {
+    "ES-CE": "ES-CE",
+    "ES-ML": "ES-ML"
+  },
+  "ignoredWords": [
+    "community",
+    "autonomous",
+    "region"
+  ],
+  "famous": [
+    "ES-CT",
+    "ES-MD",
+    "ES-AN",
+    "ES-PV",
+    "ES-CN"
+  ],
+  "overrides": {
+    "ES-AN": {
+      "name": "Andalusia",
+      "aliases": [
+        "Andalucía"
+      ]
+    },
+    "ES-AR": {
+      "name": "Aragon",
+      "aliases": [
+        "Aragón"
+      ]
+    },
+    "ES-AS": {
+      "name": "Asturias"
+    },
+    "ES-IB": {
+      "name": "Balearic Islands",
+      "aliases": [
+        "Islas Baleares",
+        "Illes Balears"
+      ]
+    },
+    "ES-PV": {
+      "name": "Basque Country",
+      "aliases": [
+        "País Vasco",
+        "Euskadi"
+      ]
+    },
+    "ES-CN": {
+      "name": "Canary Islands",
+      "aliases": [
+        "Canarias"
+      ]
+    },
+    "ES-CB": {
+      "name": "Cantabria"
+    },
+    "ES-CL": {
+      "name": "Castile and León",
+      "aliases": [
+        "Castilla y León"
+      ]
+    },
+    "ES-CM": {
+      "name": "Castilla–La Mancha",
+      "aliases": [
+        "Castile-La Mancha",
+        "Castilla-La Mancha"
+      ]
+    },
+    "ES-CT": {
+      "name": "Catalonia",
+      "aliases": [
+        "Cataluña",
+        "Catalunya"
+      ]
+    },
+    "ES-CE": {
+      "name": "Ceuta"
+    },
+    "ES-EX": {
+      "name": "Extremadura"
+    },
+    "ES-GA": {
+      "name": "Galicia"
+    },
+    "ES-RI": {
+      "name": "La Rioja",
+      "aliases": [
+        "Rioja"
+      ]
+    },
+    "ES-MD": {
+      "name": "Community of Madrid",
+      "aliases": [
+        "Madrid"
+      ]
+    },
+    "ES-ML": {
+      "name": "Melilla"
+    },
+    "ES-MC": {
+      "name": "Region of Murcia",
+      "aliases": [
+        "Murcia"
+      ]
+    },
+    "ES-NC": {
+      "name": "Navarre",
+      "aliases": [
+        "Navarra"
+      ]
+    },
+    "ES-VC": {
+      "name": "Valencian Community",
+      "aliases": [
+        "Valencia",
+        "Comunidad Valenciana"
+      ]
+    }
+  }
+}

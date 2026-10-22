@@ -1,0 +1,20 @@
+{
+  "id": "al-counties",
+  "title": "Albania — Counties",
+  "subtitle": "12 counties",
+  "category": "subnational",
+  "country": "AL",
+  "group": "Counties",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "AL",
+  "simplify": "10%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "AlbanianCounties",
+  "ignoredWords": [
+    "county",
+    "qarku"
+  ]
+}

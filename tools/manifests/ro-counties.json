@@ -1,0 +1,23 @@
+{
+  "id": "ro-counties",
+  "title": "Romania — Counties",
+  "subtitle": "41 counties and Bucharest",
+  "category": "subnational",
+  "country": "RO",
+  "group": "Counties",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "RO",
+  "simplify": "10%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "RomanianCounties",
+  "ignoredWords": [
+    "county",
+    "judet"
+  ],
+  "famous": [
+    "RO-B"
+  ]
+}

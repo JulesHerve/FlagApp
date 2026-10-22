@@ -1,0 +1,19 @@
+{
+  "id": "li-municipalities",
+  "title": "Liechtenstein — Municipalities",
+  "subtitle": "11 municipalities",
+  "category": "subnational",
+  "country": "LI",
+  "group": "Municipalities",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "LI",
+  "simplify": "50%",
+  "minIslandKm2": 0,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "LiechtensteinMunicipalities",
+  "ignoredWords": [
+    "municipality"
+  ]
+}

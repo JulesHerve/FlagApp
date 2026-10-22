@@ -1,0 +1,34 @@
+{
+  "id": "mt-local-councils",
+  "title": "Malta — Local Councils",
+  "subtitle": "68 local councils",
+  "category": "subnational",
+  "country": "MT",
+  "group": "Local Councils",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "MT",
+  "simplify": "60%",
+  "minIslandKm2": 0.2,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "MalteseLocalCouncils",
+  "ignoredWords": [
+    "local",
+    "council"
+  ],
+  "overrides": {
+    "MT-65": {
+      "name": "Żebbuġ (Gozo)",
+      "aliases": [
+        "Zebbug Gozo"
+      ]
+    },
+    "MT-66": {
+      "name": "Żebbuġ (Malta)",
+      "aliases": [
+        "Zebbug Malta"
+      ]
+    }
+  }
+}

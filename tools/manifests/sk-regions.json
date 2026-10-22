@@ -1,0 +1,70 @@
+{
+  "id": "sk-regions",
+  "title": "Slovakia — Regions",
+  "subtitle": "8 regions",
+  "category": "subnational",
+  "country": "SK",
+  "group": "Regions",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "SK",
+  "simplify": "10%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "SlovakRegions",
+  "ignoredWords": [
+    "region",
+    "kraj"
+  ],
+  "overrides": {
+    "SK-BC": {
+      "name": "Banská Bystrica Region",
+      "aliases": [
+        "Banská Bystrica"
+      ]
+    },
+    "SK-BL": {
+      "name": "Bratislava Region",
+      "aliases": [
+        "Bratislava"
+      ]
+    },
+    "SK-KI": {
+      "name": "Košice Region",
+      "aliases": [
+        "Košice"
+      ]
+    },
+    "SK-NI": {
+      "name": "Nitra Region",
+      "aliases": [
+        "Nitra"
+      ]
+    },
+    "SK-PV": {
+      "name": "Prešov Region",
+      "aliases": [
+        "Prešov"
+      ]
+    },
+    "SK-TC": {
+      "name": "Trenčín Region",
+      "aliases": [
+        "Trenčín"
+      ]
+    },
+    "SK-TA": {
+      "name": "Trnava Region",
+      "aliases": [
+        "Trnava"
+      ]
+    },
+    "SK-ZI": {
+      "name": "Žilina Region",
+      "aliases": [
+        "Žilina"
+      ]
+    }
+  }
+}

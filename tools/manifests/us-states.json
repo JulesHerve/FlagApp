@@ -21,7 +21,8 @@
       100
     ]
   },
-  "flags": "wikidata",
+  "folder": "USStates",
+  "flags": "subdivision",
   "ignoredWords": [
     "state"
   ],

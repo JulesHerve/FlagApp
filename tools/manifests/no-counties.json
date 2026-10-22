@@ -1,0 +1,98 @@
+{
+  "id": "no-counties",
+  "title": "Norway — Counties",
+  "subtitle": "15 counties (2024)",
+  "category": "subnational",
+  "country": "NO",
+  "group": "Counties",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "NO",
+  "simplify": "10%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "NorwegianCounties",
+  "ignoredWords": [
+    "county",
+    "fylke"
+  ],
+  "exclude": [
+    "NO-21",
+    "NO-X01~"
+  ],
+  "codeMap": {
+    "NO-01": "NO-31",
+    "NO-02": "NO-32",
+    "NO-06": "NO-33",
+    "NO-04": "NO-34",
+    "NO-05": "NO-34",
+    "NO-07": "NO-39",
+    "NO-08": "NO-40",
+    "NO-09": "NO-42",
+    "NO-10": "NO-42",
+    "NO-12": "NO-46",
+    "NO-14": "NO-46",
+    "NO-16": "NO-50",
+    "NO-17": "NO-50",
+    "NO-19": "NO-55",
+    "NO-20": "NO-56"
+  },
+  "overrides": {
+    "NO-03": {
+      "name": "Oslo"
+    },
+    "NO-11": {
+      "name": "Rogaland"
+    },
+    "NO-15": {
+      "name": "Møre og Romsdal"
+    },
+    "NO-18": {
+      "name": "Nordland"
+    },
+    "NO-31": {
+      "name": "Østfold"
+    },
+    "NO-32": {
+      "name": "Akershus"
+    },
+    "NO-33": {
+      "name": "Buskerud"
+    },
+    "NO-34": {
+      "name": "Innlandet"
+    },
+    "NO-39": {
+      "name": "Vestfold"
+    },
+    "NO-40": {
+      "name": "Telemark"
+    },
+    "NO-42": {
+      "name": "Agder"
+    },
+    "NO-46": {
+      "name": "Vestland"
+    },
+    "NO-50": {
+      "name": "Trøndelag"
+    },
+    "NO-55": {
+      "name": "Troms"
+    },
+    "NO-56": {
+      "name": "Finnmark"
+    }
+  },
+  "camera": {
+    "center": [
+      65.0,
+      15.0
+    ],
+    "span": [
+      17,
+      30
+    ]
+  }
+}

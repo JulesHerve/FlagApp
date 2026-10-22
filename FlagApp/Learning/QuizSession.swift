@@ -63,7 +63,8 @@ final class QuizSession {
     ) {
         self.pack = pack
         self.config = config
-        self.pool = regions
+        // Regions without a flag can't be asked about.
+        self.pool = regions.filter(\.flag.exists)
         self.states = states
         self.onReview = onReview
         self.startedAt = now
@@ -194,7 +195,9 @@ final class QuizSession {
     }
 
     private func makeQuestion(for region: Region, isRetry: Bool) -> Question {
-        let options = config.mode.usesOptions ? QuestionPicker.options(for: region, in: pack.regions) : []
+        let options = config.mode.usesOptions
+            ? QuestionPicker.options(for: region, in: pack.regions.filter(\.flag.exists))
+            : []
         return Question(answer: region, options: options, isRetry: isRetry)
     }
 }

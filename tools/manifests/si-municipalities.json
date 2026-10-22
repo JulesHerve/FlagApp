@@ -1,0 +1,21 @@
+{
+  "id": "si-municipalities",
+  "title": "Slovenia — Municipalities",
+  "subtitle": "Municipalities of Slovenia",
+  "category": "subnational",
+  "country": "SI",
+  "group": "Municipalities",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "SI",
+  "simplify": "20%",
+  "minIslandKm2": 0,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "SlovenianMunicipalities",
+  "ignoredWords": [
+    "municipality",
+    "obcina"
+  ],
+  "matchNames": true
+}

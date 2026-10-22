@@ -1,0 +1,28 @@
+{
+  "id": "se-counties",
+  "title": "Sweden — Counties",
+  "subtitle": "21 counties",
+  "category": "subnational",
+  "country": "SE",
+  "group": "Counties",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "SE",
+  "simplify": "10%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "SwedishCounties",
+  "ignoredWords": [
+    "county",
+    "lan"
+  ],
+  "overrides": {
+    "SE-T": {
+      "name": "Örebro",
+      "aliases": [
+        "Orebro"
+      ]
+    }
+  }
+}

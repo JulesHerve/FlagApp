@@ -1,0 +1,82 @@
+{
+  "id": "lt-counties",
+  "title": "Lithuania — Counties",
+  "subtitle": "10 counties",
+  "category": "subnational",
+  "country": "LT",
+  "group": "Counties",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "LT",
+  "simplify": "10%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "LithuanianCounties",
+  "ignoredWords": [
+    "county",
+    "apskritis"
+  ],
+  "overrides": {
+    "LT-AL": {
+      "name": "Alytus County",
+      "aliases": [
+        "Alytus"
+      ]
+    },
+    "LT-KU": {
+      "name": "Kaunas County",
+      "aliases": [
+        "Kaunas"
+      ]
+    },
+    "LT-KL": {
+      "name": "Klaipėda County",
+      "aliases": [
+        "Klaipėda"
+      ]
+    },
+    "LT-MR": {
+      "name": "Marijampolė County",
+      "aliases": [
+        "Marijampolė"
+      ]
+    },
+    "LT-PN": {
+      "name": "Panevėžys County",
+      "aliases": [
+        "Panevėžys"
+      ]
+    },
+    "LT-SA": {
+      "name": "Šiauliai County",
+      "aliases": [
+        "Šiauliai"
+      ]
+    },
+    "LT-TA": {
+      "name": "Tauragė County",
+      "aliases": [
+        "Tauragė"
+      ]
+    },
+    "LT-TE": {
+      "name": "Telšiai County",
+      "aliases": [
+        "Telšiai"
+      ]
+    },
+    "LT-UT": {
+      "name": "Utena County",
+      "aliases": [
+        "Utena"
+      ]
+    },
+    "LT-VL": {
+      "name": "Vilnius County",
+      "aliases": [
+        "Vilnius"
+      ]
+    }
+  }
+}

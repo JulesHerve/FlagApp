@@ -10,14 +10,60 @@ Built with SwiftUI, MapKit and SwiftData (iOS 17+). Sign-in uses Firebase Authen
 
 **Map packs** (built from open data by the pipeline in `tools/`):
 
-| Pack | Regions | Flags |
+| Pack | Regions | Flag folder |
 | --- | --- | --- |
-| Countries of the World | 195 (UN members + observers) | bundled |
-| Territories & Special Regions | 42 (BOTs, crown dependencies, SARs, …) | bundled |
-| Partially Recognised & De Facto States | 5 | bundled + Wikidata |
-| Japan — Prefectures | 47 | Wikidata → Commons |
-| United States — States | 51 | Wikidata → Commons |
-| Canada — Provinces & Territories | 13 | Wikidata → Commons |
+| Countries of the World | 195 (UN members + observers) | `Countries` |
+| Territories & Special Regions | 42 (BOTs, crown dependencies, SARs, …) | `Territories` |
+| Partially Recognised & De Facto States | 5 | `PartiallyRecognised` |
+| Japan — Prefectures | 47 | `JapanesePrefectures` |
+| United States — States | 51 | `USStates` |
+| Canada — Provinces & Territories | 13 | `CanadianProvinces` |
+
+**Europe: states, regions, provinces and so on, one pack per country** (35 packs):
+
+| Pack | Regions | Flag folder |
+| --- | --- | --- |
+| Albania — Counties | 12 | `AlbanianCounties` |
+| Andorra — Parishes | 7 | `AndorranParishes` |
+| Austria — States | 9 | `AustrianStates` |
+| Belarus — Regions | 7 | `BelarusianRegions` |
+| Belgium — Provinces | 11 | `BelgianProvinces` |
+| Croatia — Counties | 21 | `CroatianCounties` |
+| Czechia — Regions | 14 | `CzechRegions` |
+| Denmark — Regions | 5 | `DanishRegions` |
+| Estonia — Counties | 15 | `EstonianCounties` |
+| Finland — Regions | 18 | `FinnishRegions` |
+| France — Regions | 18 | `FrenchRegions` |
+| Germany — States | 16 | `GermanStates` |
+| Hungary — Counties | 20 | `HungarianCounties` |
+| Ireland — Provinces | 4 | `IrishProvinces` |
+| Italy — Regions | 20 | `ItalianRegions` |
+| Liechtenstein — Municipalities | 11 | `LiechtensteinMunicipalities` |
+| Lithuania — Counties | 10 | `LithuanianCounties` |
+| Malta — Local Councils | 68 | `MalteseLocalCouncils` |
+| Moldova — Districts | 36 | `MoldovanDistricts` |
+| Montenegro — Municipalities | 21 | `MontenegrinMunicipalities` |
+| Netherlands — Provinces | 15 | `DutchProvinces` |
+| North Macedonia — Municipalities | 80 | `NorthMacedonianMunicipalities` |
+| Norway — Counties | 15 | `NorwegianCounties` |
+| Poland — Voivodeships | 16 | `PolishVoivodeships` |
+| Portugal — Districts | 20 | `PortugueseDistricts` |
+| Romania — Counties | 42 | `RomanianCounties` |
+| Russia — Federal Subjects | 83 | `RussianFederalSubjects` |
+| San Marino — Castelli | 9 | `SanMarineseCastelli` |
+| Slovakia — Regions | 8 | `SlovakRegions` |
+| Slovenia — Municipalities | 192 | `SlovenianMunicipalities` |
+| Spain — Autonomous Communities | 19 | `SpanishAutonomousCommunities` |
+| Sweden — Counties | 21 | `SwedishCounties` |
+| Switzerland — Cantons | 26 | `SwissCantons` |
+| Ukraine — Oblasts | 27 | `UkrainianOblasts` |
+| United Kingdom — Countries | 4 | `UKCountries` |
+
+Not built yet, listed as *Coming soon*: Bosnia and Herzegovina, Bulgaria, Cyprus, Greece,
+Iceland (no flag source for their divisions), Latvia and Luxembourg (Natural Earth's
+boundaries predate their reforms), Serbia (districts have no flags), and UK counties.
+Monaco and Vatican City have no subdivisions. Transcontinental countries (Turkey, the
+Caucasus, Kazakhstan) are left for an Asia section.
 
 Everything else in the taxonomy (historical, organisations, heads of state, bonus …) is
 listed in the catalogue as *Coming soon* so the structure is there to fill in.
@@ -89,7 +135,7 @@ Packs are generated from open data, not hand-drawn:
 cd tools
 npm install                 # mapshaper (geometry) + sharp (SVG → PNG)
 python3 build_packs.py      # all packs, or e.g. `python3 build_packs.py jp-prefectures`
-npm run flags               # render bundled flags listed in flags_needed.txt
+npm run flags               # download + render the flags in flags_needed.txt (removes unused ones)
 python3 build_packs.py      # re-run so the gap report sees the new flags
 ```
 
@@ -131,23 +177,35 @@ Create `tools/manifests/<id>.json` and add `{ "id": "<id>" }` to the right secti
 | Field | Meaning |
 | --- | --- |
 | `source` | Natural Earth layer (`ne_50m_admin_0_countries`, `ne_10m_admin_1_states_provinces`, …) |
+| `folder` | Folder for this pack's flag images, e.g. `GermanStates` |
 | `regions` / `country_filter` | Explicit ISO codes (or Wikidata IDs), or every admin-1 region of a country |
+| `codeMap`, `groupBy` + `groupMap` | Rename outdated Natural Earth codes, or merge finer units into the level you want (e.g. Italian provinces → regions) |
+| `absorbTypes`, `reassign`, `extraCodes`, `exclude` | Fix-ups for Natural Earth quirks (see `select_admin1` in `build_packs.py`) |
+| `matchNames` | Match flags by name when codes have changed |
 | `simplify`, `minIslandKm2`, `precision` | Geometry size vs. detail |
 | `markerKm2` | Regions smaller than this also get a tappable marker |
-| `flags` | `bundled` (PNG in the app) or `wikidata` (resolved at runtime and cached) |
+| `flags` | `bundled` (country flags), `subdivision` (subdivision flags, Wikidata as fallback) or `wikidata` |
 | `famous` / `obscure` | Difficulty tags (default: medium) |
 | `overrides` | Per-region `name`, `aliases`, `note`, `flag`, `difficulty`, `id` |
 | `extras` | Regions with no polygon at this scale, given as a `point` |
 | `ignoredWords` | Words the typing mode ignores, e.g. "Prefecture" |
 
-**Flags.** Countries and territories are bundled from
-[hampusborgos/country-flags](https://github.com/hampusborgos/country-flags) (public domain,
-real aspect ratios). Bundled flag files are named after the place in PascalCase, from the
-region's display name (`AntiguaAndBarbuda.png`, `CoteDIvoire.png`); the pipeline reports
-an error if two different flags would get the same name. `flags_needed.txt` maps each
-source code to its file name. Subnational flags use each region's Wikidata ID: the app looks up the
-current *flag image* (P41), downloads a PNG thumbnail from Wikimedia Commons, and caches
-both on disk. Licences on Commons vary, so check them before shipping a paid pack.
+**Flags** are bundled as PNGs in one folder per pack, named after the place in
+PascalCase: `Flags/Countries/AntiguaAndBarbuda.png`, `Flags/GermanStates/Bavaria.png`,
+`Flags/JapanesePrefectures/Tokyo.png`. The pipeline reports an error if two different flags
+would get the same name, and `flags_needed.txt` maps each source URL to its file.
+
+- Countries and territories: [hampusborgos/country-flags](https://github.com/hampusborgos/country-flags)
+  (public domain, real aspect ratios).
+- Subdivisions: [amckenna41/iso3166-flags](https://github.com/amckenna41/iso3166-flags),
+  matched by ISO 3166-2 code.
+- Anything missing from both falls back to Wikidata: the app looks up the region's
+  current *flag image* (P41), downloads it from Wikimedia Commons and caches it. That's
+  currently 7 Norwegian counties (created in the 2024 reform) plus Somaliland and
+  Northern Cyprus.
+
+Both collections come from Wikimedia Commons, where licences vary by file, so check them
+before shipping a paid pack.
 
 ## Project layout
 
@@ -169,11 +227,11 @@ project.yml     XcodeGen project definition
 
 - **Sync per account**: store favourites and review progress in Firestore under the
   signed-in user's ID, so they follow the user across devices (currently on-device only).
-- **More packs**: German states, Swiss cantons, Australian states, Brazilian and Indian
-  states are each one manifest away. Historical and organisation packs need a source
+- **More packs**: Australian, Brazilian and Indian states are each one manifest away
+  (amckenna41/iso3166-flags covers them). Historical and organisation packs need a source
   other than Natural Earth for boundaries (or no map, using quiz modes only).
-- **Offline subnational flags**: add a pipeline step that downloads the Commons flags
-  for a pack and bundles them, instead of fetching on first view.
+- **Remaining runtime flags**: bundle the 9 flags that still come from Wikidata once a
+  source for them is reachable from the pipeline.
 - **Sign in with Apple token revocation** on account deletion (App Store guideline 5.1.1(v)).
 - **Monetisation**: StoreKit 2 one-off unlock or per-pack purchases for niche packs.
 - **Polish**: localisation, iPad layout, widgets/streak reminders, more accessibility
@@ -183,6 +241,7 @@ project.yml     XcodeGen project definition
 
 - Boundaries: [Natural Earth](https://www.naturalearthdata.com), public domain.
 - Country/territory flags: hampusborgos/country-flags (public domain, from Wikimedia Commons).
-- Subnational flags: Wikimedia Commons via Wikidata (licences vary per file).
+- Subdivision flags: amckenna41/iso3166-flags (MIT-licensed collection of Wikimedia Commons
+  files; licences vary per file), plus a few from Wikimedia Commons via Wikidata.
 - Disputed territories follow Natural Earth's de facto boundaries; showing a territory or
   flag is not an endorsement of any claim.

@@ -1,0 +1,35 @@
+{
+  "id": "by-regions",
+  "title": "Belarus — Regions",
+  "subtitle": "6 regions and Minsk",
+  "category": "subnational",
+  "country": "BY",
+  "group": "Regions",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "BY",
+  "simplify": "10%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "BelarusianRegions",
+  "ignoredWords": [
+    "region",
+    "oblast",
+    "voblast"
+  ],
+  "overrides": {
+    "BY-MI": {
+      "name": "Minsk Region",
+      "aliases": [
+        "Minsk Oblast"
+      ]
+    },
+    "BY-HM": {
+      "name": "Minsk",
+      "aliases": [
+        "City of Minsk"
+      ]
+    }
+  }
+}

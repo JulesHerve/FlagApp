@@ -1,0 +1,88 @@
+{
+  "id": "ch-cantons",
+  "title": "Switzerland — Cantons",
+  "subtitle": "26 cantons",
+  "category": "subnational",
+  "country": "CH",
+  "group": "Cantons",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "CH",
+  "simplify": "10%",
+  "minIslandKm2": 0,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "SwissCantons",
+  "ignoredWords": [
+    "canton",
+    "kanton"
+  ],
+  "famous": [
+    "CH-ZH",
+    "CH-GE",
+    "CH-BE"
+  ],
+  "overrides": {
+    "CH-GE": {
+      "name": "Geneva",
+      "aliases": [
+        "Genève",
+        "Genf"
+      ]
+    },
+    "CH-ZH": {
+      "name": "Zurich",
+      "aliases": [
+        "Zürich"
+      ]
+    },
+    "CH-BE": {
+      "name": "Bern",
+      "aliases": [
+        "Berne"
+      ]
+    },
+    "CH-LU": {
+      "name": "Lucerne",
+      "aliases": [
+        "Luzern"
+      ]
+    },
+    "CH-GR": {
+      "name": "Graubünden",
+      "aliases": [
+        "Grisons"
+      ]
+    },
+    "CH-TI": {
+      "name": "Ticino",
+      "aliases": [
+        "Tessin"
+      ]
+    },
+    "CH-VD": {
+      "name": "Vaud",
+      "aliases": [
+        "Waadt"
+      ]
+    },
+    "CH-VS": {
+      "name": "Valais",
+      "aliases": [
+        "Wallis"
+      ]
+    },
+    "CH-FR": {
+      "name": "Fribourg",
+      "aliases": [
+        "Freiburg"
+      ]
+    },
+    "CH-NE": {
+      "name": "Neuchâtel",
+      "aliases": [
+        "Neuenburg"
+      ]
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "dk-regions",
+  "title": "Denmark — Regions",
+  "subtitle": "5 regions",
+  "category": "subnational",
+  "country": "DK",
+  "group": "Regions",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "DK",
+  "simplify": "10%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "DanishRegions",
+  "ignoredWords": [
+    "region"
+  ],
+  "overrides": {
+    "DK-84": {
+      "name": "Capital Region",
+      "aliases": [
+        "Hovedstaden",
+        "Region Hovedstaden"
+      ]
+    },
+    "DK-85": {
+      "name": "Zealand",
+      "aliases": [
+        "Sjælland",
+        "Region Sjælland"
+      ]
+    },
+    "DK-83": {
+      "name": "Southern Denmark",
+      "aliases": [
+        "Syddanmark"
+      ]
+    },
+    "DK-82": {
+      "name": "Central Denmark",
+      "aliases": [
+        "Midtjylland"
+      ]
+    },
+    "DK-81": {
+      "name": "North Denmark",
+      "aliases": [
+        "Nordjylland"
+      ]
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "id": "cz-regions",
+  "title": "Czechia — Regions",
+  "subtitle": "13 regions and Prague",
+  "category": "subnational",
+  "country": "CZ",
+  "group": "Regions",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "CZ",
+  "simplify": "10%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "CzechRegions",
+  "ignoredWords": [
+    "region",
+    "kraj"
+  ],
+  "codeMap": {
+    "CZ-PR": "CZ-10",
+    "CZ-ST": "CZ-20",
+    "CZ-JC": "CZ-31",
+    "CZ-PL": "CZ-32",
+    "CZ-KA": "CZ-41",
+    "CZ-US": "CZ-42",
+    "CZ-LI": "CZ-51",
+    "CZ-KR": "CZ-52",
+    "CZ-PA": "CZ-53",
+    "CZ-VY": "CZ-63",
+    "CZ-JM": "CZ-64",
+    "CZ-OL": "CZ-71",
+    "CZ-ZL": "CZ-72",
+    "CZ-MO": "CZ-80"
+  },
+  "famous": [
+    "CZ-10"
+  ]
+}

@@ -20,6 +20,7 @@ import re
 import subprocess
 import sys
 import unicodedata
+import urllib.error
 import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -31,10 +32,14 @@ OUT_FLAGS = os.path.join(ROOT, "FlagApp", "Resources", "Flags")
 MAPSHAPER = os.path.join(HERE, "node_modules", ".bin", "mapshaper")
 
 NE_BASE = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson"
+COUNTRY_FLAGS_BASE = "https://raw.githubusercontent.com/hampusborgos/country-flags/main/svg"
+SUBDIVISION_FLAGS_BASE = "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags"
 
 ATTRIBUTION_NE = "Boundaries: Natural Earth (public domain)"
 ATTRIBUTION_FLAGS_BUNDLED = "Flags: hampusborgos/country-flags, from Wikimedia Commons (public domain)"
 ATTRIBUTION_FLAGS_COMMONS = "Flags: Wikimedia Commons via Wikidata (licences vary per file)"
+ATTRIBUTION_FLAGS_SUBDIVISION = ("Flags: amckenna41/iso3166-flags, from Wikimedia Commons (licences vary per file); "
+                                 "any missing ones via Wikidata")
 
 
 # ---------------------------------------------------------------------------
@@ -213,12 +218,10 @@ def unique_aliases(name, candidates):
 def asset_name(name):
     """File name for a bundled flag: the place's full name in PascalCase, ASCII only,
     e.g. "Antigua and Barbuda" -> "AntiguaAndBarbuda", "Côte d'Ivoire" -> "CoteDIvoire"."""
-    words = re.split(r"[^A-Za-z0-9]+", ascii_fold(name))
+    # Drop apostrophes inside words (transliterated soft signs, "Arkhangel'sk").
+    name = re.sub(r"(?<=[a-z])['’](?=[a-z])", "", ascii_fold(name))
+    words = re.split(r"[^A-Za-z0-9]+", name)
     return "".join(w[0].upper() + w[1:] for w in words if w)
-
-
-# Bundled flag asset name -> source code in hampusborgos/country-flags.
-BUNDLED_FLAGS = {}
 
 
 def default_names(props, admin0):
@@ -249,12 +252,14 @@ def difficulty_for(rid, props, admin0, manifest):
 # Build
 
 
-def simplify(features, manifest, workdir):
+def simplify(features, manifest, workdir, dissolve=False):
     src = os.path.join(workdir, manifest["id"] + ".in.geojson")
     dst = os.path.join(workdir, manifest["id"] + ".out.geojson")
     with open(src, "w", encoding="utf-8") as f:
         json.dump({"type": "FeatureCollection", "features": features}, f)
     cmd = [MAPSHAPER, "-i", src]
+    if dissolve:
+        cmd += ["-dissolve", "_rid"]
     if manifest.get("minIslandKm2"):
         cmd += ["-filter-islands", f"min-area={manifest['minIslandKm2']}km2"]
     cmd += ["-simplify", manifest.get("simplify", "10%"), "keep-shapes",
@@ -265,59 +270,198 @@ def simplify(features, manifest, workdir):
     return {feat["properties"]["_rid"]: feat.get("geometry") for feat in out}
 
 
-def build_pack(manifest, report, notes):
-    admin0 = is_admin0(manifest["source"])
-    source = load_source(manifest["source"])
-    precision = manifest.get("precision", 3)
+def levenshtein(a, b):
+    previous = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        current = [i]
+        for j, cb in enumerate(b, 1):
+            current.append(min(previous[j] + 1, current[j - 1] + 1, previous[j - 1] + (ca != cb)))
+        previous = current
+    return previous[-1]
 
-    if "regions" in manifest:
-        keys = manifest["regions"]
-    else:
-        keys = sorted(p["properties"]["iso_3166_2"] for p in source
-                      if p["properties"].get("iso_a2") == manifest["country_filter"])
 
+_subdivision_flags = {}
+
+
+def subdivision_flags(country):
+    """{ISO 3166-2 code: (name, file URL)} for one country, parsed from the per-country
+    README table in amckenna41/iso3166-flags (cached in .cache/iso3166-flags)."""
+    if country in _subdivision_flags:
+        return _subdivision_flags[country]
+    path = os.path.join(CACHE, "iso3166-flags", country + ".md")
+    if not os.path.exists(path):
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        try:
+            urllib.request.urlretrieve(f"{SUBDIVISION_FLAGS_BASE}/{country}/README.md", path)
+        except urllib.error.HTTPError:
+            open(path, "w").close()
+    rows = {}
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            m = re.match(r"\|\s*([A-Z]{2}-[A-Z0-9]+)\s*\|\s*([^|]+?)\s*\|.*\[[^\]]+\]\((https://[^)]+)\)", line)
+            if m:
+                rows[m.group(1)] = (m.group(2), m.group(3))
+    _subdivision_flags[country] = rows
+    return rows
+
+
+def name_key(s):
+    return re.sub(r"[^a-z]", "", ascii_fold(s).lower())
+
+
+def match_flag_by_name(names, rows, taken):
+    """Finds a flag whose subdivision name is (nearly) one of `names`, for sources whose
+    codes are out of date. Allows about one typo per five letters."""
+    best = None
+    for code, (flag_name, _) in rows.items():
+        if code in taken:
+            continue
+        b = name_key(flag_name)
+        for name in names:
+            d = levenshtein(name_key(name), b)
+            if d <= max(1, len(b) // 5) and (best is None or d < best[0]):
+                best = (d, code)
+    return best[1] if best else None
+
+
+def point_in_outlines(lon, lat, polygons):
+    """Like point_in_polygons but ignoring holes, so an enclave's point counts as inside
+    the region surrounding it."""
+    return any(point_in_polygons(lon, lat, [[poly[0]]]) for poly in polygons if poly)
+
+
+def select_admin0(manifest, source, report):
+    """[(region key, [features])] for packs that list ISO codes / Wikidata IDs explicitly."""
     by_key = {}
     for feat in source:
         props = feat["properties"]
-        if not admin0 and props.get("iso_a2") != manifest.get("country_filter"):
-            continue
-        if admin0 and props.get("TYPE") == "Dependency" and props.get("ISO_A2_EH") == "AU":
+        if props.get("TYPE") == "Dependency" and props.get("ISO_A2_EH") == "AU":
             continue  # Australian Indian Ocean / Ashmore share the AU code
-        for k in feature_key_candidates(props, admin0):
+        for k in feature_key_candidates(props, True):
             if k and k not in by_key:
                 by_key[k] = feat
-
     selected = []
-    for key in keys:
-        feat = by_key.get(key)
-        if feat is None:
+    for key in manifest["regions"]:
+        if key in by_key:
+            selected.append((key, [by_key[key]]))
+        else:
             report.append(f"[{manifest['id']}] no boundary feature for {key}")
-            continue
-        props = dict(feat["properties"])
-        props["_rid"] = key
-        selected.append({"type": "Feature", "properties": props, "geometry": feat["geometry"]})
+    return selected
 
+
+def select_admin1(manifest, source, report):
+    """[(region key, [features])] for a country's subdivisions.
+
+    Natural Earth sometimes uses a finer level than the one we want, or outdated codes:
+      codeMap      NE code -> region key (renames, or merges when several map to one key)
+      groupBy      NE field to merge by (e.g. "region_cod" for Italian provinces -> regions);
+      groupMap     maps that field's values to region keys ("." becomes "-" by default)
+      absorbTypes  NE types merged into the region that surrounds them (e.g. urban counties)
+      reassign     [{"from", "to", "near": [lat, lon]}] fixes a feature with a duplicated code
+      includeTypes keep only these NE types; extraCodes / exclude add or drop NE codes
+    """
+    country = manifest["country_filter"]
+    extra = set(manifest.get("extraCodes", []))
+    exclude = set(manifest.get("exclude", []))
+    include_types = manifest.get("includeTypes")
+    absorb_types = set(manifest.get("absorbTypes", []))
+    code_map = manifest.get("codeMap", {})
+    group_by = manifest.get("groupBy")
+    group_map = manifest.get("groupMap", {})
+
+    # Natural Earth occasionally gives two features the same code; "reassign" picks the one
+    # whose label is nearest a given point and gives it the right code.
+    reassigned = {}
+    for rule in manifest.get("reassign", []):
+        candidates = [f for f in source if f["properties"].get("iso_3166_2") == rule["from"]]
+        lat, lon = rule["near"]
+        best = min(candidates, key=lambda f: (f["properties"]["latitude"] - lat) ** 2
+                   + (f["properties"]["longitude"] - lon) ** 2)
+        reassigned[id(best)] = rule["to"]
+
+    kept, absorbed = [], []
+    for feat in source:
+        p = feat["properties"]
+        code = reassigned.get(id(feat), p.get("iso_3166_2"))
+        if (p.get("iso_a2") != country and code not in extra) or code in exclude or not p.get("name"):
+            continue
+        if p.get("type_en") in absorb_types:
+            absorbed.append(feat)
+            continue
+        if include_types and p.get("type_en") not in include_types:
+            continue
+        if code in code_map:
+            key = code_map[code]
+        elif group_by:
+            value = (p.get(group_by) or "").strip()
+            key = group_map.get(value, value.replace(".", "-"))
+        else:
+            key = code
+        kept.append((key, feat))
+
+    for feat in absorbed:
+        p = feat["properties"]
+        lon, lat = p["longitude"], p["latitude"]
+        host = next((key for key, f in kept if point_in_outlines(lon, lat, polygons_of(f["geometry"]))), None)
+        if host is None and kept:
+            # Cut out of the surrounding region rather than a hole in it: take the nearest.
+            def distance(item):
+                return min((x - lon) ** 2 + (y - lat) ** 2
+                           for poly in polygons_of(item[1]["geometry"]) for x, y in poly[0])
+            host = min(kept, key=distance)[0]
+        kept.append((host, feat))
+
+    members = {}
+    for key, feat in kept:
+        members.setdefault(key, []).append(feat)
+    return sorted(members.items())
+
+
+def build_pack(manifest, report, notes, flag_sources):
+    admin0 = is_admin0(manifest["source"])
+    source = load_source(manifest["source"])
+    precision = manifest.get("precision", 3)
+    folder = manifest["folder"]
+    flag_mode = manifest["flags"]
+    flag_rows = subdivision_flags(manifest.get("country_filter", "")) if flag_mode == "subdivision" else {}
+    used_flag_codes = set()
+
+    selected = select_admin0(manifest, source, report) if admin0 else select_admin1(manifest, source, report)
+
+    features = []
+    for key, feats in selected:
+        for feat in feats:
+            features.append({"type": "Feature", "properties": {"_rid": key}, "geometry": feat["geometry"]})
     workdir = os.path.join(CACHE, "work")
     os.makedirs(workdir, exist_ok=True)
-    simplified = simplify(selected, manifest, workdir)
+    simplified = simplify(features, manifest, workdir, dissolve=any(len(f) > 1 for _, f in selected))
 
     overrides = manifest.get("overrides", {})
-    marker_km2 = manifest.get("markerKm2", 0)
+    total_area = sum(area_km2(polygons_of(f["geometry"])) for _, feats in selected for f in feats)
+    marker_km2 = manifest.get("markerKm2", "auto")
+    if marker_km2 == "auto":
+        marker_km2 = total_area * 0.003
     regions = []
 
-    def make_region(key, props, original_geometry):
+    def make_region(key, feats):
         o = overrides.get(key, {})
         rid = o.get("id", key)
+        # Merged regions don't inherit a single NE feature's names, label or Wikidata ID.
+        props = feats[0]["properties"] if len(feats) == 1 else None
         if props:
             name, candidates = default_names(props, admin0)
+        elif key in flag_rows:
+            name, candidates = flag_rows[key][0], []
         else:
             name, candidates = key, []
         name = o.get("name", name)
+        if key in flag_rows and not admin0:
+            candidates.append(flag_rows[key][0])
         aliases = unique_aliases(name, o.get("aliases", []) + candidates)
 
-        geometry = simplified.get(key)
-        polygons = polygons_of(geometry)
-        full_area = area_km2(polygons_of(original_geometry)) if original_geometry else 0.0
+        polygons = polygons_of(simplified.get(key))
+        original = [poly for f in feats for poly in polygons_of(f["geometry"])]
+        full_area = area_km2(original)
 
         if props:
             ne_label = ([props.get("LABEL_Y"), props.get("LABEL_X")] if admin0
@@ -329,22 +473,36 @@ def build_pack(manifest, report, notes):
         if polygons and not (label and point_in_polygons(label[1], label[0], polygons)):
             report.append(f"[{manifest['id']}] label point for {rid} is outside its shape")
 
+        qid = (props.get("WIKIDATAID") if admin0 else props.get("wikidataid")) if props else None
+        url = None
         if "flag" in o:
             flag = o["flag"]
-        elif manifest["flags"] == "bundled":
-            flag = {"asset": asset_name(name)}
-            source_code = o.get("flagCode", key).lower()
-            if BUNDLED_FLAGS.get(flag["asset"], source_code) != source_code:
+        elif flag_mode == "bundled":
+            url = f"{COUNTRY_FLAGS_BASE}/{o.get('flagCode', key).lower()}.svg"
+        elif flag_mode == "subdivision":
+            code = o.get("flagCode", key)
+            if code not in flag_rows and manifest.get("matchNames"):
+                code = match_flag_by_name([name] + candidates, flag_rows, used_flag_codes) or code
+            if code in flag_rows:
+                used_flag_codes.add(code)
+                url = flag_rows[code][1]
+            elif qid:
+                notes.append(f"[{manifest['id']}] {rid}: no bundled flag, falls back to Wikidata {qid}")
+        if url:
+            flag = {"asset": f"{folder}/{asset_name(name)}"}
+            if flag_sources.get(flag["asset"], url) != url:
                 report.append(f"[{manifest['id']}] flag name {flag['asset']} is used for two different flags")
-            BUNDLED_FLAGS[flag["asset"]] = source_code
-        else:
-            qid = props.get("wikidataid") or props.get("WIKIDATAID") if props else None
+            flag_sources[flag["asset"]] = url
+            if not os.path.exists(os.path.join(OUT_FLAGS, flag["asset"] + ".png")):
+                report.append(f"[{manifest['id']}] bundled flag missing: {flag['asset']}.png (run `npm run flags`)")
+        elif "flag" not in o:
             flag = {"wikidata": qid} if qid else None
         if flag is None:
-            report.append(f"[{manifest['id']}] no flag source for {rid}")
+            if key in manifest.get("allowMissingFlags", []):
+                notes.append(f"[{manifest['id']}] {rid} ({name}) has no flag; left out of quizzes")
+            else:
+                report.append(f"[{manifest['id']}] no flag source for {rid} ({name})")
             flag = {}
-        if "asset" in flag and not os.path.exists(os.path.join(OUT_FLAGS, flag["asset"] + ".png")):
-            report.append(f"[{manifest['id']}] bundled flag missing: {flag['asset']}.png (run `npm run flags`)")
 
         region = {
             "id": rid,
@@ -359,7 +517,6 @@ def build_pack(manifest, report, notes):
         local_field = manifest.get("localNameField")
         if local_field and props and props.get(local_field):
             region["localName"] = props[local_field]
-        qid = (props.get("WIKIDATAID") if admin0 else props.get("wikidataid")) if props else None
         if qid:
             region["wikidata"] = qid
         if o.get("note"):
@@ -370,17 +527,20 @@ def build_pack(manifest, report, notes):
             notes.append(f"[{manifest['id']}] {rid} is marker-only (no polygon at this scale)")
         return region
 
-    for feat in selected:
-        key = feat["properties"]["_rid"]
-        regions.append(make_region(key, feat["properties"], feat["geometry"]))
+    for key, feats in selected:
+        regions.append(make_region(key, feats))
 
     for extra in manifest.get("extras", []):
         key = extra["id"]
         overrides.setdefault(key, {}).update(extra)
-        regions.append(make_region(key, None, None))
+        regions.append(make_region(key, []))
 
     regions.sort(key=lambda r: ascii_fold(r["name"]).lower())
 
+    flag_attribution = {
+        "bundled": ATTRIBUTION_FLAGS_BUNDLED,
+        "subdivision": ATTRIBUTION_FLAGS_SUBDIVISION,
+    }.get(flag_mode, ATTRIBUTION_FLAGS_COMMONS)
     pack = {
         "id": manifest["id"],
         "version": manifest.get("version", 1),
@@ -392,8 +552,7 @@ def build_pack(manifest, report, notes):
         "camera": manifest.get("camera") or camera_for(regions),
         "ignoredWords": manifest.get("ignoredWords", []),
         "disputedNote": manifest.get("disputedNote"),
-        "attribution": [ATTRIBUTION_NE,
-                        ATTRIBUTION_FLAGS_BUNDLED if manifest["flags"] == "bundled" else ATTRIBUTION_FLAGS_COMMONS],
+        "attribution": [ATTRIBUTION_NE, flag_attribution],
         "regions": regions,
     }
     return {k: v for k, v in pack.items() if v is not None}
@@ -468,6 +627,11 @@ def main(argv):
     report = []
     notes = []
     built = {}
+    # Bundled flag path ("Folder/Name") -> source URL, for rasterize_flags.mjs. Each pack's
+    # share is saved alongside the cache so packs skipped this run keep their flags.
+    flag_sources = {}
+    sources_dir = os.path.join(CACHE, "flag-sources")
+    os.makedirs(sources_dir, exist_ok=True)
 
     for filename in sorted(os.listdir(MANIFESTS)):
         if not filename.endswith(".json"):
@@ -475,13 +639,26 @@ def main(argv):
         with open(os.path.join(MANIFESTS, filename), encoding="utf-8") as f:
             manifest = json.load(f)
         pack_path = os.path.join(OUT_PACKS, manifest["id"] + ".json")
+        sources_path = os.path.join(sources_dir, manifest["id"] + ".json")
         if wanted and manifest["id"] not in wanted:
             if os.path.exists(pack_path):
                 with open(pack_path, encoding="utf-8") as f:
                     built[manifest["id"]] = json.load(f)
+                if os.path.exists(sources_path):
+                    with open(sources_path, encoding="utf-8") as f:
+                        flag_sources.update(json.load(f))
+                else:
+                    report.append(f"[{manifest['id']}] rebuild this pack to record its flag sources")
             continue
         print(f"building {manifest['id']}")
-        pack = build_pack(manifest, report, notes)
+        pack_sources = {}
+        pack = build_pack(manifest, report, notes, pack_sources)
+        for path, url in pack_sources.items():
+            if flag_sources.get(path, url) != url:
+                report.append(f"[{manifest['id']}] flag name {path} is used for two different flags")
+        flag_sources.update(pack_sources)
+        with open(sources_path, "w", encoding="utf-8") as f:
+            json.dump(pack_sources, f, indent=1)
         with open(pack_path, "w", encoding="utf-8") as f:
             json.dump(pack, f, ensure_ascii=False, separators=(",", ":"))
         built[manifest["id"]] = pack
@@ -493,16 +670,11 @@ def main(argv):
     with open(os.path.join(OUT_PACKS, "catalog.json"), "w", encoding="utf-8") as f:
         json.dump(build_catalog(built), f, ensure_ascii=False, indent=1)
 
-    # Packs skipped this run still reference bundled flags; their region IDs are the codes.
-    for pack in built.values():
-        for r in pack["regions"]:
-            if "asset" in r["flag"]:
-                BUNDLED_FLAGS.setdefault(r["flag"]["asset"], r["id"].lower())
     with open(os.path.join(HERE, "flags_needed.txt"), "w", encoding="utf-8") as f:
-        f.write("".join(f"{code}\t{name}\n" for name, code in sorted(BUNDLED_FLAGS.items())))
+        f.write("".join(f"{url}\t{path}\n" for path, url in sorted(flag_sources.items())))
 
     if notes:
-        print(f"\n{len(notes)} regions are marker-only (too small for a polygon); see --verbose")
+        print(f"\n{len(notes)} notes (marker-only regions, Wikidata flag fallbacks); see --verbose")
         if "--verbose" in sys.argv:
             for line in notes:
                 print("  - " + line)

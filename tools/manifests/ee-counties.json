@@ -1,0 +1,33 @@
+{
+  "id": "ee-counties",
+  "title": "Estonia — Counties",
+  "subtitle": "15 counties",
+  "category": "subnational",
+  "country": "EE",
+  "group": "Counties",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "EE",
+  "simplify": "10%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "EstonianCounties",
+  "ignoredWords": [
+    "county",
+    "maakond"
+  ],
+  "codeMap": {
+    "EE-44": "EE-45",
+    "EE-49": "EE-50",
+    "EE-51": "EE-52",
+    "EE-57": "EE-56",
+    "EE-59": "EE-60",
+    "EE-65": "EE-64",
+    "EE-67": "EE-68",
+    "EE-70": "EE-71",
+    "EE-78": "EE-79",
+    "EE-82": "EE-81",
+    "EE-86": "EE-87"
+  }
+}

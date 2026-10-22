@@ -73,7 +73,8 @@ struct Region: Codable, Identifiable, Hashable {
 
 /// Where a region's flag image comes from.
 enum FlagSource: Codable, Hashable {
-    /// A PNG bundled in `Resources/Flags`, named after the place, e.g. "AntiguaAndBarbuda".
+    /// A PNG bundled in `Resources/Flags`, as "<Folder>/<PlaceName>",
+    /// e.g. "Countries/AntiguaAndBarbuda" or "GermanStates/Bavaria".
     case asset(String)
     /// A file on Wikimedia Commons, e.g. "Flag of Tokyo Metropolis.svg".
     case commons(String)
@@ -104,6 +105,13 @@ enum FlagSource: Codable, Hashable {
         case .wikidata(let value): try container.encode(value, forKey: .wikidata)
         case .none: break
         }
+    }
+
+    /// False for `.none`. (Comparing with `== .none` is easy to get wrong: Swift may read it
+    /// as `Optional.none`.)
+    var exists: Bool {
+        if case .none = self { return false }
+        return true
     }
 
     var cacheKey: String {

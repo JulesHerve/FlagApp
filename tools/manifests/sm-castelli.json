@@ -1,0 +1,19 @@
+{
+  "id": "sm-castelli",
+  "title": "San Marino — Castelli",
+  "subtitle": "9 castelli (municipalities)",
+  "category": "subnational",
+  "country": "SM",
+  "group": "Castelli",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "SM",
+  "simplify": "50%",
+  "minIslandKm2": 0,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "SanMarineseCastelli",
+  "ignoredWords": [
+    "castello"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "id": "gb-countries",
+  "title": "United Kingdom — Countries",
+  "subtitle": "England, Scotland, Wales and Northern Ireland",
+  "category": "subnational",
+  "country": "GB",
+  "group": "Countries",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "GB",
+  "simplify": "10%",
+  "minIslandKm2": 30,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "UKCountries",
+  "groupBy": "geonunit",
+  "groupMap": {
+    "England": "GB-ENG",
+    "Scotland": "GB-SCT",
+    "Wales": "GB-WLS",
+    "Northern Ireland": "GB-NIR"
+  },
+  "overrides": {
+    "GB-ENG": {
+      "name": "England"
+    },
+    "GB-SCT": {
+      "name": "Scotland"
+    },
+    "GB-WLS": {
+      "name": "Wales"
+    },
+    "GB-NIR": {
+      "name": "Northern Ireland",
+      "note": "Northern Ireland has had no official flag of its own since 1972; the former Ulster Banner is shown."
+    }
+  },
+  "famous": [
+    "GB-ENG",
+    "GB-SCT",
+    "GB-WLS",
+    "GB-NIR"
+  ]
+}

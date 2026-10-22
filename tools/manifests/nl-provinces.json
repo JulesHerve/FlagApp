@@ -1,0 +1,65 @@
+{
+  "id": "nl-provinces",
+  "title": "Netherlands — Provinces",
+  "subtitle": "12 provinces and the Caribbean Netherlands",
+  "category": "subnational",
+  "country": "NL",
+  "group": "Provinces",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "NL",
+  "simplify": "10%",
+  "minIslandKm2": 2,
+  "precision": 3,
+  "markerKm2": "auto",
+  "camera": {
+    "center": [
+      52.2,
+      5.3
+    ],
+    "span": [
+      3.6,
+      4.6
+    ]
+  },
+  "flags": "subdivision",
+  "folder": "DutchProvinces",
+  "ignoredWords": [
+    "province"
+  ],
+  "famous": [
+    "NL-NH",
+    "NL-ZH"
+  ],
+  "overrides": {
+    "NL-NH": {
+      "name": "North Holland",
+      "aliases": [
+        "Noord-Holland"
+      ]
+    },
+    "NL-ZH": {
+      "name": "South Holland",
+      "aliases": [
+        "Zuid-Holland"
+      ]
+    },
+    "NL-NB": {
+      "name": "North Brabant",
+      "aliases": [
+        "Noord-Brabant"
+      ]
+    },
+    "NL-FR": {
+      "name": "Friesland",
+      "aliases": [
+        "Fryslân"
+      ]
+    },
+    "NL-ZE": {
+      "name": "Zeeland",
+      "aliases": [
+        "Zealand"
+      ]
+    }
+  }
+}

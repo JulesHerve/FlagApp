@@ -1,0 +1,19 @@
+{
+  "id": "fi-regions",
+  "title": "Finland — Regions",
+  "subtitle": "18 regions of mainland Finland",
+  "category": "subnational",
+  "country": "FI",
+  "group": "Regions",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "FI",
+  "simplify": "10%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "FinnishRegions",
+  "ignoredWords": [
+    "region"
+  ]
+}

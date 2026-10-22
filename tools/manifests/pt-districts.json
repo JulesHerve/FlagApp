@@ -1,0 +1,35 @@
+{
+  "id": "pt-districts",
+  "title": "Portugal — Districts",
+  "subtitle": "18 districts and 2 autonomous regions",
+  "category": "subnational",
+  "country": "PT",
+  "group": "Districts",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "PT",
+  "simplify": "10%",
+  "minIslandKm2": 5,
+  "precision": 3,
+  "markerKm2": "auto",
+  "camera": {
+    "center": [
+      38.0,
+      -17.0
+    ],
+    "span": [
+      12,
+      26
+    ]
+  },
+  "flags": "subdivision",
+  "folder": "PortugueseDistricts",
+  "ignoredWords": [
+    "district"
+  ],
+  "famous": [
+    "PT-11",
+    "PT-13",
+    "PT-20",
+    "PT-30"
+  ]
+}

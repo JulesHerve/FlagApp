@@ -1,0 +1,27 @@
+{
+  "id": "me-municipalities",
+  "title": "Montenegro — Municipalities",
+  "subtitle": "Municipalities of Montenegro",
+  "category": "subnational",
+  "country": "ME",
+  "group": "Municipalities",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "ME",
+  "simplify": "10%",
+  "minIslandKm2": 0,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "MontenegrinMunicipalities",
+  "ignoredWords": [
+    "municipality"
+  ],
+  "overrides": {
+    "ME-12": {
+      "name": "Nikšić",
+      "aliases": [
+        "Niksic"
+      ]
+    }
+  }
+}

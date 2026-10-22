@@ -147,14 +147,18 @@ final class BundledFlagCache: @unchecked Sendable {
     static let shared = BundledFlagCache()
     private let cache = NSCache<NSString, UIImage>()
 
+    /// `.asset("Countries/Japan")` loads `Flags/Countries/Japan.png` from the app bundle.
     func image(for source: FlagSource) -> UIImage? {
-        guard case .asset(let name) = source else { return nil }
-        if let image = cache.object(forKey: name as NSString) { return image }
-        guard let url = Bundle.main.url(forResource: name, withExtension: "png", subdirectory: "Flags"),
+        guard case .asset(let path) = source else { return nil }
+        if let image = cache.object(forKey: path as NSString) { return image }
+        var components = path.split(separator: "/").map(String.init)
+        guard let name = components.popLast(),
+              let url = Bundle.main.url(forResource: name, withExtension: "png",
+                                        subdirectory: (["Flags"] + components).joined(separator: "/")),
               let image = UIImage(contentsOfFile: url.path) else {
             return nil
         }
-        cache.setObject(image, forKey: name as NSString)
+        cache.setObject(image, forKey: path as NSString)
         return image
     }
 }

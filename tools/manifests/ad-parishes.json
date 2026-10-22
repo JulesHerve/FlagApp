@@ -1,0 +1,19 @@
+{
+  "id": "ad-parishes",
+  "title": "Andorra — Parishes",
+  "subtitle": "7 parishes",
+  "category": "subnational",
+  "country": "AD",
+  "group": "Parishes",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "AD",
+  "simplify": "40%",
+  "minIslandKm2": 0,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "AndorranParishes",
+  "ignoredWords": [
+    "parish"
+  ]
+}

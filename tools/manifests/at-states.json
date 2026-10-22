@@ -1,0 +1,62 @@
+{
+  "id": "at-states",
+  "title": "Austria — States",
+  "subtitle": "9 states",
+  "category": "subnational",
+  "country": "AT",
+  "group": "States",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "AT",
+  "simplify": "10%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "AustrianStates",
+  "ignoredWords": [
+    "state"
+  ],
+  "famous": [
+    "AT-9",
+    "AT-7",
+    "AT-5"
+  ],
+  "overrides": {
+    "AT-9": {
+      "name": "Vienna",
+      "aliases": [
+        "Wien"
+      ]
+    },
+    "AT-7": {
+      "name": "Tyrol",
+      "aliases": [
+        "Tirol"
+      ]
+    },
+    "AT-3": {
+      "name": "Lower Austria",
+      "aliases": [
+        "Niederösterreich"
+      ]
+    },
+    "AT-4": {
+      "name": "Upper Austria",
+      "aliases": [
+        "Oberösterreich"
+      ]
+    },
+    "AT-6": {
+      "name": "Styria",
+      "aliases": [
+        "Steiermark"
+      ]
+    },
+    "AT-2": {
+      "name": "Carinthia",
+      "aliases": [
+        "Kärnten"
+      ]
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "id": "de-states",
+  "title": "Germany — States",
+  "subtitle": "16 Länder",
+  "category": "subnational",
+  "country": "DE",
+  "group": "States",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "DE",
+  "simplify": "10%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "GermanStates",
+  "ignoredWords": [
+    "state",
+    "land",
+    "free"
+  ],
+  "famous": [
+    "DE-BY",
+    "DE-BE",
+    "DE-HH"
+  ],
+  "overrides": {
+    "DE-BY": {
+      "name": "Bavaria",
+      "aliases": [
+        "Bayern"
+      ]
+    },
+    "DE-NW": {
+      "name": "North Rhine-Westphalia",
+      "aliases": [
+        "Nordrhein-Westfalen",
+        "NRW"
+      ]
+    },
+    "DE-NI": {
+      "name": "Lower Saxony",
+      "aliases": [
+        "Niedersachsen"
+      ]
+    },
+    "DE-SN": {
+      "name": "Saxony",
+      "aliases": [
+        "Sachsen"
+      ]
+    },
+    "DE-ST": {
+      "name": "Saxony-Anhalt",
+      "aliases": [
+        "Sachsen-Anhalt"
+      ]
+    },
+    "DE-TH": {
+      "name": "Thuringia",
+      "aliases": [
+        "Thüringen"
+      ]
+    },
+    "DE-HE": {
+      "name": "Hesse",
+      "aliases": [
+        "Hessen"
+      ]
+    },
+    "DE-RP": {
+      "name": "Rhineland-Palatinate",
+      "aliases": [
+        "Rheinland-Pfalz"
+      ]
+    },
+    "DE-MV": {
+      "name": "Mecklenburg-Vorpommern",
+      "aliases": [
+        "Mecklenburg-Western Pomerania"
+      ]
+    }
+  }
+}

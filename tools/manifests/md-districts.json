@@ -1,0 +1,49 @@
+{
+  "id": "md-districts",
+  "title": "Moldova — Districts",
+  "subtitle": "Districts, municipalities and autonomous units",
+  "category": "subnational",
+  "country": "MD",
+  "group": "Districts",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "MD",
+  "simplify": "10%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "MoldovanDistricts",
+  "ignoredWords": [
+    "district",
+    "raion",
+    "municipality"
+  ],
+  "overrides": {
+    "MD-SN": {
+      "name": "Transnistria",
+      "aliases": [
+        "Stînga Nistrului",
+        "Left Bank of the Dniester",
+        "Pridnestrovie"
+      ],
+      "note": "Moldova's autonomous territorial unit of the Left Bank of the Dniester. Controlled by the unrecognised Pridnestrovian Moldavian Republic."
+    },
+    "MD-GA": {
+      "name": "Gagauzia",
+      "aliases": [
+        "Găgăuzia",
+        "Comrat"
+      ]
+    },
+    "MD-BD": {
+      "name": "Bender",
+      "aliases": [
+        "Tighina"
+      ]
+    }
+  },
+  "codeMap": {
+    "MD-CAM": "MD-SN",
+    "MD-GRI": "MD-SN"
+  }
+}

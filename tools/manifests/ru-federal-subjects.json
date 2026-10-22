@@ -1,0 +1,342 @@
+{
+  "id": "ru-federal-subjects",
+  "title": "Russia — Federal Subjects",
+  "subtitle": "Republics, krais, oblasts and more",
+  "category": "subnational",
+  "country": "RU",
+  "group": "Federal Subjects",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "RU",
+  "simplify": "5%",
+  "minIslandKm2": 100,
+  "precision": 3,
+  "markerKm2": "auto",
+  "camera": {
+    "center": [
+      60,
+      95
+    ],
+    "span": [
+      45,
+      170
+    ]
+  },
+  "flags": "subdivision",
+  "folder": "RussianFederalSubjects",
+  "exclude": [
+    "UA-43",
+    "UA-40",
+    "RU-X01~"
+  ],
+  "ignoredWords": [
+    "oblast",
+    "krai",
+    "kray",
+    "republic",
+    "autonomous",
+    "okrug",
+    "federal",
+    "city",
+    "of"
+  ],
+  "disputedNote": "Crimea and Sevastopol, annexed by Russia in 2014, are shown in the Ukraine pack, following their internationally recognised status.",
+  "codeMap": {
+    "RU-MOW": "RU-MOS",
+    "RU-MOS": "RU-MOW"
+  },
+  "overrides": {
+    "RU-AD": {
+      "name": "Adygea"
+    },
+    "RU-ALT": {
+      "name": "Altai Krai",
+      "aliases": [
+        "Altai Krai"
+      ]
+    },
+    "RU-AMU": {
+      "name": "Amur Oblast"
+    },
+    "RU-ARK": {
+      "name": "Arkhangelsk Oblast"
+    },
+    "RU-AST": {
+      "name": "Astrakhan Oblast"
+    },
+    "RU-BA": {
+      "name": "Bashkortostan"
+    },
+    "RU-BEL": {
+      "name": "Belgorod Oblast"
+    },
+    "RU-BRY": {
+      "name": "Bryansk Oblast"
+    },
+    "RU-BU": {
+      "name": "Buryatia"
+    },
+    "RU-CE": {
+      "name": "Chechnya"
+    },
+    "RU-CHE": {
+      "name": "Chelyabinsk Oblast"
+    },
+    "RU-ZAB": {
+      "name": "Zabaykalsky Krai",
+      "aliases": [
+        "Zabaykalsky",
+        "Transbaikal",
+        "Chita"
+      ]
+    },
+    "RU-CHU": {
+      "name": "Chukotka",
+      "aliases": [
+        "Chukotka Autonomous Okrug"
+      ]
+    },
+    "RU-CU": {
+      "name": "Chuvashia"
+    },
+    "RU-SPE": {
+      "name": "Saint Petersburg",
+      "aliases": [
+        "St Petersburg",
+        "St. Petersburg"
+      ]
+    },
+    "RU-DA": {
+      "name": "Dagestan"
+    },
+    "RU-AL": {
+      "name": "Altai Republic",
+      "aliases": [
+        "Altai"
+      ]
+    },
+    "RU-IN": {
+      "name": "Ingushetia"
+    },
+    "RU-IRK": {
+      "name": "Irkutsk Oblast"
+    },
+    "RU-IVA": {
+      "name": "Ivanovo Oblast"
+    },
+    "RU-KB": {
+      "name": "Kabardino-Balkaria"
+    },
+    "RU-KGD": {
+      "name": "Kaliningrad Oblast"
+    },
+    "RU-KL": {
+      "name": "Kalmykia"
+    },
+    "RU-KLU": {
+      "name": "Kaluga Oblast"
+    },
+    "RU-KAM": {
+      "name": "Kamchatka Krai"
+    },
+    "RU-KC": {
+      "name": "Karachay-Cherkessia"
+    },
+    "RU-KR": {
+      "name": "Karelia"
+    },
+    "RU-KEM": {
+      "name": "Kemerovo Oblast"
+    },
+    "RU-KHA": {
+      "name": "Khabarovsk Krai"
+    },
+    "RU-KK": {
+      "name": "Khakassia"
+    },
+    "RU-KHM": {
+      "name": "Khanty-Mansi Autonomous Okrug",
+      "aliases": [
+        "Khanty-Mansia",
+        "Yugra"
+      ]
+    },
+    "RU-KIR": {
+      "name": "Kirov Oblast"
+    },
+    "RU-KO": {
+      "name": "Komi Republic"
+    },
+    "RU-KOS": {
+      "name": "Kostroma Oblast"
+    },
+    "RU-KDA": {
+      "name": "Krasnodar Krai"
+    },
+    "RU-KYA": {
+      "name": "Krasnoyarsk Krai"
+    },
+    "RU-KGN": {
+      "name": "Kurgan Oblast"
+    },
+    "RU-KRS": {
+      "name": "Kursk Oblast"
+    },
+    "RU-LEN": {
+      "name": "Leningrad Oblast"
+    },
+    "RU-LIP": {
+      "name": "Lipetsk Oblast"
+    },
+    "RU-MAG": {
+      "name": "Magadan Oblast"
+    },
+    "RU-ME": {
+      "name": "Mari El"
+    },
+    "RU-MO": {
+      "name": "Mordovia"
+    },
+    "RU-MOW": {
+      "name": "Moscow"
+    },
+    "RU-MOS": {
+      "name": "Moscow Oblast"
+    },
+    "RU-MUR": {
+      "name": "Murmansk Oblast"
+    },
+    "RU-NEN": {
+      "name": "Nenets Autonomous Okrug"
+    },
+    "RU-NIZ": {
+      "name": "Nizhny Novgorod Oblast",
+      "aliases": [
+        "Nizhny Novgorod"
+      ]
+    },
+    "RU-SE": {
+      "name": "North Ossetia–Alania",
+      "aliases": [
+        "North Ossetia",
+        "Alania"
+      ]
+    },
+    "RU-NGR": {
+      "name": "Novgorod Oblast"
+    },
+    "RU-NVS": {
+      "name": "Novosibirsk Oblast"
+    },
+    "RU-OMS": {
+      "name": "Omsk Oblast"
+    },
+    "RU-ORL": {
+      "name": "Oryol Oblast"
+    },
+    "RU-ORE": {
+      "name": "Orenburg Oblast"
+    },
+    "RU-PNZ": {
+      "name": "Penza Oblast"
+    },
+    "RU-PER": {
+      "name": "Perm Krai"
+    },
+    "RU-PRI": {
+      "name": "Primorsky Krai"
+    },
+    "RU-PSK": {
+      "name": "Pskov Oblast"
+    },
+    "RU-ROS": {
+      "name": "Rostov Oblast"
+    },
+    "RU-RYA": {
+      "name": "Ryazan Oblast"
+    },
+    "RU-SA": {
+      "name": "Sakha (Yakutia)",
+      "aliases": [
+        "Yakutia",
+        "Sakha"
+      ]
+    },
+    "RU-SAK": {
+      "name": "Sakhalin Oblast"
+    },
+    "RU-SAM": {
+      "name": "Samara Oblast"
+    },
+    "RU-SAR": {
+      "name": "Saratov Oblast"
+    },
+    "RU-SMO": {
+      "name": "Smolensk Oblast"
+    },
+    "RU-STA": {
+      "name": "Stavropol Krai"
+    },
+    "RU-SVE": {
+      "name": "Sverdlovsk Oblast"
+    },
+    "RU-TAM": {
+      "name": "Tambov Oblast"
+    },
+    "RU-TA": {
+      "name": "Tatarstan"
+    },
+    "RU-TOM": {
+      "name": "Tomsk Oblast"
+    },
+    "RU-TUL": {
+      "name": "Tula Oblast"
+    },
+    "RU-TY": {
+      "name": "Tuva"
+    },
+    "RU-TVE": {
+      "name": "Tver Oblast"
+    },
+    "RU-TYU": {
+      "name": "Tyumen Oblast"
+    },
+    "RU-UD": {
+      "name": "Udmurtia"
+    },
+    "RU-ULY": {
+      "name": "Ulyanovsk Oblast"
+    },
+    "RU-VLA": {
+      "name": "Vladimir Oblast"
+    },
+    "RU-VGG": {
+      "name": "Volgograd Oblast"
+    },
+    "RU-VLG": {
+      "name": "Vologda Oblast"
+    },
+    "RU-VOR": {
+      "name": "Voronezh Oblast"
+    },
+    "RU-YAN": {
+      "name": "Yamalo-Nenets Autonomous Okrug"
+    },
+    "RU-YAR": {
+      "name": "Yaroslavl Oblast"
+    },
+    "RU-YEV": {
+      "name": "Jewish Autonomous Oblast",
+      "aliases": [
+        "Jewish Autonomous Region"
+      ]
+    }
+  },
+  "famous": [
+    "RU-MOW",
+    "RU-SPE",
+    "RU-TA",
+    "RU-CE",
+    "RU-KGD",
+    "RU-SA"
+  ]
+}

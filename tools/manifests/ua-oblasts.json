@@ -1,0 +1,201 @@
+{
+  "id": "ua-oblasts",
+  "title": "Ukraine — Oblasts",
+  "subtitle": "24 oblasts, Crimea, Kyiv and Sevastopol",
+  "category": "subnational",
+  "country": "UA",
+  "group": "Oblasts",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "UA",
+  "simplify": "10%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "UkrainianOblasts",
+  "extraCodes": [
+    "UA-43",
+    "UA-40"
+  ],
+  "ignoredWords": [
+    "oblast",
+    "region",
+    "city",
+    "autonomous",
+    "republic"
+  ],
+  "overrides": {
+    "UA-43": {
+      "name": "Crimea",
+      "aliases": [
+        "Autonomous Republic of Crimea"
+      ],
+      "note": "Occupied by Russia since 2014; internationally recognised as part of Ukraine."
+    },
+    "UA-40": {
+      "name": "Sevastopol",
+      "note": "Occupied by Russia since 2014; internationally recognised as part of Ukraine."
+    },
+    "UA-30": {
+      "name": "Kyiv",
+      "aliases": [
+        "Kiev",
+        "Kyiv City"
+      ]
+    },
+    "UA-32": {
+      "name": "Kyiv Oblast",
+      "aliases": [
+        "Kiev",
+        "Kiev Oblast",
+        "Kyiv"
+      ]
+    },
+    "UA-51": {
+      "name": "Odesa Oblast",
+      "aliases": [
+        "Odesa",
+        "Odessa",
+        "Odessa Oblast"
+      ]
+    },
+    "UA-05": {
+      "name": "Vinnytsia Oblast",
+      "aliases": [
+        "Vinnytsia"
+      ]
+    },
+    "UA-07": {
+      "name": "Volyn Oblast",
+      "aliases": [
+        "Volyn"
+      ]
+    },
+    "UA-09": {
+      "name": "Luhansk Oblast",
+      "aliases": [
+        "Luhansk"
+      ]
+    },
+    "UA-12": {
+      "name": "Dnipropetrovsk Oblast",
+      "aliases": [
+        "Dnipro",
+        "Dnipro Oblast",
+        "Dnipropetrovsk"
+      ]
+    },
+    "UA-14": {
+      "name": "Donetsk Oblast",
+      "aliases": [
+        "Donetsk"
+      ]
+    },
+    "UA-18": {
+      "name": "Zhytomyr Oblast",
+      "aliases": [
+        "Zhytomyr"
+      ]
+    },
+    "UA-21": {
+      "name": "Zakarpattia Oblast",
+      "aliases": [
+        "Transcarpathia",
+        "Transcarpathia Oblast",
+        "Zakarpattia"
+      ]
+    },
+    "UA-23": {
+      "name": "Zaporizhzhia Oblast",
+      "aliases": [
+        "Zaporizhzhia"
+      ]
+    },
+    "UA-26": {
+      "name": "Ivano-Frankivsk Oblast",
+      "aliases": [
+        "Ivano-Frankivsk"
+      ]
+    },
+    "UA-35": {
+      "name": "Kirovohrad Oblast",
+      "aliases": [
+        "Kirovohrad",
+        "Kropyvnytskyi",
+        "Kropyvnytskyi Oblast"
+      ]
+    },
+    "UA-46": {
+      "name": "Lviv Oblast",
+      "aliases": [
+        "Lviv"
+      ]
+    },
+    "UA-48": {
+      "name": "Mykolaiv Oblast",
+      "aliases": [
+        "Mykolaiv"
+      ]
+    },
+    "UA-53": {
+      "name": "Poltava Oblast",
+      "aliases": [
+        "Poltava"
+      ]
+    },
+    "UA-56": {
+      "name": "Rivne Oblast",
+      "aliases": [
+        "Rivne"
+      ]
+    },
+    "UA-59": {
+      "name": "Sumy Oblast",
+      "aliases": [
+        "Sumy"
+      ]
+    },
+    "UA-61": {
+      "name": "Ternopil Oblast",
+      "aliases": [
+        "Ternopil"
+      ]
+    },
+    "UA-63": {
+      "name": "Kharkiv Oblast",
+      "aliases": [
+        "Kharkiv"
+      ]
+    },
+    "UA-65": {
+      "name": "Kherson Oblast",
+      "aliases": [
+        "Kherson"
+      ]
+    },
+    "UA-68": {
+      "name": "Khmelnytskyi Oblast",
+      "aliases": [
+        "Khmelnytskyi"
+      ]
+    },
+    "UA-71": {
+      "name": "Cherkasy Oblast",
+      "aliases": [
+        "Cherkasy"
+      ]
+    },
+    "UA-74": {
+      "name": "Chernihiv Oblast",
+      "aliases": [
+        "Chernihiv"
+      ]
+    },
+    "UA-77": {
+      "name": "Chernivtsi Oblast",
+      "aliases": [
+        "Chernivtsi"
+      ]
+    }
+  }
+}

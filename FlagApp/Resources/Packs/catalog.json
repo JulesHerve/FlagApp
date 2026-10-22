@@ -48,8 +48,402 @@
    ]
   },
   {
+   "id": "europe",
+   "title": "Subnational — Europe",
+   "symbol": "map.circle.fill",
+   "packs": [
+    {
+     "id": "al-counties",
+     "title": "Albania — Counties",
+     "subtitle": "12 counties",
+     "country": "AL",
+     "regionCount": 12,
+     "available": true,
+     "countryFlag": "Countries/Albania"
+    },
+    {
+     "id": "ad-parishes",
+     "title": "Andorra — Parishes",
+     "subtitle": "7 parishes",
+     "country": "AD",
+     "regionCount": 7,
+     "available": true,
+     "countryFlag": "Countries/Andorra"
+    },
+    {
+     "id": "at-states",
+     "title": "Austria — States",
+     "subtitle": "9 states",
+     "country": "AT",
+     "regionCount": 9,
+     "available": true,
+     "countryFlag": "Countries/Austria"
+    },
+    {
+     "id": "by-regions",
+     "title": "Belarus — Regions",
+     "subtitle": "6 regions and Minsk",
+     "country": "BY",
+     "regionCount": 7,
+     "available": true,
+     "countryFlag": "Countries/Belarus"
+    },
+    {
+     "id": "be-provinces",
+     "title": "Belgium — Provinces",
+     "subtitle": "10 provinces and the Brussels-Capital Region",
+     "country": "BE",
+     "regionCount": 11,
+     "available": true,
+     "countryFlag": "Countries/Belgium"
+    },
+    {
+     "id": "hr-counties",
+     "title": "Croatia — Counties",
+     "subtitle": "20 counties and the City of Zagreb",
+     "country": "HR",
+     "regionCount": 21,
+     "available": true,
+     "countryFlag": "Countries/Croatia"
+    },
+    {
+     "id": "cz-regions",
+     "title": "Czechia — Regions",
+     "subtitle": "13 regions and Prague",
+     "country": "CZ",
+     "regionCount": 14,
+     "available": true,
+     "countryFlag": "Countries/Czechia"
+    },
+    {
+     "id": "dk-regions",
+     "title": "Denmark — Regions",
+     "subtitle": "5 regions",
+     "country": "DK",
+     "regionCount": 5,
+     "available": true,
+     "countryFlag": "Countries/Denmark"
+    },
+    {
+     "id": "ee-counties",
+     "title": "Estonia — Counties",
+     "subtitle": "15 counties",
+     "country": "EE",
+     "regionCount": 15,
+     "available": true,
+     "countryFlag": "Countries/Estonia"
+    },
+    {
+     "id": "fi-regions",
+     "title": "Finland — Regions",
+     "subtitle": "18 regions of mainland Finland",
+     "country": "FI",
+     "regionCount": 18,
+     "available": true,
+     "countryFlag": "Countries/Finland"
+    },
+    {
+     "id": "fr-regions",
+     "title": "France — Regions",
+     "subtitle": "13 metropolitan and 5 overseas regions",
+     "country": "FR",
+     "regionCount": 18,
+     "available": true,
+     "countryFlag": "Countries/France"
+    },
+    {
+     "id": "de-states",
+     "title": "Germany — States",
+     "subtitle": "16 Länder",
+     "country": "DE",
+     "regionCount": 16,
+     "available": true,
+     "countryFlag": "Countries/Germany"
+    },
+    {
+     "id": "hu-counties",
+     "title": "Hungary — Counties",
+     "subtitle": "19 counties and Budapest",
+     "country": "HU",
+     "regionCount": 20,
+     "available": true,
+     "countryFlag": "Countries/Hungary"
+    },
+    {
+     "id": "ie-provinces",
+     "title": "Ireland — Provinces",
+     "subtitle": "The 4 provinces",
+     "country": "IE",
+     "regionCount": 4,
+     "available": true,
+     "countryFlag": "Countries/Ireland"
+    },
+    {
+     "id": "it-regions",
+     "title": "Italy — Regions",
+     "subtitle": "20 regions",
+     "country": "IT",
+     "regionCount": 20,
+     "available": true,
+     "countryFlag": "Countries/Italy"
+    },
+    {
+     "id": "li-municipalities",
+     "title": "Liechtenstein — Municipalities",
+     "subtitle": "11 municipalities",
+     "country": "LI",
+     "regionCount": 11,
+     "available": true,
+     "countryFlag": "Countries/Liechtenstein"
+    },
+    {
+     "id": "lt-counties",
+     "title": "Lithuania — Counties",
+     "subtitle": "10 counties",
+     "country": "LT",
+     "regionCount": 10,
+     "available": true,
+     "countryFlag": "Countries/Lithuania"
+    },
+    {
+     "id": "mt-local-councils",
+     "title": "Malta — Local Councils",
+     "subtitle": "68 local councils",
+     "country": "MT",
+     "regionCount": 68,
+     "available": true,
+     "countryFlag": "Countries/Malta"
+    },
+    {
+     "id": "md-districts",
+     "title": "Moldova — Districts",
+     "subtitle": "Districts, municipalities and autonomous units",
+     "country": "MD",
+     "regionCount": 36,
+     "available": true,
+     "countryFlag": "Countries/Moldova"
+    },
+    {
+     "id": "me-municipalities",
+     "title": "Montenegro — Municipalities",
+     "subtitle": "Municipalities of Montenegro",
+     "country": "ME",
+     "regionCount": 21,
+     "available": true,
+     "countryFlag": "Countries/Montenegro"
+    },
+    {
+     "id": "nl-provinces",
+     "title": "Netherlands — Provinces",
+     "subtitle": "12 provinces and the Caribbean Netherlands",
+     "country": "NL",
+     "regionCount": 15,
+     "available": true,
+     "countryFlag": "Countries/Netherlands"
+    },
+    {
+     "id": "mk-municipalities",
+     "title": "North Macedonia — Municipalities",
+     "subtitle": "Municipalities of North Macedonia",
+     "country": "MK",
+     "regionCount": 80,
+     "available": true,
+     "countryFlag": "Countries/NorthMacedonia"
+    },
+    {
+     "id": "no-counties",
+     "title": "Norway — Counties",
+     "subtitle": "15 counties (2024)",
+     "country": "NO",
+     "regionCount": 15,
+     "available": true,
+     "countryFlag": "Countries/Norway"
+    },
+    {
+     "id": "pl-voivodeships",
+     "title": "Poland — Voivodeships",
+     "subtitle": "16 voivodeships",
+     "country": "PL",
+     "regionCount": 16,
+     "available": true,
+     "countryFlag": "Countries/Poland"
+    },
+    {
+     "id": "pt-districts",
+     "title": "Portugal — Districts",
+     "subtitle": "18 districts and 2 autonomous regions",
+     "country": "PT",
+     "regionCount": 20,
+     "available": true,
+     "countryFlag": "Countries/Portugal"
+    },
+    {
+     "id": "ro-counties",
+     "title": "Romania — Counties",
+     "subtitle": "41 counties and Bucharest",
+     "country": "RO",
+     "regionCount": 42,
+     "available": true,
+     "countryFlag": "Countries/Romania"
+    },
+    {
+     "id": "ru-federal-subjects",
+     "title": "Russia — Federal Subjects",
+     "subtitle": "Republics, krais, oblasts and more",
+     "country": "RU",
+     "regionCount": 83,
+     "available": true,
+     "countryFlag": "Countries/Russia"
+    },
+    {
+     "id": "sm-castelli",
+     "title": "San Marino — Castelli",
+     "subtitle": "9 castelli (municipalities)",
+     "country": "SM",
+     "regionCount": 9,
+     "available": true,
+     "countryFlag": "Countries/SanMarino"
+    },
+    {
+     "id": "sk-regions",
+     "title": "Slovakia — Regions",
+     "subtitle": "8 regions",
+     "country": "SK",
+     "regionCount": 8,
+     "available": true,
+     "countryFlag": "Countries/Slovakia"
+    },
+    {
+     "id": "si-municipalities",
+     "title": "Slovenia — Municipalities",
+     "subtitle": "Municipalities of Slovenia",
+     "country": "SI",
+     "regionCount": 192,
+     "available": true,
+     "countryFlag": "Countries/Slovenia"
+    },
+    {
+     "id": "es-autonomous-communities",
+     "title": "Spain — Autonomous Communities",
+     "subtitle": "17 communities and 2 autonomous cities",
+     "country": "ES",
+     "regionCount": 19,
+     "available": true,
+     "countryFlag": "Countries/Spain"
+    },
+    {
+     "id": "se-counties",
+     "title": "Sweden — Counties",
+     "subtitle": "21 counties",
+     "country": "SE",
+     "regionCount": 21,
+     "available": true,
+     "countryFlag": "Countries/Sweden"
+    },
+    {
+     "id": "ch-cantons",
+     "title": "Switzerland — Cantons",
+     "subtitle": "26 cantons",
+     "country": "CH",
+     "regionCount": 26,
+     "available": true,
+     "countryFlag": "Countries/Switzerland"
+    },
+    {
+     "id": "ua-oblasts",
+     "title": "Ukraine — Oblasts",
+     "subtitle": "24 oblasts, Crimea, Kyiv and Sevastopol",
+     "country": "UA",
+     "regionCount": 27,
+     "available": true,
+     "countryFlag": "Countries/Ukraine"
+    },
+    {
+     "id": "gb-countries",
+     "title": "United Kingdom — Countries",
+     "subtitle": "England, Scotland, Wales and Northern Ireland",
+     "country": "GB",
+     "regionCount": 4,
+     "available": true,
+     "countryFlag": "Countries/UnitedKingdom"
+    },
+    {
+     "id": "ba-cantons",
+     "title": "Bosnia and Herzegovina — Entities & Cantons",
+     "subtitle": "Flags or boundaries not available yet",
+     "country": "BA",
+     "available": false,
+     "countryFlag": "Countries/BosniaAndHerzegovina"
+    },
+    {
+     "id": "bg-provinces",
+     "title": "Bulgaria — Provinces",
+     "subtitle": "Flags or boundaries not available yet",
+     "country": "BG",
+     "available": false,
+     "countryFlag": "Countries/Bulgaria"
+    },
+    {
+     "id": "cy-districts",
+     "title": "Cyprus — Districts",
+     "subtitle": "Flags or boundaries not available yet",
+     "country": "CY",
+     "available": false,
+     "countryFlag": "Countries/Cyprus"
+    },
+    {
+     "id": "gr-regions",
+     "title": "Greece — Regions",
+     "subtitle": "Flags or boundaries not available yet",
+     "country": "GR",
+     "available": false,
+     "countryFlag": "Countries/Greece"
+    },
+    {
+     "id": "is-regions",
+     "title": "Iceland — Regions",
+     "subtitle": "Flags or boundaries not available yet",
+     "country": "IS",
+     "available": false,
+     "countryFlag": "Countries/Iceland"
+    },
+    {
+     "id": "lv-municipalities",
+     "title": "Latvia — Municipalities",
+     "subtitle": "Flags or boundaries not available yet",
+     "country": "LV",
+     "available": false,
+     "countryFlag": "Countries/Latvia"
+    },
+    {
+     "id": "lu-cantons",
+     "title": "Luxembourg — Cantons",
+     "subtitle": "Flags or boundaries not available yet",
+     "country": "LU",
+     "available": false,
+     "countryFlag": "Countries/Luxembourg"
+    },
+    {
+     "id": "rs-districts",
+     "title": "Serbia — Districts",
+     "subtitle": "Flags or boundaries not available yet",
+     "country": "RS",
+     "available": false,
+     "countryFlag": "Countries/Serbia"
+    },
+    {
+     "id": "gb-counties",
+     "title": "United Kingdom — Counties",
+     "subtitle": "Flags or boundaries not available yet",
+     "country": "GB",
+     "available": false,
+     "countryFlag": "Countries/UnitedKingdom"
+    }
+   ]
+  },
+  {
    "id": "subnational",
-   "title": "Subnational",
+   "title": "Subnational — Rest of the World",
    "symbol": "map.fill",
    "packs": [
     {
@@ -59,7 +453,7 @@
      "country": "JP",
      "regionCount": 47,
      "available": true,
-     "countryFlag": "Japan"
+     "countryFlag": "Countries/Japan"
     },
     {
      "id": "us-states",
@@ -68,7 +462,7 @@
      "country": "US",
      "regionCount": 51,
      "available": true,
-     "countryFlag": "UnitedStates"
+     "countryFlag": "Countries/UnitedStates"
     },
     {
      "id": "ca-provinces",
@@ -77,23 +471,7 @@
      "country": "CA",
      "regionCount": 13,
      "available": true,
-     "countryFlag": "Canada"
-    },
-    {
-     "id": "de-states",
-     "title": "Germany — States",
-     "subtitle": "16 Länder",
-     "country": "DE",
-     "available": false,
-     "countryFlag": "Germany"
-    },
-    {
-     "id": "ch-cantons",
-     "title": "Switzerland — Cantons",
-     "subtitle": "26 cantons",
-     "country": "CH",
-     "available": false,
-     "countryFlag": "Switzerland"
+     "countryFlag": "Countries/Canada"
     },
     {
      "id": "au-states",
@@ -101,7 +479,7 @@
      "subtitle": "8 states and territories",
      "country": "AU",
      "available": false,
-     "countryFlag": "Australia"
+     "countryFlag": "Countries/Australia"
     },
     {
      "id": "br-states",
@@ -109,7 +487,7 @@
      "subtitle": "26 states and the Federal District",
      "country": "BR",
      "available": false,
-     "countryFlag": "Brazil"
+     "countryFlag": "Countries/Brazil"
     },
     {
      "id": "in-states",
@@ -117,15 +495,7 @@
      "subtitle": "28 states and 8 union territories",
      "country": "IN",
      "available": false,
-     "countryFlag": "India"
-    },
-    {
-     "id": "gb-counties",
-     "title": "UK — Counties",
-     "subtitle": "Historic and ceremonial counties",
-     "country": "GB",
-     "available": false,
-     "countryFlag": "UnitedKingdom"
+     "countryFlag": "Countries/India"
     },
     {
      "id": "us-cities",
@@ -133,7 +503,7 @@
      "subtitle": "Flags of major US cities",
      "country": "US",
      "available": false,
-     "countryFlag": "UnitedStates"
+     "countryFlag": "Countries/UnitedStates"
     }
    ]
   },
@@ -160,7 +530,7 @@
      "subtitle": "Feudal domain flags",
      "country": "JP",
      "available": false,
-     "countryFlag": "Japan"
+     "countryFlag": "Countries/Japan"
     },
     {
      "id": "hre-states",

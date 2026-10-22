@@ -1,0 +1,137 @@
+{
+  "id": "pl-voivodeships",
+  "title": "Poland — Voivodeships",
+  "subtitle": "16 voivodeships",
+  "category": "subnational",
+  "country": "PL",
+  "group": "Voivodeships",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "PL",
+  "simplify": "10%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "PolishVoivodeships",
+  "ignoredWords": [
+    "voivodeship",
+    "province",
+    "wojewodztwo"
+  ],
+  "codeMap": {
+    "PL-DS": "PL-02",
+    "PL-KP": "PL-04",
+    "PL-LU": "PL-06",
+    "PL-LB": "PL-08",
+    "PL-LD": "PL-10",
+    "PL-MA": "PL-12",
+    "PL-MZ": "PL-14",
+    "PL-OP": "PL-16",
+    "PL-PK": "PL-18",
+    "PL-PD": "PL-20",
+    "PL-PM": "PL-22",
+    "PL-SL": "PL-24",
+    "PL-SK": "PL-26",
+    "PL-WN": "PL-28",
+    "PL-WP": "PL-30",
+    "PL-ZP": "PL-32"
+  },
+  "overrides": {
+    "PL-02": {
+      "name": "Lower Silesian",
+      "aliases": [
+        "Dolnośląskie"
+      ]
+    },
+    "PL-04": {
+      "name": "Kuyavian-Pomeranian",
+      "aliases": [
+        "Kujawsko-Pomorskie"
+      ]
+    },
+    "PL-06": {
+      "name": "Lublin",
+      "aliases": [
+        "Lubelskie"
+      ]
+    },
+    "PL-08": {
+      "name": "Lubusz",
+      "aliases": [
+        "Lubuskie"
+      ]
+    },
+    "PL-10": {
+      "name": "Łódź",
+      "aliases": [
+        "Łódzkie"
+      ]
+    },
+    "PL-12": {
+      "name": "Lesser Poland",
+      "aliases": [
+        "Małopolskie"
+      ]
+    },
+    "PL-14": {
+      "name": "Masovian",
+      "aliases": [
+        "Mazowieckie"
+      ]
+    },
+    "PL-16": {
+      "name": "Opole",
+      "aliases": [
+        "Opolskie"
+      ]
+    },
+    "PL-18": {
+      "name": "Subcarpathian",
+      "aliases": [
+        "Podkarpackie"
+      ]
+    },
+    "PL-20": {
+      "name": "Podlaskie",
+      "aliases": [
+        "Podlachian"
+      ]
+    },
+    "PL-22": {
+      "name": "Pomeranian",
+      "aliases": [
+        "Pomorskie"
+      ]
+    },
+    "PL-24": {
+      "name": "Silesian",
+      "aliases": [
+        "Śląskie"
+      ]
+    },
+    "PL-26": {
+      "name": "Holy Cross",
+      "aliases": [
+        "Świętokrzyskie"
+      ]
+    },
+    "PL-28": {
+      "name": "Warmian-Masurian",
+      "aliases": [
+        "Warmińsko-Mazurskie"
+      ]
+    },
+    "PL-30": {
+      "name": "Greater Poland",
+      "aliases": [
+        "Wielkopolskie"
+      ]
+    },
+    "PL-32": {
+      "name": "West Pomeranian",
+      "aliases": [
+        "Zachodniopomorskie"
+      ]
+    }
+  }
+}

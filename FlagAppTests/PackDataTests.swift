@@ -18,7 +18,7 @@ final class PackDataTests: XCTestCase {
             XCTAssertEqual(Set(pack.regions.map(\.id)).count, pack.regions.count, "Duplicate region IDs in \(id)")
 
             for region in pack.regions {
-                XCTAssertNotEqual(region.flag, .none, "\(id)/\(region.id) has no flag")
+                XCTAssertTrue(region.flag.exists, "\(id)/\(region.id) has no flag")
                 XCTAssertNotNil(region.labelCoordinate, "\(id)/\(region.id) has no label point")
                 XCTAssertTrue(!region.polygons.isEmpty || region.showsMarker, "\(id)/\(region.id) can't be tapped")
                 if case .asset = region.flag {
@@ -26,6 +26,13 @@ final class PackDataTests: XCTestCase {
                 }
             }
         }
+    }
+
+    func testBundledFlagsLoadFromCategoryFolders() {
+        XCTAssertNotNil(FlagImageLoader.bundledImage(for: .asset("Countries/Japan")))
+        XCTAssertNotNil(FlagImageLoader.bundledImage(for: .asset("JapanesePrefectures/Tokyo")))
+        XCTAssertNotNil(FlagImageLoader.bundledImage(for: .asset("GermanStates/Bavaria")))
+        XCTAssertNil(FlagImageLoader.bundledImage(for: .asset("Japan")), "Flags live in folders, not the root")
     }
 
     func testHitTestingFindsRegionsAtTheirLabels() throws {

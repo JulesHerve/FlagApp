@@ -90,7 +90,7 @@ private struct CreditsView: View {
             }
             Section("Flags") {
                 Text("Country and territory flags from hampusborgos/country-flags, sourced from Wikimedia Commons and in the public domain.")
-                Text("Subnational flags are loaded from Wikimedia Commons via Wikidata. Licences vary by file; see each file's page on Commons.")
+                Text("Subdivision flags from amckenna41/iso3166-flags, collected from Wikimedia Commons; licences vary by file. A few flags are loaded from Wikimedia Commons via Wikidata.")
             }
             Section("Disputed territories") {
                 Text("Borders follow Natural Earth's de facto boundaries. Showing a territory or flag is not an endorsement of any claim.")

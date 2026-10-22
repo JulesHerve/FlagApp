@@ -1,0 +1,121 @@
+{
+  "id": "it-regions",
+  "title": "Italy — Regions",
+  "subtitle": "20 regions",
+  "category": "subnational",
+  "country": "IT",
+  "group": "Regions",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "IT",
+  "simplify": "10%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "ItalianRegions",
+  "ignoredWords": [
+    "region",
+    "regione"
+  ],
+  "groupBy": "region_cod",
+  "famous": [
+    "IT-82",
+    "IT-88",
+    "IT-62",
+    "IT-52",
+    "IT-34"
+  ],
+  "overrides": {
+    "IT-21": {
+      "name": "Piedmont",
+      "aliases": [
+        "Piemonte"
+      ]
+    },
+    "IT-23": {
+      "name": "Aosta Valley",
+      "aliases": [
+        "Valle d'Aosta"
+      ]
+    },
+    "IT-25": {
+      "name": "Lombardy",
+      "aliases": [
+        "Lombardia"
+      ]
+    },
+    "IT-32": {
+      "name": "Trentino-Alto Adige",
+      "aliases": [
+        "Trentino-South Tyrol",
+        "Trentino-Südtirol"
+      ]
+    },
+    "IT-34": {
+      "name": "Veneto"
+    },
+    "IT-36": {
+      "name": "Friuli-Venezia Giulia"
+    },
+    "IT-42": {
+      "name": "Liguria"
+    },
+    "IT-45": {
+      "name": "Emilia-Romagna"
+    },
+    "IT-52": {
+      "name": "Tuscany",
+      "aliases": [
+        "Toscana"
+      ]
+    },
+    "IT-55": {
+      "name": "Umbria"
+    },
+    "IT-57": {
+      "name": "Marche",
+      "aliases": [
+        "The Marches"
+      ]
+    },
+    "IT-62": {
+      "name": "Lazio",
+      "aliases": [
+        "Latium"
+      ]
+    },
+    "IT-65": {
+      "name": "Abruzzo"
+    },
+    "IT-67": {
+      "name": "Molise"
+    },
+    "IT-72": {
+      "name": "Campania"
+    },
+    "IT-75": {
+      "name": "Apulia",
+      "aliases": [
+        "Puglia"
+      ]
+    },
+    "IT-77": {
+      "name": "Basilicata"
+    },
+    "IT-78": {
+      "name": "Calabria"
+    },
+    "IT-82": {
+      "name": "Sicily",
+      "aliases": [
+        "Sicilia"
+      ]
+    },
+    "IT-88": {
+      "name": "Sardinia",
+      "aliases": [
+        "Sardegna"
+      ]
+    }
+  }
+}
