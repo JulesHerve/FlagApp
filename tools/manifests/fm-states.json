@@ -1,0 +1,26 @@
+{
+  "id": "fm-states",
+  "generated": true,
+  "title": "Federated States of Micronesia — States",
+  "subtitle": "4 states",
+  "category": "subnational",
+  "country": "FM",
+  "group": "States",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "FM",
+  "simplify": "8%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "FederatedStatesOfMicronesiaStates",
+  "matchNames": true,
+  "missingFlags": "allow",
+  "wikidataFallback": false,
+  "exclude": [],
+  "ignoredWords": [
+    "of",
+    "states",
+    "the"
+  ]
+}

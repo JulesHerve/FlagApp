@@ -1,0 +1,31 @@
+{
+  "id": "bo-departments",
+  "generated": true,
+  "title": "Bolivia — Departments",
+  "subtitle": "9 departments",
+  "category": "subnational",
+  "country": "BO",
+  "group": "Departments",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "BO",
+  "simplify": "8%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "BoliviaDepartments",
+  "matchNames": true,
+  "missingFlags": "allow",
+  "wikidataFallback": false,
+  "exclude": [],
+  "ignoredWords": [
+    "departments",
+    "of",
+    "the"
+  ],
+  "overrides": {
+    "BO-B": {
+      "name": "Beni"
+    }
+  }
+}

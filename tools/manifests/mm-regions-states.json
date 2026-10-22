@@ -1,0 +1,27 @@
+{
+  "id": "mm-regions-states",
+  "generated": true,
+  "title": "Myanmar — Regions & States",
+  "subtitle": "14 regions & states",
+  "category": "subnational",
+  "country": "MM",
+  "group": "Regions & States",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "MM",
+  "simplify": "8%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "MyanmarRegions",
+  "matchNames": true,
+  "missingFlags": "allow",
+  "wikidataFallback": false,
+  "exclude": [],
+  "ignoredWords": [
+    "of",
+    "regions",
+    "states",
+    "the"
+  ]
+}

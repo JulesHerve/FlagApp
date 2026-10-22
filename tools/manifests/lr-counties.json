@@ -1,0 +1,34 @@
+{
+  "id": "lr-counties",
+  "generated": true,
+  "title": "Liberia — Counties",
+  "subtitle": "13 counties",
+  "category": "subnational",
+  "country": "LR",
+  "group": "Counties",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "LR",
+  "simplify": "8%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "LiberiaCounties",
+  "matchNames": true,
+  "missingFlags": "allow",
+  "wikidataFallback": false,
+  "exclude": [
+    "LR-X1~",
+    "LR-X2~"
+  ],
+  "ignoredWords": [
+    "counties",
+    "of",
+    "the"
+  ],
+  "overrides": {
+    "LR-X1~": {
+      "name": "Gbarpolu"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "cr-provinces",
+  "generated": true,
+  "title": "Costa Rica — Provinces",
+  "subtitle": "7 provinces",
+  "category": "subnational",
+  "country": "CR",
+  "group": "Provinces",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "CR",
+  "simplify": "8%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "CostaRicaProvinces",
+  "matchNames": true,
+  "missingFlags": "allow",
+  "wikidataFallback": false,
+  "exclude": [],
+  "ignoredWords": [
+    "of",
+    "provinces",
+    "the"
+  ]
+}

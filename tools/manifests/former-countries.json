@@ -1,0 +1,128 @@
+{
+  "id": "former-countries",
+  "title": "Former Countries",
+  "subtitle": "States that no longer exist, shown on today's map",
+  "category": "historical",
+  "group": "Former countries",
+  "source": "composite",
+  "simplify": "8%",
+  "minIslandKm2": 300,
+  "precision": 2,
+  "markerKm2": 20000,
+  "camera": { "center": [25, 10], "span": [140, 360] },
+  "flags": "custom",
+  "folder": "FormerCountries",
+  "flagNote": "Each state's last flag is shown. Areas are drawn with today's borders, so they're approximate.",
+  "ignoredWords": ["republic", "democratic", "people's", "socialist", "soviet", "federal"],
+  "regions": [
+    {
+      "id": "SU", "name": "Soviet Union", "aliases": ["USSR", "Union of Soviet Socialist Republics", "CCCP"],
+      "difficulty": 1, "note": "1922–1991. Dissolved into 15 independent states.",
+      "admin0": ["RU", "UA", "BY", "KZ", "UZ", "TM", "KG", "TJ", "AZ", "AM", "GE", "MD", "LT", "LV", "EE"],
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-3-flags/SUHH.svg"
+    },
+    {
+      "id": "YU", "name": "Yugoslavia", "aliases": ["SFR Yugoslavia", "Socialist Federal Republic of Yugoslavia", "SFRY"],
+      "difficulty": 1, "note": "Socialist Federal Republic, 1945–1992. Split into Slovenia, Croatia, Bosnia and Herzegovina, Serbia, Montenegro, North Macedonia and Kosovo.",
+      "admin0": ["SI", "HR", "BA", "RS", "ME", "MK", "XK"],
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-3-flags/YUCS.svg"
+    },
+    {
+      "id": "CS", "name": "Czechoslovakia", "difficulty": 1,
+      "note": "1918–1992. Split peacefully into the Czech Republic and Slovakia; Czechia kept the flag.",
+      "admin0": ["CZ", "SK"],
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-3-flags/CSHH.svg"
+    },
+    {
+      "id": "DD", "name": "East Germany", "aliases": ["German Democratic Republic", "GDR", "DDR"],
+      "difficulty": 1, "note": "1949–1990. Reunified with West Germany.",
+      "admin1": ["DE-MV", "DE-BB", "DE-BE", "DE-ST", "DE-SN", "DE-TH"],
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-3-flags/DDDE.svg"
+    },
+    {
+      "id": "CSXX", "name": "Serbia and Montenegro", "aliases": ["Federal Republic of Yugoslavia", "FR Yugoslavia"],
+      "difficulty": 2, "note": "Federal Republic of Yugoslavia 1992–2003, then Serbia and Montenegro until 2006.",
+      "point": [44.82, 20.46],
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-3-flags/CSXX.svg"
+    },
+    {
+      "id": "BYAA", "name": "Byelorussian SSR", "aliases": ["Byelorussia", "Belorussian SSR", "BSSR"],
+      "difficulty": 3, "note": "1919–1991, a republic of the Soviet Union and a founding member of the UN. Now Belarus.",
+      "point": [53.9, 27.57],
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-3-flags/BYAA.svg"
+    },
+    {
+      "id": "ZR", "name": "Zaire", "difficulty": 2,
+      "note": "1971–1997. Renamed the Democratic Republic of the Congo.",
+      "admin0": ["CD"],
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-3-flags/ZRCD.svg"
+    },
+    {
+      "id": "HV", "name": "Upper Volta", "aliases": ["Republic of Upper Volta"], "difficulty": 3,
+      "note": "1958–1984. Renamed Burkina Faso.",
+      "admin0": ["BF"],
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-3-flags/HVBF.svg"
+    },
+    {
+      "id": "DY", "name": "Dahomey", "aliases": ["Republic of Dahomey"], "difficulty": 3,
+      "note": "1958–1975. Became Benin, which readopted this flag in 1990.",
+      "admin0": ["BJ"],
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-3-flags/DYBJ.svg"
+    },
+    {
+      "id": "RH", "name": "Rhodesia", "aliases": ["Southern Rhodesia"], "difficulty": 2,
+      "note": "Unrecognised state, 1965–1979; this flag was used from 1968. Now Zimbabwe.",
+      "admin0": ["ZW"],
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-3-flags/RHZW.svg"
+    },
+    {
+      "id": "SK", "name": "Sikkim", "aliases": ["Kingdom of Sikkim"], "difficulty": 3,
+      "note": "Himalayan kingdom; this flag dates from 1967. Became a state of India in 1975.",
+      "admin1": ["IN-SK"],
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-3-flags/SKIN.svg"
+    },
+    {
+      "id": "YD", "name": "South Yemen", "aliases": ["People's Democratic Republic of Yemen", "PDRY"], "difficulty": 2,
+      "note": "1967–1990. Unified with North Yemen to form Yemen.",
+      "admin1": ["YE-AD", "YE-LA", "YE-AB", "YE-SH", "YE-HD", "YE-MR", "YE-DA", "YE-SU"],
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-3-flags/YDYE.svg"
+    },
+    {
+      "id": "VD", "name": "North Vietnam", "aliases": ["Democratic Republic of Vietnam"], "difficulty": 2,
+      "note": "1945–1976. Reunified Vietnam kept its flag.",
+      "admin1Filter": { "country": "VN", "minLat": 17.2 },
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-3-flags/VDVN.svg"
+    },
+    {
+      "id": "AN", "name": "Netherlands Antilles", "difficulty": 3,
+      "note": "1954–2010 (this flag from 1986). Dissolved into Curaçao, Sint Maarten and the Caribbean Netherlands.",
+      "admin0": ["CW", "SX"], "point": [12.17, -68.98],
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-3-flags/ANHH.svg"
+    },
+    {
+      "id": "NH", "name": "New Hebrides", "difficulty": 3,
+      "note": "British–French condominium, 1906–1980; the British flag for the colony is shown. Now Vanuatu.",
+      "admin0": ["VU"],
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-3-flags/NHVU.svg"
+    },
+    {
+      "id": "PC", "name": "Trust Territory of the Pacific Islands", "aliases": ["Pacific Islands Trust Territory", "TTPI"],
+      "difficulty": 3, "note": "UN trust territory run by the United States, 1947–1994; flag from 1965.",
+      "admin0": ["FM", "MH", "MP", "PW"], "point": [7.0, 150.0],
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-3-flags/PCHH.svg"
+    },
+    {
+      "id": "PZ", "name": "Panama Canal Zone", "aliases": ["Canal Zone"], "difficulty": 3,
+      "note": "US territory along the canal, 1903–1979.",
+      "point": [9.08, -79.68],
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-3-flags/PZPA.svg"
+    },
+    {
+      "id": "AI", "name": "French Territory of the Afars and the Issas", "aliases": ["Afars and Issas"],
+      "difficulty": 3, "excludeFromQuiz": true,
+      "note": "1967–1977. Flew the French tricolour, so it isn't asked in quizzes. Now Djibouti.",
+      "admin0": ["DJ"],
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-3-flags/AIDJ.svg"
+    }
+  ]
+}

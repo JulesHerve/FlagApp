@@ -1,0 +1,44 @@
+{
+  "id": "sd-states",
+  "generated": true,
+  "title": "Sudan — States",
+  "subtitle": "16 states",
+  "category": "subnational",
+  "country": "SD",
+  "group": "States",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "SD",
+  "simplify": "8%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "SudanStates",
+  "matchNames": true,
+  "missingFlags": "allow",
+  "wikidataFallback": false,
+  "exclude": [],
+  "ignoredWords": [
+    "of",
+    "states",
+    "the"
+  ],
+  "flagNote": "Many of these flags show the subdivision's seal, emblem or logo.",
+  "overrides": {
+    "SD-GD": {
+      "name": "Al Qadarif"
+    },
+    "SD-DW": {
+      "name": "West Soudan"
+    },
+    "SD-KS": {
+      "name": "South Kordofan"
+    },
+    "SD-GZ": {
+      "name": "Al Jazirah"
+    },
+    "SD-KN": {
+      "name": "North Kordofan"
+    }
+  }
+}

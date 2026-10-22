@@ -1,0 +1,31 @@
+{
+  "id": "hn-departments",
+  "generated": true,
+  "title": "Honduras — Departments",
+  "subtitle": "18 departments",
+  "category": "subnational",
+  "country": "HN",
+  "group": "Departments",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "HN",
+  "simplify": "8%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "HondurasDepartments",
+  "matchNames": true,
+  "missingFlags": "allow",
+  "wikidataFallback": false,
+  "exclude": [],
+  "ignoredWords": [
+    "departments",
+    "of",
+    "the"
+  ],
+  "overrides": {
+    "HN-IB": {
+      "name": "Bay Islands"
+    }
+  }
+}

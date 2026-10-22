@@ -1,0 +1,48 @@
+{
+  "id": "tw-counties-cities",
+  "generated": true,
+  "title": "Taiwan — Counties & Cities",
+  "subtitle": "21 counties & cities",
+  "category": "subnational",
+  "country": "TW",
+  "group": "Counties & Cities",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "TW",
+  "simplify": "8%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "TaiwanCounties",
+  "matchNames": true,
+  "missingFlags": "allow",
+  "wikidataFallback": false,
+  "exclude": [],
+  "ignoredWords": [
+    "cities",
+    "counties",
+    "of",
+    "the"
+  ],
+  "codeMap": {
+    "TW-TPQ": "TW-NWT"
+  },
+  "flagNote": "Taiwanese counties and cities use their logos as flags.",
+  "overrides": {
+    "TW-HSQ": {
+      "name": "Hsinchu County"
+    },
+    "TW-HSZ": {
+      "name": "Hsinchu City"
+    },
+    "TW-CYQ": {
+      "name": "Chiayi County"
+    },
+    "TW-CYI": {
+      "name": "Chiayi City"
+    },
+    "TW-NWT": {
+      "name": "New Taipei"
+    }
+  }
+}

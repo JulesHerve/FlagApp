@@ -1,0 +1,26 @@
+{
+  "id": "uy-departments",
+  "generated": true,
+  "title": "Uruguay — Departments",
+  "subtitle": "19 departments",
+  "category": "subnational",
+  "country": "UY",
+  "group": "Departments",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "UY",
+  "simplify": "8%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "UruguayDepartments",
+  "matchNames": true,
+  "missingFlags": "allow",
+  "wikidataFallback": false,
+  "exclude": [],
+  "ignoredWords": [
+    "departments",
+    "of",
+    "the"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "ss-states",
+  "generated": true,
+  "title": "South Sudan — States",
+  "subtitle": "10 states",
+  "category": "subnational",
+  "country": "SS",
+  "group": "States",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "SS",
+  "simplify": "8%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "SouthSudanStates",
+  "matchNames": true,
+  "missingFlags": "allow",
+  "wikidataFallback": false,
+  "exclude": [],
+  "ignoredWords": [
+    "of",
+    "states",
+    "the"
+  ],
+  "flagNote": "Many of these flags show the subdivision's seal, emblem or logo."
+}

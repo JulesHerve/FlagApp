@@ -1,0 +1,26 @@
+{
+  "id": "py-departments",
+  "generated": true,
+  "title": "Paraguay — Departments",
+  "subtitle": "18 departments",
+  "category": "subnational",
+  "country": "PY",
+  "group": "Departments",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "PY",
+  "simplify": "8%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "ParaguayDepartments",
+  "matchNames": true,
+  "missingFlags": "allow",
+  "wikidataFallback": false,
+  "exclude": [],
+  "ignoredWords": [
+    "departments",
+    "of",
+    "the"
+  ]
+}

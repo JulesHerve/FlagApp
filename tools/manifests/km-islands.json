@@ -1,0 +1,34 @@
+{
+  "id": "km-islands",
+  "generated": true,
+  "title": "Comoros — Islands",
+  "subtitle": "3 islands",
+  "category": "subnational",
+  "country": "KM",
+  "group": "Islands",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "KM",
+  "simplify": "8%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "ComorosIslands",
+  "matchNames": true,
+  "missingFlags": "allow",
+  "wikidataFallback": false,
+  "exclude": [],
+  "ignoredWords": [
+    "islands",
+    "of",
+    "the"
+  ],
+  "overrides": {
+    "KM-M": {
+      "name": "Mohéli"
+    },
+    "KM-A": {
+      "name": "Anjouan"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "au-states-territories",
+  "generated": true,
+  "title": "Australia — States & Territories",
+  "subtitle": "8 states & territories",
+  "category": "subnational",
+  "country": "AU",
+  "group": "States & Territories",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "AU",
+  "simplify": "8%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "AustraliaStates",
+  "matchNames": true,
+  "missingFlags": "allow",
+  "wikidataFallback": false,
+  "exclude": [
+    "AU-X02~",
+    "AU-X03~",
+    "AU-X04~"
+  ],
+  "ignoredWords": [
+    "of",
+    "states",
+    "territories",
+    "the"
+  ]
+}

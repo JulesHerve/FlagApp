@@ -1,0 +1,47 @@
+{
+  "id": "so-regions",
+  "generated": true,
+  "title": "Somalia — Regions",
+  "subtitle": "13 regions",
+  "category": "subnational",
+  "country": "SO",
+  "group": "Regions",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "SO",
+  "simplify": "8%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "SomaliaRegions",
+  "matchNames": true,
+  "missingFlags": "allow",
+  "wikidataFallback": false,
+  "exclude": [],
+  "ignoredWords": [
+    "of",
+    "regions",
+    "the"
+  ],
+  "disputedNote": "Includes the regions of Somaliland, which is de facto independent.",
+  "overrides": {
+    "SO-NU": {
+      "name": "Nugal"
+    },
+    "SO-HI": {
+      "name": "Hiran"
+    },
+    "SO-JH": {
+      "name": "Lower Juba"
+    },
+    "SO-JD": {
+      "name": "Middle Juba"
+    },
+    "SO-SH": {
+      "name": "Lower Shebelle"
+    },
+    "SO-SD": {
+      "name": "Middle Shebelle"
+    }
+  }
+}

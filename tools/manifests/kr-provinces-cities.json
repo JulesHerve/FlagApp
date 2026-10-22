@@ -1,0 +1,27 @@
+{
+  "id": "kr-provinces-cities",
+  "generated": true,
+  "title": "South Korea — Provinces & Cities",
+  "subtitle": "17 provinces & cities",
+  "category": "subnational",
+  "country": "KR",
+  "group": "Provinces & Cities",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "KR",
+  "simplify": "8%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "SouthKoreaProvinces",
+  "matchNames": true,
+  "missingFlags": "allow",
+  "wikidataFallback": false,
+  "exclude": [],
+  "ignoredWords": [
+    "cities",
+    "of",
+    "provinces",
+    "the"
+  ]
+}

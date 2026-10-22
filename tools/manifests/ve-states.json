@@ -1,0 +1,43 @@
+{
+  "id": "ve-states",
+  "generated": true,
+  "title": "Venezuela — States",
+  "subtitle": "25 states",
+  "category": "subnational",
+  "country": "VE",
+  "group": "States",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "VE",
+  "simplify": "8%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "VenezuelaStates",
+  "matchNames": true,
+  "missingFlags": "allow",
+  "wikidataFallback": false,
+  "exclude": [],
+  "ignoredWords": [
+    "of",
+    "states",
+    "the"
+  ],
+  "overrides": {
+    "VE-S": {
+      "name": "Tachira"
+    },
+    "VE-L": {
+      "name": "Merida"
+    },
+    "VE-X": {
+      "name": "La Guaira",
+      "aliases": [
+        "Vargas"
+      ]
+    },
+    "VE-W": {
+      "name": "Federal Dependencies"
+    }
+  }
+}

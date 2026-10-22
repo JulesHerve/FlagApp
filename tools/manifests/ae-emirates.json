@@ -1,0 +1,53 @@
+{
+  "id": "ae-emirates",
+  "generated": true,
+  "title": "United Arab Emirates — Emirates",
+  "subtitle": "7 emirates",
+  "category": "subnational",
+  "country": "AE",
+  "group": "Emirates",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "AE",
+  "simplify": "8%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "UnitedArabEmiratesEmirates",
+  "matchNames": true,
+  "missingFlags": "allow",
+  "wikidataFallback": false,
+  "exclude": [
+    "AE-X01~",
+    "AE-X02~"
+  ],
+  "ignoredWords": [
+    "emirates",
+    "of",
+    "the"
+  ],
+  "overrides": {
+    "AE-FU": {
+      "name": "Fujairah",
+      "note": "Fujairah uses the flag of the United Arab Emirates."
+    },
+    "AE-RK": {
+      "name": "Ras Al Khaimah",
+      "excludeFromQuiz": true,
+      "note": "Ras Al Khaimah flies the same flag as Sharjah, so it isn't asked in quizzes."
+    },
+    "AE-DU": {
+      "name": "Dubai"
+    },
+    "AE-X02~": {
+      "name": "Sayh Mudayrah"
+    },
+    "AE-UQ": {
+      "name": "Umm Al Quwain"
+    },
+    "AE-AJ": {
+      "excludeFromQuiz": true,
+      "note": "Ajman flies the same flag as Dubai, so it isn't asked in quizzes."
+    }
+  }
+}

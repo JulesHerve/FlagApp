@@ -1,0 +1,26 @@
+{
+  "id": "sh-parts",
+  "generated": true,
+  "title": "Saint Helena, Ascension and Tristan da Cunha — Parts",
+  "subtitle": "3 parts",
+  "category": "subnational",
+  "country": "SH",
+  "group": "Parts",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "SH",
+  "simplify": "8%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "SaintHelenaParts",
+  "matchNames": true,
+  "missingFlags": "allow",
+  "wikidataFallback": false,
+  "exclude": [],
+  "ignoredWords": [
+    "of",
+    "parts",
+    "the"
+  ]
+}

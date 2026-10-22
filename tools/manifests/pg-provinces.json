@@ -1,0 +1,41 @@
+{
+  "id": "pg-provinces",
+  "generated": true,
+  "title": "Papua New Guinea — Provinces",
+  "subtitle": "20 provinces",
+  "category": "subnational",
+  "country": "PG",
+  "group": "Provinces",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "PG",
+  "simplify": "8%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "PapuaNewGuineaProvinces",
+  "matchNames": true,
+  "missingFlags": "allow",
+  "wikidataFallback": false,
+  "exclude": [],
+  "ignoredWords": [
+    "of",
+    "provinces",
+    "the"
+  ],
+  "overrides": {
+    "PG-NPP": {
+      "name": "Oro"
+    },
+    "PG-NCD": {
+      "name": "Port Moresby"
+    },
+    "PG-NSB": {
+      "name": "Bougainville",
+      "aliases": [
+        "North Solomons",
+        "Autonomous Region of Bougainville"
+      ]
+    }
+  }
+}

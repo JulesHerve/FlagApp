@@ -1,0 +1,47 @@
+{
+  "id": "bh-governorates",
+  "generated": true,
+  "title": "Bahrain — Governorates",
+  "subtitle": "4 governorates",
+  "category": "subnational",
+  "country": "BH",
+  "group": "Governorates",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "BH",
+  "simplify": "8%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "BahrainGovernorates",
+  "matchNames": true,
+  "missingFlags": "allow",
+  "wikidataFallback": false,
+  "exclude": [],
+  "ignoredWords": [
+    "governorates",
+    "of",
+    "the"
+  ],
+  "codeMap": {
+    "BH-16": "BH-14"
+  },
+  "flagNote": "Many of these flags show the subdivision's seal, emblem or logo.",
+  "overrides": {
+    "BH-13": {
+      "name": "Capital"
+    },
+    "BH-17": {
+      "name": "Northern"
+    },
+    "BH-14": {
+      "name": "Southern"
+    },
+    "BH-16": {
+      "name": "Central"
+    },
+    "BH-15": {
+      "name": "Muharraq"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "ng-states",
+  "generated": true,
+  "title": "Nigeria — States",
+  "subtitle": "37 states",
+  "category": "subnational",
+  "country": "NG",
+  "group": "States",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "NG",
+  "simplify": "8%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "NigeriaStates",
+  "matchNames": true,
+  "missingFlags": "allow",
+  "wikidataFallback": false,
+  "exclude": [],
+  "ignoredWords": [
+    "of",
+    "states",
+    "the"
+  ],
+  "flagNote": "Many of these flags show the subdivision's seal, emblem or logo.",
+  "overrides": {
+    "NG-NA": {
+      "name": "Nasarawa"
+    },
+    "NG-TA": {
+      "flag": {},
+      "note": "No reliable image of this flag yet, so it isn't asked in quizzes."
+    },
+    "NG-AD": {
+      "flag": {},
+      "note": "No reliable image of this flag yet, so it isn't asked in quizzes."
+    },
+    "NG-ZA": {
+      "flag": {},
+      "note": "No reliable image of this flag yet, so it isn't asked in quizzes."
+    }
+  }
+}

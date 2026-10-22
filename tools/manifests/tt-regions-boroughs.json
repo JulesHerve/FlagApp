@@ -1,0 +1,51 @@
+{
+  "id": "tt-regions-boroughs",
+  "generated": true,
+  "title": "Trinidad and Tobago — Regions & Boroughs",
+  "subtitle": "16 regions & boroughs",
+  "category": "subnational",
+  "country": "TT",
+  "group": "Regions & Boroughs",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "TT",
+  "simplify": "8%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "TrinidadAndTobagoRegions",
+  "matchNames": true,
+  "missingFlags": "allow",
+  "wikidataFallback": false,
+  "exclude": [],
+  "ignoredWords": [
+    "boroughs",
+    "of",
+    "regions",
+    "the"
+  ],
+  "flagNote": "Many of these flags show the subdivision's seal, emblem or logo.",
+  "overrides": {
+    "TT-TUP": {
+      "name": "Tunapuna-Piarco Regional Corporation"
+    },
+    "TT-SJL": {
+      "name": "San Juan–Laventille"
+    },
+    "TT-DMN": {
+      "name": "Diego Martin Regional Corporation"
+    },
+    "TT-PED": {
+      "name": "Penal-Debe Regional Corporation"
+    },
+    "TT-SIP": {
+      "name": "Siparia Regional Corporation"
+    },
+    "TT-RCM": {
+      "name": "Mayaro-Rio Claro"
+    },
+    "TT-SGE": {
+      "name": "Sangre Grande Regional Corporation"
+    }
+  }
+}

@@ -305,6 +305,19 @@ def subdivision_flags(country):
     return rows
 
 
+def subdivision_types(country):
+    """{ISO 3166-2 code: subdivision type}, e.g. "Province", from the same README table."""
+    subdivision_flags(country)
+    path = os.path.join(CACHE, "iso3166-flags", country + ".md")
+    types = {}
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            m = re.match(r"\|\s*([A-Z]{2}-[A-Z0-9]+)\s*\|\s*[^|]+?\s*\|\s*([^|]*?)\s*\|", line)
+            if m:
+                types[m.group(1)] = m.group(2)
+    return types
+
+
 def name_key(s):
     return re.sub(r"[^a-z]", "", ascii_fold(s).lower())
 
@@ -417,16 +430,61 @@ def select_admin1(manifest, source, report):
     return sorted(members.items())
 
 
+def overrides_flag_code(manifest, key):
+    return manifest.get("overrides", {}).get(key, {}).get("flagCode", key)
+
+
+def select_composite(manifest, report):
+    """[(region key, [features])] for packs whose regions are built from today's boundaries,
+    e.g. a former country made of its successor states. Each region lists `admin0` ISO
+    codes and/or `admin1` ISO 3166-2 codes (optionally `admin1Filter`: {country, minLat,
+    maxLat}); a region with neither is shown as a marker at its `point`."""
+    admin0 = {}
+    for feat in load_source("ne_50m_admin_0_countries"):
+        admin0.setdefault(feat["properties"]["ISO_A2_EH"], feat)
+    admin1 = load_source("ne_10m_admin_1_states_provinces")
+    selected = []
+    for region in manifest["regions"]:
+        feats = []
+        for code in region.get("admin0", []):
+            if code in admin0:
+                feats.append(admin0[code])
+            else:
+                report.append(f"[{manifest['id']}] {region['id']}: no country boundary for {code}")
+        wanted = set(region.get("admin1", []))
+        rule = region.get("admin1Filter")
+        for feat in admin1:
+            p = feat["properties"]
+            if p.get("iso_3166_2") in wanted:
+                feats.append(feat)
+            elif rule and p.get("iso_a2") == rule["country"] and p.get("latitude") is not None \
+                    and rule.get("minLat", -90) <= p["latitude"] <= rule.get("maxLat", 90):
+                feats.append(feat)
+        selected.append((region["id"], feats))
+    return selected
+
+
 def build_pack(manifest, report, notes, flag_sources):
     admin0 = is_admin0(manifest["source"])
-    source = load_source(manifest["source"])
+    composite = manifest["source"] == "composite"
+    source = [] if composite else load_source(manifest["source"])
     precision = manifest.get("precision", 3)
     folder = manifest["folder"]
     flag_mode = manifest["flags"]
     flag_rows = subdivision_flags(manifest.get("country_filter", "")) if flag_mode == "subdivision" else {}
     used_flag_codes = set()
 
-    selected = select_admin0(manifest, source, report) if admin0 else select_admin1(manifest, source, report)
+    if manifest["source"] == "composite":
+        selected = select_composite(manifest, report)
+        admin0 = False
+        # Each region's description doubles as its overrides (name, flagUrl, point, …).
+        manifest.setdefault("overrides", {}).update({r["id"]: r for r in manifest["regions"]})
+    else:
+        selected = select_admin0(manifest, source, report) if admin0 else select_admin1(manifest, source, report)
+    # Flags matched by code are taken before any name matching, so a name match can't
+    # steal another region's flag.
+    used_flag_codes.update(overrides_flag_code(manifest, key) for key, _ in selected)
+    used_flag_codes.intersection_update(flag_rows)
 
     features = []
     for key, feats in selected:
@@ -447,11 +505,17 @@ def build_pack(manifest, report, notes, flag_sources):
         o = overrides.get(key, {})
         rid = o.get("id", key)
         # Merged regions don't inherit a single NE feature's names, label or Wikidata ID.
-        props = feats[0]["properties"] if len(feats) == 1 else None
-        if props:
+        props = feats[0]["properties"] if len(feats) == 1 and not composite else None
+        if composite:
+            name, candidates = o["name"], []
+        elif props:
             name, candidates = default_names(props, admin0)
         elif key in flag_rows:
             name, candidates = flag_rows[key][0], []
+        elif feats:
+            # Name a merged area after its largest piece (e.g. a province, not a city in it).
+            largest = max(feats, key=lambda f: area_km2(polygons_of(f["geometry"])))
+            name, candidates = default_names(largest["properties"], admin0)
         else:
             name, candidates = key, []
         name = o.get("name", name)
@@ -474,6 +538,8 @@ def build_pack(manifest, report, notes, flag_sources):
             report.append(f"[{manifest['id']}] label point for {rid} is outside its shape")
 
         qid = (props.get("WIKIDATAID") if admin0 else props.get("wikidataid")) if props else None
+        # Generated packs use only bundled, reviewed flags.
+        runtime_qid = qid if manifest.get("wikidataFallback", True) else None
         url = None
         if "flag" in o:
             flag = o["flag"]
@@ -485,11 +551,11 @@ def build_pack(manifest, report, notes, flag_sources):
         elif flag_mode == "subdivision":
             code = o.get("flagCode", key)
             if code not in flag_rows and manifest.get("matchNames"):
-                code = match_flag_by_name([name] + candidates, flag_rows, used_flag_codes) or code
+                code = match_flag_by_name([name] + [c for c in candidates if c], flag_rows, used_flag_codes) or code
             if code in flag_rows:
                 used_flag_codes.add(code)
                 url = flag_rows[code][1]
-            elif qid:
+            elif runtime_qid:
                 notes.append(f"[{manifest['id']}] {rid}: no bundled flag, falls back to Wikidata {qid}")
         if url:
             flag = {"asset": f"{folder}/{asset_name(name)}"}
@@ -499,9 +565,10 @@ def build_pack(manifest, report, notes, flag_sources):
             if not os.path.exists(os.path.join(OUT_FLAGS, flag["asset"] + ".png")):
                 report.append(f"[{manifest['id']}] bundled flag missing: {flag['asset']}.png (run `npm run flags`)")
         elif "flag" not in o:
-            flag = {"wikidata": qid} if qid else None
+            flag = {"wikidata": runtime_qid} if runtime_qid else None
         if flag is None:
-            if key in manifest.get("allowMissingFlags", []):
+            if manifest.get("missingFlags") == "allow" or key in manifest.get("allowMissingFlags", []):
+                o.setdefault("note", "No flag of its own, so it isn't asked in quizzes.")
                 notes.append(f"[{manifest['id']}] {rid} ({name}) has no flag; left out of quizzes")
             else:
                 report.append(f"[{manifest['id']}] no flag source for {rid} ({name})")

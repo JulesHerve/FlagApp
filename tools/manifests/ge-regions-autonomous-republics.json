@@ -1,0 +1,42 @@
+{
+  "id": "ge-regions-autonomous-republics",
+  "generated": true,
+  "title": "Georgia — Regions & Autonomous Republics",
+  "subtitle": "12 regions & autonomous republics",
+  "category": "subnational",
+  "country": "GE",
+  "group": "Regions & Autonomous Republics",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "GE",
+  "simplify": "8%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "GeorgiaRegions",
+  "matchNames": true,
+  "missingFlags": "allow",
+  "wikidataFallback": false,
+  "exclude": [],
+  "ignoredWords": [
+    "autonomous",
+    "of",
+    "regions",
+    "republics",
+    "the"
+  ],
+  "overrides": {
+    "GE-RL": {
+      "name": "Racha-Lechkhumi and Kvemo Svaneti"
+    },
+    "GE-SJ": {
+      "name": "Samtskhe–Javakheti"
+    },
+    "GE-AJ": {
+      "name": "Adjara"
+    },
+    "GE-AB": {
+      "note": "Breakaway region recognised by only a few states; internationally part of Georgia."
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "cv-municipalities",
+  "generated": true,
+  "title": "Cabo Verde — Municipalities",
+  "subtitle": "22 municipalities",
+  "category": "subnational",
+  "country": "CV",
+  "group": "Municipalities",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "CV",
+  "simplify": "8%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "CaboVerdeMunicipalities",
+  "matchNames": true,
+  "missingFlags": "allow",
+  "wikidataFallback": false,
+  "exclude": [],
+  "ignoredWords": [
+    "municipalities",
+    "of",
+    "the"
+  ],
+  "flagNote": "Many of these flags show the subdivision's seal, emblem or logo.",
+  "overrides": {
+    "CV-BV": {
+      "flag": {},
+      "note": "No reliable image of this flag yet, so it isn't asked in quizzes."
+    },
+    "CV-CF": {
+      "flag": {},
+      "note": "No reliable image of this flag yet, so it isn't asked in quizzes."
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "id": "id-provinces",
+  "generated": true,
+  "title": "Indonesia — Provinces",
+  "subtitle": "33 provinces",
+  "category": "subnational",
+  "country": "ID",
+  "group": "Provinces",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "ID",
+  "simplify": "8%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "IndonesiaProvinces",
+  "matchNames": true,
+  "missingFlags": "allow",
+  "wikidataFallback": false,
+  "exclude": [],
+  "ignoredWords": [
+    "of",
+    "provinces",
+    "the"
+  ],
+  "flagNote": "Many of these flags show the subdivision's seal, emblem or logo.",
+  "overrides": {
+    "ID-KI": {
+      "name": "East Kalimantan"
+    },
+    "ID-NT": {
+      "name": "East Nusa Tenggara"
+    },
+    "ID-KB": {
+      "name": "West Kalimantan"
+    },
+    "ID-JI": {
+      "name": "East Java"
+    },
+    "ID-NB": {
+      "name": "West Nusa Tenggara"
+    },
+    "ID-SN": {
+      "name": "South Sulawesi"
+    },
+    "ID-JT": {
+      "name": "Central Java"
+    },
+    "ID-JB": {
+      "name": "West Java"
+    },
+    "ID-SG": {
+      "name": "Southeast Sulawesi"
+    },
+    "ID-PB": {
+      "name": "West Papua"
+    },
+    "ID-ST": {
+      "name": "Central Sulawesi"
+    },
+    "ID-MU": {
+      "name": "North Maluku"
+    },
+    "ID-KR": {
+      "name": "Riau Islands"
+    },
+    "ID-SA": {
+      "name": "North Sulawesi"
+    },
+    "ID-SR": {
+      "name": "West Sulawesi"
+    },
+    "ID-SS": {
+      "name": "South Sumatra"
+    },
+    "ID-SB": {
+      "name": "West Sumatra"
+    },
+    "ID-SU": {
+      "name": "North Sumatra"
+    },
+    "ID-KT": {
+      "name": "Central Kalimantan"
+    },
+    "ID-KS": {
+      "name": "South Kalimantan"
+    },
+    "ID-BB": {
+      "name": "Bangka Belitung Islands"
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "id": "ph-provinces",
+  "generated": true,
+  "title": "Philippines — Provinces",
+  "subtitle": "83 provinces",
+  "category": "subnational",
+  "country": "PH",
+  "group": "Provinces",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "PH",
+  "simplify": "8%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "PhilippinesProvinces",
+  "matchNames": true,
+  "missingFlags": "allow",
+  "wikidataFallback": false,
+  "exclude": [],
+  "ignoredWords": [
+    "of",
+    "provinces",
+    "the"
+  ],
+  "absorbTypes": [
+    "Highly Urbanized City",
+    "Independent Component City",
+    "Independent Municipality"
+  ],
+  "flagNote": "Most provincial flags show the province's official seal.",
+  "overrides": {
+    "PH-SUN": {
+      "name": "Dinagat Islands"
+    },
+    "PH-COM": {
+      "name": "Davao de Oro"
+    },
+    "PH-MDR": {
+      "name": "Oriental Mindoro"
+    },
+    "PH-MDC": {
+      "name": "Occidental Mindoro"
+    },
+    "PH-MNL": {
+      "name": "Metro Manila",
+      "aliases": [
+        "National Capital Region",
+        "NCR"
+      ]
+    },
+    "PH-MAG": {
+      "name": "Maguindanao"
+    }
+  }
+}

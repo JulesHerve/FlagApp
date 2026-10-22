@@ -1,0 +1,26 @@
+{
+  "id": "br-states",
+  "generated": true,
+  "title": "Brazil — States",
+  "subtitle": "27 states",
+  "category": "subnational",
+  "country": "BR",
+  "group": "States",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "BR",
+  "simplify": "8%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "BrazilStates",
+  "matchNames": true,
+  "missingFlags": "allow",
+  "wikidataFallback": false,
+  "exclude": [],
+  "ignoredWords": [
+    "of",
+    "states",
+    "the"
+  ]
+}

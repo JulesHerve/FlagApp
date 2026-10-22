@@ -1,0 +1,54 @@
+{
+  "id": "pk-provinces-territories",
+  "generated": true,
+  "title": "Pakistan — Provinces & Territories",
+  "subtitle": "7 provinces & territories",
+  "category": "subnational",
+  "country": "PK",
+  "group": "Provinces & Territories",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "PK",
+  "simplify": "8%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "PakistanProvinces",
+  "matchNames": true,
+  "missingFlags": "allow",
+  "wikidataFallback": false,
+  "exclude": [],
+  "ignoredWords": [
+    "of",
+    "provinces",
+    "territories",
+    "the"
+  ],
+  "codeMap": {
+    "PK-TA": "PK-KP"
+  },
+  "overrides": {
+    "PK-GB": {
+      "name": "Gilgit-Baltistan",
+      "note": "Administered by Pakistan; claimed by India."
+    },
+    "PK-KP": {
+      "name": "Khyber Pakhtunkhwa"
+    },
+    "PK-TA": {
+      "name": "Federally Administered Tribal Areas"
+    },
+    "PK-BA": {
+      "name": "Balochistan"
+    },
+    "PK-SD": {
+      "name": "Sindh"
+    },
+    "PK-IS": {
+      "name": "Islamabad Capital Territory"
+    },
+    "PK-JK": {
+      "note": "Administered by Pakistan; claimed by India."
+    }
+  }
+}

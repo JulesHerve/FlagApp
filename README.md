@@ -6,67 +6,10 @@ packs like Japanese prefectures, overseas territories and partially recognised s
 Built with SwiftUI, MapKit and SwiftData (iOS 17+). Sign-in uses Firebase Authentication
 (Apple, Google, email).
 
-## What's in this first version
+## What's in the app
 
-**Map packs** (built from open data by the pipeline in `tools/`):
-
-| Pack | Regions | Flag folder |
-| --- | --- | --- |
-| Countries of the World | 195 (UN members + observers) | `Countries` |
-| Territories & Special Regions | 42 (BOTs, crown dependencies, SARs, …) | `Territories` |
-| Partially Recognised & De Facto States | 5 | `PartiallyRecognised` |
-| Japan — Prefectures | 47 | `JapanesePrefectures` |
-| United States — States | 51 | `USStates` |
-| Canada — Provinces & Territories | 13 | `CanadianProvinces` |
-
-**Europe: states, regions, provinces and so on, one pack per country** (35 packs):
-
-| Pack | Regions | Flag folder |
-| --- | --- | --- |
-| Albania — Counties | 12 | `AlbanianCounties` |
-| Andorra — Parishes | 7 | `AndorranParishes` |
-| Austria — States | 9 | `AustrianStates` |
-| Belarus — Regions | 7 | `BelarusianRegions` |
-| Belgium — Provinces | 11 | `BelgianProvinces` |
-| Croatia — Counties | 21 | `CroatianCounties` |
-| Czechia — Regions | 14 | `CzechRegions` |
-| Denmark — Regions | 5 | `DanishRegions` |
-| Estonia — Counties | 15 | `EstonianCounties` |
-| Finland — Regions | 18 | `FinnishRegions` |
-| France — Regions | 18 | `FrenchRegions` |
-| Germany — States | 16 | `GermanStates` |
-| Hungary — Counties | 20 | `HungarianCounties` |
-| Ireland — Provinces | 4 | `IrishProvinces` |
-| Italy — Regions | 20 | `ItalianRegions` |
-| Liechtenstein — Municipalities | 11 | `LiechtensteinMunicipalities` |
-| Lithuania — Counties | 10 | `LithuanianCounties` |
-| Malta — Local Councils | 68 | `MalteseLocalCouncils` |
-| Moldova — Districts | 36 | `MoldovanDistricts` |
-| Montenegro — Municipalities | 21 | `MontenegrinMunicipalities` |
-| Netherlands — Provinces | 15 | `DutchProvinces` |
-| North Macedonia — Municipalities | 80 | `NorthMacedonianMunicipalities` |
-| Norway — Counties | 15 | `NorwegianCounties` |
-| Poland — Voivodeships | 16 | `PolishVoivodeships` |
-| Portugal — Districts | 20 | `PortugueseDistricts` |
-| Romania — Counties | 42 | `RomanianCounties` |
-| Russia — Federal Subjects | 83 | `RussianFederalSubjects` |
-| San Marino — Castelli | 9 | `SanMarineseCastelli` |
-| Slovakia — Regions | 8 | `SlovakRegions` |
-| Slovenia — Municipalities | 192 | `SlovenianMunicipalities` |
-| Spain — Autonomous Communities | 19 | `SpanishAutonomousCommunities` |
-| Sweden — Counties | 21 | `SwedishCounties` |
-| Switzerland — Cantons | 26 | `SwissCantons` |
-| Ukraine — Oblasts | 27 | `UkrainianOblasts` |
-| United Kingdom — Countries | 4 | `UKCountries` |
-
-Not built yet, listed as *Coming soon*: Bosnia and Herzegovina, Bulgaria, Cyprus, Greece,
-Iceland (no flag source for their divisions), Latvia and Luxembourg (Natural Earth's
-boundaries predate their reforms), Serbia (districts have no flags), and UK counties.
-Monaco and Vatican City have no subdivisions. Transcontinental countries (Turkey, the
-Caucasus, Kazakhstan) are left for an Asia section.
-
-Everything else in the taxonomy (historical, organisations, heads of state, bonus …) is
-listed in the catalogue as *Coming soon* so the structure is there to fill in.
+<!-- packs:start -->
+<!-- packs:end -->
 
 **Game modes**
 
@@ -89,6 +32,33 @@ account deletion). Signing in is optional; the whole app works as a guest.
 
 **Map style**: an "atlas" look. The Apple base map is covered so its place names
 can't give answers away, with a coarse land layer underneath for context.
+
+**Flashcards** (*Study* on any pack): see the flag, flip the card, and grade yourself
+Again / Hard / Good / Easy. Grades feed the same spaced-repetition schedule as quizzes.
+
+**Daily challenge, streaks and reminders**: ten flags a day, the same for everyone,
+from a rotating game mode. Any practice counts towards the daily streak. An optional
+reminder (Account → Reminders) fires at a time you pick, and skips days you've already
+practised.
+
+**Achievements and sharing**: 23 badges (first quiz, streaks, packs completed, sprint
+scores, …) on the Progress tab. *Share* renders your mastery map as an image.
+
+**Flag of the Day**: a widget (small and medium home screen, and two Lock Screen sizes) plus a card on the Learn
+tab. Tapping it opens that flag in the app.
+
+**Sync**: when signed in, favourites, review progress, quiz history and achievements sync
+through Firestore and merge with what's already on the device. Rules are in
+`firestore.rules`.
+
+**Payments**: StoreKit 2, one non-consumable purchase (`com.julesherve.flagapp.allpacks`)
+unlocks every pack. Free packs: Countries of the World, Territories & Special Regions and
+United States — States. The daily challenge, flag of the
+day and favourites work for everyone. A local `FlagApp.storekit` file makes purchases
+testable in the simulator.
+
+**App Store paperwork**: `docs/app-store.md` (setup checklist, in-app purchase, privacy
+label, review notes, listing copy, screenshots) and `docs/privacy-policy.md`.
 
 ## Getting started
 
@@ -134,6 +104,7 @@ Packs are generated from open data, not hand-drawn:
 ```sh
 cd tools
 npm install                 # mapshaper (geometry) + sharp (SVG → PNG)
+python3 generate_world_manifests.py   # regenerate the per-country subnational manifests
 python3 build_packs.py      # all packs, or e.g. `python3 build_packs.py jp-prefectures`
 npm run flags               # download + render the flags in flags_needed.txt (removes unused ones)
 python3 build_packs.py      # re-run so the gap report sees the new flags
@@ -148,6 +119,23 @@ python3 build_packs.py      # re-run so the gap report sees the new flags
 5. writes compact JSON to `FlagApp/Resources/Packs/` plus `catalog.json` and `basemap.json`,
 6. prints a **gap report** (missing boundary, missing flag, label outside shape) and exits
    non-zero if anything needs fixing.
+
+### Worldwide subnational packs
+
+`generate_world_manifests.py` compares Natural Earth's admin-1 codes for every country with
+the subdivision flags in amckenna41/iso3166-flags. When at least 60% of a country's regions
+have a flag, it writes `tools/manifests/<cc>-<units>.json` (marked `"generated": true`) and
+puts the pack in the catalogue section for its continent. Corrections found while reviewing
+the flags live in its `ADJUSTMENTS` table (renamed codes, merged units, broken images,
+pack notes). `SKIP` and `COMING_SOON` list countries whose boundaries or flags don't
+line up yet. Hand-written manifests are never overwritten.
+
+### Historical packs
+
+`former-countries.json` uses `"source": "composite"`: each region is assembled from today's
+country boundaries (e.g. Czechoslovakia = CZ + SK), or given a marker `point` where the
+former state overlaps a current one. Flags come from the ISO 3166-3 folder of
+amckenna41/iso3166-flags.
 
 ### Adding a pack
 
@@ -228,27 +216,28 @@ FlagApp/
   Auth/         Firebase auth service (Apple, Google, email)
   Learning/     game modes, quiz session, answer matching, spaced repetition
   Models/       pack/region data and SwiftData models
-  Services/     pack loading, map geometry + hit-testing, flag image loading
-  Views/        Packs, Quiz, Map, Favourites, Account, shared components
+  Services/     pack loading, map geometry, flag images, sync, reminders, activity
+  Store/        StoreKit 2 purchases and paywall
+  Views/        Packs, Today, Quiz, Study, Map, Progress, Favourites, Account
   Resources/    Packs/*.json, Flags/*.png, asset catalogue
+FlagWidget/     Flag of the Day widget extension
+Shared/         code shared by the app and the widget
 FlagAppTests/   unit tests
+docs/           App Store guide and privacy policy
 tools/          content pipeline (manifests, build_packs.py, rasterize_flags.mjs)
 project.yml     XcodeGen project definition
 ```
 
 ## Next steps
 
-- **Sync per account**: store favourites and review progress in Firestore under the
-  signed-in user's ID, so they follow the user across devices (currently on-device only).
-- **More packs**: Australian, Brazilian and Indian states are each one manifest away
-  (amckenna41/iso3166-flags covers them). Historical and organisation packs need a source
-  other than Natural Earth for boundaries (or no map, using quiz modes only).
-- **Remaining runtime flags**: bundle the 9 flags that still come from Wikidata once a
-  source for them is reachable from the pipeline.
-- **Sign in with Apple token revocation** on account deletion (App Store guideline 5.1.1(v)).
-- **Monetisation**: StoreKit 2 one-off unlock or per-pack purchases for niche packs.
-- **Polish**: localisation, iPad layout, widgets/streak reminders, more accessibility
-  work on the map modes.
+- **Compile and test on a Mac** (see the heads-up above).
+- **Coming-soon packs**: the remaining historical packs (Soviet and Yugoslav republics,
+  Japanese han, Holy Roman Empire states, …) need a flag source and, for most, historical
+  boundaries. Countries listed as *Coming soon* in the subnational sections need either
+  updated boundaries or flags.
+- **Flag licences**: check the Wikimedia Commons licence of each subdivision flag before
+  shipping the paid packs.
+- **Polish**: localisation, an iPad layout, more accessibility work on the map modes.
 
 ## Data & licences
 

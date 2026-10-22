@@ -1,0 +1,67 @@
+{
+  "id": "mn-provinces",
+  "generated": true,
+  "title": "Mongolia — Provinces",
+  "subtitle": "22 provinces",
+  "category": "subnational",
+  "country": "MN",
+  "group": "Provinces",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "MN",
+  "simplify": "8%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "MongoliaProvinces",
+  "matchNames": true,
+  "missingFlags": "allow",
+  "wikidataFallback": false,
+  "exclude": [],
+  "ignoredWords": [
+    "of",
+    "provinces",
+    "the"
+  ],
+  "overrides": {
+    "MN-071": {
+      "name": "Bayan-Ölgii"
+    },
+    "MN-043": {
+      "name": "Khovd"
+    },
+    "MN-051": {
+      "name": "Sükhbaatar"
+    },
+    "MN-065": {
+      "name": "Govi-Altai"
+    },
+    "MN-069": {
+      "name": "Bayankhongor"
+    },
+    "MN-041": {
+      "name": "Khövsgöl"
+    },
+    "MN-057": {
+      "name": "Zavkhan"
+    },
+    "MN-039": {
+      "name": "Khentii"
+    },
+    "MN-037": {
+      "name": "Darkhan-Uul"
+    },
+    "MN-073": {
+      "name": "Arkhangai"
+    },
+    "MN-035": {
+      "name": "Orkhon"
+    },
+    "MN-055": {
+      "name": "Övörkhangai"
+    },
+    "MN-064": {
+      "name": "Govisümber"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "ga-provinces",
+  "generated": true,
+  "title": "Gabon — Provinces",
+  "subtitle": "9 provinces",
+  "category": "subnational",
+  "country": "GA",
+  "group": "Provinces",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "GA",
+  "simplify": "8%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "GabonProvinces",
+  "matchNames": true,
+  "missingFlags": "allow",
+  "wikidataFallback": false,
+  "exclude": [],
+  "ignoredWords": [
+    "of",
+    "provinces",
+    "the"
+  ],
+  "flagNote": "These subdivisions have no official flags; their coats of arms are shown, as is customary.",
+  "overrides": {
+    "GA-9": {
+      "name": "Woleu-Ntem"
+    }
+  }
+}

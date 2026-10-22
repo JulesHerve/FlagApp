@@ -1,0 +1,39 @@
+{
+  "id": "ni-departments-autonomous-regions",
+  "generated": true,
+  "title": "Nicaragua — Departments & Autonomous Regions",
+  "subtitle": "17 departments & autonomous regions",
+  "category": "subnational",
+  "country": "NI",
+  "group": "Departments & Autonomous Regions",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "NI",
+  "simplify": "8%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "NicaraguaDepartments",
+  "matchNames": true,
+  "missingFlags": "allow",
+  "wikidataFallback": false,
+  "exclude": [],
+  "ignoredWords": [
+    "autonomous",
+    "departments",
+    "of",
+    "regions",
+    "the"
+  ],
+  "overrides": {
+    "NI-SJ": {
+      "name": "Río San Juan"
+    },
+    "NI-AN": {
+      "name": "North Caribbean Coast"
+    },
+    "NI-AS": {
+      "name": "South Caribbean Coast"
+    }
+  }
+}

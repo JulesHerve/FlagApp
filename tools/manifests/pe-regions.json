@@ -1,0 +1,34 @@
+{
+  "id": "pe-regions",
+  "generated": true,
+  "title": "Peru — Regions",
+  "subtitle": "25 regions",
+  "category": "subnational",
+  "country": "PE",
+  "group": "Regions",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "PE",
+  "simplify": "8%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "PeruRegions",
+  "matchNames": true,
+  "missingFlags": "allow",
+  "wikidataFallback": false,
+  "exclude": [],
+  "ignoredWords": [
+    "of",
+    "regions",
+    "the"
+  ],
+  "overrides": {
+    "PE-CUS": {
+      "name": "Cusco Departament"
+    },
+    "PE-HUC": {
+      "name": "Huanuco"
+    }
+  }
+}

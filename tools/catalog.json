@@ -148,6 +148,9 @@
           "id": "gb-countries"
         },
         {
+          "id": "ba-district-with-special-status"
+        },
+        {
           "id": "ba-cantons",
           "title": "Bosnia and Herzegovina — Entities & Cantons",
           "subtitle": "Flags or boundaries not available yet",
@@ -204,36 +207,39 @@
       ]
     },
     {
-      "id": "subnational",
-      "title": "Subnational — Rest of the World",
-      "symbol": "map.fill",
+      "id": "subnational-north-america",
+      "title": "Subnational — North America",
+      "symbol": "globe.americas.fill",
       "packs": [
-        {
-          "id": "jp-prefectures"
-        },
-        {
-          "id": "us-states"
-        },
         {
           "id": "ca-provinces"
         },
         {
-          "id": "au-states",
-          "title": "Australia — States & Territories",
-          "subtitle": "8 states and territories",
-          "country": "AU"
+          "id": "cr-provinces"
         },
         {
-          "id": "br-states",
-          "title": "Brazil — States",
-          "subtitle": "26 states and the Federal District",
-          "country": "BR"
+          "id": "sv-departments"
         },
         {
-          "id": "in-states",
-          "title": "India — States",
-          "subtitle": "28 states and 8 union territories",
-          "country": "IN"
+          "id": "gt-departments"
+        },
+        {
+          "id": "hn-departments"
+        },
+        {
+          "id": "mx-states"
+        },
+        {
+          "id": "ni-departments-autonomous-regions"
+        },
+        {
+          "id": "pa-provinces-indigenous-regions"
+        },
+        {
+          "id": "tt-regions-boroughs"
+        },
+        {
+          "id": "us-states"
         },
         {
           "id": "us-cities",
@@ -244,14 +250,223 @@
       ]
     },
     {
+      "id": "subnational-south-america",
+      "title": "Subnational — South America",
+      "symbol": "globe.americas.fill",
+      "packs": [
+        {
+          "id": "ar-provinces"
+        },
+        {
+          "id": "bo-departments"
+        },
+        {
+          "id": "br-states"
+        },
+        {
+          "id": "cl-regions"
+        },
+        {
+          "id": "co-departments"
+        },
+        {
+          "id": "ec-provinces"
+        },
+        {
+          "id": "gy-regions"
+        },
+        {
+          "id": "py-departments"
+        },
+        {
+          "id": "pe-regions"
+        },
+        {
+          "id": "uy-departments"
+        },
+        {
+          "id": "ve-states"
+        }
+      ]
+    },
+    {
+      "id": "subnational-asia",
+      "title": "Subnational — Asia",
+      "symbol": "globe.asia.australia.fill",
+      "packs": [
+        {
+          "id": "bh-governorates"
+        },
+        {
+          "id": "ge-regions-autonomous-republics"
+        },
+        {
+          "id": "id-provinces"
+        },
+        {
+          "id": "jp-prefectures"
+        },
+        {
+          "id": "kg-regions"
+        },
+        {
+          "id": "my-states-federal-territories"
+        },
+        {
+          "id": "mn-provinces"
+        },
+        {
+          "id": "mm-regions-states"
+        },
+        {
+          "id": "pk-provinces-territories"
+        },
+        {
+          "id": "ph-provinces"
+        },
+        {
+          "id": "kr-provinces-cities"
+        },
+        {
+          "id": "lk-provinces"
+        },
+        {
+          "id": "tw-counties-cities"
+        },
+        {
+          "id": "th-provinces"
+        },
+        {
+          "id": "ae-emirates"
+        },
+        {
+          "id": "in-subdivisions",
+          "title": "India — Subdivisions",
+          "subtitle": "No flag source for Indian states yet",
+          "country": "IN"
+        },
+        {
+          "id": "cn-subdivisions",
+          "title": "China — Subdivisions",
+          "subtitle": "Chinese provinces have no official flags",
+          "country": "CN"
+        },
+        {
+          "id": "tr-subdivisions",
+          "title": "Turkey — Subdivisions",
+          "subtitle": "Turkish provinces have no official flags",
+          "country": "TR"
+        },
+        {
+          "id": "iq-subdivisions",
+          "title": "Iraq — Subdivisions",
+          "subtitle": "Most Iraqi governorates have no flags",
+          "country": "IQ"
+        },
+        {
+          "id": "vn-subdivisions",
+          "title": "Vietnam — Subdivisions",
+          "subtitle": "No flag source for Vietnamese provinces yet",
+          "country": "VN"
+        },
+        {
+          "id": "ir-subdivisions",
+          "title": "Iran — Subdivisions",
+          "subtitle": "Iranian provinces have no official flags",
+          "country": "IR"
+        }
+      ]
+    },
+    {
+      "id": "subnational-africa",
+      "title": "Subnational — Africa",
+      "symbol": "globe.europe.africa.fill",
+      "packs": [
+        {
+          "id": "cv-municipalities"
+        },
+        {
+          "id": "km-islands"
+        },
+        {
+          "id": "eg-governorates"
+        },
+        {
+          "id": "et-regional-states-administrations"
+        },
+        {
+          "id": "ga-provinces"
+        },
+        {
+          "id": "lr-counties"
+        },
+        {
+          "id": "ng-states"
+        },
+        {
+          "id": "sh-parts"
+        },
+        {
+          "id": "so-regions"
+        },
+        {
+          "id": "za-provinces"
+        },
+        {
+          "id": "ss-states"
+        },
+        {
+          "id": "sd-states"
+        },
+        {
+          "id": "ke-subdivisions",
+          "title": "Kenya — Subdivisions",
+          "subtitle": "Natural Earth boundaries predate the 47 counties",
+          "country": "KE"
+        },
+        {
+          "id": "gh-subdivisions",
+          "title": "Ghana — Subdivisions",
+          "subtitle": "Natural Earth boundaries predate the 2019 regions",
+          "country": "GH"
+        }
+      ]
+    },
+    {
+      "id": "subnational-oceania",
+      "title": "Subnational — Oceania",
+      "symbol": "globe.asia.australia.fill",
+      "packs": [
+        {
+          "id": "au-states-territories"
+        },
+        {
+          "id": "fm-states"
+        },
+        {
+          "id": "pw-states"
+        },
+        {
+          "id": "pg-provinces"
+        },
+        {
+          "id": "sb-provinces"
+        },
+        {
+          "id": "vu-provinces"
+        },
+        {
+          "id": "wf-kingdoms"
+        }
+      ]
+    },
+    {
       "id": "historical",
       "title": "Historical",
       "symbol": "building.columns.fill",
       "packs": [
         {
-          "id": "former-countries",
-          "title": "Former Countries",
-          "subtitle": "USSR, Yugoslavia, East Germany and more"
+          "id": "former-countries"
         },
         {
           "id": "soviet-republics",

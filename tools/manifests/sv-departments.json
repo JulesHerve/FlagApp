@@ -1,0 +1,26 @@
+{
+  "id": "sv-departments",
+  "generated": true,
+  "title": "El Salvador — Departments",
+  "subtitle": "14 departments",
+  "category": "subnational",
+  "country": "SV",
+  "group": "Departments",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "SV",
+  "simplify": "8%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "ElSalvadorDepartments",
+  "matchNames": true,
+  "missingFlags": "allow",
+  "wikidataFallback": false,
+  "exclude": [],
+  "ignoredWords": [
+    "departments",
+    "of",
+    "the"
+  ]
+}

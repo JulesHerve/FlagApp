@@ -1,0 +1,28 @@
+{
+  "id": "my-states-federal-territories",
+  "generated": true,
+  "title": "Malaysia — States & Federal Territories",
+  "subtitle": "16 states & federal territories",
+  "category": "subnational",
+  "country": "MY",
+  "group": "States & Federal Territories",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "MY",
+  "simplify": "8%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "MalaysiaStates",
+  "matchNames": true,
+  "missingFlags": "allow",
+  "wikidataFallback": false,
+  "exclude": [],
+  "ignoredWords": [
+    "federal",
+    "of",
+    "states",
+    "territories",
+    "the"
+  ]
+}

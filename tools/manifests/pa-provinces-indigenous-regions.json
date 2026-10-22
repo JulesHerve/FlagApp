@@ -1,0 +1,42 @@
+{
+  "id": "pa-provinces-indigenous-regions",
+  "generated": true,
+  "title": "Panama — Provinces & Indigenous Regions",
+  "subtitle": "12 provinces & indigenous regions",
+  "category": "subnational",
+  "country": "PA",
+  "group": "Provinces & Indigenous Regions",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "PA",
+  "simplify": "8%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "PanamaProvinces",
+  "matchNames": true,
+  "missingFlags": "allow",
+  "wikidataFallback": false,
+  "exclude": [],
+  "ignoredWords": [
+    "indigenous",
+    "of",
+    "provinces",
+    "regions",
+    "the"
+  ],
+  "overrides": {
+    "PA-KY": {
+      "name": "Guna Yala"
+    },
+    "PA-EM": {
+      "name": "Emberá-Wounaan Comarca"
+    },
+    "PA-8": {
+      "name": "Panamá"
+    },
+    "PA-NB": {
+      "name": "Ngöbe-Buglé Comarca"
+    }
+  }
+}

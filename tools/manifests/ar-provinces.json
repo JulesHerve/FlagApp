@@ -1,0 +1,35 @@
+{
+  "id": "ar-provinces",
+  "generated": true,
+  "title": "Argentina — Provinces",
+  "subtitle": "24 provinces",
+  "category": "subnational",
+  "country": "AR",
+  "group": "Provinces",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "AR",
+  "simplify": "8%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "ArgentinaProvinces",
+  "matchNames": true,
+  "missingFlags": "allow",
+  "wikidataFallback": false,
+  "exclude": [],
+  "ignoredWords": [
+    "of",
+    "provinces",
+    "the"
+  ],
+  "overrides": {
+    "AR-C": {
+      "name": "Buenos Aires City",
+      "aliases": [
+        "Ciudad Autónoma de Buenos Aires",
+        "CABA"
+      ]
+    }
+  }
+}

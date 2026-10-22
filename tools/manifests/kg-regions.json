@@ -1,0 +1,31 @@
+{
+  "id": "kg-regions",
+  "generated": true,
+  "title": "Kyrgyzstan — Regions",
+  "subtitle": "8 regions",
+  "category": "subnational",
+  "country": "KG",
+  "group": "Regions",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "KG",
+  "simplify": "8%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "KyrgyzstanRegions",
+  "matchNames": true,
+  "missingFlags": "allow",
+  "wikidataFallback": false,
+  "exclude": [],
+  "ignoredWords": [
+    "of",
+    "regions",
+    "the"
+  ],
+  "overrides": {
+    "KG-Y": {
+      "name": "Issyk-Kul"
+    }
+  }
+}

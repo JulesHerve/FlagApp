@@ -1,0 +1,83 @@
+{
+  "id": "lk-provinces",
+  "generated": true,
+  "title": "Sri Lanka — Provinces",
+  "subtitle": "9 provinces",
+  "category": "subnational",
+  "country": "LK",
+  "group": "Provinces",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "LK",
+  "simplify": "8%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "SriLankaProvinces",
+  "matchNames": true,
+  "missingFlags": "allow",
+  "wikidataFallback": false,
+  "exclude": [],
+  "ignoredWords": [
+    "of",
+    "provinces",
+    "the"
+  ],
+  "groupBy": "region_cod",
+  "overrides": {
+    "LK-53": {
+      "name": "Trincomalee"
+    },
+    "LK-45": {
+      "name": "Mullaitivu"
+    },
+    "LK-41": {
+      "name": "Jaffna"
+    },
+    "LK-42": {
+      "name": "Kilinochchi"
+    },
+    "LK-43": {
+      "name": "Mannar"
+    },
+    "LK-62": {
+      "name": "Puttalam"
+    },
+    "LK-11": {
+      "name": "Colombo"
+    },
+    "LK-13": {
+      "name": "Kalutara"
+    },
+    "LK-33": {
+      "name": "Hambantota"
+    },
+    "LK-51": {
+      "name": "Batticaloa"
+    },
+    "LK-82": {
+      "name": "Monaragala"
+    },
+    "LK-92": {
+      "name": "Kegalle"
+    },
+    "LK-72": {
+      "name": "Polonnaruwa"
+    },
+    "LK-61": {
+      "name": "Kurunegala"
+    },
+    "LK-71": {
+      "name": "Anuradhapura"
+    },
+    "LK-23": {
+      "name": "Nuwara Eliya"
+    },
+    "LK-44": {
+      "name": "Vavuniya"
+    },
+    "LK-21": {
+      "name": "Kandy"
+    }
+  }
+}

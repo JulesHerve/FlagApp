@@ -1,0 +1,31 @@
+{
+  "id": "sb-provinces",
+  "generated": true,
+  "title": "Solomon Islands — Provinces",
+  "subtitle": "9 provinces",
+  "category": "subnational",
+  "country": "SB",
+  "group": "Provinces",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "SB",
+  "simplify": "8%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "SolomonIslandsProvinces",
+  "matchNames": true,
+  "missingFlags": "allow",
+  "wikidataFallback": false,
+  "exclude": [],
+  "ignoredWords": [
+    "of",
+    "provinces",
+    "the"
+  ],
+  "overrides": {
+    "SB-MK": {
+      "name": "Makira-Ulawa"
+    }
+  }
+}

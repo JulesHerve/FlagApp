@@ -1,0 +1,26 @@
+{
+  "id": "gy-regions",
+  "generated": true,
+  "title": "Guyana — Regions",
+  "subtitle": "10 regions",
+  "category": "subnational",
+  "country": "GY",
+  "group": "Regions",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "GY",
+  "simplify": "8%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "GuyanaRegions",
+  "matchNames": true,
+  "missingFlags": "allow",
+  "wikidataFallback": false,
+  "exclude": [],
+  "ignoredWords": [
+    "of",
+    "regions",
+    "the"
+  ]
+}

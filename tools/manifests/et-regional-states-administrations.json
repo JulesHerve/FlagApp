@@ -1,0 +1,39 @@
+{
+  "id": "et-regional-states-administrations",
+  "generated": true,
+  "title": "Ethiopia — Regional States & Administrations",
+  "subtitle": "11 regional states & administrations",
+  "category": "subnational",
+  "country": "ET",
+  "group": "Regional States & Administrations",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "ET",
+  "simplify": "8%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "EthiopiaRegionalStates",
+  "matchNames": true,
+  "missingFlags": "allow",
+  "wikidataFallback": false,
+  "exclude": [],
+  "ignoredWords": [
+    "administrations",
+    "of",
+    "regional",
+    "states",
+    "the"
+  ],
+  "overrides": {
+    "ET-BE": {
+      "name": "Benishangul-Gumuz"
+    },
+    "ET-OR": {
+      "name": "Oromia"
+    },
+    "ET-SN": {
+      "note": "Split into Sidama, South West Ethiopia, South Ethiopia and Central Ethiopia between 2020 and 2023."
+    }
+  }
+}

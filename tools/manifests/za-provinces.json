@@ -1,0 +1,27 @@
+{
+  "id": "za-provinces",
+  "generated": true,
+  "title": "South Africa — Provinces",
+  "subtitle": "9 provinces",
+  "category": "subnational",
+  "country": "ZA",
+  "group": "Provinces",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "ZA",
+  "simplify": "8%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "SouthAfricaProvinces",
+  "matchNames": true,
+  "missingFlags": "allow",
+  "wikidataFallback": false,
+  "exclude": [],
+  "ignoredWords": [
+    "of",
+    "provinces",
+    "the"
+  ],
+  "flagNote": "These subdivisions have no official flags; their coats of arms are shown, as is customary."
+}

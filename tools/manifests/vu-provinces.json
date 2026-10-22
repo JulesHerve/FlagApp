@@ -1,0 +1,26 @@
+{
+  "id": "vu-provinces",
+  "generated": true,
+  "title": "Vanuatu — Provinces",
+  "subtitle": "6 provinces",
+  "category": "subnational",
+  "country": "VU",
+  "group": "Provinces",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "VU",
+  "simplify": "8%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "VanuatuProvinces",
+  "matchNames": true,
+  "missingFlags": "allow",
+  "wikidataFallback": false,
+  "exclude": [],
+  "ignoredWords": [
+    "of",
+    "provinces",
+    "the"
+  ]
+}

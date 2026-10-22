@@ -1,0 +1,31 @@
+{
+  "id": "wf-kingdoms",
+  "generated": true,
+  "title": "Wallis and Futuna — Kingdoms",
+  "subtitle": "3 kingdoms",
+  "category": "subnational",
+  "country": "WF",
+  "group": "Kingdoms",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "WF",
+  "simplify": "8%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "WallisAndFutunaKingdoms",
+  "matchNames": true,
+  "missingFlags": "allow",
+  "wikidataFallback": false,
+  "exclude": [],
+  "ignoredWords": [
+    "kingdoms",
+    "of",
+    "the"
+  ],
+  "overrides": {
+    "WF-UV": {
+      "name": "Uvea"
+    }
+  }
+}

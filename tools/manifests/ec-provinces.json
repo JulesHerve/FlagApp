@@ -1,0 +1,43 @@
+{
+  "id": "ec-provinces",
+  "generated": true,
+  "title": "Ecuador — Provinces",
+  "subtitle": "24 provinces",
+  "category": "subnational",
+  "country": "EC",
+  "group": "Provinces",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "EC",
+  "simplify": "8%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "EcuadorProvinces",
+  "matchNames": true,
+  "missingFlags": "allow",
+  "wikidataFallback": false,
+  "exclude": [],
+  "ignoredWords": [
+    "of",
+    "provinces",
+    "the"
+  ],
+  "overrides": {
+    "EC-U": {
+      "name": "Sucumbíos"
+    },
+    "EC-S": {
+      "name": "Morona-Santiago"
+    },
+    "EC-M": {
+      "name": "Manabí"
+    },
+    "EC-B": {
+      "name": "Bolívar"
+    },
+    "EC-R": {
+      "name": "Los Ríos"
+    }
+  }
+}

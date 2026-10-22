@@ -1,0 +1,41 @@
+{
+  "id": "cl-regions",
+  "generated": true,
+  "title": "Chile — Regions",
+  "subtitle": "16 regions",
+  "category": "subnational",
+  "country": "CL",
+  "group": "Regions",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "CL",
+  "simplify": "8%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "ChileRegions",
+  "matchNames": true,
+  "missingFlags": "allow",
+  "wikidataFallback": false,
+  "exclude": [],
+  "ignoredWords": [
+    "of",
+    "regions",
+    "the"
+  ],
+  "flagNote": "Many of these flags show the subdivision's seal, emblem or logo.",
+  "overrides": {
+    "CL-AR": {
+      "name": "Araucanía"
+    },
+    "CL-BI": {
+      "name": "Biobío"
+    },
+    "CL-AI": {
+      "name": "Aysén"
+    },
+    "CL-MA": {
+      "name": "Magellan and the Chilean Antarctic"
+    }
+  }
+}

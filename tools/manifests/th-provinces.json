@@ -1,0 +1,39 @@
+{
+  "id": "th-provinces",
+  "generated": true,
+  "title": "Thailand — Provinces",
+  "subtitle": "77 provinces",
+  "category": "subnational",
+  "country": "TH",
+  "group": "Provinces",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "TH",
+  "simplify": "8%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "ThailandProvinces",
+  "matchNames": true,
+  "missingFlags": "allow",
+  "wikidataFallback": false,
+  "exclude": [],
+  "ignoredWords": [
+    "of",
+    "provinces",
+    "the"
+  ],
+  "flagNote": "Many of these flags show the subdivision's seal, emblem or logo.",
+  "overrides": {
+    "TH-82": {
+      "name": "Phang Nga"
+    },
+    "TH-16": {
+      "name": "Lopburi"
+    },
+    "TH-58": {
+      "flag": {},
+      "note": "No reliable image of this flag yet, so it isn't asked in quizzes."
+    }
+  }
+}

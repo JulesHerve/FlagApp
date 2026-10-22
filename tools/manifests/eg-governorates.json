@@ -1,0 +1,95 @@
+{
+  "id": "eg-governorates",
+  "generated": true,
+  "title": "Egypt — Governorates",
+  "subtitle": "27 governorates",
+  "category": "subnational",
+  "country": "EG",
+  "group": "Governorates",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "EG",
+  "simplify": "8%",
+  "minIslandKm2": 10,
+  "precision": 3,
+  "markerKm2": "auto",
+  "flags": "subdivision",
+  "folder": "EgyptGovernorates",
+  "matchNames": true,
+  "missingFlags": "allow",
+  "wikidataFallback": false,
+  "exclude": [],
+  "ignoredWords": [
+    "governorates",
+    "of",
+    "the"
+  ],
+  "flagNote": "Many of these flags show the subdivision's seal, emblem or logo.",
+  "overrides": {
+    "EG-SIN": {
+      "name": "North Sinai"
+    },
+    "EG-BA": {
+      "name": "Red Sea"
+    },
+    "EG-MT": {
+      "name": "Matrouh"
+    },
+    "EG-WAD": {
+      "name": "New Valley"
+    },
+    "EG-SUZ": {
+      "name": "Suez"
+    },
+    "EG-JS": {
+      "name": "South Sinai"
+    },
+    "EG-PTS": {
+      "name": "Port Said"
+    },
+    "EG-DK": {
+      "name": "Dakahlia"
+    },
+    "EG-SHR": {
+      "name": "Al Sharqia"
+    },
+    "EG-IS": {
+      "name": "Ismailia"
+    },
+    "EG-DT": {
+      "name": "Damietta"
+    },
+    "EG-KFS": {
+      "name": "Kafr el-Sheikh"
+    },
+    "EG-BH": {
+      "name": "Beheira"
+    },
+    "EG-ALX": {
+      "name": "Alexandria"
+    },
+    "EG-C": {
+      "name": "Cairo"
+    },
+    "EG-FYM": {
+      "name": "Faiyum"
+    },
+    "EG-BNS": {
+      "name": "Beni Suef"
+    },
+    "EG-MNF": {
+      "name": "Monufia"
+    },
+    "EG-KB": {
+      "name": "Qalyubia"
+    },
+    "EG-GH": {
+      "name": "Gharbia"
+    },
+    "EG-SHG": {
+      "name": "Sohag"
+    },
+    "EG-KN": {
+      "name": "Qena"
+    }
+  }
+}
