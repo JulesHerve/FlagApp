@@ -1,0 +1,82 @@
+{
+  "id": "us-states",
+  "title": "United States — States",
+  "subtitle": "50 states and the District of Columbia",
+  "category": "subnational",
+  "country": "US",
+  "group": "States",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "US",
+  "simplify": "3%",
+  "minIslandKm2": 300,
+  "precision": 2,
+  "markerKm2": 30000,
+  "camera": {
+    "center": [
+      44,
+      -118
+    ],
+    "span": [
+      48,
+      100
+    ]
+  },
+  "flags": "wikidata",
+  "ignoredWords": [
+    "state"
+  ],
+  "famous": [
+    "US-CA",
+    "US-TX",
+    "US-NY",
+    "US-FL",
+    "US-HI",
+    "US-AK",
+    "US-AZ",
+    "US-CO",
+    "US-NM",
+    "US-WA"
+  ],
+  "obscure": [
+    "US-ND",
+    "US-SD",
+    "US-NE",
+    "US-KS",
+    "US-IA",
+    "US-ID",
+    "US-MT",
+    "US-WY",
+    "US-KY",
+    "US-WV",
+    "US-VT",
+    "US-NH",
+    "US-DE",
+    "US-CT",
+    "US-MI",
+    "US-WI",
+    "US-MN",
+    "US-OR",
+    "US-NV",
+    "US-UT"
+  ],
+  "overrides": {
+    "US-DC": {
+      "name": "District of Columbia",
+      "aliases": [
+        "Washington DC",
+        "Washington D.C.",
+        "DC"
+      ]
+    },
+    "US-WA": {
+      "aliases": [
+        "Washington State"
+      ]
+    },
+    "US-GA": {
+      "aliases": [
+        "Georgia (U.S. state)"
+      ]
+    }
+  }
+}

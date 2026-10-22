@@ -1,0 +1,125 @@
+import CoreLocation
+import Foundation
+
+/// A map pack: a set of regions, each with a flag and a shape on the map.
+/// Packs are produced by `tools/build_packs.py` and bundled as JSON.
+struct Pack: Codable, Identifiable, Hashable {
+    struct Camera: Codable, Hashable {
+        /// [latitude, longitude]
+        let center: [Double]
+        /// [latitudeDelta, longitudeDelta]
+        let span: [Double]
+    }
+
+    let id: String
+    let version: Int
+    let title: String
+    let subtitle: String?
+    let category: String
+    let group: String?
+    let country: String?
+    let camera: Camera
+    let ignoredWords: [String]
+    let disputedNote: String?
+    let attribution: [String]
+    let regions: [Region]
+
+    func region(id: String) -> Region? {
+        regions.first { $0.id == id }
+    }
+
+    static func == (lhs: Pack, rhs: Pack) -> Bool { lhs.id == rhs.id && lhs.version == rhs.version }
+    func hash(into hasher: inout Hasher) { hasher.combine(id) }
+}
+
+struct Region: Codable, Identifiable, Hashable {
+    let id: String
+    let name: String
+    let aliases: [String]?
+    let localName: String?
+    /// 1 = famous, 2 = medium, 3 = obscure.
+    let difficulty: Int
+    let flag: FlagSource
+    /// [latitude, longitude] of a point inside the region, used for markers.
+    let label: [Double]?
+    /// Polygons → rings → flat [lon, lat, lon, lat, …]. The first ring of each polygon is
+    /// the outer boundary; any further rings are holes.
+    let polygons: [[[Double]]]
+    let wikidata: String?
+    let note: String?
+    /// True when the region is too small to tap reliably and should get a marker dot.
+    let marker: Bool?
+
+    var showsMarker: Bool { (marker ?? false) || polygons.isEmpty }
+
+    var labelCoordinate: CLLocationCoordinate2D? {
+        guard let label, label.count == 2 else { return nil }
+        return CLLocationCoordinate2D(latitude: label[0], longitude: label[1])
+    }
+
+    var allNames: [String] { [name] + (aliases ?? []) }
+
+    var difficultyLabel: String {
+        switch difficulty {
+        case ...1: "Famous"
+        case 2: "Medium"
+        default: "Obscure"
+        }
+    }
+
+    static func == (lhs: Region, rhs: Region) -> Bool { lhs.id == rhs.id }
+    func hash(into hasher: inout Hasher) { hasher.combine(id) }
+}
+
+/// Where a region's flag image comes from.
+enum FlagSource: Codable, Hashable {
+    /// A PNG bundled in `Resources/Flags`.
+    case asset(String)
+    /// A file on Wikimedia Commons, e.g. "Flag of Tokyo Metropolis.svg".
+    case commons(String)
+    /// A Wikidata item whose "flag image" (P41) property is resolved at runtime.
+    case wikidata(String)
+    case none
+
+    private enum CodingKeys: String, CodingKey { case asset, commons, wikidata }
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        if let value = try container.decodeIfPresent(String.self, forKey: .asset) {
+            self = .asset(value)
+        } else if let value = try container.decodeIfPresent(String.self, forKey: .commons) {
+            self = .commons(value)
+        } else if let value = try container.decodeIfPresent(String.self, forKey: .wikidata) {
+            self = .wikidata(value)
+        } else {
+            self = .none
+        }
+    }
+
+    func encode(to encoder: Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        switch self {
+        case .asset(let value): try container.encode(value, forKey: .asset)
+        case .commons(let value): try container.encode(value, forKey: .commons)
+        case .wikidata(let value): try container.encode(value, forKey: .wikidata)
+        case .none: break
+        }
+    }
+
+    var cacheKey: String {
+        switch self {
+        case .asset(let value): "asset-\(value)"
+        case .commons(let value): "commons-\(value)"
+        case .wikidata(let value): "wikidata-\(value)"
+        case .none: "none"
+        }
+    }
+}
+
+/// Identifies a region within a pack. The same flag can appear in more than one pack.
+struct RegionRef: Hashable, Codable {
+    let packID: String
+    let regionID: String
+
+    var key: String { "\(packID)/\(regionID)" }
+}

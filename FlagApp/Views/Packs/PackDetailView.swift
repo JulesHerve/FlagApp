@@ -1,0 +1,187 @@
+import SwiftData
+import SwiftUI
+
+struct PackDetailView: View {
+    let packID: String
+
+    @Environment(PackStore.self) private var store
+
+    var body: some View {
+        if let pack = store.pack(id: packID) {
+            PackDetailContent(pack: pack, geometry: store.geometry(for: pack))
+        } else {
+            ContentUnavailableView("Pack unavailable", systemImage: "exclamationmark.triangle",
+                                   description: Text("This pack couldn't be loaded."))
+        }
+    }
+}
+
+private struct PackDetailContent: View {
+    enum Sort: String, CaseIterable, Identifiable {
+        case name = "Name", difficulty = "Difficulty", progress = "Progress"
+        var id: String { rawValue }
+    }
+
+    let pack: Pack
+    let geometry: PackGeometry
+
+    @Environment(\.modelContext) private var context
+    @Query private var records: [ReviewRecord]
+    @State private var selectedRegion: Region?
+    @State private var quizRequest: QuizRequest?
+    @State private var sort = Sort.name
+    @State private var isConfirmingReset = false
+
+    private let columns = [GridItem(.adaptive(minimum: 96), spacing: 10)]
+
+    init(pack: Pack, geometry: PackGeometry) {
+        self.pack = pack
+        self.geometry = geometry
+        let packID = pack.id
+        _records = Query(filter: #Predicate<ReviewRecord> { $0.packID == packID })
+    }
+
+    var body: some View {
+        let mastery = Dictionary(records.map { ($0.regionID, Mastery($0.state)) },
+                                 uniquingKeysWith: { first, _ in first })
+
+        List {
+            Section {
+                RegionMapView(
+                    pack: pack,
+                    geometry: geometry,
+                    fill: { (mastery[$0.id] ?? .new).color },
+                    onTap: { selectedRegion = $0 }
+                )
+                .frame(height: 320)
+                .listRowInsets(EdgeInsets())
+
+                MasteryLegend(counts: counts(mastery))
+            } footer: {
+                Text("Tap a region to see its flag.")
+            }
+
+            Section("Play") {
+                ForEach(GameMode.allCases) { mode in
+                    Button {
+                        quizRequest = QuizRequest(pack: pack, mode: mode)
+                    } label: {
+                        Label {
+                            VStack(alignment: .leading) {
+                                Text(mode.title).foregroundStyle(.primary)
+                                Text(mode.subtitle).font(.caption).foregroundStyle(.secondary)
+                            }
+                        } icon: {
+                            Image(systemName: mode.symbol)
+                        }
+                    }
+                }
+            }
+
+            if let note = pack.disputedNote {
+                Section {
+                    Label(note, systemImage: "info.circle")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+            }
+
+            Section {
+                LazyVGrid(columns: columns, spacing: 10) {
+                    ForEach(sortedRegions(mastery)) { region in
+                        FlagTile(packID: pack.id, region: region, mastery: mastery[region.id] ?? .new) {
+                            selectedRegion = region
+                        }
+                    }
+                }
+                .padding(.vertical, 4)
+            } header: {
+                HStack {
+                    Text("Flags")
+                    Spacer()
+                    Picker("Sort", selection: $sort) {
+                        ForEach(Sort.allCases) { Text($0.rawValue).tag($0) }
+                    }
+                    .pickerStyle(.menu)
+                    .textCase(nil)
+                }
+            }
+
+            Section("Sources") {
+                ForEach(pack.attribution, id: \.self) { line in
+                    Text(line).font(.footnote).foregroundStyle(.secondary)
+                }
+            }
+        }
+        .navigationTitle(pack.title)
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .primaryAction) {
+                Menu {
+                    Button("Reset progress", systemImage: "arrow.counterclockwise", role: .destructive) {
+                        isConfirmingReset = true
+                    }
+                } label: {
+                    Image(systemName: "ellipsis.circle")
+                }
+                .accessibilityLabel("More")
+            }
+        }
+        .confirmationDialog("Reset progress for \(pack.title)?", isPresented: $isConfirmingReset, titleVisibility: .visible) {
+            Button("Reset progress", role: .destructive) {
+                ProgressStore.resetProgress(forPack: pack.id, in: context)
+            }
+        } message: {
+            Text("Your favourites are kept.")
+        }
+        .sheet(item: $selectedRegion) { region in
+            RegionDetailView(pack: pack, geometry: geometry, region: region)
+        }
+        .quizLauncher($quizRequest)
+    }
+
+    private func counts(_ mastery: [String: Mastery]) -> [Mastery: Int] {
+        var counts = Dictionary(uniqueKeysWithValues: Mastery.allCases.map { ($0, 0) })
+        for region in pack.regions {
+            counts[mastery[region.id] ?? .new, default: 0] += 1
+        }
+        return counts
+    }
+
+    private func sortedRegions(_ mastery: [String: Mastery]) -> [Region] {
+        switch sort {
+        case .name:
+            return pack.regions
+        case .difficulty:
+            return pack.regions.sorted { ($0.difficulty, $0.name) < ($1.difficulty, $1.name) }
+        case .progress:
+            return pack.regions.sorted {
+                let a = mastery[$0.id] ?? .new, b = mastery[$1.id] ?? .new
+                return a == b ? $0.name < $1.name : a < b
+            }
+        }
+    }
+}
+
+private struct MasteryLegend: View {
+    let counts: [Mastery: Int]
+
+    var body: some View {
+        HStack {
+            ForEach(Mastery.allCases, id: \.self) { level in
+                HStack(spacing: 6) {
+                    RoundedRectangle(cornerRadius: 3)
+                        .fill(level.color)
+                        .overlay { RoundedRectangle(cornerRadius: 3).strokeBorder(MapPalette.border.opacity(0.4)) }
+                        .frame(width: 14, height: 14)
+                    VStack(alignment: .leading, spacing: 0) {
+                        Text("\(counts[level] ?? 0)").font(.subheadline.bold().monospacedDigit())
+                        Text(level.title).font(.caption2).foregroundStyle(.secondary)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .accessibilityElement(children: .combine)
+            }
+        }
+    }
+}

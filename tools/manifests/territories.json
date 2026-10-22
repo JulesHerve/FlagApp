@@ -1,0 +1,260 @@
+{
+  "id": "territories",
+  "title": "Territories & Special Regions",
+  "subtitle": "Dependencies, crown dependencies, SARs and autonomous regions",
+  "category": "national",
+  "group": "Dependent territories",
+  "source": "ne_50m_admin_0_countries",
+  "simplify": "15%",
+  "minIslandKm2": 50,
+  "precision": 2,
+  "markerKm2": 25000,
+  "camera": {
+    "center": [
+      20,
+      -20
+    ],
+    "span": [
+      140,
+      360
+    ]
+  },
+  "flags": "bundled",
+  "regions": [
+    "PR",
+    "GU",
+    "AS",
+    "MP",
+    "VI",
+    "AI",
+    "BM",
+    "VG",
+    "KY",
+    "FK",
+    "GS",
+    "IO",
+    "MS",
+    "PN",
+    "SH",
+    "TC",
+    "JE",
+    "GG",
+    "IM",
+    "PF",
+    "NC",
+    "WF",
+    "PM",
+    "BL",
+    "MF",
+    "TF",
+    "AW",
+    "CW",
+    "SX",
+    "GL",
+    "FO",
+    "AX",
+    "HK",
+    "MO",
+    "CK",
+    "NU",
+    "NF",
+    "HM"
+  ],
+  "overrides": {
+    "PR": {
+      "note": "Unincorporated territory of the United States"
+    },
+    "GU": {
+      "note": "Unincorporated territory of the United States"
+    },
+    "AS": {
+      "note": "Unincorporated territory of the United States"
+    },
+    "MP": {
+      "note": "Commonwealth in political union with the United States"
+    },
+    "VI": {
+      "aliases": [
+        "US Virgin Islands",
+        "USVI"
+      ],
+      "note": "Unincorporated territory of the United States"
+    },
+    "AI": {
+      "note": "British Overseas Territory"
+    },
+    "BM": {
+      "note": "British Overseas Territory"
+    },
+    "VG": {
+      "aliases": [
+        "BVI"
+      ],
+      "note": "British Overseas Territory"
+    },
+    "KY": {
+      "note": "British Overseas Territory"
+    },
+    "FK": {
+      "aliases": [
+        "Falklands",
+        "Malvinas"
+      ],
+      "note": "British Overseas Territory; sovereignty claimed by Argentina"
+    },
+    "GS": {
+      "note": "British Overseas Territory"
+    },
+    "IO": {
+      "aliases": [
+        "BIOT",
+        "Chagos Islands"
+      ],
+      "note": "British Overseas Territory; sovereignty claimed by Mauritius"
+    },
+    "MS": {
+      "note": "British Overseas Territory"
+    },
+    "PN": {
+      "note": "British Overseas Territory"
+    },
+    "SH": {
+      "aliases": [
+        "St Helena",
+        "Saint Helena, Ascension and Tristan da Cunha"
+      ],
+      "note": "British Overseas Territory"
+    },
+    "TC": {
+      "note": "British Overseas Territory"
+    },
+    "JE": {
+      "note": "British Crown Dependency"
+    },
+    "GG": {
+      "note": "British Crown Dependency"
+    },
+    "IM": {
+      "note": "British Crown Dependency"
+    },
+    "PF": {
+      "note": "Overseas collectivity of France"
+    },
+    "NC": {
+      "note": "Special collectivity of France"
+    },
+    "WF": {
+      "note": "Overseas collectivity of France"
+    },
+    "PM": {
+      "note": "Overseas collectivity of France"
+    },
+    "BL": {
+      "note": "Overseas collectivity of France"
+    },
+    "MF": {
+      "note": "Overseas collectivity of France"
+    },
+    "TF": {
+      "note": "Overseas territory of France"
+    },
+    "AW": {
+      "note": "Constituent country of the Kingdom of the Netherlands"
+    },
+    "CW": {
+      "note": "Constituent country of the Kingdom of the Netherlands"
+    },
+    "SX": {
+      "note": "Constituent country of the Kingdom of the Netherlands"
+    },
+    "GL": {
+      "note": "Autonomous territory within the Kingdom of Denmark"
+    },
+    "FO": {
+      "aliases": [
+        "Faeroe Islands"
+      ],
+      "note": "Autonomous territory within the Kingdom of Denmark"
+    },
+    "AX": {
+      "name": "Åland",
+      "aliases": [
+        "Aland",
+        "Aland Islands",
+        "Åland Islands"
+      ],
+      "note": "Autonomous region of Finland"
+    },
+    "HK": {
+      "note": "Special administrative region of China"
+    },
+    "MO": {
+      "name": "Macau",
+      "aliases": [
+        "Macao"
+      ],
+      "note": "Special administrative region of China"
+    },
+    "CK": {
+      "note": "Self-governing state in free association with New Zealand"
+    },
+    "NU": {
+      "note": "Self-governing state in free association with New Zealand"
+    },
+    "NF": {
+      "note": "External territory of Australia"
+    },
+    "HM": {
+      "aliases": [
+        "Heard and McDonald Islands"
+      ],
+      "note": "External territory of Australia"
+    }
+  },
+  "extras": [
+    {
+      "id": "GI",
+      "name": "Gibraltar",
+      "point": [
+        36.14,
+        -5.35
+      ],
+      "difficulty": 2,
+      "note": "British Overseas Territory"
+    },
+    {
+      "id": "TK",
+      "name": "Tokelau",
+      "point": [
+        -9.2,
+        -171.85
+      ],
+      "difficulty": 3,
+      "note": "Dependent territory of New Zealand"
+    },
+    {
+      "id": "CX",
+      "name": "Christmas Island",
+      "point": [
+        -10.49,
+        105.62
+      ],
+      "difficulty": 3,
+      "note": "External territory of Australia"
+    },
+    {
+      "id": "CC",
+      "name": "Cocos (Keeling) Islands",
+      "aliases": [
+        "Cocos Islands",
+        "Keeling Islands"
+      ],
+      "point": [
+        -12.17,
+        96.84
+      ],
+      "difficulty": 3,
+      "note": "External territory of Australia"
+    }
+  ]
+}

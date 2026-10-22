@@ -1,0 +1,23 @@
+{
+  "id": "jp-prefectures",
+  "title": "Japan — Prefectures",
+  "subtitle": "47 prefectures of Japan",
+  "category": "subnational",
+  "country": "JP",
+  "group": "Prefectures",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "JP",
+  "simplify": "12%",
+  "minIslandKm2": 150,
+  "precision": 3,
+  "markerKm2": 0,
+  "flags": "wikidata",
+  "localNameField": "name_ja",
+  "ignoredWords": ["prefecture", "metropolis", "ken", "fu", "to"],
+  "famous": ["JP-01", "JP-13", "JP-26", "JP-27", "JP-47", "JP-14", "JP-34"],
+  "obscure": ["JP-05", "JP-06", "JP-16", "JP-18", "JP-31", "JP-32", "JP-36", "JP-37", "JP-38", "JP-39", "JP-41", "JP-44", "JP-45"],
+  "overrides": {
+    "JP-01": { "name": "Hokkaidō" },
+    "JP-13": { "aliases": ["Tokyo Metropolis"] }
+  }
+}

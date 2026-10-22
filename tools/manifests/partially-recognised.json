@@ -1,0 +1,74 @@
+{
+  "id": "partially-recognised",
+  "title": "Partially Recognised & De Facto States",
+  "subtitle": "States with limited international recognition",
+  "category": "national",
+  "group": "Partially recognised states",
+  "source": "ne_50m_admin_0_countries",
+  "simplify": "15%",
+  "minIslandKm2": 50,
+  "precision": 2,
+  "markerKm2": 25000,
+  "camera": {
+    "center": [
+      30,
+      40
+    ],
+    "span": [
+      50,
+      110
+    ]
+  },
+  "flags": "bundled",
+  "disputedNote": "Borders shown follow Natural Earth's de facto boundaries and are not an endorsement of any claim.",
+  "regions": [
+    "XK",
+    "TW",
+    "EH",
+    "Q34754",
+    "Q23681"
+  ],
+  "overrides": {
+    "XK": {
+      "note": "Recognised by roughly half of UN member states; claimed by Serbia"
+    },
+    "TW": {
+      "aliases": [
+        "Republic of China",
+        "ROC"
+      ],
+      "note": "Governed by the Republic of China; claimed by the People's Republic of China"
+    },
+    "EH": {
+      "name": "Sahrawi Arab Democratic Republic",
+      "aliases": [
+        "Western Sahara",
+        "SADR",
+        "Sahrawi Republic"
+      ],
+      "note": "Disputed territory; flag shown is that of the SADR. Most of the territory is administered by Morocco."
+    },
+    "Q34754": {
+      "id": "SOMALILAND",
+      "name": "Somaliland",
+      "flag": {
+        "wikidata": "Q34754"
+      },
+      "difficulty": 3,
+      "note": "De facto independent; internationally considered part of Somalia"
+    },
+    "Q23681": {
+      "id": "NORTHERN-CYPRUS",
+      "name": "Northern Cyprus",
+      "aliases": [
+        "Turkish Republic of Northern Cyprus",
+        "TRNC"
+      ],
+      "flag": {
+        "wikidata": "Q23681"
+      },
+      "difficulty": 3,
+      "note": "Recognised only by Turkey; internationally considered part of Cyprus"
+    }
+  }
+}

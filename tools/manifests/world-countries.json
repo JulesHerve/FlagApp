@@ -1,0 +1,348 @@
+{
+  "id": "world-countries",
+  "title": "Countries of the World",
+  "subtitle": "193 UN members and 2 observer states",
+  "category": "national",
+  "group": "Sovereign states",
+  "source": "ne_50m_admin_0_countries",
+  "simplify": "8%",
+  "minIslandKm2": 2500,
+  "precision": 2,
+  "markerKm2": 25000,
+  "camera": {
+    "center": [
+      25,
+      10
+    ],
+    "span": [
+      140,
+      360
+    ]
+  },
+  "flags": "bundled",
+  "regions": [
+    "AF",
+    "AL",
+    "DZ",
+    "AD",
+    "AO",
+    "AG",
+    "AR",
+    "AM",
+    "AU",
+    "AT",
+    "AZ",
+    "BS",
+    "BH",
+    "BD",
+    "BB",
+    "BY",
+    "BE",
+    "BZ",
+    "BJ",
+    "BT",
+    "BO",
+    "BA",
+    "BW",
+    "BR",
+    "BN",
+    "BG",
+    "BF",
+    "BI",
+    "CV",
+    "KH",
+    "CM",
+    "CA",
+    "CF",
+    "TD",
+    "CL",
+    "CN",
+    "CO",
+    "KM",
+    "CG",
+    "CD",
+    "CR",
+    "CI",
+    "HR",
+    "CU",
+    "CY",
+    "CZ",
+    "DK",
+    "DJ",
+    "DM",
+    "DO",
+    "EC",
+    "EG",
+    "SV",
+    "GQ",
+    "ER",
+    "EE",
+    "SZ",
+    "ET",
+    "FJ",
+    "FI",
+    "FR",
+    "GA",
+    "GM",
+    "GE",
+    "DE",
+    "GH",
+    "GR",
+    "GD",
+    "GT",
+    "GN",
+    "GW",
+    "GY",
+    "HT",
+    "HN",
+    "HU",
+    "IS",
+    "IN",
+    "ID",
+    "IR",
+    "IQ",
+    "IE",
+    "IL",
+    "IT",
+    "JM",
+    "JP",
+    "JO",
+    "KZ",
+    "KE",
+    "KI",
+    "KP",
+    "KR",
+    "KW",
+    "KG",
+    "LA",
+    "LV",
+    "LB",
+    "LS",
+    "LR",
+    "LY",
+    "LI",
+    "LT",
+    "LU",
+    "MG",
+    "MW",
+    "MY",
+    "MV",
+    "ML",
+    "MT",
+    "MH",
+    "MR",
+    "MU",
+    "MX",
+    "FM",
+    "MD",
+    "MC",
+    "MN",
+    "ME",
+    "MA",
+    "MZ",
+    "MM",
+    "NA",
+    "NR",
+    "NP",
+    "NL",
+    "NZ",
+    "NI",
+    "NE",
+    "NG",
+    "MK",
+    "NO",
+    "OM",
+    "PK",
+    "PW",
+    "PA",
+    "PG",
+    "PY",
+    "PE",
+    "PH",
+    "PL",
+    "PT",
+    "QA",
+    "RO",
+    "RU",
+    "RW",
+    "KN",
+    "LC",
+    "VC",
+    "WS",
+    "SM",
+    "ST",
+    "SA",
+    "SN",
+    "RS",
+    "SC",
+    "SL",
+    "SG",
+    "SK",
+    "SI",
+    "SB",
+    "SO",
+    "ZA",
+    "SS",
+    "ES",
+    "LK",
+    "SD",
+    "SR",
+    "SE",
+    "CH",
+    "SY",
+    "TJ",
+    "TZ",
+    "TH",
+    "TL",
+    "TG",
+    "TO",
+    "TT",
+    "TN",
+    "TR",
+    "TM",
+    "TV",
+    "UG",
+    "UA",
+    "AE",
+    "GB",
+    "US",
+    "UY",
+    "UZ",
+    "VU",
+    "VE",
+    "VN",
+    "YE",
+    "ZM",
+    "ZW",
+    "VA",
+    "PS"
+  ],
+  "overrides": {
+    "US": {
+      "name": "United States",
+      "aliases": [
+        "USA",
+        "US",
+        "America",
+        "United States of America"
+      ]
+    },
+    "GB": {
+      "aliases": [
+        "UK",
+        "Britain",
+        "Great Britain"
+      ]
+    },
+    "CZ": {
+      "name": "Czechia",
+      "aliases": [
+        "Czech Republic"
+      ]
+    },
+    "CI": {
+      "name": "Côte d'Ivoire",
+      "aliases": [
+        "Ivory Coast"
+      ]
+    },
+    "CV": {
+      "name": "Cabo Verde",
+      "aliases": [
+        "Cape Verde"
+      ]
+    },
+    "TL": {
+      "name": "Timor-Leste",
+      "aliases": [
+        "East Timor"
+      ]
+    },
+    "CD": {
+      "aliases": [
+        "DR Congo",
+        "DRC",
+        "Congo-Kinshasa"
+      ]
+    },
+    "CG": {
+      "aliases": [
+        "Congo",
+        "Congo-Brazzaville"
+      ]
+    },
+    "CN": {
+      "name": "China",
+      "aliases": [
+        "People's Republic of China",
+        "PRC"
+      ]
+    },
+    "KP": {
+      "aliases": [
+        "DPRK"
+      ]
+    },
+    "MK": {
+      "aliases": [
+        "Macedonia"
+      ]
+    },
+    "SZ": {
+      "aliases": [
+        "Swaziland"
+      ]
+    },
+    "MM": {
+      "aliases": [
+        "Burma"
+      ]
+    },
+    "TR": {
+      "aliases": [
+        "Türkiye",
+        "Turkiye"
+      ]
+    },
+    "VA": {
+      "name": "Vatican City",
+      "aliases": [
+        "Holy See",
+        "Vatican"
+      ],
+      "note": "UN observer state"
+    },
+    "PS": {
+      "name": "Palestine",
+      "aliases": [
+        "State of Palestine"
+      ],
+      "note": "UN observer state. Recognised by most, but not all, UN members."
+    },
+    "FM": {
+      "aliases": [
+        "Micronesia"
+      ]
+    },
+    "BS": {
+      "aliases": [
+        "Bahamas"
+      ]
+    },
+    "GM": {
+      "aliases": [
+        "Gambia"
+      ]
+    },
+    "AE": {
+      "aliases": [
+        "UAE"
+      ]
+    },
+    "CF": {
+      "aliases": [
+        "CAR"
+      ]
+    }
+  }
+}

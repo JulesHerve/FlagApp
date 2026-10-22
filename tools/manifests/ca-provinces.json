@@ -1,0 +1,24 @@
+{
+  "id": "ca-provinces",
+  "title": "Canada — Provinces & Territories",
+  "subtitle": "10 provinces and 3 territories",
+  "category": "subnational",
+  "country": "CA",
+  "group": "Provinces",
+  "source": "ne_10m_admin_1_states_provinces",
+  "country_filter": "CA",
+  "simplify": "2%",
+  "minIslandKm2": 3000,
+  "precision": 2,
+  "markerKm2": 8000,
+  "flags": "wikidata",
+  "ignoredWords": ["province", "territory", "territories"],
+  "famous": ["CA-QC", "CA-ON", "CA-BC"],
+  "obscure": ["CA-NT", "CA-NU", "CA-YT", "CA-PE", "CA-NB"],
+  "overrides": {
+    "CA-QC": { "aliases": ["Québec"] },
+    "CA-NL": { "aliases": ["Newfoundland"] },
+    "CA-PE": { "aliases": ["PEI"] },
+    "CA-NT": { "aliases": ["NWT"] }
+  }
+}

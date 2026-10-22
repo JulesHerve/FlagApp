@@ -1,0 +1,238 @@
+{
+ "version": 1,
+ "sections": [
+  {
+   "id": "national",
+   "title": "Current National",
+   "symbol": "globe.europe.africa.fill",
+   "packs": [
+    {
+     "id": "world-countries",
+     "title": "Countries of the World",
+     "subtitle": "193 UN members and 2 observer states",
+     "regionCount": 195,
+     "available": true
+    },
+    {
+     "id": "territories",
+     "title": "Territories & Special Regions",
+     "subtitle": "Dependencies, crown dependencies, SARs and autonomous regions",
+     "regionCount": 42,
+     "available": true
+    },
+    {
+     "id": "partially-recognised",
+     "title": "Partially Recognised & De Facto States",
+     "subtitle": "States with limited international recognition",
+     "regionCount": 5,
+     "available": true
+    },
+    {
+     "id": "crown-dependencies",
+     "title": "Crown Dependencies & SARs",
+     "subtitle": "Jersey, Guernsey, Isle of Man, Hong Kong, Macau",
+     "available": false
+    },
+    {
+     "id": "autonomous-regions",
+     "title": "Autonomous Regions",
+     "subtitle": "Greenland, Faroes, Åland, Azores, Madeira and more",
+     "available": false
+    },
+    {
+     "id": "antarctic",
+     "title": "Antarctic Flags",
+     "subtitle": "Proposed and territorial flags of Antarctica",
+     "available": false
+    }
+   ]
+  },
+  {
+   "id": "subnational",
+   "title": "Subnational",
+   "symbol": "map.fill",
+   "packs": [
+    {
+     "id": "jp-prefectures",
+     "title": "Japan — Prefectures",
+     "subtitle": "47 prefectures of Japan",
+     "country": "JP",
+     "regionCount": 47,
+     "available": true
+    },
+    {
+     "id": "us-states",
+     "title": "United States — States",
+     "subtitle": "50 states and the District of Columbia",
+     "country": "US",
+     "regionCount": 51,
+     "available": true
+    },
+    {
+     "id": "ca-provinces",
+     "title": "Canada — Provinces & Territories",
+     "subtitle": "10 provinces and 3 territories",
+     "country": "CA",
+     "regionCount": 13,
+     "available": true
+    },
+    {
+     "id": "de-states",
+     "title": "Germany — States",
+     "subtitle": "16 Länder",
+     "country": "DE",
+     "available": false
+    },
+    {
+     "id": "ch-cantons",
+     "title": "Switzerland — Cantons",
+     "subtitle": "26 cantons",
+     "country": "CH",
+     "available": false
+    },
+    {
+     "id": "au-states",
+     "title": "Australia — States & Territories",
+     "subtitle": "8 states and territories",
+     "country": "AU",
+     "available": false
+    },
+    {
+     "id": "br-states",
+     "title": "Brazil — States",
+     "subtitle": "26 states and the Federal District",
+     "country": "BR",
+     "available": false
+    },
+    {
+     "id": "in-states",
+     "title": "India — States",
+     "subtitle": "28 states and 8 union territories",
+     "country": "IN",
+     "available": false
+    },
+    {
+     "id": "gb-counties",
+     "title": "UK — Counties",
+     "subtitle": "Historic and ceremonial counties",
+     "country": "GB",
+     "available": false
+    },
+    {
+     "id": "us-cities",
+     "title": "US — City Flags",
+     "subtitle": "Flags of major US cities",
+     "country": "US",
+     "available": false
+    }
+   ]
+  },
+  {
+   "id": "historical",
+   "title": "Historical",
+   "symbol": "building.columns.fill",
+   "packs": [
+    {
+     "id": "former-countries",
+     "title": "Former Countries",
+     "subtitle": "USSR, Yugoslavia, East Germany and more",
+     "available": false
+    },
+    {
+     "id": "soviet-republics",
+     "title": "Soviet & Yugoslav Republics",
+     "subtitle": "Defunct subdivisions",
+     "available": false
+    },
+    {
+     "id": "jp-han",
+     "title": "Japan — Han Domains",
+     "subtitle": "Feudal domain flags",
+     "country": "JP",
+     "available": false
+    },
+    {
+     "id": "hre-states",
+     "title": "Holy Roman Empire States",
+     "subtitle": "Duchies, electorates and free cities",
+     "available": false
+    },
+    {
+     "id": "princely-states",
+     "title": "Indian Princely States",
+     "subtitle": "Flags of the princely states",
+     "available": false
+    },
+    {
+     "id": "colonial",
+     "title": "Colonial & Imperial Flags",
+     "subtitle": "Flags of former empires and colonies",
+     "available": false
+    }
+   ]
+  },
+  {
+   "id": "organisations",
+   "title": "Organisations & International",
+   "symbol": "flag.2.crossed.fill",
+   "packs": [
+    {
+     "id": "international-bodies",
+     "title": "International Bodies",
+     "subtitle": "UN, EU, AU, ASEAN and more",
+     "available": false
+    },
+    {
+     "id": "maritime",
+     "title": "Maritime Signal Flags",
+     "subtitle": "The international code of signals",
+     "available": false
+    },
+    {
+     "id": "naval-ensigns",
+     "title": "Naval Ensigns",
+     "subtitle": "Military and civil ensigns",
+     "available": false
+    }
+   ]
+  },
+  {
+   "id": "heads-of-state",
+   "title": "Heads of State",
+   "symbol": "crown.fill",
+   "packs": [
+    {
+     "id": "royal-standards",
+     "title": "Royal Standards",
+     "subtitle": "Monarchs' personal flags",
+     "available": false
+    },
+    {
+     "id": "presidential-standards",
+     "title": "Presidential Standards",
+     "subtitle": "Flags of presidents and governors-general",
+     "available": false
+    }
+   ]
+  },
+  {
+   "id": "bonus",
+   "title": "Bonus",
+   "symbol": "sparkles",
+   "packs": [
+    {
+     "id": "micronations",
+     "title": "Micronations",
+     "subtitle": "Sealand, Seborga and friends",
+     "available": false
+    },
+    {
+     "id": "fictional",
+     "title": "Fictional Flags",
+     "subtitle": "Flags from books, films and games",
+     "available": false
+    }
+   ]
+  }
+ ]
+}

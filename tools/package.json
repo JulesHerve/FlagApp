@@ -1,0 +1,14 @@
+{
+  "name": "flagapp-tools",
+  "private": true,
+  "description": "Content pipeline for FlagApp map packs",
+  "type": "module",
+  "scripts": {
+    "build": "python3 build_packs.py",
+    "flags": "node rasterize_flags.mjs"
+  },
+  "dependencies": {
+    "mapshaper": "^0.7.95",
+    "sharp": "^0.35.5"
+  }
+}
