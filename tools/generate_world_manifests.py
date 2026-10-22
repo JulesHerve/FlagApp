@@ -287,6 +287,9 @@ def write_catalog(generated, manual, continent_of):
     keep = [s for s in sections if s["id"] in ("national",)]
     tail = [s for s in sections if s["id"] not in ("national", "europe", "subnational") and not s["id"].startswith("subnational-")]
     europe = next(s for s in sections if s["id"] == "europe")
+    # Drop packs whose manifest is gone (e.g. a country moved to SKIP).
+    europe["packs"] = [p for p in europe["packs"]
+                       if "title" in p or os.path.exists(os.path.join(MANIFESTS, p["id"] + ".json"))]
 
     titled = {}
     for pid, title in generated.values():

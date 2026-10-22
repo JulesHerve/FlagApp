@@ -9,6 +9,186 @@ Built with SwiftUI, MapKit and SwiftData (iOS 17+). Sign-in uses Firebase Authen
 ## What's in the app
 
 <!-- packs:start -->
+**Map packs**: 94 packs and 2,224 flags to learn, built from open data by the
+pipeline in `tools/`. Flag images live in one folder per pack under `FlagApp/Resources/Flags/`.
+
+**Current National**
+
+| Pack | Regions | Flag folder |
+| --- | --- | --- |
+| Countries of the World | 195 | `Countries` |
+| Territories & Special Regions | 42 | `Territories` |
+| Partially Recognised & De Facto States | 5 | `PartiallyRecognised` |
+
+*Coming soon:* Crown Dependencies & SARs, Autonomous Regions, Antarctic Flags.
+
+<details><summary><b>Subnational — Europe: 35 packs, 920 regions</b></summary>
+
+| Pack | Regions | Flag folder |
+| --- | --- | --- |
+| Albania — Counties | 12 | `AlbanianCounties` |
+| Andorra — Parishes | 7 | `AndorranParishes` |
+| Austria — States | 9 | `AustrianStates` |
+| Belarus — Regions | 7 | `BelarusianRegions` |
+| Belgium — Provinces | 11 | `BelgianProvinces` |
+| Croatia — Counties | 21 | `CroatianCounties` |
+| Czechia — Regions | 14 | `CzechRegions` |
+| Denmark — Regions | 5 | `DanishRegions` |
+| Estonia — Counties | 15 | `EstonianCounties` |
+| Finland — Regions | 18 | `FinnishRegions` |
+| France — Regions | 18 | `FrenchRegions` |
+| Germany — States | 16 | `GermanStates` |
+| Hungary — Counties | 20 | `HungarianCounties` |
+| Ireland — Provinces | 4 | `IrishProvinces` |
+| Italy — Regions | 20 | `ItalianRegions` |
+| Liechtenstein — Municipalities | 11 | `LiechtensteinMunicipalities` |
+| Lithuania — Counties | 10 | `LithuanianCounties` |
+| Malta — Local Councils | 68 | `MalteseLocalCouncils` |
+| Moldova — Districts | 36 | `MoldovanDistricts` |
+| Montenegro — Municipalities | 21 | `MontenegrinMunicipalities` |
+| Netherlands — Provinces | 15 | `DutchProvinces` |
+| North Macedonia — Municipalities | 80 | `NorthMacedonianMunicipalities` |
+| Norway — Counties | 15 | `NorwegianCounties` |
+| Poland — Voivodeships | 16 | `PolishVoivodeships` |
+| Portugal — Districts | 20 | `PortugueseDistricts` |
+| Romania — Counties | 42 | `RomanianCounties` |
+| Russia — Federal Subjects | 83 | `RussianFederalSubjects` |
+| San Marino — Castelli | 9 | `SanMarineseCastelli` |
+| Slovakia — Regions | 8 | `SlovakRegions` |
+| Slovenia — Municipalities | 192 | `SlovenianMunicipalities` |
+| Spain — Autonomous Communities | 19 | `SpanishAutonomousCommunities` |
+| Sweden — Counties | 21 | `SwedishCounties` |
+| Switzerland — Cantons | 26 | `SwissCantons` |
+| Ukraine — Oblasts | 27 | `UkrainianOblasts` |
+| United Kingdom — Countries | 4 | `UKCountries` |
+
+*Coming soon:* Bosnia and Herzegovina — Entities & Cantons, Bulgaria — Provinces, Cyprus — Districts, Greece — Regions, Iceland — Regions, Latvia — Municipalities, Luxembourg — Cantons, Serbia — Districts, United Kingdom — Counties.
+
+</details>
+
+<details><summary><b>Subnational — North America: 10 packs, 202 regions</b></summary>
+
+| Pack | Regions | Flag folder |
+| --- | --- | --- |
+| Canada — Provinces & Territories | 13 | `CanadianProvinces` |
+| Costa Rica — Provinces | 7 | `CostaRicaProvinces` |
+| El Salvador — Departments | 14 | `ElSalvadorDepartments` |
+| Guatemala — Departments | 22 | `GuatemalaDepartments` |
+| Honduras — Departments | 18 | `HondurasDepartments` |
+| Mexico — States | 32 | `MexicoStates` |
+| Nicaragua — Departments & Autonomous Regions | 17 | `NicaraguaDepartments` |
+| Panama — Provinces & Indigenous Regions | 12 | `PanamaProvinces` |
+| Trinidad and Tobago — Regions & Boroughs | 16 | `TrinidadAndTobagoRegions` |
+| United States — States | 51 | `USStates` |
+
+*Coming soon:* US — City Flags.
+
+</details>
+
+<details><summary><b>Subnational — South America: 11 packs, 229 regions</b></summary>
+
+| Pack | Regions | Flag folder |
+| --- | --- | --- |
+| Argentina — Provinces | 24 | `ArgentinaProvinces` |
+| Bolivia — Departments | 9 | `BoliviaDepartments` |
+| Brazil — States | 27 | `BrazilStates` |
+| Chile — Regions | 16 | `ChileRegions` |
+| Colombia — Departments | 32 | `ColombiaDepartments` |
+| Ecuador — Provinces | 24 | `EcuadorProvinces` |
+| Guyana — Regions | 10 | `GuyanaRegions` |
+| Paraguay — Departments | 18 | `ParaguayDepartments` |
+| Peru — Regions | 25 | `PeruRegions` |
+| Uruguay — Departments | 19 | `UruguayDepartments` |
+| Venezuela — States | 25 | `VenezuelaStates` |
+
+</details>
+
+<details><summary><b>Subnational — Asia: 15 packs, 374 regions</b></summary>
+
+| Pack | Regions | Flag folder |
+| --- | --- | --- |
+| Bahrain — Governorates | 4 | `BahrainGovernorates` |
+| Georgia — Regions & Autonomous Republics | 12 | `GeorgiaRegions` |
+| Indonesia — Provinces | 33 | `IndonesiaProvinces` |
+| Japan — Prefectures | 47 | `JapanesePrefectures` |
+| Kyrgyzstan — Regions | 8 | `KyrgyzstanRegions` |
+| Malaysia — States & Federal Territories | 16 | `MalaysiaStates` |
+| Mongolia — Provinces | 22 | `MongoliaProvinces` |
+| Myanmar — Regions & States | 14 | `MyanmarRegions` |
+| Pakistan — Provinces & Territories | 7 | `PakistanProvinces` |
+| Philippines — Provinces | 80 | `PhilippinesProvinces` |
+| South Korea — Provinces & Cities | 17 | `SouthKoreaProvinces` |
+| Sri Lanka — Provinces | 9 | `SriLankaProvinces` |
+| Taiwan — Counties & Cities | 21 | `TaiwanCounties` |
+| Thailand — Provinces | 77 | `ThailandProvinces` |
+| United Arab Emirates — Emirates | 7 | `UnitedArabEmiratesEmirates` |
+
+*Coming soon:* India — Subdivisions, China — Subdivisions, Turkey — Subdivisions, Iraq — Subdivisions, Vietnam — Subdivisions, Iran — Subdivisions.
+
+</details>
+
+<details><summary><b>Subnational — Africa: 12 packs, 173 regions</b></summary>
+
+| Pack | Regions | Flag folder |
+| --- | --- | --- |
+| Cabo Verde — Municipalities | 22 | `CaboVerdeMunicipalities` |
+| Comoros — Islands | 3 | `ComorosIslands` |
+| Egypt — Governorates | 27 | `EgyptGovernorates` |
+| Ethiopia — Regional States & Administrations | 11 | `EthiopiaRegionalStates` |
+| Gabon — Provinces | 9 | `GabonProvinces` |
+| Liberia — Counties | 13 | `LiberiaCounties` |
+| Nigeria — States | 37 | `NigeriaStates` |
+| Saint Helena, Ascension and Tristan da Cunha — Parts | 3 | `SaintHelenaParts` |
+| Somalia — Regions | 13 | `SomaliaRegions` |
+| South Africa — Provinces | 9 | `SouthAfricaProvinces` |
+| South Sudan — States | 10 | `SouthSudanStates` |
+| Sudan — States | 16 | `SudanStates` |
+
+*Coming soon:* Kenya — Subdivisions, Ghana — Subdivisions.
+
+</details>
+
+<details><summary><b>Subnational — Oceania: 7 packs, 66 regions</b></summary>
+
+| Pack | Regions | Flag folder |
+| --- | --- | --- |
+| Australia — States & Territories | 8 | `AustraliaStates` |
+| Federated States of Micronesia — States | 4 | `FederatedStatesOfMicronesiaStates` |
+| Palau — States | 16 | `PalauStates` |
+| Papua New Guinea — Provinces | 20 | `PapuaNewGuineaProvinces` |
+| Solomon Islands — Provinces | 9 | `SolomonIslandsProvinces` |
+| Vanuatu — Provinces | 6 | `VanuatuProvinces` |
+| Wallis and Futuna — Kingdoms | 3 | `WallisAndFutunaKingdoms` |
+
+</details>
+
+<details><summary><b>Historical: 1 pack, 18 regions</b></summary>
+
+| Pack | Regions | Flag folder |
+| --- | --- | --- |
+| Former Countries | 18 | `FormerCountries` |
+
+*Coming soon:* Soviet & Yugoslav Republics, Japan — Han Domains, Holy Roman Empire States, Indian Princely States, Colonial & Imperial Flags.
+
+</details>
+
+<details><summary><b>Organisations & International: coming soon</b></summary>
+
+*Coming soon:* International Bodies, Maritime Signal Flags, Naval Ensigns.
+
+</details>
+
+<details><summary><b>Heads of State: coming soon</b></summary>
+
+*Coming soon:* Royal Standards, Presidential Standards.
+
+</details>
+
+<details><summary><b>Bonus: coming soon</b></summary>
+
+*Coming soon:* Micronations, Fictional Flags.
+
+</details>
 <!-- packs:end -->
 
 **Game modes**

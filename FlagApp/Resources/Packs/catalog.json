@@ -480,19 +480,99 @@
    ]
   },
   {
-   "id": "subnational",
-   "title": "Subnational — Rest of the World",
-   "symbol": "map.fill",
+   "id": "subnational-north-america",
+   "title": "Subnational — North America",
+   "symbol": "globe.americas.fill",
    "packs": [
     {
-     "id": "jp-prefectures",
-     "title": "Japan — Prefectures",
-     "subtitle": "47 prefectures of Japan",
-     "country": "JP",
-     "regionCount": 47,
+     "id": "ca-provinces",
+     "title": "Canada — Provinces & Territories",
+     "subtitle": "10 provinces and 3 territories",
+     "country": "CA",
+     "regionCount": 13,
      "available": true,
      "premium": true,
-     "countryFlag": "Countries/Japan"
+     "countryFlag": "Countries/Canada"
+    },
+    {
+     "id": "cr-provinces",
+     "title": "Costa Rica — Provinces",
+     "subtitle": "7 provinces",
+     "country": "CR",
+     "regionCount": 7,
+     "available": true,
+     "premium": true,
+     "countryFlag": "Countries/CostaRica"
+    },
+    {
+     "id": "sv-departments",
+     "title": "El Salvador — Departments",
+     "subtitle": "14 departments",
+     "country": "SV",
+     "regionCount": 14,
+     "available": true,
+     "premium": true,
+     "countryFlag": "Countries/ElSalvador"
+    },
+    {
+     "id": "gt-departments",
+     "title": "Guatemala — Departments",
+     "subtitle": "22 departments",
+     "country": "GT",
+     "regionCount": 22,
+     "available": true,
+     "premium": true,
+     "countryFlag": "Countries/Guatemala"
+    },
+    {
+     "id": "hn-departments",
+     "title": "Honduras — Departments",
+     "subtitle": "18 departments",
+     "country": "HN",
+     "regionCount": 18,
+     "available": true,
+     "premium": true,
+     "countryFlag": "Countries/Honduras"
+    },
+    {
+     "id": "mx-states",
+     "title": "Mexico — States",
+     "subtitle": "32 states",
+     "country": "MX",
+     "regionCount": 32,
+     "available": true,
+     "premium": true,
+     "countryFlag": "Countries/Mexico"
+    },
+    {
+     "id": "ni-departments-autonomous-regions",
+     "title": "Nicaragua — Departments & Autonomous Regions",
+     "subtitle": "17 departments & autonomous regions",
+     "country": "NI",
+     "regionCount": 17,
+     "available": true,
+     "premium": true,
+     "countryFlag": "Countries/Nicaragua"
+    },
+    {
+     "id": "pa-provinces-indigenous-regions",
+     "title": "Panama — Provinces & Indigenous Regions",
+     "subtitle": "12 provinces & indigenous regions",
+     "country": "PA",
+     "regionCount": 12,
+     "available": true,
+     "premium": true,
+     "countryFlag": "Countries/Panama"
+    },
+    {
+     "id": "tt-regions-boroughs",
+     "title": "Trinidad and Tobago — Regions & Boroughs",
+     "subtitle": "16 regions & boroughs",
+     "country": "TT",
+     "regionCount": 16,
+     "available": true,
+     "premium": true,
+     "countryFlag": "Countries/TrinidadAndTobago"
     },
     {
      "id": "us-states",
@@ -505,46 +585,551 @@
      "countryFlag": "Countries/UnitedStates"
     },
     {
-     "id": "ca-provinces",
-     "title": "Canada — Provinces & Territories",
-     "subtitle": "10 provinces and 3 territories",
-     "country": "CA",
-     "regionCount": 13,
-     "available": true,
-     "premium": true,
-     "countryFlag": "Countries/Canada"
-    },
-    {
-     "id": "au-states",
-     "title": "Australia — States & Territories",
-     "subtitle": "8 states and territories",
-     "country": "AU",
-     "available": false,
-     "countryFlag": "Countries/Australia"
-    },
-    {
-     "id": "br-states",
-     "title": "Brazil — States",
-     "subtitle": "26 states and the Federal District",
-     "country": "BR",
-     "available": false,
-     "countryFlag": "Countries/Brazil"
-    },
-    {
-     "id": "in-states",
-     "title": "India — States",
-     "subtitle": "28 states and 8 union territories",
-     "country": "IN",
-     "available": false,
-     "countryFlag": "Countries/India"
-    },
-    {
      "id": "us-cities",
      "title": "US — City Flags",
      "subtitle": "Flags of major US cities",
      "country": "US",
      "available": false,
      "countryFlag": "Countries/UnitedStates"
+    }
+   ]
+  },
+  {
+   "id": "subnational-south-america",
+   "title": "Subnational — South America",
+   "symbol": "globe.americas.fill",
+   "packs": [
+    {
+     "id": "ar-provinces",
+     "title": "Argentina — Provinces",
+     "subtitle": "24 provinces",
+     "country": "AR",
+     "regionCount": 24,
+     "available": true,
+     "premium": true,
+     "countryFlag": "Countries/Argentina"
+    },
+    {
+     "id": "bo-departments",
+     "title": "Bolivia — Departments",
+     "subtitle": "9 departments",
+     "country": "BO",
+     "regionCount": 9,
+     "available": true,
+     "premium": true,
+     "countryFlag": "Countries/Bolivia"
+    },
+    {
+     "id": "br-states",
+     "title": "Brazil — States",
+     "subtitle": "27 states",
+     "country": "BR",
+     "regionCount": 27,
+     "available": true,
+     "premium": true,
+     "countryFlag": "Countries/Brazil"
+    },
+    {
+     "id": "cl-regions",
+     "title": "Chile — Regions",
+     "subtitle": "16 regions",
+     "country": "CL",
+     "regionCount": 16,
+     "available": true,
+     "premium": true,
+     "countryFlag": "Countries/Chile"
+    },
+    {
+     "id": "co-departments",
+     "title": "Colombia — Departments",
+     "subtitle": "32 departments",
+     "country": "CO",
+     "regionCount": 32,
+     "available": true,
+     "premium": true,
+     "countryFlag": "Countries/Colombia"
+    },
+    {
+     "id": "ec-provinces",
+     "title": "Ecuador — Provinces",
+     "subtitle": "24 provinces",
+     "country": "EC",
+     "regionCount": 24,
+     "available": true,
+     "premium": true,
+     "countryFlag": "Countries/Ecuador"
+    },
+    {
+     "id": "gy-regions",
+     "title": "Guyana — Regions",
+     "subtitle": "10 regions",
+     "country": "GY",
+     "regionCount": 10,
+     "available": true,
+     "premium": true,
+     "countryFlag": "Countries/Guyana"
+    },
+    {
+     "id": "py-departments",
+     "title": "Paraguay — Departments",
+     "subtitle": "18 departments",
+     "country": "PY",
+     "regionCount": 18,
+     "available": true,
+     "premium": true,
+     "countryFlag": "Countries/Paraguay"
+    },
+    {
+     "id": "pe-regions",
+     "title": "Peru — Regions",
+     "subtitle": "25 regions",
+     "country": "PE",
+     "regionCount": 25,
+     "available": true,
+     "premium": true,
+     "countryFlag": "Countries/Peru"
+    },
+    {
+     "id": "uy-departments",
+     "title": "Uruguay — Departments",
+     "subtitle": "19 departments",
+     "country": "UY",
+     "regionCount": 19,
+     "available": true,
+     "premium": true,
+     "countryFlag": "Countries/Uruguay"
+    },
+    {
+     "id": "ve-states",
+     "title": "Venezuela — States",
+     "subtitle": "25 states",
+     "country": "VE",
+     "regionCount": 25,
+     "available": true,
+     "premium": true,
+     "countryFlag": "Countries/Venezuela"
+    }
+   ]
+  },
+  {
+   "id": "subnational-asia",
+   "title": "Subnational — Asia",
+   "symbol": "globe.asia.australia.fill",
+   "packs": [
+    {
+     "id": "bh-governorates",
+     "title": "Bahrain — Governorates",
+     "subtitle": "4 governorates",
+     "country": "BH",
+     "regionCount": 4,
+     "available": true,
+     "premium": true,
+     "countryFlag": "Countries/Bahrain"
+    },
+    {
+     "id": "ge-regions-autonomous-republics",
+     "title": "Georgia — Regions & Autonomous Republics",
+     "subtitle": "12 regions & autonomous republics",
+     "country": "GE",
+     "regionCount": 12,
+     "available": true,
+     "premium": true,
+     "countryFlag": "Countries/Georgia"
+    },
+    {
+     "id": "id-provinces",
+     "title": "Indonesia — Provinces",
+     "subtitle": "33 provinces",
+     "country": "ID",
+     "regionCount": 33,
+     "available": true,
+     "premium": true,
+     "countryFlag": "Countries/Indonesia"
+    },
+    {
+     "id": "jp-prefectures",
+     "title": "Japan — Prefectures",
+     "subtitle": "47 prefectures of Japan",
+     "country": "JP",
+     "regionCount": 47,
+     "available": true,
+     "premium": true,
+     "countryFlag": "Countries/Japan"
+    },
+    {
+     "id": "kg-regions",
+     "title": "Kyrgyzstan — Regions",
+     "subtitle": "8 regions",
+     "country": "KG",
+     "regionCount": 8,
+     "available": true,
+     "premium": true,
+     "countryFlag": "Countries/Kyrgyzstan"
+    },
+    {
+     "id": "my-states-federal-territories",
+     "title": "Malaysia — States & Federal Territories",
+     "subtitle": "16 states & federal territories",
+     "country": "MY",
+     "regionCount": 16,
+     "available": true,
+     "premium": true,
+     "countryFlag": "Countries/Malaysia"
+    },
+    {
+     "id": "mn-provinces",
+     "title": "Mongolia — Provinces",
+     "subtitle": "22 provinces",
+     "country": "MN",
+     "regionCount": 22,
+     "available": true,
+     "premium": true,
+     "countryFlag": "Countries/Mongolia"
+    },
+    {
+     "id": "mm-regions-states",
+     "title": "Myanmar — Regions & States",
+     "subtitle": "14 regions & states",
+     "country": "MM",
+     "regionCount": 14,
+     "available": true,
+     "premium": true,
+     "countryFlag": "Countries/Myanmar"
+    },
+    {
+     "id": "pk-provinces-territories",
+     "title": "Pakistan — Provinces & Territories",
+     "subtitle": "7 provinces & territories",
+     "country": "PK",
+     "regionCount": 7,
+     "available": true,
+     "premium": true,
+     "countryFlag": "Countries/Pakistan"
+    },
+    {
+     "id": "ph-provinces",
+     "title": "Philippines — Provinces",
+     "subtitle": "83 provinces",
+     "country": "PH",
+     "regionCount": 80,
+     "available": true,
+     "premium": true,
+     "countryFlag": "Countries/Philippines"
+    },
+    {
+     "id": "kr-provinces-cities",
+     "title": "South Korea — Provinces & Cities",
+     "subtitle": "17 provinces & cities",
+     "country": "KR",
+     "regionCount": 17,
+     "available": true,
+     "premium": true,
+     "countryFlag": "Countries/SouthKorea"
+    },
+    {
+     "id": "lk-provinces",
+     "title": "Sri Lanka — Provinces",
+     "subtitle": "9 provinces",
+     "country": "LK",
+     "regionCount": 9,
+     "available": true,
+     "premium": true,
+     "countryFlag": "Countries/SriLanka"
+    },
+    {
+     "id": "tw-counties-cities",
+     "title": "Taiwan — Counties & Cities",
+     "subtitle": "21 counties & cities",
+     "country": "TW",
+     "regionCount": 21,
+     "available": true,
+     "premium": true
+    },
+    {
+     "id": "th-provinces",
+     "title": "Thailand — Provinces",
+     "subtitle": "77 provinces",
+     "country": "TH",
+     "regionCount": 77,
+     "available": true,
+     "premium": true,
+     "countryFlag": "Countries/Thailand"
+    },
+    {
+     "id": "ae-emirates",
+     "title": "United Arab Emirates — Emirates",
+     "subtitle": "7 emirates",
+     "country": "AE",
+     "regionCount": 7,
+     "available": true,
+     "premium": true,
+     "countryFlag": "Countries/UnitedArabEmirates"
+    },
+    {
+     "id": "in-subdivisions",
+     "title": "India — Subdivisions",
+     "subtitle": "No flag source for Indian states yet",
+     "country": "IN",
+     "available": false,
+     "countryFlag": "Countries/India"
+    },
+    {
+     "id": "cn-subdivisions",
+     "title": "China — Subdivisions",
+     "subtitle": "Chinese provinces have no official flags",
+     "country": "CN",
+     "available": false,
+     "countryFlag": "Countries/China"
+    },
+    {
+     "id": "tr-subdivisions",
+     "title": "Turkey — Subdivisions",
+     "subtitle": "Turkish provinces have no official flags",
+     "country": "TR",
+     "available": false,
+     "countryFlag": "Countries/Turkey"
+    },
+    {
+     "id": "iq-subdivisions",
+     "title": "Iraq — Subdivisions",
+     "subtitle": "Most Iraqi governorates have no flags",
+     "country": "IQ",
+     "available": false,
+     "countryFlag": "Countries/Iraq"
+    },
+    {
+     "id": "vn-subdivisions",
+     "title": "Vietnam — Subdivisions",
+     "subtitle": "No flag source for Vietnamese provinces yet",
+     "country": "VN",
+     "available": false,
+     "countryFlag": "Countries/Vietnam"
+    },
+    {
+     "id": "ir-subdivisions",
+     "title": "Iran — Subdivisions",
+     "subtitle": "Iranian provinces have no official flags",
+     "country": "IR",
+     "available": false,
+     "countryFlag": "Countries/Iran"
+    }
+   ]
+  },
+  {
+   "id": "subnational-africa",
+   "title": "Subnational — Africa",
+   "symbol": "globe.europe.africa.fill",
+   "packs": [
+    {
+     "id": "cv-municipalities",
+     "title": "Cabo Verde — Municipalities",
+     "subtitle": "22 municipalities",
+     "country": "CV",
+     "regionCount": 22,
+     "available": true,
+     "premium": true,
+     "countryFlag": "Countries/CaboVerde"
+    },
+    {
+     "id": "km-islands",
+     "title": "Comoros — Islands",
+     "subtitle": "3 islands",
+     "country": "KM",
+     "regionCount": 3,
+     "available": true,
+     "premium": true,
+     "countryFlag": "Countries/Comoros"
+    },
+    {
+     "id": "eg-governorates",
+     "title": "Egypt — Governorates",
+     "subtitle": "27 governorates",
+     "country": "EG",
+     "regionCount": 27,
+     "available": true,
+     "premium": true,
+     "countryFlag": "Countries/Egypt"
+    },
+    {
+     "id": "et-regional-states-administrations",
+     "title": "Ethiopia — Regional States & Administrations",
+     "subtitle": "11 regional states & administrations",
+     "country": "ET",
+     "regionCount": 11,
+     "available": true,
+     "premium": true,
+     "countryFlag": "Countries/Ethiopia"
+    },
+    {
+     "id": "ga-provinces",
+     "title": "Gabon — Provinces",
+     "subtitle": "9 provinces",
+     "country": "GA",
+     "regionCount": 9,
+     "available": true,
+     "premium": true,
+     "countryFlag": "Countries/Gabon"
+    },
+    {
+     "id": "lr-counties",
+     "title": "Liberia — Counties",
+     "subtitle": "13 counties",
+     "country": "LR",
+     "regionCount": 13,
+     "available": true,
+     "premium": true,
+     "countryFlag": "Countries/Liberia"
+    },
+    {
+     "id": "ng-states",
+     "title": "Nigeria — States",
+     "subtitle": "37 states",
+     "country": "NG",
+     "regionCount": 37,
+     "available": true,
+     "premium": true,
+     "countryFlag": "Countries/Nigeria"
+    },
+    {
+     "id": "sh-parts",
+     "title": "Saint Helena, Ascension and Tristan da Cunha — Parts",
+     "subtitle": "3 parts",
+     "country": "SH",
+     "regionCount": 3,
+     "available": true,
+     "premium": true
+    },
+    {
+     "id": "so-regions",
+     "title": "Somalia — Regions",
+     "subtitle": "13 regions",
+     "country": "SO",
+     "regionCount": 13,
+     "available": true,
+     "premium": true,
+     "countryFlag": "Countries/Somalia"
+    },
+    {
+     "id": "za-provinces",
+     "title": "South Africa — Provinces",
+     "subtitle": "9 provinces",
+     "country": "ZA",
+     "regionCount": 9,
+     "available": true,
+     "premium": true,
+     "countryFlag": "Countries/SouthAfrica"
+    },
+    {
+     "id": "ss-states",
+     "title": "South Sudan — States",
+     "subtitle": "10 states",
+     "country": "SS",
+     "regionCount": 10,
+     "available": true,
+     "premium": true,
+     "countryFlag": "Countries/SouthSudan"
+    },
+    {
+     "id": "sd-states",
+     "title": "Sudan — States",
+     "subtitle": "16 states",
+     "country": "SD",
+     "regionCount": 16,
+     "available": true,
+     "premium": true,
+     "countryFlag": "Countries/Sudan"
+    },
+    {
+     "id": "ke-subdivisions",
+     "title": "Kenya — Subdivisions",
+     "subtitle": "Natural Earth boundaries predate the 47 counties",
+     "country": "KE",
+     "available": false,
+     "countryFlag": "Countries/Kenya"
+    },
+    {
+     "id": "gh-subdivisions",
+     "title": "Ghana — Subdivisions",
+     "subtitle": "Natural Earth boundaries predate the 2019 regions",
+     "country": "GH",
+     "available": false,
+     "countryFlag": "Countries/Ghana"
+    }
+   ]
+  },
+  {
+   "id": "subnational-oceania",
+   "title": "Subnational — Oceania",
+   "symbol": "globe.asia.australia.fill",
+   "packs": [
+    {
+     "id": "au-states-territories",
+     "title": "Australia — States & Territories",
+     "subtitle": "8 states & territories",
+     "country": "AU",
+     "regionCount": 8,
+     "available": true,
+     "premium": true,
+     "countryFlag": "Countries/Australia"
+    },
+    {
+     "id": "fm-states",
+     "title": "Federated States of Micronesia — States",
+     "subtitle": "4 states",
+     "country": "FM",
+     "regionCount": 4,
+     "available": true,
+     "premium": true,
+     "countryFlag": "Countries/FederatedStatesOfMicronesia"
+    },
+    {
+     "id": "pw-states",
+     "title": "Palau — States",
+     "subtitle": "16 states",
+     "country": "PW",
+     "regionCount": 16,
+     "available": true,
+     "premium": true,
+     "countryFlag": "Countries/Palau"
+    },
+    {
+     "id": "pg-provinces",
+     "title": "Papua New Guinea — Provinces",
+     "subtitle": "20 provinces",
+     "country": "PG",
+     "regionCount": 20,
+     "available": true,
+     "premium": true,
+     "countryFlag": "Countries/PapuaNewGuinea"
+    },
+    {
+     "id": "sb-provinces",
+     "title": "Solomon Islands — Provinces",
+     "subtitle": "9 provinces",
+     "country": "SB",
+     "regionCount": 9,
+     "available": true,
+     "premium": true,
+     "countryFlag": "Countries/SolomonIslands"
+    },
+    {
+     "id": "vu-provinces",
+     "title": "Vanuatu — Provinces",
+     "subtitle": "6 provinces",
+     "country": "VU",
+     "regionCount": 6,
+     "available": true,
+     "premium": true,
+     "countryFlag": "Countries/Vanuatu"
+    },
+    {
+     "id": "wf-kingdoms",
+     "title": "Wallis and Futuna — Kingdoms",
+     "subtitle": "3 kingdoms",
+     "country": "WF",
+     "regionCount": 3,
+     "available": true,
+     "premium": true
     }
    ]
   },
@@ -556,8 +1141,10 @@
     {
      "id": "former-countries",
      "title": "Former Countries",
-     "subtitle": "USSR, Yugoslavia, East Germany and more",
-     "available": false
+     "subtitle": "States that no longer exist, shown on today's map",
+     "regionCount": 18,
+     "available": true,
+     "premium": true
     },
     {
      "id": "soviet-republics",
