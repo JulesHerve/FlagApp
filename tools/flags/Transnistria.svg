@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 16 8">
+  <!-- Civil flag of Transnistria: horizontal red-green-red triband, stripes 3:2:3, ratio 1:2.
+       (The state flag adds a gold hammer and sickle and a red star in the canton.) -->
+  <rect width="16" height="8" fill="#CE1126"/>
+  <rect y="3" width="16" height="2" fill="#00843D"/>
+</svg>

@@ -34,7 +34,8 @@ func makeRegion(
         polygons: polygons,
         wikidata: nil,
         note: nil,
-        marker: nil
+        marker: nil,
+        excludeFromQuiz: nil
     )
 }
 
@@ -50,6 +51,7 @@ func makePack(regions: [Region], ignoredWords: [String] = []) -> Pack {
         camera: .init(center: [0, 0], span: [10, 10]),
         ignoredWords: ignoredWords,
         disputedNote: nil,
+        flagNote: nil,
         attribution: [],
         regions: regions
     )

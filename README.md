@@ -207,6 +207,19 @@ would get the same name, and `flags_needed.txt` maps each source URL to its file
 Both collections come from Wikimedia Commons, where licences vary by file, so check them
 before shipping a paid pack.
 
+**Checking flags.** Every bundled flag was reviewed by eye on labelled contact sheets and
+cross-checked against [fonttools/region-flags](https://github.com/fonttools/region-flags)
+and [lipis/flag-icons](https://github.com/lipis/flag-icons). Collections sometimes put the
+parent country's flag on a territory, so `npm run flags` also lists near-identical flags that
+belong to different places. Corrections live in the manifests as per-region overrides:
+
+| Override | Use |
+| --- | --- |
+| `flagUrl` | Take the flag from another collection, or from a hand-made SVG in `tools/flags/` |
+| `excludeFromQuiz` | Region officially uses another place's flag (e.g. Saint Martin → France) |
+| `note` | Shown on the region's detail sheet, e.g. "the local flag is shown" |
+| `flagNote` (pack) | Caveat for a whole pack, e.g. divisions with no official flags |
+
 ## Project layout
 
 ```

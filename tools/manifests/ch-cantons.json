@@ -83,6 +83,9 @@
       "aliases": [
         "Neuenburg"
       ]
+    },
+    "CH-AR": {
+      "flagUrl": "flags/AppenzellAusserrhoden.svg"
     }
   }
 }

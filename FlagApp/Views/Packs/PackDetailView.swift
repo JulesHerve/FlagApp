@@ -78,11 +78,14 @@ private struct PackDetailContent: View {
                 }
             }
 
-            if let note = pack.disputedNote {
+            let notes = [pack.disputedNote, pack.flagNote].compactMap { $0 }
+            if !notes.isEmpty {
                 Section {
-                    Label(note, systemImage: "info.circle")
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
+                    ForEach(notes, id: \.self) { note in
+                        Label(note, systemImage: "info.circle")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    }
                 }
             }
 

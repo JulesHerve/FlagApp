@@ -124,7 +124,8 @@
         "St Helena",
         "Saint Helena, Ascension and Tristan da Cunha"
       ],
-      "note": "British Overseas Territory"
+      "note": "British Overseas Territory",
+      "flagUrl": "https://raw.githubusercontent.com/fonttools/region-flags/gh-pages/svg/SH.svg"
     },
     "TC": {
       "note": "British Overseas Territory"
@@ -142,19 +143,23 @@
       "note": "Overseas collectivity of France"
     },
     "NC": {
-      "note": "Special collectivity of France"
+      "note": "Special collectivity of France. Since 2010 New Caledonia has flown this Kanak flag alongside the French tricolour.",
+      "flagUrl": "https://raw.githubusercontent.com/fonttools/region-flags/gh-pages/svg/NC.svg"
     },
     "WF": {
       "note": "Overseas collectivity of France"
     },
     "PM": {
-      "note": "Overseas collectivity of France"
+      "note": "Overseas collectivity of France. The local flag is shown; the French tricolour is the official flag.",
+      "flagUrl": "https://raw.githubusercontent.com/fonttools/region-flags/gh-pages/svg/PM.svg"
     },
     "BL": {
-      "note": "Overseas collectivity of France"
+      "note": "Overseas collectivity of France. Officially uses the French tricolour, so it isn't asked in quizzes.",
+      "excludeFromQuiz": true
     },
     "MF": {
-      "note": "Overseas collectivity of France"
+      "note": "Overseas collectivity of France. Officially uses the French tricolour, so it isn't asked in quizzes.",
+      "excludeFromQuiz": true
     },
     "TF": {
       "note": "Overseas territory of France"
@@ -209,7 +214,7 @@
       "aliases": [
         "Heard and McDonald Islands"
       ],
-      "note": "External territory of Australia"
+      "note": "External territory of Australia. Uses the Australian flag."
     }
   },
   "extras": [

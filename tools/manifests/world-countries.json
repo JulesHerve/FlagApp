@@ -344,6 +344,12 @@
       "aliases": [
         "CAR"
       ]
+    },
+    "HN": {
+      "flagUrl": "https://raw.githubusercontent.com/fonttools/region-flags/gh-pages/svg/HN.svg"
+    },
+    "AF": {
+      "note": "Flag of the Islamic Republic, still used at the UN. The Taliban government flies a white flag with the shahada."
     }
   }
 }

@@ -21,6 +21,8 @@ struct Pack: Codable, Identifiable, Hashable {
     let camera: Camera
     let ignoredWords: [String]
     let disputedNote: String?
+    /// Caveat about the pack's flags, e.g. when divisions have no official flags.
+    let flagNote: String?
     let attribution: [String]
     let regions: [Region]
 
@@ -49,6 +51,12 @@ struct Region: Codable, Identifiable, Hashable {
     let note: String?
     /// True when the region is too small to tap reliably and should get a marker dot.
     let marker: Bool?
+    /// True when the region's flag can't identify it, e.g. it officially uses its parent
+    /// country's flag, like another region in the same pack.
+    let excludeFromQuiz: Bool?
+
+    /// Whether quizzes can ask about this region's flag.
+    var isQuizzable: Bool { flag.exists && !(excludeFromQuiz ?? false) }
 
     var showsMarker: Bool { (marker ?? false) || polygons.isEmpty }
 

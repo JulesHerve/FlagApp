@@ -35,6 +35,25 @@ final class PackDataTests: XCTestCase {
         XCTAssertNil(FlagImageLoader.bundledImage(for: .asset("Japan")), "Flags live in folders, not the root")
     }
 
+    func testCorrectedFlagsAreNotTheFrenchTricolour() throws {
+        let france = try XCTUnwrap(FlagImageLoader.bundledImage(for: .asset("Countries/France"))?.pngData())
+        for asset in ["Territories/SaintPierreAndMiquelon", "Territories/NewCaledonia",
+                      "FrenchRegions/FrenchGuiana", "FrenchRegions/Guadeloupe", "FrenchRegions/Mayotte"] {
+            let image = try XCTUnwrap(FlagImageLoader.bundledImage(for: .asset(asset))?.pngData(), asset)
+            XCTAssertNotEqual(image, france, asset)
+        }
+    }
+
+    func testQuizSkipsRegionsSharingTheirParentsFlag() throws {
+        let pack = try XCTUnwrap(store.pack(id: "territories"))
+        XCTAssertFalse(try XCTUnwrap(pack.region(id: "BL")).isQuizzable)
+        XCTAssertFalse(try XCTUnwrap(pack.region(id: "MF")).isQuizzable)
+        let session = QuizSession(pack: pack, regions: pack.regions,
+                                  config: QuizConfig(questionCount: nil), states: [:]) { _, _ in }
+        XCTAssertFalse(session.questions.contains { ["BL", "MF"].contains($0.answer.id) })
+        XCTAssertFalse(session.questions.flatMap(\.options).contains { ["BL", "MF"].contains($0.id) })
+    }
+
     func testHitTestingFindsRegionsAtTheirLabels() throws {
         let pack = try XCTUnwrap(store.pack(id: "jp-prefectures"))
         let geometry = store.geometry(for: pack)

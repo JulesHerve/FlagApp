@@ -104,22 +104,29 @@
       "name": "French Guiana",
       "aliases": [
         "Guyane"
-      ]
+      ],
+      "flagUrl": "https://raw.githubusercontent.com/fonttools/region-flags/gh-pages/svg/GF.svg",
+      "note": "Flag of the Territorial Collectivity of French Guiana."
     },
     "FR-972": {
       "name": "Martinique"
     },
     "FR-971": {
-      "name": "Guadeloupe"
+      "name": "Guadeloupe",
+      "flagUrl": "https://raw.githubusercontent.com/fonttools/region-flags/gh-pages/svg/GP.svg",
+      "note": "The local flag of Guadeloupe is shown; the French tricolour is the official flag."
     },
     "FR-974": {
       "name": "Réunion",
       "aliases": [
         "Reunion"
-      ]
+      ],
+      "note": "Réunion has no flag of its own and uses the French tricolour."
     },
     "FR-976": {
-      "name": "Mayotte"
+      "name": "Mayotte",
+      "flagUrl": "https://raw.githubusercontent.com/fonttools/region-flags/gh-pages/svg/YT.svg",
+      "note": "Flag of the Department of Mayotte."
     }
   }
 }

@@ -477,6 +477,9 @@ def build_pack(manifest, report, notes, flag_sources):
         url = None
         if "flag" in o:
             flag = o["flag"]
+        elif o.get("flagUrl"):
+            # A checked replacement: another collection's file, or a local SVG in tools/flags.
+            url = o["flagUrl"]
         elif flag_mode == "bundled":
             url = f"{COUNTRY_FLAGS_BASE}/{o.get('flagCode', key).lower()}.svg"
         elif flag_mode == "subdivision":
@@ -521,6 +524,8 @@ def build_pack(manifest, report, notes, flag_sources):
             region["wikidata"] = qid
         if o.get("note"):
             region["note"] = o["note"]
+        if o.get("excludeFromQuiz"):
+            region["excludeFromQuiz"] = True
         if not polygons or full_area < marker_km2:
             region["marker"] = True
         if not polygons:
@@ -552,6 +557,7 @@ def build_pack(manifest, report, notes, flag_sources):
         "camera": manifest.get("camera") or camera_for(regions),
         "ignoredWords": manifest.get("ignoredWords", []),
         "disputedNote": manifest.get("disputedNote"),
+        "flagNote": manifest.get("flagNote"),
         "attribution": [ATTRIBUTION_NE, flag_attribution],
         "regions": regions,
     }

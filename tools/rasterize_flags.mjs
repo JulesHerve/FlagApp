@@ -5,7 +5,9 @@
 // Sources:
 //   - https://github.com/hampusborgos/country-flags (country and territory flags)
 //   - https://github.com/amckenna41/iso3166-flags (subdivision flags)
-// Both collect flags from Wikimedia Commons. Inputs may be SVG, PNG or JPEG.
+//   - https://github.com/fonttools/region-flags (replacements where the above are wrong)
+//   - tools/flags/*.svg (hand-checked replacements where no collection has the flag)
+// The collections gather flags from Wikimedia Commons. Inputs may be SVG, PNG or JPEG.
 import crypto from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -24,6 +26,8 @@ const flags = (await fs.readFile(path.join(here, "flags_needed.txt"), "utf8"))
 await fs.mkdir(cacheDir, { recursive: true });
 
 async function download(url) {
+  // Local replacements live in tools/flags and are referenced relative to tools/.
+  if (!/^https?:/.test(url)) return path.join(here, url);
   const ext = path.extname(new URL(url).pathname) || ".bin";
   const file = path.join(cacheDir, crypto.createHash("sha1").update(url).digest("hex") + ext);
   try {
@@ -89,5 +93,27 @@ async function prune(dir) {
 }
 await prune(outDir);
 
+// Collections sometimes substitute the parent country's flag for a territory or region
+// (e.g. the French tricolour for Saint Pierre and Miquelon). List near-identical flags
+// that belong to different places so each pair can be checked by eye.
+const thumbs = [];
+for (const file of written) {
+  const pixels = await sharp(file).flatten({ background: "#ffffff" })
+    .resize(24, 16, { fit: "fill" }).removeAlpha().raw().toBuffer();
+  thumbs.push([path.relative(outDir, file).replace(/\.png$/, ""), pixels]);
+}
+const similar = [];
+for (let i = 0; i < thumbs.length; i++) {
+  for (let j = i + 1; j < thumbs.length; j++) {
+    let d = 0;
+    for (let k = 0; k < thumbs[i][1].length; k++) d += Math.abs(thumbs[i][1][k] - thumbs[j][1][k]);
+    if (d / thumbs[i][1].length < 3) similar.push(`${thumbs[i][0]} ~ ${thumbs[j][0]}`);
+  }
+}
+
 console.log(`rendered ${written.size}/${flags.length} flags to ${outDir}`);
+if (similar.length) {
+  console.log(`\n${similar.length} pairs of near-identical flags (check each is really the same design):`);
+  for (const pair of similar) console.log("  " + pair);
+}
 if (failed.length) console.log("failed (nothing pruned):\n  " + failed.join("\n  "));
