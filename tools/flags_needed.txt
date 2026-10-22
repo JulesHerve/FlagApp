@@ -1,240 +1,240 @@
-ad
-ae
-af
-ag
-ai
-al
-am
-ao
-ar
-as
-at
-au
-aw
-ax
-az
-ba
-bb
-bd
-be
-bf
-bg
-bh
-bi
-bj
-bl
-bm
-bn
-bo
-br
-bs
-bt
-bw
-by
-bz
-ca
-cc
-cd
-cf
-cg
-ch
-ci
-ck
-cl
-cm
-cn
-co
-cr
-cu
-cv
-cw
-cx
-cy
-cz
-de
-dj
-dk
-dm
-do
-dz
-ec
-ee
-eg
-eh
-er
-es
-et
-fi
-fj
-fk
-fm
-fo
-fr
-ga
-gb
-gd
-ge
-gg
-gh
-gi
-gl
-gm
-gn
-gq
-gr
-gs
-gt
-gu
-gw
-gy
-hk
-hm
-hn
-hr
-ht
-hu
-id
-ie
-il
-im
-in
-io
-iq
-ir
-is
-it
-je
-jm
-jo
-jp
-ke
-kg
-kh
-ki
-km
-kn
-kp
-kr
-kw
-ky
-kz
-la
-lb
-lc
-li
-lk
-lr
-ls
-lt
-lu
-lv
-ly
-ma
-mc
-md
-me
-mf
-mg
-mh
-mk
-ml
-mm
-mn
-mo
-mp
-mr
-ms
-mt
-mu
-mv
-mw
-mx
-my
-mz
-na
-nc
-ne
-nf
-ng
-ni
-nl
-no
-np
-nr
-nu
-nz
-om
-pa
-pe
-pf
-pg
-ph
-pk
-pl
-pm
-pn
-pr
-ps
-pt
-pw
-py
-qa
-ro
-rs
-ru
-rw
-sa
-sb
-sc
-sd
-se
-sg
-sh
-si
-sk
-sl
-sm
-sn
-so
-sr
-ss
-st
-sv
-sx
-sy
-sz
-tc
-td
-tf
-tg
-th
-tj
-tk
-tl
-tm
-tn
-to
-tr
-tt
-tv
-tw
-tz
-ua
-ug
-us
-uy
-uz
-va
-vc
-ve
-vg
-vi
-vn
-vu
-wf
-ws
-xk
-ye
-za
-zm
-zw
+af	Afghanistan
+ax	Aland
+al	Albania
+dz	Algeria
+as	AmericanSamoa
+ad	Andorra
+ao	Angola
+ai	Anguilla
+ag	AntiguaAndBarbuda
+ar	Argentina
+am	Armenia
+aw	Aruba
+au	Australia
+at	Austria
+az	Azerbaijan
+bh	Bahrain
+bd	Bangladesh
+bb	Barbados
+by	Belarus
+be	Belgium
+bz	Belize
+bj	Benin
+bm	Bermuda
+bt	Bhutan
+bo	Bolivia
+ba	BosniaAndHerzegovina
+bw	Botswana
+br	Brazil
+io	BritishIndianOceanTerritory
+vg	BritishVirginIslands
+bn	Brunei
+bg	Bulgaria
+bf	BurkinaFaso
+bi	Burundi
+cv	CaboVerde
+kh	Cambodia
+cm	Cameroon
+ca	Canada
+ky	CaymanIslands
+cf	CentralAfricanRepublic
+td	Chad
+cl	Chile
+cn	China
+cx	ChristmasIsland
+cc	CocosKeelingIslands
+co	Colombia
+km	Comoros
+ck	CookIslands
+cr	CostaRica
+ci	CoteDIvoire
+hr	Croatia
+cu	Cuba
+cw	Curacao
+cy	Cyprus
+cz	Czechia
+cd	DemocraticRepublicOfTheCongo
+dk	Denmark
+dj	Djibouti
+dm	Dominica
+do	DominicanRepublic
+ec	Ecuador
+eg	Egypt
+sv	ElSalvador
+gq	EquatorialGuinea
+er	Eritrea
+ee	Estonia
+sz	Eswatini
+et	Ethiopia
+fk	FalklandIslands
+fo	FaroeIslands
+fm	FederatedStatesOfMicronesia
+fj	Fiji
+fi	Finland
+fr	France
+pf	FrenchPolynesia
+tf	FrenchSouthernAndAntarcticLands
+ga	Gabon
+ge	Georgia
+de	Germany
+gh	Ghana
+gi	Gibraltar
+gr	Greece
+gl	Greenland
+gd	Grenada
+gu	Guam
+gt	Guatemala
+gg	Guernsey
+gn	Guinea
+gw	GuineaBissau
+gy	Guyana
+ht	Haiti
+hm	HeardIslandAndMcDonaldIslands
+hn	Honduras
+hk	HongKong
+hu	Hungary
+is	Iceland
+in	India
+id	Indonesia
+ir	Iran
+iq	Iraq
+ie	Ireland
+im	IsleOfMan
+il	Israel
+it	Italy
+jm	Jamaica
+jp	Japan
+je	Jersey
+jo	Jordan
+kz	Kazakhstan
+ke	Kenya
+ki	Kiribati
+xk	Kosovo
+kw	Kuwait
+kg	Kyrgyzstan
+la	Laos
+lv	Latvia
+lb	Lebanon
+ls	Lesotho
+lr	Liberia
+ly	Libya
+li	Liechtenstein
+lt	Lithuania
+lu	Luxembourg
+mo	Macau
+mg	Madagascar
+mw	Malawi
+my	Malaysia
+mv	Maldives
+ml	Mali
+mt	Malta
+mh	MarshallIslands
+mr	Mauritania
+mu	Mauritius
+mx	Mexico
+md	Moldova
+mc	Monaco
+mn	Mongolia
+me	Montenegro
+ms	Montserrat
+ma	Morocco
+mz	Mozambique
+mm	Myanmar
+na	Namibia
+nr	Nauru
+np	Nepal
+nl	Netherlands
+nc	NewCaledonia
+nz	NewZealand
+ni	Nicaragua
+ne	Niger
+ng	Nigeria
+nu	Niue
+nf	NorfolkIsland
+kp	NorthKorea
+mk	NorthMacedonia
+mp	NorthernMarianaIslands
+no	Norway
+om	Oman
+pk	Pakistan
+pw	Palau
+ps	Palestine
+pa	Panama
+pg	PapuaNewGuinea
+py	Paraguay
+pe	Peru
+ph	Philippines
+pn	PitcairnIslands
+pl	Poland
+pt	Portugal
+pr	PuertoRico
+qa	Qatar
+cg	RepublicOfTheCongo
+ro	Romania
+ru	Russia
+rw	Rwanda
+eh	SahrawiArabDemocraticRepublic
+bl	SaintBarthelemy
+sh	SaintHelena
+kn	SaintKittsAndNevis
+lc	SaintLucia
+mf	SaintMartin
+pm	SaintPierreAndMiquelon
+vc	SaintVincentAndTheGrenadines
+ws	Samoa
+sm	SanMarino
+st	SaoTomeAndPrincipe
+sa	SaudiArabia
+sn	Senegal
+rs	Serbia
+sc	Seychelles
+sl	SierraLeone
+sg	Singapore
+sx	SintMaarten
+sk	Slovakia
+si	Slovenia
+sb	SolomonIslands
+so	Somalia
+za	SouthAfrica
+gs	SouthGeorgiaAndTheSouthSandwichIslands
+kr	SouthKorea
+ss	SouthSudan
+es	Spain
+lk	SriLanka
+sd	Sudan
+sr	Suriname
+se	Sweden
+ch	Switzerland
+sy	Syria
+tw	Taiwan
+tj	Tajikistan
+tz	Tanzania
+th	Thailand
+bs	TheBahamas
+gm	TheGambia
+tl	TimorLeste
+tg	Togo
+tk	Tokelau
+to	Tonga
+tt	TrinidadAndTobago
+tn	Tunisia
+tr	Turkey
+tm	Turkmenistan
+tc	TurksAndCaicosIslands
+tv	Tuvalu
+ug	Uganda
+ua	Ukraine
+ae	UnitedArabEmirates
+gb	UnitedKingdom
+us	UnitedStates
+vi	UnitedStatesVirginIslands
+uy	Uruguay
+uz	Uzbekistan
+vu	Vanuatu
+va	VaticanCity
+ve	Venezuela
+vn	Vietnam
+wf	WallisAndFutuna
+ye	Yemen
+zm	Zambia
+zw	Zimbabwe

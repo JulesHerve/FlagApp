@@ -1,5 +1,6 @@
 // Downloads the SVG flags listed in flags_needed.txt (written by build_packs.py)
-// and renders them to PNGs in FlagApp/Resources/Flags.
+// and renders them to PNGs in FlagApp/Resources/Flags, named after the place
+// (e.g. "ag" is saved as AntiguaAndBarbuda.png).
 //
 // Source: https://github.com/hampusborgos/country-flags (public domain flags
 // from Wikimedia Commons, drawn at their real aspect ratios).
@@ -13,14 +14,16 @@ const cacheDir = path.join(here, ".cache", "svg");
 const base = "https://raw.githubusercontent.com/hampusborgos/country-flags/main/svg";
 const width = 480;
 
-const codes = (await fs.readFile(path.join(here, "flags_needed.txt"), "utf8"))
-  .split("\n").map((s) => s.trim()).filter(Boolean);
+// Each line: "<source code>\t<file name>".
+const flags = (await fs.readFile(path.join(here, "flags_needed.txt"), "utf8"))
+  .split("\n").map((s) => s.trim()).filter(Boolean)
+  .map((line) => line.split("\t"));
 
 await fs.mkdir(outDir, { recursive: true });
 await fs.mkdir(cacheDir, { recursive: true });
 
 const failed = [];
-for (const code of codes) {
+for (const [code, name] of flags) {
   const svgPath = path.join(cacheDir, `${code}.svg`);
   try {
     await fs.access(svgPath);
@@ -37,11 +40,11 @@ for (const code of codes) {
     await sharp(svgPath, { density, limitInputPixels: false })
       .resize({ width })
       .png({ compressionLevel: 9, palette: true, quality: 95 })
-      .toFile(path.join(outDir, `${code}.png`));
+      .toFile(path.join(outDir, `${name}.png`));
   } catch (err) {
     failed.push(`${code} (${err.message})`);
   }
 }
 
-console.log(`rendered ${codes.length - failed.length}/${codes.length} flags to ${outDir}`);
+console.log(`rendered ${flags.length - failed.length}/${flags.length} flags to ${outDir}`);
 if (failed.length) console.log("failed:\n  " + failed.join("\n  "));

@@ -73,7 +73,7 @@ struct Region: Codable, Identifiable, Hashable {
 
 /// Where a region's flag image comes from.
 enum FlagSource: Codable, Hashable {
-    /// A PNG bundled in `Resources/Flags`.
+    /// A PNG bundled in `Resources/Flags`, named after the place, e.g. "AntiguaAndBarbuda".
     case asset(String)
     /// A file on Wikimedia Commons, e.g. "Flag of Tokyo Metropolis.svg".
     case commons(String)

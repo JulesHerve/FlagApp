@@ -16,6 +16,7 @@ Usage:
 import json
 import math
 import os
+import re
 import subprocess
 import sys
 import unicodedata
@@ -209,6 +210,17 @@ def unique_aliases(name, candidates):
     return out
 
 
+def asset_name(name):
+    """File name for a bundled flag: the place's full name in PascalCase, ASCII only,
+    e.g. "Antigua and Barbuda" -> "AntiguaAndBarbuda", "Côte d'Ivoire" -> "CoteDIvoire"."""
+    words = re.split(r"[^A-Za-z0-9]+", ascii_fold(name))
+    return "".join(w[0].upper() + w[1:] for w in words if w)
+
+
+# Bundled flag asset name -> source code in hampusborgos/country-flags.
+BUNDLED_FLAGS = {}
+
+
 def default_names(props, admin0):
     if admin0:
         name = props.get("NAME_EN") or props["NAME"]
@@ -320,7 +332,11 @@ def build_pack(manifest, report, notes):
         if "flag" in o:
             flag = o["flag"]
         elif manifest["flags"] == "bundled":
-            flag = {"asset": key.lower()}
+            flag = {"asset": asset_name(name)}
+            source_code = o.get("flagCode", key).lower()
+            if BUNDLED_FLAGS.get(flag["asset"], source_code) != source_code:
+                report.append(f"[{manifest['id']}] flag name {flag['asset']} is used for two different flags")
+            BUNDLED_FLAGS[flag["asset"]] = source_code
         else:
             qid = props.get("wikidataid") or props.get("WIKIDATAID") if props else None
             flag = {"wikidata": qid} if qid else None
@@ -413,6 +429,15 @@ def build_basemap():
     return {"attribution": ATTRIBUTION_NE, "polygons": polygons}
 
 
+def flag_for_country(built, iso):
+    """The bundled flag asset of a country in the world pack, for catalog icons."""
+    world = built.get("world-countries")
+    if not iso or not world:
+        return None
+    region = next((r for r in world["regions"] if r["id"] == iso), None)
+    return region["flag"].get("asset") if region else None
+
+
 def build_catalog(built):
     with open(os.path.join(HERE, "catalog.json"), encoding="utf-8") as f:
         catalog = json.load(f)
@@ -427,6 +452,9 @@ def build_catalog(built):
                 entry["available"] = True
             else:
                 entry["available"] = False
+            country_flag = flag_for_country(built, entry.get("country"))
+            if country_flag:
+                entry["countryFlag"] = country_flag
             for k in [k for k, v in entry.items() if v is None]:
                 del entry[k]
     return catalog
@@ -465,9 +493,13 @@ def main(argv):
     with open(os.path.join(OUT_PACKS, "catalog.json"), "w", encoding="utf-8") as f:
         json.dump(build_catalog(built), f, ensure_ascii=False, indent=1)
 
-    needed = sorted({r["flag"]["asset"] for p in built.values() for r in p["regions"] if "asset" in r["flag"]})
+    # Packs skipped this run still reference bundled flags; their region IDs are the codes.
+    for pack in built.values():
+        for r in pack["regions"]:
+            if "asset" in r["flag"]:
+                BUNDLED_FLAGS.setdefault(r["flag"]["asset"], r["id"].lower())
     with open(os.path.join(HERE, "flags_needed.txt"), "w", encoding="utf-8") as f:
-        f.write("\n".join(needed) + "\n")
+        f.write("".join(f"{code}\t{name}\n" for name, code in sorted(BUNDLED_FLAGS.items())))
 
     if notes:
         print(f"\n{len(notes)} regions are marker-only (too small for a polygon); see --verbose")

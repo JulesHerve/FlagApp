@@ -58,7 +58,8 @@
      "subtitle": "47 prefectures of Japan",
      "country": "JP",
      "regionCount": 47,
-     "available": true
+     "available": true,
+     "countryFlag": "Japan"
     },
     {
      "id": "us-states",
@@ -66,7 +67,8 @@
      "subtitle": "50 states and the District of Columbia",
      "country": "US",
      "regionCount": 51,
-     "available": true
+     "available": true,
+     "countryFlag": "UnitedStates"
     },
     {
      "id": "ca-provinces",
@@ -74,56 +76,64 @@
      "subtitle": "10 provinces and 3 territories",
      "country": "CA",
      "regionCount": 13,
-     "available": true
+     "available": true,
+     "countryFlag": "Canada"
     },
     {
      "id": "de-states",
      "title": "Germany — States",
      "subtitle": "16 Länder",
      "country": "DE",
-     "available": false
+     "available": false,
+     "countryFlag": "Germany"
     },
     {
      "id": "ch-cantons",
      "title": "Switzerland — Cantons",
      "subtitle": "26 cantons",
      "country": "CH",
-     "available": false
+     "available": false,
+     "countryFlag": "Switzerland"
     },
     {
      "id": "au-states",
      "title": "Australia — States & Territories",
      "subtitle": "8 states and territories",
      "country": "AU",
-     "available": false
+     "available": false,
+     "countryFlag": "Australia"
     },
     {
      "id": "br-states",
      "title": "Brazil — States",
      "subtitle": "26 states and the Federal District",
      "country": "BR",
-     "available": false
+     "available": false,
+     "countryFlag": "Brazil"
     },
     {
      "id": "in-states",
      "title": "India — States",
      "subtitle": "28 states and 8 union territories",
      "country": "IN",
-     "available": false
+     "available": false,
+     "countryFlag": "India"
     },
     {
      "id": "gb-counties",
      "title": "UK — Counties",
      "subtitle": "Historic and ceremonial counties",
      "country": "GB",
-     "available": false
+     "available": false,
+     "countryFlag": "UnitedKingdom"
     },
     {
      "id": "us-cities",
      "title": "US — City Flags",
      "subtitle": "Flags of major US cities",
      "country": "US",
-     "available": false
+     "available": false,
+     "countryFlag": "UnitedStates"
     }
    ]
   },
@@ -149,7 +159,8 @@
      "title": "Japan — Han Domains",
      "subtitle": "Feudal domain flags",
      "country": "JP",
-     "available": false
+     "available": false,
+     "countryFlag": "Japan"
     },
     {
      "id": "hre-states",

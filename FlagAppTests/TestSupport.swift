@@ -29,7 +29,7 @@ func makeRegion(
         aliases: aliases,
         localName: nil,
         difficulty: difficulty,
-        flag: .asset(id.lowercased()),
+        flag: .asset(id),
         label: [0, 0],
         polygons: polygons,
         wikidata: nil,

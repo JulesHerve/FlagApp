@@ -69,7 +69,7 @@ private struct PackRow: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            PackIcon(country: entry.country, available: entry.available)
+            PackIcon(flagAsset: entry.countryFlag, available: entry.available)
             VStack(alignment: .leading, spacing: 4) {
                 Text(entry.title)
                     .font(.headline)
@@ -105,13 +105,13 @@ private struct PackRow: View {
 }
 
 private struct PackIcon: View {
-    let country: String?
+    let flagAsset: String?
     let available: Bool
 
     var body: some View {
         Group {
-            if let country {
-                FlagImage(.asset(country.lowercased()), cornerRadius: 3)
+            if let flagAsset {
+                FlagImage(.asset(flagAsset), cornerRadius: 3)
             } else {
                 Image(systemName: "globe")
                     .font(.title2)

@@ -14,6 +14,8 @@ struct Catalog: Codable {
         let title: String
         let subtitle: String?
         let country: String?
+        /// Bundled flag asset of `country`, e.g. "Japan", used as the pack's icon.
+        let countryFlag: String?
         let regionCount: Int?
         let available: Bool
     }

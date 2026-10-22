@@ -142,7 +142,10 @@ Create `tools/manifests/<id>.json` and add `{ "id": "<id>" }` to the right secti
 
 **Flags.** Countries and territories are bundled from
 [hampusborgos/country-flags](https://github.com/hampusborgos/country-flags) (public domain,
-real aspect ratios). Subnational flags use each region's Wikidata ID: the app looks up the
+real aspect ratios). Bundled flag files are named after the place in PascalCase, from the
+region's display name (`AntiguaAndBarbuda.png`, `CoteDIvoire.png`); the pipeline reports
+an error if two different flags would get the same name. `flags_needed.txt` maps each
+source code to its file name. Subnational flags use each region's Wikidata ID: the app looks up the
 current *flag image* (P41), downloads a PNG thumbnail from Wikimedia Commons, and caches
 both on disk. Licences on Commons vary, so check them before shipping a paid pack.
 
