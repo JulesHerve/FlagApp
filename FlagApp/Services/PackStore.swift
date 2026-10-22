@@ -7,6 +7,8 @@ final class PackStore {
     private(set) var catalog: Catalog
     /// Coarse world land drawn beneath every pack for context.
     let basemap: [PackGeometry.Shape]
+    /// Every flag's nicheness score and rank.
+    let nicheIndex: NicheIndex
     @ObservationIgnored private var packs: [String: Pack] = [:]
     @ObservationIgnored private var geometries: [String: PackGeometry] = [:]
     private let bundle: Bundle
@@ -15,6 +17,7 @@ final class PackStore {
         self.bundle = bundle
         catalog = Self.load(Catalog.self, named: "catalog", in: bundle) ?? .empty
         basemap = PackGeometry.shapes(for: Self.load(Basemap.self, named: "basemap", in: bundle)?.polygons ?? [])
+        nicheIndex = Self.load(NicheIndex.self, named: "niche", in: bundle) ?? .empty
     }
 
     var availablePackIDs: [String] {
@@ -30,8 +33,15 @@ final class PackStore {
         return sizes
     }
 
-        func entry(id: String) -> Catalog.Entry? {
-        catalog.sections.flatMap(\.packs).first { $0.id == id }
+    func entry(id: String) -> Catalog.Entry? {
+        catalog.entries.first { $0.id == id }
+    }
+
+    /// Available packs at a nicheness level, most mainstream first.
+    func availableEntries(at level: NicheLevel) -> [Catalog.Entry] {
+        catalog.entries
+            .filter { $0.available && $0.nicheLevel == level }
+            .sorted { ($0.niche ?? 0, $0.title) < ($1.niche ?? 0, $1.title) }
     }
 
     func pack(id: String) -> Pack? {

@@ -18,7 +18,7 @@ struct PackDetailView: View {
 
 private struct PackDetailContent: View {
     enum Sort: String, CaseIterable, Identifiable {
-        case name = "Name", difficulty = "Difficulty", progress = "Progress"
+        case name = "Name", nicheness = "Nicheness", progress = "Progress"
         var id: String { rawValue }
     }
 
@@ -54,15 +54,20 @@ private struct PackDetailContent: View {
         let states = Dictionary(records.map { ($0.regionID, $0.state) }, uniquingKeysWith: { first, _ in first })
 
         List {
-            if isLocked {
-                Section {
+            Section {
+                HStack(spacing: 10) {
+                    NicheBadge(level: pack.nicheLevel)
+                    Spacer()
+                    NicheMeter(level: pack.nicheLevel)
+                }
+                if isLocked {
                     Button {
                         isShowingPaywall = true
                     } label: {
                         Label {
                             VStack(alignment: .leading, spacing: 2) {
-                                Text("Unlock this pack").font(.headline)
-                                Text("Browse for free; unlock all packs to study and play.")
+                                Text("Unlock \(pack.nicheLevel.title)").font(.headline)
+                                Text("Browse for free; unlock the \(pack.nicheLevel.title) level to study and play every pack in it.")
                                     .font(.caption)
                                     .foregroundStyle(.secondary)
                             }
@@ -71,6 +76,8 @@ private struct PackDetailContent: View {
                         }
                     }
                 }
+            } footer: {
+                Text(pack.nicheLevel.tagline)
             }
 
             Section {
@@ -204,7 +211,7 @@ private struct PackDetailContent: View {
             StudyView(launch: launch)
         }
         .sheet(isPresented: $isShowingPaywall) {
-            PaywallView()
+            PaywallView(level: pack.nicheLevel)
         }
         .sheet(isPresented: $isSharing) {
             ShareMasterySheet(pack: pack, geometry: geometry, mastery: mastery)
@@ -234,8 +241,10 @@ private struct PackDetailContent: View {
         switch sort {
         case .name:
             return pack.regions
-        case .difficulty:
-            return pack.regions.sorted { ($0.difficulty, $0.name) < ($1.difficulty, $1.name) }
+        case .nicheness:
+            return pack.regions.sorted {
+                ($0.niche ?? Double($0.difficulty) * 30, $0.name) < ($1.niche ?? Double($1.difficulty) * 30, $1.name)
+            }
         case .progress:
             return pack.regions.sorted {
                 let a = mastery[$0.id] ?? .new, b = mastery[$1.id] ?? .new

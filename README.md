@@ -14,53 +14,53 @@ pipeline in `tools/`. Flag images live in one folder per pack under `FlagApp/Res
 
 **Current National**
 
-| Pack | Regions | Flag folder |
-| --- | --- | --- |
-| Countries of the World | 195 | `Countries` |
-| Territories & Special Regions | 42 | `Territories` |
-| Partially Recognised & De Facto States | 5 | `PartiallyRecognised` |
+| Pack | Regions | Level | Flag folder |
+| --- | --- | --- | --- |
+| Countries of the World | 195 | Mainstream | `Countries` |
+| Territories & Special Regions | 42 | Off the Beaten Track | `Territories` |
+| Partially Recognised & De Facto States | 5 | Off the Beaten Track | `PartiallyRecognised` |
 
 *Coming soon:* Crown Dependencies & SARs, Autonomous Regions, Antarctic Flags.
 
 <details><summary><b>Subnational — Europe: 35 packs, 920 regions</b></summary>
 
-| Pack | Regions | Flag folder |
-| --- | --- | --- |
-| Albania — Counties | 12 | `AlbanianCounties` |
-| Andorra — Parishes | 7 | `AndorranParishes` |
-| Austria — States | 9 | `AustrianStates` |
-| Belarus — Regions | 7 | `BelarusianRegions` |
-| Belgium — Provinces | 11 | `BelgianProvinces` |
-| Croatia — Counties | 21 | `CroatianCounties` |
-| Czechia — Regions | 14 | `CzechRegions` |
-| Denmark — Regions | 5 | `DanishRegions` |
-| Estonia — Counties | 15 | `EstonianCounties` |
-| Finland — Regions | 18 | `FinnishRegions` |
-| France — Regions | 18 | `FrenchRegions` |
-| Germany — States | 16 | `GermanStates` |
-| Hungary — Counties | 20 | `HungarianCounties` |
-| Ireland — Provinces | 4 | `IrishProvinces` |
-| Italy — Regions | 20 | `ItalianRegions` |
-| Liechtenstein — Municipalities | 11 | `LiechtensteinMunicipalities` |
-| Lithuania — Counties | 10 | `LithuanianCounties` |
-| Malta — Local Councils | 68 | `MalteseLocalCouncils` |
-| Moldova — Districts | 36 | `MoldovanDistricts` |
-| Montenegro — Municipalities | 21 | `MontenegrinMunicipalities` |
-| Netherlands — Provinces | 15 | `DutchProvinces` |
-| North Macedonia — Municipalities | 80 | `NorthMacedonianMunicipalities` |
-| Norway — Counties | 15 | `NorwegianCounties` |
-| Poland — Voivodeships | 16 | `PolishVoivodeships` |
-| Portugal — Districts | 20 | `PortugueseDistricts` |
-| Romania — Counties | 42 | `RomanianCounties` |
-| Russia — Federal Subjects | 83 | `RussianFederalSubjects` |
-| San Marino — Castelli | 9 | `SanMarineseCastelli` |
-| Slovakia — Regions | 8 | `SlovakRegions` |
-| Slovenia — Municipalities | 192 | `SlovenianMunicipalities` |
-| Spain — Autonomous Communities | 19 | `SpanishAutonomousCommunities` |
-| Sweden — Counties | 21 | `SwedishCounties` |
-| Switzerland — Cantons | 26 | `SwissCantons` |
-| Ukraine — Oblasts | 27 | `UkrainianOblasts` |
-| United Kingdom — Countries | 4 | `UKCountries` |
+| Pack | Regions | Level | Flag folder |
+| --- | --- | --- | --- |
+| Albania — Counties | 12 | Very Niche | `AlbanianCounties` |
+| Andorra — Parishes | 7 | Very Niche | `AndorranParishes` |
+| Austria — States | 9 | Niche | `AustrianStates` |
+| Belarus — Regions | 7 | Niche | `BelarusianRegions` |
+| Belgium — Provinces | 11 | Niche | `BelgianProvinces` |
+| Croatia — Counties | 21 | Very Niche | `CroatianCounties` |
+| Czechia — Regions | 14 | Niche | `CzechRegions` |
+| Denmark — Regions | 5 | Niche | `DanishRegions` |
+| Estonia — Counties | 15 | Very Niche | `EstonianCounties` |
+| Finland — Regions | 18 | Niche | `FinnishRegions` |
+| France — Regions | 18 | Off the Beaten Track | `FrenchRegions` |
+| Germany — States | 16 | Off the Beaten Track | `GermanStates` |
+| Hungary — Counties | 20 | Niche | `HungarianCounties` |
+| Ireland — Provinces | 4 | Off the Beaten Track | `IrishProvinces` |
+| Italy — Regions | 20 | Off the Beaten Track | `ItalianRegions` |
+| Liechtenstein — Municipalities | 11 | Ultra Niche | `LiechtensteinMunicipalities` |
+| Lithuania — Counties | 10 | Very Niche | `LithuanianCounties` |
+| Malta — Local Councils | 68 | Ultra Niche | `MalteseLocalCouncils` |
+| Moldova — Districts | 36 | Ultra Niche | `MoldovanDistricts` |
+| Montenegro — Municipalities | 21 | Very Niche | `MontenegrinMunicipalities` |
+| Netherlands — Provinces | 15 | Niche | `DutchProvinces` |
+| North Macedonia — Municipalities | 80 | Ultra Niche | `NorthMacedonianMunicipalities` |
+| Norway — Counties | 15 | Niche | `NorwegianCounties` |
+| Poland — Voivodeships | 16 | Niche | `PolishVoivodeships` |
+| Portugal — Districts | 20 | Niche | `PortugueseDistricts` |
+| Romania — Counties | 42 | Very Niche | `RomanianCounties` |
+| Russia — Federal Subjects | 83 | Niche | `RussianFederalSubjects` |
+| San Marino — Castelli | 9 | Ultra Niche | `SanMarineseCastelli` |
+| Slovakia — Regions | 8 | Very Niche | `SlovakRegions` |
+| Slovenia — Municipalities | 192 | Ultra Niche | `SlovenianMunicipalities` |
+| Spain — Autonomous Communities | 19 | Off the Beaten Track | `SpanishAutonomousCommunities` |
+| Sweden — Counties | 21 | Niche | `SwedishCounties` |
+| Switzerland — Cantons | 26 | Off the Beaten Track | `SwissCantons` |
+| Ukraine — Oblasts | 27 | Niche | `UkrainianOblasts` |
+| United Kingdom — Countries | 4 | Mainstream | `UKCountries` |
 
 *Coming soon:* Bosnia and Herzegovina — Entities & Cantons, Bulgaria — Provinces, Cyprus — Districts, Greece — Regions, Iceland — Regions, Latvia — Municipalities, Luxembourg — Cantons, Serbia — Districts, United Kingdom — Counties.
 
@@ -68,18 +68,18 @@ pipeline in `tools/`. Flag images live in one folder per pack under `FlagApp/Res
 
 <details><summary><b>Subnational — North America: 10 packs, 202 regions</b></summary>
 
-| Pack | Regions | Flag folder |
-| --- | --- | --- |
-| Canada — Provinces & Territories | 13 | `CanadianProvinces` |
-| Costa Rica — Provinces | 7 | `CostaRicaProvinces` |
-| El Salvador — Departments | 14 | `ElSalvadorDepartments` |
-| Guatemala — Departments | 22 | `GuatemalaDepartments` |
-| Honduras — Departments | 18 | `HondurasDepartments` |
-| Mexico — States | 32 | `MexicoStates` |
-| Nicaragua — Departments & Autonomous Regions | 17 | `NicaraguaDepartments` |
-| Panama — Provinces & Indigenous Regions | 12 | `PanamaProvinces` |
-| Trinidad and Tobago — Regions & Boroughs | 16 | `TrinidadAndTobagoRegions` |
-| United States — States | 51 | `USStates` |
+| Pack | Regions | Level | Flag folder |
+| --- | --- | --- | --- |
+| Canada — Provinces & Territories | 13 | Off the Beaten Track | `CanadianProvinces` |
+| Costa Rica — Provinces | 7 | Very Niche | `CostaRicaProvinces` |
+| El Salvador — Departments | 14 | Very Niche | `ElSalvadorDepartments` |
+| Guatemala — Departments | 22 | Very Niche | `GuatemalaDepartments` |
+| Honduras — Departments | 18 | Very Niche | `HondurasDepartments` |
+| Mexico — States | 32 | Niche | `MexicoStates` |
+| Nicaragua — Departments & Autonomous Regions | 17 | Very Niche | `NicaraguaDepartments` |
+| Panama — Provinces & Indigenous Regions | 12 | Very Niche | `PanamaProvinces` |
+| Trinidad and Tobago — Regions & Boroughs | 16 | Very Niche | `TrinidadAndTobagoRegions` |
+| United States — States | 51 | Mainstream | `USStates` |
 
 *Coming soon:* US — City Flags.
 
@@ -87,41 +87,41 @@ pipeline in `tools/`. Flag images live in one folder per pack under `FlagApp/Res
 
 <details><summary><b>Subnational — South America: 11 packs, 229 regions</b></summary>
 
-| Pack | Regions | Flag folder |
-| --- | --- | --- |
-| Argentina — Provinces | 24 | `ArgentinaProvinces` |
-| Bolivia — Departments | 9 | `BoliviaDepartments` |
-| Brazil — States | 27 | `BrazilStates` |
-| Chile — Regions | 16 | `ChileRegions` |
-| Colombia — Departments | 32 | `ColombiaDepartments` |
-| Ecuador — Provinces | 24 | `EcuadorProvinces` |
-| Guyana — Regions | 10 | `GuyanaRegions` |
-| Paraguay — Departments | 18 | `ParaguayDepartments` |
-| Peru — Regions | 25 | `PeruRegions` |
-| Uruguay — Departments | 19 | `UruguayDepartments` |
-| Venezuela — States | 25 | `VenezuelaStates` |
+| Pack | Regions | Level | Flag folder |
+| --- | --- | --- | --- |
+| Argentina — Provinces | 24 | Niche | `ArgentinaProvinces` |
+| Bolivia — Departments | 9 | Niche | `BoliviaDepartments` |
+| Brazil — States | 27 | Off the Beaten Track | `BrazilStates` |
+| Chile — Regions | 16 | Niche | `ChileRegions` |
+| Colombia — Departments | 32 | Niche | `ColombiaDepartments` |
+| Ecuador — Provinces | 24 | Very Niche | `EcuadorProvinces` |
+| Guyana — Regions | 10 | Very Niche | `GuyanaRegions` |
+| Paraguay — Departments | 18 | Very Niche | `ParaguayDepartments` |
+| Peru — Regions | 25 | Niche | `PeruRegions` |
+| Uruguay — Departments | 19 | Very Niche | `UruguayDepartments` |
+| Venezuela — States | 25 | Niche | `VenezuelaStates` |
 
 </details>
 
 <details><summary><b>Subnational — Asia: 15 packs, 374 regions</b></summary>
 
-| Pack | Regions | Flag folder |
-| --- | --- | --- |
-| Bahrain — Governorates | 4 | `BahrainGovernorates` |
-| Georgia — Regions & Autonomous Republics | 12 | `GeorgiaRegions` |
-| Indonesia — Provinces | 33 | `IndonesiaProvinces` |
-| Japan — Prefectures | 47 | `JapanesePrefectures` |
-| Kyrgyzstan — Regions | 8 | `KyrgyzstanRegions` |
-| Malaysia — States & Federal Territories | 16 | `MalaysiaStates` |
-| Mongolia — Provinces | 22 | `MongoliaProvinces` |
-| Myanmar — Regions & States | 14 | `MyanmarRegions` |
-| Pakistan — Provinces & Territories | 7 | `PakistanProvinces` |
-| Philippines — Provinces | 80 | `PhilippinesProvinces` |
-| South Korea — Provinces & Cities | 17 | `SouthKoreaProvinces` |
-| Sri Lanka — Provinces | 9 | `SriLankaProvinces` |
-| Taiwan — Counties & Cities | 21 | `TaiwanCounties` |
-| Thailand — Provinces | 77 | `ThailandProvinces` |
-| United Arab Emirates — Emirates | 7 | `UnitedArabEmiratesEmirates` |
+| Pack | Regions | Level | Flag folder |
+| --- | --- | --- | --- |
+| Bahrain — Governorates | 4 | Very Niche | `BahrainGovernorates` |
+| Georgia — Regions & Autonomous Republics | 12 | Very Niche | `GeorgiaRegions` |
+| Indonesia — Provinces | 33 | Niche | `IndonesiaProvinces` |
+| Japan — Prefectures | 47 | Off the Beaten Track | `JapanesePrefectures` |
+| Kyrgyzstan — Regions | 8 | Very Niche | `KyrgyzstanRegions` |
+| Malaysia — States & Federal Territories | 16 | Niche | `MalaysiaStates` |
+| Mongolia — Provinces | 22 | Very Niche | `MongoliaProvinces` |
+| Myanmar — Regions & States | 14 | Very Niche | `MyanmarRegions` |
+| Pakistan — Provinces & Territories | 7 | Niche | `PakistanProvinces` |
+| Philippines — Provinces | 80 | Very Niche | `PhilippinesProvinces` |
+| South Korea — Provinces & Cities | 17 | Niche | `SouthKoreaProvinces` |
+| Sri Lanka — Provinces | 9 | Very Niche | `SriLankaProvinces` |
+| Taiwan — Counties & Cities | 21 | Very Niche | `TaiwanCounties` |
+| Thailand — Provinces | 77 | Very Niche | `ThailandProvinces` |
+| United Arab Emirates — Emirates | 7 | Niche | `UnitedArabEmiratesEmirates` |
 
 *Coming soon:* India — Subdivisions, China — Subdivisions, Turkey — Subdivisions, Iraq — Subdivisions, Vietnam — Subdivisions, Iran — Subdivisions.
 
@@ -129,20 +129,20 @@ pipeline in `tools/`. Flag images live in one folder per pack under `FlagApp/Res
 
 <details><summary><b>Subnational — Africa: 12 packs, 173 regions</b></summary>
 
-| Pack | Regions | Flag folder |
-| --- | --- | --- |
-| Cabo Verde — Municipalities | 22 | `CaboVerdeMunicipalities` |
-| Comoros — Islands | 3 | `ComorosIslands` |
-| Egypt — Governorates | 27 | `EgyptGovernorates` |
-| Ethiopia — Regional States & Administrations | 11 | `EthiopiaRegionalStates` |
-| Gabon — Provinces | 9 | `GabonProvinces` |
-| Liberia — Counties | 13 | `LiberiaCounties` |
-| Nigeria — States | 37 | `NigeriaStates` |
-| Saint Helena, Ascension and Tristan da Cunha — Parts | 3 | `SaintHelenaParts` |
-| Somalia — Regions | 13 | `SomaliaRegions` |
-| South Africa — Provinces | 9 | `SouthAfricaProvinces` |
-| South Sudan — States | 10 | `SouthSudanStates` |
-| Sudan — States | 16 | `SudanStates` |
+| Pack | Regions | Level | Flag folder |
+| --- | --- | --- | --- |
+| Cabo Verde — Municipalities | 22 | Ultra Niche | `CaboVerdeMunicipalities` |
+| Comoros — Islands | 3 | Very Niche | `ComorosIslands` |
+| Egypt — Governorates | 27 | Very Niche | `EgyptGovernorates` |
+| Ethiopia — Regional States & Administrations | 11 | Very Niche | `EthiopiaRegionalStates` |
+| Gabon — Provinces | 9 | Very Niche | `GabonProvinces` |
+| Liberia — Counties | 13 | Very Niche | `LiberiaCounties` |
+| Nigeria — States | 37 | Very Niche | `NigeriaStates` |
+| Saint Helena, Ascension and Tristan da Cunha — Parts | 3 | Very Niche | `SaintHelenaParts` |
+| Somalia — Regions | 13 | Very Niche | `SomaliaRegions` |
+| South Africa — Provinces | 9 | Niche | `SouthAfricaProvinces` |
+| South Sudan — States | 10 | Very Niche | `SouthSudanStates` |
+| Sudan — States | 16 | Very Niche | `SudanStates` |
 
 *Coming soon:* Kenya — Subdivisions, Ghana — Subdivisions.
 
@@ -150,23 +150,23 @@ pipeline in `tools/`. Flag images live in one folder per pack under `FlagApp/Res
 
 <details><summary><b>Subnational — Oceania: 7 packs, 66 regions</b></summary>
 
-| Pack | Regions | Flag folder |
-| --- | --- | --- |
-| Australia — States & Territories | 8 | `AustraliaStates` |
-| Federated States of Micronesia — States | 4 | `FederatedStatesOfMicronesiaStates` |
-| Palau — States | 16 | `PalauStates` |
-| Papua New Guinea — Provinces | 20 | `PapuaNewGuineaProvinces` |
-| Solomon Islands — Provinces | 9 | `SolomonIslandsProvinces` |
-| Vanuatu — Provinces | 6 | `VanuatuProvinces` |
-| Wallis and Futuna — Kingdoms | 3 | `WallisAndFutunaKingdoms` |
+| Pack | Regions | Level | Flag folder |
+| --- | --- | --- | --- |
+| Australia — States & Territories | 8 | Off the Beaten Track | `AustraliaStates` |
+| Federated States of Micronesia — States | 4 | Very Niche | `FederatedStatesOfMicronesiaStates` |
+| Palau — States | 16 | Ultra Niche | `PalauStates` |
+| Papua New Guinea — Provinces | 20 | Very Niche | `PapuaNewGuineaProvinces` |
+| Solomon Islands — Provinces | 9 | Ultra Niche | `SolomonIslandsProvinces` |
+| Vanuatu — Provinces | 6 | Very Niche | `VanuatuProvinces` |
+| Wallis and Futuna — Kingdoms | 3 | Ultra Niche | `WallisAndFutunaKingdoms` |
 
 </details>
 
 <details><summary><b>Historical: 1 pack, 18 regions</b></summary>
 
-| Pack | Regions | Flag folder |
-| --- | --- | --- |
-| Former Countries | 18 | `FormerCountries` |
+| Pack | Regions | Level | Flag folder |
+| --- | --- | --- | --- |
+| Former Countries | 18 | Off the Beaten Track | `FormerCountries` |
 
 *Coming soon:* Soviet & Yugoslav Republics, Japan — Han Domains, Holy Roman Empire States, Indian Princely States, Colonial & Imperial Flags.
 
@@ -190,6 +190,30 @@ pipeline in `tools/`. Flag images live in one folder per pack under `FlagApp/Res
 
 </details>
 <!-- packs:end -->
+
+**Nicheness** is the app's theme: every flag is ranked from the most famous to the most obscure.
+
+- **Scores and ranks.** Each flag has a nicheness score from 0 (everyone has seen it) to
+  100 (almost nobody has) and a rank among all 2,201 distinct flags, from #1 (China) to
+  the most obscure Slovenian municipality. A pack's score is set editorially in
+  `tools/nicheness.json`. Within a pack, each flag moves up or down by how prominent its
+  place is (Natural Earth label rank, population and area, plus the manifest's
+  famous/obscure lists). Individual flags can be pinned there too (e.g. Texas).
+- **Five levels**: Mainstream (0–19), Off the Beaten Track (20–39), Niche (40–59), Very
+  Niche (60–79) and Ultra Niche (80+). A pack's level decides which purchase unlocks it.
+- **Where it shows**:
+  - the Learn tab's *Browse by Nicheness* view, with a niche meter on every pack;
+  - each flag's detail sheet (level, score and rank);
+  - flashcards, and a sort-by-nicheness option on pack pages;
+  - "your nichest answer" after each quiz;
+  - the flag of the day card and widget.
+- **Your nicheness** (Progress tab): flags you know at each level, the most niche flag
+  you know, and a title from *Flag Curious* to *Ultra Nicher*.
+- **The daily challenge climbs the ladder**: Mainstream on Monday, then one level deeper
+  each day up to Ultra Niche on "Niche Friday", Niche on Saturday and Off the Beaten Track
+  on Sunday. It's free whatever the level, as a daily taste of the deeper packs.
+- **Achievements** for knowing 10 flags at each level, one of the 100 most niche flags
+  (*Deep Cut*), and 50 Ultra Niche flags (*Hipster*).
 
 **Game modes**
 
@@ -221,7 +245,7 @@ from a rotating game mode. Any practice counts towards the daily streak. An opti
 reminder (Account → Reminders) fires at a time you pick, and skips days you've already
 practised.
 
-**Achievements and sharing**: 23 badges (first quiz, streaks, packs completed, sprint
+**Achievements and sharing**: 29 badges (first quiz, streaks, packs completed, sprint
 scores, …) on the Progress tab. *Share* renders your mastery map as an image.
 
 **Flag of the Day**: a widget (small and medium home screen, and two Lock Screen sizes) plus a card on the Learn
@@ -231,11 +255,13 @@ tab. Tapping it opens that flag in the app.
 through Firestore and merge with what's already on the device. Rules are in
 `firestore.rules`.
 
-**Payments**: StoreKit 2, one non-consumable purchase (`com.julesherve.flagapp.allpacks`)
-unlocks every pack. Free packs: Countries of the World, Territories & Special Regions and
-United States — States. The daily challenge, flag of the
-day and favourites work for everyone. A local `FlagApp.storekit` file makes purchases
-testable in the simulator.
+**Payments**: StoreKit 2, sold by nicheness level. Each level above Mainstream is its own
+non-consumable purchase, priced higher the deeper it goes (`com.julesherve.flagapp.level2`
+… `level5`), and *Everything* (`com.julesherve.flagapp.allpacks`) unlocks them all. The
+paywall shows the ladder with the level you were trying to open highlighted. Mainstream
+packs (Countries of the World, UK countries, US states), the daily challenge, the flag of
+the day and favourites are free. A local `FlagApp.storekit` file makes purchases testable
+in the simulator.
 
 **App Store paperwork**: `docs/app-store.md` (setup checklist, in-app purchase, privacy
 label, review notes, listing copy, screenshots) and `docs/privacy-policy.md`.
@@ -299,8 +325,11 @@ python3 build_packs.py      # re-run so the gap report sees the new flags
 2. selects the regions listed in each `tools/manifests/*.json`,
 3. drops tiny islands and simplifies shapes with mapshaper,
 4. picks a label point guaranteed to be inside each region (used for markers),
-5. writes compact JSON to `FlagApp/Resources/Packs/` plus `catalog.json` and `basemap.json`,
-6. prints a **gap report** (missing boundary, missing flag, label outside shape) and exits
+5. scores every flag's nicheness from `tools/nicheness.json` and ranks all flags,
+6. writes compact JSON to `FlagApp/Resources/Packs/` plus `catalog.json`, `basemap.json`
+   and `niche.json` (every flag's score and rank, for stats), and removes packs whose
+   manifest is gone,
+7. prints a **gap report** (missing boundary, missing flag, label outside shape) and exits
    non-zero if anything needs fixing.
 
 ### Worldwide subnational packs
@@ -322,8 +351,9 @@ amckenna41/iso3166-flags.
 
 ### Adding a pack
 
-Create `tools/manifests/<id>.json` and add `{ "id": "<id>" }` to the right section in
-`tools/catalog.json`. For example, German states:
+Create `tools/manifests/<id>.json`, add `{ "id": "<id>" }` to the right section in
+`tools/catalog.json`, and give the pack a nicheness score in `tools/nicheness.json` (the
+gap report reminds you). For example, German states:
 
 ```json
 {

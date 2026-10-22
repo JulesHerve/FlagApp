@@ -18,7 +18,8 @@ final class PackDataTests: XCTestCase {
             XCTAssertEqual(Set(pack.regions.map(\.id)).count, pack.regions.count, "Duplicate region IDs in \(id)")
 
             for region in pack.regions {
-                XCTAssertTrue(region.flag.exists, "\(id)/\(region.id) has no flag")
+                // A region with no flag of its own explains why in its note.
+                XCTAssertTrue(region.flag.exists || region.note != nil, "\(id)/\(region.id) has no flag")
                 if pack.showsMap {
                     XCTAssertNotNil(region.labelCoordinate, "\(id)/\(region.id) has no label point")
                     XCTAssertTrue(!region.polygons.isEmpty || region.showsMarker, "\(id)/\(region.id) can't be tapped")
@@ -28,6 +29,31 @@ final class PackDataTests: XCTestCase {
                 }
             }
         }
+    }
+
+    func testEveryAvailablePackHasALevelAndRankedFlags() throws {
+        XCTAssertGreaterThan(store.catalog.rankedFlags ?? 0, 2000)
+        XCTAssertGreaterThan(store.nicheIndex.total, 2000)
+        for entry in store.catalog.entries where entry.available {
+            XCTAssertNotNil(entry.level, "\(entry.id) has no nicheness level")
+            let pack = try XCTUnwrap(store.pack(id: entry.id))
+            XCTAssertEqual(pack.nicheLevel, entry.nicheLevel)
+            for region in pack.regions where region.isQuizzable {
+                XCTAssertNotNil(region.nicheRank, "\(entry.id)/\(region.id) isn't ranked")
+            }
+        }
+    }
+
+    func testNichenessOrdersFamousFlagsFirst() throws {
+        let world = try XCTUnwrap(store.pack(id: "world-countries"))
+        let slovenia = try XCTUnwrap(store.pack(id: "si-municipalities"))
+        let usa = try XCTUnwrap(world.region(id: "US")?.nicheRank)
+        let vatican = try XCTUnwrap(world.region(id: "VA")?.nicheRank)
+        XCTAssertLessThan(usa, vatican)
+        let mostNicheCountry = try XCTUnwrap(world.regions.compactMap(\.nicheRank).max())
+        XCTAssertTrue(slovenia.regions.compactMap(\.nicheRank).allSatisfy { $0 > mostNicheCountry })
+        XCTAssertEqual(store.entry(id: "world-countries")?.nicheLevel, .mainstream)
+        XCTAssertEqual(store.entry(id: "si-municipalities")?.nicheLevel, .ultraNiche)
     }
 
     func testBundledFlagsLoadFromCategoryFolders() {

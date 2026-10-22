@@ -46,13 +46,40 @@ final class DailyChallengeTests: XCTestCase {
     private let store = PackStore()
 
     func testSameDaySameFlagsDifferentDayDifferentFlags() throws {
-        let pack = try XCTUnwrap(store.pack(id: DailyChallenge.packID))
+        let pack = try XCTUnwrap(store.pack(id: DailyChallenge.fallbackPackID))
         let monday = Date(timeIntervalSince1970: 1_790_000_000)
         let first = DailyChallenge.regions(from: pack, on: monday).map(\.id)
         XCTAssertEqual(first.count, DailyChallenge.questionCount)
         XCTAssertEqual(Set(first).count, first.count)
         XCTAssertEqual(first, DailyChallenge.regions(from: pack, on: monday.addingTimeInterval(3600)).map(\.id))
         XCTAssertNotEqual(first, DailyChallenge.regions(from: pack, on: monday.addingTimeInterval(86_400)).map(\.id))
+    }
+
+    func testWeekClimbsTheNichenessLadder() throws {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "Europe/London")!
+        // Monday 19 October 2026, noon in London.
+        let monday = try XCTUnwrap(calendar.date(from: DateComponents(year: 2026, month: 10, day: 19, hour: 12)))
+        let week = (0..<7).map { DailyChallenge.level(for: monday.addingTimeInterval(Double($0) * 86_400), calendar: calendar) }
+        XCTAssertEqual(week, [.mainstream, .offTheBeatenTrack, .niche, .veryNiche, .ultraNiche, .niche, .offTheBeatenTrack])
+
+        for offset in 0..<7 {
+            let date = monday.addingTimeInterval(Double(offset) * 86_400)
+            let id = DailyChallenge.packID(for: date, in: store.catalog, calendar: calendar)
+            XCTAssertEqual(id, DailyChallenge.packID(for: date.addingTimeInterval(3600), in: store.catalog, calendar: calendar))
+            let entry = try XCTUnwrap(store.entry(id: id))
+            XCTAssertEqual(entry.nicheLevel, week[offset])
+            XCTAssertGreaterThanOrEqual(entry.regionCount ?? 0, DailyChallenge.minimumFlags)
+
+            let pack = try XCTUnwrap(store.pack(id: id))
+            let regions = DailyChallenge.regions(from: pack, on: date, calendar: calendar)
+            XCTAssertEqual(regions.count, DailyChallenge.questionCount, id)
+            XCTAssertTrue(pack.gameModes.contains(DailyChallenge.config(for: date, pack: pack, regions: regions).mode))
+        }
+    }
+
+    func testDailyChallengeFallsBackWithoutPacks() {
+        XCTAssertEqual(DailyChallenge.packID(for: .now, in: .empty), DailyChallenge.fallbackPackID)
     }
 
     func testModesRotate() {
@@ -62,11 +89,12 @@ final class DailyChallengeTests: XCTestCase {
     }
 
     func testSessionAsksExactlyTheChosenFlagsInOrder() throws {
-        let pack = try XCTUnwrap(store.pack(id: DailyChallenge.packID))
+        let pack = try XCTUnwrap(store.pack(id: DailyChallenge.fallbackPackID))
         let now = Date(timeIntervalSince1970: 1_790_000_000)
         let regions = DailyChallenge.regions(from: pack, on: now)
         let session = QuizSession(pack: pack, regions: pack.regions,
-                                  config: DailyChallenge.config(for: now, regions: regions), states: [:]) { _, _ in }
+                                  config: DailyChallenge.config(for: now, pack: pack, regions: regions),
+                                  states: [:]) { _, _ in }
         XCTAssertEqual(session.questions.map(\.answer.id), regions.map(\.id))
         session.giveUp()
         session.advance()
@@ -129,6 +157,25 @@ final class AchievementTests: XCTestCase {
         XCTAssertTrue(earned.isSuperset(of: ["perfect-round", "streak-3", "sprint-20", "typing-10", "daily-1"]))
         XCTAssertFalse(earned.contains("first-quiz"), "Already unlocked")
         XCTAssertFalse(earned.contains("streak-7"))
+    }
+
+    func testNichenessAchievements() {
+        let index = NicheIndex(total: 300, flags: [
+            "p/a": [10, 1], "p/b": [45, 120], "p/c": [85, 250], "p/d": [99, 300], "p/e": [70, 0],
+        ])
+        var stats = AchievementStats()
+        stats.knownByLevel = [.ultraNiche: 10]
+        stats.deepCuts = 1
+        let earned = Set(Achievements.newlyEarned(stats, alreadyUnlocked: []).map(\.id))
+        XCTAssertTrue(earned.isSuperset(of: ["niche-5", "deep-cut"]))
+        XCTAssertFalse(earned.contains("niche-4"))
+
+        let profile = NicheProfile.make(knownKeys: ["p/a", "p/c", "p/d", "p/e", "missing"], index: index)
+        XCTAssertEqual(profile.known, [.mainstream: 1, .ultraNiche: 2], "Unranked and unknown flags don't count")
+        XCTAssertEqual(profile.nichestKey, "p/d")
+        XCTAssertEqual(profile.deepCuts, 2)
+        XCTAssertNil(profile.reached)
+        XCTAssertEqual(profile.title, "Flag Curious")
     }
 
     func testAchievementIDsAreUnique() {

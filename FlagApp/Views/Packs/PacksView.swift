@@ -1,3 +1,4 @@
+import StoreKit
 import SwiftData
 import SwiftUI
 
@@ -9,6 +10,7 @@ struct PacksView: View {
     @Environment(PackStore.self) private var store
     @Query private var records: [ReviewRecord]
     @State private var searchText = ""
+    @AppStorage("browseMode") private var browseMode = BrowseMode.category
 
     var body: some View {
         let progress = progressByPack()
@@ -24,8 +26,23 @@ struct PacksView: View {
                     }
                 }
 
-                ForEach(store.catalog.sections) { section in
-                    let entries = section.packs.filter(matchesSearch)
+                Section {
+                    Picker("Browse by", selection: $browseMode) {
+                        ForEach(BrowseMode.allCases) { Text($0.title).tag($0) }
+                    }
+                    .pickerStyle(.segmented)
+                    .listRowBackground(Color.clear)
+                    .listRowInsets(EdgeInsets())
+                } header: {
+                    Text("Browse by")
+                } footer: {
+                    if browseMode == .nicheness {
+                        Text("From flags everyone knows to ones almost nobody does.")
+                    }
+                }
+
+                ForEach(store.catalog.groups(browseMode)) { group in
+                    let entries = group.packs.filter(matchesSearch)
                     if !entries.isEmpty {
                         Section {
                             let shown = searchText.isEmpty ? Array(entries.prefix(Self.previewCount)) : entries
@@ -33,13 +50,17 @@ struct PacksView: View {
                                 PackLink(entry: entry, progress: progress[entry.id])
                             }
                             if shown.count < entries.count {
-                                NavigationLink(value: SectionLink(id: section.id)) {
+                                NavigationLink(value: SectionLink(id: group.id)) {
                                     Text("See all \(entries.count) packs")
                                         .foregroundStyle(.tint)
                                 }
                             }
                         } header: {
-                            Label(section.title, systemImage: section.symbol)
+                            GroupHeader(group: group)
+                        } footer: {
+                            if let level = group.level {
+                                Text(level.tagline)
+                            }
                         }
                     }
                 }
@@ -50,7 +71,7 @@ struct PacksView: View {
                 PackDetailView(packID: packID)
             }
             .navigationDestination(for: SectionLink.self) { link in
-                SectionPacksView(sectionID: link.id, progress: progress)
+                SectionPacksView(sectionID: link.id, mode: browseMode, progress: progress)
             }
         }
     }
@@ -79,23 +100,101 @@ struct SectionLink: Hashable {
     let id: String
 }
 
-/// Every pack in one catalog section.
+/// How the Learn tab groups packs.
+enum BrowseMode: String, CaseIterable, Identifiable {
+    case category
+    case nicheness
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .category: "Category"
+        case .nicheness: "Nicheness"
+        }
+    }
+}
+
+/// A section of the Learn tab: a catalog section, or a nicheness level.
+struct PackGroup: Identifiable {
+    let id: String
+    let title: String
+    let symbol: String
+    let level: NicheLevel?
+    let packs: [Catalog.Entry]
+}
+
+extension Catalog {
+    func groups(_ mode: BrowseMode) -> [PackGroup] {
+        switch mode {
+        case .category:
+            return sections.map { PackGroup(id: $0.id, title: $0.title, symbol: $0.symbol, level: nil, packs: $0.packs) }
+        case .nicheness:
+            return NicheLevel.allCases.map { level in
+                // Available packs first, each group from most mainstream to most niche.
+                let packs = entries.filter { $0.nicheLevel == level }.sorted {
+                    ($0.available ? 0 : 1, $0.niche ?? 0, $0.title) < ($1.available ? 0 : 1, $1.niche ?? 0, $1.title)
+                }
+                return PackGroup(id: "level-\(level.rawValue)", title: level.title, symbol: level.symbol,
+                                 level: level, packs: packs)
+            }
+        }
+    }
+}
+
+private struct GroupHeader: View {
+    let group: PackGroup
+
+    @Environment(StoreService.self) private var storeService
+
+    var body: some View {
+        if let level = group.level {
+            HStack {
+                Label(group.title, systemImage: group.symbol)
+                    .foregroundStyle(level.color)
+                Spacer()
+                if level == .mainstream {
+                    Text("Free")
+                } else if storeService.isUnlocked(level) {
+                    Label("Unlocked", systemImage: "checkmark.seal.fill")
+                        .labelStyle(.iconOnly)
+                        .foregroundStyle(MapPalette.correct)
+                } else if let product = storeService.product(for: level) {
+                    Text(product.displayPrice)
+                }
+            }
+        } else {
+            Label(group.title, systemImage: group.symbol)
+        }
+    }
+}
+
+/// Every pack in one group of the Learn tab.
 struct SectionPacksView: View {
     let sectionID: String
+    let mode: BrowseMode
     let progress: [String: Double]
 
     @Environment(PackStore.self) private var store
     @State private var searchText = ""
 
     var body: some View {
-        let section = store.catalog.sections.first { $0.id == sectionID }
-        let entries = (section?.packs ?? []).filter {
+        let group = store.catalog.groups(mode).first { $0.id == sectionID }
+        let entries = (group?.packs ?? []).filter {
             searchText.isEmpty || $0.title.localizedCaseInsensitiveContains(searchText)
         }
-        List(entries) { entry in
-            PackLink(entry: entry, progress: progress[entry.id])
+        List {
+            if let level = group?.level {
+                Section {
+                    Text(level.tagline)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            ForEach(entries) { entry in
+                PackLink(entry: entry, progress: progress[entry.id])
+            }
         }
-        .navigationTitle(section?.title ?? "Packs")
+        .navigationTitle(group?.title ?? "Packs")
         .searchable(text: $searchText, prompt: "Search")
     }
 }
@@ -150,15 +249,18 @@ private struct PackRow: View {
                 }
             }
             Spacer(minLength: 0)
-            if isLocked {
-                Image(systemName: "lock.fill")
-                    .foregroundStyle(.secondary)
-                    .accessibilityLabel("Locked")
-            } else if let count = entry.regionCount {
-                Text("\(count)")
-                    .font(.subheadline.monospacedDigit())
-                    .foregroundStyle(.secondary)
-                    .accessibilityLabel("\(count) flags")
+            VStack(alignment: .trailing, spacing: 6) {
+                if isLocked {
+                    Image(systemName: "lock.fill")
+                        .foregroundStyle(.secondary)
+                        .accessibilityLabel("Locked")
+                } else if let count = entry.regionCount {
+                    Text("\(count)")
+                        .font(.subheadline.monospacedDigit())
+                        .foregroundStyle(.secondary)
+                        .accessibilityLabel("\(count) flags")
+                }
+                NicheMeter(level: entry.nicheLevel, pipSize: 4)
             }
         }
         .padding(.vertical, 4)

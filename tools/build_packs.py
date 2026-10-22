@@ -6,8 +6,9 @@ Pipeline:
   2. For each manifest in tools/manifests, select the features it lists.
   3. Drop tiny islands and simplify the geometry with mapshaper.
   4. Write a compact pack JSON into FlagApp/Resources/Packs.
-  5. Write catalog.json (the browsable taxonomy, including "coming soon" packs).
-  6. Print a gap report: missing features, missing flags, marker-only regions.
+  5. Score every flag's nicheness (tools/nicheness.json) and rank them all.
+  6. Write catalog.json (the browsable taxonomy, including "coming soon" packs).
+  7. Print a gap report: missing features, missing flags, marker-only regions.
 
 Usage:
   cd tools && npm install && python3 build_packs.py [pack-id ...]
@@ -249,6 +250,88 @@ def difficulty_for(rid, props, admin0, manifest):
 
 
 # ---------------------------------------------------------------------------
+# Nicheness
+
+NICHENESS_PATH = os.path.join(HERE, "nicheness.json")
+# Lowest score of each level: Mainstream, Off the Beaten Track, Niche, Very Niche, Ultra Niche.
+LEVEL_FLOORS = [0, 20, 40, 60, 80]
+
+
+def load_nicheness():
+    with open(NICHENESS_PATH, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def pack_niche(nicheness, pack_id):
+    """(score, spread) of a pack, or None if nicheness.json doesn't list it."""
+    entry = nicheness["packs"].get(pack_id)
+    if entry is None:
+        return None
+    if isinstance(entry, dict):
+        return entry["score"], entry.get("spread", nicheness["defaultSpread"])
+    return entry, nicheness["defaultSpread"]
+
+
+def level_for(score):
+    return max(i + 1 for i, floor in enumerate(LEVEL_FLOORS) if score >= floor)
+
+
+def fame_for(props, admin0, difficulty, area):
+    """How prominent a region is within its pack; only the order within a pack matters."""
+    def log(value):
+        # Natural Earth uses -99 for unknown values.
+        return math.log10(max(0, value or 0) + 1)
+
+    fame = (2 - difficulty) * 1.5 + 0.4 * log(area)
+    if props and admin0:
+        fame += -(props.get("LABELRANK") or 6) + 0.6 * log(props.get("POP_EST")) + 0.3 * log(props.get("GDP_MD"))
+    elif props:
+        fame += -0.5 * (props.get("min_label") or 9)
+    return fame
+
+
+def assign_niche(pack_id, regions, nicheness, report):
+    """Gives each region a 0-100 nicheness score from its pack's score and its prominence."""
+    found = pack_niche(nicheness, pack_id)
+    if found is None:
+        report.append(f"[{pack_id}] not in nicheness.json; give it a score")
+        return
+    base, spread = found
+    order = sorted(regions, key=lambda r: r["_fame"])
+    for i, region in enumerate(order):
+        prominence = i / (len(order) - 1) if len(order) > 1 else 0.5
+        score = nicheness["flags"].get(f"{pack_id}/{region['id']}", base + spread * (0.5 - prominence))
+        # One decimal place, so the global ranking has few ties.
+        region["niche"] = max(0.0, min(100.0, round(score, 1)))
+
+
+def is_ranked(region):
+    return bool(region["flag"]) and not region.get("excludeFromQuiz") and "niche" in region
+
+
+def rank_niche(built):
+    """Ranks every quizzable flag from most mainstream (1) to most niche. A flag that appears
+    in several packs (the same image) is ranked once, at its most mainstream score."""
+    best = {}
+    for pack_id, pack in built.items():
+        for region in pack["regions"]:
+            if is_ranked(region):
+                key = json.dumps(region["flag"], sort_keys=True)
+                best[key] = min(best.get(key, 101), region["niche"])
+    order = sorted(best, key=lambda k: (best[k], k))
+    rank_of = {k: i + 1 for i, k in enumerate(order)}
+    index = {}
+    for pack_id, pack in built.items():
+        for region in pack["regions"]:
+            region.pop("nicheRank", None)
+            if is_ranked(region):
+                region["nicheRank"] = rank_of[json.dumps(region["flag"], sort_keys=True)]
+            if "niche" in region:
+                index[f"{pack_id}/{region['id']}"] = [region["niche"], region.get("nicheRank", 0)]
+    return {"total": len(order), "flags": index}
+
+
+# ---------------------------------------------------------------------------
 # Build
 
 
@@ -464,7 +547,7 @@ def select_composite(manifest, report):
     return selected
 
 
-def build_pack(manifest, report, notes, flag_sources):
+def build_pack(manifest, report, notes, flag_sources, nicheness):
     admin0 = is_admin0(manifest["source"])
     composite = manifest["source"] == "composite"
     source = [] if composite else load_source(manifest["source"])
@@ -574,10 +657,12 @@ def build_pack(manifest, report, notes, flag_sources):
                 report.append(f"[{manifest['id']}] no flag source for {rid} ({name})")
             flag = {}
 
+        difficulty = o.get("difficulty", difficulty_for(key, props, admin0, manifest))
         region = {
             "id": rid,
             "name": name,
-            "difficulty": o.get("difficulty", difficulty_for(key, props, admin0, manifest)),
+            "difficulty": difficulty,
+            "_fame": fame_for(props, admin0, difficulty, full_area),
             "flag": flag,
             "label": [round(label[0], 3), round(label[1], 3)] if label else None,
             "polygons": [[flatten_ring(r, precision) for r in poly] for poly in polygons],
@@ -608,6 +693,10 @@ def build_pack(manifest, report, notes, flag_sources):
         regions.append(make_region(key, []))
 
     regions.sort(key=lambda r: ascii_fold(r["name"]).lower())
+    assign_niche(manifest["id"], regions, nicheness, report)
+    for region in regions:
+        del region["_fame"]
+    found = pack_niche(nicheness, manifest["id"])
 
     flag_attribution = {
         "bundled": ATTRIBUTION_FLAGS_BUNDLED,
@@ -619,6 +708,7 @@ def build_pack(manifest, report, notes, flag_sources):
         "title": manifest["title"],
         "subtitle": manifest.get("subtitle"),
         "category": manifest["category"],
+        "level": level_for(found[0]) if found else None,
         "group": manifest.get("group"),
         "country": manifest.get("country"),
         "camera": manifest.get("camera") or camera_for(regions),
@@ -679,16 +769,23 @@ def build_flag_of_the_day(built):
         for region in (pack or {}).get("regions", []):
             if "asset" in region["flag"] and not region.get("excludeFromQuiz"):
                 flags.append({"name": region["name"], "asset": region["flag"]["asset"], "packID": pack_id,
-                              "regionID": region["id"], "packTitle": pack["title"], "note": region.get("note")})
-    return sorted(flags, key=lambda f: f["asset"])
+                              "regionID": region["id"], "packTitle": pack["title"], "note": region.get("note"),
+                              "niche": region.get("niche"), "nicheRank": region.get("nicheRank")})
+    return sorted(({k: v for k, v in f.items() if v is not None} for f in flags), key=lambda f: f["asset"])
 
 
-def build_catalog(built):
+def build_catalog(built, nicheness, ranked_flags, report):
     with open(os.path.join(HERE, "catalog.json"), encoding="utf-8") as f:
         catalog = json.load(f)
-    free = set(catalog.pop("freePacks", []))
+    catalog["rankedFlags"] = ranked_flags
     for section in catalog["sections"]:
         for entry in section["packs"]:
+            found = pack_niche(nicheness, entry["id"])
+            if found:
+                entry["niche"] = found[0]
+                entry["level"] = level_for(found[0])
+            elif "title" in entry:
+                report.append(f"[{entry['id']}] coming-soon pack not in nicheness.json")
             pack = built.get(entry["id"])
             if pack:
                 entry["title"] = pack["title"]
@@ -696,7 +793,6 @@ def build_catalog(built):
                 entry["country"] = pack.get("country")
                 entry["regionCount"] = len(pack["regions"])
                 entry["available"] = True
-                entry["premium"] = entry["id"] not in free
                 if pack.get("hasMap") is False:
                     entry["hasMap"] = False
             else:
@@ -723,6 +819,8 @@ def main(argv):
     sources_dir = os.path.join(CACHE, "flag-sources")
     os.makedirs(sources_dir, exist_ok=True)
 
+    nicheness = load_nicheness()
+    rebuilt = set()
     for filename in sorted(os.listdir(MANIFESTS)):
         if not filename.endswith(".json"):
             continue
@@ -742,17 +840,36 @@ def main(argv):
             continue
         print(f"building {manifest['id']}")
         pack_sources = {}
-        pack = build_pack(manifest, report, notes, pack_sources)
+        pack = build_pack(manifest, report, notes, pack_sources, nicheness)
         for path, url in pack_sources.items():
             if flag_sources.get(path, url) != url:
                 report.append(f"[{manifest['id']}] flag name {path} is used for two different flags")
         flag_sources.update(pack_sources)
         with open(sources_path, "w", encoding="utf-8") as f:
             json.dump(pack_sources, f, indent=1)
+        built[manifest["id"]] = pack
+        rebuilt.add(manifest["id"])
+        print(f"  {len(pack['regions'])} regions")
+
+    # Ranks span every pack, so packs not rebuilt this run are rewritten with new ranks too.
+    niche_index = rank_niche(built)
+    for pack_id, pack in built.items():
+        pack_path = os.path.join(OUT_PACKS, pack_id + ".json")
         with open(pack_path, "w", encoding="utf-8") as f:
             json.dump(pack, f, ensure_ascii=False, separators=(",", ":"))
-        built[manifest["id"]] = pack
-        print(f"  {len(pack['regions'])} regions, {os.path.getsize(pack_path) // 1024} KB")
+        if pack_id in rebuilt:
+            print(f"wrote {pack_id}: {os.path.getsize(pack_path) // 1024} KB")
+    if not wanted:
+        # Packs whose manifest was removed (e.g. a country moved to SKIP).
+        generated = {"basemap", "catalog", "flag-of-the-day", "niche"}
+        for filename in os.listdir(OUT_PACKS):
+            name, ext = os.path.splitext(filename)
+            if ext == ".json" and name not in built and name not in generated:
+                os.remove(os.path.join(OUT_PACKS, filename))
+                print(f"removed {filename} (no manifest)")
+
+    with open(os.path.join(OUT_PACKS, "niche.json"), "w", encoding="utf-8") as f:
+        json.dump(niche_index, f, ensure_ascii=False, separators=(",", ":"))
 
     with open(os.path.join(OUT_PACKS, "basemap.json"), "w", encoding="utf-8") as f:
         json.dump(build_basemap(), f, separators=(",", ":"))
@@ -761,7 +878,7 @@ def main(argv):
         json.dump(build_flag_of_the_day(built), f, ensure_ascii=False, separators=(",", ":"))
 
     with open(os.path.join(OUT_PACKS, "catalog.json"), "w", encoding="utf-8") as f:
-        json.dump(build_catalog(built), f, ensure_ascii=False, indent=1)
+        json.dump(build_catalog(built, nicheness, niche_index["total"], report), f, ensure_ascii=False, indent=1)
 
     with open(os.path.join(HERE, "flags_needed.txt"), "w", encoding="utf-8") as f:
         f.write("".join(f"{url}\t{path}\n" for path, url in sorted(flag_sources.items())))

@@ -6,7 +6,8 @@ func makeRegion(
     name: String? = nil,
     aliases: [String]? = nil,
     difficulty: Int = 2,
-    polygons: [[[Double]]] = []
+    polygons: [[[Double]]] = [],
+    niche: Double? = nil
 ) -> Region {
     Region(
         id: id,
@@ -20,7 +21,9 @@ func makeRegion(
         wikidata: nil,
         note: nil,
         marker: nil,
-        excludeFromQuiz: nil
+        excludeFromQuiz: nil,
+        niche: niche,
+        nicheRank: nil
     )
 }
 
@@ -31,6 +34,7 @@ func makePack(regions: [Region], ignoredWords: [String] = []) -> Pack {
         title: "Test",
         subtitle: nil,
         category: "national",
+        level: 1,
         group: nil,
         country: nil,
         camera: .init(center: [0, 0], span: [10, 10]),

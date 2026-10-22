@@ -48,7 +48,7 @@ final class ActivityCenter {
         let results = (try? context.fetch(FetchDescriptor<QuizResultRecord>())) ?? []
         let favourites = (try? context.fetchCount(FetchDescriptor<FavoriteFlag>())) ?? 0
         return Achievements.stats(reviews: reviews, results: results, favourites: favourites,
-                                  packSizes: packStore.packSizes)
+                                  packSizes: packStore.packSizes, niche: packStore.nicheIndex)
     }
 
     func refreshReminders(in context: ModelContext) async {

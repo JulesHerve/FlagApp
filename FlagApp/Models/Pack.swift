@@ -16,6 +16,8 @@ struct Pack: Codable, Identifiable, Hashable {
     let title: String
     let subtitle: String?
     let category: String
+    /// The pack's `NicheLevel`, which decides the purchase that unlocks it.
+    let level: Int?
     let group: String?
     let country: String?
     let camera: Camera
@@ -33,6 +35,8 @@ struct Pack: Codable, Identifiable, Hashable {
     }
 
     var showsMap: Bool { hasMap ?? true }
+
+    var nicheLevel: NicheLevel { level.flatMap(NicheLevel.init(rawValue:)) ?? .mainstream }
 
     var gameModes: [GameMode] {
         showsMap ? GameMode.allCases : GameMode.allCases.filter { $0 != .findOnMap }
@@ -62,6 +66,10 @@ struct Region: Codable, Identifiable, Hashable {
     /// True when the region's flag can't identify it, e.g. it officially uses its parent
     /// country's flag, like another region in the same pack.
     let excludeFromQuiz: Bool?
+    /// Nicheness score, 0 (everyone knows this flag) to 100 (almost nobody does).
+    let niche: Double?
+    /// Position among all flags in the app, from 1 = most mainstream to most niche.
+    let nicheRank: Int?
 
     /// Whether quizzes can ask about this region's flag.
     var isQuizzable: Bool { flag.exists && !(excludeFromQuiz ?? false) }
@@ -75,13 +83,7 @@ struct Region: Codable, Identifiable, Hashable {
 
     var allNames: [String] { [name] + (aliases ?? []) }
 
-    var difficultyLabel: String {
-        switch difficulty {
-        case ...1: "Famous"
-        case 2: "Medium"
-        default: "Obscure"
-        }
-    }
+    var nicheLevel: NicheLevel? { niche.map(NicheLevel.init(score:)) }
 
     static func == (lhs: Region, rhs: Region) -> Bool { lhs.id == rhs.id }
     func hash(into hasher: inout Hasher) { hasher.combine(id) }

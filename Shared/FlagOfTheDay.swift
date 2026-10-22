@@ -10,6 +10,11 @@ struct DailyFlag: Codable, Hashable {
     let regionID: String
     let packTitle: String
     let note: String?
+    /// Nicheness score, 0-100 (see `NicheLevel`).
+    let niche: Double?
+    let nicheRank: Int?
+
+    var nicheLevel: NicheLevel? { niche.map(NicheLevel.init(score:)) }
 }
 
 /// Picks a flag for each day. Shared by the app and the widget so both show the same one.

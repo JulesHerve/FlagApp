@@ -1,76 +1,50 @@
 import StoreKit
 import SwiftUI
 
-/// Explains and sells the "All Packs" unlock.
+/// The nicheness ladder: each level is its own purchase, more niche (and pricier) than the
+/// last, or "Everything" unlocks them all.
 struct PaywallView: View {
+    /// The level the user was trying to open, highlighted on the ladder.
+    var level: NicheLevel?
+
     @Environment(StoreService.self) private var store
     @Environment(PackStore.self) private var packs
     @Environment(\.dismiss) private var dismiss
 
-    private var premiumCount: Int {
-        packs.catalog.sections.flatMap(\.packs).filter { $0.available && ($0.premium ?? false) }.count
-    }
-
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(spacing: 24) {
-                    Image(systemName: "flag.2.crossed.fill")
-                        .font(.system(size: 56))
-                        .foregroundStyle(.tint)
-                        .padding(.top, 24)
+                VStack(spacing: 20) {
                     VStack(spacing: 8) {
-                        Text("Unlock All Packs")
+                        Image(systemName: "sparkle.magnifyingglass")
+                            .font(.system(size: 52))
+                            .foregroundStyle(NicheLevel.ultraNiche.color)
+                            .padding(.top, 16)
+                        Text("How niche can you go?")
                             .font(.largeTitle.bold())
-                        Text("One purchase, yours forever. No subscription.")
+                        Text("Every level is more niche than the last. Unlock one at a time, or everything at once. No subscription.")
                             .foregroundStyle(.secondary)
                     }
                     .multilineTextAlignment(.center)
 
-                    VStack(alignment: .leading, spacing: 16) {
-                        benefit("map.fill", "\(premiumCount) more map packs",
-                                "States, provinces, regions and more from around the world.")
-                        benefit("building.columns.fill", "Historical flags",
-                                "Former countries and flags from history.")
-                        benefit("rectangle.on.rectangle.angled", "Every game mode and flashcards",
-                                "For every pack, including future ones.")
-                        benefit("heart.fill", "Support independent development",
-                                "Thank you!")
-                    }
-                    .padding()
-                    .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 16))
-
-                    if store.hasFullAccess {
-                        Label("Unlocked. Thank you!", systemImage: "checkmark.seal.fill")
-                            .font(.headline)
-                            .foregroundStyle(MapPalette.correct)
-                    } else {
-                        Button {
-                            Task { await store.purchase() }
-                        } label: {
-                            Group {
-                                if store.isPurchasing {
-                                    ProgressView()
-                                } else if let product = store.product {
-                                    Text("Unlock for \(product.displayPrice)")
-                                } else {
-                                    Text("Unavailable right now")
-                                }
-                            }
-                            .font(.headline)
-                            .frame(maxWidth: .infinity)
+                    VStack(spacing: 12) {
+                        ForEach(NicheLevel.allCases) { level in
+                            LevelCard(level: level, isHighlighted: level == self.level,
+                                      packCount: packs.availableEntries(at: level).count,
+                                      flagCount: packs.availableEntries(at: level).compactMap(\.regionCount).reduce(0, +))
                         }
-                        .buttonStyle(.borderedProminent)
-                        .controlSize(.large)
-                        .disabled(store.product == nil || store.isPurchasing)
+                    }
 
+                    everythingCard
+
+                    if !store.ownsEverything {
                         Button("Restore Purchases") {
                             Task { await store.restore() }
                         }
                         .font(.subheadline)
                     }
 
-                    Text("Payment is charged to your Apple Account. Free packs and the daily challenge stay free.")
+                    Text("Payment is charged to your Apple Account. Mainstream packs, the daily challenge and the flag of the day stay free.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
@@ -95,22 +69,120 @@ struct PaywallView: View {
             } message: {
                 Text(store.errorMessage ?? "")
             }
-            .onChange(of: store.hasFullAccess) { _, unlocked in
-                if unlocked { dismiss() }
+            .onChange(of: store.ownedProductIDs) { _, _ in
+                if let level, store.isUnlocked(level) { dismiss() }
             }
         }
     }
 
-    private func benefit(_ symbol: String, _ title: String, _ detail: String) -> some View {
-        HStack(alignment: .top, spacing: 14) {
-            Image(systemName: symbol)
-                .font(.title2)
-                .foregroundStyle(.tint)
-                .frame(width: 32)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(.headline)
-                Text(detail).font(.subheadline).foregroundStyle(.secondary)
+    private var everythingCard: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack {
+                Image(systemName: "crown.fill")
+                    .foregroundStyle(.yellow)
+                Text("Everything").font(.headline)
+                Spacer()
+                if store.ownsEverything {
+                    Image(systemName: "checkmark.seal.fill").foregroundStyle(MapPalette.correct)
+                }
             }
+            Text("Every level, from Off the Beaten Track to Ultra Niche, plus every pack added later.")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+            if !store.ownsEverything {
+                PurchaseButton(product: store.everythingProduct, prominent: true)
+            }
+        }
+        .padding()
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 16))
+    }
+}
+
+/// One rung of the ladder.
+private struct LevelCard: View {
+    let level: NicheLevel
+    let isHighlighted: Bool
+    let packCount: Int
+    let flagCount: Int
+
+    @Environment(StoreService.self) private var store
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(alignment: .firstTextBaseline) {
+                Label(level.title, systemImage: level.symbol)
+                    .font(.headline)
+                    .foregroundStyle(level.color)
+                Spacer()
+                NicheMeter(level: level)
+            }
+            Text(level.tagline)
+                .font(.subheadline)
+            Text("\(packCount) pack\(packCount == 1 ? "" : "s") · \(flagCount.formatted()) flags")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+            if level == .mainstream {
+                Label("Free", systemImage: "gift.fill")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(MapPalette.correct)
+            } else if store.isUnlocked(level) {
+                Label("Unlocked", systemImage: "checkmark.seal.fill")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(MapPalette.correct)
+            } else {
+                PurchaseButton(product: store.product(for: level), prominent: isHighlighted)
+            }
+        }
+        .padding()
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 16))
+        .overlay {
+            if isHighlighted {
+                RoundedRectangle(cornerRadius: 16).strokeBorder(level.color, lineWidth: 2)
+            }
+        }
+    }
+}
+
+private struct PurchaseButton: View {
+    let product: Product?
+    let prominent: Bool
+
+    @Environment(StoreService.self) private var store
+
+    var body: some View {
+        Button {
+            if let product {
+                Task { await store.purchase(product) }
+            }
+        } label: {
+            Group {
+                if let product, store.purchasingProductID == product.id {
+                    ProgressView()
+                } else if let product {
+                    Text("Unlock for \(product.displayPrice)")
+                } else {
+                    Text("Unavailable right now")
+                }
+            }
+            .font(.subheadline.weight(.semibold))
+            .frame(maxWidth: .infinity)
+        }
+        .modifier(PurchaseButtonStyle(prominent: prominent))
+        .disabled(product == nil || store.purchasingProductID != nil)
+    }
+}
+
+private struct PurchaseButtonStyle: ViewModifier {
+    let prominent: Bool
+
+    @ViewBuilder
+    func body(content: Content) -> some View {
+        if prominent {
+            content.buttonStyle(.borderedProminent).controlSize(.large)
+        } else {
+            content.buttonStyle(.bordered).controlSize(.large)
         }
     }
 }

@@ -2,16 +2,33 @@ import Foundation
 import Observation
 import StoreKit
 
-/// The one-off "All Packs" purchase. The world countries, territories and US states packs
-/// (and the daily challenge) are free; everything marked `premium` in the catalog needs it.
+/// One-off purchases, one per nicheness level: the deeper the level, the more niche its
+/// packs (and the higher its price). Mainstream packs and the daily challenge are free;
+/// "Everything" unlocks every level, including packs added later.
 @MainActor
 @Observable
 final class StoreService {
-    static let allPacksProductID = "com.julesherve.flagapp.allpacks"
+    /// Unlocks every level. (Kept from when there was a single "All Packs" purchase.)
+    static let everythingProductID = "com.julesherve.flagapp.allpacks"
 
-    private(set) var product: Product?
-    private(set) var hasFullAccess = false
-    private(set) var isPurchasing = false
+    /// The purchase that unlocks a level; nil for the free Mainstream level.
+    nonisolated static func productID(for level: NicheLevel) -> String? {
+        level == .mainstream ? nil : "com.julesherve.flagapp.level\(level.rawValue)"
+    }
+
+    nonisolated static var allProductIDs: [String] {
+        NicheLevel.allCases.compactMap(productID(for:)) + [everythingProductID]
+    }
+
+    /// Whether `owned` product IDs unlock a level.
+    nonisolated static func isUnlocked(_ level: NicheLevel, owned: Set<String>) -> Bool {
+        guard let id = productID(for: level) else { return true }
+        return owned.contains(id) || owned.contains(everythingProductID)
+    }
+
+    private(set) var products: [String: Product] = [:]
+    private(set) var ownedProductIDs: Set<String> = []
+    private(set) var purchasingProductID: String?
     private(set) var isLoading = false
     var errorMessage: String?
 
@@ -29,15 +46,30 @@ final class StoreService {
         Task { await load() }
     }
 
-    func isLocked(_ entry: Catalog.Entry) -> Bool {
-        (entry.premium ?? false) && !hasFullAccess
+    var ownsEverything: Bool {
+        NicheLevel.allCases.allSatisfy { isUnlocked($0) }
     }
+
+    func isUnlocked(_ level: NicheLevel) -> Bool {
+        Self.isUnlocked(level, owned: ownedProductIDs)
+    }
+
+    func isLocked(_ entry: Catalog.Entry) -> Bool {
+        !isUnlocked(entry.nicheLevel)
+    }
+
+    func product(for level: NicheLevel) -> Product? {
+        Self.productID(for: level).flatMap { products[$0] }
+    }
+
+    var everythingProduct: Product? { products[Self.everythingProductID] }
 
     func load() async {
         isLoading = true
         defer { isLoading = false }
         do {
-            product = try await Product.products(for: [Self.allPacksProductID]).first
+            let loaded = try await Product.products(for: Self.allProductIDs)
+            products = Dictionary(loaded.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         } catch {
             errorMessage = error.localizedDescription
         }
@@ -45,28 +77,26 @@ final class StoreService {
     }
 
     func refreshEntitlements() async {
-        var unlocked = false
+        var owned: Set<String> = []
         for await result in Transaction.currentEntitlements {
-            if case .verified(let transaction) = result,
-               transaction.productID == Self.allPacksProductID,
-               transaction.revocationDate == nil {
-                unlocked = true
+            if case .verified(let transaction) = result, transaction.revocationDate == nil {
+                owned.insert(transaction.productID)
             }
         }
-        hasFullAccess = unlocked
+        ownedProductIDs = owned
     }
 
-    func purchase() async {
-        guard let product, !isPurchasing else { return }
-        isPurchasing = true
-        defer { isPurchasing = false }
+    func purchase(_ product: Product) async {
+        guard purchasingProductID == nil else { return }
+        purchasingProductID = product.id
+        defer { purchasingProductID = nil }
         do {
             switch try await product.purchase() {
             case .success(let verification):
                 switch verification {
                 case .verified(let transaction):
                     await transaction.finish()
-                    hasFullAccess = true
+                    ownedProductIDs.insert(transaction.productID)
                 case .unverified(_, let error):
                     errorMessage = "The purchase couldn't be verified: \(error.localizedDescription)"
                 }

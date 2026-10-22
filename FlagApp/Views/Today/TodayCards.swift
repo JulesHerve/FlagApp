@@ -4,6 +4,7 @@ import SwiftUI
 /// Today's challenge, the current streak and the last week at a glance.
 struct DailyChallengeCard: View {
     @Environment(PackStore.self) private var store
+    @Environment(StoreService.self) private var storeService
     @Query(sort: \QuizResultRecord.date, order: .reverse) private var results: [QuizResultRecord]
     @State private var launch: QuizLaunch?
 
@@ -13,7 +14,9 @@ struct DailyChallengeCard: View {
         let week = Streaks.recentDays(activityDates: results.map(\.date), now: now)
         let today = DayKey.dayNumber(for: now)
         let done = results.first { $0.isDaily && DayKey.dayNumber(for: $0.date) == today }
-        let mode = DailyChallenge.mode(for: now)
+        let pack = store.pack(id: DailyChallenge.packID(for: now, in: store.catalog))
+        let level = pack?.nicheLevel ?? DailyChallenge.level(for: now)
+        let mode = pack.map { DailyChallenge.config(for: now, pack: $0, regions: []).mode } ?? DailyChallenge.mode(for: now)
 
         VStack(alignment: .leading, spacing: 12) {
             HStack(alignment: .top) {
@@ -23,6 +26,15 @@ struct DailyChallengeCard: View {
                     Label("10 flags · \(mode.title)", systemImage: mode.symbol)
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
+                    if let pack {
+                        HStack(spacing: 6) {
+                            NicheBadge(level: level, compact: true)
+                            Text(pack.title)
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                                .lineLimit(1)
+                        }
+                    }
                 }
                 Spacer()
                 VStack(spacing: 0) {
@@ -60,13 +72,19 @@ struct DailyChallengeCard: View {
                     .foregroundStyle(MapPalette.correct)
             } else {
                 Button {
-                    start(now: now)
+                    if let pack { start(pack: pack, now: now) }
                 } label: {
                     Text("Play today's challenge")
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.borderedProminent)
-                .disabled(store.pack(id: DailyChallenge.packID) == nil)
+                .tint(level.color)
+                .disabled(pack == nil)
+                if !storeService.isUnlocked(level) {
+                    Text("Free today: a taste of the \(level.title) level.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
             }
         }
         .padding(.vertical, 6)
@@ -75,10 +93,10 @@ struct DailyChallengeCard: View {
         }
     }
 
-    private func start(now: Date) {
-        guard let pack = store.pack(id: DailyChallenge.packID) else { return }
+    private func start(pack: Pack, now: Date) {
         let regions = DailyChallenge.regions(from: pack, on: now)
-        launch = QuizLaunch(pack: pack, config: DailyChallenge.config(for: now, regions: regions), regions: regions)
+        launch = QuizLaunch(pack: pack, config: DailyChallenge.config(for: now, pack: pack, regions: regions),
+                            regions: regions)
     }
 }
 
@@ -102,9 +120,14 @@ struct FlagOfTheDayCard: View {
                         Text(flag.name)
                             .font(.headline)
                             .foregroundStyle(.primary)
-                        Text(flag.packTitle)
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
+                        HStack(spacing: 6) {
+                            if let niche = flag.niche {
+                                NicheBadge(level: NicheLevel(score: niche), compact: true)
+                            }
+                            Text(flag.packTitle)
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
                     }
                     Spacer(minLength: 0)
                     Image(systemName: "chevron.right")

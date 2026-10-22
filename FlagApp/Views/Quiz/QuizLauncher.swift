@@ -37,7 +37,7 @@ private struct QuizLauncherModifier: ViewModifier {
         content
             .sheet(item: $request, onDismiss: startPending) { request in
                 if store.entry(id: request.pack.id).map(storeService.isLocked) ?? false {
-                    PaywallView()
+                    PaywallView(level: request.pack.nicheLevel)
                 } else {
                     setup(for: request)
                 }

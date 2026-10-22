@@ -8,6 +8,7 @@ struct RegionDetailView: View {
     let region: Region
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(PackStore.self) private var store
     @Query private var records: [ReviewRecord]
 
     init(pack: Pack, geometry: PackGeometry, region: Region) {
@@ -51,11 +52,16 @@ struct RegionDetailView: View {
                                 .multilineTextAlignment(.trailing)
                         }
                     }
-                    LabeledContent("Difficulty", value: region.difficultyLabel)
                     if let note = region.note {
                         Text(note)
                             .font(.callout)
                             .foregroundStyle(.secondary)
+                    }
+                }
+
+                if let niche = region.niche {
+                    Section("Nicheness") {
+                        NicheSummary(score: niche, rank: region.nicheRank, total: store.catalog.rankedFlags)
                     }
                 }
 

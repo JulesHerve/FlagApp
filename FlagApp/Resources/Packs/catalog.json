@@ -8,44 +8,53 @@
    "packs": [
     {
      "id": "world-countries",
+     "niche": 10,
+     "level": 1,
      "title": "Countries of the World",
      "subtitle": "193 UN members and 2 observer states",
      "regionCount": 195,
-     "available": true,
-     "premium": false
+     "available": true
     },
     {
      "id": "territories",
+     "niche": 30,
+     "level": 2,
      "title": "Territories & Special Regions",
      "subtitle": "Dependencies, crown dependencies, SARs and autonomous regions",
      "regionCount": 42,
-     "available": true,
-     "premium": false
+     "available": true
     },
     {
      "id": "partially-recognised",
+     "niche": 34,
+     "level": 2,
      "title": "Partially Recognised & De Facto States",
      "subtitle": "States with limited international recognition",
      "regionCount": 5,
-     "available": true,
-     "premium": true
+     "available": true
     },
     {
      "id": "crown-dependencies",
      "title": "Crown Dependencies & SARs",
      "subtitle": "Jersey, Guernsey, Isle of Man, Hong Kong, Macau",
+     "niche": 28,
+     "level": 2,
      "available": false
     },
     {
      "id": "autonomous-regions",
      "title": "Autonomous Regions",
      "subtitle": "Greenland, Faroes, Åland, Azores, Madeira and more",
+     "niche": 50,
+     "level": 3,
      "available": false
     },
     {
      "id": "antarctic",
      "title": "Antarctic Flags",
      "subtitle": "Proposed and territorial flags of Antarctica",
+     "niche": 62,
+     "level": 4,
      "available": false
     }
    ]
@@ -57,352 +66,387 @@
    "packs": [
     {
      "id": "al-counties",
+     "niche": 64,
+     "level": 4,
      "title": "Albania — Counties",
      "subtitle": "12 counties",
      "country": "AL",
      "regionCount": 12,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Albania"
     },
     {
      "id": "ad-parishes",
+     "niche": 70,
+     "level": 4,
      "title": "Andorra — Parishes",
      "subtitle": "7 parishes",
      "country": "AD",
      "regionCount": 7,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Andorra"
     },
     {
      "id": "at-states",
+     "niche": 40,
+     "level": 3,
      "title": "Austria — States",
      "subtitle": "9 states",
      "country": "AT",
      "regionCount": 9,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Austria"
     },
     {
      "id": "by-regions",
+     "niche": 56,
+     "level": 3,
      "title": "Belarus — Regions",
      "subtitle": "6 regions and Minsk",
      "country": "BY",
      "regionCount": 7,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Belarus"
     },
     {
      "id": "be-provinces",
+     "niche": 50,
+     "level": 3,
      "title": "Belgium — Provinces",
      "subtitle": "10 provinces and the Brussels-Capital Region",
      "country": "BE",
      "regionCount": 11,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Belgium"
     },
     {
      "id": "hr-counties",
+     "niche": 60,
+     "level": 4,
      "title": "Croatia — Counties",
      "subtitle": "20 counties and the City of Zagreb",
      "country": "HR",
      "regionCount": 21,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Croatia"
     },
     {
      "id": "cz-regions",
+     "niche": 54,
+     "level": 3,
      "title": "Czechia — Regions",
      "subtitle": "13 regions and Prague",
      "country": "CZ",
      "regionCount": 14,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Czechia"
     },
     {
      "id": "dk-regions",
+     "niche": 52,
+     "level": 3,
      "title": "Denmark — Regions",
      "subtitle": "5 regions",
      "country": "DK",
      "regionCount": 5,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Denmark"
     },
     {
      "id": "ee-counties",
+     "niche": 62,
+     "level": 4,
      "title": "Estonia — Counties",
      "subtitle": "15 counties",
      "country": "EE",
      "regionCount": 15,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Estonia"
     },
     {
      "id": "fi-regions",
+     "niche": 56,
+     "level": 3,
      "title": "Finland — Regions",
      "subtitle": "18 regions of mainland Finland",
      "country": "FI",
      "regionCount": 18,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Finland"
     },
     {
      "id": "fr-regions",
+     "niche": 38,
+     "level": 2,
      "title": "France — Regions",
      "subtitle": "13 metropolitan and 5 overseas regions",
      "country": "FR",
      "regionCount": 18,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/France"
     },
     {
      "id": "de-states",
+     "niche": 30,
+     "level": 2,
      "title": "Germany — States",
      "subtitle": "16 Länder",
      "country": "DE",
      "regionCount": 16,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Germany"
     },
     {
      "id": "hu-counties",
+     "niche": 58,
+     "level": 3,
      "title": "Hungary — Counties",
      "subtitle": "19 counties and Budapest",
      "country": "HU",
      "regionCount": 20,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Hungary"
     },
     {
      "id": "ie-provinces",
+     "niche": 36,
+     "level": 2,
      "title": "Ireland — Provinces",
      "subtitle": "The 4 provinces",
      "country": "IE",
      "regionCount": 4,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Ireland"
     },
     {
      "id": "it-regions",
+     "niche": 36,
+     "level": 2,
      "title": "Italy — Regions",
      "subtitle": "20 regions",
      "country": "IT",
      "regionCount": 20,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Italy"
     },
     {
      "id": "li-municipalities",
+     "niche": 84,
+     "level": 5,
      "title": "Liechtenstein — Municipalities",
      "subtitle": "11 municipalities",
      "country": "LI",
      "regionCount": 11,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Liechtenstein"
     },
     {
      "id": "lt-counties",
+     "niche": 60,
+     "level": 4,
      "title": "Lithuania — Counties",
      "subtitle": "10 counties",
      "country": "LT",
      "regionCount": 10,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Lithuania"
     },
     {
      "id": "mt-local-councils",
+     "niche": 88,
+     "level": 5,
      "title": "Malta — Local Councils",
      "subtitle": "68 local councils",
      "country": "MT",
      "regionCount": 68,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Malta"
     },
     {
      "id": "md-districts",
+     "niche": 80,
+     "level": 5,
      "title": "Moldova — Districts",
      "subtitle": "Districts, municipalities and autonomous units",
      "country": "MD",
      "regionCount": 36,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Moldova"
     },
     {
      "id": "me-municipalities",
+     "niche": 78,
+     "level": 4,
      "title": "Montenegro — Municipalities",
      "subtitle": "Municipalities of Montenegro",
      "country": "ME",
      "regionCount": 21,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Montenegro"
     },
     {
      "id": "nl-provinces",
+     "niche": 42,
+     "level": 3,
      "title": "Netherlands — Provinces",
      "subtitle": "12 provinces and the Caribbean Netherlands",
      "country": "NL",
      "regionCount": 15,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Netherlands"
     },
     {
      "id": "mk-municipalities",
+     "niche": 86,
+     "level": 5,
      "title": "North Macedonia — Municipalities",
      "subtitle": "Municipalities of North Macedonia",
      "country": "MK",
      "regionCount": 80,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/NorthMacedonia"
     },
     {
      "id": "no-counties",
+     "niche": 52,
+     "level": 3,
      "title": "Norway — Counties",
      "subtitle": "15 counties (2024)",
      "country": "NO",
      "regionCount": 15,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Norway"
     },
     {
      "id": "pl-voivodeships",
+     "niche": 50,
+     "level": 3,
      "title": "Poland — Voivodeships",
      "subtitle": "16 voivodeships",
      "country": "PL",
      "regionCount": 16,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Poland"
     },
     {
      "id": "pt-districts",
+     "niche": 58,
+     "level": 3,
      "title": "Portugal — Districts",
      "subtitle": "18 districts and 2 autonomous regions",
      "country": "PT",
      "regionCount": 20,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Portugal"
     },
     {
      "id": "ro-counties",
+     "niche": 64,
+     "level": 4,
      "title": "Romania — Counties",
      "subtitle": "41 counties and Bucharest",
      "country": "RO",
      "regionCount": 42,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Romania"
     },
     {
      "id": "ru-federal-subjects",
+     "niche": 55,
+     "level": 3,
      "title": "Russia — Federal Subjects",
      "subtitle": "Republics, krais, oblasts and more",
      "country": "RU",
      "regionCount": 83,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Russia"
     },
     {
      "id": "sm-castelli",
+     "niche": 82,
+     "level": 5,
      "title": "San Marino — Castelli",
      "subtitle": "9 castelli (municipalities)",
      "country": "SM",
      "regionCount": 9,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/SanMarino"
     },
     {
      "id": "sk-regions",
+     "niche": 60,
+     "level": 4,
      "title": "Slovakia — Regions",
      "subtitle": "8 regions",
      "country": "SK",
      "regionCount": 8,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Slovakia"
     },
     {
      "id": "si-municipalities",
+     "niche": 91,
+     "level": 5,
      "title": "Slovenia — Municipalities",
      "subtitle": "Municipalities of Slovenia",
      "country": "SI",
      "regionCount": 192,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Slovenia"
     },
     {
      "id": "es-autonomous-communities",
+     "niche": 32,
+     "level": 2,
      "title": "Spain — Autonomous Communities",
      "subtitle": "17 communities and 2 autonomous cities",
      "country": "ES",
      "regionCount": 19,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Spain"
     },
     {
      "id": "se-counties",
+     "niche": 56,
+     "level": 3,
      "title": "Sweden — Counties",
      "subtitle": "21 counties",
      "country": "SE",
      "regionCount": 21,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Sweden"
     },
     {
      "id": "ch-cantons",
+     "niche": 34,
+     "level": 2,
      "title": "Switzerland — Cantons",
      "subtitle": "26 cantons",
      "country": "CH",
      "regionCount": 26,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Switzerland"
     },
     {
      "id": "ua-oblasts",
+     "niche": 54,
+     "level": 3,
      "title": "Ukraine — Oblasts",
      "subtitle": "24 oblasts, Crimea, Kyiv and Sevastopol",
      "country": "UA",
      "regionCount": 27,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Ukraine"
     },
     {
      "id": "gb-countries",
+     "niche": 10,
+     "level": 1,
      "title": "United Kingdom — Countries",
      "subtitle": "England, Scotland, Wales and Northern Ireland",
      "country": "GB",
      "regionCount": 4,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/UnitedKingdom"
     },
     {
@@ -410,6 +454,8 @@
      "title": "Bosnia and Herzegovina — Entities & Cantons",
      "subtitle": "Flags or boundaries not available yet",
      "country": "BA",
+     "niche": 66,
+     "level": 4,
      "available": false,
      "countryFlag": "Countries/BosniaAndHerzegovina"
     },
@@ -418,6 +464,8 @@
      "title": "Bulgaria — Provinces",
      "subtitle": "Flags or boundaries not available yet",
      "country": "BG",
+     "niche": 62,
+     "level": 4,
      "available": false,
      "countryFlag": "Countries/Bulgaria"
     },
@@ -426,6 +474,8 @@
      "title": "Cyprus — Districts",
      "subtitle": "Flags or boundaries not available yet",
      "country": "CY",
+     "niche": 66,
+     "level": 4,
      "available": false,
      "countryFlag": "Countries/Cyprus"
     },
@@ -434,6 +484,8 @@
      "title": "Greece — Regions",
      "subtitle": "Flags or boundaries not available yet",
      "country": "GR",
+     "niche": 56,
+     "level": 3,
      "available": false,
      "countryFlag": "Countries/Greece"
     },
@@ -442,6 +494,8 @@
      "title": "Iceland — Regions",
      "subtitle": "Flags or boundaries not available yet",
      "country": "IS",
+     "niche": 66,
+     "level": 4,
      "available": false,
      "countryFlag": "Countries/Iceland"
     },
@@ -450,6 +504,8 @@
      "title": "Latvia — Municipalities",
      "subtitle": "Flags or boundaries not available yet",
      "country": "LV",
+     "niche": 80,
+     "level": 5,
      "available": false,
      "countryFlag": "Countries/Latvia"
     },
@@ -458,6 +514,8 @@
      "title": "Luxembourg — Cantons",
      "subtitle": "Flags or boundaries not available yet",
      "country": "LU",
+     "niche": 74,
+     "level": 4,
      "available": false,
      "countryFlag": "Countries/Luxembourg"
     },
@@ -466,6 +524,8 @@
      "title": "Serbia — Districts",
      "subtitle": "Flags or boundaries not available yet",
      "country": "RS",
+     "niche": 70,
+     "level": 4,
      "available": false,
      "countryFlag": "Countries/Serbia"
     },
@@ -474,6 +534,8 @@
      "title": "United Kingdom — Counties",
      "subtitle": "Flags or boundaries not available yet",
      "country": "GB",
+     "niche": 48,
+     "level": 3,
      "available": false,
      "countryFlag": "Countries/UnitedKingdom"
     }
@@ -486,102 +548,112 @@
    "packs": [
     {
      "id": "ca-provinces",
+     "niche": 22,
+     "level": 2,
      "title": "Canada — Provinces & Territories",
      "subtitle": "10 provinces and 3 territories",
      "country": "CA",
      "regionCount": 13,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Canada"
     },
     {
      "id": "cr-provinces",
+     "niche": 62,
+     "level": 4,
      "title": "Costa Rica — Provinces",
      "subtitle": "7 provinces",
      "country": "CR",
      "regionCount": 7,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/CostaRica"
     },
     {
      "id": "sv-departments",
+     "niche": 66,
+     "level": 4,
      "title": "El Salvador — Departments",
      "subtitle": "14 departments",
      "country": "SV",
      "regionCount": 14,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/ElSalvador"
     },
     {
      "id": "gt-departments",
+     "niche": 66,
+     "level": 4,
      "title": "Guatemala — Departments",
      "subtitle": "22 departments",
      "country": "GT",
      "regionCount": 22,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Guatemala"
     },
     {
      "id": "hn-departments",
+     "niche": 68,
+     "level": 4,
      "title": "Honduras — Departments",
      "subtitle": "18 departments",
      "country": "HN",
      "regionCount": 18,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Honduras"
     },
     {
      "id": "mx-states",
+     "niche": 42,
+     "level": 3,
      "title": "Mexico — States",
      "subtitle": "32 states",
      "country": "MX",
      "regionCount": 32,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Mexico"
     },
     {
      "id": "ni-departments-autonomous-regions",
+     "niche": 70,
+     "level": 4,
      "title": "Nicaragua — Departments & Autonomous Regions",
      "subtitle": "17 departments & autonomous regions",
      "country": "NI",
      "regionCount": 17,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Nicaragua"
     },
     {
      "id": "pa-provinces-indigenous-regions",
+     "niche": 68,
+     "level": 4,
      "title": "Panama — Provinces & Indigenous Regions",
      "subtitle": "12 provinces & indigenous regions",
      "country": "PA",
      "regionCount": 12,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Panama"
     },
     {
      "id": "tt-regions-boroughs",
+     "niche": 76,
+     "level": 4,
      "title": "Trinidad and Tobago — Regions & Boroughs",
      "subtitle": "16 regions & boroughs",
      "country": "TT",
      "regionCount": 16,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/TrinidadAndTobago"
     },
     {
      "id": "us-states",
+     "niche": 16,
+     "level": 1,
      "title": "United States — States",
      "subtitle": "50 states and the District of Columbia",
      "country": "US",
      "regionCount": 51,
      "available": true,
-     "premium": false,
      "countryFlag": "Countries/UnitedStates"
     },
     {
@@ -589,6 +661,8 @@
      "title": "US — City Flags",
      "subtitle": "Flags of major US cities",
      "country": "US",
+     "niche": 44,
+     "level": 3,
      "available": false,
      "countryFlag": "Countries/UnitedStates"
     }
@@ -601,112 +675,123 @@
    "packs": [
     {
      "id": "ar-provinces",
+     "niche": 48,
+     "level": 3,
      "title": "Argentina — Provinces",
      "subtitle": "24 provinces",
      "country": "AR",
      "regionCount": 24,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Argentina"
     },
     {
      "id": "bo-departments",
+     "niche": 58,
+     "level": 3,
      "title": "Bolivia — Departments",
      "subtitle": "9 departments",
      "country": "BO",
      "regionCount": 9,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Bolivia"
     },
     {
      "id": "br-states",
+     "niche": 36,
+     "level": 2,
      "title": "Brazil — States",
      "subtitle": "27 states",
      "country": "BR",
      "regionCount": 27,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Brazil"
     },
     {
      "id": "cl-regions",
+     "niche": 56,
+     "level": 3,
      "title": "Chile — Regions",
      "subtitle": "16 regions",
      "country": "CL",
      "regionCount": 16,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Chile"
     },
     {
      "id": "co-departments",
+     "niche": 54,
+     "level": 3,
      "title": "Colombia — Departments",
      "subtitle": "32 departments",
      "country": "CO",
      "regionCount": 32,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Colombia"
     },
     {
      "id": "ec-provinces",
+     "niche": 60,
+     "level": 4,
      "title": "Ecuador — Provinces",
      "subtitle": "24 provinces",
      "country": "EC",
      "regionCount": 24,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Ecuador"
     },
     {
      "id": "gy-regions",
+     "niche": 76,
+     "level": 4,
      "title": "Guyana — Regions",
      "subtitle": "10 regions",
      "country": "GY",
      "regionCount": 10,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Guyana"
     },
     {
      "id": "py-departments",
+     "niche": 64,
+     "level": 4,
      "title": "Paraguay — Departments",
      "subtitle": "18 departments",
      "country": "PY",
      "regionCount": 18,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Paraguay"
     },
     {
      "id": "pe-regions",
+     "niche": 58,
+     "level": 3,
      "title": "Peru — Regions",
      "subtitle": "25 regions",
      "country": "PE",
      "regionCount": 25,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Peru"
     },
     {
      "id": "uy-departments",
+     "niche": 62,
+     "level": 4,
      "title": "Uruguay — Departments",
      "subtitle": "19 departments",
      "country": "UY",
      "regionCount": 19,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Uruguay"
     },
     {
      "id": "ve-states",
+     "niche": 58,
+     "level": 3,
      "title": "Venezuela — States",
      "subtitle": "25 states",
      "country": "VE",
      "regionCount": 25,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Venezuela"
     }
    ]
@@ -718,151 +803,166 @@
    "packs": [
     {
      "id": "bh-governorates",
+     "niche": 74,
+     "level": 4,
      "title": "Bahrain — Governorates",
      "subtitle": "4 governorates",
      "country": "BH",
      "regionCount": 4,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Bahrain"
     },
     {
      "id": "ge-regions-autonomous-republics",
+     "niche": 62,
+     "level": 4,
      "title": "Georgia — Regions & Autonomous Republics",
      "subtitle": "12 regions & autonomous republics",
      "country": "GE",
      "regionCount": 12,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Georgia"
     },
     {
      "id": "id-provinces",
+     "niche": 56,
+     "level": 3,
      "title": "Indonesia — Provinces",
      "subtitle": "33 provinces",
      "country": "ID",
      "regionCount": 33,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Indonesia"
     },
     {
      "id": "jp-prefectures",
+     "niche": 38,
+     "level": 2,
      "title": "Japan — Prefectures",
      "subtitle": "47 prefectures of Japan",
      "country": "JP",
      "regionCount": 47,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Japan"
     },
     {
      "id": "kg-regions",
+     "niche": 70,
+     "level": 4,
      "title": "Kyrgyzstan — Regions",
      "subtitle": "8 regions",
      "country": "KG",
      "regionCount": 8,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Kyrgyzstan"
     },
     {
      "id": "my-states-federal-territories",
+     "niche": 46,
+     "level": 3,
      "title": "Malaysia — States & Federal Territories",
      "subtitle": "16 states & federal territories",
      "country": "MY",
      "regionCount": 16,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Malaysia"
     },
     {
      "id": "mn-provinces",
+     "niche": 72,
+     "level": 4,
      "title": "Mongolia — Provinces",
      "subtitle": "22 provinces",
      "country": "MN",
      "regionCount": 22,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Mongolia"
     },
     {
      "id": "mm-regions-states",
+     "niche": 66,
+     "level": 4,
      "title": "Myanmar — Regions & States",
      "subtitle": "14 regions & states",
      "country": "MM",
      "regionCount": 14,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Myanmar"
     },
     {
      "id": "pk-provinces-territories",
+     "niche": 52,
+     "level": 3,
      "title": "Pakistan — Provinces & Territories",
      "subtitle": "7 provinces & territories",
      "country": "PK",
      "regionCount": 7,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Pakistan"
     },
     {
      "id": "ph-provinces",
+     "niche": 72,
+     "level": 4,
      "title": "Philippines — Provinces",
      "subtitle": "83 provinces",
      "country": "PH",
      "regionCount": 80,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Philippines"
     },
     {
      "id": "kr-provinces-cities",
+     "niche": 52,
+     "level": 3,
      "title": "South Korea — Provinces & Cities",
      "subtitle": "17 provinces & cities",
      "country": "KR",
      "regionCount": 17,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/SouthKorea"
     },
     {
      "id": "lk-provinces",
+     "niche": 66,
+     "level": 4,
      "title": "Sri Lanka — Provinces",
      "subtitle": "9 provinces",
      "country": "LK",
      "regionCount": 9,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/SriLanka"
     },
     {
      "id": "tw-counties-cities",
+     "niche": 60,
+     "level": 4,
      "title": "Taiwan — Counties & Cities",
      "subtitle": "21 counties & cities",
      "country": "TW",
      "regionCount": 21,
-     "available": true,
-     "premium": true
+     "available": true
     },
     {
      "id": "th-provinces",
+     "niche": 68,
+     "level": 4,
      "title": "Thailand — Provinces",
      "subtitle": "77 provinces",
      "country": "TH",
      "regionCount": 77,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Thailand"
     },
     {
      "id": "ae-emirates",
+     "niche": 46,
+     "level": 3,
      "title": "United Arab Emirates — Emirates",
      "subtitle": "7 emirates",
      "country": "AE",
      "regionCount": 7,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/UnitedArabEmirates"
     },
     {
@@ -870,6 +970,8 @@
      "title": "India — Subdivisions",
      "subtitle": "No flag source for Indian states yet",
      "country": "IN",
+     "niche": 44,
+     "level": 3,
      "available": false,
      "countryFlag": "Countries/India"
     },
@@ -878,6 +980,8 @@
      "title": "China — Subdivisions",
      "subtitle": "Chinese provinces have no official flags",
      "country": "CN",
+     "niche": 46,
+     "level": 3,
      "available": false,
      "countryFlag": "Countries/China"
     },
@@ -886,6 +990,8 @@
      "title": "Turkey — Subdivisions",
      "subtitle": "Turkish provinces have no official flags",
      "country": "TR",
+     "niche": 56,
+     "level": 3,
      "available": false,
      "countryFlag": "Countries/Turkey"
     },
@@ -894,6 +1000,8 @@
      "title": "Iraq — Subdivisions",
      "subtitle": "Most Iraqi governorates have no flags",
      "country": "IQ",
+     "niche": 66,
+     "level": 4,
      "available": false,
      "countryFlag": "Countries/Iraq"
     },
@@ -902,6 +1010,8 @@
      "title": "Vietnam — Subdivisions",
      "subtitle": "No flag source for Vietnamese provinces yet",
      "country": "VN",
+     "niche": 66,
+     "level": 4,
      "available": false,
      "countryFlag": "Countries/Vietnam"
     },
@@ -910,6 +1020,8 @@
      "title": "Iran — Subdivisions",
      "subtitle": "Iranian provinces have no official flags",
      "country": "IR",
+     "niche": 62,
+     "level": 4,
      "available": false,
      "countryFlag": "Countries/Iran"
     }
@@ -922,121 +1034,133 @@
    "packs": [
     {
      "id": "cv-municipalities",
+     "niche": 86,
+     "level": 5,
      "title": "Cabo Verde — Municipalities",
      "subtitle": "22 municipalities",
      "country": "CV",
      "regionCount": 22,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/CaboVerde"
     },
     {
      "id": "km-islands",
+     "niche": 74,
+     "level": 4,
      "title": "Comoros — Islands",
      "subtitle": "3 islands",
      "country": "KM",
      "regionCount": 3,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Comoros"
     },
     {
      "id": "eg-governorates",
+     "niche": 66,
+     "level": 4,
      "title": "Egypt — Governorates",
      "subtitle": "27 governorates",
      "country": "EG",
      "regionCount": 27,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Egypt"
     },
     {
      "id": "et-regional-states-administrations",
+     "niche": 62,
+     "level": 4,
      "title": "Ethiopia — Regional States & Administrations",
      "subtitle": "11 regional states & administrations",
      "country": "ET",
      "regionCount": 11,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Ethiopia"
     },
     {
      "id": "ga-provinces",
+     "niche": 74,
+     "level": 4,
      "title": "Gabon — Provinces",
      "subtitle": "9 provinces",
      "country": "GA",
      "regionCount": 9,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Gabon"
     },
     {
      "id": "lr-counties",
+     "niche": 74,
+     "level": 4,
      "title": "Liberia — Counties",
      "subtitle": "13 counties",
      "country": "LR",
      "regionCount": 13,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Liberia"
     },
     {
      "id": "ng-states",
+     "niche": 62,
+     "level": 4,
      "title": "Nigeria — States",
      "subtitle": "37 states",
      "country": "NG",
      "regionCount": 37,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Nigeria"
     },
     {
      "id": "sh-parts",
+     "niche": 78,
+     "level": 4,
      "title": "Saint Helena, Ascension and Tristan da Cunha — Parts",
      "subtitle": "3 parts",
      "country": "SH",
      "regionCount": 3,
-     "available": true,
-     "premium": true
+     "available": true
     },
     {
      "id": "so-regions",
+     "niche": 64,
+     "level": 4,
      "title": "Somalia — Regions",
      "subtitle": "13 regions",
      "country": "SO",
      "regionCount": 13,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Somalia"
     },
     {
      "id": "za-provinces",
+     "niche": 44,
+     "level": 3,
      "title": "South Africa — Provinces",
      "subtitle": "9 provinces",
      "country": "ZA",
      "regionCount": 9,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/SouthAfrica"
     },
     {
      "id": "ss-states",
+     "niche": 72,
+     "level": 4,
      "title": "South Sudan — States",
      "subtitle": "10 states",
      "country": "SS",
      "regionCount": 10,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/SouthSudan"
     },
     {
      "id": "sd-states",
+     "niche": 70,
+     "level": 4,
      "title": "Sudan — States",
      "subtitle": "16 states",
      "country": "SD",
      "regionCount": 16,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Sudan"
     },
     {
@@ -1044,6 +1168,8 @@
      "title": "Kenya — Subdivisions",
      "subtitle": "Natural Earth boundaries predate the 47 counties",
      "country": "KE",
+     "niche": 64,
+     "level": 4,
      "available": false,
      "countryFlag": "Countries/Kenya"
     },
@@ -1052,6 +1178,8 @@
      "title": "Ghana — Subdivisions",
      "subtitle": "Natural Earth boundaries predate the 2019 regions",
      "country": "GH",
+     "niche": 66,
+     "level": 4,
      "available": false,
      "countryFlag": "Countries/Ghana"
     }
@@ -1064,72 +1192,79 @@
    "packs": [
     {
      "id": "au-states-territories",
+     "niche": 26,
+     "level": 2,
      "title": "Australia — States & Territories",
      "subtitle": "8 states & territories",
      "country": "AU",
      "regionCount": 8,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Australia"
     },
     {
      "id": "fm-states",
+     "niche": 78,
+     "level": 4,
      "title": "Federated States of Micronesia — States",
      "subtitle": "4 states",
      "country": "FM",
      "regionCount": 4,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/FederatedStatesOfMicronesia"
     },
     {
      "id": "pw-states",
+     "niche": 84,
+     "level": 5,
      "title": "Palau — States",
      "subtitle": "16 states",
      "country": "PW",
      "regionCount": 16,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Palau"
     },
     {
      "id": "pg-provinces",
+     "niche": 72,
+     "level": 4,
      "title": "Papua New Guinea — Provinces",
      "subtitle": "20 provinces",
      "country": "PG",
      "regionCount": 20,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/PapuaNewGuinea"
     },
     {
      "id": "sb-provinces",
+     "niche": 80,
+     "level": 5,
      "title": "Solomon Islands — Provinces",
      "subtitle": "9 provinces",
      "country": "SB",
      "regionCount": 9,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/SolomonIslands"
     },
     {
      "id": "vu-provinces",
+     "niche": 78,
+     "level": 4,
      "title": "Vanuatu — Provinces",
      "subtitle": "6 provinces",
      "country": "VU",
      "regionCount": 6,
      "available": true,
-     "premium": true,
      "countryFlag": "Countries/Vanuatu"
     },
     {
      "id": "wf-kingdoms",
+     "niche": 82,
+     "level": 5,
      "title": "Wallis and Futuna — Kingdoms",
      "subtitle": "3 kingdoms",
      "country": "WF",
      "regionCount": 3,
-     "available": true,
-     "premium": true
+     "available": true
     }
    ]
   },
@@ -1140,16 +1275,19 @@
    "packs": [
     {
      "id": "former-countries",
+     "niche": 36,
+     "level": 2,
      "title": "Former Countries",
      "subtitle": "States that no longer exist, shown on today's map",
      "regionCount": 18,
-     "available": true,
-     "premium": true
+     "available": true
     },
     {
      "id": "soviet-republics",
      "title": "Soviet & Yugoslav Republics",
      "subtitle": "Defunct subdivisions",
+     "niche": 46,
+     "level": 3,
      "available": false
     },
     {
@@ -1157,6 +1295,8 @@
      "title": "Japan — Han Domains",
      "subtitle": "Feudal domain flags",
      "country": "JP",
+     "niche": 82,
+     "level": 5,
      "available": false,
      "countryFlag": "Countries/Japan"
     },
@@ -1164,18 +1304,24 @@
      "id": "hre-states",
      "title": "Holy Roman Empire States",
      "subtitle": "Duchies, electorates and free cities",
+     "niche": 76,
+     "level": 4,
      "available": false
     },
     {
      "id": "princely-states",
      "title": "Indian Princely States",
      "subtitle": "Flags of the princely states",
+     "niche": 80,
+     "level": 5,
      "available": false
     },
     {
      "id": "colonial",
      "title": "Colonial & Imperial Flags",
      "subtitle": "Flags of former empires and colonies",
+     "niche": 58,
+     "level": 3,
      "available": false
     }
    ]
@@ -1189,18 +1335,24 @@
      "id": "international-bodies",
      "title": "International Bodies",
      "subtitle": "UN, EU, AU, ASEAN and more",
+     "niche": 24,
+     "level": 2,
      "available": false
     },
     {
      "id": "maritime",
      "title": "Maritime Signal Flags",
      "subtitle": "The international code of signals",
+     "niche": 40,
+     "level": 3,
      "available": false
     },
     {
      "id": "naval-ensigns",
      "title": "Naval Ensigns",
      "subtitle": "Military and civil ensigns",
+     "niche": 56,
+     "level": 3,
      "available": false
     }
    ]
@@ -1214,12 +1366,16 @@
      "id": "royal-standards",
      "title": "Royal Standards",
      "subtitle": "Monarchs' personal flags",
+     "niche": 64,
+     "level": 4,
      "available": false
     },
     {
      "id": "presidential-standards",
      "title": "Presidential Standards",
      "subtitle": "Flags of presidents and governors-general",
+     "niche": 70,
+     "level": 4,
      "available": false
     }
    ]
@@ -1233,15 +1389,20 @@
      "id": "micronations",
      "title": "Micronations",
      "subtitle": "Sealand, Seborga and friends",
+     "niche": 90,
+     "level": 5,
      "available": false
     },
     {
      "id": "fictional",
      "title": "Fictional Flags",
      "subtitle": "Flags from books, films and games",
+     "niche": 50,
+     "level": 3,
      "available": false
     }
    ]
   }
- ]
+ ],
+ "rankedFlags": 2201
 }

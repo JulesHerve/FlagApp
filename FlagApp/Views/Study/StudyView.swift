@@ -136,6 +136,9 @@ struct StudyView: View {
             if let localName = region.localName {
                 Text(localName).font(.title3).foregroundStyle(.secondary)
             }
+            if let level = region.nicheLevel {
+                NicheBadge(level: level)
+            }
             if let aliases = region.aliases, !aliases.isEmpty {
                 Text("Also: " + aliases.prefix(3).joined(separator: ", "))
                     .font(.footnote)

@@ -18,14 +18,22 @@ struct Catalog: Codable {
         let countryFlag: String?
         let regionCount: Int?
         let available: Bool
-        /// Needs the "All Packs" purchase.
-        let premium: Bool?
+        /// The pack's nicheness score, 0-100 (see `NicheLevel`).
+        let niche: Double?
+        /// The pack's `NicheLevel`; levels above Mainstream need a purchase.
+        let level: Int?
         /// Packs without boundaries (e.g. historical flags) have no map or map mode.
         let hasMap: Bool?
+
+        var nicheLevel: NicheLevel { level.flatMap(NicheLevel.init(rawValue:)) ?? .mainstream }
     }
 
     let version: Int
+    /// Number of distinct flags ranked by nicheness across all packs.
+    let rankedFlags: Int?
     let sections: [Section]
 
-    static let empty = Catalog(version: 0, sections: [])
+    static let empty = Catalog(version: 0, rankedFlags: nil, sections: [])
+
+    var entries: [Entry] { sections.flatMap(\.packs) }
 }

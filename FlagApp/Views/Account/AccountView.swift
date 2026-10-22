@@ -23,14 +23,27 @@ struct AccountView: View {
                 ReminderSection()
 
                 Section("Purchases") {
-                    if store.hasFullAccess {
-                        Label("All packs unlocked", systemImage: "checkmark.seal.fill")
-                            .foregroundStyle(MapPalette.correct)
-                    } else {
+                    ForEach(NicheLevel.allCases.filter { $0 != .mainstream }) { level in
+                        HStack {
+                            Label(level.title, systemImage: level.symbol)
+                                .foregroundStyle(level.color)
+                            Spacer()
+                            if store.isUnlocked(level) {
+                                Image(systemName: "checkmark.seal.fill")
+                                    .foregroundStyle(MapPalette.correct)
+                                    .accessibilityLabel("Unlocked")
+                            } else {
+                                Image(systemName: "lock.fill")
+                                    .foregroundStyle(.secondary)
+                                    .accessibilityLabel("Locked")
+                            }
+                        }
+                    }
+                    if !store.ownsEverything {
                         Button {
                             isShowingPaywall = true
                         } label: {
-                            Label("Unlock all packs", systemImage: "lock.open.fill")
+                            Label("Go deeper: unlock levels", systemImage: "lock.open.fill")
                         }
                     }
                     Button("Restore Purchases") {

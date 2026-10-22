@@ -91,7 +91,11 @@ struct FlagWidgetView: View {
                         .font(.title3.bold())
                         .lineLimit(2)
                         .minimumScaleFactor(0.7)
-                    if let pack = entry.flag?.packTitle {
+                    if let level = entry.flag?.nicheLevel {
+                        Label(level.title, systemImage: level.symbol)
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(level.color)
+                    } else if let pack = entry.flag?.packTitle {
                         Text(pack)
                             .font(.caption)
                             .foregroundStyle(.secondary)

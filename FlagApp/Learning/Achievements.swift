@@ -16,6 +16,10 @@ struct AchievementStats: Equatable {
     var bestTypingStreak = 0
     var bestMapStreak = 0
     var studySessions = 0
+    /// Known (familiar or mastered) flags at each nicheness level.
+    var knownByLevel: [NicheLevel: Int] = [:]
+    /// Known flags among the most niche in the app.
+    var deepCuts = 0
 }
 
 struct Achievement: Identifiable {
@@ -81,6 +85,20 @@ enum Achievements {
                     symbol: "star.fill", goal: 10) { $0.favourites },
         Achievement(id: "study-10", title: "Bookworm", detail: "Finish 10 flashcard sessions",
                     symbol: "rectangle.on.rectangle.angled", goal: 10) { $0.studySessions },
+        Achievement(id: "niche-2", title: "Off the Beaten Track", detail: "Know 10 Off the Beaten Track flags",
+                    symbol: NicheLevel.offTheBeatenTrack.symbol, goal: NicheProfile.threshold) {
+            $0.knownByLevel[.offTheBeatenTrack] ?? 0
+        },
+        Achievement(id: "niche-3", title: "Niche Explorer", detail: "Know 10 Niche flags",
+                    symbol: NicheLevel.niche.symbol, goal: NicheProfile.threshold) { $0.knownByLevel[.niche] ?? 0 },
+        Achievement(id: "niche-4", title: "Deep Diver", detail: "Know 10 Very Niche flags",
+                    symbol: NicheLevel.veryNiche.symbol, goal: NicheProfile.threshold) { $0.knownByLevel[.veryNiche] ?? 0 },
+        Achievement(id: "niche-5", title: "Ultra Nicher", detail: "Know 10 Ultra Niche flags",
+                    symbol: NicheLevel.ultraNiche.symbol, goal: NicheProfile.threshold) { $0.knownByLevel[.ultraNiche] ?? 0 },
+        Achievement(id: "deep-cut", title: "Deep Cut", detail: "Know one of the 100 most niche flags in the app",
+                    symbol: "diamond.fill", goal: 1) { $0.deepCuts },
+        Achievement(id: "niche-50", title: "Hipster", detail: "Know 50 Ultra Niche flags",
+                    symbol: "eyeglasses", goal: 50) { $0.knownByLevel[.ultraNiche] ?? 0 },
     ]
 
     static func achievement(id: String) -> Achievement? {
@@ -89,15 +107,22 @@ enum Achievements {
 
     /// Stats from stored progress. `packSizes` maps pack ID to its number of regions.
     static func stats(reviews: [ReviewRecord], results: [QuizResultRecord], favourites: Int,
-                      packSizes: [String: Int], now: Date = .now) -> AchievementStats {
+                      packSizes: [String: Int], niche: NicheIndex = .empty, now: Date = .now) -> AchievementStats {
         var stats = AchievementStats()
         var familiarByPack: [String: Int] = [:]
+        var knownKeys: [String] = []
         for record in reviews {
             let mastery = Mastery(record.state)
             if mastery != .new { stats.flagsStudied += 1 }
             if mastery == .mastered { stats.flagsMastered += 1 }
-            if mastery >= .familiar { familiarByPack[record.packID, default: 0] += 1 }
+            if mastery >= .familiar {
+                familiarByPack[record.packID, default: 0] += 1
+                knownKeys.append(record.key)
+            }
         }
+        let profile = NicheProfile.make(knownKeys: knownKeys, index: niche)
+        stats.knownByLevel = profile.known
+        stats.deepCuts = profile.deepCuts
         stats.packsCompleted = familiarByPack.filter { packID, count in
             guard let size = packSizes[packID], size > 0 else { return false }
             return count >= size

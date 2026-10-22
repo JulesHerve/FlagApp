@@ -6,6 +6,8 @@ struct QuizResultsView: View {
     let onPlayAgain: (() -> Void)?
     let onDone: () -> Void
 
+    @Environment(PackStore.self) private var packs
+
     private var accuracy: Int {
         guard session.answeredCount > 0 else { return 0 }
         return Int((Double(session.correctCount) / Double(session.answeredCount) * 100).rounded())
@@ -33,6 +35,22 @@ struct QuizResultsView: View {
                     StatTile(title: "Score", value: "\(session.correctCount)/\(session.answeredCount)")
                     StatTile(title: "Accuracy", value: "\(accuracy)%")
                     StatTile(title: "Best streak", value: "\(session.bestStreak)")
+                }
+
+                if let region = session.nichestCorrect, let niche = region.niche {
+                    VStack(alignment: .leading, spacing: 10) {
+                        Text("Your nichest answer")
+                            .font(.title3.bold())
+                        HStack(spacing: 12) {
+                            FlagImage(region.flag)
+                                .frame(width: 60, height: 40)
+                            Text(region.name).font(.headline)
+                            Spacer()
+                        }
+                        NicheSummary(score: niche, rank: region.nicheRank, total: packs.catalog.rankedFlags)
+                    }
+                    .padding(12)
+                    .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 12))
                 }
 
                 if !session.mistakes.isEmpty {

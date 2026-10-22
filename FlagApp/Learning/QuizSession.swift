@@ -88,6 +88,14 @@ final class QuizSession {
             .filter { seen.insert($0.id).inserted }
     }
 
+    /// The most niche flag answered correctly (first time, not a retry).
+    var nichestCorrect: Region? {
+        log.filter { !$0.isRetry && $0.outcome.isCorrect }
+            .map(\.region)
+            .filter { $0.niche != nil }
+            .max { ($0.niche ?? 0) < ($1.niche ?? 0) }
+    }
+
     var progress: Double {
         guard !questions.isEmpty else { return 1 }
         return Double(min(index + (outcome == nil ? 0 : 1), questions.count)) / Double(questions.count)

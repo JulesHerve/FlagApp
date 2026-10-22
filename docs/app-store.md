@@ -7,26 +7,34 @@ Apple Developer account or a decision from you.
 
 - [ ] **(you)** Join the Apple Developer Program and set your team in Xcode (or `DEVELOPMENT_TEAM` in `project.yml`).
 - [ ] **(you)** Pick a final bundle ID if `com.julesherve.flagapp` isn't yours, and update `project.yml`
-      (app, widget `.widget` and tests `.tests`) and the product ID `com.julesherve.flagapp.allpacks`
-      in `StoreService.swift` and `FlagApp/StoreKit/FlagApp.storekit`.
+      (app, widget `.widget` and tests `.tests`) and the product IDs (`com.julesherve.flagapp.level2`
+      … `level5` and `allpacks`) in `StoreService.swift` and `FlagApp/StoreKit/FlagApp.storekit`.
 - [ ] **(you)** Firebase: set up sign-in as described in the README, then **Firestore Database → Create database**
       (production mode) and paste `firestore.rules` into **Rules**.
 - [ ] **(you)** App Store Connect → **My Apps → +** to create the app with the same bundle ID.
 
-## 2. In-app purchase
+## 2. In-app purchases
 
-App Store Connect → your app → **Monetization → In-App Purchases → +**:
+Packs are sold by **nicheness level**: the deeper the level, the more niche its flags and the
+higher its price. Mainstream packs (Countries of the World, UK countries, US states), the
+daily challenge and the flag of the day are free.
 
-| Field | Value |
-| --- | --- |
-| Type | Non-Consumable |
-| Reference name | All Packs |
-| Product ID | `com.julesherve.flagapp.allpacks` |
-| Price | e.g. Tier for US$4.99 |
-| Display name | All Packs |
-| Description | Unlock every map pack, historical flags and all future packs. |
-| Family Sharing | On |
-| Review screenshot | The paywall (Account → Unlock all packs) |
+App Store Connect → your app → **Monetization → In-App Purchases → +**, five times. All are
+**Non-Consumable** with **Family Sharing** on:
+
+| Product ID | Reference / display name | Suggested price | Description |
+| --- | --- | --- | --- |
+| `com.julesherve.flagapp.level2` | Off the Beaten Track | US$1.99 | Territories, famous states and flags from history. |
+| `com.julesherve.flagapp.level3` | Niche | US$2.99 | Provinces and regions most people couldn't name. |
+| `com.julesherve.flagapp.level4` | Very Niche | US$3.99 | Deep cuts for true flag fans. |
+| `com.julesherve.flagapp.level5` | Ultra Niche | US$4.99 | Municipalities and micro-states. Almost nobody knows these. |
+| `com.julesherve.flagapp.allpacks` | Everything | US$9.99 | Every nicheness level, plus every pack added later. |
+
+Each level is a separate purchase (owning Ultra Niche doesn't unlock Niche); "Everything"
+costs less than buying all four. Change the prices freely; the app shows whatever App Store
+Connect returns. Which packs are in which level is set in `tools/nicheness.json`.
+
+Review screenshot for each: the paywall ladder (Account → Go deeper: unlock levels).
 
 Submit the purchase together with the first app version.
 
@@ -62,18 +70,22 @@ Matches `FlagApp/PrivacyInfo.xcprivacy`. In App Store Connect → **App Privacy*
 
 **Name:** FlagApp: Flags of the World (30 characters max)
 
-**Subtitle:** Learn every flag on the map
+**Subtitle:** From famous flags to ultra niche
 
-**Promotional text:** A new daily challenge every day. Can you keep your streak going?
+**Promotional text:** A daily challenge that gets more niche every day of the week. How deep can you go?
 
 **Description:**
 
-> Learn the flags of the world, and far beyond.
+> How niche can you go?
 >
-> FlagApp goes past the 195 countries: territories, partially recognised states,
-> Japanese prefectures, US states, German Länder, Russian republics, Swiss cantons and
-> hundreds more, each on its own map.
+> FlagApp ranks more than 2,000 flags from the most famous to the most obscure, and
+> takes you down the ladder: from the countries everyone knows, through territories,
+> states and provinces, to Slovenian municipalities and Maltese local councils that almost
+> nobody has seen. Every flag shows exactly how niche it is.
 >
+> • Five levels of nicheness, from Mainstream to Ultra Niche
+> • A daily challenge that climbs the ladder through the week, up to Niche Friday
+> • Find out your own nicheness, and the most obscure flag you know
 > • Four game modes: name the flag, pick the flag, type the name, or find it on the map
 > • Flashcards with spaced repetition that bring back the flags you're about to forget
 > • A daily challenge, streaks and achievements
@@ -82,8 +94,8 @@ Matches `FlagApp/PrivacyInfo.xcprivacy`. In App Store Connect → **App Privacy*
 > • Favourites, 60-second sprints, and typo-tolerant answers
 > • Sign in to sync progress across devices (optional)
 >
-> Countries, territories and US states are free. Unlock every pack with a single
-> purchase: no subscription.
+> Mainstream packs and the daily challenge are free. Unlock deeper levels one at a time,
+> or everything at once: no subscription.
 
 **Keywords:** flags,flag quiz,geography,countries,vexillology,capitals,map,states,learn,trivia
 
@@ -102,16 +114,18 @@ Suggested set:
 2. A pack map coloured by mastery (e.g. Japan)
 3. "Find on Map" mid-quiz
 4. Flashcards, card flipped
-5. Achievements on the Progress tab
+5. "Your nicheness" on the Progress tab, or the paywall ladder
 6. Home Screen with the Flag of the Day widget
 
 Capture them in the simulator with **File → Save Screen** (⌘S).
 
 ## 7. Review notes
 
-> Sign-in is optional; all features can be reviewed without an account. To test the
-> in-app purchase, open any locked pack (e.g. "Japan — Prefectures") and tap "Unlock this
-> pack", or use Account → Unlock all packs.
+> Sign-in is optional; all features can be reviewed without an account. Packs are sold in
+> five levels of "nicheness". To test the in-app purchases, open any locked pack (e.g.
+> "Japan — Prefectures", in the Off the Beaten Track level) and tap "Unlock Off the Beaten
+> Track", or use Account → Go deeper: unlock levels. Each level is a separate non-consumable
+> purchase; "Everything" unlocks all of them.
 
 ## 8. Before you submit
 

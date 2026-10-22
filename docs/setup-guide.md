@@ -78,6 +78,9 @@ below works without an account.
 
 ### Learn tab and packs
 
+- [ ] Switch **Browse by** to *Nicheness*: packs are grouped Mainstream → Ultra Niche, each
+      level with its price or "Unlocked".
+
 - [ ] Scroll the Learn tab: *Today* (Daily Challenge, Flag of the Day), then the sections
       (Current National, Subnational by continent, Historical, …).
 - [ ] Search for "Japan" in the search bar: the matching packs appear.
@@ -113,12 +116,24 @@ Open a pack → *Play*. For each mode play a short round:
 
 ### Daily challenge and streaks
 
+- [ ] The card shows today's level and pack: Mainstream on Monday, climbing to Ultra Niche
+      on Friday, Niche on Saturday, Off the Beaten Track on Sunday. It's free even when that
+      level is locked.
 - [ ] Learn tab → **Play today's challenge**. Afterwards the card says "Done" with your score
       and the streak flame shows 1.
 - [ ] To test the next day: quit the simulator app, change the **Mac's** date
       (System Settings → General → Date & Time, turn off "Set automatically") to tomorrow,
       relaunch. A new challenge appears and the streak continues after you play.
       Skip two days to see the streak reset. Set the date back afterwards.
+
+### Nicheness
+
+- [ ] Open any flag: its detail sheet shows its level, its score out of 100 and its rank
+      among all flags (e.g. "#2,150 of 2,201").
+- [ ] Pack page → sort the flags by *Nicheness*.
+- [ ] After a quiz, the results show "Your nichest answer".
+- [ ] **Progress** tab → *Your nicheness*: your title (Flag Curious → Ultra Nicher), flags
+      known per level, and the most niche flag you know.
 
 ### Progress and achievements
 
@@ -147,10 +162,13 @@ Open a pack → *Play*. For each mode play a short round:
 The FlagApp scheme uses `FlagApp/StoreKit/FlagApp.storekit`, so purchases work in the
 simulator with no App Store Connect setup and no real money.
 
-- [ ] Paid packs show a lock in the list. Free ones: Countries of the World, Territories,
-      US States.
-- [ ] Open a locked pack and tap Play or Flashcards: the paywall appears.
-- [ ] Buy **All Packs** (confirm the test purchase). The locks disappear everywhere.
+- [ ] Packs above the Mainstream level show a lock in the list. Free ones: Countries of the
+      World, United Kingdom — Countries, United States — States.
+- [ ] Open a locked pack (e.g. Japan — Prefectures) and tap Play or Flashcards: the paywall
+      ladder appears with that pack's level highlighted.
+- [ ] Buy that level (confirm the test purchase): the sheet closes and only that level's
+      packs unlock. Other levels stay locked.
+- [ ] Buy **Everything**: every lock disappears.
 - [ ] **Debug → StoreKit → Manage Transactions…** in Xcode: select the purchase and
       *Refund* it. The packs lock again.
 - [ ] **Account → Restore Purchases** works (after deleting and reinstalling the app).
@@ -252,7 +270,8 @@ is genuinely the same design. Then rebuild in Xcode.
 
 Follow `docs/app-store.md` step by step. In short:
 
-1. Create the app and the **All Packs** in-app purchase in App Store Connect.
+1. Create the app and the five in-app purchases (four levels and Everything) in App Store
+   Connect.
 2. Publish the privacy policy (`docs/privacy-policy.md`, e.g. with GitHub Pages: repo
    Settings → Pages → branch `main`, folder `/docs`). Make sure the URL opens, and that it
    matches `AppLinks.privacyPolicy` in `FlagApp/Store/PaywallView.swift`.
