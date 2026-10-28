@@ -59,7 +59,12 @@ Matches `ios.privacyManifests` in `flaggapp/app.json`. In App Store Connect → 
   - Contact Info → **Email Address**
   - Contact Info → **Name**
   - Identifiers → **User ID**
-  - Usage Data / User Content → **Gameplay Content** (progress, quiz results, favourites)
+  - Usage Data / User Content → **Gameplay Content** (progress, quiz results, favourites,
+    which flags are in the Flag Locker)
+- Not collected: **Photos** and **Location**. Flag Locker photos and the optional place name
+  are kept on the device and never uploaded, so they are not "collected" in Apple's sense.
+  The camera, photo library and location permission strings are set by the `expo-image-picker`
+  and `expo-location` plugins in `app.json`.
 - Privacy policy URL: host `docs/privacy-policy.md` (e.g. GitHub Pages: Settings → Pages → `docs/`)
   and put the URL in App Store Connect and in `AppLinks.privacyPolicy` (`flaggapp/src/lib/links.ts`).
 
@@ -73,6 +78,9 @@ Matches `ios.privacyManifests` in `flaggapp/app.json`. In App Store Connect → 
 - Privacy manifest (`ios.privacyManifests` in `app.json`); `ios.config.usesNonExemptEncryption: false` (export compliance).
 - Terms of use link: Apple's standard EULA (`AppLinks.termsOfUse`).
 - Disputed territories are labelled neutrally with notes.
+- Camera, photo library and location are asked for only when used (taking a photo,
+  choosing one, or turning on *Add where I found it*), each with a purpose string (5.1.1).
+  Location is when-in-use only, with reduced accuracy by default.
 
 ## 5. Listing copy (draft)
 
@@ -99,6 +107,8 @@ Matches `ios.privacyManifests` in `flaggapp/app.json`. In App Store Connect → 
 > • A daily challenge, streaks and achievements
 > • Watch each map fill in as you master it, and share it
 > • A new Flag of the Day every day
+> • The Flag Locker: photograph flags you spot in the wild and collect them all, from
+>   Common to Legendary
 > • Favourites, 60-second sprints, and typo-tolerant answers
 > • Sign in to sync progress across devices (optional)
 >
@@ -124,6 +134,7 @@ Suggested set:
 4. Flashcards, card flipped
 5. "Your nicheness" on the Progress tab, or the paywall ladder
 6. A flag's detail sheet showing how niche it is
+7. The Flag Locker with a few catches, or a *Gotcha!* card
 
 Take them on a device (side button + volume up) or in a simulator, from a preview build.
 

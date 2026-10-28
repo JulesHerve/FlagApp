@@ -90,7 +90,26 @@
       "expo-apple-authentication",
       "expo-notifications",
       "expo-sharing",
-      "expo-iap"
+      "expo-iap",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "FlagApp uses your photos so you can add flags you've spotted to your Flag Locker.",
+          "cameraPermission": "FlagApp uses the camera so you can photograph flags you spot and add them to your Flag Locker.",
+          "microphonePermission": false
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "FlagApp can save the town where you caught a flag, if you choose. It stays on this device.",
+          "locationAlwaysAndWhenInUsePermission": false,
+          "locationAlwaysPermission": false,
+          "motionUsagePermission": false,
+          "locationFullAccuracyPermission": false,
+          "isIosReducedAccuracyByDefault": true
+        }
+      ]
     ],
     "experiments": {
       "reactCompiler": true

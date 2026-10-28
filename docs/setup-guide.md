@@ -96,9 +96,34 @@ Open a pack, then choose a mode under *Play*:
 ### Progress, achievements and sharing
 
 - [ ] **Progress**: your nicheness title (Flag Curious → Ultra Nicher), flags known per
-      level, streaks, stats, 29 achievements and recent activity.
+      level, streaks, stats, 34 achievements and recent activity.
 - [ ] An achievement banner appears when you earn one (e.g. after your first quiz).
 - [ ] Pack → **Share mastery map**: an image of the map; *Share* opens the share sheet.
+
+### Flag Locker
+
+Expo Go can use the camera and photo library, so this all works without a development build.
+Find a flag to photograph (a real one, or one on a computer screen), or save a flag picture
+to your photos.
+
+- [ ] **Locker** tab → **Take a photo**: allow camera access, photograph the flag and crop
+      the photo to just the flag (the crop box is 3:2).
+- [ ] *Which flag is it?* shows the closest colour matches. A well-cropped photo of a simple
+      flag (France, Germany, Japan) usually has it in the first row; if not, type its name in
+      *Search all flags*.
+- [ ] Pick the flag: the card shows its Flagdex number and rarity. Turn on **Add where I
+      found it** (allow location) and tap **Add to my locker**: *Gotcha!* and the **Gotcha!**
+      achievement banner.
+- [ ] **See it in my locker** opens the catch: photo, rarity, date and place. **Delete
+      catch** removes it after asking.
+- [ ] The Locker tab shows your count, rarity bars, recent catches and the Flagdex. Open a
+      pack: caught flags are in colour with a rarity border, the rest faded with a "?";
+      tapping an uncaught flag opens its details so you can learn it.
+- [ ] A flag's detail sheet has a **Flag Locker** section: *Catch this flag*, or how many
+      times you've caught it.
+- [ ] **Choose from photos** works the same with a photo from your library.
+- [ ] Signed in on two devices: catches appear on both, without the photo on the other
+      device (photos never leave the phone that took them).
 
 ### Purchases (test store)
 
@@ -120,8 +145,9 @@ paywall, and unlocking costs nothing.
 In `flaggapp/`:
 
 ```sh
-npm test            # 45 unit tests: answers, spaced repetition, quizzes, daily challenge,
-                    # achievements, nicheness, map hit-testing, and every bundled pack
+npm test            # 57 unit tests: answers, spaced repetition, quizzes, daily challenge,
+                    # achievements, nicheness, map hit-testing, Flag Locker colour matching
+                    # and collection, catch sync, and every bundled pack
 npm run typecheck
 npm run lint
 ```

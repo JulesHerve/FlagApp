@@ -53,6 +53,11 @@ const ICONS: Record<string, Names> = {
   trash: { ios: 'trash', material: 'delete' },
   history: { ios: 'clock.arrow.circlepath', material: 'history' },
   trophy: { ios: 'trophy.fill', material: 'emoji_events' },
+  camera: { ios: 'camera.fill', material: 'photo_camera' },
+  photo: { ios: 'photo.on.rectangle', material: 'image' },
+  locker: { ios: 'archivebox.fill', material: 'inventory_2' },
+  location: { ios: 'location.fill', material: 'location_on' },
+  question: { ios: 'questionmark', material: 'question_mark' },
   // Catalog section symbols (SF Symbol names from tools/catalog.json).
   'globe.europe.africa.fill': { ios: 'globe.europe.africa.fill', material: 'public' },
   'globe.americas.fill': { ios: 'globe.americas.fill', material: 'public' },

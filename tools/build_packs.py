@@ -778,6 +778,25 @@ def build_flag_of_the_day(built):
     return sorted(({k: v for k, v in f.items() if v is not None} for f in flags), key=lambda f: f["asset"])
 
 
+def build_flag_directory(built):
+    """Every collectable flag for the Flag Locker: one entry per bundled image (the most
+    mainstream place that uses it), and the images in each pack for completing a pack."""
+    flags = {}
+    packs = {}
+    for pack_id in sorted(built):
+        for region in built[pack_id]["regions"]:
+            asset = region["flag"].get("asset")
+            if not asset or region.get("excludeFromQuiz"):
+                continue
+            packs.setdefault(pack_id, []).append(asset)
+            entry = {"a": asset, "n": region["name"], "p": pack_id, "r": region["id"],
+                     "s": region.get("niche", 100), "k": region.get("nicheRank", 0)}
+            if asset not in flags or entry["s"] < flags[asset]["s"]:
+                flags[asset] = entry
+    ordered = sorted(flags.values(), key=lambda f: (f["k"] or 10**6, f["a"]))
+    return {"flags": ordered, "packs": {k: sorted(set(v)) for k, v in packs.items()}}
+
+
 def build_catalog(built, nicheness, ranked_flags, report):
     with open(os.path.join(HERE, "catalog.json"), encoding="utf-8") as f:
         catalog = json.load(f)
@@ -888,7 +907,7 @@ def main(argv):
             print(f"wrote {pack_id}: {os.path.getsize(pack_path) // 1024} KB")
     if not wanted:
         # Packs whose manifest was removed (e.g. a country moved to SKIP).
-        generated = {"basemap", "catalog", "flag-of-the-day", "niche"}
+        generated = {"basemap", "catalog", "flag-of-the-day", "niche", "flag-directory", "flag-colours"}
         for filename in os.listdir(OUT_PACKS):
             name, ext = os.path.splitext(filename)
             if ext == ".json" and name not in built and name not in generated:
@@ -900,6 +919,9 @@ def main(argv):
 
     with open(os.path.join(OUT_PACKS, "basemap.json"), "w", encoding="utf-8") as f:
         json.dump(build_basemap(), f, separators=(",", ":"))
+
+    with open(os.path.join(OUT_PACKS, "flag-directory.json"), "w", encoding="utf-8") as f:
+        json.dump(build_flag_directory(built), f, ensure_ascii=False, separators=(",", ":"))
 
     with open(os.path.join(OUT_PACKS, "flag-of-the-day.json"), "w", encoding="utf-8") as f:
         json.dump(build_flag_of_the_day(built), f, ensure_ascii=False, separators=(",", ":"))

@@ -5,8 +5,10 @@ import { FavouriteButton } from '@/components/FavouriteButton';
 import { FlagImage } from '@/components/FlagImage';
 import { NicheSummary } from '@/components/NicheViews';
 import { PackMap } from '@/components/PackMap';
-import { EmptyState, Screen, Section, Separator, ValueRow } from '@/components/ui';
+import { EmptyState, Row, Screen, Section, Separator, ValueRow } from '@/components/ui';
 import { catalog, findRegion, loadPack, regionKey, showsMap } from '@/data/catalog';
+import { directoryFlag } from '@/data/locker';
+import type { Catch } from '@/lib/locker';
 import { MASTERY_TITLES, masteryOf } from '@/lib/srs';
 import { useAppStore } from '@/state/store';
 import { MapPalette, usePalette } from '@/theme';
@@ -18,6 +20,7 @@ export default function RegionScreen() {
   const pack = loadPack(packId);
   const region = findRegion(packId, regionId);
   const record = useAppStore((s) => s.reviews[regionKey(packId, regionId)]);
+  const catches = useAppStore((s) => s.catches);
 
   if (!pack || !region) return <EmptyState icon="info" title="Flag not found" message="This flag couldn't be loaded." />;
 
@@ -71,6 +74,8 @@ export default function RegionScreen() {
         )}
       </Section>
 
+      <LockerSection asset={region.flag.asset} catches={Object.values(catches)} />
+
       {showsMap(pack) && (
         <Section header="On the map">
           <PackMap
@@ -82,6 +87,37 @@ export default function RegionScreen() {
         </Section>
       )}
     </Screen>
+  );
+}
+
+/** Whether this flag is in the Flag Locker, with a way to catch it. */
+function LockerSection({ asset, catches }: { asset: string | undefined; catches: Catch[] }) {
+  if (!asset || !directoryFlag(asset)) return null;
+  const mine = catches.filter((item) => item.asset === asset).sort((a, b) => b.caughtAt - a.caughtAt);
+  const latest = mine[0];
+  return (
+    <Section header="Flag Locker" footer={latest ? undefined : 'Spotted this flag in real life? Photograph it to add it to your locker.'}>
+      {latest && (
+        <>
+          <Row
+            icon="locker"
+            title={`Caught ${mine.length === 1 ? 'once' : `${mine.length} times`}`}
+            subtitle={`Last on ${new Date(latest.caughtAt).toLocaleDateString()}${latest.place ? ` in ${latest.place}` : ''}`}
+            chevron
+            onPress={() => {
+              router.dismissAll();
+              router.navigate({ pathname: '/locker/catch/[id]', params: { id: latest.id } });
+            }}
+          />
+          <Separator />
+        </>
+      )}
+      <Row
+        icon="camera"
+        title={latest ? 'Catch it again' : 'Catch this flag'}
+        onPress={() => router.push({ pathname: '/catch-flag', params: { asset } })}
+      />
+    </Section>
   );
 }
 

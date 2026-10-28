@@ -4,6 +4,7 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 
 import { regionKey } from '@/data/regions';
 import type { BrowseMode } from '@/lib/browse';
+import type { Catch } from '@/lib/locker';
 import type { FavouriteRecord, QuizResult, ReviewRecord } from '@/lib/records';
 import { initialReviewState, isCorrectGrade, review, type ReviewGrade, type ReviewState } from '@/lib/srs';
 
@@ -27,6 +28,10 @@ interface StoredState {
   reminder: ReminderSettings;
   /** Per account: the favourites seen at the last sync, for the three-way merge. */
   favouritesBase: Record<string, string[]>;
+  /** The Flag Locker: flags photographed in the wild, keyed by catch ID. */
+  catches: Record<string, Catch>;
+  /** Per account: the catch IDs seen at the last sync. */
+  catchesBase: Record<string, string[]>;
 }
 
 interface Actions {
@@ -39,8 +44,10 @@ interface Actions {
   setBrowseMode(mode: BrowseMode): void;
   setReminder(settings: Partial<ReminderSettings>): void;
   setOwnedProducts(ids: string[]): void;
+  addCatch(item: Catch): void;
+  deleteCatch(id: string): void;
   /** Bulk updates from a sync. */
-  merge(changes: Partial<Pick<StoredState, 'reviews' | 'favourites' | 'results' | 'achievements' | 'favouritesBase'>>): void;
+  merge(changes: Partial<Pick<StoredState, 'reviews' | 'favourites' | 'results' | 'achievements' | 'favouritesBase' | 'catches' | 'catchesBase'>>): void;
 }
 
 export type AppState = StoredState & Actions & { hasHydrated: boolean };
@@ -58,6 +65,8 @@ export const useAppStore = create<AppState>()(
       browseMode: 'category',
       reminder: { enabled: false, hour: DEFAULT_REMINDER_HOUR, minute: 0 },
       favouritesBase: {},
+      catches: {},
+      catchesBase: {},
       hasHydrated: false,
 
       recordReview(packID, regionID, grade, now = Date.now()) {
@@ -110,6 +119,18 @@ export const useAppStore = create<AppState>()(
         set({ ownedProducts });
       },
 
+      addCatch(item) {
+        set((s) => ({ catches: { ...s.catches, [item.id]: item } }));
+      },
+
+      deleteCatch(id) {
+        set((s) => {
+          const catches = { ...s.catches };
+          delete catches[id];
+          return { catches };
+        });
+      },
+
       merge(changes) {
         set(changes);
       },
@@ -127,6 +148,8 @@ export const useAppStore = create<AppState>()(
         browseMode: state.browseMode,
         reminder: state.reminder,
         favouritesBase: state.favouritesBase,
+        catches: state.catches,
+        catchesBase: state.catchesBase,
       }),
       onRehydrateStorage: () => () => useAppStore.setState({ hasHydrated: true }),
     },

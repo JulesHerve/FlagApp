@@ -1,6 +1,6 @@
 # FlagApp Privacy Policy
 
-_Last updated: 22 October 2026_
+_Last updated: 28 October 2026_
 
 FlagApp is a flag-learning app. This policy explains what data it handles and why.
 
@@ -16,8 +16,8 @@ If you choose to sign in with Apple, Google or email, we use Google Firebase to:
 - **Authenticate you.** We store your account identifier, your email address and, if you
   provide one, your name.
 - **Sync your progress.** We store which flags you have studied and your review schedule,
-  your favourite flags, your quiz results and your achievements, so they are available on
-  your other devices.
+  your favourite flags, your quiz results, your achievements and which flags are in your
+  Flag Locker (and when you caught them), so they are available on your other devices.
 
 This data is used only to provide these features. We do not sell it, use it for
 advertising, or track you across other apps or websites. FlagApp contains no ads and no
@@ -35,6 +35,14 @@ Purchases are handled by Apple. We do not receive your payment details.
 Some flags are downloaded from Wikimedia Commons the first time you view them. Those
 requests go directly to Wikimedia, which receives your IP address as with any web request.
 See the [Wikimedia privacy policy](https://foundation.wikimedia.org/wiki/Policy:Privacy_policy).
+
+## Flag Locker photos and location
+
+When you catch a flag, FlagApp asks for access to your camera or photo library. A copy of
+the photo is kept in the app's own storage on your device; it is not uploaded or synced. If
+you turn on **Add where I found it**, FlagApp asks for your approximate location once and
+saves the town and country name with that catch, also only on your device. Deleting a catch
+deletes its photo.
 
 ## Notifications
 

@@ -54,6 +54,7 @@ export default function RootLayout() {
           <Stack.Screen name="paywall" options={{ presentation: 'modal', title: '' }} />
           <Stack.Screen name="region" options={{ presentation: 'modal', title: '' }} />
           <Stack.Screen name="share" options={{ presentation: 'modal', title: 'Share' }} />
+          <Stack.Screen name="catch-flag" options={{ presentation: 'modal', title: 'Catch a flag' }} />
         </Stack>
         <AchievementToast />
       </ThemeProvider>

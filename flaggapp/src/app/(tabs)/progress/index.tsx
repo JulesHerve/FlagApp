@@ -7,6 +7,7 @@ import { Icon } from '@/components/Icon';
 import { NicheMeter, NicheSummary } from '@/components/NicheViews';
 import { ProgressBar, Screen, Section, Separator, StatTile, ValueRow } from '@/components/ui';
 import { catalog, catalogEntry, findRegion, nicheIndex, packSizes, parseRegionKey } from '@/data/catalog';
+import { lockerStats } from '@/data/locker';
 import { achievementProgress, ACHIEVEMENTS, computeStats, type Achievement, type AchievementStats } from '@/lib/achievements';
 import { recentDays, streakSummary } from '@/lib/daily';
 import { makeNicheProfile, NICHE_INFO, NICHE_LEVELS, nextGoal, profileTitle, reachedLevel, formatCount } from '@/lib/niche';
@@ -25,14 +26,18 @@ export default function ProgressScreen() {
   const results = useAppStore((s) => s.results);
   const favourites = useAppStore((s) => s.favourites);
   const unlocks = useAppStore((s) => s.achievements);
+  const catches = useAppStore((s) => s.catches);
 
   const dates = useMemo(() => results.map((r) => r.date), [results]);
   const streak = streakSummary(dates, now);
   const week = recentDays(dates, 7, now);
   const records = useMemo(() => Object.values(reviews), [reviews]);
   const stats = useMemo(
-    () => computeStats({ reviews: records, results, favourites: Object.keys(favourites).length, packSizes, niche: nicheIndex, now }),
-    [records, results, favourites, now],
+    () => computeStats({
+      reviews: records, results, favourites: Object.keys(favourites).length, packSizes, niche: nicheIndex,
+      locker: lockerStats(catches), now,
+    }),
+    [records, results, favourites, catches, now],
   );
   const profile = useMemo(
     () => makeNicheProfile(records.filter((r) => masteryOf(r) >= Mastery.Familiar).map((r) => `${r.packID}/${r.regionID}`), nicheIndex),

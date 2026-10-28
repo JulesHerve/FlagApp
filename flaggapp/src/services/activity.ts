@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 
 import { nicheIndex, packSizes } from '@/data/catalog';
+import { lockerStats } from '@/data/locker';
 import { computeStats, newlyEarned, type Achievement } from '@/lib/achievements';
 import { makeSyncID, type QuizResult } from '@/lib/records';
 import type { ReviewGrade } from '@/lib/srs';
@@ -38,13 +39,14 @@ export function recordResult(result: Omit<QuizResult, 'syncID' | 'date'>): void 
 }
 
 export function currentStats() {
-  const { reviews, results, favourites } = useAppStore.getState();
+  const { reviews, results, favourites, catches } = useAppStore.getState();
   return computeStats({
     reviews: Object.values(reviews),
     results,
     favourites: Object.keys(favourites).length,
     packSizes,
     niche: nicheIndex,
+    locker: lockerStats(catches),
   });
 }
 

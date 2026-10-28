@@ -1,5 +1,6 @@
 import { StyleSheet, Text, View } from 'react-native';
 
+import { RARITY } from '@/lib/locker';
 import { levelForScore, NICHE_INFO, NICHE_LEVELS, NicheLevel, rankDescription } from '@/lib/niche';
 import { usePalette } from '@/theme';
 
@@ -35,6 +36,20 @@ export function NicheBadge({ level, compact }: { level: NicheLevel; compact?: bo
       accessibilityLabel={`Nicheness: ${info.title}`}>
       <Icon name={info.icon} size={compact ? 11 : 13} color={info.color} />
       <Text style={{ color: info.color, fontWeight: '600', fontSize: compact ? 11 : 12 }}>{info.title}</Text>
+    </View>
+  );
+}
+
+/** A collected flag's rarity (its nicheness level, in trading-card terms). */
+export function RarityBadge({ level, compact }: { level: NicheLevel; compact?: boolean }) {
+  const info = NICHE_INFO[level];
+  return (
+    <View
+      style={[styles.badge, compact && styles.badgeCompact, { backgroundColor: info.color }]}
+      accessible
+      accessibilityLabel={`Rarity: ${RARITY[level]}`}>
+      <Icon name={level === NicheLevel.UltraNiche ? 'sparkles' : info.icon} size={compact ? 11 : 13} color="#FFFFFF" />
+      <Text style={{ color: '#FFFFFF', fontWeight: '700', fontSize: compact ? 11 : 12 }}>{RARITY[level]}</Text>
     </View>
   );
 }

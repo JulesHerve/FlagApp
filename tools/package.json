@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "build": "python3 build_packs.py",
-    "flags": "node rasterize_flags.mjs"
+    "flags": "node rasterize_flags.mjs && node --experimental-strip-types flag_signatures.mjs",
+    "signatures": "node --experimental-strip-types flag_signatures.mjs"
   },
   "dependencies": {
     "mapshaper": "^0.7.95",

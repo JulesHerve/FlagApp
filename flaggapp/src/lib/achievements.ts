@@ -22,6 +22,12 @@ export interface AchievementStats {
   knownByLevel: Partial<Record<NicheLevel, number>>;
   /** Known flags among the most niche in the app. */
   deepCuts: number;
+  /** Different flags caught in the Flag Locker. */
+  flagsCaught: number;
+  /** Legendary (Ultra Niche) flags caught. */
+  legendaryCaught: number;
+  /** Packs with every flag caught. */
+  packsCaught: number;
 }
 
 export const emptyStats = (): AchievementStats => ({
@@ -40,6 +46,9 @@ export const emptyStats = (): AchievementStats => ({
   studySessions: 0,
   knownByLevel: {},
   deepCuts: 0,
+  flagsCaught: 0,
+  legendaryCaught: 0,
+  packsCaught: 0,
 });
 
 export interface Achievement {
@@ -83,6 +92,11 @@ export const ACHIEVEMENTS: Achievement[] = [
   { id: 'niche-4', title: 'Deep Diver', detail: 'Know 10 Very Niche flags', icon: NICHE_INFO[NicheLevel.VeryNiche].icon, goal: NICHE_THRESHOLD, value: known(NicheLevel.VeryNiche) },
   { id: 'niche-5', title: 'Ultra Nicher', detail: 'Know 10 Ultra Niche flags', icon: NICHE_INFO[NicheLevel.UltraNiche].icon, goal: NICHE_THRESHOLD, value: known(NicheLevel.UltraNiche) },
   { id: 'deep-cut', title: 'Deep Cut', detail: 'Know one of the 100 most niche flags in the app', icon: 'diamond', goal: 1, value: (s) => s.deepCuts },
+  { id: 'catch-1', title: 'Gotcha!', detail: 'Catch your first flag in the wild', icon: 'camera', goal: 1, value: (s) => s.flagsCaught },
+  { id: 'catch-25', title: 'Flag Hunter', detail: 'Catch 25 different flags', icon: 'camera', goal: 25, value: (s) => s.flagsCaught },
+  { id: 'catch-100', title: 'Flag Master', detail: 'Catch 100 different flags', icon: 'trophy', goal: 100, value: (s) => s.flagsCaught },
+  { id: 'catch-legendary', title: 'Legendary Find', detail: 'Catch a Legendary (Ultra Niche) flag', icon: 'sparkles', goal: 1, value: (s) => s.legendaryCaught },
+  { id: 'catch-pack', title: 'Gotta Catch ’Em All', detail: 'Catch every flag in a pack', icon: 'locker', goal: 1, value: (s) => s.packsCaught },
   { id: 'niche-50', title: 'Hipster', detail: 'Know 50 Ultra Niche flags', icon: 'glasses', goal: 50, value: known(NicheLevel.UltraNiche) },
 ];
 
@@ -102,6 +116,8 @@ export function computeStats(input: {
   favourites: number;
   packSizes: Readonly<Record<string, number>>;
   niche?: NicheIndex;
+  /** From the Flag Locker. */
+  locker?: { flagsCaught: number; legendaryCaught: number; packsCaught: number };
   now?: Date;
 }): AchievementStats {
   const stats = emptyStats();
@@ -136,5 +152,6 @@ export function computeStats(input: {
   stats.studySessions = input.results.length - quizzes.length;
   stats.longestStreak = streakSummary(input.results.map((r) => r.date), input.now).longest;
   stats.favourites = input.favourites;
+  if (input.locker) Object.assign(stats, input.locker);
   return stats;
 }
