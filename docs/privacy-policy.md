@@ -1,12 +1,12 @@
-# FlagApp Privacy Policy
+# Niche Standard Privacy Policy
 
 _Last updated: 28 October 2026_
 
-FlagApp is a flag-learning app. This policy explains what data it handles and why.
+Niche Standard is a flag-learning app. This policy explains what data it handles and why.
 
 ## Without an account
 
-You can use FlagApp without signing in. Your progress, favourites, quiz history and
+You can use Niche Standard without signing in. Your progress, favourites, quiz history and
 achievements are stored only on your device. Nothing is sent to us.
 
 ## With an account
@@ -17,10 +17,10 @@ If you choose to sign in with Apple, Google or email, we use Google Firebase to:
   provide one, your name.
 - **Sync your progress.** We store which flags you have studied and your review schedule,
   your favourite flags, your quiz results, your achievements and which flags are in your
-  Flag Locker (and when you caught them), so they are available on your other devices.
+  shelf (and when you spotted them), so they are available on your other devices.
 
 This data is used only to provide these features. We do not sell it, use it for
-advertising, or track you across other apps or websites. FlagApp contains no ads and no
+advertising, or track you across other apps or websites. Niche Standard contains no ads and no
 third-party analytics.
 
 Data is stored by Google Firebase (Google LLC) on our behalf. See
@@ -36,12 +36,12 @@ Some flags are downloaded from Wikimedia Commons the first time you view them. T
 requests go directly to Wikimedia, which receives your IP address as with any web request.
 See the [Wikimedia privacy policy](https://foundation.wikimedia.org/wiki/Policy:Privacy_policy).
 
-## Flag Locker photos and location
+## Shelf photos and location
 
-When you catch a flag, FlagApp asks for access to your camera or photo library. A copy of
+When you spot a flag, Niche Standard asks for access to your camera or photo library. A copy of
 the photo is kept in the app's own storage on your device; it is not uploaded or synced. If
-you turn on **Add where I found it**, FlagApp asks for your approximate location once and
-saves the town and country name with that catch, also only on your device. Deleting a catch
+you turn on **Add where I found it**, Niche Standard asks for your approximate location once and
+saves the town and country name with that flag, also only on your device. Removing a flag from your shelf
 deletes its photo.
 
 ## Notifications
@@ -55,7 +55,7 @@ all data synced to it. Data stored only on your device is removed when you delet
 
 ## Children
 
-FlagApp is suitable for all ages. Signing in is optional, and we do not knowingly collect
+Niche Standard is suitable for all ages. Signing in is optional, and we do not knowingly collect
 personal data from children under 13 without parental consent.
 
 ## Contact

@@ -3,26 +3,26 @@ import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { FlagImage } from '@/components/FlagImage';
-import { RarityBadge } from '@/components/NicheViews';
+import { LevelTag, Mono } from '@/components/Specimen';
 import { EmptyState, Row, Screen, Section, Separator, ValueRow } from '@/components/ui';
 import { directoryFlag } from '@/data/locker';
-import { dexNumber, RARITY, rarityOf } from '@/lib/locker';
+import { dexNumber, levelOf } from '@/lib/locker';
 import { NICHE_INFO } from '@/lib/niche';
 import { confirmAction } from '@/services/dialogs';
 import { deleteCatch, photoURI } from '@/services/locker';
 import { useAppStore } from '@/state/store';
-import { usePalette } from '@/theme';
+import { Fonts, usePalette } from '@/theme';
 
-/** One catch: the photo, the flag's card, when and where it was caught. */
+/** One spotted flag: the photo, the flag's card, when and where it was spotted. */
 export default function CatchScreen() {
   const palette = usePalette();
   const { id } = useLocalSearchParams<{ id: string }>();
   const catches = useAppStore((s) => s.catches);
   const item = catches[id];
   const flag = item ? directoryFlag(item.asset) : undefined;
-  if (!item || !flag) return <EmptyState icon="locker" title="Catch not found" message="This catch may have been deleted." />;
+  if (!item || !flag) return <EmptyState icon="shelf" title="Not on your shelf" message="This photo may have been removed." />;
 
-  const level = rarityOf(flag);
+  const level = levelOf(flag);
   const info = NICHE_INFO[level];
   const uri = photoURI(item.photo);
   const others = Object.values(catches)
@@ -32,29 +32,29 @@ export default function CatchScreen() {
   return (
     <Screen>
       <Stack.Screen options={{ title: flag.n }} />
-      <View style={[styles.card, { borderColor: info.color, backgroundColor: palette.card }]}>
+      <View style={[styles.card, { borderColor: palette.ink, backgroundColor: palette.card }]}>
         {uri ? (
           <Image source={{ uri }} style={styles.photo} contentFit="cover" accessibilityLabel={`Your photo of ${flag.n}`} />
         ) : (
           <View style={[styles.photo, styles.noPhoto, { backgroundColor: palette.fill }]}>
             <FlagImage flag={{ asset: flag.a }} width={220} height={140} />
-            <Text style={{ color: palette.secondaryText, fontSize: 13 }}>The photo is on the device that took it.</Text>
+            <Text style={{ color: palette.secondaryText, fontFamily: Fonts.body, fontSize: 13 }}>The photo is on the device that took it.</Text>
           </View>
         )}
         <View style={styles.footer}>
           <FlagImage flag={{ asset: flag.a }} width={60} height={40} />
           <View style={{ flex: 1 }}>
-            <Text style={{ color: info.color, fontSize: 13, fontWeight: '700', fontVariant: ['tabular-nums'] }}>{dexNumber(flag)}</Text>
-            <Text style={{ color: palette.text, fontSize: 20, fontWeight: '700' }}>{flag.n}</Text>
+            <Mono>{dexNumber(flag).toUpperCase()}</Mono>
+            <Text style={{ color: palette.text, fontSize: 22, fontFamily: Fonts.display }}>{flag.n}</Text>
           </View>
-          <RarityBadge level={level} />
+          <LevelTag score={flag.s} />
         </View>
       </View>
 
       <Section>
-        <ValueRow label="Rarity" value={`${RARITY[level]} (${info.title})`} />
+        <ValueRow label="Depth" value={`${Math.round(flag.s)} · ${info.title}`} />
         <Separator />
-        <ValueRow label="Caught" value={new Date(item.caughtAt).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' })} />
+        <ValueRow label="Spotted" value={new Date(item.caughtAt).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' })} />
         {item.place ? (
           <>
             <Separator />
@@ -66,14 +66,14 @@ export default function CatchScreen() {
       </Section>
 
       {others.length > 0 && (
-        <Section header={`Your other catches of this flag (${others.length})`} plain>
+        <Section header={`Your other photos of this flag (${others.length})`} plain>
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
             {others.map((other) => {
               const otherURI = photoURI(other.photo);
               return (
                 <Pressable
                   key={other.id}
-                  onPress={() => router.push({ pathname: '/locker/catch/[id]', params: { id: other.id } })}
+                  onPress={() => router.push({ pathname: '/shelf/catch/[id]', params: { id: other.id } })}
                   accessibilityRole="button"
                   accessibilityLabel={`Catch from ${new Date(other.caughtAt).toLocaleDateString()}`}
                   style={({ pressed }) => ({ opacity: pressed ? 0.6 : 1 })}>
@@ -95,12 +95,12 @@ export default function CatchScreen() {
       <Section>
         <Row
           icon="trash"
-          title="Delete catch"
+          title="Remove from shelf"
           destructive
           onPress={async () => {
             const last = others.length === 0;
-            const message = last ? `${flag.n} will leave your locker.` : 'Your other catches of this flag are kept.';
-            if (!(await confirmAction('Delete this catch?', message, 'Delete'))) return;
+            const message = last ? `${flag.n} will leave your shelf.` : 'Your other photos of this flag are kept.';
+            if (!(await confirmAction('Remove this photo?', message, 'Remove'))) return;
             deleteCatch(item);
             router.back();
           }}

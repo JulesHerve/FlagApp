@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "FlagApp",
+    "name": "Niche Standard",
     "slug": "flaggapp",
     "owner": "flagapp",
     "version": "1.0.0",
@@ -60,15 +60,19 @@
             ]
           }
         ]
+      },
+      "icon": {
+        "light": "./assets/images/icon.png",
+        "dark": "./assets/images/icon-dark.png",
+        "tinted": "./assets/images/icon-tinted.png"
       }
     },
     "android": {
       "package": "com.julesherve.flagapp",
       "versionCode": 1,
       "adaptiveIcon": {
-        "backgroundColor": "#2160B8",
+        "backgroundColor": "#ECEDEF",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
-        "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false
@@ -82,9 +86,13 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#2160B8",
+          "backgroundColor": "#ECEDEF",
           "image": "./assets/images/splash-icon.png",
-          "imageWidth": 200
+          "imageWidth": 160,
+          "dark": {
+            "backgroundColor": "#121316",
+            "image": "./assets/images/splash-icon-dark.png"
+          }
         }
       ],
       "expo-apple-authentication",
@@ -94,15 +102,23 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "FlagApp uses your photos so you can add flags you've spotted to your Flag Locker.",
-          "cameraPermission": "FlagApp uses the camera so you can photograph flags you spot and add them to your Flag Locker.",
+          "photosPermission": "Niche Standard uses your photos so you can add flags you've spotted to your shelf.",
+          "cameraPermission": "Niche Standard uses the camera so you can photograph flags you spot and add them to your shelf.",
           "microphonePermission": false
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Niche Standard uses the camera so you can photograph flags you spot and add them to your shelf.",
+          "microphonePermission": false,
+          "recordAudioAndroid": false
         }
       ],
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "FlagApp can save the town where you caught a flag, if you choose. It stays on this device.",
+          "locationWhenInUsePermission": "Niche Standard can save the town where you spotted a flag, if you choose. It stays on this device.",
           "locationAlwaysAndWhenInUsePermission": false,
           "locationAlwaysPermission": false,
           "motionUsagePermission": false,

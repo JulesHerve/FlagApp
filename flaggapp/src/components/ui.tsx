@@ -4,7 +4,7 @@ import {
   type ScrollViewProps, type StyleProp, type TextStyle, type ViewStyle,
 } from 'react-native';
 
-import { usePalette } from '@/theme';
+import { Fonts, usePalette } from '@/theme';
 
 import { Icon } from './Icon';
 
@@ -40,7 +40,7 @@ export function Section({ header, footer, children, style, plain }: {
           ? <Text style={[styles.sectionHeader, { color: palette.secondaryText }]}>{header.toUpperCase()}</Text>
           : <View style={styles.sectionHeaderView}>{header}</View>
       )}
-      <View style={[!plain && { backgroundColor: palette.card, borderRadius: 12, overflow: 'hidden' }, style]}>{children}</View>
+      <View style={[!plain && { backgroundColor: palette.card, borderRadius: 18, overflow: 'hidden' }, style]}>{children}</View>
       {footer != null && (
         typeof footer === 'string'
           ? <Text style={[styles.sectionFooter, { color: palette.secondaryText }]}>{footer}</Text>
@@ -146,7 +146,7 @@ export function Button({ title, onPress, kind = 'prominent', color, disabled, bu
   const palette = usePalette();
   const tint = color ?? palette.tint;
   const background = kind === 'prominent' ? tint : kind === 'bordered' ? `${tint}22` : 'transparent';
-  const foreground = kind === 'prominent' ? palette.onTint : tint;
+  const foreground = kind === 'prominent' ? (tint === palette.ink ? palette.onInk : palette.onTint) : tint;
   return (
     <Pressable
       onPress={onPress}
@@ -203,7 +203,7 @@ export function SegmentedControl<T extends string | number>({ options, value, on
             accessibilityRole="tab"
             accessibilityState={{ selected }}
             style={[styles.segment, selected && { backgroundColor: palette.card, shadowOpacity: 0.12 }]}>
-            <Text style={{ color: palette.text, fontWeight: selected ? '600' : '400', fontSize: 14 }}>{option.label}</Text>
+            <Text style={{ color: palette.text, fontFamily: selected ? Fonts.semibold : Fonts.body, fontSize: 14 }}>{option.label}</Text>
           </Pressable>
         );
       })}
@@ -216,14 +216,14 @@ export function StatTile({ title, value, style }: { title: string; value: string
   return (
     <View style={[styles.statTile, { backgroundColor: palette.card }, style]} accessible accessibilityLabel={`${title}: ${value}`}>
       <Text style={[styles.statValue, { color: palette.text }]} numberOfLines={1} adjustsFontSizeToFit>{value}</Text>
-      <Text style={{ color: palette.secondaryText, fontSize: 12 }}>{title}</Text>
+      <Text style={{ color: palette.secondaryText, fontFamily: Fonts.mono, fontSize: 10, letterSpacing: 0.6 }}>{title.toUpperCase()}</Text>
     </View>
   );
 }
 
 export function Caption({ children, style }: { children: ReactNode; style?: StyleProp<TextStyle> }) {
   const palette = usePalette();
-  return <Text style={[{ color: palette.secondaryText, fontSize: 13 }, style]}>{children}</Text>;
+  return <Text style={[{ color: palette.secondaryText, fontFamily: Fonts.body, fontSize: 13 }, style]}>{children}</Text>;
 }
 
 export function EmptyState({ icon, title, message }: { icon: string; title: string; message: string }) {
@@ -232,7 +232,7 @@ export function EmptyState({ icon, title, message }: { icon: string; title: stri
     <View style={styles.empty}>
       <Icon name={icon} size={44} color={palette.tertiaryText} />
       <Text style={[styles.emptyTitle, { color: palette.text }]}>{title}</Text>
-      <Text style={{ color: palette.secondaryText, textAlign: 'center', fontSize: 15 }}>{message}</Text>
+      <Text style={{ color: palette.secondaryText, textAlign: 'center', fontFamily: Fonts.body, fontSize: 15 }}>{message}</Text>
     </View>
   );
 }
@@ -240,22 +240,22 @@ export function EmptyState({ icon, title, message }: { icon: string; title: stri
 const styles = StyleSheet.create({
   screen: { padding: 16, paddingBottom: 48, gap: 4 },
   section: { marginBottom: 20 },
-  sectionHeader: { fontSize: 13, marginLeft: 16, marginBottom: 6 },
+  sectionHeader: { fontFamily: Fonts.mono, fontSize: 11, letterSpacing: 0.8, marginLeft: 16, marginBottom: 8 },
   sectionHeaderView: { marginHorizontal: 4, marginBottom: 6 },
-  sectionFooter: { fontSize: 13, marginHorizontal: 16, marginTop: 6 },
+  sectionFooter: { fontFamily: Fonts.body, fontSize: 13, marginHorizontal: 16, marginTop: 6 },
   sectionFooterView: { marginHorizontal: 16, marginTop: 6 },
   row: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingVertical: 12, minHeight: 48 },
   rowIcon: { marginRight: 12 },
-  rowTitle: { fontSize: 17 },
-  rowSubtitle: { fontSize: 13, marginTop: 2 },
-  button: { borderRadius: 12, paddingVertical: 14, paddingHorizontal: 16, alignItems: 'center', justifyContent: 'center' },
-  buttonSmall: { paddingVertical: 8, paddingHorizontal: 12, borderRadius: 10 },
+  rowTitle: { fontFamily: Fonts.body, fontSize: 16 },
+  rowSubtitle: { fontFamily: Fonts.body, fontSize: 13, marginTop: 2 },
+  button: { borderRadius: 999, paddingVertical: 15, paddingHorizontal: 20, alignItems: 'center', justifyContent: 'center' },
+  buttonSmall: { paddingVertical: 8, paddingHorizontal: 14 },
   buttonContent: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  buttonText: { fontSize: 17, fontWeight: '600' },
-  segmented: { flexDirection: 'row', borderRadius: 9, padding: 2 },
-  segment: { flex: 1, alignItems: 'center', paddingVertical: 7, borderRadius: 7, shadowColor: '#000', shadowOpacity: 0, shadowRadius: 2, shadowOffset: { width: 0, height: 1 } },
-  statTile: { flex: 1, alignItems: 'center', paddingVertical: 14, borderRadius: 12, gap: 4 },
-  statValue: { fontSize: 22, fontWeight: '700', fontVariant: ['tabular-nums'] },
+  buttonText: { fontFamily: Fonts.semibold, fontSize: 16 },
+  segmented: { flexDirection: 'row', borderRadius: 999, padding: 3 },
+  segment: { flex: 1, alignItems: 'center', paddingVertical: 7, borderRadius: 999, shadowColor: '#000', shadowOpacity: 0, shadowRadius: 2, shadowOffset: { width: 0, height: 1 } },
+  statTile: { flex: 1, alignItems: 'center', paddingVertical: 14, borderRadius: 18, gap: 4 },
+  statValue: { fontFamily: Fonts.display, fontSize: 24, fontVariant: ['tabular-nums'] },
   empty: { alignItems: 'center', gap: 10, paddingVertical: 60, paddingHorizontal: 24 },
-  emptyTitle: { fontSize: 20, fontWeight: '700' },
+  emptyTitle: { fontFamily: Fonts.displayBold, fontSize: 20 },
 });

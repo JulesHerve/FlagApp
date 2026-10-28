@@ -1,58 +1,33 @@
 import { router } from 'expo-router';
-import { useState } from 'react';
-import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Icon } from '@/components/Icon';
 import { PackRow } from '@/components/PackRow';
-import { DailyChallengeCard, FlagOfTheDayCard } from '@/components/TodayCards';
-import { Screen, Section, SegmentedControl, Separator } from '@/components/ui';
+import { Section, SegmentedControl, Separator } from '@/components/ui';
 import { catalog } from '@/data/catalog';
 import { matchesSearch, packGroups, type PackGroup } from '@/lib/browse';
 import { NICHE_INFO } from '@/lib/niche';
 import { useIsLevelUnlocked, usePackProgress } from '@/state/hooks';
 import { useAppStore } from '@/state/store';
 import { usePurchases, productIDForLevel } from '@/services/purchases';
-import { usePalette } from '@/theme';
+import { Fonts, usePalette } from '@/theme';
 
 /** Packs shown per group before "See all". */
 const PREVIEW_COUNT = 6;
 
-/** The Learn tab: today's challenge and flag, then every pack in the catalog. */
-export default function LearnScreen() {
+/** Every pack in the catalog, by category or by depth, filtered by `search`. */
+export function PackBrowser({ search }: { search: string }) {
   const palette = usePalette();
-  const [search, setSearch] = useState('');
   const browseMode = useAppStore((s) => s.browseMode);
   const setBrowseMode = useAppStore((s) => s.setBrowseMode);
   const progress = usePackProgress();
   const groups = packGroups(catalog, browseMode);
 
   return (
-    <Screen>
-      <View style={[styles.search, { backgroundColor: palette.fill }]}>
-        <Icon name="magnifier" size={16} color={palette.secondaryText} />
-        <TextInput
-          value={search}
-          onChangeText={setSearch}
-          placeholder="Search packs"
-          placeholderTextColor={palette.secondaryText}
-          style={[styles.searchInput, { color: palette.text }]}
-          clearButtonMode="while-editing"
-          autoCorrect={false}
-          accessibilityLabel="Search packs"
-        />
-      </View>
-
-      {!search && (
-        <Section header={<Label icon="sun" title="Today" />}>
-          <DailyChallengeCard />
-          <Separator />
-          <FlagOfTheDayCard />
-        </Section>
-      )}
-
-      <Section header="Browse by" footer={browseMode === 'nicheness' ? 'From flags everyone knows to ones almost nobody does.' : undefined} plain>
+    <>
+      <Section header="Group by" footer={browseMode === 'nicheness' ? 'From flags everyone knows to ones almost nobody does.' : undefined} plain>
         <SegmentedControl
-          options={[{ value: 'category', label: 'Category' }, { value: 'nicheness', label: 'Nicheness' }]}
+          options={[{ value: 'category', label: 'Category' }, { value: 'nicheness', label: 'Depth' }]}
           value={browseMode}
           onChange={setBrowseMode}
         />
@@ -77,17 +52,17 @@ export default function LearnScreen() {
               <>
                 <Separator />
                 <Pressable
-                  onPress={() => router.push({ pathname: '/section/[id]', params: { id: group.id, mode: browseMode } })}
+                  onPress={() => router.push({ pathname: '/atlas/section/[id]', params: { id: group.id, mode: browseMode } })}
                   accessibilityRole="button"
                   style={styles.seeAll}>
-                  <Text style={{ color: palette.tint, fontSize: 17 }}>See all {entries.length} packs</Text>
+                  <Text style={{ color: palette.tint, fontFamily: Fonts.semibold, fontSize: 16 }}>See all {entries.length} packs</Text>
                 </Pressable>
               </>
             )}
           </Section>
         );
       })}
-    </Screen>
+    </>
   );
 }
 
@@ -96,7 +71,7 @@ function Label({ icon, title, color }: { icon: string; title: string; color?: st
   return (
     <View style={styles.label}>
       <Icon name={icon} size={14} color={color ?? palette.secondaryText} />
-      <Text style={{ color: color ?? palette.secondaryText, fontSize: 13, fontWeight: '600' }}>{title.toUpperCase()}</Text>
+      <Text style={{ color: color ?? palette.secondaryText, fontFamily: Fonts.mono, fontSize: 11, letterSpacing: 0.8 }}>{title.toUpperCase()}</Text>
     </View>
   );
 }
@@ -113,7 +88,7 @@ function LevelHeader({ group, level }: { group: PackGroup; level: NonNullable<Pa
   const price = usePurchases((s) => (id ? s.products[id]?.displayPrice : undefined));
   return (
     <View style={styles.levelHeader}>
-      <Label icon={group.icon} title={group.title} color={NICHE_INFO[level].color} />
+      <Label icon={group.icon} title={group.title} />
       <View style={{ flex: 1 }} />
       {id == null ? (
         <Text style={{ color: palette.secondaryText, fontSize: 13 }}>Free</Text>
@@ -127,8 +102,6 @@ function LevelHeader({ group, level }: { group: PackGroup; level: NonNullable<Pa
 }
 
 const styles = StyleSheet.create({
-  search: { flexDirection: 'row', alignItems: 'center', gap: 8, borderRadius: 10, paddingHorizontal: 10, marginBottom: 16 },
-  searchInput: { flex: 1, fontSize: 17, paddingVertical: 9 },
   label: { flexDirection: 'row', alignItems: 'center', gap: 6, marginLeft: 12 },
   levelHeader: { flexDirection: 'row', alignItems: 'center', paddingRight: 12 },
   seeAll: { paddingHorizontal: 16, paddingVertical: 13 },

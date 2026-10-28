@@ -1,9 +1,10 @@
 import type { NicheIndexData } from '@/data/types';
 
 /**
- * How niche a pack or flag is. Every flag has a nicheness score from 0 (everyone has seen
- * it) to 100 (almost nobody has), set by tools/nicheness.json; the score's band is its
- * level. Packs are sold by level: the deeper the level, the more niche its flags.
+ * How niche a pack or flag is: its depth. Every flag has a depth from 0 (everyone has seen
+ * it) to 100 (almost nobody has), set by tools/nicheness.json; the depth's band is its level
+ * (Known, Regional, Niche, Deep cut, Singular). Packs are sold by level: the deeper the
+ * level, the more niche its flags.
  */
 export enum NicheLevel {
   Mainstream = 1,
@@ -26,40 +27,40 @@ export interface NicheLevelInfo {
   tagline: string;
   /** An icon name; see components/Icon. */
   icon: string;
-  /** A sequential scale (teal → magenta) that also darkens, so levels read by lightness. */
+  /** An accent named for a heraldic tincture: argent, or, azure, gules, purpure. */
   color: string;
 }
 
 export const NICHE_INFO: Record<NicheLevel, NicheLevelInfo> = {
   [NicheLevel.Mainstream]: {
-    title: 'Mainstream',
+    title: 'Known',
     tagline: 'Flags everyone has seen.',
     icon: 'people',
-    color: '#299E8F',
+    color: '#7E848D',
   },
   [NicheLevel.OffTheBeatenTrack]: {
-    title: 'Off the Beaten Track',
+    title: 'Regional',
     tagline: 'Territories, famous states and flags from history.',
     icon: 'hiking',
-    color: '#3380C7',
+    color: '#A87412',
   },
   [NicheLevel.Niche]: {
     title: 'Niche',
     tagline: "Provinces and regions most people couldn't name.",
     icon: 'binoculars',
-    color: '#5C5CCC',
+    color: '#3A6BC0',
   },
   [NicheLevel.VeryNiche]: {
-    title: 'Very Niche',
+    title: 'Deep cut',
     tagline: 'Deep cuts for true flag fans.',
     icon: 'magnifier',
-    color: '#8542B8',
+    color: '#D4371C',
   },
   [NicheLevel.UltraNiche]: {
-    title: 'Ultra Niche',
+    title: 'Singular',
     tagline: 'Municipalities and micro-states. Almost nobody knows these.',
     icon: 'sparkleMagnifier',
-    color: '#AD297A',
+    color: '#9558BA',
   },
 };
 
@@ -162,7 +163,7 @@ export function profileTitle(profile: NicheProfile): string {
     case null:
       return 'Flag Curious';
     case NicheLevel.Mainstream:
-      return 'Mainstreamer';
+      return 'Flag Spotter';
     case NicheLevel.OffTheBeatenTrack:
       return 'Wanderer';
     case NicheLevel.Niche:
@@ -170,7 +171,7 @@ export function profileTitle(profile: NicheProfile): string {
     case NicheLevel.VeryNiche:
       return 'Deep Diver';
     case NicheLevel.UltraNiche:
-      return 'Ultra Nicher';
+      return 'Singular';
   }
 }
 

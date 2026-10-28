@@ -82,7 +82,7 @@ export default function PaywallScreen() {
           <Text style={{ color: palette.text, fontSize: 18, fontWeight: '700', flex: 1 }}>Everything</Text>
           {ownsEverything && <Icon name="seal" size={20} color={palette.success} />}
         </View>
-        <Text style={{ color: palette.secondaryText }}>Every level, from Off the Beaten Track to Ultra Niche, plus every pack added later.</Text>
+        <Text style={{ color: palette.secondaryText }}>Every level, from Regional to Singular, plus every pack added later.</Text>
         {!ownsEverything && <PurchaseButton productID={EVERYTHING_PRODUCT_ID} prominent />}
       </View>
 

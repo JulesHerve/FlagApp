@@ -257,7 +257,7 @@ def difficulty_for(rid, props, admin0, manifest):
 # Nicheness
 
 NICHENESS_PATH = os.path.join(HERE, "nicheness.json")
-# Lowest score of each level: Mainstream, Off the Beaten Track, Niche, Very Niche, Ultra Niche.
+# Lowest score of each level: Known, Regional, Niche, Deep cut, Singular (the app's names).
 LEVEL_FLOORS = [0, 20, 40, 60, 80]
 
 
@@ -907,7 +907,7 @@ def main(argv):
             print(f"wrote {pack_id}: {os.path.getsize(pack_path) // 1024} KB")
     if not wanted:
         # Packs whose manifest was removed (e.g. a country moved to SKIP).
-        generated = {"basemap", "catalog", "flag-of-the-day", "niche", "flag-directory", "flag-colours"}
+        generated = {"basemap", "catalog", "flag-of-the-day", "niche", "flag-directory", "flag-colours", "flag-shapes"}
         for filename in os.listdir(OUT_PACKS):
             name, ext = os.path.splitext(filename)
             if ext == ".json" and name not in built and name not in generated:

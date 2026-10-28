@@ -1,5 +1,17 @@
 import { useColorScheme } from 'react-native';
 
+/**
+ * Niche Standard's colours, named for heraldic tinctures: Gules (the red accent), Sable (ink),
+ * Argent and Field (the greys pages and specimens sit on) and Blush.
+ */
+export const Tinctures = {
+  gules: '#D4371C',
+  sable: '#121316',
+  argent: '#ECEDEF',
+  field: '#E3E5E9',
+  blush: '#FBE4DE',
+} as const;
+
 export interface Palette {
   background: string;
   card: string;
@@ -13,41 +25,72 @@ export interface Palette {
   success: string;
   danger: string;
   warning: string;
+  /** Behind a flag specimen. */
+  specimen: string;
+  /** Tags, poles and selected chips: sable in light mode, argent in dark. */
+  ink: string;
+  onInk: string;
+  /** A soft accent background. */
+  blush: string;
 }
 
 const light: Palette = {
-  background: '#F2F2F7',
+  background: Tinctures.field,
   card: '#FFFFFF',
-  text: '#000000',
-  secondaryText: '#6B6B70',
-  tertiaryText: '#AEAEB2',
-  separator: '#E3E3E8',
-  fill: '#E9E9EE',
-  tint: '#296BC7',
+  text: Tinctures.sable,
+  secondaryText: '#5F626A',
+  tertiaryText: '#9EA2A9',
+  separator: '#E3E5E9',
+  fill: Tinctures.argent,
+  tint: Tinctures.gules,
   onTint: '#FFFFFF',
-  success: '#29A05C',
-  danger: '#D9453A',
-  warning: '#F59E0B',
+  success: '#2B8A57',
+  danger: '#B42318',
+  warning: '#C8901E',
+  specimen: Tinctures.argent,
+  ink: Tinctures.sable,
+  onInk: '#FFFFFF',
+  blush: Tinctures.blush,
 };
 
 const dark: Palette = {
-  background: '#000000',
-  card: '#1C1C1E',
-  text: '#FFFFFF',
-  secondaryText: '#98989F',
-  tertiaryText: '#5A5A5F',
-  separator: '#38383A',
-  fill: '#2C2C2E',
-  tint: '#66A6F2',
+  background: Tinctures.sable,
+  card: '#1E1F23',
+  text: Tinctures.argent,
+  secondaryText: '#A0A3AA',
+  tertiaryText: '#62656D',
+  separator: '#2E3035',
+  fill: '#2A2C31',
+  tint: '#E5502F',
   onTint: '#FFFFFF',
-  success: '#34C26E',
-  danger: '#FF5A4F',
-  warning: '#FBBF24',
+  success: '#3DB273',
+  danger: '#FF6B5E',
+  warning: '#E3AE45',
+  specimen: '#2A2C31',
+  ink: Tinctures.argent,
+  onInk: Tinctures.sable,
+  blush: '#3A2420',
 };
 
 export function usePalette(): Palette {
   return useColorScheme() === 'dark' ? dark : light;
 }
+
+/**
+ * Font families, loaded in the root layout: Bricolage Grotesque for display, Instrument Sans
+ * for the interface and Azeret Mono for catalogue numbers and tags. Custom fonts ignore
+ * fontWeight, so each weight is its own family.
+ */
+export const Fonts = {
+  display: 'BricolageGrotesque_800ExtraBold',
+  displayBold: 'BricolageGrotesque_700Bold',
+  body: 'InstrumentSans_400Regular',
+  medium: 'InstrumentSans_500Medium',
+  semibold: 'InstrumentSans_600SemiBold',
+  bold: 'InstrumentSans_700Bold',
+  mono: 'AzeretMono_500Medium',
+  monoBold: 'AzeretMono_700Bold',
+} as const;
 
 /** The "atlas" map style: no base-map labels to give answers away. */
 export const MapPalette = {

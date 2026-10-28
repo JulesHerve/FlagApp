@@ -58,6 +58,12 @@ const ICONS: Record<string, Names> = {
   locker: { ios: 'archivebox.fill', material: 'inventory_2' },
   location: { ios: 'location.fill', material: 'location_on' },
   question: { ios: 'questionmark', material: 'question_mark' },
+  viewfinder: { ios: 'viewfinder', material: 'center_focus_weak' },
+  flash: { ios: 'bolt.fill', material: 'flash_on' },
+  flashOff: { ios: 'bolt.slash.fill', material: 'flash_off' },
+  checkmark: { ios: 'checkmark', material: 'check' },
+  shelf: { ios: 'square.grid.2x2.fill', material: 'grid_view' },
+  back: { ios: 'chevron.left', material: 'arrow_back' },
   // Catalog section symbols (SF Symbol names from tools/catalog.json).
   'globe.europe.africa.fill': { ios: 'globe.europe.africa.fill', material: 'public' },
   'globe.americas.fill': { ios: 'globe.americas.fill', material: 'public' },

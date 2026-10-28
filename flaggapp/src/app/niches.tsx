@@ -1,0 +1,39 @@
+import { router, Stack } from 'expo-router';
+import { useState } from 'react';
+import { Pressable, Text } from 'react-native';
+
+import { NichePicker } from '@/components/NichePicker';
+import { Caption, Screen } from '@/components/ui';
+import { useAppStore } from '@/state/store';
+import { Fonts, usePalette } from '@/theme';
+
+/** Change the niches picked on first launch. */
+export default function NichesScreen() {
+  const palette = usePalette();
+  const saved = useAppStore((s) => s.niches);
+  const setNiches = useAppStore((s) => s.setNiches);
+  const [selected, setSelected] = useState<string[]>(saved ?? []);
+
+  return (
+    <Screen contentStyle={{ gap: 16 }}>
+      <Stack.Screen
+        options={{
+          headerRight: () => (
+            <Pressable
+              onPress={() => {
+                setNiches(selected);
+                router.back();
+              }}
+              disabled={selected.length === 0}
+              accessibilityRole="button"
+              hitSlop={10}>
+              <Text style={{ fontFamily: Fonts.semibold, fontSize: 17, color: selected.length === 0 ? palette.tertiaryText : palette.tint }}>Done</Text>
+            </Pressable>
+          ),
+        }}
+      />
+      <Caption>Today’s “From your niches” row picks flags from these.</Caption>
+      <NichePicker selected={selected} onChange={setSelected} />
+    </Screen>
+  );
+}

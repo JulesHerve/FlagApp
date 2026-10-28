@@ -1,11 +1,11 @@
 import { fold } from './answerMatcher';
 import { decodeSignature, similarity, type ColourSignature } from './flagColours';
-import { levelForScore, NICHE_LEVELS, NicheLevel } from './niche';
+import { levelFloor, levelForScore, NICHE_LEVELS, NicheLevel } from './niche';
 
 /**
- * The Flag Locker: flags you've photographed in the real world, collected like trading
- * cards. A flag's nicheness level is its rarity, and its nicheness rank is its number in
- * the Flagdex.
+ * The Shelf: flags you've spotted and photographed in the real world, collected like trading
+ * cards. A flag's depth level (Known … Singular) is how rare a find it is, and its nicheness
+ * rank is its catalogue number.
  */
 
 /** One collectable flag (from flag-directory.json, written by tools/build_packs.py). */
@@ -44,18 +44,10 @@ export interface Catch {
   place: string | null;
 }
 
-export const RARITY: Record<NicheLevel, string> = {
-  [NicheLevel.Mainstream]: 'Common',
-  [NicheLevel.OffTheBeatenTrack]: 'Uncommon',
-  [NicheLevel.Niche]: 'Rare',
-  [NicheLevel.VeryNiche]: 'Epic',
-  [NicheLevel.UltraNiche]: 'Legendary',
-};
+export const levelOf = (flag: Pick<DirectoryFlag, 's'>) => levelForScore(flag.s);
 
-export const rarityOf = (flag: Pick<DirectoryFlag, 's'>) => levelForScore(flag.s);
-
-/** "#0042" */
-export const dexNumber = (flag: Pick<DirectoryFlag, 'k'>) => (flag.k > 0 ? `#${String(flag.k).padStart(4, '0')}` : '#----');
+/** A flag's catalogue number, its nicheness rank: "No. 0042". */
+export const dexNumber = (flag: Pick<DirectoryFlag, 'k'>) => (flag.k > 0 ? `No. ${String(flag.k).padStart(4, '0')}` : 'No. ----');
 
 export interface Match {
   flag: DirectoryFlag;
@@ -106,8 +98,8 @@ export interface LockerSummary {
   /** Images caught at least once. */
   caught: Set<string>;
   total: number;
-  /** Caught and total flags at each rarity. */
-  byRarity: Record<NicheLevel, { caught: number; total: number }>;
+  /** Caught and total flags at each level. */
+  byLevel: Record<NicheLevel, { caught: number; total: number }>;
   /** Pack ID → caught and total flags. */
   packs: Record<string, { caught: number; total: number }>;
   completedPacks: number;
@@ -115,11 +107,11 @@ export interface LockerSummary {
 
 export function lockerSummary(catches: readonly Catch[], directory: FlagDirectory): LockerSummary {
   const caught = new Set(catches.map((c) => c.asset));
-  const byRarity = Object.fromEntries(NICHE_LEVELS.map((level) => [level, { caught: 0, total: 0 }])) as LockerSummary['byRarity'];
+  const byLevel = Object.fromEntries(NICHE_LEVELS.map((level) => [level, { caught: 0, total: 0 }])) as LockerSummary['byLevel'];
   for (const flag of directory.flags) {
-    const rarity = byRarity[rarityOf(flag)];
-    rarity.total += 1;
-    if (caught.has(flag.a)) rarity.caught += 1;
+    const counts = byLevel[levelOf(flag)];
+    counts.total += 1;
+    if (caught.has(flag.a)) counts.caught += 1;
   }
   const packs: LockerSummary['packs'] = {};
   let completedPacks = 0;
@@ -128,5 +120,21 @@ export function lockerSummary(catches: readonly Catch[], directory: FlagDirector
     packs[packID] = { caught: count, total: assets.length };
     if (count > 0 && count === assets.length) completedPacks += 1;
   }
-  return { caught, total: directory.flags.length, byRarity, packs, completedPacks };
+  return { caught, total: directory.flags.length, byLevel, packs, completedPacks };
+}
+
+/** How many of your deepest spots make up your depth. */
+const DEPTH_SAMPLE = 10;
+
+/**
+ * Your shelf's depth, 0-100: the average depth of your deepest spotted flags (up to ten), so
+ * a few deep finds count for more than lots of famous ones. With the next level and how far
+ * off it is.
+ */
+export function shelfDepth(caught: ReadonlySet<string>, directory: FlagDirectory) {
+  const depths = directory.flags.filter((flag) => caught.has(flag.a)).map((flag) => flag.s).sort((a, b) => b - a).slice(0, DEPTH_SAMPLE);
+  const depth = depths.length ? Math.round(depths.reduce((sum, value) => sum + value, 0) / depths.length) : 0;
+  const level = levelForScore(depth);
+  const next = level < NicheLevel.UltraNiche ? ((level + 1) as NicheLevel) : null;
+  return { depth, level, next, toNext: next ? levelFloor(next) - depth : 0 };
 }

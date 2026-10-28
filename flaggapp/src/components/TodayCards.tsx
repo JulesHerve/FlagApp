@@ -1,18 +1,17 @@
 import { router } from 'expo-router';
 import { useMemo } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
-import { catalogEntries, dailyFlags, loadPack, packLevel } from '@/data/catalog';
-import { DailyChallenge, flagOfTheDay, recentDays, streakSummary } from '@/lib/daily';
-import { levelForScore, NICHE_INFO } from '@/lib/niche';
+import { catalogEntries, loadPack, packLevel } from '@/data/catalog';
+import { DailyChallenge, recentDays, streakSummary } from '@/lib/daily';
+import { NICHE_INFO } from '@/lib/niche';
 import { GAME_MODE_INFO } from '@/lib/quiz';
 import { dayNumber } from '@/lib/random';
 import { useIsLevelUnlocked, useNow } from '@/state/hooks';
 import { useLaunch } from '@/state/launch';
 import { useAppStore } from '@/state/store';
-import { usePalette } from '@/theme';
+import { Fonts, Tinctures, usePalette } from '@/theme';
 
-import { FlagImage } from './FlagImage';
 import { Icon } from './Icon';
 import { NicheBadge } from './NicheViews';
 import { Button } from './ui';
@@ -44,21 +43,21 @@ export function DailyChallengeCard() {
     <View style={styles.card}>
       <View style={styles.header}>
         <View style={{ flex: 1, gap: 4 }}>
-          <Text style={[styles.title, { color: palette.text }]}>Daily Challenge</Text>
+          <Text style={[styles.title, { color: palette.text }]}>Daily challenge</Text>
           <View style={styles.inline}>
             <Icon name={GAME_MODE_INFO[mode].icon} size={14} color={palette.secondaryText} />
-            <Text style={{ color: palette.secondaryText }}>10 flags · {GAME_MODE_INFO[mode].title}</Text>
+            <Text style={{ color: palette.secondaryText, fontFamily: Fonts.body }}>10 flags · {GAME_MODE_INFO[mode].title}</Text>
           </View>
           {pack && (
             <View style={styles.inline}>
               <NicheBadge level={level} compact />
-              <Text style={{ color: palette.secondaryText, fontSize: 12, flexShrink: 1 }} numberOfLines={1}>{pack.title}</Text>
+              <Text style={{ color: palette.secondaryText, fontFamily: Fonts.body, fontSize: 12, flexShrink: 1 }} numberOfLines={1}>{pack.title}</Text>
             </View>
           )}
         </View>
         <View style={{ alignItems: 'center' }} accessible accessibilityLabel={`${streak.current}-day streak`}>
-          <Icon name="flame" size={26} color={streak.current > 0 ? '#F97316' : palette.tertiaryText} />
-          <Text style={{ color: palette.text, fontWeight: '700', fontVariant: ['tabular-nums'] }}>{streak.current}</Text>
+          <Icon name="flame" size={26} color={streak.current > 0 ? Tinctures.gules : palette.tertiaryText} />
+          <Text style={{ color: palette.text, fontFamily: Fonts.monoBold, fontVariant: ['tabular-nums'] }}>{streak.current}</Text>
         </View>
       </View>
 
@@ -66,10 +65,10 @@ export function DailyChallengeCard() {
         {week.map((practised, i) => (
           <View
             key={i}
-            style={[styles.weekDot, { backgroundColor: practised ? '#F97316' : palette.fill }, i === week.length - 1 && { borderWidth: 1, borderColor: palette.secondaryText }]}
+            style={[styles.weekDot, { backgroundColor: practised ? Tinctures.gules : palette.fill }, i === week.length - 1 && { borderWidth: 1, borderColor: palette.secondaryText }]}
           />
         ))}
-        <Text style={{ color: palette.secondaryText, fontSize: 12, marginLeft: 4 }}>
+        <Text style={{ color: palette.secondaryText, fontFamily: Fonts.body, fontSize: 12, marginLeft: 4 }}>
           {streak.practisedToday ? 'Practised today' : 'Practise today to keep your streak'}
         </Text>
       </View>
@@ -77,13 +76,13 @@ export function DailyChallengeCard() {
       {done ? (
         <View style={styles.inline}>
           <Icon name="checkmarkCircle" size={18} color={palette.success} />
-          <Text style={{ color: palette.success, fontWeight: '600' }}>Done: {done.correct} / {done.total}. Come back tomorrow!</Text>
+          <Text style={{ color: palette.success, fontFamily: Fonts.semibold }}>Done: {done.correct} / {done.total}. Come back tomorrow!</Text>
         </View>
       ) : (
         <View style={{ gap: 6 }}>
-          <Button title="Play today's challenge" onPress={start} color={info.color} disabled={!pack} />
+          <Button title="Play today's challenge" onPress={start} color={palette.ink} disabled={!pack} />
           {!levelUnlocked && (
-            <Text style={{ color: palette.secondaryText, fontSize: 12 }}>Free today: a taste of the {info.title} level.</Text>
+            <Text style={{ color: palette.secondaryText, fontFamily: Fonts.body, fontSize: 12 }}>Free today: a taste of the {info.title} level.</Text>
           )}
         </View>
       )}
@@ -91,37 +90,10 @@ export function DailyChallengeCard() {
   );
 }
 
-/** The same flag every device shows today. */
-export function FlagOfTheDayCard() {
-  const palette = usePalette();
-  const now = useNow();
-  const flag = flagOfTheDay(now, dailyFlags);
-  if (!flag) return null;
-  return (
-    <Pressable
-      onPress={() => router.push({ pathname: '/region', params: { packId: flag.packID, regionId: flag.regionID } })}
-      accessibilityRole="button"
-      accessibilityLabel={`Flag of the Day: ${flag.name}`}
-      style={({ pressed }) => [styles.flagRow, { opacity: pressed ? 0.6 : 1 }]}>
-      <FlagImage flag={{ asset: flag.asset }} width={72} height={48} />
-      <View style={{ flex: 1, gap: 2 }}>
-        <Text style={{ color: palette.secondaryText, fontSize: 12, fontWeight: '600' }}>Flag of the Day</Text>
-        <Text style={{ color: palette.text, fontSize: 17, fontWeight: '600' }}>{flag.name}</Text>
-        <View style={styles.inline}>
-          {flag.niche != null && <NicheBadge level={levelForScore(flag.niche)} compact />}
-          <Text style={{ color: palette.secondaryText, fontSize: 12 }}>{flag.packTitle}</Text>
-        </View>
-      </View>
-      <Icon name="chevronRight" size={14} color={palette.tertiaryText} />
-    </Pressable>
-  );
-}
-
 const styles = StyleSheet.create({
   card: { padding: 16, gap: 12 },
   header: { flexDirection: 'row', alignItems: 'flex-start' },
-  title: { fontSize: 20, fontWeight: '700' },
+  title: { fontFamily: Fonts.displayBold, fontSize: 20 },
   inline: { flexDirection: 'row', alignItems: 'center', gap: 6, flexWrap: 'wrap' },
   weekDot: { width: 10, height: 10, borderRadius: 5 },
-  flagRow: { flexDirection: 'row', alignItems: 'center', gap: 14, padding: 16 },
 });

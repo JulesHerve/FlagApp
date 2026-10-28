@@ -68,7 +68,7 @@ export default function ShareScreen() {
             </View>
           ))}
         </View>
-        <Text style={styles.brand}>FlagApp · How niche can you go?</Text>
+        <Text style={styles.brand}>Niche Standard · How deep can you go?</Text>
       </View>
       {canShare ? (
         <Button title="Share" icon="share" busy={busy} onPress={() => void share()} style={{ marginTop: 16 }} />

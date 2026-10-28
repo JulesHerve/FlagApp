@@ -1,6 +1,6 @@
 # App Store submission guide
 
-Everything needed to put FlagApp on the App Store (Google Play works the same way with
+Everything needed to put Niche Standard on the App Store (Google Play works the same way with
 `--platform android`). The app is built in the cloud with EAS, so no Mac is needed. Items
 marked **(you)** need your Apple Developer account or a decision from you. Run the commands
 in the `flaggapp/` folder.
@@ -21,8 +21,8 @@ in the `flaggapp/` folder.
 
 ## 2. In-app purchases
 
-Packs are sold by **nicheness level**: the deeper the level, the more niche its flags and the
-higher its price. Mainstream packs (Countries of the World, UK countries, US states), the
+Packs are sold by **depth level**: the deeper the level, the more niche its flags and the
+higher its price. Known packs (Countries of the World, UK countries, US states), the
 daily challenge and the flag of the day are free.
 
 App Store Connect → your app → **Monetization → In-App Purchases → +**, five times. All are
@@ -30,17 +30,17 @@ App Store Connect → your app → **Monetization → In-App Purchases → +**, 
 
 | Product ID | Reference / display name | Suggested price | Description |
 | --- | --- | --- | --- |
-| `com.julesherve.flagapp.level2` | Off the Beaten Track | US$1.99 | Territories, famous states and flags from history. |
+| `com.julesherve.flagapp.level2` | Regional | US$1.99 | Territories, famous states and flags from history. |
 | `com.julesherve.flagapp.level3` | Niche | US$2.99 | Provinces and regions most people couldn't name. |
-| `com.julesherve.flagapp.level4` | Very Niche | US$3.99 | Deep cuts for true flag fans. |
-| `com.julesherve.flagapp.level5` | Ultra Niche | US$4.99 | Municipalities and micro-states. Almost nobody knows these. |
-| `com.julesherve.flagapp.allpacks` | Everything | US$9.99 | Every nicheness level, plus every pack added later. |
+| `com.julesherve.flagapp.level4` | Deep cut | US$3.99 | Deep cuts for true flag fans. |
+| `com.julesherve.flagapp.level5` | Singular | US$4.99 | Municipalities and micro-states. Almost nobody knows these. |
+| `com.julesherve.flagapp.allpacks` | Everything | US$9.99 | Every depth level, plus every pack added later. |
 
-Each level is a separate purchase (owning Ultra Niche doesn't unlock Niche); "Everything"
+Each level is a separate purchase (owning Singular doesn't unlock Niche); "Everything"
 costs less than buying all four. Change the prices freely; the app shows whatever App Store
 Connect returns. Which packs are in which level is set in `tools/nicheness.json`.
 
-Review screenshot for each: the paywall ladder (Account → Go deeper: unlock levels).
+Review screenshot for each: the paywall ladder (You → Account & settings → Go deeper: unlock levels).
 
 Submit the purchase together with the first app version.
 
@@ -60,11 +60,11 @@ Matches `ios.privacyManifests` in `flaggapp/app.json`. In App Store Connect → 
   - Contact Info → **Name**
   - Identifiers → **User ID**
   - Usage Data / User Content → **Gameplay Content** (progress, quiz results, favourites,
-    which flags are in the Flag Locker)
-- Not collected: **Photos** and **Location**. Flag Locker photos and the optional place name
+    which flags are on the Shelf)
+- Not collected: **Photos** and **Location**. Shelf photos and the optional place name
   are kept on the device and never uploaded, so they are not "collected" in Apple's sense.
-  The camera, photo library and location permission strings are set by the `expo-image-picker`
-  and `expo-location` plugins in `app.json`.
+  The camera, photo library and location permission strings are set by the `expo-camera`,
+  `expo-image-picker` and `expo-location` plugins in `app.json`.
 - Privacy policy URL: host `docs/privacy-policy.md` (e.g. GitHub Pages: Settings → Pages → `docs/`)
   and put the URL in App Store Connect and in `AppLinks.privacyPolicy` (`flaggapp/src/lib/links.ts`).
 
@@ -84,35 +84,36 @@ Matches `ios.privacyManifests` in `flaggapp/app.json`. In App Store Connect → 
 
 ## 5. Listing copy (draft)
 
-**Name:** FlagApp: Flags of the World (30 characters max)
+**Name:** Niche Standard: Flag Atlas (30 characters max)
 
-**Subtitle:** From famous flags to ultra niche
+**Subtitle:** Flags past the famous ones
 
 **Promotional text:** A daily challenge that gets more niche every day of the week. How deep can you go?
 
 **Description:**
 
-> How niche can you go?
+> How deep can you go?
 >
-> FlagApp ranks more than 2,000 flags from the most famous to the most obscure, and
+> Niche Standard ranks more than 2,000 flags from the most famous to the most obscure, and
 > takes you down the ladder: from the countries everyone knows, through territories,
 > states and provinces, to Slovenian municipalities and Maltese local councils that almost
-> nobody has seen. Every flag shows exactly how niche it is.
+> nobody has seen. Every flag is a catalogue specimen with its depth, proportions and
+> tinctures.
 >
-> • Five levels of nicheness, from Mainstream to Ultra Niche
+> • Pick your niches (cities, islands, lost countries …) for a daily feed of flags
+> • Five levels of depth, from Known to Singular
 > • A daily challenge that climbs the ladder through the week, up to Niche Friday
-> • Find out your own nicheness, and the most obscure flag you know
+> • Find out your own depth, and the most obscure flag you know
 > • Four game modes: name the flag, pick the flag, type the name, or find it on the map
 > • Flashcards with spaced repetition that bring back the flags you're about to forget
 > • A daily challenge, streaks and achievements
 > • Watch each map fill in as you master it, and share it
-> • A new Flag of the Day every day
-> • The Flag Locker: photograph flags you spot in the wild and collect them all, from
->   Common to Legendary
+> • A new specimen every day
+> • Spot flags in the wild with your camera and collect them on your shelf
 > • Favourites, 60-second sprints, and typo-tolerant answers
 > • Sign in to sync progress across devices (optional)
 >
-> Mainstream packs and the daily challenge are free. Unlock deeper levels one at a time,
+> Known packs and the daily challenge are free. Unlock deeper levels one at a time,
 > or everything at once: no subscription.
 
 **Keywords:** flags,flag quiz,geography,countries,vexillology,capitals,map,states,learn,trivia
@@ -128,23 +129,24 @@ Matches `ios.privacyManifests` in `flaggapp/app.json`. In App Store Connect → 
 Required: 6.9" iPhone (1320 × 2868) and, since the app supports iPad, 13" iPad (2064 × 2752).
 Suggested set:
 
-1. Learn tab with the daily challenge and flag of the day
-2. A pack map coloured by mastery (e.g. Japan)
-3. "Find on Map" mid-quiz
-4. Flashcards, card flipped
-5. "Your nicheness" on the Progress tab, or the paywall ladder
-6. A flag's detail sheet showing how niche it is
-7. The Flag Locker with a few catches, or a *Gotcha!* card
+1. Today: today's specimen and the daily challenge
+2. The Atlas filtered to *Deep cut*
+3. A flag's page (e.g. Ohio) with its depth, ratio and tinctures
+4. Spot: the camera with a *SPOTTED?* sheet
+5. The Shelf with your depth and a few flags
+6. A pack map coloured by mastery, or "Find on Map" mid-quiz
+7. *Pick your niche*
 
 Take them on a device (side button + volume up) or in a simulator, from a preview build.
 
 ## 7. Review notes
 
 > Sign-in is optional; all features can be reviewed without an account. Packs are sold in
-> five levels of "nicheness". To test the in-app purchases, open any locked pack (e.g.
-> "Japan — Prefectures", in the Off the Beaten Track level) and tap "Unlock Off the Beaten
-> Track", or use Account → Go deeper: unlock levels. Each level is a separate non-consumable
-> purchase; "Everything" unlocks all of them.
+> five levels of depth. To test the in-app purchases, open any locked pack (e.g. "Japan —
+> Prefectures", in the Regional level) and tap "Unlock Regional", or use You → Account &
+> settings → Go deeper: unlock levels. Each level is a separate non-consumable purchase;
+> "Everything" unlocks all of them. The Spot tab uses the camera to photograph flags you see;
+> any flag picture (e.g. on a screen) works. Photos stay on the device.
 
 ## 8. Build and submit
 

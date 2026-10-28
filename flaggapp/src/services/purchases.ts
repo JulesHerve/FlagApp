@@ -40,10 +40,10 @@ export interface StoreProduct {
 
 /** Shown by the test store; real prices come from App Store Connect. */
 const TEST_PRODUCTS: StoreProduct[] = [
-  { id: 'com.julesherve.flagapp.level2', title: 'Off the Beaten Track', displayPrice: '$1.99' },
+  { id: 'com.julesherve.flagapp.level2', title: 'Regional', displayPrice: '$1.99' },
   { id: 'com.julesherve.flagapp.level3', title: 'Niche', displayPrice: '$2.99' },
-  { id: 'com.julesherve.flagapp.level4', title: 'Very Niche', displayPrice: '$3.99' },
-  { id: 'com.julesherve.flagapp.level5', title: 'Ultra Niche', displayPrice: '$4.99' },
+  { id: 'com.julesherve.flagapp.level4', title: 'Deep cut', displayPrice: '$3.99' },
+  { id: 'com.julesherve.flagapp.level5', title: 'Singular', displayPrice: '$4.99' },
   { id: EVERYTHING_PRODUCT_ID, title: 'Everything', displayPrice: '$9.99' },
 ];
 

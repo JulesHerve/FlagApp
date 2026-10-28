@@ -6,10 +6,10 @@ import { Icon } from '@/components/Icon';
 import { EmptyState, ProgressBar, Screen, Section } from '@/components/ui';
 import { catalogEntry } from '@/data/catalog';
 import { directoryFlag, flagDirectory } from '@/data/locker';
-import { dexNumber, rarityOf, type Catch, type DirectoryFlag } from '@/lib/locker';
+import { dexNumber, levelOf, type Catch, type DirectoryFlag } from '@/lib/locker';
 import { NICHE_INFO } from '@/lib/niche';
 import { useAppStore } from '@/state/store';
-import { usePalette } from '@/theme';
+import { Fonts, usePalette } from '@/theme';
 
 /** One pack's page of the Flagdex: every flag in it, caught ones in colour. */
 export default function DexScreen() {
@@ -34,29 +34,29 @@ export default function DexScreen() {
 
   const open = (flag: DirectoryFlag) => {
     const item = latest.get(flag.a);
-    if (item) router.push({ pathname: '/locker/catch/[id]', params: { id: item.id } });
+    if (item) router.push({ pathname: '/shelf/catch/[id]', params: { id: item.id } });
     else router.push({ pathname: '/region', params: { packId: flag.p, regionId: flag.r } });
   };
 
   return (
     <Screen>
       <Stack.Screen options={{ title: entry.title }} />
-      <Section footer="Tap a flag you haven’t caught to learn it, so you’ll know it when you see it.">
+      <Section footer="Tap a flag you haven’t spotted to learn it, so you’ll know it when you see it.">
         <View style={styles.summary}>
-          <Text style={{ color: palette.text, fontSize: 17, fontWeight: '600' }}>{caught} of {flags.length} caught</Text>
+          <Text style={{ color: palette.text, fontSize: 17, fontFamily: Fonts.semibold }}>{caught} of {flags.length} spotted</Text>
           <ProgressBar value={flags.length ? caught / flags.length : 0} color={caught === flags.length ? palette.success : undefined} height={6} />
         </View>
       </Section>
       <View style={styles.grid}>
         {flags.map((flag) => {
           const isCaught = latest.has(flag.a);
-          const color = NICHE_INFO[rarityOf(flag)].color;
+          const color = NICHE_INFO[levelOf(flag)].color;
           return (
             <Pressable
               key={flag.a}
               onPress={() => open(flag)}
               accessibilityRole="button"
-              accessibilityLabel={`${dexNumber(flag)} ${flag.n}, ${isCaught ? 'caught' : 'not caught yet'}`}
+              accessibilityLabel={`${dexNumber(flag)} ${flag.n}, ${isCaught ? 'spotted' : 'not spotted yet'}`}
               style={({ pressed }) => [
                 styles.tile,
                 { backgroundColor: palette.card, borderColor: isCaught ? color : 'transparent', opacity: pressed ? 0.6 : 1 },
@@ -69,7 +69,7 @@ export default function DexScreen() {
                   <Icon name="question" size={22} color={palette.secondaryText} />
                 </View>
               )}
-              <Text style={{ color: isCaught ? color : palette.tertiaryText, fontSize: 11, fontWeight: '700', fontVariant: ['tabular-nums'] }}>
+              <Text style={{ color: isCaught ? palette.text : palette.tertiaryText, fontSize: 10, fontFamily: Fonts.monoBold }}>
                 {dexNumber(flag)}
               </Text>
               <Text style={{ color: isCaught ? palette.text : palette.secondaryText, fontSize: 12, textAlign: 'center' }} numberOfLines={2}>

@@ -5,21 +5,22 @@ import { StyleSheet, Text, View } from 'react-native';
 import { FlagImage } from '@/components/FlagImage';
 import { Icon } from '@/components/Icon';
 import { NicheMeter, NicheSummary } from '@/components/NicheViews';
-import { ProgressBar, Screen, Section, Separator, StatTile, ValueRow } from '@/components/ui';
+import { ProgressBar, Row, Screen, Section, Separator, StatTile, ValueRow } from '@/components/ui';
 import { catalog, catalogEntry, findRegion, nicheIndex, packSizes, parseRegionKey } from '@/data/catalog';
 import { lockerStats } from '@/data/locker';
 import { achievementProgress, ACHIEVEMENTS, computeStats, type Achievement, type AchievementStats } from '@/lib/achievements';
 import { recentDays, streakSummary } from '@/lib/daily';
 import { makeNicheProfile, NICHE_INFO, NICHE_LEVELS, nextGoal, profileTitle, reachedLevel, formatCount } from '@/lib/niche';
+import { nicheSummary } from '@/lib/niches';
 import { GAME_MODE_INFO } from '@/lib/quiz';
 import { STUDY_MODE, type QuizResult } from '@/lib/records';
 import { Mastery, masteryOf } from '@/lib/srs';
 import { useNow } from '@/state/hooks';
 import { useAppStore } from '@/state/store';
-import { usePalette } from '@/theme';
+import { Fonts, usePalette } from '@/theme';
 
-/** Nicheness, streaks, stats, achievements and recent activity. */
-export default function ProgressScreen() {
+/** You: your depth, streaks, stats, achievements and recent activity, and links to favourites and settings. */
+export default function YouScreen() {
   const palette = usePalette();
   const now = useNow();
   const reviews = useAppStore((s) => s.reviews);
@@ -27,6 +28,7 @@ export default function ProgressScreen() {
   const favourites = useAppStore((s) => s.favourites);
   const unlocks = useAppStore((s) => s.achievements);
   const catches = useAppStore((s) => s.catches);
+  const niches = useAppStore((s) => s.niches) ?? [];
 
   const dates = useMemo(() => results.map((r) => r.date), [results]);
   const streak = streakSummary(dates, now);
@@ -51,13 +53,21 @@ export default function ProgressScreen() {
 
   return (
     <Screen>
-      <Section header="Your nicheness" footer="Flags you know (familiar or mastered) at each level.">
+      <Section>
+        <Row icon="starFilled" title="Favourites" subtitle={`${Object.keys(favourites).length} starred`} chevron onPress={() => router.push('/you/favourites')} />
+        <Separator />
+        <Row icon="binoculars" title="Your niches" subtitle={nicheSummary(niches)} chevron onPress={() => router.push('/niches')} />
+        <Separator />
+        <Row icon="person" title="Account & settings" chevron onPress={() => router.push('/you/account')} />
+      </Section>
+
+      <Section header="Your depth" footer="Flags you know (familiar or mastered) at each level.">
         <View style={styles.profile} accessible>
           <View style={[styles.profileIcon, { backgroundColor: `${reached ? NICHE_INFO[reached].color : palette.secondaryText}26` }]}>
             <Icon name={reached ? NICHE_INFO[reached].icon : 'flag'} size={26} color={reached ? NICHE_INFO[reached].color : palette.secondaryText} />
           </View>
           <View style={{ flex: 1, gap: 4 }}>
-            <Text style={{ color: palette.text, fontSize: 20, fontWeight: '700' }}>{profileTitle(profile)}</Text>
+            <Text style={{ color: palette.text, fontSize: 22, fontFamily: Fonts.display }}>{profileTitle(profile)}</Text>
             {reached && <NicheMeter level={reached} />}
             {goal && <Text style={{ color: palette.secondaryText, fontSize: 13 }}>{goal}</Text>}
           </View>
@@ -71,7 +81,7 @@ export default function ProgressScreen() {
               <View style={styles.levelRow} accessible accessibilityLabel={`${NICHE_INFO[level].title}: ${known} of ${total}`}>
                 <View style={styles.inline}>
                   <Icon name={NICHE_INFO[level].icon} size={15} color={NICHE_INFO[level].color} />
-                  <Text style={{ color: NICHE_INFO[level].color, flex: 1, fontSize: 15 }}>{NICHE_INFO[level].title}</Text>
+                  <Text style={{ color: palette.text, flex: 1, fontSize: 15, fontFamily: Fonts.medium }}>{NICHE_INFO[level].title}</Text>
                   <Text style={{ color: palette.secondaryText, fontVariant: ['tabular-nums'] }}>{formatCount(known)} / {formatCount(total)}</Text>
                 </View>
                 <ProgressBar value={total > 0 ? known / total : 0} color={NICHE_INFO[level].color} />

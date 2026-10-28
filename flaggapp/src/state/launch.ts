@@ -17,5 +17,12 @@ export interface StudyLaunch {
   regions: Region[];
 }
 
-/** Hands a quiz or study session to its screen (too big to pass as route parameters). */
-export const useLaunch = create<{ quiz: QuizLaunch | null; study: StudyLaunch | null }>(() => ({ quiz: null, study: null }));
+/**
+ * Hands a quiz, study session or photo to its screen (too big to pass as route parameters:
+ * a photo on the web is a data URI).
+ */
+export const useLaunch = create<{ quiz: QuizLaunch | null; study: StudyLaunch | null; photo: string | null }>(() => ({
+  quiz: null,
+  study: null,
+  photo: null,
+}));

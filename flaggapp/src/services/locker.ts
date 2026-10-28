@@ -14,8 +14,8 @@ import { checkAchievements } from './activity';
 import { pushCatch } from './sync';
 
 /**
- * Photos for the Flag Locker: taking or choosing one, reading its colours to suggest which
- * flag it shows, and keeping it in the app's documents. Photos never leave the device.
+ * Photos for the Shelf: taking or choosing one, reading its colours to suggest which flag it
+ * shows, and keeping it in the app's documents. Photos never leave the device.
  */
 const PHOTO_FOLDER = 'locker';
 const PHOTO_WIDTH = 1200;
@@ -29,12 +29,29 @@ export async function pickPhoto(source: PhotoSource): Promise<string | null> {
   const options: ImagePicker.ImagePickerOptions = { mediaTypes: ['images'], allowsEditing: true, aspect: [3, 2], quality: 0.8 };
   if (source === 'camera') {
     const permission = await ImagePicker.requestCameraPermissionsAsync();
-    if (!permission.granted) throw new PermissionError('Allow camera access for FlagApp in Settings to take photos of flags.');
+    if (!permission.granted) throw new PermissionError('Allow camera access for Niche Standard in Settings to take photos of flags.');
     const result = await ImagePicker.launchCameraAsync(options);
     return result.canceled ? null : result.assets[0]?.uri ?? null;
   }
   const result = await ImagePicker.launchImageLibraryAsync(options);
   return result.canceled ? null : result.assets[0]?.uri ?? null;
+}
+
+/** A box in a photo, in pixels. */
+export interface CropRect {
+  originX: number;
+  originY: number;
+  width: number;
+  height: number;
+}
+
+/** A copy of part of a photo, e.g. the camera frame's viewfinder. */
+export async function cropPhoto(uri: string, rect: CropRect): Promise<string> {
+  const context = ImageManipulator.manipulate(uri);
+  context.crop(rect);
+  const image = await context.renderAsync();
+  const result = await image.saveAsync({ format: SaveFormat.JPEG, compress: 0.9 });
+  return result.uri;
 }
 
 /** 'data:image/jpeg;base64,…' or bare base64 → bytes. */

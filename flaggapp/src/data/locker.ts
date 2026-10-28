@@ -16,7 +16,12 @@ export function lockerStats(catches: Record<string, Catch>) {
   const summary = lockerSummary(Object.values(catches), flagDirectory);
   return {
     flagsCaught: summary.caught.size,
-    legendaryCaught: summary.byRarity[NicheLevel.UltraNiche].caught,
+    singularCaught: summary.byLevel[NicheLevel.UltraNiche].caught,
     packsCaught: summary.completedPacks,
   };
 }
+
+const flagShapes: Record<string, [number, number]> = require('../../assets/packs/flag-shapes.json');
+
+/** A bundled flag's [width, height], in its own proportions. */
+export const flagShape = (asset: string): [number, number] | undefined => flagShapes[asset];

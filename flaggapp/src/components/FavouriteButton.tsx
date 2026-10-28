@@ -21,7 +21,7 @@ export function FavouriteButton({ packID, regionID, size = 22 }: { packID: strin
       accessibilityRole="button"
       accessibilityLabel={isFavourite ? 'Remove from favourites' : 'Add to favourites'}
       accessibilityState={{ selected: isFavourite }}>
-      <Icon name={isFavourite ? 'starFilled' : 'star'} size={size} color={isFavourite ? '#F5B000' : palette.secondaryText} />
+      <Icon name={isFavourite ? 'starFilled' : 'star'} size={size} color={isFavourite ? palette.tint : palette.secondaryText} />
     </Pressable>
   );
 }

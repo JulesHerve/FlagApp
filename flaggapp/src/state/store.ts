@@ -28,10 +28,12 @@ interface StoredState {
   reminder: ReminderSettings;
   /** Per account: the favourites seen at the last sync, for the three-way merge. */
   favouritesBase: Record<string, string[]>;
-  /** The Flag Locker: flags photographed in the wild, keyed by catch ID. */
+  /** The Shelf: flags spotted and photographed in the wild, keyed by catch ID. */
   catches: Record<string, Catch>;
   /** Per account: the catch IDs seen at the last sync. */
   catchesBase: Record<string, string[]>;
+  /** The niches picked on first launch (see lib/niches); null until the player has chosen or skipped. */
+  niches: string[] | null;
 }
 
 interface Actions {
@@ -46,6 +48,7 @@ interface Actions {
   setOwnedProducts(ids: string[]): void;
   addCatch(item: Catch): void;
   deleteCatch(id: string): void;
+  setNiches(ids: string[]): void;
   /** Bulk updates from a sync. */
   merge(changes: Partial<Pick<StoredState, 'reviews' | 'favourites' | 'results' | 'achievements' | 'favouritesBase' | 'catches' | 'catchesBase'>>): void;
 }
@@ -67,6 +70,7 @@ export const useAppStore = create<AppState>()(
       favouritesBase: {},
       catches: {},
       catchesBase: {},
+      niches: null,
       hasHydrated: false,
 
       recordReview(packID, regionID, grade, now = Date.now()) {
@@ -131,6 +135,10 @@ export const useAppStore = create<AppState>()(
         });
       },
 
+      setNiches(niches) {
+        set({ niches });
+      },
+
       merge(changes) {
         set(changes);
       },
@@ -150,6 +158,7 @@ export const useAppStore = create<AppState>()(
         favouritesBase: state.favouritesBase,
         catches: state.catches,
         catchesBase: state.catchesBase,
+        niches: state.niches,
       }),
       onRehydrateStorage: () => () => useAppStore.setState({ hasHydrated: true }),
     },

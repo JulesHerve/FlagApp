@@ -60,7 +60,7 @@ export default function AccountScreen() {
       <PurchasesSection />
 
       <Section header="About">
-        <Row title="Data sources & licences" chevron onPress={() => router.push('/account/credits')} />
+        <Row title="Data sources & licences" chevron onPress={() => router.push('/you/credits')} />
         <Separator />
         <Row title="Privacy Policy" onPress={() => void WebBrowser.openBrowserAsync(AppLinks.privacyPolicy)} />
         <Separator />
@@ -101,7 +101,7 @@ function ReminderSection() {
 
   const update = async (changes: Partial<typeof reminder>) => {
     if (changes.enabled && !(await requestReminderPermission())) {
-      showMessage('Notifications are off', 'Allow notifications for FlagApp in Settings to get a daily reminder.');
+      showMessage('Notifications are off', 'Allow notifications for Niche Standard in Settings to get a daily reminder.');
       return;
     }
     setReminder(changes);

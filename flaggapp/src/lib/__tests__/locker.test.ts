@@ -4,7 +4,7 @@ import { directoryFlag, flagDirectory, flagSignatures, lockerStats } from '@/dat
 
 import { ACHIEVEMENTS, computeStats, newlyEarned } from '../achievements';
 import { COLOUR_NAMES, colourBin, decodeSignature, encodeSignature, SAMPLE_HEIGHT, SAMPLE_WIDTH, signatureFromPixels, similarity } from '../flagColours';
-import { dexNumber, lockerSummary, rankMatches, RARITY, rarityOf, searchDirectory, type Catch } from '../locker';
+import { dexNumber, levelOf, lockerSummary, rankMatches, searchDirectory, shelfDepth, type Catch } from '../locker';
 import { NicheLevel } from '../niche';
 import { seededRandom } from '../random';
 
@@ -85,11 +85,11 @@ describe('flag directory', () => {
     }
   });
 
-  test('dex numbers and rarity', () => {
+  test('catalogue numbers and levels', () => {
     const japanFlag = directoryFlag('Countries/Japan')!;
-    expect(dexNumber(japanFlag)).toBe('#0009');
-    expect(RARITY[rarityOf(japanFlag)]).toBe('Common');
-    expect(RARITY[rarityOf({ s: 99 })]).toBe('Legendary');
+    expect(dexNumber(japanFlag)).toBe('No. 0009');
+    expect(levelOf(japanFlag)).toBe(NicheLevel.Mainstream);
+    expect(levelOf({ s: 99 })).toBe(NicheLevel.UltraNiche);
   });
 
   test('search ignores case and accents', () => {
@@ -105,11 +105,11 @@ describe('locker', () => {
     return { id, asset, packID: flag.p, regionID: flag.r, caughtAt: 0, photo: null, place: null };
   };
 
-  test('summary counts different flags, by rarity and pack', () => {
+  test('summary counts different flags, by level and pack', () => {
     const catches = [catchOf('Countries/France'), catchOf('Countries/France', 'again'), catchOf('Countries/Japan')];
     const summary = lockerSummary(catches, flagDirectory);
     expect(summary.caught.size).toBe(2);
-    expect(summary.byRarity[NicheLevel.Mainstream].caught).toBe(2);
+    expect(summary.byLevel[NicheLevel.Mainstream].caught).toBe(2);
     expect(summary.packs['world-countries'].caught).toBe(2);
     expect(summary.completedPacks).toBe(0);
   });
@@ -122,12 +122,21 @@ describe('locker', () => {
   });
 
   test('catch achievements', () => {
-    const legendary = flagDirectory.flags.find((flag) => rarityOf(flag) === NicheLevel.UltraNiche)!;
-    const catches = Object.fromEntries([catchOf('Countries/France'), catchOf(legendary.a)].map((c) => [c.id, c]));
+    const singular = flagDirectory.flags.find((flag) => levelOf(flag) === NicheLevel.UltraNiche)!;
+    const catches = Object.fromEntries([catchOf('Countries/France'), catchOf(singular.a)].map((c) => [c.id, c]));
     const stats = computeStats({ reviews: [], results: [], favourites: 0, packSizes: {}, locker: lockerStats(catches) });
     const earned = newlyEarned(stats, new Set()).map((a) => a.id);
     expect(earned).toEqual(expect.arrayContaining(['catch-1', 'catch-legendary']));
     expect(earned).not.toContain('catch-25');
     expect(ACHIEVEMENTS.filter((a) => a.id.startsWith('catch-'))).toHaveLength(5);
+  });
+
+  test('shelf depth averages your deepest finds', () => {
+    expect(shelfDepth(new Set(), flagDirectory)).toEqual({ depth: 0, level: NicheLevel.Mainstream, next: NicheLevel.OffTheBeatenTrack, toNext: 20 });
+    const deepest = flagDirectory.flags.slice(-10);
+    const result = shelfDepth(new Set([...deepest.map((f) => f.a), 'Countries/France']), flagDirectory);
+    expect(result.depth).toBe(Math.round(deepest.reduce((sum, f) => sum + f.s, 0) / 10));
+    expect(result.level).toBe(NicheLevel.UltraNiche);
+    expect(result.next).toBeNull();
   });
 });
