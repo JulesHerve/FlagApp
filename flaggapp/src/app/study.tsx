@@ -1,0 +1,176 @@
+import { router, Stack } from 'expo-router';
+import { useState } from 'react';
+import { Animated, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+
+import { FavouriteButton } from '@/components/FavouriteButton';
+import { FlagImage } from '@/components/FlagImage';
+import { Icon } from '@/components/Icon';
+import { NicheBadge } from '@/components/NicheViews';
+import { Button, EmptyState, ProgressBar, StatTile } from '@/components/ui';
+import { isQuizzable, type Region } from '@/data/catalog';
+import { levelForScore } from '@/lib/niche';
+import { pickRegions } from '@/lib/quiz';
+import { STUDY_MODE } from '@/lib/records';
+import { Mastery, MASTERY_COLORS, ReviewGrade } from '@/lib/srs';
+import { recordResult, recordReview } from '@/services/activity';
+import { useLaunch } from '@/state/launch';
+import { statesForPack, useAppStore } from '@/state/store';
+import { usePalette } from '@/theme';
+
+const DECK_SIZE = 20;
+
+/** Flashcards: see the flag, think of the name, flip, then say how well you knew it. */
+export default function StudyScreen() {
+  const palette = usePalette();
+  const launch = useLaunch((s) => s.study);
+  // Due cards first, then new ones (easiest first), then upcoming reviews.
+  const [cards] = useState<Region[]>(() =>
+    launch
+      ? pickRegions(launch.regions.filter(isQuizzable), statesForPack(useAppStore.getState().reviews, launch.pack.id), DECK_SIZE)
+      : [],
+  );
+  const [index, setIndex] = useState(0);
+  const [isFlipped, setIsFlipped] = useState(false);
+  const [counts, setCounts] = useState<Record<ReviewGrade, number>>({
+    [ReviewGrade.Again]: 0, [ReviewGrade.Hard]: 0, [ReviewGrade.Good]: 0, [ReviewGrade.Easy]: 0,
+  });
+  const [isSaved, setIsSaved] = useState(false);
+  const [rotation] = useState(() => new Animated.Value(0));
+
+  if (!launch) return <EmptyState icon="cards" title="Nothing to study" message="Open flashcards from a pack." />;
+
+  const save = (reviewed: number, knew: number) => {
+    if (isSaved || reviewed === 0) return;
+    setIsSaved(true);
+    recordResult({ packID: launch.pack.id, mode: STUDY_MODE, correct: knew, total: reviewed, bestStreak: 0, isDaily: false, isSprint: false });
+  };
+
+  const flip = (toBack: boolean) => {
+    setIsFlipped(toBack);
+    Animated.spring(rotation, { toValue: toBack ? 180 : 0, useNativeDriver: true, friction: 8, tension: 60 }).start();
+  };
+
+  const grade = (region: Region, value: ReviewGrade) => {
+    recordReview(launch.pack.id, region.id, value);
+    const next = { ...counts, [value]: counts[value] + 1 };
+    setCounts(next);
+    // Turn the next card face-down without animating, so its answer isn't shown.
+    rotation.setValue(0);
+    setIsFlipped(false);
+    setIndex(index + 1);
+    if (index + 1 >= cards.length) {
+      save(index + 1, next[ReviewGrade.Good] + next[ReviewGrade.Easy] + next[ReviewGrade.Hard]);
+    }
+  };
+
+  const close = () => {
+    save(index, counts[ReviewGrade.Good] + counts[ReviewGrade.Easy] + counts[ReviewGrade.Hard]);
+    router.back();
+  };
+
+  const header = (
+    <Stack.Screen
+      options={{
+        title: launch.pack.title,
+        headerLeft: () => (
+          <Pressable onPress={close} accessibilityRole="button" accessibilityLabel="End study session" hitSlop={12}>
+            <Icon name="xmark" size={20} color="#888" />
+          </Pressable>
+        ),
+      }}
+    />
+  );
+
+  if (cards.length === 0) {
+    return (
+      <>
+        {header}
+        <EmptyState icon="cards" title="Nothing to study" message="This pack has no flags to study." />
+      </>
+    );
+  }
+
+  if (index >= cards.length) {
+    return (
+      <ScrollView contentContainerStyle={styles.summary}>
+        {header}
+        <Icon name="checkmarkCircle" size={64} color={palette.success} />
+        <Text style={[styles.summaryTitle, { color: palette.text }]}>Session complete</Text>
+        <View style={styles.tiles}>
+          <StatTile title="Knew it" value={String(counts[ReviewGrade.Good] + counts[ReviewGrade.Easy])} />
+          <StatTile title="Hard" value={String(counts[ReviewGrade.Hard])} />
+          <StatTile title="Again" value={String(counts[ReviewGrade.Again])} />
+        </View>
+        <Text style={{ color: palette.secondaryText, textAlign: 'center' }}>
+          Cards you missed will come back soon; the ones you knew are scheduled further out.
+        </Text>
+        <Button title="Done" onPress={() => router.back()} style={{ alignSelf: 'stretch' }} />
+      </ScrollView>
+    );
+  }
+
+  const region = cards[index];
+  const frontRotate = rotation.interpolate({ inputRange: [0, 180], outputRange: ['0deg', '180deg'] });
+  const backRotate = rotation.interpolate({ inputRange: [0, 180], outputRange: ['180deg', '360deg'] });
+
+  return (
+    <ScrollView contentContainerStyle={styles.page}>
+      {header}
+      <ProgressBar value={index / cards.length} color={MASTERY_COLORS[Mastery.Familiar]} />
+      <Text style={{ color: palette.secondaryText, textAlign: 'center' }}>Card {index + 1} of {cards.length}</Text>
+
+      <Pressable
+        onPress={() => flip(!isFlipped)}
+        accessibilityRole="button"
+        accessibilityHint={isFlipped ? undefined : 'Shows the answer'}
+        accessibilityLabel={isFlipped ? region.name : 'Which flag is this?'}
+        style={styles.cardArea}>
+        <Animated.View style={[styles.card, { backgroundColor: palette.card, transform: [{ perspective: 1000 }, { rotateY: frontRotate }] }]}>
+          <FlagImage flag={region.flag} width={280} height={180} cornerRadius={6} />
+          <Text style={{ color: palette.secondaryText, fontSize: 17, fontWeight: '600' }}>Which flag is this?</Text>
+        </Animated.View>
+        <Animated.View style={[styles.card, styles.back, { backgroundColor: palette.card, transform: [{ perspective: 1000 }, { rotateY: backRotate }] }]}>
+          <FlagImage flag={region.flag} width={140} height={90} />
+          <Text style={[styles.answer, { color: palette.text }]} adjustsFontSizeToFit numberOfLines={2}>{region.name}</Text>
+          {region.localName ? <Text style={{ color: palette.secondaryText, fontSize: 18 }}>{region.localName}</Text> : null}
+          {region.niche != null && <NicheBadge level={levelForScore(region.niche)} />}
+          {region.aliases?.length ? (
+            <Text style={{ color: palette.secondaryText, fontSize: 13, textAlign: 'center' }}>Also: {region.aliases.slice(0, 3).join(', ')}</Text>
+          ) : null}
+          {region.note ? <Text style={{ color: palette.secondaryText, fontSize: 13, textAlign: 'center' }}>{region.note}</Text> : null}
+          <FavouriteButton packID={launch.pack.id} regionID={region.id} />
+        </Animated.View>
+      </Pressable>
+
+      {isFlipped ? (
+        <View style={styles.grades}>
+          {([
+            ['Again', ReviewGrade.Again, palette.danger],
+            ['Hard', ReviewGrade.Hard, '#F97316'],
+            ['Good', ReviewGrade.Good, palette.success],
+            ['Easy', ReviewGrade.Easy, MASTERY_COLORS[Mastery.Familiar]],
+          ] as const).map(([title, value, color]) => (
+            <Button key={title} title={title} color={color} size="small" style={{ flex: 1 }} onPress={() => grade(region, value)} />
+          ))}
+        </View>
+      ) : (
+        <Button title="Show answer" onPress={() => flip(true)} />
+      )}
+    </ScrollView>
+  );
+}
+
+const styles = StyleSheet.create({
+  page: { padding: 16, gap: 16, flexGrow: 1 },
+  cardArea: { minHeight: 340 },
+  card: {
+    minHeight: 340, borderRadius: 20, padding: 24, alignItems: 'center', justifyContent: 'center', gap: 12,
+    backfaceVisibility: 'hidden', shadowColor: '#000', shadowOpacity: 0.08, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 3,
+  },
+  back: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 },
+  answer: { fontSize: 30, fontWeight: '800', textAlign: 'center' },
+  grades: { flexDirection: 'row', gap: 8 },
+  summary: { alignItems: 'center', gap: 20, padding: 24, flexGrow: 1, justifyContent: 'center' },
+  summaryTitle: { fontSize: 30, fontWeight: '800' },
+  tiles: { flexDirection: 'row', gap: 12, alignSelf: 'stretch' },
+});

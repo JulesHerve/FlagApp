@@ -1,0 +1,115 @@
+import * as AppleAuthentication from 'expo-apple-authentication';
+import { useEffect, useState } from 'react';
+import { StyleSheet, Text, TextInput, useColorScheme, View } from 'react-native';
+
+import {
+  createAccount, isAppleSignInAvailable, isExpoGo, isGoogleSignInAvailable, resetPassword, signInWithApple,
+  signInWithEmail, signInWithGoogle, useAuth,
+} from '@/services/auth';
+import { usePalette } from '@/theme';
+
+import { showMessage } from '@/services/dialogs';
+import { Button, Caption, Section, SegmentedControl } from './ui';
+
+/** Sign in with Apple, Google or email. Optional: the whole app works without an account. */
+export function SignInSection() {
+  const palette = usePalette();
+  const scheme = useColorScheme();
+  const { isConfigured, isBusy } = useAuth();
+  const [appleAvailable, setAppleAvailable] = useState(false);
+  const [mode, setMode] = useState<'signIn' | 'create'>('signIn');
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+
+  useEffect(() => {
+    void isAppleSignInAvailable().then(setAppleAvailable);
+  }, []);
+
+  if (!isConfigured) {
+    return (
+      <Section header="Account">
+        <Text style={[styles.text, { color: palette.secondaryText }]}>
+          Sign-in isn’t set up yet. Add your Firebase keys to a .env file (see .env.example and the setup guide). Everything else works without an account.
+        </Text>
+      </Section>
+    );
+  }
+
+  const inputStyle = [styles.input, { backgroundColor: palette.fill, color: palette.text }];
+
+  return (
+    <Section
+      header="Sign in"
+      footer="Signing in keeps your progress, favourites and achievements in sync across your devices.">
+      <View style={styles.body}>
+        {appleAvailable && (
+          <AppleAuthentication.AppleAuthenticationButton
+            buttonType={AppleAuthentication.AppleAuthenticationButtonType.SIGN_IN}
+            buttonStyle={scheme === 'dark' ? AppleAuthentication.AppleAuthenticationButtonStyle.WHITE : AppleAuthentication.AppleAuthenticationButtonStyle.BLACK}
+            cornerRadius={12}
+            style={{ height: 48 }}
+            onPress={() => void signInWithApple()}
+          />
+        )}
+        {isGoogleSignInAvailable() ? (
+          <Button title="Sign in with Google" kind="bordered" busy={isBusy} onPress={() => void signInWithGoogle()} />
+        ) : isExpoGo ? (
+          <Caption>Google sign-in needs a development build (it isn’t in Expo Go).</Caption>
+        ) : null}
+
+        <SegmentedControl
+          options={[{ value: 'signIn', label: 'Sign in' }, { value: 'create', label: 'Create account' }]}
+          value={mode}
+          onChange={setMode}
+        />
+        {mode === 'create' && (
+          <TextInput value={name} onChangeText={setName} placeholder="Name (optional)" placeholderTextColor={palette.secondaryText} style={inputStyle} textContentType="name" />
+        )}
+        <TextInput
+          value={email}
+          onChangeText={setEmail}
+          placeholder="Email"
+          placeholderTextColor={palette.secondaryText}
+          style={inputStyle}
+          autoCapitalize="none"
+          autoCorrect={false}
+          keyboardType="email-address"
+          textContentType="emailAddress"
+        />
+        <TextInput
+          value={password}
+          onChangeText={setPassword}
+          placeholder="Password"
+          placeholderTextColor={palette.secondaryText}
+          style={inputStyle}
+          secureTextEntry
+          textContentType={mode === 'create' ? 'newPassword' : 'password'}
+        />
+        <Button
+          title={mode === 'create' ? 'Create account' : 'Sign in'}
+          busy={isBusy}
+          disabled={!email.trim() || password.length === 0}
+          onPress={() => void (mode === 'create' ? createAccount(name, email, password) : signInWithEmail(email, password))}
+        />
+        {mode === 'signIn' && (
+          <Button
+            title="Forgot password?"
+            kind="plain"
+            size="small"
+            disabled={!email.trim()}
+            onPress={async () => {
+              if (await resetPassword(email)) showMessage('Check your email', `We sent a password reset link to ${email.trim()}.`);
+            }}
+          />
+        )}
+      </View>
+    </Section>
+  );
+}
+
+const styles = StyleSheet.create({
+  text: { fontSize: 15, padding: 16 },
+  body: { padding: 16, gap: 12 },
+  input: { borderRadius: 10, paddingHorizontal: 12, paddingVertical: 11, fontSize: 17 },
+});

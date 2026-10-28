@@ -1,0 +1,53 @@
+import { NicheIndex, levelFromNumber, type NicheLevel } from '@/lib/niche';
+
+import { packLoaders } from './generated/packs';
+import type { Pack, Region } from './regions';
+import type { CatalogData, CatalogEntry, DailyFlag, NicheIndexData } from './types';
+
+export * from './regions';
+
+// require() rather than import so TypeScript doesn't infer types for the large JSON files.
+export const catalog: CatalogData = require('../../assets/packs/catalog.json');
+export const nicheIndex = new NicheIndex(require('../../assets/packs/niche.json') as NicheIndexData);
+/** Coarse world land drawn beneath every map for context. */
+export const basemap: { polygons: number[][][] } = require('../../assets/packs/basemap.json');
+export const dailyFlags: DailyFlag[] = require('../../assets/packs/flag-of-the-day.json');
+
+export const catalogEntries: CatalogEntry[] = catalog.sections.flatMap((section) => section.packs);
+
+export function catalogEntry(id: string): CatalogEntry | undefined {
+  return catalogEntries.find((entry) => entry.id === id);
+}
+
+/** Number of regions in each available pack. */
+export const packSizes: Record<string, number> = Object.fromEntries(
+  catalogEntries.filter((entry) => entry.available).map((entry) => [entry.id, entry.regionCount ?? 0]),
+);
+
+export const entryLevel = (entry: CatalogEntry): NicheLevel => levelFromNumber(entry.level);
+export const packLevel = (pack: Pack): NicheLevel => levelFromNumber(pack.level);
+
+/** Available packs at a nicheness level, most mainstream first. */
+export function availableEntries(level: NicheLevel): CatalogEntry[] {
+  return catalogEntries
+    .filter((entry) => entry.available && entryLevel(entry) === level)
+    .sort((a, b) => (a.niche ?? 0) - (b.niche ?? 0) || a.title.localeCompare(b.title));
+}
+
+const packs = new Map<string, Pack>();
+
+/** Loads a bundled pack (cached after the first time). */
+export function loadPack(id: string): Pack | null {
+  const cached = packs.get(id);
+  if (cached) return cached;
+  const loader = packLoaders[id];
+  if (!loader) return null;
+  const pack = loader();
+  packs.set(id, pack);
+  return pack;
+}
+
+export function findRegion(packID: string, regionID: string): Region | undefined {
+  return loadPack(packID)?.regions.find((region) => region.id === regionID);
+}
+

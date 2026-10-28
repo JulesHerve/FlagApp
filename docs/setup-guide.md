@@ -1,258 +1,240 @@
 # Setup and testing guide
 
-From a fresh Mac to a tested build, in order. Each part works on its own: you can stop
-after part 4 and have a fully working app (guest mode, test purchases), then add sign-in
-and sync later.
+FlagApp is an Expo (React Native) app in the `flaggapp/` folder, linked to the Expo project
+[flagapp/flaggapp](https://expo.dev/accounts/flagapp/projects/flaggapp). You don't need a Mac:
+it runs on your phone in **Expo Go**, and EAS builds it in the cloud for the App Store.
 
-| Part | Needs |
-| --- | --- |
-| 1–4: build, unit tests, test the app | A Mac, Xcode, a free Apple ID |
-| 5: sign-in and sync | A Google account (Firebase, free tier is enough) |
-| 6: real device, Sign in with Apple | Apple Developer Program (US$99/year) |
-| 7: content pipeline | Only if you want to change packs or flags |
-| 8: TestFlight and App Store | Apple Developer Program |
+| Part | What you get | Needs |
+| --- | --- | --- |
+| 1–3 | The app running on your phone, everything but real payments and Apple/Google sign-in | A computer with Node.js, the Expo Go app |
+| 4 | Email sign-in and sync | A Google account (Firebase, free tier is enough) |
+| 5 | Real purchases, Apple and Google sign-in | A development build (EAS) and, for iOS, the Apple Developer Program |
+| 6 | Changing packs and flags | Python 3 |
+| 7 | TestFlight and the App Store | Apple Developer Program |
 
 ---
 
 ## 1. Install the tools
 
-1. Install **Xcode 16 or later** from the Mac App Store and open it once so it installs its
-   components (including an iOS simulator).
-2. Install [Homebrew](https://brew.sh) if you don't have it, then:
+1. **Node.js 20 or later**: <https://nodejs.org> (the LTS installer), or `brew install node` on a Mac.
+2. **Expo Go** on your phone: [App Store](https://apps.apple.com/app/expo-go/id982107779) or
+   [Google Play](https://play.google.com/store/apps/details?id=host.exp.exponent). Keep it
+   up to date: Expo Go only runs the newest Expo SDK (this app uses SDK 58).
+3. **Git**, to download the code.
 
-   ```sh
-   brew install xcodegen
-   ```
-
-## 2. Get the code and open it
+## 2. Get the code and run it
 
 ```sh
-git clone https://github.com/julesherve/flagapp.git FlagApp
-cd FlagApp
+git clone https://github.com/julesherve/flagapp.git
+cd flagapp
 git checkout claude/youthful-feynman-80ds96   # until this branch is merged
-xcodegen generate                             # creates FlagApp.xcodeproj from project.yml
-open FlagApp.xcodeproj
+cd flaggapp
+npm install
+npx expo start
 ```
 
-Run `xcodegen generate` again whenever files are added or removed, or `project.yml` changes.
-The `.xcodeproj` isn't committed, so don't edit project settings in Xcode that you want to
-keep: put them in `project.yml`.
+A QR code appears in the terminal.
 
-### Signing
+- **iPhone**: open the Camera app, point it at the QR code and tap the banner.
+- **Android**: open Expo Go and tap **Scan QR code**.
 
-1. In `project.yml`, set `DEVELOPMENT_TEAM` to your team ID (Xcode → Settings → Accounts →
-   your Apple ID → the team's ID, or the Apple Developer website → Membership), then run
-   `xcodegen generate` again.
-2. **Free Apple ID only (no paid developer account)?** A free "Personal Team" can't use the
-   Sign in with Apple capability, so the build fails at signing. For now, delete these lines
-   from `project.yml` and regenerate:
+The phone and computer must be on the same Wi-Fi. If the app doesn't connect (office or
+school networks often block it), stop the server and run `npx expo start --tunnel`.
 
-   ```yaml
-       entitlements:
-         path: FlagApp/FlagApp.entitlements
-         properties:
-           com.apple.developer.applesignin:
-             - Default
-   ```
+Other useful keys in the terminal: **r** reloads the app, **w** opens it in a web browser,
+**j** opens the debugger.
 
-   Put them back once you join the Developer Program (part 6).
-3. If Xcode says the bundle ID `com.julesherve.flagapp` is taken, change `bundleIdPrefix` and
-   the three `PRODUCT_BUNDLE_IDENTIFIER`s in `project.yml` to something of your own.
+The project is already connected to your Expo account (the project ID is in `app.json`), so
+you don't need to run `eas init`. Log in once with `npx eas-cli@latest login` before using
+EAS builds (part 5).
 
-## 3. First build and unit tests
+## 3. Test the app in Expo Go
 
-1. Pick the **FlagApp** scheme and an iPhone simulator (e.g. iPhone 16) in the toolbar.
-2. **Product → Build** (⌘B). The first build downloads Firebase and GoogleSignIn through
-   Swift Package Manager, which takes a few minutes.
-3. **Expect some compile errors on this first build**: the code was written without a Mac
-   and has never been compiled. They should be small (a missing import, a type mismatch).
-   Fix them in Xcode, or paste the error list into a Claude session and ask for fixes.
-4. When it builds, run the unit tests: **Product → Test** (⌘U). There are 43 tests covering
-   answer matching, spaced repetition, question picking, the quiz flow, pack data, daily
-   challenges, streaks and achievements. All should pass.
-
-## 4. Test the app in the simulator
-
-Run with **Product → Run** (⌘R). Without Firebase the app runs in guest mode; everything
-below works without an account.
+Everything below works in Expo Go with no account.
 
 ### Learn tab and packs
 
+- [ ] The Learn tab shows *Today* (Daily Challenge, Flag of the Day), then the packs.
+- [ ] Search for "Japan": the matching packs appear.
 - [ ] Switch **Browse by** to *Nicheness*: packs are grouped Mainstream → Ultra Niche, each
-      level with its price or "Unlocked".
-
-- [ ] Scroll the Learn tab: *Today* (Daily Challenge, Flag of the Day), then the sections
-      (Current National, Subnational by continent, Historical, …).
-- [ ] Search for "Japan" in the search bar: the matching packs appear.
-- [ ] Open **Countries of the World**: the map is coloured by mastery (grey = new); tapping a
-      country shows its flag and details. Tiny countries have tap markers.
-- [ ] Open a few new packs, e.g. **Brazil — States**, **Philippines — Provinces**,
-      **Former Countries**. Check the map draws, the flags look right and the notes show.
-- [ ] *Coming soon* packs are greyed out and can't be opened.
+      level with its price, "Free" or a checkmark.
+- [ ] Open **Countries of the World**. The map is coloured by mastery (grey = new). Pinch to
+      zoom, drag to pan, or use the + / − / reset buttons. Tap a country to see its flag.
+      Tiny countries have tappable dots.
+- [ ] Open a few other packs, e.g. **United States — States**, **Former Countries**,
+      **Slovenia — Municipalities**. Locked packs can be browsed, and show *Unlock …*.
 
 ### Game modes
 
-Open a pack → *Play*. For each mode play a short round:
+Open a pack, then choose a mode under *Play*:
 
-- [ ] **Name the Flag** (choose the name)
-- [ ] **Pick the Flag** (choose the flag)
-- [ ] **Type the Name**: try "cote d'ivoire" without accents, "St Lucia", and a typo;
-      they should be accepted. "Austria" for Australia should not.
-- [ ] **Find on Map**: tap the right region.
-- [ ] Options: 10 / 20 / all questions, *Sprint* (60 seconds), *Repeat mistakes*,
-      *Favourites only*.
-- [ ] Results screen shows the score; star a flag from it.
+- [ ] **Name the Flag** and **Pick the Flag** (multiple choice).
+- [ ] **Type the Name**: "cote d'ivoire" without accents, "St Lucia" and small typos are
+      accepted; "Austria" for Australia is not. Try *Hint* and *Give up*.
+- [ ] **Find on Map**: tap the region. After a wrong tap the map zooms to the right one.
+- [ ] Options: 10 / 20 / all questions, *60-second sprint*, *Repeat mistakes*, *Favourites only*.
+- [ ] Results show the score, "Your nichest answer" and the flags to review.
 
-### Study (flashcards)
+### Flashcards, favourites, flag details
 
-- [ ] Pack page → **Study → Flashcards**. Tap the card to flip it, grade with
-      Again / Hard / Good / Easy, finish the session.
-- [ ] Back on the pack page, the map colours change for the flags you graded.
+- [ ] Pack → **Flashcards**: tap the card to flip it, grade Again / Hard / Good / Easy.
+- [ ] Star flags (on cards, in quiz feedback or on a flag's page); the **Favourites** tab
+      groups them by pack, and *Practise* quizzes just those.
+- [ ] A flag's page shows its nicheness (level, score, and rank among all 2,201 flags), your
+      progress, and where it is on the map.
 
-### Favourites
+### Daily challenge, streaks and reminders
 
-- [ ] Star flags in a few packs; the **Favourites** tab groups them by pack.
-- [ ] *Practise* on a group starts a quiz with only those flags.
+- [ ] **Play today's challenge**. Afterwards the card says "Done" and the streak shows 1.
+- [ ] The level climbs through the week: Mainstream on Monday up to Ultra Niche on Friday,
+      Niche on Saturday, Off the Beaten Track on Sunday. It's free even when the level is locked.
+- [ ] To test another day, change the phone's date (Settings → General → Date & Time) and reopen the app.
+- [ ] **Account → Reminders → Daily reminder**, allow notifications, set the time a few
+      minutes ahead (the − / + buttons move it by 15 minutes) and leave the app. The reminder
+      arrives unless you've already practised today.
 
-### Daily challenge and streaks
+### Progress, achievements and sharing
 
-- [ ] The card shows today's level and pack: Mainstream on Monday, climbing to Ultra Niche
-      on Friday, Niche on Saturday, Off the Beaten Track on Sunday. It's free even when that
-      level is locked.
-- [ ] Learn tab → **Play today's challenge**. Afterwards the card says "Done" with your score
-      and the streak flame shows 1.
-- [ ] To test the next day: quit the simulator app, change the **Mac's** date
-      (System Settings → General → Date & Time, turn off "Set automatically") to tomorrow,
-      relaunch. A new challenge appears and the streak continues after you play.
-      Skip two days to see the streak reset. Set the date back afterwards.
+- [ ] **Progress**: your nicheness title (Flag Curious → Ultra Nicher), flags known per
+      level, streaks, stats, 29 achievements and recent activity.
+- [ ] An achievement banner appears when you earn one (e.g. after your first quiz).
+- [ ] Pack → **Share mastery map**: an image of the map; *Share* opens the share sheet.
 
-### Nicheness
+### Purchases (test store)
 
-- [ ] Open any flag: its detail sheet shows its level, its score out of 100 and its rank
-      among all flags (e.g. "#2,150 of 2,201").
-- [ ] Pack page → sort the flags by *Nicheness*.
-- [ ] After a quiz, the results show "Your nichest answer".
-- [ ] **Progress** tab → *Your nicheness*: your title (Flag Curious → Ultra Nicher), flags
-      known per level, and the most niche flag you know.
+In Expo Go there is no App Store, so the app uses a **test store**. It's labelled on the
+paywall, and unlocking costs nothing.
 
-### Progress and achievements
+- [ ] Open a locked pack and tap *Play* or *Flashcards*: the paywall opens with that pack's
+      level highlighted.
+- [ ] Unlock a level: only that level's packs unlock. Unlock **Everything**: all locks go.
+- [ ] **Account → Purchases → Reset test purchases** locks everything again.
 
-- [ ] **Progress** tab: current/longest streak, the last 7 days, stats, achievements.
-- [ ] After your first quiz, *First Flag* is unlocked with today's date.
-- [ ] Pack page → **⋯ → Share mastery map**: an image of the map appears, and the share
-      sheet opens (save it to Photos to check it).
+### Accessibility
 
-### Reminders
+- [ ] Turn on larger text (Settings → Accessibility → Display & Text Size) and VoiceOver /
+      TalkBack, and check the main screens still read and fit well.
 
-- [ ] **Account → Reminders → Daily reminder** on; allow notifications when asked.
-- [ ] Set the time to 2 minutes from now *on a day you haven't practised*, then go to the
-      home screen (⇧⌘H). The notification should arrive.
-- [ ] If you've already practised today, no reminder should arrive today.
+### Automated checks
 
-### Flag of the Day widget
+In `flaggapp/`:
 
-- [ ] On the simulator home screen, long-press an empty area → **Edit → Add Widget** →
-      search "FlagApp" → add **Flag of the Day** (small and medium).
-- [ ] The flag matches the *Flag of the Day* card in the app.
-- [ ] Tap the widget: the app opens on that flag's detail sheet.
-- [ ] Lock Screen versions: lock (⌘L), long-press the Lock Screen → *Customize*.
+```sh
+npm test            # 45 unit tests: answers, spaced repetition, quizzes, daily challenge,
+                    # achievements, nicheness, map hit-testing, and every bundled pack
+npm run typecheck
+npm run lint
+```
 
-### Purchases (local StoreKit testing)
+## 4. Sign-in and sync (Firebase)
 
-The FlagApp scheme uses `FlagApp/StoreKit/FlagApp.storekit`, so purchases work in the
-simulator with no App Store Connect setup and no real money.
+Without this, the Account tab says sign-in isn't set up and everything else still works.
 
-- [ ] Packs above the Mainstream level show a lock in the list. Free ones: Countries of the
-      World, United Kingdom — Countries, United States — States.
-- [ ] Open a locked pack (e.g. Japan — Prefectures) and tap Play or Flashcards: the paywall
-      ladder appears with that pack's level highlighted.
-- [ ] Buy that level (confirm the test purchase): the sheet closes and only that level's
-      packs unlock. Other levels stay locked.
-- [ ] Buy **Everything**: every lock disappears.
-- [ ] **Debug → StoreKit → Manage Transactions…** in Xcode: select the purchase and
-      *Refund* it. The packs lock again.
-- [ ] **Account → Restore Purchases** works (after deleting and reinstalling the app).
+### 4.1 Create the Firebase project
 
-If no products show, check **Product → Scheme → Edit Scheme → Run → Options → StoreKit
-Configuration** is set to `FlagApp.storekit`.
+1. Go to <https://console.firebase.google.com> → **Add project** (Google Analytics isn't needed).
+2. In the project, **Add app → Web** (the `</>` icon). Any nickname; no hosting.
+3. Firebase shows a `firebaseConfig`. In `flaggapp/`, copy `.env.example` to `.env` and fill in:
 
-### Accessibility quick check
+   ```sh
+   EXPO_PUBLIC_FIREBASE_API_KEY=…        # apiKey
+   EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN=…    # authDomain
+   EXPO_PUBLIC_FIREBASE_PROJECT_ID=…     # projectId
+   EXPO_PUBLIC_FIREBASE_APP_ID=…         # appId
+   ```
 
-- [ ] Settings app → Accessibility → Display & Text Size → Larger Text: the screens still
-      fit.
-- [ ] Xcode → **Open Developer Tool → Accessibility Inspector** on a few screens.
+   `.env` is git-ignored. (These values are meant to be in the app; Firebase protects the data
+   with the security rules below.)
+4. **Build → Authentication → Get started → Sign-in method**: enable **Email/Password**.
+   Enable **Google** and **Apple** too if you'll use them (part 5).
+5. **Build → Firestore Database → Create database** (production mode, a location near your
+   users), then paste `firestore.rules` from this repo into the **Rules** tab and **Publish**.
+6. Restart the dev server so it picks up `.env`: `npx expo start --clear`.
 
-## 5. Sign-in and sync (Firebase)
+### 4.2 Test sign-in and sync
 
-### 5.1 Create the Firebase project
+- [ ] **Account**: create an account with email and password, sign out, sign in again, try
+      *Forgot password?* (the email arrives).
+- [ ] As a guest, star some flags and play a quiz; then sign in. Firestore → Data shows
+      `users/<id>/favorites`, `reviews`, `results` and `achievements`.
+- [ ] Sign in on a second phone (or press **w** for the web version): your favourites,
+      progress and achievements appear. Remove a favourite on one; after reopening the other
+      (or *Sync now*), it's gone there too.
+- [ ] **Delete account**: the account disappears from Firebase → Authentication, and its data
+      from Firestore. Progress on the device stays.
 
-1. Go to <https://console.firebase.google.com> → **Add project** (Google Analytics is not
-   needed).
-2. **Add app → iOS**. Bundle ID: `com.julesherve.flagapp` (or yours from step 2).
-3. Download **GoogleService-Info.plist** and put it in the `FlagApp/` folder (next to
-   `PrivacyInfo.xcprivacy`). It's git-ignored, so it won't be committed. Skip the rest of
-   Firebase's setup wizard: the SDK is already added.
+## 5. Development builds: real purchases, Apple and Google sign-in
 
-### 5.2 Turn on the sign-in methods
+Expo Go can't do these, because they need native code configured for this app. A
+**development build** is your own version of Expo Go with it included. EAS builds it in the cloud.
 
-Firebase → **Build → Authentication → Get started → Sign-in method**:
+1. Install the dev client and log in:
 
-1. **Email/Password**: enable.
-2. **Google**: enable, pick a support email, save. Then **download
-   GoogleService-Info.plist again** (it now contains the Google client IDs) and replace
-   the old one.
-3. Open the plist, copy the value of `REVERSED_CLIENT_ID` (it looks like
-   `com.googleusercontent.apps.1234-abc`) into `GOOGLE_REVERSED_CLIENT_ID` in
-   `project.yml`.
-4. **Apple** (needs the paid Developer Program):
-   - Enable it in Firebase.
-   - On <https://developer.apple.com/account> → *Certificates, IDs & Profiles* → *Keys* →
-     **+**, tick **Sign in with Apple**, configure it with your app's App ID, and download
-     the `.p8` key.
-   - Back in Firebase's Apple provider, under *OAuth code flow configuration*, enter your
-     **Team ID**, the **Key ID** and the contents of the `.p8` file. This is what lets
-     account deletion revoke the Apple token (an App Store requirement).
-5. Run `xcodegen generate`.
+   ```sh
+   npx expo install expo-dev-client
+   npx eas-cli@latest login
+   ```
 
-### 5.3 Create the database
+2. Give EAS the same keys as your `.env` (EAS doesn't read your `.env` file), once per value:
 
-1. Firebase → **Build → Firestore Database → Create database**, production mode, pick a
-   location near your users (it can't be changed later).
-2. **Rules** tab: replace the contents with `firestore.rules` from this repo → **Publish**.
+   ```sh
+   npx eas-cli@latest env:create --environment development --name EXPO_PUBLIC_FIREBASE_API_KEY --value … --visibility plaintext
+   ```
 
-### 5.4 Test sign-in and sync
+   Do the same for the other `EXPO_PUBLIC_…` values, and for the `preview` and `production`
+   environments later. Or add them on expo.dev → your project → **Environment variables**.
 
-- [ ] **Account** tab now shows the sign-in buttons (not "Sign-in isn't set up yet").
-- [ ] **Email**: create an account, sign out, sign in again, try *Forgot password*
-      (the reset email arrives).
-- [ ] **Google**: sign in with a Google account; you return to the app signed in.
-- [ ] **Apple** (simulator signed in to an Apple ID, or a real device): sign in.
-- [ ] **Sync**: as a guest, star some flags and play a quiz. Sign in: they're uploaded
-      (check Firestore → Data → `users/<uid>/favorites`, `reviews`, `results`,
-      `achievements`).
-- [ ] Run a second simulator (e.g. iPad), sign in with the same account: favourites,
-      progress and achievements appear. Star a flag on one, then relaunch the app on the
-      other: it appears.
-- [ ] Unstar on one device while the other is offline, then reconnect: it stays unstarred.
-- [ ] **Delete account** (Account tab): the account disappears from Firebase →
-      Authentication and its `users/<uid>` data is removed. Progress on the device stays.
+3. **iPhone** (needs the Apple Developer Program, US$99/year):
 
-## 6. Real device
+   ```sh
+   npx eas-cli@latest device:create                                  # register your iPhone (once)
+   npx eas-cli@latest build --profile development --platform ios
+   ```
 
-1. Join the [Apple Developer Program](https://developer.apple.com/programs/), set
-   `DEVELOPMENT_TEAM`, and restore the Sign in with Apple entitlement if you removed it.
-2. Connect your iPhone, enable **Developer Mode** on it (Settings → Privacy & Security),
-   select it in Xcode and run.
-3. Re-run the checklist in part 4, especially: map performance in big packs (Slovenia, 192
-   municipalities; North Macedonia, 80), notifications, widgets, and Sign in with Apple.
-4. **Sandbox purchases** on a device need the in-app purchase set up in App Store Connect
-   (see `docs/app-store.md`, section 2) and a sandbox tester (App Store Connect → Users and
-   Access → Sandbox). On the device: Settings → App Store → Sandbox Account.
+   EAS asks for your Apple ID and sets up certificates. When the build finishes, open the link
+   on your iPhone to install it. Turn on **Developer Mode** if asked (Settings → Privacy & Security).
 
-## 7. Content pipeline (optional)
+   **Android**: `npx eas-cli@latest build --profile development --platform android`, then
+   install the APK from the link.
 
-Only needed to add or change packs and flags. Needs Python 3 and Node.js
-(`brew install node`).
+4. Run `npx expo start` and open the app with the development build instead of Expo Go.
+   Rebuild only when native settings change (new native libraries, `app.json` plugins);
+   code changes reload instantly as before.
+
+### Sign in with Apple
+
+- [ ] In Firebase → Authentication → **Apple**: enable it. For account deletion to revoke
+      Apple's token (an App Store requirement), create a key at
+      <https://developer.apple.com/account> → *Keys* → **+** → *Sign in with Apple*, download the
+      `.p8`, and enter your **Team ID**, the **Key ID** and the key in the Apple provider's
+      *OAuth code flow configuration*.
+- [ ] In the development build: **Account → Sign in with Apple**.
+
+(It can't work in Expo Go: Apple issues the sign-in token to Expo Go's bundle ID, not yours.)
+
+### Google sign-in
+
+1. In Firebase → Authentication → **Google**: enable it.
+2. In <https://console.cloud.google.com> (same project) → **APIs & Services → Credentials**:
+   - copy the **Web client** ID (auto-created by Firebase) into `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID`;
+   - **Create credentials → OAuth client ID → iOS**, bundle ID `com.julesherve.flagapp`, and
+     copy its client ID into `EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID`;
+   - for Android: **OAuth client ID → Android**, package `com.julesherve.flagapp`, with the
+     SHA-1 from `npx eas-cli@latest credentials -p android`.
+3. Add both values to `.env` and to EAS (step 2 above), then rebuild the development build
+   (`app.config.ts` adds Google's native setup when the iOS client ID is present).
+
+### Real purchases
+
+1. Create the five in-app purchases in App Store Connect (see `docs/app-store.md`, section 2).
+2. App Store Connect → **Users and Access → Sandbox → Testers**: add a tester with a new email.
+3. On the iPhone: Settings → App Store → **Sandbox Account**: sign in with the tester.
+4. In the development build, unlock a level: the real App Store sheet appears, and nothing is
+   charged in the sandbox. Delete and reinstall the app, then **Restore Purchases** brings it back.
+
+## 6. Content pipeline (optional)
+
+Only needed to add or change packs and flags. Needs Python 3 and Node.js.
 
 ```sh
 cd tools
@@ -263,34 +245,33 @@ npm run flags                         # download + render flags
 python3 build_packs.py                # should end with "No gaps found."
 ```
 
-`npm run flags` also prints pairs of near-identical flags from different places: check each
-is genuinely the same design. Then rebuild in Xcode.
+The pipeline writes the packs to `flaggapp/assets/packs/`, the flags to
+`flaggapp/assets/flags/`, and the import tables the app uses to
+`flaggapp/src/data/generated/`. Run `npm test` in `flaggapp/` afterwards: it checks every pack.
 
-## 8. TestFlight and the App Store
+## 7. TestFlight and the App Store
 
-Follow `docs/app-store.md` step by step. In short:
+Follow `docs/app-store.md`. In short:
 
-1. Create the app and the five in-app purchases (four levels and Everything) in App Store
-   Connect.
-2. Publish the privacy policy (`docs/privacy-policy.md`, e.g. with GitHub Pages: repo
-   Settings → Pages → branch `main`, folder `/docs`). Make sure the URL opens, and that it
-   matches `AppLinks.privacyPolicy` in `FlagApp/Store/PaywallView.swift`.
-3. In Xcode: choose **Any iOS Device**, **Product → Archive**, then **Distribute App →
-   App Store Connect**.
-4. In App Store Connect → **TestFlight**, add yourself (and friends) as testers and test
-   the build on real devices, including a sandbox purchase.
-5. Fill in the listing, privacy answers and screenshots, attach the in-app purchase to the
-   version, and submit for review.
+```sh
+cd flaggapp
+npx eas-cli@latest build --platform ios --profile production
+npx eas-cli@latest submit --platform ios --latest
+```
+
+Then test the build in TestFlight, fill in the listing and privacy answers, attach the in-app
+purchases and submit for review. Publish `docs/privacy-policy.md` first (e.g. GitHub Pages),
+and make sure its address matches `AppLinks.privacyPolicy` in `flaggapp/src/lib/links.ts`.
 
 ## Troubleshooting
 
 | Problem | Fix |
 | --- | --- |
-| "No such module 'FirebaseAuth'" | **File → Packages → Reset Package Caches**, then build again. |
-| Signing error mentioning Sign in with Apple | Free account: remove the entitlement (part 2). Paid: set `DEVELOPMENT_TEAM`. |
-| Account tab says sign-in isn't set up | `GoogleService-Info.plist` isn't in `FlagApp/`, or you didn't run `xcodegen generate` after adding it. |
-| Google sign-in opens then fails to return | `GOOGLE_REVERSED_CLIENT_ID` in `project.yml` doesn't match the plist; fix and regenerate. |
-| Sync does nothing / permission errors in the console | Firestore database not created, or `firestore.rules` not published. |
-| Paywall shows no price | The scheme's StoreKit configuration isn't set (part 4, Purchases). |
-| Widget doesn't appear in the gallery | Run the app once, then restart the simulator. |
-| A flag or name looks wrong | Fix it in the pack's manifest (`tools/manifests/`) with an override, then rebuild (part 7). |
+| The QR code doesn't open the app, or it hangs on "Downloading" | Same Wi-Fi on both? Otherwise `npx expo start --tunnel`. |
+| "Project is incompatible with this version of Expo Go" | Update Expo Go from the App Store / Play Store. |
+| Account tab says sign-in isn't set up | `.env` missing or incomplete; then restart with `npx expo start --clear`. |
+| Sign-in works, sync says "permission denied" | Firestore not created, or `firestore.rules` not published. |
+| No Google or Apple button | Expected in Expo Go; use a development build (part 5). |
+| Paywall says "Test store" | Expected in Expo Go and on the web; real purchases need a development build. |
+| Reminders never arrive | Notifications are turned off for Expo Go / FlagApp in the phone's Settings. |
+| A flag or name looks wrong | Fix the pack's manifest in `tools/manifests/` and rebuild (part 6). |

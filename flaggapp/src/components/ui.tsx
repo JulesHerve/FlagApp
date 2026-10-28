@@ -1,0 +1,261 @@
+import type { ReactNode } from 'react';
+import {
+  ActivityIndicator, Pressable, ScrollView, StyleSheet, Switch, Text, View,
+  type ScrollViewProps, type StyleProp, type TextStyle, type ViewStyle,
+} from 'react-native';
+
+import { usePalette } from '@/theme';
+
+import { Icon } from './Icon';
+
+/** A scrolling page with the grouped-list background. */
+export function Screen({ children, contentStyle, ...props }: ScrollViewProps & { contentStyle?: StyleProp<ViewStyle> }) {
+  const palette = usePalette();
+  return (
+    <ScrollView
+      style={{ flex: 1, backgroundColor: palette.background }}
+      contentContainerStyle={[styles.screen, contentStyle]}
+      contentInsetAdjustmentBehavior="automatic"
+      keyboardShouldPersistTaps="handled"
+      {...props}>
+      {children}
+    </ScrollView>
+  );
+}
+
+/** A rounded group of rows with an optional header and footer, like an inset grouped list. */
+export function Section({ header, footer, children, style, plain }: {
+  header?: ReactNode;
+  footer?: ReactNode;
+  children: ReactNode;
+  style?: StyleProp<ViewStyle>;
+  /** No card background (for content that draws its own). */
+  plain?: boolean;
+}) {
+  const palette = usePalette();
+  return (
+    <View style={styles.section}>
+      {header != null && (
+        typeof header === 'string'
+          ? <Text style={[styles.sectionHeader, { color: palette.secondaryText }]}>{header.toUpperCase()}</Text>
+          : <View style={styles.sectionHeaderView}>{header}</View>
+      )}
+      <View style={[!plain && { backgroundColor: palette.card, borderRadius: 12, overflow: 'hidden' }, style]}>{children}</View>
+      {footer != null && (
+        typeof footer === 'string'
+          ? <Text style={[styles.sectionFooter, { color: palette.secondaryText }]}>{footer}</Text>
+          : <View style={styles.sectionFooterView}>{footer}</View>
+      )}
+    </View>
+  );
+}
+
+export function Separator() {
+  const palette = usePalette();
+  return <View style={{ height: StyleSheet.hairlineWidth, backgroundColor: palette.separator, marginLeft: 16 }} />;
+}
+
+/** A tappable (or static) list row: icon, title and subtitle, then a trailing accessory. */
+export function Row({ title, subtitle, icon, iconColor, trailing, onPress, chevron, destructive, disabled, accessibilityLabel, children }: {
+  title?: string;
+  subtitle?: string;
+  icon?: string;
+  iconColor?: string;
+  trailing?: ReactNode;
+  onPress?: () => void;
+  chevron?: boolean;
+  destructive?: boolean;
+  disabled?: boolean;
+  accessibilityLabel?: string;
+  children?: ReactNode;
+}) {
+  const palette = usePalette();
+  const content = (
+    <View style={styles.row}>
+      {icon && <Icon name={icon} size={20} color={iconColor ?? (destructive ? palette.danger : palette.tint)} style={styles.rowIcon} />}
+      <View style={{ flex: 1 }}>
+        {children ?? (
+          <>
+            {title != null && (
+              <Text style={[styles.rowTitle, { color: destructive ? palette.danger : onPress && !chevron && !trailing ? palette.tint : palette.text }]}>
+                {title}
+              </Text>
+            )}
+            {subtitle != null && <Text style={[styles.rowSubtitle, { color: palette.secondaryText }]}>{subtitle}</Text>}
+          </>
+        )}
+      </View>
+      {trailing}
+      {chevron && <Icon name="chevronRight" size={14} color={palette.tertiaryText} style={{ marginLeft: 8 }} />}
+    </View>
+  );
+  if (!onPress) return content;
+  return (
+    <Pressable
+      onPress={onPress}
+      disabled={disabled}
+      accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel}
+      style={({ pressed }) => [{ opacity: disabled ? 0.4 : 1, backgroundColor: pressed ? palette.fill : 'transparent' }]}>
+      {content}
+    </Pressable>
+  );
+}
+
+/** A label on the left and a value on the right. */
+export function ValueRow({ label, value }: { label: string; value: string }) {
+  const palette = usePalette();
+  return (
+    <View style={styles.row} accessible accessibilityLabel={`${label}: ${value}`}>
+      <Text style={[styles.rowTitle, { flex: 1, color: palette.text }]}>{label}</Text>
+      <Text style={[styles.rowTitle, { color: palette.secondaryText }]}>{value}</Text>
+    </View>
+  );
+}
+
+export function ToggleRow({ title, subtitle, value, onValueChange, disabled }: {
+  title: string;
+  subtitle?: string;
+  value: boolean;
+  onValueChange: (value: boolean) => void;
+  disabled?: boolean;
+}) {
+  const palette = usePalette();
+  return (
+    <View style={[styles.row, { opacity: disabled ? 0.5 : 1 }]}>
+      <View style={{ flex: 1 }}>
+        <Text style={[styles.rowTitle, { color: palette.text }]}>{title}</Text>
+        {subtitle && <Text style={[styles.rowSubtitle, { color: palette.secondaryText }]}>{subtitle}</Text>}
+      </View>
+      <Switch value={value} onValueChange={onValueChange} disabled={disabled} accessibilityLabel={title} />
+    </View>
+  );
+}
+
+export function Button({ title, onPress, kind = 'prominent', color, disabled, busy, icon, style, size = 'large' }: {
+  title: string;
+  onPress: () => void;
+  kind?: 'prominent' | 'bordered' | 'plain';
+  color?: string;
+  disabled?: boolean;
+  busy?: boolean;
+  icon?: string;
+  style?: StyleProp<ViewStyle>;
+  size?: 'large' | 'small';
+}) {
+  const palette = usePalette();
+  const tint = color ?? palette.tint;
+  const background = kind === 'prominent' ? tint : kind === 'bordered' ? `${tint}22` : 'transparent';
+  const foreground = kind === 'prominent' ? palette.onTint : tint;
+  return (
+    <Pressable
+      onPress={onPress}
+      disabled={disabled || busy}
+      accessibilityRole="button"
+      accessibilityLabel={title}
+      accessibilityState={{ disabled: disabled || busy }}
+      style={({ pressed }) => [
+        styles.button,
+        size === 'small' && styles.buttonSmall,
+        { backgroundColor: background, opacity: disabled ? 0.4 : pressed ? 0.75 : 1 },
+        style,
+      ]}>
+      {busy ? (
+        <ActivityIndicator color={foreground} />
+      ) : (
+        <View style={styles.buttonContent}>
+          {icon && <Icon name={icon} size={size === 'small' ? 15 : 18} color={foreground} />}
+          <Text style={[styles.buttonText, size === 'small' && { fontSize: 15 }, { color: foreground }]}>{title}</Text>
+        </View>
+      )}
+    </Pressable>
+  );
+}
+
+export function ProgressBar({ value, color, height = 4, style }: { value: number; color?: string; height?: number; style?: StyleProp<ViewStyle> }) {
+  const palette = usePalette();
+  const fraction = Math.max(0, Math.min(1, Number.isFinite(value) ? value : 0));
+  return (
+    <View
+      style={[{ height, borderRadius: height / 2, backgroundColor: palette.fill, overflow: 'hidden' }, style]}
+      accessibilityRole="progressbar"
+      accessibilityValue={{ min: 0, max: 100, now: Math.round(fraction * 100) }}>
+      <View style={{ width: `${fraction * 100}%`, height, backgroundColor: color ?? palette.tint }} />
+    </View>
+  );
+}
+
+export function SegmentedControl<T extends string | number>({ options, value, onChange, style }: {
+  options: { value: T; label: string }[];
+  value: T;
+  onChange: (value: T) => void;
+  style?: StyleProp<ViewStyle>;
+}) {
+  const palette = usePalette();
+  return (
+    <View style={[styles.segmented, { backgroundColor: palette.fill }, style]} accessibilityRole="tablist">
+      {options.map((option) => {
+        const selected = option.value === value;
+        return (
+          <Pressable
+            key={String(option.value)}
+            onPress={() => onChange(option.value)}
+            accessibilityRole="tab"
+            accessibilityState={{ selected }}
+            style={[styles.segment, selected && { backgroundColor: palette.card, shadowOpacity: 0.12 }]}>
+            <Text style={{ color: palette.text, fontWeight: selected ? '600' : '400', fontSize: 14 }}>{option.label}</Text>
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+}
+
+export function StatTile({ title, value, style }: { title: string; value: string; style?: StyleProp<ViewStyle> }) {
+  const palette = usePalette();
+  return (
+    <View style={[styles.statTile, { backgroundColor: palette.card }, style]} accessible accessibilityLabel={`${title}: ${value}`}>
+      <Text style={[styles.statValue, { color: palette.text }]} numberOfLines={1} adjustsFontSizeToFit>{value}</Text>
+      <Text style={{ color: palette.secondaryText, fontSize: 12 }}>{title}</Text>
+    </View>
+  );
+}
+
+export function Caption({ children, style }: { children: ReactNode; style?: StyleProp<TextStyle> }) {
+  const palette = usePalette();
+  return <Text style={[{ color: palette.secondaryText, fontSize: 13 }, style]}>{children}</Text>;
+}
+
+export function EmptyState({ icon, title, message }: { icon: string; title: string; message: string }) {
+  const palette = usePalette();
+  return (
+    <View style={styles.empty}>
+      <Icon name={icon} size={44} color={palette.tertiaryText} />
+      <Text style={[styles.emptyTitle, { color: palette.text }]}>{title}</Text>
+      <Text style={{ color: palette.secondaryText, textAlign: 'center', fontSize: 15 }}>{message}</Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { padding: 16, paddingBottom: 48, gap: 4 },
+  section: { marginBottom: 20 },
+  sectionHeader: { fontSize: 13, marginLeft: 16, marginBottom: 6 },
+  sectionHeaderView: { marginHorizontal: 4, marginBottom: 6 },
+  sectionFooter: { fontSize: 13, marginHorizontal: 16, marginTop: 6 },
+  sectionFooterView: { marginHorizontal: 16, marginTop: 6 },
+  row: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingVertical: 12, minHeight: 48 },
+  rowIcon: { marginRight: 12 },
+  rowTitle: { fontSize: 17 },
+  rowSubtitle: { fontSize: 13, marginTop: 2 },
+  button: { borderRadius: 12, paddingVertical: 14, paddingHorizontal: 16, alignItems: 'center', justifyContent: 'center' },
+  buttonSmall: { paddingVertical: 8, paddingHorizontal: 12, borderRadius: 10 },
+  buttonContent: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  buttonText: { fontSize: 17, fontWeight: '600' },
+  segmented: { flexDirection: 'row', borderRadius: 9, padding: 2 },
+  segment: { flex: 1, alignItems: 'center', paddingVertical: 7, borderRadius: 7, shadowColor: '#000', shadowOpacity: 0, shadowRadius: 2, shadowOffset: { width: 0, height: 1 } },
+  statTile: { flex: 1, alignItems: 'center', paddingVertical: 14, borderRadius: 12, gap: 4 },
+  statValue: { fontSize: 22, fontWeight: '700', fontVariant: ['tabular-nums'] },
+  empty: { alignItems: 'center', gap: 10, paddingVertical: 60, paddingHorizontal: 24 },
+  emptyTitle: { fontSize: 20, fontWeight: '700' },
+});

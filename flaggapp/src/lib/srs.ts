@@ -1,0 +1,89 @@
+/** How well the learner answered, mapped onto SM-2 quality scores. */
+export enum ReviewGrade {
+  /** Wrong answer. */
+  Again = 1,
+  /** Right, but with a hint or a near-miss spelling. */
+  Hard = 3,
+  /** Right. */
+  Good = 4,
+  /** Right, quickly and without hesitation. */
+  Easy = 5,
+}
+
+export const isCorrectGrade = (grade: ReviewGrade) => grade !== ReviewGrade.Again;
+
+export interface ReviewState {
+  ease: number;
+  intervalDays: number;
+  repetitions: number;
+  lapses: number;
+  /** Milliseconds since 1970. */
+  due: number;
+  lastReviewed: number | null;
+}
+
+export const INITIAL_EASE = 2.5;
+export const MINIMUM_EASE = 1.3;
+/** Wrong answers come back after this long, so they reappear in the next session. */
+export const RELEARN_DELAY_MS = 10 * 60 * 1000;
+const DAY_MS = 86_400_000;
+
+export function initialReviewState(now = Date.now()): ReviewState {
+  return { ease: INITIAL_EASE, intervalDays: 0, repetitions: 0, lapses: 0, due: now, lastReviewed: null };
+}
+
+/** A small SM-2 implementation (the algorithm behind classic Anki/SuperMemo). */
+export function review(state: ReviewState, grade: ReviewGrade, now = Date.now()): ReviewState {
+  const next = { ...state, lastReviewed: now };
+  if (isCorrectGrade(grade)) {
+    if (next.repetitions === 0) next.intervalDays = 1;
+    else if (next.repetitions === 1) next.intervalDays = grade === ReviewGrade.Easy ? 4 : 3;
+    else next.intervalDays = Math.round(next.intervalDays * next.ease);
+    if (grade === ReviewGrade.Hard) {
+      next.intervalDays = Math.max(1, Math.round(next.intervalDays * 0.6));
+    }
+    next.repetitions += 1;
+    next.due = now + next.intervalDays * DAY_MS;
+  } else {
+    next.repetitions = 0;
+    next.lapses += 1;
+    next.intervalDays = 0;
+    next.due = now + RELEARN_DELAY_MS;
+  }
+  const quality = grade as number;
+  const delta = 0.1 - (5 - quality) * (0.08 + (5 - quality) * 0.02);
+  next.ease = Math.max(MINIMUM_EASE, next.ease + delta);
+  return next;
+}
+
+/** A coarse bucket used to colour the map and summarise progress. */
+export enum Mastery {
+  New = 0,
+  Learning = 1,
+  Familiar = 2,
+  Mastered = 3,
+}
+
+export const MASTERY_LEVELS = [Mastery.New, Mastery.Learning, Mastery.Familiar, Mastery.Mastered];
+
+export function masteryOf(state: Pick<ReviewState, 'intervalDays' | 'lastReviewed'> | null | undefined): Mastery {
+  if (!state || state.lastReviewed == null) return Mastery.New;
+  if (state.intervalDays >= 21) return Mastery.Mastered;
+  if (state.intervalDays >= 3) return Mastery.Familiar;
+  return Mastery.Learning;
+}
+
+export const MASTERY_TITLES: Record<Mastery, string> = {
+  [Mastery.New]: 'New',
+  [Mastery.Learning]: 'Learning',
+  [Mastery.Familiar]: 'Familiar',
+  [Mastery.Mastered]: 'Mastered',
+};
+
+/** A sequential, colour-blind-safe scale (light → dark), so progress reads by lightness too. */
+export const MASTERY_COLORS: Record<Mastery, string> = {
+  [Mastery.New]: '#DBDEE3',
+  [Mastery.Learning]: '#A6CCED',
+  [Mastery.Familiar]: '#4291D6',
+  [Mastery.Mastered]: '#1A408C',
+};

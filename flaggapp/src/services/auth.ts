@@ -1,0 +1,219 @@
+import Constants, { ExecutionEnvironment } from 'expo-constants';
+import * as AppleAuthentication from 'expo-apple-authentication';
+import * as Crypto from 'expo-crypto';
+import {
+  createUserWithEmailAndPassword, deleteUser, GoogleAuthProvider, OAuthProvider, onAuthStateChanged,
+  reauthenticateWithCredential, revokeAccessToken, sendPasswordResetEmail, signInWithCredential,
+  signInWithEmailAndPassword, signOut as firebaseSignOut, updateProfile, type User,
+} from 'firebase/auth';
+import { Platform } from 'react-native';
+import { create } from 'zustand';
+
+import { firebase, isFirebaseConfigured } from './firebase';
+import { accountChanged, deleteRemoteData } from './sync';
+
+export interface Account {
+  uid: string;
+  email: string | null;
+  displayName: string | null;
+  /** e.g. "password", "apple.com", "google.com" */
+  providers: string[];
+}
+
+interface AuthState {
+  isConfigured: boolean;
+  account: Account | null;
+  isBusy: boolean;
+  errorMessage: string | null;
+}
+
+export const useAuth = create<AuthState>(() => ({
+  isConfigured: isFirebaseConfigured,
+  account: null,
+  isBusy: false,
+  errorMessage: null,
+}));
+
+export const isExpoGo = Constants.executionEnvironment === ExecutionEnvironment.StoreClient;
+
+const toAccount = (user: User): Account => ({
+  uid: user.uid,
+  email: user.email,
+  displayName: user.displayName,
+  providers: user.providerData.map((info) => info.providerId),
+});
+
+/** Starts listening for sign-in changes. Call once at launch. */
+export function startAuth(): () => void {
+  const services = firebase();
+  if (!services) return () => {};
+  return onAuthStateChanged(services.auth, (user) => {
+    useAuth.setState({ account: user ? toAccount(user) : null });
+    void accountChanged(user?.uid ?? null);
+  });
+}
+
+export const clearAuthError = () => useAuth.setState({ errorMessage: null });
+
+/** Runs a sign-in step with a busy flag and a friendly error. */
+async function run(task: () => Promise<void>): Promise<boolean> {
+  if (!firebase()) {
+    useAuth.setState({ errorMessage: "Sign-in isn't set up yet. Add your Firebase keys to .env (see .env.example)." });
+    return false;
+  }
+  useAuth.setState({ isBusy: true, errorMessage: null });
+  try {
+    await task();
+    return true;
+  } catch (error) {
+    const message = friendlyMessage(error);
+    if (message) useAuth.setState({ errorMessage: message });
+    return false;
+  } finally {
+    useAuth.setState({ isBusy: false });
+  }
+}
+
+/** null for cancellations, which need no message. */
+function friendlyMessage(error: unknown): string | null {
+  const code = (error as { code?: string })?.code ?? '';
+  switch (code) {
+    case 'ERR_REQUEST_CANCELED':
+    case 'SIGN_IN_CANCELLED':
+      return null;
+    case 'auth/invalid-email':
+      return "That email address doesn't look right.";
+    case 'auth/invalid-credential':
+    case 'auth/wrong-password':
+    case 'auth/user-not-found':
+      return 'Wrong email or password.';
+    case 'auth/email-already-in-use':
+      return 'An account with this email already exists. Sign in instead.';
+    case 'auth/weak-password':
+      return 'Choose a password of at least 6 characters.';
+    case 'auth/network-request-failed':
+      return 'No connection. Check your internet and try again.';
+    case 'auth/requires-recent-login':
+      return 'For your security, sign out and sign in again, then try once more.';
+    case 'auth/operation-not-allowed':
+      return 'This sign-in method is turned off in the Firebase console.';
+    default:
+      return error instanceof Error ? error.message : String(error);
+  }
+}
+
+export const signInWithEmail = (email: string, password: string) =>
+  run(async () => {
+    await signInWithEmailAndPassword(firebase()!.auth, email.trim(), password);
+  });
+
+export const createAccount = (name: string, email: string, password: string) =>
+  run(async () => {
+    const { user } = await createUserWithEmailAndPassword(firebase()!.auth, email.trim(), password);
+    if (name.trim()) {
+      await updateProfile(user, { displayName: name.trim() });
+      useAuth.setState({ account: toAccount(user) });
+    }
+  });
+
+export const resetPassword = (email: string) =>
+  run(async () => {
+    await sendPasswordResetEmail(firebase()!.auth, email.trim());
+  });
+
+// MARK: - Apple
+
+export async function isAppleSignInAvailable(): Promise<boolean> {
+  return Platform.OS === 'ios' && (await AppleAuthentication.isAvailableAsync());
+}
+
+/** Signs in with Apple; returns Apple's one-time authorization code (for token revocation). */
+async function appleCredential() {
+  // Apple signs a hash of the nonce; Firebase checks it against the raw value.
+  const rawNonce = Crypto.randomUUID();
+  const hashedNonce = await Crypto.digestStringAsync(Crypto.CryptoDigestAlgorithm.SHA256, rawNonce);
+  const apple = await AppleAuthentication.signInAsync({
+    requestedScopes: [AppleAuthentication.AppleAuthenticationScope.FULL_NAME, AppleAuthentication.AppleAuthenticationScope.EMAIL],
+    nonce: hashedNonce,
+  });
+  if (!apple.identityToken) throw new Error('Apple did not return an identity token.');
+  const credential = new OAuthProvider('apple.com').credential({ idToken: apple.identityToken, rawNonce });
+  return { credential, apple };
+}
+
+export const signInWithApple = () =>
+  run(async () => {
+    const { credential, apple } = await appleCredential();
+    const { user } = await signInWithCredential(firebase()!.auth, credential);
+    // Apple only shares the name the first time; keep it.
+    const name = [apple.fullName?.givenName, apple.fullName?.familyName].filter(Boolean).join(' ');
+    if (name && !user.displayName) {
+      await updateProfile(user, { displayName: name });
+      useAuth.setState({ account: toAccount(user) });
+    }
+  });
+
+// MARK: - Google
+
+/** Google Sign-In is a native module, so it needs a development build (not Expo Go). */
+function googleModule(): typeof import('@react-native-google-signin/google-signin') | null {
+  if (isExpoGo || Platform.OS === 'web') return null;
+  try {
+    // Loaded lazily: the native module only exists in development and store builds.
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    return require('@react-native-google-signin/google-signin');
+  } catch {
+    return null;
+  }
+}
+
+export const isGoogleSignInAvailable = () =>
+  googleModule() != null && Boolean(process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID);
+
+export const signInWithGoogle = () =>
+  run(async () => {
+    const module = googleModule();
+    if (!module) {
+      throw new Error(isExpoGo
+        ? 'Google sign-in needs a development build of the app; it isn’t available in Expo Go.'
+        : 'Google sign-in isn’t set up. Add the Google client IDs to .env (see .env.example).');
+    }
+    const { GoogleSignin } = module;
+    GoogleSignin.configure({
+      webClientId: process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID,
+      iosClientId: process.env.EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID,
+    });
+    if (Platform.OS === 'android') await GoogleSignin.hasPlayServices({ showPlayServicesUpdateDialog: true });
+    const response = await GoogleSignin.signIn();
+    if (response.type !== 'success') return;
+    if (!response.data.idToken) throw new Error('Google did not return an ID token. Check the web client ID.');
+    await signInWithCredential(firebase()!.auth, GoogleAuthProvider.credential(response.data.idToken));
+  });
+
+// MARK: - Signing out and deleting
+
+export const signOut = () =>
+  run(async () => {
+    await googleModule()?.GoogleSignin.signOut().catch(() => null);
+    await firebaseSignOut(firebase()!.auth);
+  });
+
+/**
+ * Deletes the account and its synced data (App Store guideline 5.1.1(v)). For Sign in with
+ * Apple it signs in again to get a fresh authorization code and revokes Apple's token.
+ * Progress on this device is kept.
+ */
+export const deleteAccount = () =>
+  run(async () => {
+    const { auth } = firebase()!;
+    const user = auth.currentUser;
+    if (!user) return;
+    if (user.providerData.some((info) => info.providerId === 'apple.com') && (await isAppleSignInAvailable())) {
+      const { credential, apple } = await appleCredential();
+      await reauthenticateWithCredential(user, credential);
+      if (apple.authorizationCode) await revokeAccessToken(auth, apple.authorizationCode);
+    }
+    await deleteRemoteData(user.uid);
+    await deleteUser(user);
+    await googleModule()?.GoogleSignin.signOut().catch(() => null);
+  });

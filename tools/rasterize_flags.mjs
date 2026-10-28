@@ -1,5 +1,5 @@
 // Downloads the flags listed in flags_needed.txt (written by build_packs.py) and
-// renders them to PNGs in FlagApp/Resources/Flags/<Folder>/<PlaceName>.png,
+// renders them to PNGs in flaggapp/assets/flags/<Folder>/<PlaceName>.png,
 // e.g. Flags/Countries/AntiguaAndBarbuda.png. PNGs no longer listed are removed.
 //
 // Sources:
@@ -14,7 +14,7 @@ import path from "node:path";
 import sharp from "sharp";
 
 const here = path.dirname(new URL(import.meta.url).pathname);
-const outDir = path.join(here, "..", "FlagApp", "Resources", "Flags");
+const outDir = path.join(here, "..", "flaggapp", "assets", "flags");
 const cacheDir = path.join(here, ".cache", "flag-files");
 const width = 480;
 

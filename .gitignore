@@ -1,16 +1,4 @@
-# Xcode (the project is generated from project.yml by XcodeGen)
-*.xcodeproj
-*.xcworkspace
-FlagApp/Info.plist
-FlagWidget/Info.plist
-xcuserdata/
-DerivedData/
-build/
-.swiftpm/
-*.xcresult
-
-# Firebase config contains your project's API keys; keep it out of git
-GoogleService-Info.plist
+# The Expo app has its own .gitignore in flaggapp/ (node_modules, .expo, .env, …).
 
 # Content pipeline
 tools/node_modules/

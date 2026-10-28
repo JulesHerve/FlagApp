@@ -1,17 +1,23 @@
 # App Store submission guide
 
-Everything needed to put FlagApp on the App Store. Items marked **(you)** need your
-Apple Developer account or a decision from you.
+Everything needed to put FlagApp on the App Store (Google Play works the same way with
+`--platform android`). The app is built in the cloud with EAS, so no Mac is needed. Items
+marked **(you)** need your Apple Developer account or a decision from you. Run the commands
+in the `flaggapp/` folder.
 
 ## 1. Accounts and setup
 
-- [ ] **(you)** Join the Apple Developer Program and set your team in Xcode (or `DEVELOPMENT_TEAM` in `project.yml`).
-- [ ] **(you)** Pick a final bundle ID if `com.julesherve.flagapp` isn't yours, and update `project.yml`
-      (app, widget `.widget` and tests `.tests`) and the product IDs (`com.julesherve.flagapp.level2`
-      … `level5` and `allpacks`) in `StoreService.swift` and `FlagApp/StoreKit/FlagApp.storekit`.
-- [ ] **(you)** Firebase: set up sign-in as described in the README, then **Firestore Database → Create database**
-      (production mode) and paste `firestore.rules` into **Rules**.
-- [ ] **(you)** App Store Connect → **My Apps → +** to create the app with the same bundle ID.
+- [ ] **(you)** Join the Apple Developer Program. EAS asks for your Apple ID on the first build
+      and creates the certificates and provisioning profiles for you.
+- [ ] **(you)** Pick a final bundle ID if `com.julesherve.flagapp` isn't yours: change
+      `ios.bundleIdentifier` and `android.package` in `flaggapp/app.json`, and the product IDs
+      (`com.julesherve.flagapp.level2` … `level5` and `allpacks`) in `src/services/purchases.ts`.
+- [ ] **(you)** Firebase: set up sign-in as described in `docs/setup-guide.md`, then
+      **Firestore Database → Create database** (production mode) and paste `firestore.rules` into **Rules**.
+- [ ] **(you)** Give EAS the same keys as your `.env`: `npx eas-cli@latest env:create` for each
+      `EXPO_PUBLIC_…` value (environment "production", and "development"/"preview" for those builds).
+- [ ] **(you)** App Store Connect → **My Apps → +** to create the app with the same bundle ID
+      (or let `eas submit` create it).
 
 ## 2. In-app purchases
 
@@ -38,13 +44,15 @@ Review screenshot for each: the paywall ladder (Account → Go deeper: unlock le
 
 Submit the purchase together with the first app version.
 
-Testing: the Run scheme uses `FlagApp/StoreKit/FlagApp.storekit`, so purchases work in the
-simulator with no App Store Connect setup. **Debug → StoreKit → Manage Transactions** lets
-you refund or delete them to test locking again.
+Testing: in Expo Go (and on the web) the app uses a **test store** that unlocks levels for
+free, clearly labelled, so the paywall can be tried without any setup. Real purchases need a
+development or preview build (`eas build --profile development`) on a device signed in to a
+**Sandbox** account (App Store Connect → Users and Access → Sandbox; on the iPhone:
+Settings → App Store → Sandbox Account).
 
 ## 3. App Privacy ("nutrition label")
 
-Matches `FlagApp/PrivacyInfo.xcprivacy`. In App Store Connect → **App Privacy**:
+Matches `ios.privacyManifests` in `flaggapp/app.json`. In App Store Connect → **App Privacy**:
 
 - **Do you or your third-party partners collect data from this app?** Yes
 - Data types (all *Linked to the user*, **not** used for tracking, purpose **App Functionality**):
@@ -53,7 +61,7 @@ Matches `FlagApp/PrivacyInfo.xcprivacy`. In App Store Connect → **App Privacy*
   - Identifiers → **User ID**
   - Usage Data / User Content → **Gameplay Content** (progress, quiz results, favourites)
 - Privacy policy URL: host `docs/privacy-policy.md` (e.g. GitHub Pages: Settings → Pages → `docs/`)
-  and put the URL in App Store Connect and in `AppLinks.privacyPolicy`.
+  and put the URL in App Store Connect and in `AppLinks.privacyPolicy` (`flaggapp/src/lib/links.ts`).
 
 ## 4. Review requirements already handled in the app
 
@@ -62,7 +70,7 @@ Matches `FlagApp/PrivacyInfo.xcprivacy`. In App Store Connect → **App Privacy*
 - In-app account deletion, which also deletes synced data and revokes the Sign in with Apple
   token (5.1.1(v)).
 - **Restore Purchases** button (Account tab and paywall) (3.1.1).
-- Privacy manifest (`PrivacyInfo.xcprivacy`); `ITSAppUsesNonExemptEncryption = NO` (export compliance).
+- Privacy manifest (`ios.privacyManifests` in `app.json`); `ios.config.usesNonExemptEncryption: false` (export compliance).
 - Terms of use link: Apple's standard EULA (`AppLinks.termsOfUse`).
 - Disputed territories are labelled neutrally with notes.
 
@@ -90,7 +98,7 @@ Matches `FlagApp/PrivacyInfo.xcprivacy`. In App Store Connect → **App Privacy*
 > • Flashcards with spaced repetition that bring back the flags you're about to forget
 > • A daily challenge, streaks and achievements
 > • Watch each map fill in as you master it, and share it
-> • Flag of the Day widget for your Home Screen and Lock Screen
+> • A new Flag of the Day every day
 > • Favourites, 60-second sprints, and typo-tolerant answers
 > • Sign in to sync progress across devices (optional)
 >
@@ -115,9 +123,9 @@ Suggested set:
 3. "Find on Map" mid-quiz
 4. Flashcards, card flipped
 5. "Your nicheness" on the Progress tab, or the paywall ladder
-6. Home Screen with the Flag of the Day widget
+6. A flag's detail sheet showing how niche it is
 
-Capture them in the simulator with **File → Save Screen** (⌘S).
+Take them on a device (side button + volume up) or in a simulator, from a preview build.
 
 ## 7. Review notes
 
@@ -127,13 +135,21 @@ Capture them in the simulator with **File → Save Screen** (⌘S).
 > Track", or use Account → Go deeper: unlock levels. Each level is a separate non-consumable
 > purchase; "Everything" unlocks all of them.
 
-## 8. Before you submit
+## 8. Build and submit
 
-- [ ] Build and run on a device; fix any compile errors (the code hasn't been built yet).
-- [ ] Run the unit tests (⌘U).
-- [ ] Bump `MARKETING_VERSION` / `CURRENT_PROJECT_VERSION` in `project.yml`.
-- [ ] **Product → Archive**, then **Distribute App → App Store Connect**.
+```sh
+cd flaggapp
+npx eas-cli@latest build --platform ios --profile production   # builds in the cloud
+npx eas-cli@latest submit --platform ios --latest              # uploads to App Store Connect
+```
+
+Then, in App Store Connect:
+
 - [ ] TestFlight on a device: sign in with each provider, sync between two devices, buy and
-      restore, delete an account, add the widget.
+      restore with a Sandbox account, delete an account, turn on the daily reminder.
 - [ ] Check flag licences: country flags are public domain; some subdivision flags on
       Wikimedia Commons have other licences (see README → Data & licences).
+- [ ] Attach the five in-app purchases to the version, fill in the listing, and submit for review.
+
+The version number is `version` in `app.json`; build numbers are counted up by EAS
+(`autoIncrement` in `eas.json`).

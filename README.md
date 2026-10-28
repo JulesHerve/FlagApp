@@ -1,16 +1,27 @@
 # FlagApp
 
-An iOS app for learning flags on a map — from countries of the world down to niche
-packs like Japanese prefectures, overseas territories and partially recognised states.
+An app for learning flags on a map, from countries of the world down to niche packs like
+Japanese prefectures, overseas territories and Slovenian municipalities. Every flag is
+ranked by how niche it is.
 
-Built with SwiftUI, MapKit and SwiftData (iOS 17+). Sign-in uses Firebase Authentication
-(Apple, Google, email).
+It's an [Expo](https://expo.dev) (React Native) app in [`flaggapp/`](flaggapp), linked to the
+Expo project [flagapp/flaggapp](https://expo.dev/accounts/flagapp/projects/flaggapp). It runs
+on iPhone and Android, in Expo Go during development, and is built for the stores with EAS.
+Sign-in and sync use Firebase (Apple, Google, email).
+
+**Quick start** (see [docs/setup-guide.md](docs/setup-guide.md) for the full walkthrough):
+
+```sh
+cd flaggapp
+npm install
+npx expo start      # then scan the QR code with your phone (Expo Go)
+```
 
 ## What's in the app
 
 <!-- packs:start -->
 **Map packs**: 94 packs and 2,224 flags to learn, built from open data by the
-pipeline in `tools/`. Flag images live in one folder per pack under `FlagApp/Resources/Flags/`.
+pipeline in `tools/`. Flag images live in one folder per pack under `flaggapp/assets/flags/`.
 
 **Current National**
 
@@ -203,10 +214,10 @@ pipeline in `tools/`. Flag images live in one folder per pack under `FlagApp/Res
   Niche (60–79) and Ultra Niche (80+). A pack's level decides which purchase unlocks it.
 - **Where it shows**:
   - the Learn tab's *Browse by Nicheness* view, with a niche meter on every pack;
-  - each flag's detail sheet (level, score and rank);
+  - each flag's detail page (level, score and rank);
   - flashcards, and a sort-by-nicheness option on pack pages;
   - "your nichest answer" after each quiz;
-  - the flag of the day card and widget.
+  - the flag of the day card.
 - **Your nicheness** (Progress tab): flags you know at each level, the most niche flag
   you know, and a title from *Flag Curious* to *Ultra Nicher*.
 - **The daily challenge climbs the ladder**: Mainstream on Monday, then one level deeper
@@ -234,8 +245,9 @@ Favourites tab groups them by pack with a *Practise* button for each.
 **Accounts**: Sign in with Apple, Google, or email/password (with password reset and
 account deletion). Signing in is optional; the whole app works as a guest.
 
-**Map style**: an "atlas" look. The Apple base map is covered so its place names
-can't give answers away, with a coarse land layer underneath for context.
+**Maps**: drawn by the app as SVG (no map service), in an "atlas" look with no place
+names to give answers away and a coarse land layer for context. Pinch to zoom, drag to pan,
+tap a region. Places too small to tap get a dot until you zoom in.
 
 **Flashcards** (*Study* on any pack): see the flag, flip the card, and grade yourself
 Again / Hard / Good / Easy. Grades feed the same spaced-repetition schedule as quizzes.
@@ -248,63 +260,46 @@ practised.
 **Achievements and sharing**: 29 badges (first quiz, streaks, packs completed, sprint
 scores, …) on the Progress tab. *Share* renders your mastery map as an image.
 
-**Flag of the Day**: a widget (small and medium home screen, and two Lock Screen sizes) plus a card on the Learn
-tab. Tapping it opens that flag in the app.
+**Flag of the Day**: a card on the Learn tab, the same flag for everyone each day. (The
+Swift version's home-screen widget isn't in the Expo app yet; see Next steps.)
 
 **Sync**: when signed in, favourites, review progress, quiz history and achievements sync
 through Firestore and merge with what's already on the device. Rules are in
 `firestore.rules`.
 
-**Payments**: StoreKit 2, sold by nicheness level. Each level above Mainstream is its own
-non-consumable purchase, priced higher the deeper it goes (`com.julesherve.flagapp.level2`
-… `level5`), and *Everything* (`com.julesherve.flagapp.allpacks`) unlocks them all. The
-paywall shows the ladder with the level you were trying to open highlighted. Mainstream
-packs (Countries of the World, UK countries, US states), the daily challenge, the flag of
-the day and favourites are free. A local `FlagApp.storekit` file makes purchases testable
-in the simulator.
+**Payments**: in-app purchases through [expo-iap](https://github.com/hyochan/expo-iap)
+(StoreKit 2 / Google Play Billing), sold by nicheness level. Each level above Mainstream is
+its own non-consumable purchase, priced higher the deeper it goes
+(`com.julesherve.flagapp.level2` … `level5`), and *Everything*
+(`com.julesherve.flagapp.allpacks`) unlocks them all. The paywall shows the ladder with the
+level you were trying to open highlighted. Mainstream packs (Countries of the World, UK
+countries, US states), the daily challenge, the flag of the day and favourites are free.
+In Expo Go and on the web, a clearly labelled test store unlocks levels for free.
 
 **App Store paperwork**: `docs/app-store.md` (setup checklist, in-app purchase, privacy
 label, review notes, listing copy, screenshots) and `docs/privacy-policy.md`.
 
-## Getting started
+## Running the app
 
-For a full walkthrough (build, testing checklist, Firebase, purchases, TestFlight) see
-[docs/setup-guide.md](docs/setup-guide.md).
+Full steps, a testing checklist and troubleshooting are in
+[docs/setup-guide.md](docs/setup-guide.md). In short:
 
-Requirements: a Mac with Xcode 16 or later, and [XcodeGen](https://github.com/yonaskolb/XcodeGen).
+| What | How |
+| --- | --- |
+| Run on your phone | `cd flaggapp && npm install && npx expo start`, scan the QR code with Expo Go |
+| Turn on sign-in and sync | Copy `flaggapp/.env.example` to `.env` with your Firebase web app's keys |
+| Real purchases, Apple/Google sign-in | A development build: `npx eas-cli@latest build --profile development` |
+| Checks | `npm test` (45 tests), `npm run typecheck`, `npm run lint` |
+| App Store | `npx eas-cli@latest build --platform ios --profile production`, then `eas submit` (see [docs/app-store.md](docs/app-store.md)) |
 
-```sh
-brew install xcodegen
-xcodegen generate        # creates FlagApp.xcodeproj from project.yml
-open FlagApp.xcodeproj
-```
+What works where:
 
-In Xcode, select the **FlagApp** target → *Signing & Capabilities* → choose your team
-(or set `DEVELOPMENT_TEAM` in `project.yml`), then run on a simulator or device.
-Swift Package Manager will fetch Firebase and GoogleSignIn on first build.
-
-Re-run `xcodegen generate` whenever you add or remove files.
-
-> **Heads-up:** this first version was written without access to a Mac, so it hasn't
-> been compiled yet. Expect a few small build errors on first open; they should be
-> quick to fix. The non-UI logic (answer matching, spaced repetition, question picking,
-> quiz flow, pack data) is covered by unit tests in `FlagAppTests/` (⌘U).
-
-## Setting up sign-in (Firebase)
-
-The app runs without this; the Account tab will say sign-in isn't set up yet.
-
-1. Create a project at <https://console.firebase.google.com> and add an **iOS app** with
-   bundle ID `com.julesherve.flagapp` (or whatever you set in `project.yml`).
-2. Download `GoogleService-Info.plist` and put it in `FlagApp/` (it's git-ignored).
-3. In Firebase → *Authentication* → *Sign-in method*, enable:
-   - **Email/Password**
-   - **Google**
-   - **Apple** (also needs the *Sign in with Apple* capability, which requires a paid
-     Apple Developer account; the entitlement is already in `project.yml`)
-4. Copy `REVERSED_CLIENT_ID` from the plist into `GOOGLE_REVERSED_CLIENT_ID` in
-   `project.yml` (Google redirects back to the app through this URL scheme).
-5. Run `xcodegen generate` again.
+| Feature | Expo Go | Development / store build |
+| --- | --- | --- |
+| Packs, maps, quizzes, flashcards, daily challenge, progress, achievements, reminders, sharing | ✓ | ✓ |
+| Email sign-in and sync | ✓ (with `.env`) | ✓ |
+| Sign in with Apple, Google sign-in | – | ✓ |
+| Real purchases | Test store | ✓ |
 
 ## Content pipeline (`tools/`)
 
@@ -326,9 +321,10 @@ python3 build_packs.py      # re-run so the gap report sees the new flags
 3. drops tiny islands and simplifies shapes with mapshaper,
 4. picks a label point guaranteed to be inside each region (used for markers),
 5. scores every flag's nicheness from `tools/nicheness.json` and ranks all flags,
-6. writes compact JSON to `FlagApp/Resources/Packs/` plus `catalog.json`, `basemap.json`
-   and `niche.json` (every flag's score and rank, for stats), and removes packs whose
-   manifest is gone,
+6. writes compact JSON to `flaggapp/assets/packs/` plus `catalog.json`, `basemap.json`
+   and `niche.json` (every flag's score and rank, for stats), removes packs whose manifest
+   is gone, and writes the import tables in `flaggapp/src/data/generated/` (Metro can only
+   bundle files the app `require()`s by name),
 7. prints a **gap report** (missing boundary, missing flag, label outside shape) and exits
    non-zero if anything needs fixing.
 
@@ -424,26 +420,34 @@ belong to different places. Corrections live in the manifests as per-region over
 ## Project layout
 
 ```
-FlagApp/
-  App/          app entry point and tab bar
-  Auth/         Firebase auth service (Apple, Google, email)
-  Learning/     game modes, quiz session, answer matching, spaced repetition
-  Models/       pack/region data and SwiftData models
-  Services/     pack loading, map geometry, flag images, sync, reminders, activity
-  Store/        StoreKit 2 purchases and paywall
-  Views/        Packs, Today, Quiz, Study, Map, Progress, Favourites, Account
-  Resources/    Packs/*.json, Flags/*.png, asset catalogue
-FlagWidget/     Flag of the Day widget extension
-Shared/         code shared by the app and the widget
-FlagAppTests/   unit tests
-docs/           App Store guide and privacy policy
-tools/          content pipeline (manifests, build_packs.py, rasterize_flags.mjs)
-project.yml     XcodeGen project definition
+flaggapp/                 the Expo app
+  app.json, app.config.ts app config (bundle ID, plugins, privacy manifest, EAS project)
+  eas.json                EAS build profiles (development, preview, production)
+  .env.example            Firebase and Google keys to copy into .env
+  assets/packs/           pack JSON, catalog, nicheness index (generated by tools/)
+  assets/flags/           2,197 bundled flag PNGs, one folder per pack (generated by tools/)
+  src/app/                screens (Expo Router): tabs (Learn, Favourites, Progress, Account),
+                          pack and section pages, quiz, flashcards, paywall, flag details, share
+  src/components/         map (SVG with pinch/pan/tap), flag images, nicheness badges, UI kit
+  src/lib/                app logic with no UI: answer matching, spaced repetition, quizzes,
+                          daily challenge, streaks, achievements, nicheness, map geometry
+  src/services/           Firebase sign-in and sync, purchases, reminders, remote flags
+  src/state/              saved progress (zustand + AsyncStorage) and shared hooks
+  src/data/               pack loading; generated/ holds the asset import tables
+docs/                     setup guide, App Store guide, privacy policy
+tools/                    content pipeline (manifests, build_packs.py, rasterize_flags.mjs)
+firestore.rules           Firestore security rules for synced data
 ```
+
+The first version of the app was written in SwiftUI; it was replaced by this Expo app and
+remains in the git history (commit `42e38f4`).
 
 ## Next steps
 
-- **Compile and test on a Mac** (see the heads-up above).
+- **Try it on your phone** with Expo Go, then make a development build for purchases and
+  Apple/Google sign-in (see the setup guide).
+- **Flag of the Day widget**: home-screen widgets need native code; with Expo this means a
+  widget target via a config plugin (e.g. `expo-apple-targets`) in a development build.
 - **Coming-soon packs**: the remaining historical packs (Soviet and Yugoslav republics,
   Japanese han, Holy Roman Empire states, …) need a flag source and, for most, historical
   boundaries. Countries listed as *Coming soon* in the subnational sections need either
