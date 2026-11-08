@@ -7,7 +7,7 @@ import { Icon } from '@/components/Icon';
 import { NicheMeter, NicheSummary } from '@/components/NicheViews';
 import { ProgressBar, Row, Screen, Section, Separator, StatTile, ValueRow } from '@/components/ui';
 import { catalog, catalogEntry, findRegion, nicheIndex, packSizes, parseRegionKey } from '@/data/catalog';
-import { lockerStats } from '@/data/locker';
+import { shelfStats } from '@/data/directory';
 import { achievementProgress, ACHIEVEMENTS, computeStats, type Achievement, type AchievementStats } from '@/lib/achievements';
 import { recentDays, streakSummary } from '@/lib/daily';
 import { makeNicheProfile, NICHE_INFO, NICHE_LEVELS, nextGoal, profileTitle, reachedLevel, formatCount } from '@/lib/niche';
@@ -19,7 +19,7 @@ import { useNow } from '@/state/hooks';
 import { useAppStore } from '@/state/store';
 import { Fonts, usePalette } from '@/theme';
 
-/** You: your depth, streaks, stats, achievements and recent activity, and links to favourites and settings. */
+/** You: your depth, streaks, stats, achievements and recent activity, and links to your niches and settings. */
 export default function YouScreen() {
   const palette = usePalette();
   const now = useNow();
@@ -27,7 +27,6 @@ export default function YouScreen() {
   const results = useAppStore((s) => s.results);
   const favourites = useAppStore((s) => s.favourites);
   const unlocks = useAppStore((s) => s.achievements);
-  const catches = useAppStore((s) => s.catches);
   const niches = useAppStore((s) => s.niches) ?? [];
 
   const dates = useMemo(() => results.map((r) => r.date), [results]);
@@ -37,9 +36,9 @@ export default function YouScreen() {
   const stats = useMemo(
     () => computeStats({
       reviews: records, results, favourites: Object.keys(favourites).length, packSizes, niche: nicheIndex,
-      locker: lockerStats(catches), now,
+      shelf: shelfStats(favourites), now,
     }),
-    [records, results, favourites, catches, now],
+    [records, results, favourites, now],
   );
   const profile = useMemo(
     () => makeNicheProfile(records.filter((r) => masteryOf(r) >= Mastery.Familiar).map((r) => `${r.packID}/${r.regionID}`), nicheIndex),
@@ -54,8 +53,6 @@ export default function YouScreen() {
   return (
     <Screen>
       <Section>
-        <Row icon="starFilled" title="Favourites" subtitle={`${Object.keys(favourites).length} starred`} chevron onPress={() => router.push('/you/favourites')} />
-        <Separator />
         <Row icon="binoculars" title="Your niches" subtitle={nicheSummary(niches)} chevron onPress={() => router.push('/niches')} />
         <Separator />
         <Row icon="person" title="Account & settings" chevron onPress={() => router.push('/you/account')} />

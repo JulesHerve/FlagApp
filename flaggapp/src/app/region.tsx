@@ -1,17 +1,17 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { FavouriteButton } from '@/components/FavouriteButton';
 import { FlagCard } from '@/components/FlagCard';
 import { Icon } from '@/components/Icon';
 import { NicheSummary } from '@/components/NicheViews';
 import { PackMap } from '@/components/PackMap';
+import { AddToShelfButton } from '@/components/ShelfButton';
 import { Display, LevelTag, Mono, SpecimenCard } from '@/components/Specimen';
-import { Button, EmptyState, Row, Section, Separator, ValueRow } from '@/components/ui';
+import { EmptyState, Section, Separator, ValueRow } from '@/components/ui';
 import { catalog, findRegion, loadPack, regionKey, showsMap } from '@/data/catalog';
-import { directoryFlag, flagDirectory, flagShape, flagSignatures } from '@/data/locker';
-import { dexNumber, type Catch } from '@/lib/locker';
+import { directoryFlag, flagDirectory, flagShape, flagSignatures } from '@/data/directory';
+import { dexNumber } from '@/lib/directory';
 import { formatCount } from '@/lib/niche';
 import { flagRatio, lookalikes, placeOf, tincturesOf } from '@/lib/specimen';
 import { MASTERY_TITLES, masteryOf } from '@/lib/srs';
@@ -26,7 +26,6 @@ export default function RegionScreen() {
   const pack = loadPack(packId);
   const region = findRegion(packId, regionId);
   const record = useAppStore((s) => s.reviews[regionKey(packId, regionId)]);
-  const catches = useAppStore((s) => s.catches);
 
   if (!pack || !region) return <EmptyState icon="info" title="Flag not found" message="This flag couldn't be loaded." />;
 
@@ -50,9 +49,14 @@ export default function RegionScreen() {
             </Pressable>
           ),
           headerRight: () => (
-            <View style={[styles.headerButton, { backgroundColor: palette.card }]}>
-              <FavouriteButton packID={pack.id} regionID={region.id} size={18} />
-            </View>
+            <Pressable
+              onPress={() => void Share.share({ message: `${region.name}: ${place.kind}${place.country ? `, ${place.country}` : ''}. Depth ${Math.round(region.niche ?? 0)} on Niche Standard.` }).catch(() => {})}
+              accessibilityRole="button"
+              accessibilityLabel="Share this flag"
+              hitSlop={10}
+              style={[styles.headerButton, { backgroundColor: palette.card }]}>
+              <Icon name="share" size={16} color={palette.text} />
+            </Pressable>
           ),
         }}
       />
@@ -123,8 +127,6 @@ export default function RegionScreen() {
           )}
         </Section>
 
-        <ShelfSection asset={asset} catches={Object.values(catches)} />
-
         {showsMap(pack) && (
           <Section header="On the map">
             <PackMap
@@ -138,11 +140,9 @@ export default function RegionScreen() {
         <Text style={[styles.source, { color: palette.tertiaryText }]}>{pack.title}</Text>
       </ScrollView>
 
-      {entry && (
-        <View style={[styles.footer, { paddingBottom: Math.max(insets.bottom, 12), backgroundColor: palette.background }]}>
-          <Button title="Spot it" icon="camera" onPress={() => router.push({ pathname: '/catch-flag', params: { asset: entry.a } })} />
-        </View>
-      )}
+      <View style={[styles.footer, { paddingBottom: Math.max(insets.bottom, 12), backgroundColor: palette.background }]}>
+        <AddToShelfButton packID={pack.id} regionID={region.id} />
+      </View>
     </View>
   );
 }
@@ -154,31 +154,6 @@ function Stat({ label, value, border }: { label: string; value: string; border?:
       <Mono style={{ fontSize: 10 }}>{label}</Mono>
       <Text style={{ fontFamily: Fonts.display, fontSize: 22, color: palette.text }}>{value}</Text>
     </View>
-  );
-}
-
-/** Whether this flag is on the Shelf, with a way to spot it. */
-function ShelfSection({ asset, catches }: { asset: string | undefined; catches: Catch[] }) {
-  if (!asset || !directoryFlag(asset)) return null;
-  const mine = catches.filter((item) => item.asset === asset).sort((a, b) => b.caughtAt - a.caughtAt);
-  const latest = mine[0];
-  return (
-    <Section header="Shelf" footer={latest ? undefined : 'Seen this flag in real life? Photograph it to put it on your shelf.'}>
-      {latest ? (
-        <Row
-          icon="shelf"
-          title={`Spotted ${mine.length === 1 ? 'once' : `${mine.length} times`}`}
-          subtitle={`Last on ${new Date(latest.caughtAt).toLocaleDateString()}${latest.place ? ` in ${latest.place}` : ''}`}
-          chevron
-          onPress={() => {
-            router.dismissAll();
-            router.navigate({ pathname: '/shelf/catch/[id]', params: { id: latest.id } });
-          }}
-        />
-      ) : (
-        <Row icon="camera" title="Not on your shelf yet" />
-      )}
-    </Section>
   );
 }
 

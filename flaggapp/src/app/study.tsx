@@ -2,7 +2,7 @@ import { router, Stack } from 'expo-router';
 import { useState } from 'react';
 import { Animated, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import { FavouriteButton } from '@/components/FavouriteButton';
+import { ShelfButton } from '@/components/ShelfButton';
 import { FlagImage } from '@/components/FlagImage';
 import { Icon } from '@/components/Icon';
 import { NicheBadge } from '@/components/NicheViews';
@@ -138,7 +138,7 @@ export default function StudyScreen() {
             <Text style={{ color: palette.secondaryText, fontSize: 13, textAlign: 'center' }}>Also: {region.aliases.slice(0, 3).join(', ')}</Text>
           ) : null}
           {region.note ? <Text style={{ color: palette.secondaryText, fontSize: 13, textAlign: 'center' }}>{region.note}</Text> : null}
-          <FavouriteButton packID={launch.pack.id} regionID={region.id} />
+          <ShelfButton packID={launch.pack.id} regionID={region.id} />
         </Animated.View>
       </Pressable>
 

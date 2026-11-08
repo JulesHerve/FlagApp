@@ -1,0 +1,87 @@
+{
+  "identifier": "5E1D2C3B",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "1.99",
+      "familyShareable": true,
+      "internalID": "6740000001",
+      "localizations": [
+        {
+          "description": "Territories, famous states and flags from history.",
+          "displayName": "Regional",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.julesherve.flagapp.level2",
+      "referenceName": "Regional",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "2.99",
+      "familyShareable": true,
+      "internalID": "6740000002",
+      "localizations": [
+        {
+          "description": "Provinces and regions most people couldn't name.",
+          "displayName": "Niche",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.julesherve.flagapp.level3",
+      "referenceName": "Niche",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "3.99",
+      "familyShareable": true,
+      "internalID": "6740000003",
+      "localizations": [
+        {
+          "description": "Deep cuts for true flag fans.",
+          "displayName": "Deep cut",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.julesherve.flagapp.level4",
+      "referenceName": "Deep cut",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "4.99",
+      "familyShareable": true,
+      "internalID": "6740000004",
+      "localizations": [
+        {
+          "description": "Municipalities and micro-states. Almost nobody knows these.",
+          "displayName": "Singular",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.julesherve.flagapp.level5",
+      "referenceName": "Singular",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "9.99",
+      "familyShareable": true,
+      "internalID": "6740000005",
+      "localizations": [
+        {
+          "description": "Every depth level, plus every pack added later.",
+          "displayName": "Everything",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.julesherve.flagapp.allpacks",
+      "referenceName": "Everything",
+      "type": "NonConsumable"
+    }
+  ],
+  "settings": {},
+  "subscriptionGroups": [],
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
+}

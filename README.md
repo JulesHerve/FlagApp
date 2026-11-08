@@ -11,18 +11,20 @@ Field `#E3E5E9`, Blush `#FBE4DE`), and three typefaces: Bricolage Grotesque for 
 Instrument Sans for the interface and Azeret Mono for catalogue numbers and tags. Flags are
 shown as catalogue specimens, on a pole with a notched depth tag.
 
-It's an [Expo](https://expo.dev) (React Native) app in [`flaggapp/`](flaggapp), linked to the
-Expo project [flagapp/flaggapp](https://expo.dev/accounts/flagapp/projects/flaggapp). It runs
-on iPhone and Android, in a development build (or Expo Go) during development, and is built
-for the stores with EAS.
-Sign-in and sync use Firebase (Apple, Google, email).
+It's a React Native app built with [Expo](https://expo.dev) in [`flaggapp/`](flaggapp), with
+a native WidgetKit home-screen widget in [`flaggapp/targets/widget`](flaggapp/targets/widget).
+`npx expo prebuild` generates the Xcode project, which you open and run in Xcode like any iOS
+app (Simulator or iPhone). Sign-in and sync use Firebase (Apple, Google, email).
 
-**Quick start** (see [docs/setup-guide.md](docs/setup-guide.md) for the full walkthrough):
+**Quick start on a Mac** (full steps, signing and troubleshooting:
+[docs/setup-guide.md](docs/setup-guide.md)):
 
 ```sh
 cd flaggapp
 npm install
-npx expo start      # opens in the development build; press s to switch to Expo Go
+cp .env.example .env
+npx expo prebuild --platform ios --clean
+open ios/NicheStandard.xcworkspace     # set your Team for both targets, then press Run
 ```
 
 ## What's in the app
@@ -238,17 +240,24 @@ pipeline in `tools/`. Flag images live in one folder per pack under `flaggapp/as
 
 **Tabs**
 
-- **Today**: today's specimen (the flag of the day, the same for everyone) with *Spot it*,
-  the daily challenge, and *From your niches*: eight flags a day from the kinds of flag you
-  follow.
-- **Atlas**: every flag in a two-column grid, searchable by name or place and filtered by
-  *How deep?*; or every pack, by category or depth, with study and quiz modes.
-- **Spot**: a live camera with a 3:2 viewfinder. Shoot a flag and the app suggests which
-  one it is; *Add to shelf* or *Not it* (more suggestions and search).
-- **Shelf**: your depth, the flags you've spotted (new ones tagged), progress by depth,
-  and a Flagdex page per pack.
-- **You**: your depth as a learner, streaks, stats, achievements and recent activity, plus
-  Favourites, your niches, and Account & settings.
+- **Today**: the flag of the day as a specimen (the same for everyone), with *Add to shelf*
+  and share, *From your niches* (eight flags a day from the kinds of flag you follow) and
+  the daily challenge. The person button opens **You**.
+- **Learn**: every pack, by kind of place (Countries, States & provinces, Counties & shires,
+  Cities & towns, Islands, Historical) or grouped by category or depth; search across flags
+  and packs; *Continue learning*. Each pack has its map, flashcards and four game modes.
+- **Atlas**: maps coloured by the flags you've learned, at three zoom levels: **Countries**
+  (the world), **Regions** (a country's states, provinces or counties) and **Cities & towns**,
+  with the flags you know below each map.
+- **Shelf**: the flags you've collected with *Add to shelf* (new ones tagged), your depth,
+  and progress by depth.
+- **You** (from the person button): your depth as a learner, streaks, stats, achievements,
+  recent activity, your niches, and Account & settings.
+
+**Home-screen widget**: *Flag of the Day*, small and medium, in SwiftUI/WidgetKit
+(`flaggapp/targets/widget`). It shows the same flag as Today: `tools/widget_data.mjs` exports
+the app's own daily order and the flag images, and a test checks the two agree every day.
+Tapping it opens that flag in the app.
 
 **Onboarding**: *Pick your niche* on first launch: cities & towns, counties & shires,
 islands, states & provinces, countries, lost countries (micronations, signal flags and royal
@@ -257,7 +266,7 @@ standards are shown as coming soon). Change them any time from Today or You.
 **Flag pages** show the flag as a specimen with its catalogue number, kind and place
 ("State flag · United States"), depth, proportions ("8:13", from the bundled image), rank,
 its tinctures (main colours in heraldic terms: Gules, Argent, Azure …), the flags it's
-easily confused with (closest colour and layout matches), your progress, your shelf, and
+easily confused with (closest colour and layout matches), your progress, and
 the map.
 
 **Game modes**
@@ -273,9 +282,8 @@ the map.
 quizzes ask due flags first, then new ones (easiest first). Pack maps are coloured by
 mastery (New → Learning → Familiar → Mastered) using a colour-blind-safe scale.
 
-**Favourites**: star any flag (in grids, detail sheets, quiz feedback or results). You →
-Favourites groups them by pack with a *Practise* button for each. Separate from the Shelf,
-which only holds flags you've spotted.
+**The Shelf**: *Add to shelf* on any flag (Today, its page, quizzes and flashcards) collects
+it; *Shelf only* in quiz options practises just those. (Stored and synced as favourites.)
 
 **Accounts**: Sign in with Apple, Google, or email/password (with password reset and
 account deletion). Signing in is optional; the whole app works as a guest.
@@ -293,21 +301,9 @@ reminder (You → Account & settings → Reminders) fires at a time you pick, an
 practised.
 
 **Achievements and sharing**: 34 badges (first quiz, streaks, packs completed, sprint
-scores, flags spotted, …) on the You tab. *Share* renders your mastery map as an image.
+scores, flags on your shelf, …) under You. *Share* renders your mastery map as an image.
 
-**Today's specimen** (flag of the day): the same flag for everyone each day. (The Swift
-version's home-screen widget isn't in the Expo app yet; see Next steps.)
-
-**Spotting and the Shelf**: collect flags in the real world. Point the Spot camera at a
-flag (or pick a photo, or tap *Spot it* on a flag's page), and the app suggests which flag
-it is by comparing the photo's colours with every bundled flag (`src/lib/flagColours.ts`;
-signatures are precomputed by `tools/flag_signatures.mjs`). It is a colour match, not image
-recognition: you confirm the flag, and can search all 2,192 by name. Each spot keeps your
-photo, the flag's catalogue number (its nicheness rank) and its level. Spotting every flag
-in a pack, a Singular flag, and 1/25/100 flags earn achievements. Photos and the optional
-place name stay on the device; only which flags you spotted, and when, syncs.
-
-**Sync**: when signed in, favourites, review progress, quiz history, achievements and shelf (spotted flags) sync
+**Sync**: when signed in, the shelf, review progress, quiz history and achievements sync
 through Firestore and merge with what's already on the device. Rules are in
 `firestore.rules`.
 
@@ -317,8 +313,9 @@ its own non-consumable purchase, priced higher the deeper it goes
 (`com.julesherve.flagapp.level2` … `level5`), and *Everything*
 (`com.julesherve.flagapp.allpacks`) unlocks them all. The paywall shows the ladder with the
 level you were trying to open highlighted. Known packs (Countries of the World, UK
-countries, US states), the daily challenge, the flag of the day and favourites are free.
-In Expo Go and on the web, a clearly labelled test store unlocks levels for free.
+countries, US states), the daily challenge, the flag of the day and the shelf are free.
+In Xcode, `flaggapp/store/NicheStandard.storekit` tests purchases with no charge and no
+developer account; on the web, a clearly labelled test store unlocks levels for free.
 
 **App Store paperwork**: `docs/app-store.md` (setup checklist, in-app purchase, privacy
 label, review notes, listing copy, screenshots) and `docs/privacy-policy.md`.
@@ -330,22 +327,16 @@ Full steps, a testing checklist and troubleshooting are in
 
 | What | How |
 | --- | --- |
-| Run in the iOS Simulator | Build once: `npx eas-cli@latest build --platform ios --profile development`, install it, then `npx expo start` and press `i` |
-| Run on your phone | `npx expo start`, press `s` to switch to Expo Go, scan the QR code |
-| Turn on sign-in and sync | Copy `flaggapp/.env.example` to `.env` with your Firebase web app's keys |
-| Real purchases, Apple/Google sign-in | A development build: `npx eas-cli@latest build --profile development` |
-| Checks | `npm test` (67 tests), `npm run typecheck`, `npm run lint` |
-| App Store | `npx eas-cli@latest build --platform ios --profile production`, then `eas submit` (see [docs/app-store.md](docs/app-store.md)) |
+| Run in the Simulator or on your iPhone | `npx expo prebuild --platform ios --clean`, open `ios/NicheStandard.xcworkspace` in Xcode, set the Team, press Run |
+| Test purchases | Add `store/NicheStandard.storekit` to the Xcode scheme (setup guide, part 6) |
+| Turn on sign-in and sync | Fill in the Firebase keys in `flaggapp/.env` |
+| Sign in with Apple | Apple Developer Program; remove `EXPO_PUBLIC_APPLE_SIGN_IN=off` from `.env` and prebuild again |
+| Checks | `npm test` (69 tests), `npm run typecheck`, `npm run lint` |
+| App Store | Xcode → Product → Archive, or `npx eas-cli@latest build --platform ios --profile production` (see [docs/app-store.md](docs/app-store.md)) |
 
-What works where:
-
-| Feature | Expo Go | Development / store build |
-| --- | --- | --- |
-| Packs, maps, quizzes, flashcards, daily challenge, progress, achievements, reminders, sharing | ✓ | ✓ |
-| Spot camera, photo library, place name, Shelf | ✓ | ✓ |
-| Email sign-in and sync | ✓ (with `.env`) | ✓ |
-| Sign in with Apple, Google sign-in | – | ✓ |
-| Real purchases | Test store | ✓ |
+A free Apple account is enough for the Simulator, your own iPhone (apps last 7 days), the
+widget and test purchases. Sign in with Apple, TestFlight and the App Store need the paid
+Apple Developer Program.
 
 ## Content pipeline (`tools/`)
 
@@ -470,25 +461,28 @@ belong to different places. Corrections live in the manifests as per-region over
 ```
 flaggapp/                 the Expo app
   app.json, app.config.ts app config (bundle ID, plugins, privacy manifest, EAS project)
-  eas.json                EAS build profiles (development, preview, production)
-  .env.example            Firebase and Google keys to copy into .env
+  eas.json                EAS build profiles (preview, production)
+  .env.example            settings to copy into .env (Apple sign-in switch, Firebase, Google)
+  plugins/                config plugin that drops Sign in with Apple for free Apple accounts
+  targets/widget/         Flag of the Day widget (SwiftUI/WidgetKit) and its flag data
+  store/                  StoreKit test file for trying purchases in Xcode
   assets/packs/           pack JSON, catalog, nicheness index (generated by tools/)
   assets/flags/           2,197 bundled flag PNGs, one folder per pack (generated by tools/)
-  src/app/                screens (Expo Router): tabs (Today, Atlas, Spot, Shelf, You),
+  src/app/                screens (Expo Router): tabs (Today, Learn, Atlas, Shelf), You,
                           onboarding, pack and section pages, quiz, flashcards, paywall,
-                          flag pages, share, spotting a flag
+                          flag pages, share
   src/components/         map (SVG with pinch/pan/tap), flag images, specimens and depth
                           tags, brand mark, UI kit
   src/lib/                app logic with no UI: answer matching, spaced repetition, quizzes,
                           daily challenge, streaks, achievements, nicheness, map geometry,
-                          spotting (colour matching, shelf, depth), specimens (tinctures,
-                          proportions, lookalikes, places), niches
-  src/services/           Firebase sign-in and sync, purchases, reminders, remote flags,
-                          locker photos (camera, resizing, colour reading, storage)
+                          the shelf and depth, the Atlas's zoom levels, specimens
+                          (tinctures, proportions, lookalikes, places), niches
+  src/services/           Firebase sign-in and sync, purchases, reminders, remote flags
   src/state/              saved progress (zustand + AsyncStorage) and shared hooks
   src/data/               pack loading; generated/ holds the asset import tables
-docs/                     setup guide, App Store guide, privacy policy
-tools/                    content pipeline (manifests, build_packs.py, rasterize_flags.mjs, flag_signatures.mjs)
+docs/                     setup guide (Xcode), App Store guide and screenshots, privacy policy
+tools/                    content pipeline (manifests, build_packs.py, rasterize_flags.mjs,
+                          flag_signatures.mjs, widget_data.mjs, make_icons.mjs)
 firestore.rules           Firestore security rules for synced data
 ```
 
@@ -497,20 +491,19 @@ remains in the git history (commit `42e38f4`).
 
 ## Next steps
 
-- **Try it in the iOS Simulator** with the development build (see the setup guide), then on
-  a phone.
-- **Better flag recognition**: replace the colour match with an on-device image model:
-  embed photos and every bundled flag with a small vision model (MobileCLIP or similar,
-  run with `react-native-fast-tflite` or ONNX Runtime in the development build) and match by
-  nearest neighbour, keeping the colour match as a fallback.
-- **Flag of the Day widget**: home-screen widgets need native code; with Expo this means a
-  widget target via a config plugin (e.g. `expo-apple-targets`) in a development build.
+- **Historical packs**: Soviet & Yugoslav Republics and Empires & Kingdoms are planned; their
+  flags come from Wikimedia Commons, which needs a machine that Wikimedia doesn't rate-limit
+  (run `npm run flags` in `tools/` after adding the manifests).
 - **Coming-soon packs**: the remaining historical packs (Soviet and Yugoslav republics,
   Japanese han, Holy Roman Empire states, …) need a flag source and, for most, historical
   boundaries. Countries listed as *Coming soon* in the subnational sections need either
   updated boundaries or flags.
 - **Flag licences**: check the Wikimedia Commons licence of each subdivision flag before
   shipping the paid packs.
+- **Fictional flags** (films, TV, books): most are owned by their studios (Star Wars is
+  Lucasfilm's, Gotham City is DC's, Wadiya is Paramount's), and Apple rejects apps that use
+  others' intellectual property without permission (guideline 5.2). Only public-domain or
+  licensed ones could be added.
 - **Polish**: localisation, an iPad layout, more accessibility work on the map modes.
 
 ## Data & licences

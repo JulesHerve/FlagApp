@@ -4,20 +4,6 @@
     "appVersionSource": "remote"
   },
   "build": {
-    "development": {
-      "developmentClient": true,
-      "distribution": "internal",
-      "environment": "development",
-      "ios": {
-        "simulator": true
-      }
-    },
-    "development-device": {
-      "extends": "development",
-      "ios": {
-        "simulator": false
-      }
-    },
     "preview": {
       "distribution": "internal",
       "environment": "preview"

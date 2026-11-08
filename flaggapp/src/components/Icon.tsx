@@ -46,6 +46,7 @@ const ICONS: Record<string, Names> = {
   timer: { ios: 'timer', material: 'timer' },
   sun: { ios: 'sun.max.fill', material: 'light_mode' },
   plus: { ios: 'plus', material: 'add' },
+  plusCircle: { ios: 'plus.circle', material: 'add_circle_outline' },
   minus: { ios: 'minus', material: 'remove' },
   reset: { ios: 'arrow.counterclockwise', material: 'restart_alt' },
   person: { ios: 'person.crop.circle', material: 'person' },
@@ -64,6 +65,7 @@ const ICONS: Record<string, Names> = {
   checkmark: { ios: 'checkmark', material: 'check' },
   shelf: { ios: 'square.grid.2x2.fill', material: 'grid_view' },
   back: { ios: 'chevron.left', material: 'arrow_back' },
+  learn: { ios: 'book.fill', material: 'school' },
   // Catalog section symbols (SF Symbol names from tools/catalog.json).
   'globe.europe.africa.fill': { ios: 'globe.europe.africa.fill', material: 'public' },
   'globe.americas.fill': { ios: 'globe.americas.fill', material: 'public' },

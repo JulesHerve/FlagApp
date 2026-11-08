@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { FavouriteButton } from '@/components/FavouriteButton';
+import { ShelfButton } from '@/components/ShelfButton';
 import { FlagImage } from '@/components/FlagImage';
 import { Icon } from '@/components/Icon';
 import { NicheSummary } from '@/components/NicheViews';
@@ -339,7 +339,7 @@ function FeedbackBar({ outcome, question, packID, onNext }: { outcome: Outcome; 
         <Text style={{ color: palette.text, fontSize: 17, fontWeight: '700' }}>{title}</Text>
         <Text style={{ color: palette.secondaryText, fontSize: 14 }}>{detail}</Text>
       </View>
-      <FavouriteButton packID={packID} regionID={answer.id} />
+      <ShelfButton packID={packID} regionID={answer.id} />
       <Button title="Next" size="small" onPress={onNext} />
     </View>
   );
@@ -386,7 +386,7 @@ function QuizResults({ state, onPlayAgain, onDone }: { state: QuizState; onPlayA
                 <Text style={{ color: palette.text, fontSize: 16, fontWeight: '600' }}>{region.name}</Text>
                 {region.localName ? <Text style={{ color: palette.secondaryText }}>{region.localName}</Text> : null}
               </View>
-              <FavouriteButton packID={state.pack.id} regionID={region.id} />
+              <ShelfButton packID={state.pack.id} regionID={region.id} />
             </View>
           ))}
         </View>

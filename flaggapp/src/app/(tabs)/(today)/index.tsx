@@ -1,16 +1,18 @@
 import { router } from 'expo-router';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { FavouriteButton } from '@/components/FavouriteButton';
 import { FlagCard } from '@/components/FlagCard';
+import { Icon } from '@/components/Icon';
+import { ProfileButton } from '@/components/ProfileButton';
+import { AddToShelfButton } from '@/components/ShelfButton';
 import { DepthTag, Display, LevelTag, Mono, SpecimenCard } from '@/components/Specimen';
 import { DailyChallengeCard } from '@/components/TodayCards';
-import { Button, Caption } from '@/components/ui';
+import { Caption } from '@/components/ui';
 import { catalog, dailyFlags } from '@/data/catalog';
-import { flagDirectory } from '@/data/locker';
+import { flagDirectory } from '@/data/directory';
 import { flagOfTheDay } from '@/lib/daily';
-import { dexNumber } from '@/lib/locker';
+import { dexNumber } from '@/lib/directory';
 import { nicheFeed, nichePacks } from '@/lib/niches';
 import { placeOf } from '@/lib/specimen';
 import { dayNumber } from '@/lib/random';
@@ -20,7 +22,7 @@ import { Fonts, usePalette } from '@/theme';
 
 const packsByNiche = nichePacks(catalog);
 
-/** Today: the day's specimen flag, the daily challenge, and picks from your niches. */
+/** Today: the flag of the day as a specimen, the daily challenge, and picks from your niches. */
 export default function TodayScreen() {
   const palette = usePalette();
   const insets = useSafeAreaInsets();
@@ -41,7 +43,10 @@ export default function TodayScreen() {
           <Mono>{date.toUpperCase()}</Mono>
           <Display>Today’s{'\n'}specimen</Display>
         </View>
-        {specimen?.niche != null && <DepthTag label={`Depth ${Math.round(specimen.niche)}`} style={{ marginTop: 22 }} />}
+        <View style={{ alignItems: 'flex-end', gap: 14 }}>
+          <ProfileButton />
+          {specimen?.niche != null && <DepthTag label={`Depth ${Math.round(specimen.niche)}`} />}
+        </View>
       </View>
 
       {specimen && (
@@ -67,28 +72,28 @@ export default function TodayScreen() {
             ) : null}
           </View>
           <View style={styles.actions}>
-            <Button
-              title="Spot it"
-              icon="camera"
-              onPress={() => router.push({ pathname: '/catch-flag', params: { asset: specimen.asset } })}
-              style={{ flex: 1 }}
-            />
-            <View style={[styles.round, { borderColor: palette.separator }]}>
-              <FavouriteButton packID={specimen.packID} regionID={specimen.regionID} />
-            </View>
+            <AddToShelfButton packID={specimen.packID} regionID={specimen.regionID} style={{ flex: 1 }} />
+            <Pressable
+              onPress={() => void Share.share({ message: `Today's flag on Niche Standard: ${specimen.name}. Do you know it?` }).catch(() => {})}
+              accessibilityRole="button"
+              accessibilityLabel="Share today's flag"
+              style={({ pressed }) => [styles.round, { borderColor: palette.separator, opacity: pressed ? 0.6 : 1 }]}>
+              <Icon name="share" size={20} color={palette.text} />
+            </Pressable>
           </View>
         </View>
       )}
 
-      <View style={[styles.card, { backgroundColor: palette.card, padding: 0 }]}>
-        <DailyChallengeCard />
-      </View>
-
       <View style={styles.rowHeader}>
         <Text style={[styles.rowTitle, { color: palette.text }]} accessibilityRole="header">From your niches</Text>
-        <Pressable onPress={() => router.push('/niches')} accessibilityRole="button" hitSlop={10}>
-          <Text style={{ fontFamily: Fonts.semibold, color: palette.tint, fontSize: 14 }}>Edit</Text>
-        </Pressable>
+        <View style={{ flexDirection: 'row', gap: 16 }}>
+          <Pressable onPress={() => router.push('/niches')} accessibilityRole="button" hitSlop={10}>
+            <Text style={{ fontFamily: Fonts.semibold, color: palette.secondaryText, fontSize: 14 }}>Edit</Text>
+          </Pressable>
+          <Pressable onPress={() => router.navigate('/learn')} accessibilityRole="button" hitSlop={10}>
+            <Text style={{ fontFamily: Fonts.semibold, color: palette.tint, fontSize: 14 }}>See all</Text>
+          </Pressable>
+        </View>
       </View>
       {feed.length > 0 ? (
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.feed} style={styles.feedScroll}>
@@ -99,6 +104,10 @@ export default function TodayScreen() {
       ) : (
         <Caption>Pick some niches to get a few of their flags here every day.</Caption>
       )}
+
+      <View style={[styles.card, { backgroundColor: palette.card, padding: 0 }]}>
+        <DailyChallengeCard />
+      </View>
     </ScrollView>
   );
 }

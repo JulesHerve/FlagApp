@@ -59,12 +59,7 @@ Matches `ios.privacyManifests` in `flaggapp/app.json`. In App Store Connect → 
   - Contact Info → **Email Address**
   - Contact Info → **Name**
   - Identifiers → **User ID**
-  - Usage Data / User Content → **Gameplay Content** (progress, quiz results, favourites,
-    which flags are on the Shelf)
-- Not collected: **Photos** and **Location**. Shelf photos and the optional place name
-  are kept on the device and never uploaded, so they are not "collected" in Apple's sense.
-  The camera, photo library and location permission strings are set by the `expo-camera`,
-  `expo-image-picker` and `expo-location` plugins in `app.json`.
+  - Usage Data / User Content → **Gameplay Content** (progress, quiz results, the shelf)
 - Privacy policy URL: host `docs/privacy-policy.md` (e.g. GitHub Pages: Settings → Pages → `docs/`)
   and put the URL in App Store Connect and in `AppLinks.privacyPolicy` (`flaggapp/src/lib/links.ts`).
 
@@ -74,49 +69,56 @@ Matches `ios.privacyManifests` in `flaggapp/app.json`. In App Store Connect → 
 - Sign-in is optional; the app works fully without an account (5.1.1).
 - In-app account deletion, which also deletes synced data and revokes the Sign in with Apple
   token (5.1.1(v)).
-- **Restore Purchases** button (Account tab and paywall) (3.1.1).
+- **Restore Purchases** button (You → Account & settings, and the paywall) (3.1.1).
 - Privacy manifest (`ios.privacyManifests` in `app.json`); `ios.config.usesNonExemptEncryption: false` (export compliance).
 - Terms of use link: Apple's standard EULA (`AppLinks.termsOfUse`).
 - Disputed territories are labelled neutrally with notes.
-- Camera, photo library and location are asked for only when used (taking a photo,
-  choosing one, or turning on *Add where I found it*), each with a purpose string (5.1.1).
-  Location is when-in-use only, with reduced accuracy by default.
 
-## 5. Listing copy (draft)
+## 5. Listing copy
 
-**Name:** Niche Standard: Flag Atlas (30 characters max)
+**Name** (30 characters max): Niche Standard: Flag Atlas
 
-**Subtitle:** Flags past the famous ones
+**Subtitle** (30 max): Flags past the famous ones
 
-**Promotional text:** A daily challenge that gets more niche every day of the week. How deep can you go?
+**Promotional text** (170 max): Want to absolutely flag-mog your friends? Learn 2,000+ flags,
+from France to Slovenian villages, and find out how deep your flag knowledge really goes.
 
 **Description:**
 
-> How deep can you go?
+> Want to absolutely flag-mog your friends?
 >
-> Niche Standard ranks more than 2,000 flags from the most famous to the most obscure, and
-> takes you down the ladder: from the countries everyone knows, through territories,
-> states and provinces, to Slovenian municipalities and Maltese local councils that almost
-> nobody has seen. Every flag is a catalogue specimen with its depth, proportions and
-> tinctures.
+> Anyone can name France. Niche Standard takes you past the famous flags, through more than
+> 2,000 of them ranked from "everyone knows it" to "almost nobody has seen it": US states and
+> Japanese prefectures, Swiss cantons and Brazilian states, all the way down to Slovenian
+> municipalities and Maltese local councils.
 >
-> • Pick your niches (cities, islands, lost countries …) for a daily feed of flags
-> • Five levels of depth, from Known to Singular
-> • A daily challenge that climbs the ladder through the week, up to Niche Friday
-> • Find out your own depth, and the most obscure flag you know
-> • Four game modes: name the flag, pick the flag, type the name, or find it on the map
+> LEARN ANY FLAG
+> • Countries, states and provinces, counties, cities and towns, islands and lost countries
 > • Flashcards with spaced repetition that bring back the flags you're about to forget
-> • A daily challenge, streaks and achievements
-> • Watch each map fill in as you master it, and share it
-> • A new specimen every day
-> • Spot flags in the wild with your camera and collect them on your shelf
-> • Favourites, 60-second sprints, and typo-tolerant answers
-> • Sign in to sync progress across devices (optional)
+> • Four ways to play: name the flag, pick the flag, type the name, or find it on the map
+> • 60-second sprints, and answers that forgive accents and typos
 >
-> Known packs and the daily challenge are free. Unlock deeper levels one at a time,
-> or everything at once: no subscription.
+> WATCH THE MAP FILL IN
+> • Your Atlas colours every flag you know, from the world map down to a country's regions
+>   and towns
+>
+> GO DEEPER
+> • Every flag has a depth: Known, Regional, Niche, Deep cut or Singular
+> • Collect flags on your shelf and find your own depth
+> • A daily challenge that climbs the ladder through the week, up to Niche Friday
+> • Streaks, achievements, and a flag of the day, on your home screen too
+>
+> EVERY FLAG IS A SPECIMEN
+> • Its proportions, its tinctures (the heraldic names of its colours), and the flags it
+>   gets mistaken for
+>
+> Known packs, the daily challenge and the flag of the day are free. Unlock deeper levels one
+> at a time, or everything at once. No subscription, no ads.
+>
+> Sign in with Apple to keep your shelf and progress in sync across your devices (optional).
 
-**Keywords:** flags,flag quiz,geography,countries,vexillology,capitals,map,states,learn,trivia
+**Keywords** (100 max, no spaces after commas):
+flags,flag quiz,vexillology,geography,countries,states,map quiz,learn flags,trivia,flag game
 
 **Category:** Education (secondary: Trivia)
 
@@ -126,18 +128,20 @@ Matches `ios.privacyManifests` in `flaggapp/app.json`. In App Store Connect → 
 
 ## 6. Screenshots
 
-Required: 6.9" iPhone (1320 × 2868) and, since the app supports iPad, 13" iPad (2064 × 2752).
-Suggested set:
+Ready to upload, in `docs/app-store/screenshots/` (6.9" iPhone, 1320 × 2868, which App Store
+Connect scales down for smaller iPhones):
 
-1. Today: today's specimen and the daily challenge
-2. The Atlas filtered to *Deep cut*
-3. A flag's page (e.g. Ohio) with its depth, ratio and tinctures
-4. Spot: the camera with a *SPOTTED?* sheet
-5. The Shelf with your depth and a few flags
-6. A pack map coloured by mastery, or "Find on Map" mid-quiz
-7. *Pick your niche*
+1. `01-flag-mog.png`: "Want to absolutely flag-mog your friends?" over Today
+2. `02-learn.png`: "Learn any flag. From anywhere." over Learn
+3. `03-atlas.png`: "Watch the map fill in." over the Atlas
+4. `04-specimen.png`: "Every flag is a specimen." over Ohio's page
+5. `05-shelf.png`: "Collect them. Go deeper." over the Shelf
+6. `06-play.png`: "Four ways to play." over a quiz
 
-Take them on a device (side button + volume up) or in a simulator, from a preview build.
+The app is iPhone-only (`ios.supportsTablet: false`), so no iPad screenshots are needed; iPads
+run it in iPhone mode. The screens were rendered from the app's web build with sample
+progress; to use captures from the Simulator instead, press ⌘S in the Simulator (an iPhone
+17 Pro Max screenshot is 1320 × 2868).
 
 ## 7. Review notes
 
@@ -145,8 +149,8 @@ Take them on a device (side button + volume up) or in a simulator, from a previe
 > five levels of depth. To test the in-app purchases, open any locked pack (e.g. "Japan —
 > Prefectures", in the Regional level) and tap "Unlock Regional", or use You → Account &
 > settings → Go deeper: unlock levels. Each level is a separate non-consumable purchase;
-> "Everything" unlocks all of them. The Spot tab uses the camera to photograph flags you see;
-> any flag picture (e.g. on a screen) works. Photos stay on the device.
+> "Everything" unlocks all of them. Sign in with Apple is under You (the person button on
+> Today) → Account & settings. The home-screen widget is "Flag of the Day".
 
 ## 8. Build and submit
 

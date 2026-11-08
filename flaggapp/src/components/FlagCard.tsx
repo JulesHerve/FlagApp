@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { catalogEntry } from '@/data/catalog';
-import { levelOf, type DirectoryFlag } from '@/lib/locker';
+import { levelOf, type DirectoryFlag } from '@/lib/directory';
 import { NICHE_INFO } from '@/lib/niche';
 import { placeOf } from '@/lib/specimen';
 import { Fonts, usePalette } from '@/theme';

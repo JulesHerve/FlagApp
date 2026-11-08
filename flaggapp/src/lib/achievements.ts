@@ -22,12 +22,12 @@ export interface AchievementStats {
   knownByLevel: Partial<Record<NicheLevel, number>>;
   /** Known flags among the most niche in the app. */
   deepCuts: number;
-  /** Different flags spotted and put on the Shelf. */
-  flagsCaught: number;
-  /** Singular flags spotted. */
-  singularCaught: number;
-  /** Packs with every flag spotted. */
-  packsCaught: number;
+  /** Different flags on the shelf. */
+  shelfCount: number;
+  /** Singular flags on the shelf. */
+  singularOnShelf: number;
+  /** Packs with every flag on the shelf. */
+  packsOnShelf: number;
 }
 
 export const emptyStats = (): AchievementStats => ({
@@ -46,9 +46,9 @@ export const emptyStats = (): AchievementStats => ({
   studySessions: 0,
   knownByLevel: {},
   deepCuts: 0,
-  flagsCaught: 0,
-  singularCaught: 0,
-  packsCaught: 0,
+  shelfCount: 0,
+  singularOnShelf: 0,
+  packsOnShelf: 0,
 });
 
 export interface Achievement {
@@ -85,18 +85,17 @@ export const ACHIEVEMENTS: Achievement[] = [
   { id: 'sprint-20', title: 'Speed Demon', detail: 'Get 20 right in one 60-second sprint', icon: 'bolt', goal: 20, value: (s) => s.bestSprint },
   { id: 'typing-10', title: 'Speller', detail: 'Type 10 names right in a row', icon: 'keyboard', goal: 10, value: (s) => s.bestTypingStreak },
   { id: 'map-10', title: 'Cartographer', detail: 'Find 10 flags on the map in a row', icon: 'pin', goal: 10, value: (s) => s.bestMapStreak },
-  { id: 'favourites-10', title: 'Collector', detail: 'Save 10 favourite flags', icon: 'starFilled', goal: 10, value: (s) => s.favourites },
+  { id: 'favourites-10', title: 'Collector', detail: 'Put 10 flags on your shelf', icon: 'shelf', goal: 10, value: (s) => s.shelfCount },
   { id: 'study-10', title: 'Bookworm', detail: 'Finish 10 flashcard sessions', icon: 'cards', goal: 10, value: (s) => s.studySessions },
   { id: 'niche-2', title: 'Off the Map', detail: 'Know 10 Regional flags', icon: NICHE_INFO[NicheLevel.OffTheBeatenTrack].icon, goal: NICHE_THRESHOLD, value: known(NicheLevel.OffTheBeatenTrack) },
   { id: 'niche-3', title: 'Niche Explorer', detail: 'Know 10 Niche flags', icon: NICHE_INFO[NicheLevel.Niche].icon, goal: NICHE_THRESHOLD, value: known(NicheLevel.Niche) },
   { id: 'niche-4', title: 'Deep Diver', detail: 'Know 10 Deep cut flags', icon: NICHE_INFO[NicheLevel.VeryNiche].icon, goal: NICHE_THRESHOLD, value: known(NicheLevel.VeryNiche) },
   { id: 'niche-5', title: 'Singular Mind', detail: 'Know 10 Singular flags', icon: NICHE_INFO[NicheLevel.UltraNiche].icon, goal: NICHE_THRESHOLD, value: known(NicheLevel.UltraNiche) },
   { id: 'deep-cut', title: 'Rarest of the Rare', detail: 'Know one of the 100 most niche flags in the app', icon: 'diamond', goal: 1, value: (s) => s.deepCuts },
-  { id: 'catch-1', title: 'Gotcha!', detail: 'Spot your first flag in the wild', icon: 'camera', goal: 1, value: (s) => s.flagsCaught },
-  { id: 'catch-25', title: 'Flag Hunter', detail: 'Spot 25 different flags', icon: 'camera', goal: 25, value: (s) => s.flagsCaught },
-  { id: 'catch-100', title: 'Flag Master', detail: 'Spot 100 different flags', icon: 'trophy', goal: 100, value: (s) => s.flagsCaught },
-  { id: 'catch-legendary', title: 'Singular Find', detail: 'Spot a Singular flag', icon: 'sparkles', goal: 1, value: (s) => s.singularCaught },
-  { id: 'catch-pack', title: 'Gotta Catch ’Em All', detail: 'Spot every flag in a pack', icon: 'shelf', goal: 1, value: (s) => s.packsCaught },
+  { id: 'shelf-1', title: 'First Find', detail: 'Put your first flag on your shelf', icon: 'plus', goal: 1, value: (s) => s.shelfCount },
+  { id: 'shelf-100', title: 'Flag Hoarder', detail: 'Put 100 flags on your shelf', icon: 'trophy', goal: 100, value: (s) => s.shelfCount },
+  { id: 'shelf-singular', title: 'Singular Find', detail: 'Put a Singular flag on your shelf', icon: 'sparkles', goal: 1, value: (s) => s.singularOnShelf },
+  { id: 'shelf-pack', title: 'Gotta Flag ’Em All', detail: 'Put every flag in a pack on your shelf', icon: 'shelf', goal: 1, value: (s) => s.packsOnShelf },
   { id: 'niche-50', title: 'Hipster', detail: 'Know 50 Singular flags', icon: 'glasses', goal: 50, value: known(NicheLevel.UltraNiche) },
 ];
 
@@ -117,7 +116,7 @@ export function computeStats(input: {
   packSizes: Readonly<Record<string, number>>;
   niche?: NicheIndex;
   /** From the Shelf. */
-  locker?: { flagsCaught: number; singularCaught: number; packsCaught: number };
+  shelf?: { shelfCount: number; singularOnShelf: number; packsOnShelf: number };
   now?: Date;
 }): AchievementStats {
   const stats = emptyStats();
@@ -152,6 +151,6 @@ export function computeStats(input: {
   stats.studySessions = input.results.length - quizzes.length;
   stats.longestStreak = streakSummary(input.results.map((r) => r.date), input.now).longest;
   stats.favourites = input.favourites;
-  if (input.locker) Object.assign(stats, input.locker);
+  if (input.shelf) Object.assign(stats, input.shelf);
   return stats;
 }

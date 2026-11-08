@@ -1,16 +1,17 @@
 import { findRegion } from '@/data/catalog';
 import { flagImages } from '@/data/generated/flags';
-import { directoryFlag, flagDirectory, flagSignatures, lockerStats } from '@/data/locker';
+import { directoryFlag, flagDirectory, flagSignatures, shelfFlags, shelfStats } from '@/data/directory';
+import type { FavouriteRecord } from '../records';
 
 import { ACHIEVEMENTS, computeStats, newlyEarned } from '../achievements';
 import { COLOUR_NAMES, colourBin, decodeSignature, encodeSignature, SAMPLE_HEIGHT, SAMPLE_WIDTH, signatureFromPixels, similarity } from '../flagColours';
-import { dexNumber, levelOf, lockerSummary, rankMatches, searchDirectory, shelfDepth, type Catch } from '../locker';
+import { dexNumber, levelOf, searchDirectory, shelfDepth, shelfSummary } from '../directory';
 import { NicheLevel } from '../niche';
 import { seededRandom } from '../random';
 
 type RGB = [number, number, number];
 
-/** A fake photo: `paint(x, y)` (0-1 coordinates) gives the colour, plus some camera noise. */
+/** A flag-like picture: `paint(x, y)` (0-1 coordinates) gives the colour, plus some noise. */
 function photo(paint: (x: number, y: number) => RGB, seed = 1) {
   const random = seededRandom(BigInt(seed));
   const pixels = new Uint8Array(SAMPLE_WIDTH * SAMPLE_HEIGHT * 4);
@@ -34,10 +35,6 @@ const gold: RGB = [255, 206, 0];
 
 const france = photo((x) => (x < 1 / 3 ? blue : x < 2 / 3 ? white : red));
 const germany = photo((_, y) => (y < 1 / 3 ? black : y < 2 / 3 ? red : gold), 2);
-const japan = photo((x, y) => ((x - 0.5) ** 2 * 2.25 + (y - 0.5) ** 2 < 0.09 ? red : white), 3);
-
-const topAssets = (signature: ReturnType<typeof photo>, limit = 6) =>
-  rankMatches(signature, flagDirectory, flagSignatures, limit).map((match) => match.flag.a);
 
 describe('flag colours', () => {
   test('colour bins', () => {
@@ -62,11 +59,6 @@ describe('flag colours', () => {
     expect(similarity(france, germany)).toBeLessThan(0.5);
   });
 
-  test('photos of well-known flags suggest the right flag', () => {
-    expect(topAssets(france)).toContain('Countries/France');
-    expect(topAssets(germany)).toContain('Countries/Germany');
-    expect(topAssets(japan)).toContain('Countries/Japan');
-  });
 });
 
 describe('flag directory', () => {
@@ -99,36 +91,40 @@ describe('flag directory', () => {
   });
 });
 
-describe('locker', () => {
-  const catchOf = (asset: string, id = asset): Catch => {
-    const flag = directoryFlag(asset)!;
-    return { id, asset, packID: flag.p, regionID: flag.r, caughtAt: 0, photo: null, place: null };
-  };
+describe('shelf', () => {
+  const on = (packID: string, regionID: string, createdAt = 0): [string, FavouriteRecord] => [`${packID}/${regionID}`, { packID, regionID, createdAt }];
 
-  test('summary counts different flags, by level and pack', () => {
-    const catches = [catchOf('Countries/France'), catchOf('Countries/France', 'again'), catchOf('Countries/Japan')];
-    const summary = lockerSummary(catches, flagDirectory);
+  test('shelf flags are newest first, one per image, including flags shared between packs', () => {
+    const shelf = Object.fromEntries([on('world-countries', 'FR', 1), on('world-countries', 'JP', 2), on('world-countries', 'FR', 3)]);
+    expect(shelfFlags(shelf).map(({ flag }) => flag.n)).toEqual(['France', 'Japan']);
+    // Byelorussian SSR's image belongs to Former Countries; it's found from any pack using it.
+    const shared = flagDirectory.flags.find((flag) => flag.p === 'former-countries')!;
+    expect(shelfFlags(Object.fromEntries([on(shared.p, shared.r)]))[0].flag.a).toBe(shared.a);
+  });
+
+  test('summary counts flags by level and pack', () => {
+    const summary = shelfSummary(new Set(['Countries/France', 'Countries/Japan']), flagDirectory);
     expect(summary.caught.size).toBe(2);
     expect(summary.byLevel[NicheLevel.Mainstream].caught).toBe(2);
     expect(summary.packs['world-countries'].caught).toBe(2);
     expect(summary.completedPacks).toBe(0);
   });
 
-  test('catching every flag in a pack completes it', () => {
+  test('every flag in a pack completes it', () => {
     const [packID, assets] = Object.entries(flagDirectory.packs).sort((a, b) => a[1].length - b[1].length)[0];
-    const summary = lockerSummary(assets.map((asset) => catchOf(asset)), flagDirectory);
+    const summary = shelfSummary(new Set(assets), flagDirectory);
     expect(summary.packs[packID]).toEqual({ caught: assets.length, total: assets.length });
     expect(summary.completedPacks).toBeGreaterThanOrEqual(1);
   });
 
-  test('catch achievements', () => {
+  test('shelf achievements', () => {
     const singular = flagDirectory.flags.find((flag) => levelOf(flag) === NicheLevel.UltraNiche)!;
-    const catches = Object.fromEntries([catchOf('Countries/France'), catchOf(singular.a)].map((c) => [c.id, c]));
-    const stats = computeStats({ reviews: [], results: [], favourites: 0, packSizes: {}, locker: lockerStats(catches) });
+    const shelf = Object.fromEntries([on('world-countries', 'FR'), on(singular.p, singular.r)]);
+    const stats = computeStats({ reviews: [], results: [], favourites: 2, packSizes: {}, shelf: shelfStats(shelf) });
     const earned = newlyEarned(stats, new Set()).map((a) => a.id);
-    expect(earned).toEqual(expect.arrayContaining(['catch-1', 'catch-legendary']));
-    expect(earned).not.toContain('catch-25');
-    expect(ACHIEVEMENTS.filter((a) => a.id.startsWith('catch-'))).toHaveLength(5);
+    expect(earned).toEqual(expect.arrayContaining(['shelf-1', 'shelf-singular']));
+    expect(earned).not.toContain('favourites-10');
+    expect(ACHIEVEMENTS.filter((a) => a.id.startsWith('shelf-'))).toHaveLength(4);
   });
 
   test('shelf depth averages your deepest finds', () => {

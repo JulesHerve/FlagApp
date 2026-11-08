@@ -5,7 +5,6 @@ import {
 import { create } from 'zustand';
 
 import { regionKey } from '@/data/regions';
-import type { Catch } from '@/lib/locker';
 import type { FavouriteRecord, QuizResult, ReviewRecord } from '@/lib/records';
 import { useAppStore } from '@/state/store';
 
@@ -15,7 +14,7 @@ import { firebase } from './firebase';
  * Keeps progress, favourites, quiz history and achievements in Firestore under the
  * signed-in user, so they follow the player across devices.
  *
- * Layout: users/{uid}/reviews|favorites|results|achievements|catches/{docID}, with times in seconds
+ * Layout: users/{uid}/reviews|favorites|results|achievements/{docID}, with times in seconds
  * since 1970. Data is merged on sign-in and when the app comes to the foreground, and each
  * change is pushed as it happens (Firestore queues writes while offline). See firestore.rules.
  */
@@ -68,7 +67,6 @@ export async function syncNow(): Promise<void> {
     await mergeFavourites(target.db, target.user, uid);
     await mergeResults(target.db, target.user);
     await mergeAchievements(target.db, target.user);
-    await mergeCatches(target.db, target.user, uid);
     await setDoc(target.user, { updatedAt: seconds(Date.now()) }, { merge: true });
     setStatus({ kind: 'synced', at: Date.now() });
   } catch (error) {
@@ -84,18 +82,17 @@ export async function deleteRemoteData(accountUid: string): Promise<void> {
   if (!services) return;
   const user = doc(services.db, 'users', accountUid);
   const writes: Write[] = [];
+  // "catches" held photographed flags in an earlier version; deleted with the rest.
   for (const name of ['reviews', 'favorites', 'results', 'achievements', 'catches']) {
     const snapshot = await getDocs(collection(user, name));
     snapshot.docs.forEach((document) => writes.push({ kind: 'delete', ref: document.ref }));
   }
   writes.push({ kind: 'delete', ref: user });
   await commit(services.db, writes);
-  const { favouritesBase, catchesBase, merge } = useAppStore.getState();
+  const { favouritesBase, merge } = useAppStore.getState();
   const rest = { ...favouritesBase };
   delete rest[accountUid];
-  const restCatches = { ...catchesBase };
-  delete restCatches[accountUid];
-  merge({ favouritesBase: rest, catchesBase: restCatches });
+  merge({ favouritesBase: rest });
 }
 
 // MARK: - Pushing local changes
@@ -141,23 +138,6 @@ export function pushAchievement(id: string, unlockedAt: number): void {
   const target = userDocument();
   if (!target) return;
   void setDoc(doc(target.user, 'achievements', id), { unlockedAt: seconds(unlockedAt) }).catch(() => {});
-}
-
-/** A new catch, or null to delete one. The photo and place stay on this device. */
-export function pushCatch(id: string, item: Catch | null): void {
-  const target = userDocument();
-  if (!target || !uid) return;
-  const ref = doc(target.user, 'catches', id);
-  const base = new Set(useAppStore.getState().catchesBase[uid] ?? []);
-  if (item) {
-    void setDoc(ref, catchData(item)).catch(() => {});
-    base.add(id);
-  } else {
-    void deleteDoc(ref).catch(() => {});
-    base.delete(id);
-  }
-  const { catchesBase, merge } = useAppStore.getState();
-  merge({ catchesBase: { ...catchesBase, [uid]: [...base] } });
 }
 
 // MARK: - Merging
@@ -263,34 +243,6 @@ async function mergeAchievements(db: Firestore, user: DocumentReference): Promis
   await commit(db, writes);
 }
 
-/** Three-way merge like favourites, so a catch deleted on one device is deleted everywhere. */
-async function mergeCatches(db: Firestore, user: DocumentReference, accountUid: string): Promise<void> {
-  const catchesRef = collection(user, 'catches');
-  const remote = new Map<string, Catch>();
-  for (const document of (await getDocs(catchesRef)).docs) {
-    const item = catchFromData(document.data(), document.id);
-    if (item) remote.set(document.id, item);
-  }
-  const { catches, catchesBase } = useAppStore.getState();
-  const base = new Set(catchesBase[accountUid] ?? []);
-  const merged: Record<string, Catch> = {};
-  const writes: Write[] = [];
-  for (const id of new Set([...Object.keys(catches), ...remote.keys()])) {
-    const mine = catches[id];
-    const theirs = remote.get(id);
-    if (mine && theirs) merged[id] = mine;
-    else if (mine && !base.has(id)) {
-      writes.push({ kind: 'set', ref: doc(catchesRef, id), data: catchData(mine) });
-      merged[id] = mine;
-    } else if (theirs) {
-      if (base.has(id)) writes.push({ kind: 'delete', ref: doc(catchesRef, id) });
-      else merged[id] = theirs;
-    }
-  }
-  useAppStore.getState().merge({ catches: merged, catchesBase: { ...useAppStore.getState().catchesBase, [accountUid]: Object.keys(merged) } });
-  await commit(db, writes);
-}
-
 function setFavouritesBase(accountUid: string, keys: Set<string>): void {
   const { favouritesBase, merge } = useAppStore.getState();
   merge({ favouritesBase: { ...favouritesBase, [accountUid]: [...keys] } });
@@ -346,16 +298,6 @@ export function reviewFromData(data: DocumentData): ReviewRecord | null {
     correct: typeof data.correct === 'number' ? data.correct : 0,
     incorrect: typeof data.incorrect === 'number' ? data.incorrect : 0,
   };
-}
-
-export function catchData(item: Catch): DocumentData {
-  return { asset: item.asset, packID: item.packID, regionID: item.regionID, caughtAt: seconds(item.caughtAt) };
-}
-
-export function catchFromData(data: DocumentData, id: string): Catch | null {
-  const caughtAt = ms(data.caughtAt);
-  if (typeof data.asset !== 'string' || typeof data.packID !== 'string' || typeof data.regionID !== 'string' || caughtAt == null) return null;
-  return { id, asset: data.asset, packID: data.packID, regionID: data.regionID, caughtAt, photo: null, place: null };
 }
 
 export function resultData(result: QuizResult): DocumentData {

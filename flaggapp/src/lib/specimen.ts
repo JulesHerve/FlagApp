@@ -1,5 +1,5 @@
 import { COLOUR_NAMES, similarity, type ColourSignature } from './flagColours';
-import type { DirectoryFlag, FlagDirectory } from './locker';
+import type { DirectoryFlag, FlagDirectory } from './directory';
 
 /**
  * What a flag's page says about it as a specimen: its tinctures (colours, in heraldic

@@ -11,7 +11,7 @@
     "ios": {
       "bundleIdentifier": "com.julesherve.flagapp",
       "buildNumber": "1",
-      "supportsTablet": true,
+      "supportsTablet": false,
       "usesAppleSignIn": true,
       "config": {
         "usesNonExemptEncryption": false
@@ -96,36 +96,15 @@
         }
       ],
       "expo-apple-authentication",
-      "expo-notifications",
+      [
+        "expo-notifications",
+        {
+          "enableRemoteNotifications": false
+        }
+      ],
       "expo-sharing",
       "expo-iap",
-      [
-        "expo-image-picker",
-        {
-          "photosPermission": "Niche Standard uses your photos so you can add flags you've spotted to your shelf.",
-          "cameraPermission": "Niche Standard uses the camera so you can photograph flags you spot and add them to your shelf.",
-          "microphonePermission": false
-        }
-      ],
-      [
-        "expo-camera",
-        {
-          "cameraPermission": "Niche Standard uses the camera so you can photograph flags you spot and add them to your shelf.",
-          "microphonePermission": false,
-          "recordAudioAndroid": false
-        }
-      ],
-      [
-        "expo-location",
-        {
-          "locationWhenInUsePermission": "Niche Standard can save the town where you spotted a flag, if you choose. It stays on this device.",
-          "locationAlwaysAndWhenInUsePermission": false,
-          "locationAlwaysPermission": false,
-          "motionUsagePermission": false,
-          "locationFullAccuracyPermission": false,
-          "isIosReducedAccuracyByDefault": true
-        }
-      ]
+      "@bacons/apple-targets"
     ],
     "experiments": {
       "reactCompiler": true

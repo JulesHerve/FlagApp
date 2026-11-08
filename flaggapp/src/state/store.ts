@@ -4,7 +4,6 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 
 import { regionKey } from '@/data/regions';
 import type { BrowseMode } from '@/lib/browse';
-import type { Catch } from '@/lib/locker';
 import type { FavouriteRecord, QuizResult, ReviewRecord } from '@/lib/records';
 import { initialReviewState, isCorrectGrade, review, type ReviewGrade, type ReviewState } from '@/lib/srs';
 
@@ -18,6 +17,7 @@ export interface ReminderSettings {
 interface StoredState {
   /** Keyed "packID/regionID". */
   reviews: Record<string, ReviewRecord>;
+  /** The Shelf: flags the player has collected, keyed "packID/regionID". (Stored and synced as "favourites".) */
   favourites: Record<string, FavouriteRecord>;
   results: QuizResult[];
   /** Achievement ID → unlocked at (ms). */
@@ -28,10 +28,6 @@ interface StoredState {
   reminder: ReminderSettings;
   /** Per account: the favourites seen at the last sync, for the three-way merge. */
   favouritesBase: Record<string, string[]>;
-  /** The Shelf: flags spotted and photographed in the wild, keyed by catch ID. */
-  catches: Record<string, Catch>;
-  /** Per account: the catch IDs seen at the last sync. */
-  catchesBase: Record<string, string[]>;
   /** The niches picked on first launch (see lib/niches); null until the player has chosen or skipped. */
   niches: string[] | null;
 }
@@ -46,11 +42,9 @@ interface Actions {
   setBrowseMode(mode: BrowseMode): void;
   setReminder(settings: Partial<ReminderSettings>): void;
   setOwnedProducts(ids: string[]): void;
-  addCatch(item: Catch): void;
-  deleteCatch(id: string): void;
   setNiches(ids: string[]): void;
   /** Bulk updates from a sync. */
-  merge(changes: Partial<Pick<StoredState, 'reviews' | 'favourites' | 'results' | 'achievements' | 'favouritesBase' | 'catches' | 'catchesBase'>>): void;
+  merge(changes: Partial<Pick<StoredState, 'reviews' | 'favourites' | 'results' | 'achievements' | 'favouritesBase'>>): void;
 }
 
 export type AppState = StoredState & Actions & { hasHydrated: boolean };
@@ -68,8 +62,6 @@ export const useAppStore = create<AppState>()(
       browseMode: 'category',
       reminder: { enabled: false, hour: DEFAULT_REMINDER_HOUR, minute: 0 },
       favouritesBase: {},
-      catches: {},
-      catchesBase: {},
       niches: null,
       hasHydrated: false,
 
@@ -123,18 +115,6 @@ export const useAppStore = create<AppState>()(
         set({ ownedProducts });
       },
 
-      addCatch(item) {
-        set((s) => ({ catches: { ...s.catches, [item.id]: item } }));
-      },
-
-      deleteCatch(id) {
-        set((s) => {
-          const catches = { ...s.catches };
-          delete catches[id];
-          return { catches };
-        });
-      },
-
       setNiches(niches) {
         set({ niches });
       },
@@ -156,8 +136,6 @@ export const useAppStore = create<AppState>()(
         browseMode: state.browseMode,
         reminder: state.reminder,
         favouritesBase: state.favouritesBase,
-        catches: state.catches,
-        catchesBase: state.catchesBase,
         niches: state.niches,
       }),
       onRehydrateStorage: () => () => useAppStore.setState({ hasHydrated: true }),

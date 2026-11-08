@@ -160,7 +160,7 @@ function PackDetail({ pack }: { pack: Pack }) {
           title="Reset progress"
           destructive
           onPress={async () => {
-            if (await confirmAction(`Reset progress for ${pack.title}?`, 'Your favourites are kept.', 'Reset')) resetPackProgress(pack.id);
+            if (await confirmAction(`Reset progress for ${pack.title}?`, 'Your shelf is kept.', 'Reset')) resetPackProgress(pack.id);
           }}
         />
       </Section>

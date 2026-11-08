@@ -84,9 +84,9 @@ export default function QuizSetupScreen() {
         )}
       </Section>
 
-      <Section footer={favouriteIDs.size === 0 ? 'Star flags in this pack to practise just those.' : undefined}>
+      <Section footer={favouriteIDs.size === 0 ? 'Add flags from this pack to your shelf to practise just those.' : undefined}>
         <ToggleRow
-          title={`Favourites only (${favouriteIDs.size})`}
+          title={`Shelf only (${favouriteIDs.size})`}
           value={favouritesOnly}
           onValueChange={(value) => update({ favouritesOnly: value })}
           disabled={favouriteIDs.size === 0}

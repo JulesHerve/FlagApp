@@ -1,11 +1,11 @@
 import { fold } from './answerMatcher';
-import { decodeSignature, similarity, type ColourSignature } from './flagColours';
+import { decodeSignature, type ColourSignature } from './flagColours';
 import { levelFloor, levelForScore, NICHE_LEVELS, NicheLevel } from './niche';
 
 /**
- * The Shelf: flags you've spotted and photographed in the real world, collected like trading
- * cards. A flag's depth level (Known … Singular) is how rare a find it is, and its nicheness
- * rank is its catalogue number.
+ * Every collectable flag, one per distinct image, for the Shelf, search, and the Learn and
+ * Atlas tabs. A flag's depth level (Known … Singular) is how rare a find it is, and its
+ * nicheness rank is its catalogue number.
  */
 
 /** One collectable flag (from flag-directory.json, written by tools/build_packs.py). */
@@ -29,49 +29,10 @@ export interface FlagDirectory {
   packs: Record<string, string[]>;
 }
 
-/** A flag photographed in the wild. */
-export interface Catch {
-  id: string;
-  asset: string;
-  packID: string;
-  regionID: string;
-  /** ms since 1970 */
-  caughtAt: number;
-  /** The photo: a path inside the app's documents ("locker/<id>.jpg"), a data URI on the web,
-   *  or null for a catch synced from another device (photos stay on the phone that took them). */
-  photo: string | null;
-  /** "City, Country", if the player allowed location. Kept on this device only. */
-  place: string | null;
-}
-
 export const levelOf = (flag: Pick<DirectoryFlag, 's'>) => levelForScore(flag.s);
 
 /** A flag's catalogue number, its nicheness rank: "No. 0042". */
 export const dexNumber = (flag: Pick<DirectoryFlag, 'k'>) => (flag.k > 0 ? `No. ${String(flag.k).padStart(4, '0')}` : 'No. ----');
-
-export interface Match {
-  flag: DirectoryFlag;
-  score: number;
-}
-
-/**
- * Flags whose colours best match a photo, best first. Ties lean slightly towards better-known
- * flags, which are the ones you're more likely to come across.
- */
-export function rankMatches(
-  photo: ColourSignature,
-  directory: FlagDirectory,
-  signatures: (asset: string) => ColourSignature | null,
-  limit = 12,
-): Match[] {
-  const matches: Match[] = [];
-  for (const flag of directory.flags) {
-    const signature = signatures(flag.a);
-    if (!signature) continue;
-    matches.push({ flag, score: similarity(photo, signature) + 0.03 * (1 - flag.s / 100) });
-  }
-  return matches.sort((a, b) => b.score - a.score).slice(0, limit);
-}
 
 /** Decodes and caches signatures from flag-colours.json. */
 export function signatureLookup(encoded: Record<string, string>): (asset: string) => ColourSignature | null {
@@ -94,9 +55,9 @@ export function searchDirectory(directory: FlagDirectory, query: string, limit =
   return directory.flags.filter((flag) => fold(flag.n).includes(needle)).slice(0, limit);
 }
 
-export interface LockerSummary {
-  /** Images caught at least once. */
-  caught: Set<string>;
+export interface ShelfSummary {
+  /** Images on the shelf. */
+  caught: ReadonlySet<string>;
   total: number;
   /** Caught and total flags at each level. */
   byLevel: Record<NicheLevel, { caught: number; total: number }>;
@@ -105,15 +66,15 @@ export interface LockerSummary {
   completedPacks: number;
 }
 
-export function lockerSummary(catches: readonly Catch[], directory: FlagDirectory): LockerSummary {
-  const caught = new Set(catches.map((c) => c.asset));
-  const byLevel = Object.fromEntries(NICHE_LEVELS.map((level) => [level, { caught: 0, total: 0 }])) as LockerSummary['byLevel'];
+/** Shelf progress overall, by level and by pack, from the images on the shelf. */
+export function shelfSummary(caught: ReadonlySet<string>, directory: FlagDirectory): ShelfSummary {
+  const byLevel = Object.fromEntries(NICHE_LEVELS.map((level) => [level, { caught: 0, total: 0 }])) as ShelfSummary['byLevel'];
   for (const flag of directory.flags) {
     const counts = byLevel[levelOf(flag)];
     counts.total += 1;
     if (caught.has(flag.a)) counts.caught += 1;
   }
-  const packs: LockerSummary['packs'] = {};
+  const packs: ShelfSummary['packs'] = {};
   let completedPacks = 0;
   for (const [packID, assets] of Object.entries(directory.packs)) {
     const count = assets.filter((asset) => caught.has(asset)).length;
@@ -123,13 +84,12 @@ export function lockerSummary(catches: readonly Catch[], directory: FlagDirector
   return { caught, total: directory.flags.length, byLevel, packs, completedPacks };
 }
 
-/** How many of your deepest spots make up your depth. */
+/** How many of your deepest flags make up your depth. */
 const DEPTH_SAMPLE = 10;
 
 /**
- * Your shelf's depth, 0-100: the average depth of your deepest spotted flags (up to ten), so
- * a few deep finds count for more than lots of famous ones. With the next level and how far
- * off it is.
+ * Your shelf's depth, 0-100: the average depth of your deepest flags (up to ten), so a few
+ * deep finds count for more than lots of famous ones. With the next level and how far off it is.
  */
 export function shelfDepth(caught: ReadonlySet<string>, directory: FlagDirectory) {
   const depths = directory.flags.filter((flag) => caught.has(flag.a)).map((flag) => flag.s).sort((a, b) => b - a).slice(0, DEPTH_SAMPLE);

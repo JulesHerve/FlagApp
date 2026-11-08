@@ -1,6 +1,6 @@
 import type { CatalogData } from '@/data/types';
 
-import type { DirectoryFlag, FlagDirectory } from './locker';
+import type { DirectoryFlag, FlagDirectory } from './directory';
 import { daySeed, seededRandom, shuffled } from './random';
 import { placeOf } from './specimen';
 

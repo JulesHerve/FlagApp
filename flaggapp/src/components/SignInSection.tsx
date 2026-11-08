@@ -41,7 +41,7 @@ export function SignInSection() {
   return (
     <Section
       header="Sign in"
-      footer="Signing in keeps your progress, favourites and achievements in sync across your devices.">
+      footer="Signing in keeps your progress, shelf and achievements in sync across your devices.">
       <View style={styles.body}>
         {appleAvailable && (
           <AppleAuthentication.AppleAuthenticationButton

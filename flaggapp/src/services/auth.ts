@@ -123,8 +123,11 @@ export const resetPassword = (email: string) =>
 
 // MARK: - Apple
 
+/** Off for builds signed with a free Apple account, which can't use Sign in with Apple (see .env.example). */
+const appleSignInEnabled = process.env.EXPO_PUBLIC_APPLE_SIGN_IN !== 'off';
+
 export async function isAppleSignInAvailable(): Promise<boolean> {
-  return Platform.OS === 'ios' && (await AppleAuthentication.isAvailableAsync());
+  return appleSignInEnabled && Platform.OS === 'ios' && (await AppleAuthentication.isAvailableAsync());
 }
 
 /** Signs in with Apple; returns Apple's one-time authorization code (for token revocation). */
