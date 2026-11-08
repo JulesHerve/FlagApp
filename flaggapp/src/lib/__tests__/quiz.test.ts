@@ -1,5 +1,5 @@
 import {
-  advance, answerChoice, answerTapped, answerTyped, answeredCount, correctCount, createQuiz, currentQuestion,
+  advance, answerChoice, answerTapped, answerTyped, answeredCount, correctCount, createQuiz, currentQuestion, isTypedAnswerExact,
   defaultQuizConfig, giveUp, mistakes, pickOptions, pickRegions, SPRINT_DURATION_MS, tick,
 } from '../quiz';
 import { seededRandom } from '../random';
@@ -84,6 +84,15 @@ describe('quiz session', () => {
     expect(answeredCount(state)).toBe(1);
     expect(grades).toEqual([ReviewGrade.Again]);
     expect(mistakes(state)).toEqual([answer]);
+  });
+
+  test('an answer is accepted as soon as it is typed exactly', () => {
+    const state = createQuiz(pack, regions, defaultQuizConfig({ mode: 'typeName', questionCount: 1 }), {}, now);
+    const name = currentQuestion(state)!.answer.name;
+    expect(isTypedAnswerExact(state, name.slice(0, 2))).toBe(false);
+    expect(isTypedAnswerExact(state, name.slice(0, -1))).toBe(false);
+    expect(isTypedAnswerExact(state, name.toLowerCase())).toBe(true);
+    expect(isTypedAnswerExact(state, '')).toBe(false);
   });
 
   test('a typo is close and graded hard', () => {

@@ -51,7 +51,7 @@ export function PackRow({ entry, progress }: { entry: CatalogEntry; progress?: n
   if (!entry.available) return content;
   return (
     <Pressable
-      onPress={() => router.push({ pathname: '/atlas/pack/[id]', params: { id: entry.id } })}
+      onPress={() => router.push({ pathname: '/learn/pack/[id]', params: { id: entry.id } })}
       accessibilityRole="button"
       accessibilityLabel={`${entry.title}${isLocked ? ', locked' : ''}, ${Math.round((progress ?? 0) * 100)} percent learned`}
       style={({ pressed }) => ({ backgroundColor: pressed ? palette.fill : 'transparent' })}>

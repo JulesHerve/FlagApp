@@ -8,9 +8,8 @@ import { Icon } from '@/components/Icon';
 import { SignInSection } from '@/components/SignInSection';
 import { Button, Row, Screen, Section, Separator, ToggleRow } from '@/components/ui';
 import { AppLinks } from '@/lib/links';
-import { NICHE_INFO, NICHE_LEVELS, NicheLevel } from '@/lib/niche';
 import { clearAuthError, deleteAccount, signOut, useAuth } from '@/services/auth';
-import { isLevelUnlocked, resetTestPurchases, restorePurchases, usePurchases } from '@/services/purchases';
+import { isLevelUnlocked, resetTestPurchases, restorePurchases, TIERS, usePurchases, type Tier } from '@/services/purchases';
 import { remindersSupported, requestReminderPermission, rescheduleReminders } from '@/services/reminders';
 import { syncNow, useSyncStatus } from '@/services/sync';
 import { useAppStore } from '@/state/store';
@@ -138,25 +137,24 @@ function PurchasesSection() {
   const owned = useAppStore((s) => s.ownedProducts);
   const mode = usePurchases((s) => s.mode);
   const palette = usePalette();
-  const levels = NICHE_LEVELS.filter((level) => level !== NicheLevel.Mainstream);
-  const ownsEverything = levels.every((level) => isLevelUnlocked(level, owned));
+  const paid = TIERS.filter((tier) => tier.productID != null);
+  const unlocked = (tier: Tier) => tier.levels.every((level) => isLevelUnlocked(level, owned));
   return (
-    <Section header="Purchases" footer={mode === 'test' ? 'Test store (Expo Go or web): levels unlock for free here.' : undefined}>
-      {levels.map((level, i) => (
-        <View key={level}>
+    <Section header="Purchases" footer={mode === 'test' ? 'Test store (web): tiers unlock for free here.' : undefined}>
+      {paid.map((tier, i) => (
+        <View key={tier.id}>
           {i > 0 && <Separator />}
           <Row
-            icon={NICHE_INFO[level].icon}
-            iconColor={NICHE_INFO[level].color}
-            title={NICHE_INFO[level].title}
-            trailing={<Icon name={isLevelUnlocked(level, owned) ? 'seal' : 'lock'} size={18} color={isLevelUnlocked(level, owned) ? palette.success : palette.secondaryText} />}
+            title={tier.title}
+            subtitle={tier.tagline}
+            trailing={<Icon name={unlocked(tier) ? 'seal' : 'lock'} size={18} color={unlocked(tier) ? palette.success : palette.secondaryText} />}
           />
         </View>
       ))}
-      {!ownsEverything && (
+      {!paid.every(unlocked) && (
         <>
           <Separator />
-          <Row icon="lockOpen" title="Go deeper: unlock levels" chevron onPress={() => router.push('/paywall')} />
+          <Row icon="lockOpen" title="Go deeper: unlock more packs" chevron onPress={() => router.push('/paywall')} />
         </>
       )}
       <Separator />

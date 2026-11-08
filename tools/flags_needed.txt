@@ -357,7 +357,7 @@ https://raw.githubusercontent.com/hampusborgos/country-flags/main/svg/sm.svg	Cou
 https://raw.githubusercontent.com/hampusborgos/country-flags/main/svg/st.svg	Countries/SaoTomeAndPrincipe
 https://raw.githubusercontent.com/hampusborgos/country-flags/main/svg/sa.svg	Countries/SaudiArabia
 https://raw.githubusercontent.com/hampusborgos/country-flags/main/svg/sn.svg	Countries/Senegal
-https://raw.githubusercontent.com/hampusborgos/country-flags/main/svg/rs.svg	Countries/Serbia
+https://raw.githubusercontent.com/fonttools/region-flags/gh-pages/svg/RS.svg	Countries/Serbia
 https://raw.githubusercontent.com/hampusborgos/country-flags/main/svg/sc.svg	Countries/Seychelles
 https://raw.githubusercontent.com/hampusborgos/country-flags/main/svg/sl.svg	Countries/SierraLeone
 https://raw.githubusercontent.com/hampusborgos/country-flags/main/svg/sg.svg	Countries/Singapore
@@ -706,6 +706,7 @@ https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/HU/HU-VA.svg	HungarianCounties/Vas
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/HU/HU-VE.svg	HungarianCounties/Veszprem
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/HU/HU-ZA.svg	HungarianCounties/Zala
+flags/PlanetEarth.svg	Icons/PlanetEarth
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/ID/ID-AC.svg	IndonesiaProvinces/Aceh
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/ID/ID-BA.svg	IndonesiaProvinces/Bali
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/ID/ID-BB.svg	IndonesiaProvinces/BangkaBelitungIslands

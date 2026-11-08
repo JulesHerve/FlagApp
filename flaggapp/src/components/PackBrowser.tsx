@@ -52,7 +52,7 @@ export function PackBrowser({ search }: { search: string }) {
               <>
                 <Separator />
                 <Pressable
-                  onPress={() => router.push({ pathname: '/atlas/section/[id]', params: { id: group.id, mode: browseMode } })}
+                  onPress={() => router.push({ pathname: '/learn/section/[id]', params: { id: group.id, mode: browseMode } })}
                   accessibilityRole="button"
                   style={styles.seeAll}>
                   <Text style={{ color: palette.tint, fontFamily: Fonts.semibold, fontSize: 16 }}>See all {entries.length} packs</Text>

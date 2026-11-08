@@ -350,6 +350,9 @@
     },
     "AF": {
       "note": "Flag of the Islamic Republic, still used at the UN. The Taliban government flies a white flag with the shahada."
+    },
+    "RS": {
+      "flagUrl": "https://raw.githubusercontent.com/fonttools/region-flags/gh-pages/svg/RS.svg"
     }
   }
 }

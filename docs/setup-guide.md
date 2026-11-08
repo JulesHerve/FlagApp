@@ -80,9 +80,16 @@ again. The widget's identifier follows automatically.
    simulator next to it, e.g. **iPhone 17**.
 3. Press **▶** (⌘R). The first build takes several minutes; later ones are faster.
 
-**The widget**: on the Simulator's home screen, press and hold an empty spot → **Edit** →
-**Add Widget** → search **Niche Standard** → **Flag of the Day** (small or medium). It shows
-the same flag as Today in the app; tapping it opens that flag.
+**The widget**: run the app once (so iOS knows about it), then go to the home screen
+(⌘⇧H in the Simulator). Press and hold an empty spot → **Edit** (top left) → **Add Widget** →
+search **Niche Standard** → **Flag of the Day** → pick small or medium → **Add Widget**. It
+shows the same flag as Today in the app; tapping it opens that flag's page.
+
+To work on the widget itself: in Xcode's scheme menu (next to ▶) choose **FlagOfTheDay**,
+press ▶, and pick the app when asked; the widget appears on the home screen. Or open
+`expo:targets/widget/FlagOfTheDay.swift` in Xcode's sidebar and show the preview with
+**Editor → Canvas** (⌥⌘↩). To see tomorrow's flag, change the Simulator's date: Settings →
+General → Date & Time.
 
 ## 5. Run it on your iPhone
 
@@ -98,7 +105,8 @@ A free account can have 3 such apps on a phone at once.
 
 ## 6. Test purchases (no developer account needed)
 
-The repo has a StoreKit test file with the five purchases (`flaggapp/store/NicheStandard.storekit`).
+The repo has a StoreKit test file with the two purchases, Uncommon and Niche
+(`flaggapp/store/NicheStandard.storekit`).
 Xcode uses it instead of the App Store, so nothing is charged:
 
 1. In Xcode: **File → Add Files to "NicheStandard"…**, choose
@@ -106,8 +114,9 @@ Xcode uses it instead of the App Store, so nothing is charged:
    target, and click **Add**.
 2. **Product → Scheme → Edit Scheme… → Run → Options → StoreKit Configuration**: choose
    **NicheStandard.storekit**.
-3. Run the app. Open a locked pack (e.g. Japan — Prefectures) → **Unlock Regional**: a test
-   payment sheet appears; confirm it and the level unlocks.
+3. Run the app. Open a locked pack (e.g. Japan — Prefectures) → **Unlock**: the paywall shows
+   Free, Uncommon and Niche; buy one and a test payment sheet appears; confirm it and the
+   tier unlocks.
 4. To try again: **Debug → StoreKit → Manage Transactions…**, select the purchase and delete it.
    **Restore Purchases** (You → Account & settings) brings back purchases you haven't deleted.
 

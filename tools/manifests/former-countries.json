@@ -28,7 +28,7 @@
       "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-3-flags/YUCS.svg"
     },
     {
-      "id": "CS", "name": "Czechoslovakia", "difficulty": 1,
+      "id": "CS", "name": "Czechoslovakia", "aliases": ["Czechia", "Czech Republic"], "difficulty": 1,
       "note": "1918–1992. Split peacefully into the Czech Republic and Slovakia; Czechia kept the flag.",
       "admin0": ["CZ", "SK"],
       "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-3-flags/CSHH.svg"

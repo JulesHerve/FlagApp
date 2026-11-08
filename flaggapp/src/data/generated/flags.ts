@@ -711,6 +711,7 @@ export const flagImages: Record<string, number> = {
   'HungarianCounties/Vas': require('../../../assets/flags/HungarianCounties/Vas.png'),
   'HungarianCounties/Veszprem': require('../../../assets/flags/HungarianCounties/Veszprem.png'),
   'HungarianCounties/Zala': require('../../../assets/flags/HungarianCounties/Zala.png'),
+  'Icons/PlanetEarth': require('../../../assets/flags/Icons/PlanetEarth.png'),
   'IndonesiaProvinces/Aceh': require('../../../assets/flags/IndonesiaProvinces/Aceh.png'),
   'IndonesiaProvinces/Bali': require('../../../assets/flags/IndonesiaProvinces/Bali.png'),
   'IndonesiaProvinces/BangkaBelitungIslands': require('../../../assets/flags/IndonesiaProvinces/BangkaBelitungIslands.png'),

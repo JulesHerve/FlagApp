@@ -1,5 +1,5 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
-import { Pressable, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { FlagCard } from '@/components/FlagCard';
@@ -50,7 +50,7 @@ export default function RegionScreen() {
           ),
           headerRight: () => (
             <Pressable
-              onPress={() => void Share.share({ message: `${region.name}: ${place.kind}${place.country ? `, ${place.country}` : ''}. Depth ${Math.round(region.niche ?? 0)} on Niche Standard.` }).catch(() => {})}
+              onPress={() => router.push({ pathname: '/share-flag', params: { packId: pack.id, regionId: region.id } })}
               accessibilityRole="button"
               accessibilityLabel="Share this flag"
               hitSlop={10}

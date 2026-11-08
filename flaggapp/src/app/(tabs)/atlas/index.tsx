@@ -1,14 +1,20 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, TextInput, useWindowDimensions, View } from 'react-native';
 
 import { FlagImage } from '@/components/FlagImage';
+import { Icon } from '@/components/Icon';
 import { MasteryLegend } from '@/components/MasteryLegend';
 import { PackMap } from '@/components/PackMap';
+import { ProfileButton } from '@/components/ProfileButton';
 import { Chip, Mono } from '@/components/Specimen';
-import { Button, Caption, ProgressBar } from '@/components/ui';
-import { catalog, loadPack, showsMap } from '@/data/catalog';
+import { TabTitle } from '@/components/TabTitle';
+import { Button, Caption, ProgressBar, Separator } from '@/components/ui';
+import { catalog, catalogEntry, loadPack, showsMap } from '@/data/catalog';
+import { directoryFlag, flagDirectory } from '@/data/directory';
+import { fold } from '@/lib/answerMatcher';
 import { ATLAS_TIERS, atlasPacks, learnedByPack, packsByLearned, type AtlasTier } from '@/lib/atlas';
+import type { DirectoryFlag } from '@/lib/directory';
 import { placeOf } from '@/lib/specimen';
 import { Mastery, MASTERY_COLORS } from '@/lib/srs';
 import { usePackMastery } from '@/state/hooks';
@@ -18,6 +24,22 @@ import { Fonts, usePalette } from '@/theme';
 const tiers = atlasPacks(catalog);
 const COLUMNS = 3;
 const GAP = 10;
+const RESULTS = 12;
+
+/** Each tier's places (regions or towns), for searching, with the pack they're shown in. */
+const tierPlaces: Record<AtlasTier, { flag: DirectoryFlag; packID: string }[]> = Object.fromEntries(
+  ATLAS_TIERS.map(({ id }) => [
+    id,
+    tiers[id].flatMap((entry) =>
+      (flagDirectory.packs[entry.id] ?? [])
+        .map((asset) => directoryFlag(asset))
+        .filter((flag): flag is DirectoryFlag => flag != null)
+        .map((flag) => ({ flag, packID: entry.id })),
+    ),
+  ]),
+) as Record<AtlasTier, { flag: DirectoryFlag; packID: string }[]>;
+
+const countryName = (title: string) => placeOf(title).country ?? title;
 
 /** The Atlas: maps coloured by the flags you've learned, from countries down to towns. */
 export default function AtlasScreen() {
@@ -25,6 +47,7 @@ export default function AtlasScreen() {
   const reviews = useAppStore((s) => s.reviews);
   const [tier, setTier] = useState<AtlasTier>('countries');
   const [chosen, setChosen] = useState<Partial<Record<AtlasTier, string>>>({});
+  const [query, setQuery] = useState('');
 
   const learned = learnedByPack(Object.values(reviews));
   const entries = packsByLearned(tiers[tier], learned);
@@ -32,8 +55,21 @@ export default function AtlasScreen() {
   const totalLearned = tiers[tier].reduce((sum, entry) => sum + (learned[entry.id] ?? 0), 0);
   const totalFlags = tiers[tier].reduce((sum, entry) => sum + (entry.regionCount ?? 0), 0);
 
+  const needle = tier === 'countries' ? '' : fold(query.trim());
+  const packMatches = needle ? entries.filter((entry) => fold(entry.title).includes(needle)).slice(0, RESULTS) : [];
+  const placeMatches = needle ? tierPlaces[tier].filter(({ flag }) => fold(flag.n).includes(needle)).slice(0, RESULTS) : [];
+  const choose = (id: string) => {
+    setChosen({ ...chosen, [tier]: id });
+    setQuery('');
+  };
+
   return (
-    <ScrollView style={{ flex: 1, backgroundColor: palette.background }} contentContainerStyle={styles.page} contentInsetAdjustmentBehavior="automatic">
+    <ScrollView
+      style={{ flex: 1, backgroundColor: palette.background }}
+      contentContainerStyle={styles.page}
+      contentInsetAdjustmentBehavior="automatic"
+      keyboardShouldPersistTaps="handled">
+      <TabTitle title="Atlas" right={<ProfileButton />} />
       <View style={styles.depthHeader}>
         <Mono>ZOOM LEVEL</Mono>
         <Text style={{ fontFamily: Fonts.body, fontSize: 12, color: palette.secondaryText }}>
@@ -42,35 +78,85 @@ export default function AtlasScreen() {
       </View>
       <View style={styles.tierRow}>
         {ATLAS_TIERS.map((item) => (
-          <Chip key={item.id} label={item.title} selected={item.id === tier} onPress={() => setTier(item.id)} style={{ flexGrow: 1, justifyContent: 'center' }} />
+          <Chip
+            key={item.id}
+            label={item.title}
+            selected={item.id === tier}
+            onPress={() => {
+              setTier(item.id);
+              setQuery('');
+            }}
+            style={{ flexGrow: 1, justifyContent: 'center' }}
+          />
         ))}
       </View>
 
       {tier !== 'countries' && (
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.packChips} style={styles.packScroll}>
-          {entries.map((entry) => {
-            const place = placeOf(entry.title);
-            const count = learned[entry.id] ?? 0;
-            return (
-              <Chip
-                key={entry.id}
-                label={`${place.country ?? entry.title}${count ? ` · ${count}` : ''}`}
-                selected={entry.id === packID}
-                onPress={() => setChosen({ ...chosen, [tier]: entry.id })}
-              />
-            );
-          })}
-        </ScrollView>
-      )}
-      {tier === 'countries' && entries.length > 1 && (
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.packChips} style={styles.packScroll}>
-          {entries.map((entry) => (
-            <Chip key={entry.id} label={entry.title} selected={entry.id === packID} onPress={() => setChosen({ ...chosen, [tier]: entry.id })} />
-          ))}
-        </ScrollView>
+        <View style={[styles.search, { backgroundColor: palette.card }]}>
+          <Icon name="magnifier" size={16} color={palette.secondaryText} />
+          <TextInput
+            value={query}
+            onChangeText={setQuery}
+            placeholder={tier === 'cities' ? 'Search a country or town' : 'Search a country or region'}
+            placeholderTextColor={palette.secondaryText}
+            style={[styles.searchInput, { color: palette.text }]}
+            clearButtonMode="while-editing"
+            autoCorrect={false}
+            accessibilityLabel={tier === 'cities' ? 'Search a country or town' : 'Search a country or region'}
+          />
+        </View>
       )}
 
-      {packID ? <PackAtlas key={packID} packID={packID} /> : <Caption>No maps at this level yet.</Caption>}
+      {needle ? (
+        <View style={[styles.results, { backgroundColor: palette.card }]}>
+          {packMatches.length === 0 && placeMatches.length === 0 && (
+            <Caption style={{ padding: 16 }}>Nothing matches “{query.trim()}” at this zoom level.</Caption>
+          )}
+          {packMatches.map((entry, i) => (
+            <View key={entry.id}>
+              {i > 0 && <Separator />}
+              <Pressable onPress={() => choose(entry.id)} accessibilityRole="button" style={({ pressed }) => [styles.result, { opacity: pressed ? 0.6 : 1 }]}>
+                {entry.countryFlag ? <FlagImage flag={{ asset: entry.countryFlag }} width={36} height={24} cornerRadius={2} /> : <Icon name="globe" size={22} color={palette.secondaryText} />}
+                <View style={{ flex: 1 }}>
+                  <Text style={[styles.resultName, { color: palette.text }]}>{countryName(entry.title)}</Text>
+                  <Text style={[styles.resultSub, { color: palette.secondaryText }]}>{entry.title} · show the map</Text>
+                </View>
+              </Pressable>
+            </View>
+          ))}
+          {placeMatches.map(({ flag, packID }, i) => (
+            <View key={`${packID}/${flag.a}`}>
+              {(i > 0 || packMatches.length > 0) && <Separator />}
+              <Pressable
+                onPress={() => {
+                  choose(packID);
+                  router.push({ pathname: '/region', params: { packId: flag.p, regionId: flag.r } });
+                }}
+                accessibilityRole="button"
+                style={({ pressed }) => [styles.result, { opacity: pressed ? 0.6 : 1 }]}>
+                <FlagImage flag={{ asset: flag.a }} width={36} height={24} cornerRadius={2} />
+                <View style={{ flex: 1 }}>
+                  <Text style={[styles.resultName, { color: palette.text }]}>{flag.n}</Text>
+                  <Text style={[styles.resultSub, { color: palette.secondaryText }]}>{catalogEntry(packID)?.title}</Text>
+                </View>
+              </Pressable>
+            </View>
+          ))}
+        </View>
+      ) : (
+        <>
+          {entries.length > 1 && (
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.packChips} style={styles.packScroll}>
+              {entries.map((entry) => {
+                const count = learned[entry.id] ?? 0;
+                const label = tier === 'countries' ? entry.title : countryName(entry.title);
+                return <Chip key={entry.id} label={`${label}${count ? ` · ${count}` : ''}`} selected={entry.id === packID} onPress={() => choose(entry.id)} />;
+              })}
+            </ScrollView>
+          )}
+          {packID ? <PackAtlas key={packID} packID={packID} /> : <Caption>No maps at this level yet.</Caption>}
+        </>
+      )}
     </ScrollView>
   );
 }
@@ -115,9 +201,7 @@ function PackAtlas({ packID }: { packID: string }) {
         <Mono>{`${learnedRegions.length} FLAG${learnedRegions.length === 1 ? '' : 'S'}`}</Mono>
       </View>
       {learnedRegions.length === 0 ? (
-        <View style={{ gap: 10 }}>
-          <Caption>None yet. Flags show up here once you know them (after a few right answers).</Caption>
-        </View>
+        <Caption>None yet. Flags show up here once you know them (after a few right answers).</Caption>
       ) : (
         <View style={styles.grid}>
           {learnedRegions.map((region) => (
@@ -144,6 +228,12 @@ const styles = StyleSheet.create({
   page: { padding: 16, paddingBottom: 48, gap: 12 },
   depthHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   tierRow: { flexDirection: 'row', gap: 8 },
+  search: { flexDirection: 'row', alignItems: 'center', gap: 8, borderRadius: 999, paddingHorizontal: 14 },
+  searchInput: { flex: 1, fontFamily: Fonts.body, fontSize: 16, paddingVertical: 11 },
+  results: { borderRadius: 18, overflow: 'hidden' },
+  result: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 14, paddingVertical: 11 },
+  resultName: { fontFamily: Fonts.semibold, fontSize: 15 },
+  resultSub: { fontFamily: Fonts.body, fontSize: 12 },
   packScroll: { marginHorizontal: -16 },
   packChips: { gap: 8, paddingHorizontal: 16 },
   mapCard: { borderRadius: 22, overflow: 'hidden', paddingTop: 14, gap: 8 },

@@ -6,7 +6,9 @@ import { FlagCard } from '@/components/FlagCard';
 import { Icon } from '@/components/Icon';
 import { PackBrowser } from '@/components/PackBrowser';
 import { PackRow } from '@/components/PackRow';
+import { ProfileButton } from '@/components/ProfileButton';
 import { Chip } from '@/components/Specimen';
+import { TabTitle } from '@/components/TabTitle';
 import { Caption, Section, Separator } from '@/components/ui';
 import { catalog, catalogEntries, catalogEntry, entryLevel } from '@/data/catalog';
 import { flagDirectory } from '@/data/directory';
@@ -63,6 +65,7 @@ export default function LearnScreen() {
       contentContainerStyle={styles.page}
       contentInsetAdjustmentBehavior="automatic"
       keyboardShouldPersistTaps="handled">
+      <TabTitle title="Learn" right={<ProfileButton />} />
       <View style={[styles.search, { backgroundColor: palette.card }]}>
         <Icon name="magnifier" size={16} color={palette.secondaryText} />
         <TextInput

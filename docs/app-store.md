@@ -11,7 +11,8 @@ in the `flaggapp/` folder.
       and creates the certificates and provisioning profiles for you.
 - [ ] **(you)** Pick a final bundle ID if `com.julesherve.flagapp` isn't yours: change
       `ios.bundleIdentifier` and `android.package` in `flaggapp/app.json`, and the product IDs
-      (`com.julesherve.flagapp.level2` … `level5` and `allpacks`) in `src/services/purchases.ts`.
+      (`com.julesherve.flagapp.uncommon` and `com.julesherve.flagapp.niche`) in `src/services/purchases.ts`
+      and `store/NicheStandard.storekit`.
 - [ ] **(you)** Firebase: set up sign-in as described in `docs/setup-guide.md`, then
       **Firestore Database → Create database** (production mode) and paste `firestore.rules` into **Rules**.
 - [ ] **(you)** Give EAS the same keys as your `.env`: `npx eas-cli@latest env:create` for each
@@ -21,24 +22,21 @@ in the `flaggapp/` folder.
 
 ## 2. In-app purchases
 
-Packs are sold by **depth level**: the deeper the level, the more niche its flags and the
-higher its price. Known packs (Countries of the World, UK countries, US states), the
-daily challenge and the flag of the day are free.
+Packs are sold in three tiers. **Free**: Known packs (Countries of the World, UK countries, US
+states), the daily challenge and the flag of the day. **Uncommon** and **Niche** are one-off
+purchases; Niche includes everything in Uncommon.
 
-App Store Connect → your app → **Monetization → In-App Purchases → +**, five times. All are
+App Store Connect → your app → **Monetization → In-App Purchases → +**, twice. Both are
 **Non-Consumable** with **Family Sharing** on:
 
 | Product ID | Reference / display name | Suggested price | Description |
 | --- | --- | --- | --- |
-| `com.julesherve.flagapp.level2` | Regional | US$1.99 | Territories, famous states and flags from history. |
-| `com.julesherve.flagapp.level3` | Niche | US$2.99 | Provinces and regions most people couldn't name. |
-| `com.julesherve.flagapp.level4` | Deep cut | US$3.99 | Deep cuts for true flag fans. |
-| `com.julesherve.flagapp.level5` | Singular | US$4.99 | Municipalities and micro-states. Almost nobody knows these. |
-| `com.julesherve.flagapp.allpacks` | Everything | US$9.99 | Every depth level, plus every pack added later. |
+| `com.julesherve.flagapp.uncommon` | Uncommon | US$2.99 | Regional and Niche packs: territories, famous states and provinces, and flags from history. |
+| `com.julesherve.flagapp.niche` | Niche | US$5.99 | Deep cut and Singular packs, down to municipalities and micro-states. Includes Uncommon. |
 
-Each level is a separate purchase (owning Singular doesn't unlock Niche); "Everything"
-costs less than buying all four. Change the prices freely; the app shows whatever App Store
-Connect returns. Which packs are in which level is set in `tools/nicheness.json`.
+Change the prices freely; the app shows whatever App Store Connect returns. Which packs are in
+which tier follows each pack's depth level (`tools/nicheness.json`) and `TIERS` in
+`src/services/purchases.ts`.
 
 Review screenshot for each: the paywall ladder (You → Account & settings → Go deeper: unlock levels).
 
@@ -146,10 +144,9 @@ progress; to use captures from the Simulator instead, press ⌘S in the Simulato
 ## 7. Review notes
 
 > Sign-in is optional; all features can be reviewed without an account. Packs are sold in
-> five levels of depth. To test the in-app purchases, open any locked pack (e.g. "Japan —
-> Prefectures", in the Regional level) and tap "Unlock Regional", or use You → Account &
-> settings → Go deeper: unlock levels. Each level is a separate non-consumable purchase;
-> "Everything" unlocks all of them. Sign in with Apple is under You (the person button on
+> two non-consumable tiers, Uncommon and Niche (Niche includes Uncommon). To test them, open
+> any locked pack (e.g. "Japan — Prefectures") and tap "Unlock", or use You → Account &
+> settings → Go deeper: unlock more packs. Sign in with Apple is under You (the person button on
 > Today) → Account & settings. The home-screen widget is "Flag of the Day".
 
 ## 8. Build and submit

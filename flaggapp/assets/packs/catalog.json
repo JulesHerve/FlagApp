@@ -13,7 +13,8 @@
      "title": "Countries of the World",
      "subtitle": "193 UN members and 2 observer states",
      "regionCount": 195,
-     "available": true
+     "available": true,
+     "countryFlag": "Icons/PlanetEarth"
     },
     {
      "id": "territories",
@@ -39,7 +40,8 @@
      "subtitle": "Jersey, Guernsey, Isle of Man, Hong Kong, Macau",
      "niche": 28,
      "level": 2,
-     "available": false
+     "available": false,
+     "countryFlag": "Territories/Jersey"
     },
     {
      "id": "autonomous-regions",
@@ -47,7 +49,8 @@
      "subtitle": "Greenland, Faroes, Åland, Azores, Madeira and more",
      "niche": 50,
      "level": 3,
-     "available": false
+     "available": false,
+     "countryFlag": "Territories/Greenland"
     },
     {
      "id": "antarctic",
@@ -935,13 +938,14 @@
     },
     {
      "id": "tw-counties-cities",
+     "country": "TW",
      "niche": 60,
      "level": 4,
      "title": "Taiwan — Counties & Cities",
      "subtitle": "21 counties & cities",
-     "country": "TW",
      "regionCount": 21,
-     "available": true
+     "available": true,
+     "countryFlag": "PartiallyRecognised/Taiwan"
     },
     {
      "id": "th-provinces",
@@ -1117,7 +1121,8 @@
      "subtitle": "3 parts",
      "country": "SH",
      "regionCount": 3,
-     "available": true
+     "available": true,
+     "countryFlag": "Territories/SaintHelena"
     },
     {
      "id": "so-regions",
@@ -1264,7 +1269,8 @@
      "subtitle": "3 kingdoms",
      "country": "WF",
      "regionCount": 3,
-     "available": true
+     "available": true,
+     "countryFlag": "Territories/WallisAndFutuna"
     }
    ]
   },
@@ -1280,7 +1286,8 @@
      "title": "Former Countries",
      "subtitle": "States that no longer exist, shown on today's map",
      "regionCount": 18,
-     "available": true
+     "available": true,
+     "countryFlag": "FormerCountries/SovietUnion"
     },
     {
      "id": "soviet-republics",
@@ -1288,7 +1295,8 @@
      "subtitle": "Defunct subdivisions",
      "niche": 46,
      "level": 3,
-     "available": false
+     "available": false,
+     "countryFlag": "FormerCountries/SovietUnion"
     },
     {
      "id": "jp-han",
@@ -1404,5 +1412,5 @@
    ]
   }
  ],
- "rankedFlags": 2201
+ "rankedFlags": 2200
 }

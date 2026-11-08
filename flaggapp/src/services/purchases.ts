@@ -8,28 +8,69 @@ import { isExpoGo } from './auth';
 import { confirmAction } from './dialogs';
 
 /**
- * One-off purchases, one per nicheness level: the deeper the level, the more niche its packs
- * (and the higher its price). Mainstream packs and the daily challenge are free;
- * "Everything" unlocks every level, including packs added later.
+ * Three tiers: Free (Known packs), Uncommon (Regional and Niche packs) and Niche (Deep cut
+ * and Singular packs, and everything in Uncommon too). Each paid tier is a one-off purchase.
+ * The daily challenge and the flag of the day are free whatever their level.
  *
- * Real purchases use StoreKit / Google Play through expo-iap, which needs a development or
- * store build. In Expo Go and on the web there is no store, so a test store unlocks levels
- * for free, clearly labelled, so the paywall can still be tried out.
+ * Real purchases use StoreKit / Google Play through expo-iap, in an app built from Xcode (or
+ * EAS). On the web there is no store, so a test store unlocks tiers for free, clearly
+ * labelled, so the paywall can still be tried out.
  */
-export const EVERYTHING_PRODUCT_ID = 'com.julesherve.flagapp.allpacks';
+export type TierID = 'free' | 'uncommon' | 'niche';
 
-export function productIDForLevel(level: NicheLevel): string | null {
-  return level === NicheLevel.Mainstream ? null : `com.julesherve.flagapp.level${level}`;
+export interface Tier {
+  id: TierID;
+  title: string;
+  tagline: string;
+  /** The depth levels whose packs this tier unlocks. */
+  levels: NicheLevel[];
+  productID: string | null;
 }
 
-export const ALL_PRODUCT_IDS = [NicheLevel.OffTheBeatenTrack, NicheLevel.Niche, NicheLevel.VeryNiche, NicheLevel.UltraNiche]
-  .map((level) => productIDForLevel(level)!)
-  .concat(EVERYTHING_PRODUCT_ID);
+export const UNCOMMON_PRODUCT_ID = 'com.julesherve.flagapp.uncommon';
+export const NICHE_PRODUCT_ID = 'com.julesherve.flagapp.niche';
 
-/** Whether `owned` product IDs unlock a level. */
+export const TIERS: Tier[] = [
+  {
+    id: 'free',
+    title: 'Free',
+    tagline: 'The flags everyone has seen: countries of the world, US states, the UK.',
+    levels: [NicheLevel.Mainstream],
+    productID: null,
+  },
+  {
+    id: 'uncommon',
+    title: 'Uncommon',
+    tagline: 'Territories, famous states and provinces, and flags from history.',
+    levels: [NicheLevel.OffTheBeatenTrack, NicheLevel.Niche],
+    productID: UNCOMMON_PRODUCT_ID,
+  },
+  {
+    id: 'niche',
+    title: 'Niche',
+    tagline: 'Deep cuts down to municipalities and micro-states. Includes Uncommon.',
+    levels: [NicheLevel.VeryNiche, NicheLevel.UltraNiche],
+    productID: NICHE_PRODUCT_ID,
+  },
+];
+
+export const tierForLevel = (level: NicheLevel): Tier => TIERS.find((tier) => tier.levels.includes(level)) ?? TIERS[0];
+
+/** The purchase that unlocks a level's packs, or null when they're free. */
+export const productIDForLevel = (level: NicheLevel): string | null => tierForLevel(level).productID;
+
+export const ALL_PRODUCT_IDS = [UNCOMMON_PRODUCT_ID, NICHE_PRODUCT_ID];
+
+/** Whether `owned` product IDs unlock a level. Niche includes everything in Uncommon. */
 export function isLevelUnlocked(level: NicheLevel, owned: readonly string[]): boolean {
-  const id = productIDForLevel(level);
-  return id == null || owned.includes(id) || owned.includes(EVERYTHING_PRODUCT_ID);
+  switch (tierForLevel(level).id) {
+    case 'free':
+      return true;
+    case 'uncommon':
+      return owned.includes(UNCOMMON_PRODUCT_ID) || owned.includes(NICHE_PRODUCT_ID);
+    case 'niche':
+      return owned.includes(NICHE_PRODUCT_ID);
+  }
 }
 
 export interface StoreProduct {
@@ -40,15 +81,12 @@ export interface StoreProduct {
 
 /** Shown by the test store; real prices come from App Store Connect. */
 const TEST_PRODUCTS: StoreProduct[] = [
-  { id: 'com.julesherve.flagapp.level2', title: 'Regional', displayPrice: '$1.99' },
-  { id: 'com.julesherve.flagapp.level3', title: 'Niche', displayPrice: '$2.99' },
-  { id: 'com.julesherve.flagapp.level4', title: 'Deep cut', displayPrice: '$3.99' },
-  { id: 'com.julesherve.flagapp.level5', title: 'Singular', displayPrice: '$4.99' },
-  { id: EVERYTHING_PRODUCT_ID, title: 'Everything', displayPrice: '$9.99' },
+  { id: UNCOMMON_PRODUCT_ID, title: 'Uncommon', displayPrice: '$2.99' },
+  { id: NICHE_PRODUCT_ID, title: 'Niche', displayPrice: '$5.99' },
 ];
 
 interface PurchaseState {
-  /** "store" uses the App Store / Google Play; "test" is the free stand-in for Expo Go and web. */
+  /** "store" uses the App Store / Google Play; "test" is the free stand-in for the web. */
   mode: 'store' | 'test';
   products: Record<string, StoreProduct>;
   purchasingID: string | null;
@@ -128,7 +166,7 @@ export async function purchase(productID: string): Promise<void> {
     const product = usePurchases.getState().products[productID];
     const confirmed = await confirmAction(
       'Test purchase',
-      `Purchases need a development or App Store build. Here, "${product?.title ?? productID}" unlocks for free so you can try it out.`,
+      `Purchases need the iPhone app. Here, "${product?.title ?? productID}" unlocks for free so you can try it out.`,
       'Unlock',
       false,
     );

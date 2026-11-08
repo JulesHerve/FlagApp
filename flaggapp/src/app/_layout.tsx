@@ -83,7 +83,9 @@ export default function RootLayout() {
             <Stack.Screen name="paywall" options={{ presentation: 'modal', title: '' }} />
             <Stack.Screen name="region" options={{ presentation: 'modal', title: '' }} />
             <Stack.Screen name="share" options={{ presentation: 'modal', title: 'Share' }} />
-            <Stack.Screen name="you" options={{ headerShown: false }} />
+            <Stack.Screen name="you" options={{ presentation: 'modal', headerShown: false }} />
+            <Stack.Screen name="share-flag" options={{ presentation: 'modal', title: 'Share' }} />
+            <Stack.Screen name="share-shelf" options={{ presentation: 'modal', title: 'Share your shelf' }} />
             <Stack.Screen name="niches" options={{ presentation: 'modal', title: 'Your niches' }} />
           </Stack.Protected>
           <Stack.Protected guard={!onboarded}>

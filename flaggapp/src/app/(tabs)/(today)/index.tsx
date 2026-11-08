@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { Pressable, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { FlagCard } from '@/components/FlagCard';
@@ -37,7 +37,7 @@ export default function TodayScreen() {
   return (
     <ScrollView
       style={{ flex: 1, backgroundColor: palette.background }}
-      contentContainerStyle={[styles.page, { paddingTop: insets.top + 12 }]}>
+      contentContainerStyle={[styles.page, { paddingTop: insets.top + 4 }]}>
       <View style={styles.header}>
         <View style={{ flex: 1 }}>
           <Mono>{date.toUpperCase()}</Mono>
@@ -74,7 +74,7 @@ export default function TodayScreen() {
           <View style={styles.actions}>
             <AddToShelfButton packID={specimen.packID} regionID={specimen.regionID} style={{ flex: 1 }} />
             <Pressable
-              onPress={() => void Share.share({ message: `Today's flag on Niche Standard: ${specimen.name}. Do you know it?` }).catch(() => {})}
+              onPress={() => router.push({ pathname: '/share-flag', params: { packId: specimen.packID, regionId: specimen.regionID } })}
               accessibilityRole="button"
               accessibilityLabel="Share today's flag"
               style={({ pressed }) => [styles.round, { borderColor: palette.separator, opacity: pressed ? 0.6 : 1 }]}>

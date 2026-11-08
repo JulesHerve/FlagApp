@@ -278,6 +278,19 @@ export function answerTyped(state: QuizState, text: string, random: Random = Mat
   }
 }
 
+/**
+ * Whether the text typed so far is exactly a name of the answer (forgiving case, accents and
+ * punctuation), so the answer can be accepted as soon as it's typed, without pressing Check.
+ * A close spelling only counts when submitted.
+ */
+export function isTypedAnswerExact(state: QuizState, text: string): boolean {
+  const question = currentQuestion(state);
+  if (!question || state.outcome || !text.trim()) return false;
+  const matcher = new AnswerMatcher(state.pack.ignoredWords);
+  const otherNames = state.pack.regions.filter((region) => region.id !== question.answer.id).flatMap(allNames);
+  return matcher.check(text, allNames(question.answer), otherNames).kind === 'exact';
+}
+
 export function answerTapped(state: QuizState, region: Region | null, random: Random = Math.random): [QuizState, Review | null] {
   const question = currentQuestion(state);
   if (!question || state.outcome) return [state, null];

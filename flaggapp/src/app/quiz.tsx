@@ -13,7 +13,7 @@ import { Button, EmptyState, ProgressBar, StatTile } from '@/components/ui';
 import { catalog, type Region } from '@/data/catalog';
 import {
   advance, answerChoice, answeredCount, answerTapped, answerTyped, correctCount, createQuiz, currentQuestion,
-  finish, GAME_MODE_INFO, giveUp, hint, isCorrectOutcome, mistakes, nichestCorrect, quizProgress, tick, timeRemaining,
+  finish, GAME_MODE_INFO, giveUp, hint, isCorrectOutcome, isTypedAnswerExact, mistakes, nichestCorrect, quizProgress, tick, timeRemaining,
   type Outcome, type Question, type QuizState, type Review,
 } from '@/lib/quiz';
 import { Mastery, MASTERY_COLORS } from '@/lib/srs';
@@ -256,13 +256,18 @@ function TypeNameQuestion({ state, question, onSubmit, onGiveUp, onHint }: {
   const submit = () => {
     if (text.trim()) onSubmit(text);
   };
+  // Accept the answer the moment it's typed correctly; no Check button needed.
+  const change = (value: string) => {
+    setText(value);
+    if (isTypedAnswerExact(state, value)) onSubmit(value);
+  };
   return (
     <ScrollView contentContainerStyle={styles.question} keyboardShouldPersistTaps="handled">
       <FlagImage flag={question.answer.flag} width={320} height={190} cornerRadius={6} />
       <Text style={[styles.prompt, { color: palette.secondaryText }]}>Name this flag</Text>
       <TextInput
         value={text}
-        onChangeText={setText}
+        onChangeText={change}
         onSubmitEditing={submit}
         placeholder="Type the name…"
         placeholderTextColor={palette.secondaryText}
@@ -279,8 +284,7 @@ function TypeNameQuestion({ state, question, onSubmit, onGiveUp, onHint }: {
         <View style={styles.typeButtons}>
           <Button title="Hint" icon="lightbulb" kind="plain" size="small" onPress={() => setHintText(onHint())} />
           <View style={{ flex: 1 }} />
-          <Button title="Give up" kind="plain" size="small" onPress={onGiveUp} />
-          <Button title="Check" size="small" onPress={submit} disabled={!text.trim()} />
+          <Button title="Give up" kind="bordered" size="small" onPress={onGiveUp} />
         </View>
       )}
     </ScrollView>

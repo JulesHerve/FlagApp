@@ -308,14 +308,11 @@ through Firestore and merge with what's already on the device. Rules are in
 `firestore.rules`.
 
 **Payments**: in-app purchases through [expo-iap](https://github.com/hyochan/expo-iap)
-(StoreKit 2 / Google Play Billing), sold by depth level. Each level above Known is
-its own non-consumable purchase, priced higher the deeper it goes
-(`com.julesherve.flagapp.level2` … `level5`), and *Everything*
-(`com.julesherve.flagapp.allpacks`) unlocks them all. The paywall shows the ladder with the
-level you were trying to open highlighted. Known packs (Countries of the World, UK
-countries, US states), the daily challenge, the flag of the day and the shelf are free.
-In Xcode, `flaggapp/store/NicheStandard.storekit` tests purchases with no charge and no
-developer account; on the web, a clearly labelled test store unlocks levels for free.
+(StoreKit 2), in three tiers: **Free** (Known packs), **Uncommon** (`com.julesherve.flagapp.uncommon`:
+Regional and Niche packs) and **Niche** (`com.julesherve.flagapp.niche`: Deep cut and Singular
+packs, and everything in Uncommon). The daily challenge, the flag of the day and the shelf
+are free. In Xcode, `flaggapp/store/NicheStandard.storekit` tests purchases with no charge and
+no developer account; on the web, a clearly labelled test store unlocks tiers for free.
 
 **App Store paperwork**: `docs/app-store.md` (setup checklist, in-app purchase, privacy
 label, review notes, listing copy, screenshots) and `docs/privacy-policy.md`.

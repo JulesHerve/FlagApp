@@ -7,7 +7,11 @@
       "symbol": "globe.europe.africa.fill",
       "packs": [
         {
-          "id": "world-countries"
+          "id": "world-countries",
+          "icon": {
+            "asset": "Icons/PlanetEarth",
+            "url": "flags/PlanetEarth.svg"
+          }
         },
         {
           "id": "territories"
@@ -18,12 +22,14 @@
         {
           "id": "crown-dependencies",
           "title": "Crown Dependencies & SARs",
-          "subtitle": "Jersey, Guernsey, Isle of Man, Hong Kong, Macau"
+          "subtitle": "Jersey, Guernsey, Isle of Man, Hong Kong, Macau",
+          "icon": "Territories/Jersey"
         },
         {
           "id": "autonomous-regions",
           "title": "Autonomous Regions",
-          "subtitle": "Greenland, Faroes, Åland, Azores, Madeira and more"
+          "subtitle": "Greenland, Faroes, Åland, Azores, Madeira and more",
+          "icon": "Territories/Greenland"
         },
         {
           "id": "antarctic",
@@ -323,7 +329,8 @@
           "id": "lk-provinces"
         },
         {
-          "id": "tw-counties-cities"
+          "id": "tw-counties-cities",
+          "country": "TW"
         },
         {
           "id": "th-provinces"
@@ -458,12 +465,14 @@
       "symbol": "building.columns.fill",
       "packs": [
         {
-          "id": "former-countries"
+          "id": "former-countries",
+          "icon": "FormerCountries/SovietUnion"
         },
         {
           "id": "soviet-republics",
           "title": "Soviet & Yugoslav Republics",
-          "subtitle": "Defunct subdivisions"
+          "subtitle": "Defunct subdivisions",
+          "icon": "FormerCountries/SovietUnion"
         },
         {
           "id": "jp-han",

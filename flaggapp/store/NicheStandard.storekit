@@ -3,78 +3,33 @@
   "nonRenewingSubscriptions": [],
   "products": [
     {
-      "displayPrice": "1.99",
+      "displayPrice": "2.99",
       "familyShareable": true,
-      "internalID": "6740000001",
+      "internalID": "6740000101",
       "localizations": [
         {
-          "description": "Territories, famous states and flags from history.",
-          "displayName": "Regional",
+          "description": "Regional and Niche packs: territories, famous states and provinces, and flags from history.",
+          "displayName": "Uncommon",
           "locale": "en_US"
         }
       ],
-      "productID": "com.julesherve.flagapp.level2",
-      "referenceName": "Regional",
+      "productID": "com.julesherve.flagapp.uncommon",
+      "referenceName": "Uncommon",
       "type": "NonConsumable"
     },
     {
-      "displayPrice": "2.99",
+      "displayPrice": "5.99",
       "familyShareable": true,
-      "internalID": "6740000002",
+      "internalID": "6740000102",
       "localizations": [
         {
-          "description": "Provinces and regions most people couldn't name.",
+          "description": "Deep cut and Singular packs, down to municipalities and micro-states. Includes Uncommon.",
           "displayName": "Niche",
           "locale": "en_US"
         }
       ],
-      "productID": "com.julesherve.flagapp.level3",
+      "productID": "com.julesherve.flagapp.niche",
       "referenceName": "Niche",
-      "type": "NonConsumable"
-    },
-    {
-      "displayPrice": "3.99",
-      "familyShareable": true,
-      "internalID": "6740000003",
-      "localizations": [
-        {
-          "description": "Deep cuts for true flag fans.",
-          "displayName": "Deep cut",
-          "locale": "en_US"
-        }
-      ],
-      "productID": "com.julesherve.flagapp.level4",
-      "referenceName": "Deep cut",
-      "type": "NonConsumable"
-    },
-    {
-      "displayPrice": "4.99",
-      "familyShareable": true,
-      "internalID": "6740000004",
-      "localizations": [
-        {
-          "description": "Municipalities and micro-states. Almost nobody knows these.",
-          "displayName": "Singular",
-          "locale": "en_US"
-        }
-      ],
-      "productID": "com.julesherve.flagapp.level5",
-      "referenceName": "Singular",
-      "type": "NonConsumable"
-    },
-    {
-      "displayPrice": "9.99",
-      "familyShareable": true,
-      "internalID": "6740000005",
-      "localizations": [
-        {
-          "description": "Every depth level, plus every pack added later.",
-          "displayName": "Everything",
-          "locale": "en_US"
-        }
-      ],
-      "productID": "com.julesherve.flagapp.allpacks",
-      "referenceName": "Everything",
       "type": "NonConsumable"
     }
   ],

@@ -757,12 +757,16 @@ def build_basemap():
 
 
 def flag_for_country(built, iso):
-    """The bundled flag asset of a country in the world pack, for catalog icons."""
-    world = built.get("world-countries")
-    if not iso or not world:
+    """The bundled flag of a country (or a territory, or a partially recognised state such as
+    Taiwan), for catalog icons."""
+    if not iso:
         return None
-    region = next((r for r in world["regions"] if r["id"] == iso), None)
-    return region["flag"].get("asset") if region else None
+    for pack_id in ("world-countries", "partially-recognised", "territories"):
+        pack = built.get(pack_id) or {}
+        region = next((r for r in pack.get("regions", []) if r["id"] == iso), None)
+        if region and region["flag"].get("asset"):
+            return region["flag"]["asset"]
+    return None
 
 
 def build_flag_of_the_day(built):
@@ -797,7 +801,7 @@ def build_flag_directory(built):
     return {"flags": ordered, "packs": {k: sorted(set(v)) for k, v in packs.items()}}
 
 
-def build_catalog(built, nicheness, ranked_flags, report):
+def build_catalog(built, nicheness, ranked_flags, report, flag_sources):
     with open(os.path.join(HERE, "catalog.json"), encoding="utf-8") as f:
         catalog = json.load(f)
     catalog["rankedFlags"] = ranked_flags
@@ -820,7 +824,13 @@ def build_catalog(built, nicheness, ranked_flags, report):
                     entry["hasMap"] = False
             else:
                 entry["available"] = False
-            country_flag = flag_for_country(built, entry.get("country"))
+            # A pack's icon: catalog.json's "icon" (a bundled flag, or {asset, url} for one drawn
+            # just for the icon), else the flag of its country.
+            icon = entry.pop("icon", None)
+            if isinstance(icon, dict):
+                flag_sources[icon["asset"]] = icon["url"]
+                icon = icon["asset"]
+            country_flag = icon or flag_for_country(built, entry.get("country"))
             if country_flag:
                 entry["countryFlag"] = country_flag
             for k in [k for k, v in entry.items() if v is None]:
@@ -927,7 +937,7 @@ def main(argv):
         json.dump(build_flag_of_the_day(built), f, ensure_ascii=False, separators=(",", ":"))
 
     with open(os.path.join(OUT_PACKS, "catalog.json"), "w", encoding="utf-8") as f:
-        json.dump(build_catalog(built, nicheness, niche_index["total"], report), f, ensure_ascii=False, indent=1)
+        json.dump(build_catalog(built, nicheness, niche_index["total"], report, flag_sources), f, ensure_ascii=False, indent=1)
 
     write_app_indexes(built)
 
