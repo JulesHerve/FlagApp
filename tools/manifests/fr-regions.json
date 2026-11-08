@@ -121,8 +121,8 @@
       "aliases": [
         "Reunion"
       ],
-      "note": "Réunion has no official flag of its own and uses the French tricolour, so it isn't asked in quizzes. The radiant volcano flag, Lo Mahavéli, is widely flown but unofficial.",
-      "excludeFromQuiz": true
+      "note": "Lo Mahavéli, the radiant volcano flag, is the flag most Réunionnais fly. It's unofficial: officially Réunion uses the French tricolour.",
+      "flagUrl": "flags/Reunion.svg"
     },
     "FR-976": {
       "name": "Mayotte",

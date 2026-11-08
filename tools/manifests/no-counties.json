@@ -52,7 +52,8 @@
       "name": "Nordland"
     },
     "NO-31": {
-      "name": "Østfold"
+      "name": "Østfold",
+      "flagUrl": "flags/Ostfold.svg"
     },
     "NO-32": {
       "name": "Akershus"
@@ -64,7 +65,8 @@
       "name": "Innlandet"
     },
     "NO-39": {
-      "name": "Vestfold"
+      "name": "Vestfold",
+      "flagUrl": "flags/Vestfold.svg"
     },
     "NO-40": {
       "name": "Telemark"
@@ -82,7 +84,8 @@
       "name": "Troms"
     },
     "NO-56": {
-      "name": "Finnmark"
+      "name": "Finnmark",
+      "flagUrl": "flags/Finnmark.svg"
     }
   },
   "camera": {

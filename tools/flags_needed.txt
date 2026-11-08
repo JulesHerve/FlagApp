@@ -605,7 +605,7 @@ https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/FR/FR-OCC.svg	FrenchRegions/Occitania
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/FR/FR-PDL.svg	FrenchRegions/PaysDeLaLoire
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/FR/FR-PAC.svg	FrenchRegions/ProvenceAlpesCoteDAzur
-https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/FR/FR-974.svg	FrenchRegions/Reunion
+flags/Reunion.svg	FrenchRegions/Reunion
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/GA/GA-1.svg	GabonProvinces/Estuaire
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/GA/GA-2.svg	GabonProvinces/HautOgooue
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/GA/GA-3.svg	GabonProvinces/MoyenOgooue
@@ -1194,12 +1194,15 @@ https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/MK/MK-605.svg	NorthMacedonianMunicipalities/Zelino
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/MK/MK-204.svg	NorthMacedonianMunicipalities/Zrnovci
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/NO/NO-42.png	NorwegianCounties/Agder
+flags/Finnmark.svg	NorwegianCounties/Finnmark
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/NO/NO-34.svg	NorwegianCounties/Innlandet
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/NO/NO-15.svg	NorwegianCounties/MReOgRomsdal
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/NO/NO-18.svg	NorwegianCounties/Nordland
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/NO/NO-03.svg	NorwegianCounties/Oslo
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/NO/NO-11.svg	NorwegianCounties/Rogaland
+flags/Ostfold.svg	NorwegianCounties/Stfold
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/NO/NO-50.svg	NorwegianCounties/TrNdelag
+flags/Vestfold.svg	NorwegianCounties/Vestfold
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/NO/NO-46.svg	NorwegianCounties/Vestland
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/PK/PK-JK.svg	PakistanProvinces/AzadKashmir
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/PK/PK-BA.svg	PakistanProvinces/Balochistan
@@ -1273,7 +1276,9 @@ https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/PY/PY-15.svg	ParaguayDepartments/PresidenteHayes
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/PY/PY-2.jpg	ParaguayDepartments/SanPedro
 https://raw.githubusercontent.com/hampusborgos/country-flags/main/svg/xk.svg	PartiallyRecognised/Kosovo
+flags/NorthernCyprus.svg	PartiallyRecognised/NorthernCyprus
 https://raw.githubusercontent.com/hampusborgos/country-flags/main/svg/eh.svg	PartiallyRecognised/SahrawiArabDemocraticRepublic
+flags/Somaliland.svg	PartiallyRecognised/Somaliland
 https://raw.githubusercontent.com/hampusborgos/country-flags/main/svg/tw.svg	PartiallyRecognised/Taiwan
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/PE/PE-AMA.svg	PeruRegions/Amazonas
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/PE/PE-ANC.svg	PeruRegions/Ancash
@@ -1953,7 +1958,7 @@ https://raw.githubusercontent.com/hampusborgos/country-flags/main/svg/nf.svg	Ter
 https://raw.githubusercontent.com/hampusborgos/country-flags/main/svg/mp.svg	Territories/NorthernMarianaIslands
 https://raw.githubusercontent.com/hampusborgos/country-flags/main/svg/pn.svg	Territories/PitcairnIslands
 https://raw.githubusercontent.com/hampusborgos/country-flags/main/svg/pr.svg	Territories/PuertoRico
-https://raw.githubusercontent.com/hampusborgos/country-flags/main/svg/bl.svg	Territories/SaintBarthelemy
+flags/SaintBarthelemy.svg	Territories/SaintBarthelemy
 https://raw.githubusercontent.com/fonttools/region-flags/gh-pages/svg/SH.svg	Territories/SaintHelena
 https://raw.githubusercontent.com/hampusborgos/country-flags/main/svg/mf.svg	Territories/SaintMartin
 https://raw.githubusercontent.com/fonttools/region-flags/gh-pages/svg/PM.svg	Territories/SaintPierreAndMiquelon

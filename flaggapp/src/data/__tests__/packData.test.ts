@@ -54,5 +54,14 @@ test('nicheness puts famous flags first', () => {
 
 test('regions that share their parent country’s flag are not quizzed', () => {
   const territories = loadPack('territories')!;
-  for (const id of ['BL', 'MF']) expect(isQuizzable(territories.regions.find((r) => r.id === id)!)).toBe(false);
+  expect(isQuizzable(territories.regions.find((r) => r.id === 'MF')!)).toBe(false);
+});
+
+test('places with a widely flown local flag use it', () => {
+  const reunion = loadPack('fr-regions')!.regions.find((r) => r.id === 'FR-974')!;
+  expect(reunion.flag.asset).toBe('FrenchRegions/Reunion');
+  expect(isQuizzable(reunion)).toBe(true);
+  const barth = loadPack('territories')!.regions.find((r) => r.id === 'BL')!;
+  expect(barth.flag.asset).toBe('Territories/SaintBarthelemy');
+  expect(isQuizzable(barth)).toBe(true);
 });

@@ -154,8 +154,8 @@
       "flagUrl": "https://raw.githubusercontent.com/fonttools/region-flags/gh-pages/svg/PM.svg"
     },
     "BL": {
-      "note": "Overseas collectivity of France. Officially uses the French tricolour, so it isn't asked in quizzes.",
-      "excludeFromQuiz": true
+      "note": "Overseas collectivity of France. The local flag is shown; the French tricolour is the official flag.",
+      "flagUrl": "flags/SaintBarthelemy.svg"
     },
     "MF": {
       "note": "Overseas collectivity of France. Officially uses the French tricolour, so it isn't asked in quizzes.",

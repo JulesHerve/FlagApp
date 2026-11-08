@@ -52,11 +52,9 @@
     "Q34754": {
       "id": "SOMALILAND",
       "name": "Somaliland",
-      "flag": {
-        "wikidata": "Q34754"
-      },
       "difficulty": 3,
-      "note": "De facto independent; internationally considered part of Somalia"
+      "note": "De facto independent; internationally considered part of Somalia",
+      "flagUrl": "flags/Somaliland.svg"
     },
     "Q23681": {
       "id": "NORTHERN-CYPRUS",
@@ -65,11 +63,9 @@
         "Turkish Republic of Northern Cyprus",
         "TRNC"
       ],
-      "flag": {
-        "wikidata": "Q23681"
-      },
       "difficulty": 3,
-      "note": "Recognised only by Turkey; internationally considered part of Cyprus"
+      "note": "Recognised only by Turkey; internationally considered part of Cyprus",
+      "flagUrl": "flags/NorthernCyprus.svg"
     }
   }
 }
