@@ -1,0 +1,759 @@
+{
+  "id": "naval-ensigns",
+  "title": "Naval Ensigns",
+  "subtitle": "The flags navies fly at sea",
+  "category": "organisations",
+  "group": "Naval ensigns",
+  "folder": "NavalEnsigns",
+  "flagNote": "Name the country whose navy flies the ensign.",
+  "ignoredWords": [
+    "navy",
+    "naval",
+    "ensign",
+    "of",
+    "the",
+    "royal"
+  ],
+  "source": "none",
+  "flags": "custom",
+  "regions": [
+    {
+      "id": "ABKHAZIA",
+      "name": "Abkhazia",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Naval_Ensign_of_the_Republic_of_Abkhazia.svg/500px-Naval_Ensign_of_the_Republic_of_Abkhazia.svg.png",
+      "aliases": [
+        "Abkhazia Navy",
+        "Navy of Abkhazia"
+      ],
+      "note": "The naval ensign of Abkhazia."
+    },
+    {
+      "id": "ALBANIA",
+      "name": "Albania",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Naval_Ensign_of_Albania.svg/500px-Naval_Ensign_of_Albania.svg.png",
+      "aliases": [
+        "Albania Navy",
+        "Navy of Albania"
+      ],
+      "note": "The naval ensign of Albania."
+    },
+    {
+      "id": "ALGERIA",
+      "name": "Algeria",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Naval_Ensign_of_Algeria.svg/500px-Naval_Ensign_of_Algeria.svg.png",
+      "aliases": [
+        "Algeria Navy",
+        "Navy of Algeria"
+      ],
+      "note": "The naval ensign of Algeria."
+    },
+    {
+      "id": "AUSTRALIA",
+      "name": "Australia",
+      "difficulty": 1,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Naval_Ensign_of_Australia.svg/500px-Naval_Ensign_of_Australia.svg.png",
+      "aliases": [
+        "Australia Navy",
+        "Navy of Australia"
+      ],
+      "note": "The naval ensign of Australia."
+    },
+    {
+      "id": "BAHAMAS",
+      "name": "Bahamas",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Naval_Ensign_of_the_Bahamas.svg/500px-Naval_Ensign_of_the_Bahamas.svg.png",
+      "aliases": [
+        "Bahamas Navy",
+        "Navy of Bahamas"
+      ],
+      "note": "The naval ensign of Bahamas."
+    },
+    {
+      "id": "BANGLADESH",
+      "name": "Bangladesh",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Naval_Ensign_of_Bangladesh.svg/500px-Naval_Ensign_of_Bangladesh.svg.png",
+      "aliases": [
+        "Bangladesh Navy",
+        "Navy of Bangladesh"
+      ],
+      "note": "The naval ensign of Bangladesh."
+    },
+    {
+      "id": "BARBADOS",
+      "name": "Barbados",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Naval_Ensign_of_Barbados.svg/500px-Naval_Ensign_of_Barbados.svg.png",
+      "aliases": [
+        "Barbados Navy",
+        "Navy of Barbados"
+      ],
+      "note": "The naval ensign of Barbados."
+    },
+    {
+      "id": "BELGIUM",
+      "name": "Belgium",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Naval_Ensign_of_Belgium.svg/500px-Naval_Ensign_of_Belgium.svg.png",
+      "aliases": [
+        "Belgium Navy",
+        "Navy of Belgium"
+      ],
+      "note": "The naval ensign of Belgium."
+    },
+    {
+      "id": "BOLIVIA",
+      "name": "Bolivia",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Naval_ensign_of_Bolivia.svg/500px-Naval_ensign_of_Bolivia.svg.png",
+      "aliases": [
+        "Bolivia Navy",
+        "Navy of Bolivia"
+      ],
+      "note": "The naval ensign of Bolivia."
+    },
+    {
+      "id": "BRUNEI",
+      "name": "Brunei",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Naval_Ensign_of_Brunei.svg/500px-Naval_Ensign_of_Brunei.svg.png",
+      "aliases": [
+        "Brunei Navy",
+        "Navy of Brunei"
+      ],
+      "note": "The naval ensign of Brunei."
+    },
+    {
+      "id": "BULGARIA",
+      "name": "Bulgaria",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Naval_Ensign_of_Bulgaria.svg/500px-Naval_Ensign_of_Bulgaria.svg.png",
+      "aliases": [
+        "Bulgaria Navy",
+        "Navy of Bulgaria"
+      ],
+      "note": "The naval ensign of Bulgaria."
+    },
+    {
+      "id": "CANADA",
+      "name": "Canada",
+      "difficulty": 1,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Naval_ensign_of_Canada.svg/500px-Naval_ensign_of_Canada.svg.png",
+      "aliases": [
+        "Canada Navy",
+        "Navy of Canada"
+      ],
+      "note": "The naval ensign of Canada."
+    },
+    {
+      "id": "CHINA",
+      "name": "China",
+      "difficulty": 1,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Naval_Ensign_of_China.svg/500px-Naval_Ensign_of_China.svg.png",
+      "aliases": [
+        "China Navy",
+        "Navy of China"
+      ],
+      "note": "The naval ensign of China."
+    },
+    {
+      "id": "COLOMBIA",
+      "name": "Colombia",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Naval_Ensign_of_Colombia.svg/500px-Naval_Ensign_of_Colombia.svg.png",
+      "aliases": [
+        "Colombia Navy",
+        "Navy of Colombia"
+      ],
+      "note": "The naval ensign of Colombia."
+    },
+    {
+      "id": "CROATIA",
+      "name": "Croatia",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Naval_Ensign_of_Croatia.svg/500px-Naval_Ensign_of_Croatia.svg.png",
+      "aliases": [
+        "Croatia Navy",
+        "Navy of Croatia"
+      ],
+      "note": "The naval ensign of Croatia."
+    },
+    {
+      "id": "DENMARK",
+      "name": "Denmark",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Naval_Ensign_of_Denmark.svg/500px-Naval_Ensign_of_Denmark.svg.png",
+      "aliases": [
+        "Denmark Navy",
+        "Navy of Denmark"
+      ],
+      "note": "The naval ensign of Denmark."
+    },
+    {
+      "id": "DOMINICAN-REPUBLIC",
+      "name": "Dominican Republic",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Naval_Ensign_of_the_Dominican_Republic.svg/500px-Naval_Ensign_of_the_Dominican_Republic.svg.png",
+      "aliases": [
+        "Dominican Republic Navy",
+        "Navy of Dominican Republic"
+      ],
+      "note": "The naval ensign of Dominican Republic."
+    },
+    {
+      "id": "EGYPT",
+      "name": "Egypt",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Naval_Ensign_of_Egypt.svg/500px-Naval_Ensign_of_Egypt.svg.png",
+      "aliases": [
+        "Egypt Navy",
+        "Navy of Egypt"
+      ],
+      "note": "The naval ensign of Egypt."
+    },
+    {
+      "id": "ESTONIA",
+      "name": "Estonia",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Naval_ensign_of_Estonia.svg/500px-Naval_ensign_of_Estonia.svg.png",
+      "aliases": [
+        "Estonia Navy",
+        "Navy of Estonia"
+      ],
+      "note": "The naval ensign of Estonia."
+    },
+    {
+      "id": "FIJI",
+      "name": "Fiji",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Naval_Ensign_of_Fiji.svg/500px-Naval_Ensign_of_Fiji.svg.png",
+      "aliases": [
+        "Fiji Navy",
+        "Navy of Fiji"
+      ],
+      "note": "The naval ensign of Fiji."
+    },
+    {
+      "id": "FINLAND",
+      "name": "Finland",
+      "difficulty": 1,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Military_flag_of_Finland.svg/500px-Military_flag_of_Finland.svg.png",
+      "aliases": [
+        "Finland Navy",
+        "Navy of Finland"
+      ],
+      "note": "The naval ensign of Finland."
+    },
+    {
+      "id": "GHANA",
+      "name": "Ghana",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Naval_Ensign_of_Ghana.svg/500px-Naval_Ensign_of_Ghana.svg.png",
+      "aliases": [
+        "Ghana Navy",
+        "Navy of Ghana"
+      ],
+      "note": "The naval ensign of Ghana."
+    },
+    {
+      "id": "GERMANY",
+      "name": "Germany",
+      "difficulty": 1,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Naval_Ensign_of_Germany.svg/500px-Naval_Ensign_of_Germany.svg.png",
+      "aliases": [
+        "Germany Navy",
+        "Navy of Germany"
+      ],
+      "note": "The naval ensign of Germany."
+    },
+    {
+      "id": "GRENADA",
+      "name": "Grenada",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Naval_Ensign_of_Grenada.svg/500px-Naval_Ensign_of_Grenada.svg.png",
+      "aliases": [
+        "Grenada Navy",
+        "Navy of Grenada"
+      ],
+      "note": "The naval ensign of Grenada."
+    },
+    {
+      "id": "GUYANA",
+      "name": "Guyana",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Naval_ensign_of_Guyana.svg/500px-Naval_ensign_of_Guyana.svg.png",
+      "aliases": [
+        "Guyana Navy",
+        "Navy of Guyana"
+      ],
+      "note": "The naval ensign of Guyana."
+    },
+    {
+      "id": "HONDURAS",
+      "name": "Honduras",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Naval_Ensign_of_Honduras.svg/500px-Naval_Ensign_of_Honduras.svg.png",
+      "aliases": [
+        "Honduras Navy",
+        "Navy of Honduras"
+      ],
+      "note": "The naval ensign of Honduras."
+    },
+    {
+      "id": "HUNGARY",
+      "name": "Hungary",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Naval_Ensign_of_Hungary.svg/500px-Naval_Ensign_of_Hungary.svg.png",
+      "aliases": [
+        "Hungary Navy",
+        "Navy of Hungary"
+      ],
+      "note": "The naval ensign of Hungary."
+    },
+    {
+      "id": "INDIA",
+      "name": "India",
+      "difficulty": 1,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Naval_Ensign_of_India.svg/500px-Naval_Ensign_of_India.svg.png",
+      "aliases": [
+        "India Navy",
+        "Navy of India"
+      ],
+      "note": "The naval ensign of India."
+    },
+    {
+      "id": "ISRAEL",
+      "name": "Israel",
+      "difficulty": 1,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Naval_Ensign_of_Israel.svg/500px-Naval_Ensign_of_Israel.svg.png",
+      "aliases": [
+        "Israel Navy",
+        "Navy of Israel"
+      ],
+      "note": "The naval ensign of Israel."
+    },
+    {
+      "id": "ITALY",
+      "name": "Italy",
+      "difficulty": 1,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Naval_ensign_of_Italy.svg/500px-Naval_ensign_of_Italy.svg.png",
+      "aliases": [
+        "Italy Navy",
+        "Navy of Italy"
+      ],
+      "note": "The naval ensign of Italy."
+    },
+    {
+      "id": "JAMAICA",
+      "name": "Jamaica",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Naval_Ensign_of_Jamaica.svg/500px-Naval_Ensign_of_Jamaica.svg.png",
+      "aliases": [
+        "Jamaica Navy",
+        "Navy of Jamaica"
+      ],
+      "note": "The naval ensign of Jamaica."
+    },
+    {
+      "id": "JAPAN",
+      "name": "Japan",
+      "difficulty": 1,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Naval_Ensign_of_Japan.svg/500px-Naval_Ensign_of_Japan.svg.png",
+      "aliases": [
+        "Japan Navy",
+        "Navy of Japan"
+      ],
+      "note": "The Rising Sun flag of the Japan Maritime Self-Defense Force."
+    },
+    {
+      "id": "JORDAN",
+      "name": "Jordan",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Naval_Ensign_of_Jordan.svg/500px-Naval_Ensign_of_Jordan.svg.png",
+      "aliases": [
+        "Jordan Navy",
+        "Navy of Jordan"
+      ],
+      "note": "The naval ensign of Jordan."
+    },
+    {
+      "id": "KAZAKHSTAN",
+      "name": "Kazakhstan",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Naval_Ensign_of_Kazakhstan.svg/500px-Naval_Ensign_of_Kazakhstan.svg.png",
+      "aliases": [
+        "Kazakhstan Navy",
+        "Navy of Kazakhstan"
+      ],
+      "note": "The naval ensign of Kazakhstan."
+    },
+    {
+      "id": "KENYA",
+      "name": "Kenya",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Naval_Ensign_of_Kenya.svg/500px-Naval_Ensign_of_Kenya.svg.png",
+      "aliases": [
+        "Kenya Navy",
+        "Navy of Kenya"
+      ],
+      "note": "The naval ensign of Kenya."
+    },
+    {
+      "id": "LATVIA",
+      "name": "Latvia",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Naval_Ensign_of_Latvia.svg/500px-Naval_Ensign_of_Latvia.svg.png",
+      "aliases": [
+        "Latvia Navy",
+        "Navy of Latvia"
+      ],
+      "note": "The naval ensign of Latvia."
+    },
+    {
+      "id": "LIBYA",
+      "name": "Libya",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Naval_Ensign_of_Libya.svg/500px-Naval_Ensign_of_Libya.svg.png",
+      "aliases": [
+        "Libya Navy",
+        "Navy of Libya"
+      ],
+      "note": "The naval ensign of Libya."
+    },
+    {
+      "id": "LITHUANIA",
+      "name": "Lithuania",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Naval_Ensign_of_Lithuania.svg/500px-Naval_Ensign_of_Lithuania.svg.png",
+      "aliases": [
+        "Lithuania Navy",
+        "Navy of Lithuania"
+      ],
+      "note": "The naval ensign of Lithuania."
+    },
+    {
+      "id": "MALAYSIA",
+      "name": "Malaysia",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Naval_Ensign_of_Malaysia.svg/500px-Naval_Ensign_of_Malaysia.svg.png",
+      "aliases": [
+        "Malaysia Navy",
+        "Navy of Malaysia"
+      ],
+      "note": "The naval ensign of Malaysia."
+    },
+    {
+      "id": "MAURITIUS",
+      "name": "Mauritius",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Naval_Ensign_of_Mauritius.svg/500px-Naval_Ensign_of_Mauritius.svg.png",
+      "aliases": [
+        "Mauritius Navy",
+        "Navy of Mauritius"
+      ],
+      "note": "The naval ensign of Mauritius."
+    },
+    {
+      "id": "MOROCCO",
+      "name": "Morocco",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Naval_Ensign_of_Morocco.svg/500px-Naval_Ensign_of_Morocco.svg.png",
+      "aliases": [
+        "Morocco Navy",
+        "Navy of Morocco"
+      ],
+      "note": "The naval ensign of Morocco."
+    },
+    {
+      "id": "MYANMAR",
+      "name": "Myanmar",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Naval_Ensign_of_Myanmar.svg/500px-Naval_Ensign_of_Myanmar.svg.png",
+      "aliases": [
+        "Myanmar Navy",
+        "Navy of Myanmar"
+      ],
+      "note": "The naval ensign of Myanmar."
+    },
+    {
+      "id": "NEW-ZEALAND",
+      "name": "New Zealand",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Naval_Ensign_of_New_Zealand.svg/500px-Naval_Ensign_of_New_Zealand.svg.png",
+      "aliases": [
+        "New Zealand Navy",
+        "Navy of New Zealand"
+      ],
+      "note": "The naval ensign of New Zealand."
+    },
+    {
+      "id": "NIGERIA",
+      "name": "Nigeria",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Naval_Ensign_of_Nigeria.svg/500px-Naval_Ensign_of_Nigeria.svg.png",
+      "aliases": [
+        "Nigeria Navy",
+        "Navy of Nigeria"
+      ],
+      "note": "The naval ensign of Nigeria."
+    },
+    {
+      "id": "NORTH-KOREA",
+      "name": "North Korea",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Naval_Ensign_of_North_Korea.svg/500px-Naval_Ensign_of_North_Korea.svg.png",
+      "aliases": [
+        "North Korea Navy",
+        "Navy of North Korea"
+      ],
+      "note": "The naval ensign of North Korea."
+    },
+    {
+      "id": "OMAN",
+      "name": "Oman",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Naval_Ensign_of_Oman.svg/500px-Naval_Ensign_of_Oman.svg.png",
+      "aliases": [
+        "Oman Navy",
+        "Navy of Oman"
+      ],
+      "note": "The naval ensign of Oman."
+    },
+    {
+      "id": "PAKISTAN",
+      "name": "Pakistan",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Naval_Ensign_of_Pakistan.svg/500px-Naval_Ensign_of_Pakistan.svg.png",
+      "aliases": [
+        "Pakistan Navy",
+        "Navy of Pakistan"
+      ],
+      "note": "The naval ensign of Pakistan."
+    },
+    {
+      "id": "PAPUA-NEW-GUINEA",
+      "name": "Papua New Guinea",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Naval_Ensign_of_Papua_New_Guinea.svg/500px-Naval_Ensign_of_Papua_New_Guinea.svg.png",
+      "aliases": [
+        "Papua New Guinea Navy",
+        "Navy of Papua New Guinea"
+      ],
+      "note": "The naval ensign of Papua New Guinea."
+    },
+    {
+      "id": "POLAND",
+      "name": "Poland",
+      "difficulty": 1,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Naval_Ensign_of_Poland.svg/500px-Naval_Ensign_of_Poland.svg.png",
+      "aliases": [
+        "Poland Navy",
+        "Navy of Poland"
+      ],
+      "note": "The naval ensign of Poland."
+    },
+    {
+      "id": "RUSSIA",
+      "name": "Russia",
+      "difficulty": 1,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Naval_ensign_of_Russia.svg/500px-Naval_ensign_of_Russia.svg.png",
+      "aliases": [
+        "Russia Navy",
+        "Navy of Russia"
+      ],
+      "note": "The St Andrew's flag, first used by Peter the Great."
+    },
+    {
+      "id": "SAINT-KITTS-AND-NEVIS",
+      "name": "Saint Kitts and Nevis",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Naval_Ensign_of_Saint_Kitts_and_Nevis.svg/500px-Naval_Ensign_of_Saint_Kitts_and_Nevis.svg.png",
+      "aliases": [
+        "Saint Kitts and Nevis Navy",
+        "Navy of Saint Kitts and Nevis"
+      ],
+      "note": "The naval ensign of Saint Kitts and Nevis."
+    },
+    {
+      "id": "SAUDI-ARABIA",
+      "name": "Saudi Arabia",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Naval_Ensign_of_Saudi_Arabia.svg/500px-Naval_Ensign_of_Saudi_Arabia.svg.png",
+      "aliases": [
+        "Saudi Arabia Navy",
+        "Navy of Saudi Arabia"
+      ],
+      "note": "The naval ensign of Saudi Arabia."
+    },
+    {
+      "id": "SERBIA",
+      "name": "Serbia",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Naval_Ensign_of_Serbia.svg/500px-Naval_Ensign_of_Serbia.svg.png",
+      "aliases": [
+        "Serbia Navy",
+        "Navy of Serbia"
+      ],
+      "note": "The naval ensign of Serbia."
+    },
+    {
+      "id": "SIERRA-LEONE",
+      "name": "Sierra Leone",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Naval_Ensign_of_Sierra_Leone.svg/500px-Naval_Ensign_of_Sierra_Leone.svg.png",
+      "aliases": [
+        "Sierra Leone Navy",
+        "Navy of Sierra Leone"
+      ],
+      "note": "The naval ensign of Sierra Leone."
+    },
+    {
+      "id": "SINGAPORE",
+      "name": "Singapore",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Naval_Ensign_of_Singapore.svg/500px-Naval_Ensign_of_Singapore.svg.png",
+      "aliases": [
+        "Singapore Navy",
+        "Navy of Singapore"
+      ],
+      "note": "The naval ensign of Singapore."
+    },
+    {
+      "id": "SOLOMON-ISLANDS",
+      "name": "Solomon Islands",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Naval_Ensign_of_the_Solomon_Islands.svg/500px-Naval_Ensign_of_the_Solomon_Islands.svg.png",
+      "aliases": [
+        "Solomon Islands Navy",
+        "Navy of Solomon Islands"
+      ],
+      "note": "The naval ensign of Solomon Islands."
+    },
+    {
+      "id": "SOUTH-AFRICA",
+      "name": "South Africa",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Naval_Ensign_of_South_Africa.svg/500px-Naval_Ensign_of_South_Africa.svg.png",
+      "aliases": [
+        "South Africa Navy",
+        "Navy of South Africa"
+      ],
+      "note": "The naval ensign of South Africa."
+    },
+    {
+      "id": "SRI-LANKA",
+      "name": "Sri Lanka",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Naval_Ensign_of_Sri_Lanka.svg/500px-Naval_Ensign_of_Sri_Lanka.svg.png",
+      "aliases": [
+        "Sri Lanka Navy",
+        "Navy of Sri Lanka"
+      ],
+      "note": "The naval ensign of Sri Lanka."
+    },
+    {
+      "id": "SUDAN",
+      "name": "Sudan",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Naval_Ensign_of_Sudan.svg/500px-Naval_Ensign_of_Sudan.svg.png",
+      "aliases": [
+        "Sudan Navy",
+        "Navy of Sudan"
+      ],
+      "note": "The naval ensign of Sudan."
+    },
+    {
+      "id": "SWEDEN",
+      "name": "Sweden",
+      "difficulty": 1,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Naval_ensign_of_Sweden.svg/500px-Naval_ensign_of_Sweden.svg.png",
+      "aliases": [
+        "Sweden Navy",
+        "Navy of Sweden"
+      ],
+      "note": "Swallow-tailed, like Sweden's other state flags."
+    },
+    {
+      "id": "THAILAND",
+      "name": "Thailand",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Naval_Ensign_of_Thailand.svg/500px-Naval_Ensign_of_Thailand.svg.png",
+      "aliases": [
+        "Thailand Navy",
+        "Navy of Thailand"
+      ],
+      "note": "The naval ensign of Thailand."
+    },
+    {
+      "id": "TONGA",
+      "name": "Tonga",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Naval_Ensign_of_Tonga.svg/500px-Naval_Ensign_of_Tonga.svg.png",
+      "aliases": [
+        "Tonga Navy",
+        "Navy of Tonga"
+      ],
+      "note": "The naval ensign of Tonga."
+    },
+    {
+      "id": "TRINIDAD-AND-TOBAGO",
+      "name": "Trinidad and Tobago",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Naval_Ensign_of_Trinidad_and_Tobago.svg/500px-Naval_Ensign_of_Trinidad_and_Tobago.svg.png",
+      "aliases": [
+        "Trinidad and Tobago Navy",
+        "Navy of Trinidad and Tobago"
+      ],
+      "note": "The naval ensign of Trinidad and Tobago."
+    },
+    {
+      "id": "UKRAINE",
+      "name": "Ukraine",
+      "difficulty": 1,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Naval_Ensign_of_Ukraine.svg/500px-Naval_Ensign_of_Ukraine.svg.png",
+      "aliases": [
+        "Ukraine Navy",
+        "Navy of Ukraine"
+      ],
+      "note": "The naval ensign of Ukraine."
+    },
+    {
+      "id": "UNITED-KINGDOM",
+      "name": "United Kingdom",
+      "difficulty": 1,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Naval_ensign_of_the_United_Kingdom.svg/500px-Naval_ensign_of_the_United_Kingdom.svg.png",
+      "aliases": [
+        "United Kingdom Navy",
+        "Navy of United Kingdom"
+      ],
+      "note": "The White Ensign of the Royal Navy."
+    },
+    {
+      "id": "VANUATU",
+      "name": "Vanuatu",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Naval_Ensign_of_Vanuatu.svg/500px-Naval_Ensign_of_Vanuatu.svg.png",
+      "aliases": [
+        "Vanuatu Navy",
+        "Navy of Vanuatu"
+      ],
+      "note": "The naval ensign of Vanuatu."
+    },
+    {
+      "id": "UNITED-STATES",
+      "name": "United States",
+      "difficulty": 1,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Flag_of_the_United_States_Navy.svg/500px-Flag_of_the_United_States_Navy.svg.png",
+      "aliases": [
+        "US Navy",
+        "United States Navy",
+        "USA"
+      ],
+      "note": "US Navy ships fly the national flag as their ensign; this is the Navy's own flag."
+    }
+  ]
+}

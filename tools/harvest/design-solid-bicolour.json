@@ -1,0 +1,1042 @@
+{
+ "id": "design-solid-bicolour",
+ "title": "Solid & Bicolour Flags",
+ "subtitle": "Plain fields, charged fields and two-colour flags",
+ "category": "design",
+ "group": "Flags by design",
+ "folder": "Design",
+ "flagNote": "From Wikipedia's list of flags by design.",
+ "ignoredWords": [
+  "flag",
+  "of",
+  "the"
+ ],
+ "items": [
+  {
+   "name": "Switzerland",
+   "difficulty": 1,
+   "note": "Flag of Switzerland. /> — the aspect ratio is 1:1 — square-shaped.",
+   "aliases": [],
+   "asset": "Countries/Switzerland"
+  },
+  {
+   "name": "Vatican City",
+   "difficulty": 1,
+   "note": "Flag of Vatican City. /> — the aspect ratio was defined as 1:1 in Article 23 of the 2023 Fundamental Law of Vatican City State — square-shaped — the prior flag of 2001→2023 was, but did not have to be square-shaped..",
+   "aliases": [],
+   "asset": "Countries/VaticanCity"
+  },
+  {
+   "name": "Wiphala",
+   "difficulty": 3,
+   "note": "Wiphala. /> — the aspect ratio is 1:1 — square-shaped — with implied 13 diagonals of squares in a rainbow pattern of seven colours in a seven-by-seven square.",
+   "aliases": [],
+   "files": [
+    "Banner of the Qulla Suyu (1979).svg"
+   ]
+  },
+  {
+   "name": "Belgium",
+   "difficulty": 1,
+   "note": "Flag of Belgium. /> — the aspect ratio is 13:15 ≈ 1:1.1538.",
+   "aliases": [],
+   "asset": "Countries/Belgium"
+  },
+  {
+   "name": "Monaco",
+   "difficulty": 1,
+   "note": "Flag of Monaco. /> — the aspect ratio is 4:5 ≡ 1:1.25.",
+   "aliases": [],
+   "asset": "Countries/Monaco"
+  },
+  {
+   "name": "Niger",
+   "difficulty": 1,
+   "note": "Flag of Niger. /> — the aspect ratio is 6:7 ≈ 1:1.667.",
+   "aliases": [],
+   "asset": "Countries/Niger"
+  },
+  {
+   "name": "France",
+   "difficulty": 1,
+   "note": "Flag of France. /> — the aspect ratio is 2:3, one of the most common and conventional aspect ratios for national flags.",
+   "aliases": [],
+   "asset": "Countries/France"
+  },
+  {
+   "name": "Togo",
+   "difficulty": 1,
+   "note": "Flag of Togo. /> — the aspect ratio is of Fibonacci's golden ratio that is approximately 1:1.618 ≈ 13:21.",
+   "aliases": [],
+   "asset": "Countries/Togo"
+  },
+  {
+   "name": "El Salvador",
+   "difficulty": 3,
+   "note": "Flag of El Salvador. /> — the aspect ratio is 18:29 ≈ 1:1.611.",
+   "aliases": [],
+   "files": [
+    "Civil Ensign of El Salvador.svg"
+   ]
+  },
+  {
+   "name": "Qatar",
+   "difficulty": 1,
+   "note": "Flag of Qatar. /> — the largest aspect ratio of any national flag — being over 2½ times as long as the height — of 11:28 ≈ 1:2.545.",
+   "aliases": [],
+   "asset": "Countries/Qatar"
+  },
+  {
+   "name": "Republic of Venice / The Banner of Saint Mark the Evangelist",
+   "difficulty": 3,
+   "note": "Flag of the Republic of Venice / The Banner of Saint Mark the Evangelist. /> — an oblong flag with six fringes also serve to prevent damage being caused to the central section of the flag by wind..",
+   "aliases": [],
+   "files": [
+    "Flag of Republic of Venice (1659-1675).svg"
+   ]
+  },
+  {
+   "name": "Venice",
+   "difficulty": 3,
+   "note": "Flag of Venice. /> — an oblong flag with six fringes in a simplified variation of the Banner of Saint Mark, but still highly decorated orle bordered with insets of the Madonna and Child with Christian saints.",
+   "aliases": [],
+   "files": [
+    "Flag of Venice.svg"
+   ]
+  },
+  {
+   "name": "Denmark",
+   "difficulty": 3,
+   "note": "Flag of Denmark. /> — a swallowtail shape particular to Nordic nations.",
+   "aliases": [],
+   "files": [
+    "Flag of Denmark (state).svg"
+   ]
+  },
+  {
+   "name": "Iceland",
+   "difficulty": 3,
+   "note": "Flag of Iceland. /> — a swallowtail shape particular to Nordic nations.",
+   "aliases": [],
+   "files": [
+    "Flag of Iceland (state).svg"
+   ]
+  },
+  {
+   "name": "Norway",
+   "difficulty": 1,
+   "note": "Flag of Norway. /> — a swallowtail shape particular to Nordic nations.",
+   "aliases": [],
+   "asset": "Countries/Norway"
+  },
+  {
+   "name": "Ohio",
+   "difficulty": 3,
+   "note": "Flag of Ohio, United States. /> — a non-rectangular guidon (burgee) form — the only U.S. state flag not rectangular — with a proportion of 8:13.",
+   "aliases": [],
+   "files": [
+    "Flag of Ohio.svg"
+   ]
+  },
+  {
+   "name": "China",
+   "difficulty": 3,
+   "note": "Flag of China. /> — a triangular pennon form.",
+   "aliases": [],
+   "files": [
+    "Flag of China (1862–1889).svg"
+   ]
+  },
+  {
+   "name": "Nepal",
+   "difficulty": 1,
+   "note": "Flag of Nepal. /> — currently the only non-rectangular national civil flag — being made with 5 sides — and the only one that is taller than wide, with the bordering aspect ratio of ≈ 6:5.",
+   "aliases": [],
+   "asset": "Countries/Nepal"
+  },
+  {
+   "name": "Raven banner",
+   "difficulty": 3,
+   "note": "Raven banner. /> — a tasseled circle quadrant shape.",
+   "aliases": [],
+   "files": [
+    "Raven Banner.svg"
+   ]
+  },
+  {
+   "name": "Old Bruneian Sultanate",
+   "difficulty": 3,
+   "note": "Flag of Old Bruneian Sultanate. /> (1368–1888).",
+   "aliases": [],
+   "files": [
+    "File:Old Flag of Brunei.svg"
+   ]
+  },
+  {
+   "name": "Afghanistan",
+   "difficulty": 3,
+   "note": "Flag of Afghanistan. /> (used from 1709–1738 and 1880–1901).",
+   "aliases": [],
+   "files": [
+    "File:Black flag.svg"
+   ]
+  },
+  {
+   "name": "North Yemen",
+   "difficulty": 3,
+   "note": "Flag of North Yemen. /> (1918–1923).",
+   "aliases": [],
+   "files": [
+    "File:Flag of Yemen 1918.svg"
+   ]
+  },
+  {
+   "name": "Libya",
+   "difficulty": 3,
+   "note": "Flag of Libya. /> (1977–2011).",
+   "aliases": [],
+   "files": [
+    "Flag of Libya (1977-2011).svg"
+   ]
+  },
+  {
+   "name": "Crimean People's Republic",
+   "difficulty": 3,
+   "note": "Flag of the Crimean People's Republic. /> (1917).",
+   "aliases": [],
+   "files": [
+    "File:Flag of Crimean People's Republic 1917.svg"
+   ]
+  },
+  {
+   "name": "Socialist Soviet Republic of Lithuania and Belorussia",
+   "difficulty": 3,
+   "note": "Flag of the Socialist Soviet Republic of Lithuania and Belorussia. /> (1919–1920).",
+   "aliases": [],
+   "files": [
+    "File:Flag of the Lithuanian-Byelorussian SSR.svg"
+   ]
+  },
+  {
+   "name": "Japan",
+   "difficulty": 1,
+   "note": "Flag of Japan. /> — white flag, charged with a centered red circular disc representing the sun, embodying the name Land of the Rising Sun.",
+   "aliases": [],
+   "asset": "Countries/Japan"
+  },
+  {
+   "name": "Rapa Nui",
+   "difficulty": 3,
+   "note": "Flag of Rapa Nui. /> — white flag, charged with a centered red Rei Miru, an ornamental Easter Island wearable wood carving.",
+   "aliases": [],
+   "files": [
+    "Flag of Rapa Nui, Chile.svg"
+   ]
+  },
+  {
+   "name": "Corsica",
+   "difficulty": 3,
+   "note": "Flag of Corsica. /> — white flag, charged with a Moor's head in black.",
+   "aliases": [],
+   "files": [
+    "Flag of Corsica.svg"
+   ]
+  },
+  {
+   "name": "South Korea",
+   "difficulty": 1,
+   "note": "Flag of South Korea. /> — white flag, charged with the Taegeuk and four black trigrams.",
+   "aliases": [],
+   "asset": "Countries/SouthKorea"
+  },
+  {
+   "name": "Olympic Flag",
+   "difficulty": 3,
+   "note": "Olympic Flag. /> — white flag, charged with the Olympic rings in blue, yellow, black, green, and red, representing the five continents Europe, Asia, Africa, America, and Oceania.",
+   "aliases": [],
+   "files": [
+    "Olympic flag.svg"
+   ]
+  },
+  {
+   "name": "New Mexico",
+   "difficulty": 3,
+   "note": "Flag of New Mexico, United States. /> — yellow flag, charged with a centered red Zia Pueblo sun symbol, colors of the Flag of Spain representing Hispano Nuevo México.",
+   "aliases": [],
+   "files": [
+    "Flag of New Mexico.svg"
+   ]
+  },
+  {
+   "name": "Silver fern flag — black flag charged with a silver fern",
+   "difficulty": 3,
+   "note": "Silver fern flag — black flag charged with a silver fern.",
+   "aliases": [],
+   "files": [
+    "Silver fern flag.svg"
+   ]
+  },
+  {
+   "name": "Turkey — red flag",
+   "difficulty": 3,
+   "note": "Flag of Turkey — red flag, charged with a white star and crescent.",
+   "aliases": [],
+   "files": [
+    "Flag of Turkey.svg"
+   ]
+  },
+  {
+   "name": "People's Republic of China",
+   "difficulty": 1,
+   "note": "Flag of the People's Republic of China. /> — red flag, charged with yellow canton stars in the top left corner, colors reminiscent of the Flag of the Qing dynasty and the Flag of the Republic of China.",
+   "aliases": [],
+   "asset": "Countries/China"
+  },
+  {
+   "name": "Bangladesh",
+   "difficulty": 1,
+   "note": "Flag of Bangladesh. /> — green flag, charged with a red disc on hoist.",
+   "aliases": [],
+   "asset": "Countries/Bangladesh"
+  },
+  {
+   "name": "Commonwealth of Nations",
+   "difficulty": 3,
+   "note": "Flag of the Commonwealth of Nations.",
+   "aliases": [],
+   "files": [
+    "Commonwealth Flag 2013.svg"
+   ]
+  },
+  {
+   "name": "New Hampshire",
+   "difficulty": 3,
+   "note": "Flag of New Hampshire, United States — an example of a Seal on a bedsheet design.",
+   "aliases": [],
+   "files": [
+    "Flag of New Hampshire.svg"
+   ]
+  },
+  {
+   "name": "Crimean Regional Government",
+   "difficulty": 3,
+   "note": "Flag of the Crimean Regional Government.",
+   "aliases": [],
+   "files": [
+    "File:Flag of the Crimean Regional Government.svg"
+   ]
+  },
+  {
+   "name": "Armenian Kingdom of Cilicia",
+   "difficulty": 3,
+   "note": "Flag of the Armenian Kingdom of Cilicia.",
+   "aliases": [],
+   "files": [
+    "File:Flag of the Rubenid Dynasty.svg"
+   ]
+  },
+  {
+   "name": "Azerbaijan Democratic Republic",
+   "difficulty": 3,
+   "note": "Flag of the Azerbaijan Democratic Republic.",
+   "aliases": [],
+   "files": [
+    "Flag of the Democratic Republic of Azerbaijan (1918).svg"
+   ]
+  },
+  {
+   "name": "Republic of Aras",
+   "difficulty": 3,
+   "note": "Flag of the Republic of Aras.",
+   "aliases": [],
+   "files": [
+    "Flag of the Republic of Aras.svg"
+   ]
+  },
+  {
+   "name": "Central Lithuania",
+   "difficulty": 3,
+   "note": "Flag of Central Lithuania.",
+   "aliases": [],
+   "files": [
+    "Flag of Central Lithuania 1920.svg"
+   ]
+  },
+  {
+   "name": "Principality of Moldavia",
+   "difficulty": 3,
+   "note": "Flag of the Principality of Moldavia.",
+   "aliases": [],
+   "files": [
+    "Flag of Moldavia.svg"
+   ]
+  },
+  {
+   "name": "Navarre",
+   "difficulty": 3,
+   "note": "Flag of Navarre, Spain.",
+   "aliases": [],
+   "files": [
+    "Bandera de Navarra.svg"
+   ]
+  },
+  {
+   "name": "Andean Community",
+   "difficulty": 3,
+   "note": "Flag of the Andean Community.",
+   "aliases": [],
+   "files": [
+    "Flag of the Andean Community of Nations.svg"
+   ]
+  },
+  {
+   "name": "Earth (John McConnell)",
+   "difficulty": 3,
+   "note": "Flag of Earth (John McConnell).",
+   "aliases": [],
+   "files": [
+    "Earth Day Flag.png"
+   ]
+  },
+  {
+   "name": "Earth (Oskar Pernefeldt)",
+   "difficulty": 3,
+   "note": "Flag of Earth (Oskar Pernefeldt).",
+   "aliases": [],
+   "files": [
+    "International Flag of Planet Earth.svg"
+   ]
+  },
+  {
+   "name": "Earth (Tijs Bonekamp)",
+   "difficulty": 3,
+   "note": "Flag of Earth (Tijs Bonekamp).",
+   "aliases": [],
+   "files": [
+    "BandeiraBlueDot.svg"
+   ]
+  },
+  {
+   "name": "World Service Authority",
+   "difficulty": 3,
+   "note": "Flag of the World Service Authority.",
+   "aliases": [],
+   "files": [
+    "World Citizen Flag.svg"
+   ]
+  },
+  {
+   "name": "East Turkestan independence movement",
+   "difficulty": 3,
+   "note": "Flag of the East Turkestan independence movement.",
+   "aliases": [],
+   "files": [
+    "Kokbayraq flag.svg"
+   ]
+  },
+  {
+   "name": "Workers' Party of Korea",
+   "difficulty": 3,
+   "note": "Flag of the Workers' Party of Korea.",
+   "aliases": [],
+   "files": [
+    "Flag of the Workers' Party of Korea.svg"
+   ]
+  },
+  {
+   "name": "Supreme Commander of the Korean People's Army",
+   "difficulty": 3,
+   "note": "Flag of the Supreme Commander of the Korean People's Army.",
+   "aliases": [],
+   "files": [
+    "Standard of the Supreme Commander of the Korean People's Army.svg"
+   ]
+  },
+  {
+   "name": "President of South Korea",
+   "difficulty": 3,
+   "note": "Flag of the President of South Korea.",
+   "aliases": [],
+   "files": [
+    "Flag of the President of South Korea.svg"
+   ]
+  },
+  {
+   "name": "Government of South Korea",
+   "difficulty": 3,
+   "note": "Flag of the Government of South Korea.",
+   "aliases": [],
+   "files": [
+    "Flag of the Government of the Republic of Korea.svg"
+   ]
+  },
+  {
+   "name": "Adygea",
+   "difficulty": 3,
+   "note": "Flag of Adygea, Southern Federal District, Russia.",
+   "aliases": [],
+   "files": [
+    "Flag of Adygea.svg"
+   ]
+  },
+  {
+   "name": "Kalmykia",
+   "difficulty": 3,
+   "note": "Flag of Kalmykia, Southern Federal District, Russia.",
+   "aliases": [],
+   "files": [
+    "Flag of Kalmykia.svg"
+   ]
+  },
+  {
+   "name": "Krasnoyarsk Krai",
+   "difficulty": 3,
+   "note": "Flag of Krasnoyarsk Krai, Siberian Federal District, Russia.",
+   "aliases": [],
+   "files": [
+    "Flag of Krasnoyarsk Krai.svg"
+   ]
+  },
+  {
+   "name": "Bryansk Oblast",
+   "difficulty": 3,
+   "note": "Flag of Bryansk Oblast, Central Federal District, Russia.",
+   "aliases": [],
+   "files": [
+    "Flag of Bryansk Oblast.svg"
+   ]
+  },
+  {
+   "name": "Orenburg Oblast",
+   "difficulty": 3,
+   "note": "Flag of Orenburg Oblast, Volga Federal District, Russia.",
+   "aliases": [],
+   "files": [
+    "Flag of Orenburg Oblast.svg"
+   ]
+  },
+  {
+   "name": "Sakhalin Oblast",
+   "difficulty": 3,
+   "note": "Flag of Sakhalin Oblast, Far Eastern Federal District, Russia.",
+   "aliases": [],
+   "files": [
+    "Flag of Sakhalin Oblast.svg"
+   ]
+  },
+  {
+   "name": "Tomsk Oblast",
+   "difficulty": 3,
+   "note": "Flag of Tomsk Oblast, Siberian Federal District, Russia.",
+   "aliases": [],
+   "files": [
+    "Flag of Tomsk Oblast.svg"
+   ]
+  },
+  {
+   "name": "Moscow Oblast",
+   "difficulty": 3,
+   "note": "Flag of Moscow Oblast, Central Federal District, Russia.",
+   "aliases": [],
+   "files": [
+    "Flag of Moscow oblast.svg"
+   ]
+  },
+  {
+   "name": "Tula Oblast",
+   "difficulty": 3,
+   "note": "Flag of Tula Oblast, Central Federal District, Russia.",
+   "aliases": [],
+   "files": [
+    "Flag of Tula Oblast.svg"
+   ]
+  },
+  {
+   "name": "Ulyanovsk Oblast",
+   "difficulty": 3,
+   "note": "Flag of Ulyanovsk Oblast, Volga Federal District, Russia.",
+   "aliases": [],
+   "files": [
+    "Flag of Ulyanovsk Oblast.svg"
+   ]
+  },
+  {
+   "name": "Yaroslavl Oblast",
+   "difficulty": 3,
+   "note": "Flag of Yaroslavl Oblast, Central Federal District, Russia.",
+   "aliases": [],
+   "files": [
+    "Flag of Yaroslavl Oblast.svg"
+   ]
+  },
+  {
+   "name": "Lipetsk Oblast",
+   "difficulty": 3,
+   "note": "Flag of Lipetsk Oblast, Central Federal District, Russia.",
+   "aliases": [],
+   "files": [
+    "Flag of Lipetsk Oblast.svg"
+   ]
+  },
+  {
+   "name": "Voronezh Oblast",
+   "difficulty": 3,
+   "note": "Flag of Voronezh Oblast, Central Federal District, Russia.",
+   "aliases": [],
+   "files": [
+    "Flag of Voronezh Oblast.svg"
+   ]
+  },
+  {
+   "name": "Moscow",
+   "difficulty": 3,
+   "note": "Flag of Moscow, Central Federal District, Russia.",
+   "aliases": [],
+   "files": [
+    "Flag of Moscow.svg"
+   ]
+  },
+  {
+   "name": "Saint Petersburg",
+   "difficulty": 3,
+   "note": "Flag of Saint Petersburg, Northwestern Federal District, Russia.",
+   "aliases": [],
+   "files": [
+    "Flag of Saint Petersburg.svg"
+   ]
+  },
+  {
+   "name": "Sevastopol",
+   "difficulty": 3,
+   "note": "Flag of Sevastopol, Southern Federal District, Russia.",
+   "aliases": [],
+   "files": [
+    "Flag of Sevastopol.svg"
+   ]
+  },
+  {
+   "name": "Metz",
+   "difficulty": 3,
+   "note": "Flag of Metz, Moselle, Grand Est, France. /> — vertical bicolour.",
+   "aliases": [],
+   "files": [
+    "Metz flag.svg"
+   ]
+  },
+  {
+   "name": "Rome",
+   "difficulty": 3,
+   "note": "Flag of Rome, Lazio, Italy. /> — vertical bicolour.",
+   "aliases": [],
+   "files": [
+    "Flag of Rome.svg"
+   ]
+  },
+  {
+   "name": "Malta",
+   "difficulty": 1,
+   "note": "Flag of Malta. /> — charged vertical bicolour.",
+   "aliases": [],
+   "asset": "Countries/Malta"
+  },
+  {
+   "name": "Connacht",
+   "difficulty": 3,
+   "note": "Flag of Connacht, Ireland. /> — charged vertical bicolour.",
+   "aliases": [],
+   "files": [
+    "Flag of Connacht.svg"
+   ]
+  },
+  {
+   "name": "Buckinghamshire",
+   "difficulty": 3,
+   "note": "Flag of Buckinghamshire, South East England, England, United Kingdom. /> — charged vertical bicolour.",
+   "aliases": [],
+   "files": [
+    "Flag of Buckinghamshire.svg"
+   ]
+  },
+  {
+   "name": "Algeria",
+   "difficulty": 1,
+   "note": "Flag of Algeria. /> — charged vertical bicolour.",
+   "aliases": [],
+   "asset": "Countries/Algeria"
+  },
+  {
+   "name": "Paris",
+   "difficulty": 3,
+   "note": "Flag of Paris, Île-de-France, France. /> — charged vertical bicolour.",
+   "aliases": [],
+   "files": [
+    "Drapeau des armes de la ville de Paris.svg"
+   ]
+  },
+  {
+   "name": "Portugal",
+   "difficulty": 1,
+   "note": "Flag of Portugal. /> — charged uneven vertical bicolour.",
+   "aliases": [],
+   "asset": "Countries/Portugal"
+  },
+  {
+   "name": "Azores",
+   "difficulty": 3,
+   "note": "Flag of the Azores, Portugal. /> — charged uneven vertical bicolour.",
+   "aliases": [],
+   "files": [
+    "Flag of the Azores.svg"
+   ]
+  },
+  {
+   "name": "Orania",
+   "difficulty": 3,
+   "note": "Flag of Orania, Thembelihle, Pixley ka Seme, Northern Cape, South Africa. /> — charged uneven vertical bicolour.",
+   "aliases": [],
+   "files": [
+    "Orania flag.svg"
+   ]
+  },
+  {
+   "name": "Bahrain",
+   "difficulty": 1,
+   "note": "Flag of Bahrain. /> — serrated uneven vertical bicolour.",
+   "aliases": [],
+   "asset": "Countries/Bahrain"
+  },
+  {
+   "name": "Poland",
+   "difficulty": 1,
+   "note": "Flag of Poland. /> — horizontal bicolour.",
+   "aliases": [],
+   "asset": "Countries/Poland"
+  },
+  {
+   "name": "Civil Ensign of Bavaria",
+   "difficulty": 3,
+   "note": "Civil Ensign of Bavaria, Germany. /> — horizontal bicolour.",
+   "aliases": [],
+   "files": [
+    "Flag of Bavaria (striped).svg"
+   ]
+  },
+  {
+   "name": "Warsaw",
+   "difficulty": 3,
+   "note": "Flag of Warsaw, Masovian, Poland. /> — horizontal bicolour.",
+   "aliases": [],
+   "files": [
+    "Flag of Warsaw.svg"
+   ]
+  },
+  {
+   "name": "Hague",
+   "difficulty": 3,
+   "note": "Flag of The Hague, Haaglanden, South Holland, Netherlands. /> — horizontal bicolour.",
+   "aliases": [],
+   "files": [
+    "Flag of The Hague.svg"
+   ]
+  },
+  {
+   "name": "Indonesia",
+   "difficulty": 1,
+   "note": "Flag of Indonesia. /> — horizontal bicolour.",
+   "aliases": [],
+   "asset": "Countries/Indonesia"
+  },
+  {
+   "name": "Austrian Empire (1282→1918)",
+   "difficulty": 3,
+   "note": "Flag of the Austrian Empire (1282→1918). /> — horizontal bicolour.",
+   "aliases": [
+    "Austrian Empire"
+   ],
+   "files": [
+    "Flag of the Habsburg Monarchy.svg"
+   ]
+  },
+  {
+   "name": "Ukraine",
+   "difficulty": 1,
+   "note": "Flag of Ukraine. /> — horizontal bicolour.",
+   "aliases": [],
+   "asset": "Countries/Ukraine"
+  },
+  {
+   "name": "Galicia and Lodomeria (1772–1849)",
+   "difficulty": 3,
+   "note": "Flag of Galicia and Lodomeria (1772–1849). /> — horizontal bicolour.",
+   "aliases": [
+    "Galicia and Lodomeria"
+   ],
+   "files": [
+    "Flag of Galicia-Lodomeria (until 1849).svg"
+   ]
+  },
+  {
+   "name": "Courland",
+   "difficulty": 3,
+   "note": "Flag of Courland, Latvia. /> — horizontal bicolour.",
+   "aliases": [],
+   "files": [
+    "Flag of Courland (state).svg"
+   ]
+  },
+  {
+   "name": "Ukrainian People's Republic (unofficial)",
+   "difficulty": 3,
+   "note": "Flag of the Ukrainian People's Republic (unofficial). /> — horizontal bicolour.",
+   "aliases": [],
+   "files": [
+    "Flag of Ukrainian People's Republic (non-official, 1917).svg"
+   ]
+  },
+  {
+   "name": "Ukrainian People's Republic",
+   "difficulty": 3,
+   "note": "Flag of the Ukrainian People's Republic. /> — horizontal bicolour.",
+   "aliases": [],
+   "files": [
+    "Flag of Ukraine (1917–1921).svg"
+   ]
+  },
+  {
+   "name": "Principality of Moldavia (1831–1862)",
+   "difficulty": 3,
+   "note": "Flag of the Principality of Moldavia (1831–1862). /> — horizontal bicolour.",
+   "aliases": [
+    "Principality of Moldavia"
+   ],
+   "files": [
+    "Flag of Moldavia in 1831.svg"
+   ]
+  },
+  {
+   "name": "Wales",
+   "difficulty": 3,
+   "note": "Flag of Wales, United Kingdom. /> — charged horizontal bicolour.",
+   "aliases": [],
+   "files": [
+    "File:Flag of Wales.svg"
+   ]
+  },
+  {
+   "name": "San Marino",
+   "difficulty": 1,
+   "note": "Flag of San Marino. /> — charged horizontal bicolour.",
+   "aliases": [],
+   "asset": "Countries/SanMarino"
+  },
+  {
+   "name": "Saxony-Anhalt",
+   "difficulty": 3,
+   "note": "Flag of Saxony-Anhalt, Germany. /> — charged horizontal bicolour.",
+   "aliases": [],
+   "files": [
+    "Flag of Saxony-Anhalt (state).svg"
+   ]
+  },
+  {
+   "name": "Singapore",
+   "difficulty": 1,
+   "note": "Flag of Singapore. /> — charged horizontal bicolour.",
+   "aliases": [],
+   "asset": "Countries/Singapore"
+  },
+  {
+   "name": "Angola",
+   "difficulty": 1,
+   "note": "Flag of Angola. /> — charged horizontal bicolour.",
+   "aliases": [],
+   "asset": "Countries/Angola"
+  },
+  {
+   "name": "Burkina Faso",
+   "difficulty": 1,
+   "note": "Flag of Burkina Faso. /> — charged horizontal bicolour.",
+   "aliases": [],
+   "asset": "Countries/BurkinaFaso"
+  },
+  {
+   "name": "Kansas City",
+   "difficulty": 3,
+   "note": "Flag of Kansas City, Missouri, United States. /> — charged horizontal bicolour.",
+   "aliases": [],
+   "files": [
+    "Flag of Kansas City, Missouri.svg"
+   ]
+  },
+  {
+   "name": "Haiti",
+   "difficulty": 1,
+   "note": "Flag of Haiti. /> — charged horizontal bicolour.",
+   "aliases": [],
+   "asset": "Countries/Haiti"
+  },
+  {
+   "name": "Liechtenstein",
+   "difficulty": 1,
+   "note": "Flag of Liechtenstein. /> — charged horizontal bicolour.",
+   "aliases": [],
+   "asset": "Countries/Liechtenstein"
+  },
+  {
+   "name": "Philippines",
+   "difficulty": 1,
+   "note": "Flag of the Philippines. /> — charged horizontal bicolour.",
+   "aliases": [],
+   "asset": "Countries/Philippines"
+  },
+  {
+   "name": "Romani people",
+   "difficulty": 3,
+   "note": "Flag of the Romani people. /> — charged horizontal bicolour.",
+   "aliases": [],
+   "files": [
+    "Flag of the Romani people.svg"
+   ]
+  },
+  {
+   "name": "Caribbean Community",
+   "difficulty": 3,
+   "note": "Flag of the Caribbean Community. /> — charged horizontal bicolour.",
+   "aliases": [],
+   "files": [
+    "Flag of CARICOM.svg"
+   ]
+  },
+  {
+   "name": "European Coal and Steel Community",
+   "difficulty": 3,
+   "note": "Flag of the European Coal and Steel Community. /> — charged horizontal bicolour.",
+   "aliases": [],
+   "files": [
+    "Flag of the European Coal and Steel Community 12 Star Version.svg"
+   ]
+  },
+  {
+   "name": "Zaporizhzhia Oblast",
+   "difficulty": 3,
+   "note": "Flag of Zaporizhzhia Oblast. /> — charged horizontal bicolour.",
+   "aliases": [],
+   "files": [
+    "Flag of the Russian administered Zaporizhzhia Oblast (1).svg"
+   ]
+  },
+  {
+   "name": "South Korean National Liberation Front Preparation Committee",
+   "difficulty": 3,
+   "note": "Flag of South Korean National Liberation Front Preparation Committee. /> — charged horizontal bicolour.",
+   "aliases": [],
+   "files": [
+    "Flag of the Republic of Korea Army.svg"
+   ]
+  },
+  {
+   "name": "Republic of Korea Army",
+   "difficulty": 3,
+   "note": "Flag of Republic of Korea Army. /> — charged horizontal bicolour.",
+   "aliases": [],
+   "files": [
+    "Flag of National Liberation Front of Southern Korea.svg"
+   ]
+  },
+  {
+   "name": "Hwanghae Province",
+   "difficulty": 3,
+   "note": "Hwanghae Province. /> — charged horizontal bicolour.",
+   "aliases": [],
+   "files": [
+    "Flag of Hwanghae Province (ROK).svg"
+   ]
+  },
+  {
+   "name": "Ukrainian Soviet Socialist Republic",
+   "difficulty": 3,
+   "note": "Flag of the Ukrainian Soviet Socialist Republic, Soviet Union. /> — charged uneven horizontal bicolour.",
+   "aliases": [],
+   "files": [
+    "Flag of the Ukrainian Soviet Socialist Republic (1949–1991).svg"
+   ]
+  },
+  {
+   "name": "Tatarstan",
+   "difficulty": 3,
+   "note": "Flag of Tatarstan, Russia. /> — fimbriated horizontal bicolour.",
+   "aliases": [],
+   "files": [
+    "Flag of Tatarstan.svg"
+   ]
+  },
+  {
+   "name": "Antarctica (True South) – (horizontal bicolour)",
+   "difficulty": 3,
+   "note": "Flag of Antarctica (True South) – (horizontal bicolour).",
+   "aliases": [],
+   "files": [
+    "True South Antarctic Flag.svg"
+   ]
+  },
+  {
+   "name": "Utrecht (city)",
+   "difficulty": 3,
+   "note": "Flag of Utrecht (city), Utrecht, Netherlands. /> — diagonal bicolour.",
+   "aliases": [],
+   "files": [
+    "Flag of Utrecht city.svg"
+   ]
+  },
+  {
+   "name": "Siberia",
+   "difficulty": 3,
+   "note": "Flag of Siberia, Russia. /> — diagonal bicolour.",
+   "aliases": [],
+   "files": [
+    "Flag of Siberia dark.svg"
+   ]
+  },
+  {
+   "name": "Sicily",
+   "difficulty": 3,
+   "note": "Flag of Sicily, Italy. /> — charged diagonal bicolour.",
+   "aliases": [],
+   "files": [
+    "Flag of Sicily.svg"
+   ]
+  },
+  {
+   "name": "Unofficial flag of French Guiana",
+   "difficulty": 3,
+   "note": "Unofficial flag of French Guiana, France. /> — charged diagonal bicolour.",
+   "aliases": [],
+   "files": [
+    "Flag of French Guiana.svg"
+   ]
+  },
+  {
+   "name": "anarcho-capitalism",
+   "difficulty": 3,
+   "note": "Flag of anarcho-capitalism. /> — diagonal bicolour.",
+   "aliases": [],
+   "files": [
+    "Flag of Anarcho-capitalism.svg"
+   ]
+  },
+  {
+   "name": "Bhutan",
+   "difficulty": 1,
+   "note": "Flag of Bhutan. /> — charged diagonal bicolour.",
+   "aliases": [],
+   "asset": "Countries/Bhutan"
+  },
+  {
+   "name": "Papua New Guinea",
+   "difficulty": 1,
+   "note": "Flag of Papua New Guinea. /> — charged diagonal bicolour.",
+   "aliases": [],
+   "asset": "Countries/PapuaNewGuinea"
+  }
+ ]
+}

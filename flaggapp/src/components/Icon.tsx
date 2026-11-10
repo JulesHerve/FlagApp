@@ -74,6 +74,8 @@ const ICONS: Record<string, Names> = {
   'building.columns.fill': { ios: 'building.columns.fill', material: 'account_balance' },
   'crown.fill': { ios: 'crown.fill', material: 'military_tech' },
   'flag.2.crossed.fill': { ios: 'flag.2.crossed.fill', material: 'flag_circle' },
+  'person.3.fill': { ios: 'person.3.fill', material: 'groups' },
+  'square.grid.3x3.fill': { ios: 'square.grid.3x3.fill', material: 'grid_on' },
 };
 
 export function Icon({ name, size = 20, color, style }: {

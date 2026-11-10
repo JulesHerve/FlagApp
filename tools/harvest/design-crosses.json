@@ -1,0 +1,738 @@
+{
+ "id": "design-crosses",
+ "title": "Crosses & Divisions",
+ "subtitle": "Crosses, saltires, palls, piles, chevrons and quarters",
+ "category": "design",
+ "group": "Flags by design",
+ "folder": "Design",
+ "flagNote": "From Wikipedia's list of flags by design.",
+ "ignoredWords": [
+  "flag",
+  "of",
+  "the"
+ ],
+ "items": [
+  {
+   "name": "Plzeň (orthogonal)",
+   "difficulty": 3,
+   "note": "Flag of Plzeň (orthogonal).",
+   "aliases": [],
+   "files": [
+    "Flag of Plzen.svg"
+   ]
+  },
+  {
+   "name": "Panama (orthogonal)",
+   "difficulty": 3,
+   "note": "Flag of Panama (orthogonal).",
+   "aliases": [],
+   "files": [
+    "Flag of Panama.svg"
+   ]
+  },
+  {
+   "name": "Barcelona",
+   "difficulty": 3,
+   "note": "Flag of Barcelona, Spain (orthogonal).",
+   "aliases": [],
+   "files": [
+    "Flag of Barcelona.svg"
+   ]
+  },
+  {
+   "name": "Maryland",
+   "difficulty": 3,
+   "note": "Flag of Maryland, United States (orthogonal; the armorial banner of Baron Baltimore, stretched horizontally).",
+   "aliases": [],
+   "files": [
+    "Flag of Maryland.svg"
+   ]
+  },
+  {
+   "name": "Royal standard of the United Kingdom (orthogonal)",
+   "difficulty": 3,
+   "note": "Royal standard of the United Kingdom (orthogonal).",
+   "aliases": [],
+   "files": [
+    "Royal standard of the United Kingdom.svg"
+   ]
+  },
+  {
+   "name": "Rio de Janeiro (state)",
+   "difficulty": 3,
+   "note": "Flag of Rio de Janeiro (state), Brazil (orthogonal).",
+   "aliases": [],
+   "files": [
+    "Bandeira do estado do Rio de Janeiro.svg"
+   ]
+  },
+  {
+   "name": "Belgorod Oblast",
+   "difficulty": 3,
+   "note": "Flag of Belgorod Oblast, Russia (orthogonal, with a cross).",
+   "aliases": [],
+   "files": [
+    "Flag of Belgorod Oblast.svg"
+   ]
+  },
+  {
+   "name": "Dominican Republic (orthogonal",
+   "difficulty": 3,
+   "note": "Flag of the Dominican Republic (orthogonal, with a cross).",
+   "aliases": [],
+   "files": [
+    "Flag of the Dominican Republic.svg"
+   ]
+  },
+  {
+   "name": "Groningen (province) (orthogonal",
+   "difficulty": 3,
+   "note": "Flag of Groningen (province) (orthogonal, with a fimbriated cross).",
+   "aliases": [],
+   "files": [
+    "Flag of Groningen.svg"
+   ]
+  },
+  {
+   "name": "Tsardom of Russia  (orthogonal (1668–1693)",
+   "difficulty": 3,
+   "note": "Flag of the Tsardom of Russia (1668–1693) (orthogonal, with a cross).",
+   "aliases": [
+    "Tsardom of Russia  (orthogonal"
+   ],
+   "files": [
+    "Flag of Russia (1668–1693).svg"
+   ]
+  },
+  {
+   "name": "company P&O (diagonal)",
+   "difficulty": 3,
+   "note": "Flag of the company P&O (diagonal).",
+   "aliases": [],
+   "files": [
+    "P&O-house flag.svg"
+   ]
+  },
+  {
+   "name": "Grenada (diagonal)",
+   "difficulty": 3,
+   "note": "Flag of Grenada (diagonal).",
+   "aliases": [],
+   "files": [
+    "Flag of Grenada.svg"
+   ]
+  },
+  {
+   "name": "Jamaica (diagonal",
+   "difficulty": 3,
+   "note": "Flag of Jamaica (diagonal, with a saltire).",
+   "aliases": [],
+   "files": [
+    "Flag of Jamaica.svg"
+   ]
+  },
+  {
+   "name": "Burundi (diagonal",
+   "difficulty": 3,
+   "note": "Flag of Burundi (diagonal, with a saltire).",
+   "aliases": [],
+   "files": [
+    "Flag of Burundi.svg"
+   ]
+  },
+  {
+   "name": "Ceuta",
+   "difficulty": 3,
+   "note": "Flag of Ceuta, Spain (gyronny).",
+   "aliases": [],
+   "files": [
+    "Flag Ceuta.svg"
+   ]
+  },
+  {
+   "name": "England",
+   "difficulty": 3,
+   "note": "Flag of England. /> (Saint George's Cross).",
+   "aliases": [],
+   "files": [
+    "Flag of England.svg"
+   ]
+  },
+  {
+   "name": "Holy Roman Empire (1200–1350)",
+   "difficulty": 3,
+   "note": "Flag of the Holy Roman Empire (1200–1350).",
+   "aliases": [
+    "Holy Roman Empire"
+   ],
+   "files": [
+    "Flag of the Holy Roman Empire (1200-1350).svg"
+   ]
+  },
+  {
+   "name": "Saint Piran of Cornwall",
+   "difficulty": 3,
+   "note": "Flag of Saint Piran of Cornwall. />(symmetric cross).",
+   "aliases": [],
+   "files": [
+    "Flag of Cornwall.svg"
+   ]
+  },
+  {
+   "name": "Saint David of Wales",
+   "difficulty": 3,
+   "note": "Flag of Saint David of Wales. />(symmetric cross).",
+   "aliases": [],
+   "files": [
+    "Flag of Saint David.svg"
+   ]
+  },
+  {
+   "name": "Greece (1822–1978)",
+   "difficulty": 3,
+   "note": "Flag of Greece (1822–1978).",
+   "aliases": [
+    "Greece"
+   ],
+   "files": [
+    "Flag of Greece (1822-1978).svg"
+   ]
+  },
+  {
+   "name": "Kingdom of Iberia",
+   "difficulty": 3,
+   "note": "Flag of the Kingdom of Iberia.",
+   "aliases": [],
+   "files": [
+    "Kartli - drosha jvari.svg"
+   ]
+  },
+  {
+   "name": "Citizen of the World Flag (George Dibbern)",
+   "difficulty": 3,
+   "note": "Citizen of the World Flag (George Dibbern).",
+   "aliases": [],
+   "files": [
+    "Citizen of the World Flag.svg"
+   ]
+  },
+  {
+   "name": "Georgia",
+   "difficulty": 1,
+   "note": "Flag of Georgia. />(Jerusalem Cross).",
+   "aliases": [],
+   "asset": "Countries/Georgia"
+  },
+  {
+   "name": "Sardinia",
+   "difficulty": 3,
+   "note": "Flag of Sardinia. />(Saint George's Cross and four Moors' heads).",
+   "aliases": [],
+   "files": [
+    "Flag of Sardinia.svg"
+   ]
+  },
+  {
+   "name": "Dominica",
+   "difficulty": 1,
+   "note": "Flag of Dominica.",
+   "aliases": [],
+   "asset": "Countries/Dominica"
+  },
+  {
+   "name": "Principality of Mingrelia",
+   "difficulty": 3,
+   "note": "Flag of the Principality of Mingrelia.",
+   "aliases": [],
+   "files": [
+    "Flag of The Principality of Mingrelia (Portolan 1560).svg"
+   ]
+  },
+  {
+   "name": "Finland",
+   "difficulty": 1,
+   "note": "Flag of Finland. />(Nordic cross).",
+   "aliases": [],
+   "asset": "Countries/Finland"
+  },
+  {
+   "name": "Stavropol Krai",
+   "difficulty": 3,
+   "note": "Flag of Stavropol Krai. />(Nordic cross).",
+   "aliases": [],
+   "files": [
+    "Flag of Stavropol Krai.svg"
+   ]
+  },
+  {
+   "name": "Ingria",
+   "difficulty": 3,
+   "note": "Flag of Ingria. />(Nordic cross).",
+   "aliases": [],
+   "files": [
+    "Flag of Ingrian people.svg"
+   ]
+  },
+  {
+   "name": "Denmark",
+   "difficulty": 1,
+   "note": "Flag of Denmark. />(Nordic cross).",
+   "aliases": [],
+   "asset": "Countries/Denmark"
+  },
+  {
+   "name": "Norway",
+   "difficulty": 1,
+   "note": "Flag of Norway. />(Nordic cross).",
+   "aliases": [],
+   "asset": "Countries/Norway"
+  },
+  {
+   "name": "Sweden",
+   "difficulty": 1,
+   "note": "Flag of Sweden. />(Nordic cross).",
+   "aliases": [],
+   "asset": "Countries/Sweden"
+  },
+  {
+   "name": "Iceland",
+   "difficulty": 1,
+   "note": "Flag of Iceland. />(Nordic cross).",
+   "aliases": [],
+   "asset": "Countries/Iceland"
+  },
+  {
+   "name": "Puerto Rican Independence Party",
+   "difficulty": 3,
+   "note": "Flag of the Puerto Rican Independence Party.",
+   "aliases": [],
+   "files": [
+    "Flag of the Puerto Rican Independence Party.svg"
+   ]
+  },
+  {
+   "name": "State of the Teutonic Order",
+   "difficulty": 3,
+   "note": "Flag of the State of the Teutonic Order.",
+   "aliases": [],
+   "files": [
+    "Flag of the State of the Teutonic Order.svg"
+   ]
+  },
+  {
+   "name": "Saint Patrick's Saltire",
+   "difficulty": 3,
+   "note": "Saint Patrick's Saltire.",
+   "aliases": [],
+   "files": [
+    "Saint Patrick's Saltire.svg"
+   ]
+  },
+  {
+   "name": "Scotland",
+   "difficulty": 3,
+   "note": "Flag of Scotland. />(Saltire / Saint Andrew's Cross).",
+   "aliases": [],
+   "files": [
+    "Flag of Scotland.svg"
+   ]
+  },
+  {
+   "name": "Battle flag of the Confederate States",
+   "difficulty": 3,
+   "note": "Battle flag of the Confederate States.",
+   "aliases": [],
+   "files": [
+    "Battle flag of the Confederate States of America (3-5).svg"
+   ]
+  },
+  {
+   "name": "Cross of Burgundy",
+   "difficulty": 3,
+   "note": "Flag of Cross of Burgundy. />(ragged/saw-toothed saltire).",
+   "aliases": [],
+   "files": [
+    "Flag of Cross of Burgundy.svg"
+   ]
+  },
+  {
+   "name": "Achterhoek",
+   "difficulty": 3,
+   "note": "Flag of the Achterhoek.",
+   "aliases": [],
+   "files": [
+    "Flag of Achterhoek.svg"
+   ]
+  },
+  {
+   "name": "United Kingdom",
+   "difficulty": 3,
+   "note": "Flag of the United Kingdom.",
+   "aliases": [],
+   "files": [
+    "Flag of the United Kingdom (3-5).svg"
+   ]
+  },
+  {
+   "name": "Basque Country",
+   "difficulty": 3,
+   "note": "Flag of the Basque Country, Spain.",
+   "aliases": [],
+   "files": [
+    "Flag of the Basque Country.svg"
+   ]
+  },
+  {
+   "name": "Novorossiya",
+   "difficulty": 3,
+   "note": "Flag of Novorossiya.",
+   "aliases": [],
+   "files": [
+    "War flag of Novorussia.svg"
+   ]
+  },
+  {
+   "name": ":Flag of Switzerland (Greek cross)",
+   "difficulty": 3,
+   "note": ":Flag of Switzerland (Greek cross).",
+   "aliases": [],
+   "files": [
+    "Flag of Switzerland (Pantone).svg"
+   ]
+  },
+  {
+   "name": "Occitania",
+   "difficulty": 3,
+   "note": "Flag of Occitania. />(Occitan cross and Felibritge star).",
+   "aliases": [],
+   "files": [
+    "Flag of Occitania (with star).svg"
+   ]
+  },
+  {
+   "name": "Asturias",
+   "difficulty": 3,
+   "note": "Flag of Asturias. />(Victory Cross).",
+   "aliases": [],
+   "files": [
+    "Flag of Asturias.svg"
+   ]
+  },
+  {
+   "name": "South Africa",
+   "difficulty": 1,
+   "note": "Flag of South Africa.",
+   "aliases": [],
+   "asset": "Countries/SouthAfrica"
+  },
+  {
+   "name": "Vanuatu",
+   "difficulty": 1,
+   "note": "Flag of Vanuatu.",
+   "aliases": [],
+   "asset": "Countries/Vanuatu"
+  },
+  {
+   "name": "St. Louis",
+   "difficulty": 3,
+   "note": "Flag of St. Louis, Missouri, USA.",
+   "aliases": [],
+   "files": [
+    "Flag of St. Louis, Missouri.svg"
+   ]
+  },
+  {
+   "name": "Tuva",
+   "difficulty": 3,
+   "note": "Flag of Tuva, Russian Federation.",
+   "aliases": [],
+   "files": [
+    "Flag of Tuva.svg"
+   ]
+  },
+  {
+   "name": "Sosnowiec",
+   "difficulty": 3,
+   "note": "Flag of Sosnowiec.",
+   "aliases": [],
+   "files": [
+    "POL Sosnowiec flag.svg"
+   ]
+  },
+  {
+   "name": "Acadiana",
+   "difficulty": 3,
+   "note": "Flag of Acadiana, Louisiana, United States (party per pall).",
+   "aliases": [],
+   "files": [
+    "Flag of Acadiana.svg"
+   ]
+  },
+  {
+   "name": "Czech Republic (party per pall)",
+   "difficulty": 3,
+   "note": "Flag of the Czech Republic (party per pall).",
+   "aliases": [],
+   "files": [
+    "Flag of the Czech Republic.svg"
+   ]
+  },
+  {
+   "name": "Sint Maarten",
+   "difficulty": 1,
+   "note": "Flag of Sint Maarten, Netherlands (party per pall).",
+   "aliases": [],
+   "asset": "Territories/SintMaarten"
+  },
+  {
+   "name": "Djibouti (party per pall)",
+   "difficulty": 3,
+   "note": "Flag of Djibouti (party per pall).",
+   "aliases": [],
+   "files": [
+    "Flag of Djibouti.svg"
+   ]
+  },
+  {
+   "name": "Philippines (party per pall)",
+   "difficulty": 3,
+   "note": "Flag of the Philippines (party per pall).",
+   "aliases": [],
+   "files": [
+    "Flag of the Philippines.svg"
+   ]
+  },
+  {
+   "name": "Westchester County",
+   "difficulty": 3,
+   "note": "Flag of Westchester County, New York (state), United States (party per pall).",
+   "aliases": [],
+   "files": [
+    "Flag of Westchester County, New York (version).svg"
+   ]
+  },
+  {
+   "name": "American Samoa",
+   "difficulty": 1,
+   "note": "Flag of American Samoa, United States (hoist-pointing pile throughout).",
+   "aliases": [],
+   "asset": "Territories/AmericanSamoa"
+  },
+  {
+   "name": "Antigua and Barbuda (down-pointing pile)",
+   "difficulty": 3,
+   "note": "Flag of Antigua and Barbuda (down-pointing pile).",
+   "aliases": [],
+   "files": [
+    "Flag of Antigua and Barbuda.svg"
+   ]
+  },
+  {
+   "name": "Bahamas",
+   "difficulty": 1,
+   "note": "Flag of the Bahamas.",
+   "aliases": [],
+   "asset": "Countries/TheBahamas"
+  },
+  {
+   "name": "Catalan independence movement",
+   "difficulty": 3,
+   "note": "Flag of the Catalan independence movement.",
+   "aliases": [],
+   "files": [
+    "Estelada blava.svg"
+   ]
+  },
+  {
+   "name": "Comoros",
+   "difficulty": 1,
+   "note": "Flag of the Comoros.",
+   "aliases": [],
+   "asset": "Countries/Comoros"
+  },
+  {
+   "name": "Cuba",
+   "difficulty": 1,
+   "note": "Flag of Cuba.",
+   "aliases": [],
+   "asset": "Countries/Cuba"
+  },
+  {
+   "name": "Eritrea (pile throughout)",
+   "difficulty": 3,
+   "note": "Flag of Eritrea (pile throughout).",
+   "aliases": [],
+   "files": [
+    "Flag of Eritrea.svg"
+   ]
+  },
+  {
+   "name": "Equatorial Guinea",
+   "difficulty": 1,
+   "note": "Flag of Equatorial Guinea.",
+   "aliases": [],
+   "asset": "Countries/EquatorialGuinea"
+  },
+  {
+   "name": "Guyana (pile with arrowhead forming a pile throughout)",
+   "difficulty": 3,
+   "note": "Flag of Guyana (pile with arrowhead forming a pile throughout).",
+   "aliases": [],
+   "files": [
+    "Flag of Guyana.svg"
+   ]
+  },
+  {
+   "name": "Hoek",
+   "difficulty": 3,
+   "note": "Flag of Hoek, Terneuzen, Zeeland, Netherlands.",
+   "aliases": [],
+   "files": [
+    "Hoek vlag.svg"
+   ]
+  },
+  {
+   "name": "Palestine",
+   "difficulty": 1,
+   "note": "Flag of Palestine.",
+   "aliases": [],
+   "asset": "Countries/Palestine"
+  },
+  {
+   "name": "Puerto Rico",
+   "difficulty": 1,
+   "note": "Flag of Puerto Rico, United States.",
+   "aliases": [],
+   "asset": "Territories/PuertoRico"
+  },
+  {
+   "name": "São Tomé and Príncipe",
+   "difficulty": 1,
+   "note": "Flag of São Tomé and Príncipe.",
+   "aliases": [],
+   "asset": "Countries/SaoTomeAndPrincipe"
+  },
+  {
+   "name": "Proposed flag of Savoie",
+   "difficulty": 3,
+   "note": "Proposed flag of Savoie, Auvergne-Rhône-Alpes, France (down-pointing pile).",
+   "aliases": [],
+   "files": [
+    "Proposition de drapeau fr département Savoie.svg"
+   ]
+  },
+  {
+   "name": "South Sudan",
+   "difficulty": 1,
+   "note": "Flag of South Sudan.",
+   "aliases": [],
+   "asset": "Countries/SouthSudan"
+  },
+  {
+   "name": "Sudan",
+   "difficulty": 1,
+   "note": "Flag of Sudan.",
+   "aliases": [],
+   "asset": "Countries/Sudan"
+  },
+  {
+   "name": "Timor-Leste (pile with arrowhead)",
+   "difficulty": 3,
+   "note": "Flag of Timor-Leste (pile with arrowhead).",
+   "aliases": [],
+   "files": [
+    "Flag of East Timor.svg"
+   ]
+  },
+  {
+   "name": "Progress pride flag (multiple hoist chevrons)",
+   "difficulty": 3,
+   "note": "Progress pride flag (multiple hoist chevrons).",
+   "aliases": [],
+   "files": [
+    "LGBTQ+ rainbow flag Quasar \"Progress\" variant.svg"
+   ]
+  },
+  {
+   "name": "Pakistan (charged green field with hoistward side)",
+   "difficulty": 3,
+   "note": "Flag of Pakistan (charged green field with hoistward side).",
+   "aliases": [],
+   "files": [
+    "Flag of Pakistan.svg"
+   ]
+  },
+  {
+   "name": "Madagascar (bicolour with hoist stripe)",
+   "difficulty": 3,
+   "note": "Flag of Madagascar (bicolour with hoist stripe).",
+   "aliases": [],
+   "files": [
+    "Flag of Madagascar.svg"
+   ]
+  },
+  {
+   "name": "Guinea Bissau (bicolour with charged hoist stripe)",
+   "difficulty": 3,
+   "note": "Flag of Guinea Bissau (bicolour with charged hoist stripe).",
+   "aliases": [],
+   "files": [
+    "Flag of Guinea-Bissau.svg"
+   ]
+  },
+  {
+   "name": "Texas (bicolour with charged hoist stripe)",
+   "difficulty": 3,
+   "note": "Flag of Texas (bicolour with charged hoist stripe), United States.",
+   "aliases": [],
+   "files": [
+    "Flag of Texas.svg"
+   ]
+  },
+  {
+   "name": "Benin (bicolour with hoist stripe)",
+   "difficulty": 3,
+   "note": "Flag of Benin (bicolour with hoist stripe).",
+   "aliases": [],
+   "files": [
+    "Flag of Benin.svg"
+   ]
+  },
+  {
+   "name": "Belarus (bicolour with hoist stripe)",
+   "difficulty": 3,
+   "note": "Flag of Belarus (bicolour with hoist stripe).",
+   "aliases": [],
+   "files": [
+    "Flag of Belarus.svg"
+   ]
+  },
+  {
+   "name": "United Arab Emirates (tricolour with hoist stripe)",
+   "difficulty": 3,
+   "note": "Flag of the United Arab Emirates (tricolour with hoist stripe).",
+   "aliases": [],
+   "files": [
+    "Flag of the United Arab Emirates.svg"
+   ]
+  },
+  {
+   "name": "Oman (tricolour with charged hoist stripe)",
+   "difficulty": 3,
+   "note": "Flag of Oman (tricolour with charged hoist stripe).",
+   "aliases": [],
+   "files": [
+    "Flag of Oman.svg"
+   ]
+  },
+  {
+   "name": "Valencia",
+   "difficulty": 3,
+   "note": "Flag of Valencia. /> (bicolour striped field with a charged hoist band).",
+   "aliases": [],
+   "files": [
+    "Flag of the Land of Valencia (official).svg"
+   ]
+  }
+ ]
+}

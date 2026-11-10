@@ -1,0 +1,702 @@
+{
+ "id": "naval-ensigns",
+ "title": "Naval Ensigns",
+ "subtitle": "The flags navies fly at sea",
+ "category": "organisations",
+ "group": "Naval ensigns",
+ "folder": "NavalEnsigns",
+ "flagNote": "Name the country whose navy flies the ensign.",
+ "ignoredWords": [
+  "navy",
+  "naval",
+  "ensign",
+  "of",
+  "the",
+  "royal"
+ ],
+ "items": [
+  {
+   "name": "Abkhazia",
+   "difficulty": 2,
+   "note": "The naval ensign of Abkhazia.",
+   "aliases": [
+    "Abkhazia Navy",
+    "Navy of Abkhazia"
+   ],
+   "file": "Naval Ensign of the Republic of Abkhazia.svg"
+  },
+  {
+   "name": "Albania",
+   "difficulty": 2,
+   "note": "The naval ensign of Albania.",
+   "aliases": [
+    "Albania Navy",
+    "Navy of Albania"
+   ],
+   "file": "Naval Ensign of Albania.svg"
+  },
+  {
+   "name": "Algeria",
+   "difficulty": 2,
+   "note": "The naval ensign of Algeria.",
+   "aliases": [
+    "Algeria Navy",
+    "Navy of Algeria"
+   ],
+   "file": "Naval Ensign of Algeria.svg"
+  },
+  {
+   "name": "Australia",
+   "difficulty": 1,
+   "note": "The naval ensign of Australia.",
+   "aliases": [
+    "Australia Navy",
+    "Navy of Australia"
+   ],
+   "file": "Naval Ensign of Australia.svg"
+  },
+  {
+   "name": "Bahamas",
+   "difficulty": 2,
+   "note": "The naval ensign of Bahamas.",
+   "aliases": [
+    "Bahamas Navy",
+    "Navy of Bahamas"
+   ],
+   "file": "Naval Ensign of the Bahamas.svg"
+  },
+  {
+   "name": "Bangladesh",
+   "difficulty": 2,
+   "note": "The naval ensign of Bangladesh.",
+   "aliases": [
+    "Bangladesh Navy",
+    "Navy of Bangladesh"
+   ],
+   "file": "Naval Ensign of Bangladesh.svg"
+  },
+  {
+   "name": "Barbados",
+   "difficulty": 2,
+   "note": "The naval ensign of Barbados.",
+   "aliases": [
+    "Barbados Navy",
+    "Navy of Barbados"
+   ],
+   "file": "Naval Ensign of Barbados.svg"
+  },
+  {
+   "name": "Belgium",
+   "difficulty": 2,
+   "note": "The naval ensign of Belgium.",
+   "aliases": [
+    "Belgium Navy",
+    "Navy of Belgium"
+   ],
+   "file": "Naval Ensign of Belgium.svg"
+  },
+  {
+   "name": "Bolivia",
+   "difficulty": 2,
+   "note": "The naval ensign of Bolivia.",
+   "aliases": [
+    "Bolivia Navy",
+    "Navy of Bolivia"
+   ],
+   "file": "Naval ensign of Bolivia.svg"
+  },
+  {
+   "name": "Brunei",
+   "difficulty": 2,
+   "note": "The naval ensign of Brunei.",
+   "aliases": [
+    "Brunei Navy",
+    "Navy of Brunei"
+   ],
+   "file": "Naval Ensign of Brunei.svg"
+  },
+  {
+   "name": "Bulgaria",
+   "difficulty": 2,
+   "note": "The naval ensign of Bulgaria.",
+   "aliases": [
+    "Bulgaria Navy",
+    "Navy of Bulgaria"
+   ],
+   "file": "Naval Ensign of Bulgaria.svg"
+  },
+  {
+   "name": "Canada",
+   "difficulty": 1,
+   "note": "The naval ensign of Canada.",
+   "aliases": [
+    "Canada Navy",
+    "Navy of Canada"
+   ],
+   "file": "Naval ensign of Canada.svg"
+  },
+  {
+   "name": "China",
+   "difficulty": 1,
+   "note": "The naval ensign of China.",
+   "aliases": [
+    "China Navy",
+    "Navy of China"
+   ],
+   "file": "Naval Ensign of the People's Republic of China.svg"
+  },
+  {
+   "name": "Colombia",
+   "difficulty": 2,
+   "note": "The naval ensign of Colombia.",
+   "aliases": [
+    "Colombia Navy",
+    "Navy of Colombia"
+   ],
+   "file": "Naval Ensign of Colombia.svg"
+  },
+  {
+   "name": "Croatia",
+   "difficulty": 2,
+   "note": "The naval ensign of Croatia.",
+   "aliases": [
+    "Croatia Navy",
+    "Navy of Croatia"
+   ],
+   "file": "Naval Ensign of Croatia.svg"
+  },
+  {
+   "name": "Denmark",
+   "difficulty": 2,
+   "note": "The naval ensign of Denmark.",
+   "aliases": [
+    "Denmark Navy",
+    "Navy of Denmark"
+   ],
+   "file": "Naval Ensign of Denmark.svg"
+  },
+  {
+   "name": "Dominican Republic",
+   "difficulty": 2,
+   "note": "The naval ensign of Dominican Republic.",
+   "aliases": [
+    "Dominican Republic Navy",
+    "Navy of Dominican Republic"
+   ],
+   "file": "Naval Ensign of the Dominican Republic.svg"
+  },
+  {
+   "name": "Egypt",
+   "difficulty": 2,
+   "note": "The naval ensign of Egypt.",
+   "aliases": [
+    "Egypt Navy",
+    "Navy of Egypt"
+   ],
+   "file": "Naval Ensign of Egypt.svg"
+  },
+  {
+   "name": "Estonia",
+   "difficulty": 2,
+   "note": "The naval ensign of Estonia.",
+   "aliases": [
+    "Estonia Navy",
+    "Navy of Estonia"
+   ],
+   "file": "Naval Ensign of Estonia.svg"
+  },
+  {
+   "name": "Fiji",
+   "difficulty": 2,
+   "note": "The naval ensign of Fiji.",
+   "aliases": [
+    "Fiji Navy",
+    "Navy of Fiji"
+   ],
+   "file": "Naval Ensign of Fiji.svg"
+  },
+  {
+   "name": "Finland",
+   "difficulty": 1,
+   "note": "The naval ensign of Finland.",
+   "aliases": [
+    "Finland Navy",
+    "Navy of Finland"
+   ],
+   "file": "Naval Ensign of Finland.svg"
+  },
+  {
+   "name": "France",
+   "difficulty": 1,
+   "note": "The naval ensign of France.",
+   "aliases": [
+    "France Navy",
+    "Navy of France"
+   ],
+   "file": "Naval Ensign of France.svg"
+  },
+  {
+   "name": "Ghana",
+   "difficulty": 2,
+   "note": "The naval ensign of Ghana.",
+   "aliases": [
+    "Ghana Navy",
+    "Navy of Ghana"
+   ],
+   "file": "Naval Ensign of Ghana.svg"
+  },
+  {
+   "name": "Germany",
+   "difficulty": 1,
+   "note": "The naval ensign of Germany.",
+   "aliases": [
+    "Germany Navy",
+    "Navy of Germany"
+   ],
+   "file": "Naval Ensign of Germany.svg"
+  },
+  {
+   "name": "Grenada",
+   "difficulty": 2,
+   "note": "The naval ensign of Grenada.",
+   "aliases": [
+    "Grenada Navy",
+    "Navy of Grenada"
+   ],
+   "file": "Naval Ensign of Grenada.svg"
+  },
+  {
+   "name": "Guyana",
+   "difficulty": 2,
+   "note": "The naval ensign of Guyana.",
+   "aliases": [
+    "Guyana Navy",
+    "Navy of Guyana"
+   ],
+   "file": "Naval ensign of Guyana.svg"
+  },
+  {
+   "name": "Honduras",
+   "difficulty": 2,
+   "note": "The naval ensign of Honduras.",
+   "aliases": [
+    "Honduras Navy",
+    "Navy of Honduras"
+   ],
+   "file": "Naval Ensign of Honduras.svg"
+  },
+  {
+   "name": "Hungary",
+   "difficulty": 2,
+   "note": "The naval ensign of Hungary.",
+   "aliases": [
+    "Hungary Navy",
+    "Navy of Hungary"
+   ],
+   "file": "Naval Ensign of Hungary.svg"
+  },
+  {
+   "name": "India",
+   "difficulty": 1,
+   "note": "The naval ensign of India.",
+   "aliases": [
+    "India Navy",
+    "Navy of India"
+   ],
+   "file": "Naval Ensign of India.svg"
+  },
+  {
+   "name": "Israel",
+   "difficulty": 1,
+   "note": "The naval ensign of Israel.",
+   "aliases": [
+    "Israel Navy",
+    "Navy of Israel"
+   ],
+   "file": "Naval Ensign of Israel.svg"
+  },
+  {
+   "name": "Italy",
+   "difficulty": 1,
+   "note": "The naval ensign of Italy.",
+   "aliases": [
+    "Italy Navy",
+    "Navy of Italy"
+   ],
+   "file": "Naval Ensign of Italy.svg"
+  },
+  {
+   "name": "Jamaica",
+   "difficulty": 2,
+   "note": "The naval ensign of Jamaica.",
+   "aliases": [
+    "Jamaica Navy",
+    "Navy of Jamaica"
+   ],
+   "file": "Naval Ensign of Jamaica.svg"
+  },
+  {
+   "name": "Japan",
+   "difficulty": 1,
+   "note": "The Rising Sun flag of the Japan Maritime Self-Defense Force.",
+   "aliases": [
+    "Japan Navy",
+    "Navy of Japan"
+   ],
+   "file": "Naval Ensign of Japan.svg"
+  },
+  {
+   "name": "Jordan",
+   "difficulty": 2,
+   "note": "The naval ensign of Jordan.",
+   "aliases": [
+    "Jordan Navy",
+    "Navy of Jordan"
+   ],
+   "file": "Naval Ensign of Jordan.svg"
+  },
+  {
+   "name": "Kazakhstan",
+   "difficulty": 2,
+   "note": "The naval ensign of Kazakhstan.",
+   "aliases": [
+    "Kazakhstan Navy",
+    "Navy of Kazakhstan"
+   ],
+   "file": "Naval Ensign of Kazakhstan.svg"
+  },
+  {
+   "name": "Kenya",
+   "difficulty": 2,
+   "note": "The naval ensign of Kenya.",
+   "aliases": [
+    "Kenya Navy",
+    "Navy of Kenya"
+   ],
+   "file": "Naval Ensign of Kenya.svg"
+  },
+  {
+   "name": "Latvia",
+   "difficulty": 2,
+   "note": "The naval ensign of Latvia.",
+   "aliases": [
+    "Latvia Navy",
+    "Navy of Latvia"
+   ],
+   "file": "Naval Ensign of Latvia.svg"
+  },
+  {
+   "name": "Libya",
+   "difficulty": 2,
+   "note": "The naval ensign of Libya.",
+   "aliases": [
+    "Libya Navy",
+    "Navy of Libya"
+   ],
+   "file": "Naval Ensign of Libya.svg"
+  },
+  {
+   "name": "Lithuania",
+   "difficulty": 2,
+   "note": "The naval ensign of Lithuania.",
+   "aliases": [
+    "Lithuania Navy",
+    "Navy of Lithuania"
+   ],
+   "file": "Naval Ensign of Lithuania.svg"
+  },
+  {
+   "name": "Malaysia",
+   "difficulty": 2,
+   "note": "The naval ensign of Malaysia.",
+   "aliases": [
+    "Malaysia Navy",
+    "Navy of Malaysia"
+   ],
+   "file": "Naval Ensign of Malaysia.svg"
+  },
+  {
+   "name": "Mauritius",
+   "difficulty": 2,
+   "note": "The naval ensign of Mauritius.",
+   "aliases": [
+    "Mauritius Navy",
+    "Navy of Mauritius"
+   ],
+   "file": "Naval Ensign of Mauritius.svg"
+  },
+  {
+   "name": "Morocco",
+   "difficulty": 2,
+   "note": "The naval ensign of Morocco.",
+   "aliases": [
+    "Morocco Navy",
+    "Navy of Morocco"
+   ],
+   "file": "Naval Ensign of Morocco.svg"
+  },
+  {
+   "name": "Myanmar",
+   "difficulty": 2,
+   "note": "The naval ensign of Myanmar.",
+   "aliases": [
+    "Myanmar Navy",
+    "Navy of Myanmar"
+   ],
+   "file": "Naval Ensign of Myanmar.svg"
+  },
+  {
+   "name": "New Zealand",
+   "difficulty": 2,
+   "note": "The naval ensign of New Zealand.",
+   "aliases": [
+    "New Zealand Navy",
+    "Navy of New Zealand"
+   ],
+   "file": "Naval Ensign of New Zealand.svg"
+  },
+  {
+   "name": "Nigeria",
+   "difficulty": 2,
+   "note": "The naval ensign of Nigeria.",
+   "aliases": [
+    "Nigeria Navy",
+    "Navy of Nigeria"
+   ],
+   "file": "Naval Ensign of Nigeria.svg"
+  },
+  {
+   "name": "North Korea",
+   "difficulty": 2,
+   "note": "The naval ensign of North Korea.",
+   "aliases": [
+    "North Korea Navy",
+    "Navy of North Korea"
+   ],
+   "file": "Naval Ensign of North Korea.svg"
+  },
+  {
+   "name": "Oman",
+   "difficulty": 2,
+   "note": "The naval ensign of Oman.",
+   "aliases": [
+    "Oman Navy",
+    "Navy of Oman"
+   ],
+   "file": "Naval Ensign of Oman.svg"
+  },
+  {
+   "name": "Pakistan",
+   "difficulty": 2,
+   "note": "The naval ensign of Pakistan.",
+   "aliases": [
+    "Pakistan Navy",
+    "Navy of Pakistan"
+   ],
+   "file": "Naval Ensign of Pakistan.svg"
+  },
+  {
+   "name": "Papua New Guinea",
+   "difficulty": 2,
+   "note": "The naval ensign of Papua New Guinea.",
+   "aliases": [
+    "Papua New Guinea Navy",
+    "Navy of Papua New Guinea"
+   ],
+   "file": "Naval Ensign of Papua New Guinea.svg"
+  },
+  {
+   "name": "Poland",
+   "difficulty": 1,
+   "note": "The naval ensign of Poland.",
+   "aliases": [
+    "Poland Navy",
+    "Navy of Poland"
+   ],
+   "file": "Naval Ensign of Poland.svg"
+  },
+  {
+   "name": "Russia",
+   "difficulty": 1,
+   "note": "The St Andrew's flag, first used by Peter the Great.",
+   "aliases": [
+    "Russia Navy",
+    "Navy of Russia"
+   ],
+   "file": "Naval Ensign of Russia.svg"
+  },
+  {
+   "name": "Saint Kitts and Nevis",
+   "difficulty": 2,
+   "note": "The naval ensign of Saint Kitts and Nevis.",
+   "aliases": [
+    "Saint Kitts and Nevis Navy",
+    "Navy of Saint Kitts and Nevis"
+   ],
+   "file": "Naval Ensign of Saint Kitts and Nevis.svg"
+  },
+  {
+   "name": "Saudi Arabia",
+   "difficulty": 2,
+   "note": "The naval ensign of Saudi Arabia.",
+   "aliases": [
+    "Saudi Arabia Navy",
+    "Navy of Saudi Arabia"
+   ],
+   "file": "Naval Ensign of Saudi Arabia.svg"
+  },
+  {
+   "name": "Serbia",
+   "difficulty": 2,
+   "note": "The naval ensign of Serbia.",
+   "aliases": [
+    "Serbia Navy",
+    "Navy of Serbia"
+   ],
+   "file": "Naval Ensign of Serbia.svg"
+  },
+  {
+   "name": "Sierra Leone",
+   "difficulty": 2,
+   "note": "The naval ensign of Sierra Leone.",
+   "aliases": [
+    "Sierra Leone Navy",
+    "Navy of Sierra Leone"
+   ],
+   "file": "Naval Ensign of Sierra Leone.svg"
+  },
+  {
+   "name": "Singapore",
+   "difficulty": 2,
+   "note": "The naval ensign of Singapore.",
+   "aliases": [
+    "Singapore Navy",
+    "Navy of Singapore"
+   ],
+   "file": "Naval Ensign of Singapore.svg"
+  },
+  {
+   "name": "Solomon Islands",
+   "difficulty": 2,
+   "note": "The naval ensign of Solomon Islands.",
+   "aliases": [
+    "Solomon Islands Navy",
+    "Navy of Solomon Islands"
+   ],
+   "file": "Naval Ensign of the Solomon Islands.svg"
+  },
+  {
+   "name": "South Africa",
+   "difficulty": 2,
+   "note": "The naval ensign of South Africa.",
+   "aliases": [
+    "South Africa Navy",
+    "Navy of South Africa"
+   ],
+   "file": "Naval Ensign of South Africa.svg"
+  },
+  {
+   "name": "Sri Lanka",
+   "difficulty": 2,
+   "note": "The naval ensign of Sri Lanka.",
+   "aliases": [
+    "Sri Lanka Navy",
+    "Navy of Sri Lanka"
+   ],
+   "file": "Naval Ensign of Sri Lanka.svg"
+  },
+  {
+   "name": "Sudan",
+   "difficulty": 2,
+   "note": "The naval ensign of Sudan.",
+   "aliases": [
+    "Sudan Navy",
+    "Navy of Sudan"
+   ],
+   "file": "Naval Ensign of Sudan.svg"
+  },
+  {
+   "name": "Sweden",
+   "difficulty": 1,
+   "note": "Swallow-tailed, like Sweden's other state flags.",
+   "aliases": [
+    "Sweden Navy",
+    "Navy of Sweden"
+   ],
+   "file": "Naval Ensign of Sweden.svg"
+  },
+  {
+   "name": "Thailand",
+   "difficulty": 2,
+   "note": "The naval ensign of Thailand.",
+   "aliases": [
+    "Thailand Navy",
+    "Navy of Thailand"
+   ],
+   "file": "Naval Ensign of Thailand.svg"
+  },
+  {
+   "name": "Tonga",
+   "difficulty": 2,
+   "note": "The naval ensign of Tonga.",
+   "aliases": [
+    "Tonga Navy",
+    "Navy of Tonga"
+   ],
+   "file": "Naval Ensign of Tonga.svg"
+  },
+  {
+   "name": "Trinidad and Tobago",
+   "difficulty": 2,
+   "note": "The naval ensign of Trinidad and Tobago.",
+   "aliases": [
+    "Trinidad and Tobago Navy",
+    "Navy of Trinidad and Tobago"
+   ],
+   "file": "Naval Ensign of Trinidad and Tobago.svg"
+  },
+  {
+   "name": "Ukraine",
+   "difficulty": 1,
+   "note": "The naval ensign of Ukraine.",
+   "aliases": [
+    "Ukraine Navy",
+    "Navy of Ukraine"
+   ],
+   "file": "Naval Ensign of Ukraine.svg"
+  },
+  {
+   "name": "United Kingdom",
+   "difficulty": 1,
+   "note": "The White Ensign of the Royal Navy.",
+   "aliases": [
+    "United Kingdom Navy",
+    "Navy of United Kingdom"
+   ],
+   "file": "Naval Ensign of the United Kingdom.svg"
+  },
+  {
+   "name": "Vanuatu",
+   "difficulty": 2,
+   "note": "The naval ensign of Vanuatu.",
+   "aliases": [
+    "Vanuatu Navy",
+    "Navy of Vanuatu"
+   ],
+   "file": "Naval Ensign of Vanuatu.svg"
+  },
+  {
+   "name": "United States",
+   "difficulty": 1,
+   "note": "US Navy ships fly the national flag as their ensign; this is the Navy's own flag.",
+   "aliases": [
+    "US Navy",
+    "United States Navy",
+    "USA"
+   ],
+   "files": [
+    "Flag of the United States Navy.svg"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,258 @@
+{
+ "id": "disputed-territories",
+ "title": "Disputed Territories",
+ "subtitle": "Land claimed by more than one state",
+ "category": "disputed",
+ "group": "Disputed territories",
+ "folder": "Disputed",
+ "flagNote": "Including a flag isn't an endorsement of any claim.",
+ "ignoredWords": [
+  "republic",
+  "of",
+  "the",
+  "islands"
+ ],
+ "items": [
+  {
+   "name": "Western Sahara (SADR)",
+   "wiki": "Sahrawi Arab Democratic Republic",
+   "difficulty": 1,
+   "note": "Disputed between Morocco and the Polisario Front's Sahrawi Republic.",
+   "aliases": [
+    "Western Sahara",
+    "SADR",
+    "Sahrawi Republic"
+   ]
+  },
+  {
+   "name": "Kosovo",
+   "wiki": "Kosovo",
+   "difficulty": 1,
+   "note": "Declared independence from Serbia in 2008; recognised by about half the UN."
+  },
+  {
+   "name": "Taiwan",
+   "wiki": "Taiwan",
+   "difficulty": 1,
+   "note": "Governed by the Republic of China; claimed by the People's Republic of China.",
+   "aliases": [
+    "Republic of China",
+    "ROC"
+   ]
+  },
+  {
+   "name": "Northern Cyprus",
+   "wiki": "Northern Cyprus",
+   "difficulty": 2,
+   "note": "Recognised only by Turkey.",
+   "aliases": [
+    "TRNC",
+    "Turkish Republic of Northern Cyprus"
+   ]
+  },
+  {
+   "name": "Falkland Islands",
+   "wiki": "Falkland Islands",
+   "difficulty": 1,
+   "note": "A British territory claimed by Argentina as the Islas Malvinas.",
+   "aliases": [
+    "Falklands",
+    "Malvinas",
+    "Islas Malvinas"
+   ]
+  },
+  {
+   "name": "Gibraltar",
+   "wiki": "Gibraltar",
+   "difficulty": 1,
+   "note": "A British territory claimed by Spain."
+  },
+  {
+   "name": "Azad Kashmir",
+   "wiki": "Azad Kashmir",
+   "difficulty": 2,
+   "note": "The Pakistani-administered part of Kashmir; claimed by India.",
+   "aliases": [
+    "Azad Jammu and Kashmir",
+    "AJK"
+   ]
+  },
+  {
+   "name": "Jammu and Kashmir (1952–2019)",
+   "wiki": "Jammu and Kashmir (state)",
+   "difficulty": 3,
+   "note": "The flag of the former Indian state, used until 2019; the region is claimed by Pakistan.",
+   "aliases": [
+    "Jammu and Kashmir"
+   ]
+  },
+  {
+   "name": "Gilgit-Baltistan",
+   "wiki": "Gilgit-Baltistan",
+   "difficulty": 3,
+   "note": "Pakistani-administered, part of the wider Kashmir dispute."
+  },
+  {
+   "name": "Crimea",
+   "wiki": "Autonomous Republic of Crimea",
+   "difficulty": 2,
+   "note": "Annexed by Russia in 2014; internationally recognised as part of Ukraine.",
+   "aliases": [
+    "Republic of Crimea",
+    "Autonomous Republic of Crimea"
+   ]
+  },
+  {
+   "name": "Sevastopol",
+   "wiki": "Sevastopol",
+   "difficulty": 3,
+   "note": "Annexed by Russia with Crimea in 2014."
+  },
+  {
+   "name": "Chagos Islands",
+   "wiki": "British Indian Ocean Territory",
+   "difficulty": 2,
+   "note": "British Indian Ocean Territory, being transferred to Mauritius.",
+   "aliases": [
+    "British Indian Ocean Territory",
+    "BIOT"
+   ]
+  },
+  {
+   "name": "Mayotte",
+   "wiki": "Mayotte",
+   "difficulty": 2,
+   "note": "A French department claimed by the Comoros."
+  },
+  {
+   "name": "Ceuta",
+   "wiki": "Ceuta",
+   "difficulty": 2,
+   "note": "A Spanish city in North Africa claimed by Morocco."
+  },
+  {
+   "name": "Melilla",
+   "wiki": "Melilla",
+   "difficulty": 2,
+   "note": "A Spanish city in North Africa claimed by Morocco."
+  },
+  {
+   "name": "Tibet",
+   "wiki": "Tibet",
+   "difficulty": 2,
+   "note": "The Snow Lion flag, banned in China and used by the Tibetan government in exile.",
+   "aliases": [
+    "Snow Lion flag"
+   ],
+   "file": "Flag of Tibet.svg"
+  },
+  {
+   "name": "East Turkestan",
+   "wiki": "East Turkestan independence movement",
+   "difficulty": 2,
+   "note": "The Kök Bayraq of the Uyghur independence movement; the region is Xinjiang, China.",
+   "aliases": [
+    "Kok Bayraq",
+    "Uyghuristan"
+   ]
+  },
+  {
+   "name": "Palestine",
+   "wiki": "State of Palestine",
+   "difficulty": 1,
+   "note": "Recognised by most UN members; Israel and others do not recognise it.",
+   "aliases": [
+    "State of Palestine"
+   ]
+  },
+  {
+   "name": "Jerusalem",
+   "wiki": "Jerusalem",
+   "difficulty": 2,
+   "note": "The city's flag; its status is one of the most disputed in the world."
+  },
+  {
+   "name": "Golan Heights",
+   "wiki": "Golan Heights",
+   "difficulty": 3,
+   "note": "Occupied by Israel since 1967; claimed by Syria. Shown: the Golan Regional Council flag.",
+   "aliases": [
+    "Golan"
+   ]
+  },
+  {
+   "name": "Sabah",
+   "wiki": "Sabah",
+   "difficulty": 2,
+   "note": "A Malaysian state, part of which the Philippines claims.",
+   "aliases": [
+    "North Borneo"
+   ]
+  },
+  {
+   "name": "Essequibo",
+   "wiki": "Guayana Esequiba",
+   "difficulty": 3,
+   "note": "Administered by Guyana and claimed by Venezuela, which created a 'Guayana Esequiba' state in 2024.",
+   "aliases": [
+    "Guayana Esequiba"
+   ]
+  },
+  {
+   "name": "Hatay",
+   "wiki": "Hatay Province",
+   "difficulty": 3,
+   "note": "A Turkish province once claimed by Syria."
+  },
+  {
+   "name": "Kuril Islands",
+   "wiki": "Sakhalin Oblast",
+   "difficulty": 3,
+   "note": "Russia's Sakhalin Oblast, which governs the southern Kurils claimed by Japan.",
+   "aliases": [
+    "Sakhalin"
+   ]
+  },
+  {
+   "name": "Nagorno-Karabakh",
+   "wiki": "Republic of Artsakh",
+   "difficulty": 2,
+   "note": "The breakaway Republic of Artsakh, dissolved after Azerbaijan retook the region in 2023.",
+   "aliases": [
+    "Artsakh",
+    "Republic of Artsakh"
+   ]
+  },
+  {
+   "name": "Abkhazia",
+   "wiki": "Abkhazia",
+   "difficulty": 2,
+   "note": "Recognised by Russia and a few others; internationally part of Georgia."
+  },
+  {
+   "name": "South Ossetia",
+   "wiki": "South Ossetia",
+   "difficulty": 2,
+   "note": "Recognised by Russia and a few others; internationally part of Georgia.",
+   "aliases": [
+    "Alania"
+   ]
+  },
+  {
+   "name": "Transnistria",
+   "wiki": "Transnistria",
+   "difficulty": 2,
+   "note": "A breakaway strip of Moldova, unrecognised by any UN member.",
+   "aliases": [
+    "Pridnestrovie",
+    "PMR"
+   ]
+  },
+  {
+   "name": "Somaliland",
+   "wiki": "Somaliland",
+   "difficulty": 2,
+   "note": "Declared independence from Somalia in 1991; unrecognised."
+  }
+ ]
+}

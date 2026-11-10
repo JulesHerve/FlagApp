@@ -33,8 +33,7 @@
         },
         {
           "id": "antarctic",
-          "title": "Antarctic Flags",
-          "subtitle": "Proposed and territorial flags of Antarctica"
+          "icon": "Antarctic/TrueSouth"
         }
       ]
     },
@@ -201,6 +200,10 @@
           "title": "United Kingdom — Counties",
           "subtitle": "Flags or boundaries not available yet",
           "country": "GB"
+        },
+        {
+          "id": "channel-islands",
+          "icon": "Territories/Jersey"
         }
       ]
     },
@@ -469,6 +472,18 @@
           "icon": "FormerCountries/SovietUnion"
         },
         {
+          "id": "empires",
+          "icon": "Empires/OttomanEmpire"
+        },
+        {
+          "id": "historical-flags",
+          "icon": "HistoricalFlags/RavenBanner"
+        },
+        {
+          "id": "extinct-states",
+          "icon": "FormerCountries/SovietUnion"
+        },
+        {
           "id": "soviet-republics",
           "title": "Soviet & Yugoslav Republics",
           "subtitle": "Defunct subdivisions",
@@ -498,24 +513,44 @@
       ]
     },
     {
+      "id": "peoples-disputed",
+      "title": "Peoples & Disputed Lands",
+      "symbol": "person.3.fill",
+      "packs": [
+        {
+          "id": "peoples",
+          "icon": "Peoples/Sami"
+        },
+        {
+          "id": "disputed-territories",
+          "icon": "Disputed/WesternSaharaSadr"
+        },
+        {
+          "id": "breakaway-regions",
+          "icon": "Breakaway/Transnistria"
+        }
+      ]
+    },
+    {
       "id": "organisations",
       "title": "Organisations & International",
       "symbol": "flag.2.crossed.fill",
       "packs": [
         {
           "id": "international-bodies",
-          "title": "International Bodies",
-          "subtitle": "UN, EU, AU, ASEAN and more"
+          "icon": "International/UnitedNations"
         },
         {
           "id": "maritime",
-          "title": "Maritime Signal Flags",
-          "subtitle": "The international code of signals"
+          "icon": "SignalFlags/AAlfa"
         },
         {
           "id": "naval-ensigns",
-          "title": "Naval Ensigns",
-          "subtitle": "Military and civil ensigns"
+          "icon": "NavalEnsigns/UnitedKingdom"
+        },
+        {
+          "id": "military-flags",
+          "icon": "Military/RisingSunFlag"
         }
       ]
     },
@@ -526,13 +561,15 @@
       "packs": [
         {
           "id": "royal-standards",
-          "title": "Royal Standards",
-          "subtitle": "Monarchs' personal flags"
+          "icon": "RoyalStandards/UnitedKingdom"
         },
         {
           "id": "presidential-standards",
-          "title": "Presidential Standards",
-          "subtitle": "Flags of presidents and governors-general"
+          "icon": "PresidentialStandards/UnitedStates"
+        },
+        {
+          "id": "former-presidential-standards",
+          "icon": "FormerPresidentialStandards/Czechoslovakia"
         }
       ]
     },
@@ -543,13 +580,48 @@
       "packs": [
         {
           "id": "micronations",
-          "title": "Micronations",
-          "subtitle": "Sealand, Seborga and friends"
+          "icon": "Micronations/Sealand"
         },
         {
-          "id": "fictional",
-          "title": "Fictional Flags",
-          "subtitle": "Flags from books, films and games"
+          "id": "pirate-flags",
+          "icon": "Pirates/JollyRoger"
+        }
+      ]
+    },
+    {
+      "id": "design",
+      "title": "Flags by Design",
+      "symbol": "square.grid.3x3.fill",
+      "packs": [
+        {
+          "id": "design-tricolours"
+        },
+        {
+          "id": "design-crosses"
+        },
+        {
+          "id": "design-stars-suns-moons"
+        },
+        {
+          "id": "design-solid-bicolour"
+        },
+        {
+          "id": "design-stripes"
+        },
+        {
+          "id": "design-cantons-borders"
+        },
+        {
+          "id": "design-shapes"
+        },
+        {
+          "id": "design-living-things"
+        },
+        {
+          "id": "design-objects"
+        },
+        {
+          "id": "design-inscriptions"
         }
       ]
     }

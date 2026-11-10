@@ -381,6 +381,29 @@ country boundaries (e.g. Czechoslovakia = CZ + SK), or given a marker `point` wh
 former state overlaps a current one. Flags come from the ISO 3166-3 folder of
 amckenna41/iso3166-flags.
 
+### Packs without a map (`tools/harvest/`)
+
+Packs of flags that don't belong on a map (pirate flags, signal flags, royal and
+presidential standards, peoples, empires, flags by design…) are curated lists in
+`tools/harvest/*.json`. `harvest_flags.py` turns each list into a manifest with
+`"source": "none"` (no map; the "find on map" quiz is skipped) and downloads the flags:
+
+```sh
+cd tools
+python3 harvest_flags.py                 # every list (or name some: pirate-flags empires)
+python3 build_packs.py && npm run flags && python3 build_packs.py
+```
+
+Each list item names its flag by Wikipedia article (`wiki`, read through Wikidata's flag
+image, P41, or another `prop`), Wikidata item (`qid`), Commons file (`file`, or several
+guesses in `files`), or reuses a flag the app already has (`asset`). A place that already
+has a flag in a map pack (matched by Wikidata ID) reuses that image. Files come from
+Wikimedia Commons as 500px thumbnails, as Wikimedia asks of bulk clients; everything is
+cached in `tools/.cache/`, so a re-run only fetches what's new. Wikimedia rate-limits
+shared networks (like cloud build machines) heavily; on a home connection a full run
+takes a few minutes. The script prints each flag it couldn't find, so its list entry can
+be fixed or dropped.
+
 ### Adding a pack
 
 Create `tools/manifests/<id>.json`, add `{ "id": "<id>" }` to the right section in

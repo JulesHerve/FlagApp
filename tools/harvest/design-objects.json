@@ -1,0 +1,1190 @@
+{
+ "id": "design-objects",
+ "title": "Objects",
+ "subtitle": "Ships, books, buildings, tools, weapons and more",
+ "category": "design",
+ "group": "Flags by design",
+ "folder": "Design",
+ "flagNote": "From Wikipedia's list of flags by design.",
+ "ignoredWords": [
+  "flag",
+  "of",
+  "the"
+ ],
+ "items": [
+  {
+   "name": "Anchorage",
+   "difficulty": 3,
+   "note": "Flag of Anchorage, Alaska, United States (an anchor).",
+   "aliases": [],
+   "files": [
+    "Flag of Anchorage, Alaska.svg"
+   ]
+  },
+  {
+   "name": "Belize",
+   "difficulty": 1,
+   "note": "Flag of Belize.",
+   "aliases": [],
+   "asset": "Countries/Belize"
+  },
+  {
+   "name": "Bermuda (the wreck of the Sea Venture)",
+   "difficulty": 3,
+   "note": "Flag of Bermuda (the wreck of the Sea Venture).",
+   "aliases": [],
+   "files": [
+    "Flag of Bermuda.svg"
+   ]
+  },
+  {
+   "name": "Caithness",
+   "difficulty": 3,
+   "note": "Flag of Caithness, Scotland (a lymphad ship / galley).",
+   "aliases": [],
+   "files": [
+    "Flag of Caithness.svg"
+   ]
+  },
+  {
+   "name": "Central Commission for the Navigation of the Rhine (anchor)",
+   "difficulty": 3,
+   "note": "Flag of the Central Commission for the Navigation of the Rhine (anchor).",
+   "aliases": [],
+   "files": [
+    "Commission centrale pour la navigation du Rhin - Drapeau.svg"
+   ]
+  },
+  {
+   "name": "French Polynesia (a Polynesian sailing canoe)",
+   "difficulty": 3,
+   "note": "Flag of French Polynesia (a Polynesian sailing canoe).",
+   "aliases": [],
+   "files": [
+    "Flag of French Polynesia.svg"
+   ]
+  },
+  {
+   "name": "Ecuador (steamboat)",
+   "difficulty": 3,
+   "note": "Flag of Ecuador (steamboat).",
+   "aliases": [],
+   "files": [
+    "Flag of Ecuador.svg"
+   ]
+  },
+  {
+   "name": "Guam (a proa)",
+   "difficulty": 3,
+   "note": "Flag of Guam (a proa).",
+   "aliases": [],
+   "files": [
+    "Flag of Guam.svg"
+   ]
+  },
+  {
+   "name": "Pennsylvania",
+   "difficulty": 3,
+   "note": "Flag of Pennsylvania, United States.",
+   "aliases": [],
+   "files": [
+    "Flag of Pennsylvania.svg"
+   ]
+  },
+  {
+   "name": "Rhode Island",
+   "difficulty": 3,
+   "note": "Flag of Rhode Island, United States (an anchor).",
+   "aliases": [],
+   "files": [
+    "Flag of Rhode Island.svg"
+   ]
+  },
+  {
+   "name": "New Brunswick (a lymphad ship / galley)",
+   "difficulty": 3,
+   "note": "Flag of New Brunswick (a lymphad ship / galley).",
+   "aliases": [],
+   "files": [
+    "Flag of New Brunswick.svg"
+   ]
+  },
+  {
+   "name": "New Hampshire (the USS Raleigh sailing frigate)",
+   "difficulty": 3,
+   "note": "Flag of New Hampshire (the USS Raleigh sailing frigate).",
+   "aliases": [],
+   "files": [
+    "Flag of New Hampshire.svg"
+   ]
+  },
+  {
+   "name": "New York State",
+   "difficulty": 3,
+   "note": "Flag of New York State, United States (a masted ship and a sloop).",
+   "aliases": [],
+   "files": [
+    "Flag of New York.svg"
+   ]
+  },
+  {
+   "name": "Quebec City (the Don de Dieu galleon)",
+   "difficulty": 3,
+   "note": "Flag of Quebec City (the Don de Dieu galleon).",
+   "aliases": [],
+   "files": [
+    "Flag of Quebec City.svg"
+   ]
+  },
+  {
+   "name": "Saint Pierre and Miquelon (the Grande Hermine carrack)",
+   "difficulty": 3,
+   "note": "Flag of Saint Pierre and Miquelon (the Grande Hermine carrack).",
+   "aliases": [],
+   "files": [
+    "Flag of Saint-Pierre and Miquelon.svg"
+   ]
+  },
+  {
+   "name": "Tokelau (a Polynesian sailing canoe)",
+   "difficulty": 3,
+   "note": "Flag of Tokelau (a Polynesian sailing canoe).",
+   "aliases": [],
+   "files": [
+    "Flag of Tokelau.svg"
+   ]
+  },
+  {
+   "name": "Dominican Republic (Gospel of John)",
+   "difficulty": 3,
+   "note": "Flag of the Dominican Republic (Gospel of John).",
+   "aliases": [],
+   "files": [
+    "Flag of the Dominican Republic.svg"
+   ]
+  },
+  {
+   "name": "Mozambique",
+   "difficulty": 1,
+   "note": "Flag of Mozambique.",
+   "aliases": [],
+   "asset": "Countries/Mozambique"
+  },
+  {
+   "name": "San Ġwann",
+   "difficulty": 3,
+   "note": "Flag of San Ġwann.",
+   "aliases": [],
+   "files": [
+    "Flag of San Ġwann.svg"
+   ]
+  },
+  {
+   "name": "Venice (Gospel of Mark)",
+   "difficulty": 3,
+   "note": "Flag of Venice (Gospel of Mark).",
+   "aliases": [],
+   "files": [
+    "Flag of Venice.svg"
+   ]
+  },
+  {
+   "name": "Islamic Republic of Afghanistan  (a mosque) (2013–2021)",
+   "difficulty": 3,
+   "note": "Flag of the Islamic Republic of Afghanistan (2013–2021) (a mosque).",
+   "aliases": [
+    "Islamic Republic of Afghanistan  (a mosque)"
+   ],
+   "files": [
+    "Flag of Afghanistan (2013–2021).svg"
+   ]
+  },
+  {
+   "name": "Cambodia (Angkor Wat)",
+   "difficulty": 3,
+   "note": "Flag of Cambodia (Angkor Wat).",
+   "aliases": [],
+   "files": [
+    "Flag of Cambodia.svg"
+   ]
+  },
+  {
+   "name": "Durban",
+   "difficulty": 3,
+   "note": "Flag of Durban, South Africa (City Hall dome).",
+   "aliases": [],
+   "files": [
+    "DurbanFlag.svg"
+   ]
+  },
+  {
+   "name": "Isle of Wight Council",
+   "difficulty": 3,
+   "note": "Flag of the Isle of Wight Council, UK (Carisbrooke Castle).",
+   "aliases": [],
+   "files": [
+    "Isle of Wight flag.svg"
+   ]
+  },
+  {
+   "name": "Toronto",
+   "difficulty": 3,
+   "note": "Flag of Toronto, Canada (Toronto City Hall).",
+   "aliases": [],
+   "files": [
+    "Toronto Flag.svg"
+   ]
+  },
+  {
+   "name": "Prince Philip",
+   "difficulty": 3,
+   "note": "Standard of Prince Philip, Duke of Edinburgh (castle).",
+   "aliases": [],
+   "files": [
+    "Royal Standard of Prince Philip, Duke of Edinburgh.svg"
+   ]
+  },
+  {
+   "name": "Organisation of Islamic Cooperation (the Kaaba)",
+   "difficulty": 3,
+   "note": "Flag of the Organisation of Islamic Cooperation (the Kaaba).",
+   "aliases": [],
+   "files": [
+    "OIC Logo since 2011.svg"
+   ]
+  },
+  {
+   "name": "UNESCO",
+   "difficulty": 3,
+   "note": "Flag of UNESCO.",
+   "aliases": [],
+   "files": [
+    "Flag of UNESCO.svg"
+   ]
+  },
+  {
+   "name": "Gibraltar",
+   "difficulty": 1,
+   "note": "Flag of Gibraltar, United Kingdom (castle).",
+   "aliases": [],
+   "asset": "Territories/Gibraltar"
+  },
+  {
+   "name": "Uttarakhand Kranti Dal",
+   "difficulty": 3,
+   "note": "Flag of Uttarakhand Kranti Dal.",
+   "aliases": [],
+   "files": [
+    "UKD-flag.gif"
+   ]
+  },
+  {
+   "name": "State Ensign of Belgium (crown)",
+   "difficulty": 3,
+   "note": "State Ensign of Belgium (crown).",
+   "aliases": [],
+   "files": [
+    "Government Ensign of Belgium.svg"
+   ]
+  },
+  {
+   "name": "Spain (royal crown)",
+   "difficulty": 3,
+   "note": "Flag of Spain (royal crown).",
+   "aliases": [],
+   "files": [
+    "Flag of Spain.svg"
+   ]
+  },
+  {
+   "name": "State Flag of Hungary (Crown of Saint Stephen)",
+   "difficulty": 3,
+   "note": "State Flag of Hungary (Crown of Saint Stephen).",
+   "aliases": [],
+   "files": [
+    "Flag of Hungary with arms (state).svg"
+   ]
+  },
+  {
+   "name": "Vatican City (Papal Tiara)",
+   "difficulty": 3,
+   "note": "Flag of Vatican City (Papal Tiara).",
+   "aliases": [],
+   "files": [
+    "Flag of the Vatican City.svg"
+   ]
+  },
+  {
+   "name": "Personal Flag of Queen Elizabeth II (crown)",
+   "difficulty": 3,
+   "note": "Personal Flag of Queen Elizabeth II (crown).",
+   "aliases": [],
+   "files": [
+    "Personal flag of Queen Elizabeth II.svg"
+   ]
+  },
+  {
+   "name": "governor of Southern Rhodesia  (crown) (1951–1970)",
+   "difficulty": 3,
+   "note": "Flag of the governor of Southern Rhodesia (1951–1970) (crown).",
+   "aliases": [
+    "governor of Southern Rhodesia  (crown)"
+   ],
+   "files": [
+    "Flag of the Governor of Southern Rhodesia (1952–1970).svg"
+   ]
+  },
+  {
+   "name": "Lesotho (mokorotlo)",
+   "difficulty": 3,
+   "note": "Flag of Lesotho (mokorotlo).",
+   "aliases": [],
+   "files": [
+    "Flag of Lesotho.svg"
+   ]
+  },
+  {
+   "name": "Liechtenstein (crown)",
+   "difficulty": 3,
+   "note": "Flag of Liechtenstein (crown).",
+   "aliases": [],
+   "files": [
+    "Flag of Liechtenstein.svg"
+   ]
+  },
+  {
+   "name": "Croatia (crown)",
+   "difficulty": 3,
+   "note": "Flag of Croatia (crown).",
+   "aliases": [],
+   "files": [
+    "Flag of Croatia.svg"
+   ]
+  },
+  {
+   "name": "Kherson Oblast (Imperial Crown)",
+   "difficulty": 3,
+   "note": "Flag of Kherson Oblast (Imperial Crown).",
+   "aliases": [],
+   "files": [
+    "Flag of Kherson Oblast (Russia).svg"
+   ]
+  },
+  {
+   "name": "Navarre",
+   "difficulty": 3,
+   "note": "Flag of Navarre, Spain (Spanish Royal Crown).",
+   "aliases": [],
+   "files": [
+    "Bandera de Navarra.svg"
+   ]
+  },
+  {
+   "name": "South African Prinsevlag  (flags of the United Kingdom (1928–1994)",
+   "difficulty": 3,
+   "note": "South African Prinsevlag (1928–1994) (flags of the United Kingdom, Orange Free State, and Transvaal).",
+   "aliases": [
+    "South African Prinsevlag  (flags of the United Kingdom"
+   ],
+   "files": [
+    "Flag of South Africa 1928-1994.svg"
+   ]
+  },
+  {
+   "name": "Georgia (2001–2003)",
+   "difficulty": 3,
+   "note": "Flag of Georgia, United States (2001–2003) (1777 Flag of the United States, traditional, 1920, and 1956 Georgia flags, and current U.S. flag).",
+   "aliases": [
+    "Georgia"
+   ],
+   "files": [
+    "Flag of the State of Georgia (2001-2003).svg"
+   ]
+  },
+  {
+   "name": "Australia (British flag)",
+   "difficulty": 3,
+   "note": "Flag of Australia (British flag).",
+   "aliases": [],
+   "files": [
+    "Flag of Australia.svg"
+   ]
+  },
+  {
+   "name": "Cook Islands (British flag)",
+   "difficulty": 3,
+   "note": "Flag of the Cook Islands (British flag).",
+   "aliases": [],
+   "files": [
+    "Flag of the Cook Islands.svg"
+   ]
+  },
+  {
+   "name": "New Zealand (British flag)",
+   "difficulty": 3,
+   "note": "Flag of New Zealand (British flag).",
+   "aliases": [],
+   "files": [
+    "Flag of New Zealand.svg"
+   ]
+  },
+  {
+   "name": "Niue (British flag)",
+   "difficulty": 3,
+   "note": "Flag of Niue (British flag).",
+   "aliases": [],
+   "files": [
+    "Flag of Niue.svg"
+   ]
+  },
+  {
+   "name": "Haiti (six vertically hoisted Haitian flags)",
+   "difficulty": 3,
+   "note": "Flag of Haiti (six vertically hoisted Haitian flags).",
+   "aliases": [],
+   "files": [
+    "Flag of Haiti.svg"
+   ]
+  },
+  {
+   "name": "Tuvalu (Union Jack in canton)",
+   "difficulty": 3,
+   "note": "Flag of Tuvalu (Union Jack in canton).",
+   "aliases": [],
+   "files": [
+    "Flag of Tuvalu.svg"
+   ]
+  },
+  {
+   "name": "Fiji (Union Jack)",
+   "difficulty": 3,
+   "note": "Flag of Fiji (Union Jack).",
+   "aliases": [],
+   "files": [
+    "Flag of Fiji.svg"
+   ]
+  },
+  {
+   "name": "El Salvador (five vertically hoisted Salvadoran flags)",
+   "difficulty": 3,
+   "note": "Flag of El Salvador (five vertically hoisted Salvadoran flags).",
+   "aliases": [],
+   "files": [
+    "Flag of El Salvador.svg"
+   ]
+  },
+  {
+   "name": "Brunei (swallowtail flag)",
+   "difficulty": 3,
+   "note": "Flag of Brunei (swallowtail flag).",
+   "aliases": [],
+   "files": [
+    "Flag of Brunei.svg"
+   ]
+  },
+  {
+   "name": "Organization of American States",
+   "difficulty": 3,
+   "note": "Flag of the Organization of American States.",
+   "aliases": [],
+   "files": [
+    "Flag of the Organization of American States.svg"
+   ]
+  },
+  {
+   "name": "Nevis (Saint Kitts and Nevis flag)",
+   "difficulty": 3,
+   "note": "Flag of Nevis (Saint Kitts and Nevis flag).",
+   "aliases": [],
+   "files": [
+    "Flag of Nevis.svg"
+   ]
+  },
+  {
+   "name": "Kingdom of Georgia (the Five-Cross Flag of Georgia)",
+   "difficulty": 3,
+   "note": "Flag of the Kingdom of Georgia (the Five-Cross Flag of Georgia).",
+   "aliases": [],
+   "files": [
+    "Flag of the Kingdom of Egris-Abkhazia v2.svg"
+   ]
+  },
+  {
+   "name": "Earth (Paul Carroll)",
+   "difficulty": 3,
+   "note": "Flag of Earth (Paul Carroll).",
+   "aliases": [],
+   "files": [
+    "The world flag 2006.svg"
+   ]
+  },
+  {
+   "name": "Bohol (Chocolate Hills)",
+   "difficulty": 3,
+   "note": "Flag of Bohol (Chocolate Hills).",
+   "aliases": [],
+   "files": [
+    "Flag of Bohol Province, Philippines.svg"
+   ]
+  },
+  {
+   "name": "Bukidnon",
+   "difficulty": 3,
+   "note": "Flag of Bukidnon, Philippines (Kitanglad mountain range).",
+   "aliases": [],
+   "files": [
+    "Flag of the Province of Bukidnon.svg"
+   ]
+  },
+  {
+   "name": "Slovakia (Tatra",
+   "difficulty": 3,
+   "note": "Flag of Slovakia (Tatra, Mátra and Fatra).",
+   "aliases": [],
+   "files": [
+    "Flag of Slovakia.svg"
+   ]
+  },
+  {
+   "name": "Slovenia (Triglav)",
+   "difficulty": 3,
+   "note": "Flag of Slovenia (Triglav).",
+   "aliases": [],
+   "files": [
+    "Flag of Slovenia.svg"
+   ]
+  },
+  {
+   "name": "Roswell",
+   "difficulty": 3,
+   "note": "Flag of Roswell, New Mexico, United States (El Capitan).",
+   "aliases": [],
+   "files": [
+    "Flag of Roswell, New Mexico.svg"
+   ]
+  },
+  {
+   "name": "Sabah",
+   "difficulty": 3,
+   "note": "Flag of Sabah, Malaysia (Mount Kinabalu).",
+   "aliases": [],
+   "files": [
+    "Flag of Sabah.svg"
+   ]
+  },
+  {
+   "name": "Shizuoka Prefecture (Mount Fuji)",
+   "difficulty": 3,
+   "note": "Flag of Shizuoka Prefecture (Mount Fuji).",
+   "aliases": [],
+   "files": [
+    "Flag of Shizuoka Prefecture.svg"
+   ]
+  },
+  {
+   "name": "Sint Eustatius (The Quill)",
+   "difficulty": 3,
+   "note": "Flag of Sint Eustatius (The Quill).",
+   "aliases": [],
+   "files": [
+    "Flag of Sint Eustatius.svg"
+   ]
+  },
+  {
+   "name": "Utah",
+   "difficulty": 3,
+   "note": "Flag of Utah, United States (Snowy Peaks and Red Rock Canyons).",
+   "aliases": [],
+   "files": [
+    "Flag of Utah.svg"
+   ]
+  },
+  {
+   "name": "Nicaragua",
+   "difficulty": 1,
+   "note": "Flag of Nicaragua.",
+   "aliases": [],
+   "asset": "Countries/Nicaragua"
+  },
+  {
+   "name": "African and Malagasy Union",
+   "difficulty": 3,
+   "note": "Flag of the African and Malagasy Union.",
+   "aliases": [],
+   "files": [
+    "Flag of African and Malagasy Union.svg"
+   ]
+  },
+  {
+   "name": "African Union",
+   "difficulty": 3,
+   "note": "Flag of the African Union.",
+   "aliases": [],
+   "files": [
+    "Flag of the African Union.svg"
+   ]
+  },
+  {
+   "name": "Antarctica (Graham Bartram's 2024 redesign)",
+   "difficulty": 3,
+   "note": "Flag of Antarctica (Graham Bartram's 2024 redesign).",
+   "aliases": [],
+   "files": [
+    "Antarctica Flag Redesigned by Graham Bartram.png"
+   ]
+  },
+  {
+   "name": "Antarctica (Graham Bartram)",
+   "difficulty": 3,
+   "note": "Flag of Antarctica (Graham Bartram).",
+   "aliases": [],
+   "files": [
+    "Proposed flag of Antarctica (Graham Bartram).svg"
+   ]
+  },
+  {
+   "name": "Antarctica (Joanne Cooper and Stefan Tucker)",
+   "difficulty": 3,
+   "note": "Flag of Antarctica (Joanne Cooper and Stefan Tucker).",
+   "aliases": [],
+   "files": [
+    "Cooper & Tucker’s Antarctica Flag Proposal.svg"
+   ]
+  },
+  {
+   "name": "Bangladesh (1971)",
+   "difficulty": 3,
+   "note": "Flag of Bangladesh (1971).",
+   "aliases": [
+    "Bangladesh"
+   ],
+   "files": [
+    "Flag of Bangladesh (1971).svg"
+   ]
+  },
+  {
+   "name": "President of Belarus",
+   "difficulty": 3,
+   "note": "Flag of the President of Belarus.",
+   "aliases": [],
+   "files": [
+    "Flag of the President of Belarus.svg"
+   ]
+  },
+  {
+   "name": "Bosnia and Herzegovina (abstract)",
+   "difficulty": 3,
+   "note": "Flag of Bosnia and Herzegovina (abstract).",
+   "aliases": [],
+   "files": [
+    "Flag of Bosnia and Herzegovina.svg"
+   ]
+  },
+  {
+   "name": "Cambodia (1992–1993)",
+   "difficulty": 3,
+   "note": "Flag of Cambodia (1992–1993).",
+   "aliases": [
+    "Cambodia"
+   ],
+   "files": [
+    "Flag of Cambodia (1992–1993).svg"
+   ]
+  },
+  {
+   "name": "Central American Integration System",
+   "difficulty": 3,
+   "note": "Flag of the Central American Integration System.",
+   "aliases": [],
+   "files": [
+    "Flag of the Central American Integration System.svg"
+   ]
+  },
+  {
+   "name": "Christmas Island",
+   "difficulty": 1,
+   "note": "Flag of Christmas Island.",
+   "aliases": [],
+   "asset": "Territories/ChristmasIsland"
+  },
+  {
+   "name": "Cyprus",
+   "difficulty": 1,
+   "note": "Flag of Cyprus.",
+   "aliases": [],
+   "asset": "Countries/Cyprus"
+  },
+  {
+   "name": "ECOWAS",
+   "difficulty": 3,
+   "note": "Flag of ECOWAS.",
+   "aliases": [],
+   "files": [
+    "ECOWAS Flag.png"
+   ]
+  },
+  {
+   "name": "Eurasian Economic Union",
+   "difficulty": 3,
+   "note": "Flag of the Eurasian Economic Union.",
+   "aliases": [],
+   "files": [
+    "Flag of the Eurasian Economic Union.svg"
+   ]
+  },
+  {
+   "name": "territorial collectivity of French Guiana",
+   "difficulty": 3,
+   "note": "Flag of the territorial collectivity of French Guiana.",
+   "aliases": [],
+   "files": [
+    "Flag of French Guiana (Local).svg"
+   ]
+  },
+  {
+   "name": "Gulf Cooperation Council",
+   "difficulty": 3,
+   "note": "Flag of the Gulf Cooperation Council.",
+   "aliases": [],
+   "files": [
+    "Flag of the Cooperation Council for the Arab States of the Gulf.svg"
+   ]
+  },
+  {
+   "name": "Kosovo",
+   "difficulty": 1,
+   "note": "Flag of Kosovo.",
+   "aliases": [],
+   "asset": "PartiallyRecognised/Kosovo"
+  },
+  {
+   "name": "Presidential standard of Madagascar",
+   "difficulty": 3,
+   "note": "Presidential standard of Madagascar.",
+   "aliases": [],
+   "files": [
+    "Presidential Standard of Madagascar.svg"
+   ]
+  },
+  {
+   "name": "Minnesota",
+   "difficulty": 3,
+   "note": "Flag of Minnesota, United States (abstract).",
+   "aliases": [],
+   "files": [
+    "Flag of Minnesota.svg"
+   ]
+  },
+  {
+   "name": "North Province",
+   "difficulty": 3,
+   "note": "Flag of the North Province, New Caledonia, France.",
+   "aliases": [],
+   "files": [
+    "Drapeau Province Nord Nouvelle Calédonie.svg"
+   ]
+  },
+  {
+   "name": "Organisation of African Unity",
+   "difficulty": 3,
+   "note": "Flag of the Organisation of African Unity.",
+   "aliases": [],
+   "files": [
+    "Flag of the Organization of African Unity (1970–2002); Flag of the African Union (2004–2010).svg"
+   ]
+  },
+  {
+   "name": "Sakhalin Oblast",
+   "difficulty": 3,
+   "note": "Flag of Sakhalin Oblast.",
+   "aliases": [],
+   "files": [
+    "Flag of Sakhalin Oblast.svg"
+   ]
+  },
+  {
+   "name": "São Paulo",
+   "difficulty": 3,
+   "note": "Flag of São Paulo, Brazil (state).",
+   "aliases": [],
+   "files": [
+    "Bandeira do estado de São Paulo.svg"
+   ]
+  },
+  {
+   "name": "Veraguas",
+   "difficulty": 3,
+   "note": "Flag of Veraguas, Panama.",
+   "aliases": [],
+   "files": [
+    "Bandera de la Provincia de Veraguas.svg"
+   ]
+  },
+  {
+   "name": "Taiwan People's Communist Party",
+   "difficulty": 3,
+   "note": "Flag of the Taiwan People's Communist Party.",
+   "aliases": [],
+   "files": [
+    "Taiwan People's Communist Party Flag Updated.png"
+   ]
+  },
+  {
+   "name": "Unified Korea",
+   "difficulty": 3,
+   "note": "Flag of Unified Korea.",
+   "aliases": [],
+   "files": [
+    "Unification flag of Korea.svg"
+   ]
+  },
+  {
+   "name": "United Nations",
+   "difficulty": 3,
+   "note": "Flag of the United Nations.",
+   "aliases": [],
+   "files": [
+    "Flag of the United Nations.svg"
+   ]
+  },
+  {
+   "name": "Angola (machete and cog wheel)",
+   "difficulty": 3,
+   "note": "Flag of Angola (machete and cog wheel).",
+   "aliases": [],
+   "files": [
+    "Flag of Angola.svg"
+   ]
+  },
+  {
+   "name": "Kaluga",
+   "difficulty": 3,
+   "note": "Flag of Kaluga, Russia. />(satellite).",
+   "aliases": [],
+   "files": [
+    "Flag of Kaluga Russia.jpg"
+   ]
+  },
+  {
+   "name": "Portugal",
+   "difficulty": 1,
+   "note": "Flag of Portugal. />(armillary sphere).",
+   "aliases": [],
+   "asset": "Countries/Portugal"
+  },
+  {
+   "name": "Presidential Standard of Ireland (harp)",
+   "difficulty": 3,
+   "note": "Presidential Standard of Ireland (harp).",
+   "aliases": [],
+   "files": [
+    "Flag of the President of Ireland.svg"
+   ]
+  },
+  {
+   "name": "Canton of Geneva",
+   "difficulty": 3,
+   "note": "Flag of the Canton of Geneva, Switzerland (key).",
+   "aliases": [],
+   "files": [
+    "Flag of Canton of Geneva.svg"
+   ]
+  },
+  {
+   "name": "Soviet Union (hammer and sickle)",
+   "difficulty": 3,
+   "note": "Flag of the Soviet Union (hammer and sickle).",
+   "aliases": [],
+   "files": [
+    "Flag of the Soviet Union.svg"
+   ]
+  },
+  {
+   "name": "Azad Hind (loom)",
+   "difficulty": 3,
+   "note": "Flag of Azad Hind (loom).",
+   "aliases": [],
+   "files": [
+    "1931 Flag of India.svg"
+   ]
+  },
+  {
+   "name": "East Germany (hammer and compass)",
+   "difficulty": 3,
+   "note": "Flag of East Germany (hammer and compass).",
+   "aliases": [],
+   "files": [
+    "Flag of East Germany.svg"
+   ]
+  },
+  {
+   "name": "Myanmar  (cog wheel) (1974–2010)",
+   "difficulty": 3,
+   "note": "Flag of Myanmar (1974–2010) (cog wheel).",
+   "aliases": [
+    "Myanmar  (cog wheel)"
+   ],
+   "files": [
+    "Flag of Myanmar (1974–2010).svg"
+   ]
+  },
+  {
+   "name": "Tooro Kingdom (drum)",
+   "difficulty": 3,
+   "note": "Flag of the Tooro Kingdom (drum).",
+   "aliases": [],
+   "files": [
+    "Flag of the Tooro Kingdom.svg"
+   ]
+  },
+  {
+   "name": "Romani people (wheel)",
+   "difficulty": 3,
+   "note": "Flag of the Romani people (wheel).",
+   "aliases": [],
+   "files": [
+    "Flag of the Romani people.svg"
+   ]
+  },
+  {
+   "name": "Jammu and Kashmir  (plough) (1952–2019)",
+   "difficulty": 3,
+   "note": "Flag of Jammu and Kashmir (1952–2019) (plough).",
+   "aliases": [
+    "Jammu and Kashmir  (plough)"
+   ],
+   "files": [
+    "Flag of Jammu and Kashmir (1952-2019).svg"
+   ]
+  },
+  {
+   "name": "India (Ashoka Chakra)",
+   "difficulty": 3,
+   "note": "Flag of India (Ashoka Chakra).",
+   "aliases": [],
+   "files": [
+    "Flag of India.svg"
+   ]
+  },
+  {
+   "name": "Transnistria (hammer and sickle)",
+   "difficulty": 3,
+   "note": "Flag of Transnistria (hammer and sickle).",
+   "aliases": [],
+   "files": [
+    "Flag of Transnistria.svg"
+   ]
+  },
+  {
+   "name": "Arab League (chain)",
+   "difficulty": 3,
+   "note": "Flag of the Arab League (chain).",
+   "aliases": [],
+   "files": [
+    "Flag of Arab League.svg"
+   ]
+  },
+  {
+   "name": "Commonwealth of Nations (globe)",
+   "difficulty": 3,
+   "note": "Flag of the Commonwealth of Nations (globe).",
+   "aliases": [],
+   "files": [
+    "Commonwealth Flag 2013.svg"
+   ]
+  },
+  {
+   "name": "Western Union (chain)",
+   "difficulty": 3,
+   "note": "Flag of the Western Union (chain).",
+   "aliases": [],
+   "files": [
+    "Flag of the Western Union.svg"
+   ]
+  },
+  {
+   "name": "Soviet Union  (globe)",
+   "difficulty": 3,
+   "note": "Flag of the Soviet Union (30 December 1922 – 12 November 1923) (globe).",
+   "aliases": [],
+   "files": [
+    "Flag of the Soviet Union (1922–1923).svg"
+   ]
+  },
+  {
+   "name": "Ukrainian Soviet Socialist Republic (hammer and sickle)",
+   "difficulty": 3,
+   "note": "Flag of the Ukrainian Soviet Socialist Republic (hammer and sickle).",
+   "aliases": [],
+   "files": [
+    "Flag of the Ukrainian Soviet Socialist Republic (1949–1991).svg"
+   ]
+  },
+  {
+   "name": "Union of Belarusian Youth (shovel)",
+   "difficulty": 3,
+   "note": "Flag of the Union of Belarusian Youth (shovel).",
+   "aliases": [],
+   "files": [
+    "Union of Belarusian Youth flag.jpg"
+   ]
+  },
+  {
+   "name": "Kazakh SSR and Kazakhstan  (hammer and sickle) (1953–1992)",
+   "difficulty": 3,
+   "note": "Flag of the Kazakh SSR and Kazakhstan (1953–1992) (hammer and sickle).",
+   "aliases": [
+    "Kazakh SSR and Kazakhstan  (hammer and sickle)"
+   ],
+   "files": [
+    "Flag of the Kazakh Soviet Socialist Republic (1953–1991); Flag of Kazakhstan (1991–1992).svg"
+   ]
+  },
+  {
+   "name": "Kirghiz SSR and Kyrgystan  (hammer and sickle) (1952–1992)",
+   "difficulty": 3,
+   "note": "Flag of the Kirghiz SSR and Kyrgystan (1952–1992) (hammer and sickle).",
+   "aliases": [
+    "Kirghiz SSR and Kyrgystan  (hammer and sickle)"
+   ],
+   "files": [
+    "Flag of the Kirghiz Soviet Socialist Republic (1952–1991); Flag of Kyrgyzstan (1991–1992).svg"
+   ]
+  },
+  {
+   "name": "Saudi Arabia (sword)",
+   "difficulty": 3,
+   "note": "Flag of Saudi Arabia (sword).",
+   "aliases": [],
+   "files": [
+    "Flag of Saudi Arabia.svg"
+   ]
+  },
+  {
+   "name": "Bangsamoro (kris)",
+   "difficulty": 3,
+   "note": "Flag of Bangsamoro (kris).",
+   "aliases": [],
+   "files": [
+    "Flag of Bangsamoro.svg"
+   ]
+  },
+  {
+   "name": "Iran (machete and four crescents)",
+   "difficulty": 3,
+   "note": "Flag of Iran (machete and four crescents).",
+   "aliases": [],
+   "files": [
+    "Flag of Iran.svg"
+   ]
+  },
+  {
+   "name": "Essex",
+   "difficulty": 3,
+   "note": "Flag of Essex, England (seax).",
+   "aliases": [],
+   "files": [
+    "Flag of Essex.svg"
+   ]
+  },
+  {
+   "name": "Brazilian Empire (shield)",
+   "difficulty": 3,
+   "note": "Flag of the Brazilian Empire (shield).",
+   "aliases": [],
+   "files": [
+    "Flag of Empire of Brazil (1870-1889).svg"
+   ]
+  },
+  {
+   "name": "Guatemala (rifle)",
+   "difficulty": 3,
+   "note": "Flag of Guatemala (rifle).",
+   "aliases": [],
+   "files": [
+    "Flag of Guatemala.svg"
+   ]
+  },
+  {
+   "name": "Kenya (shield and spears)",
+   "difficulty": 3,
+   "note": "Flag of Kenya (shield and spears).",
+   "aliases": [],
+   "files": [
+    "Flag of Kenya.svg"
+   ]
+  },
+  {
+   "name": "Eswatini (shield and spears)",
+   "difficulty": 3,
+   "note": "Flag of Eswatini (shield and spears).",
+   "aliases": [],
+   "files": [
+    "Flag of Eswatini.svg"
+   ]
+  },
+  {
+   "name": "Oklahoma",
+   "difficulty": 3,
+   "note": "Flag of Oklahoma, United States (buffalo-skin shield).",
+   "aliases": [],
+   "files": [
+    "Flag of Oklahoma.svg"
+   ]
+  },
+  {
+   "name": "United States Virgin Islands (arrows)",
+   "difficulty": 3,
+   "note": "Flag of the United States Virgin Islands (arrows).",
+   "aliases": [],
+   "files": [
+    "Flag of the United States Virgin Islands.svg"
+   ]
+  },
+  {
+   "name": "Barbados (trident)",
+   "difficulty": 3,
+   "note": "Flag of Barbados (trident).",
+   "aliases": [],
+   "files": [
+    "Flag of Barbados.svg"
+   ]
+  },
+  {
+   "name": "Oman (dagger and two swords)",
+   "difficulty": 3,
+   "note": "Flag of Oman (dagger and two swords).",
+   "aliases": [],
+   "files": [
+    "Flag of Oman.svg"
+   ]
+  },
+  {
+   "name": "European Gendarmerie Force",
+   "difficulty": 3,
+   "note": "Flag of the European Gendarmerie Force.",
+   "aliases": [],
+   "files": [
+    "Flag of the European Gendarmerie Force.svg"
+   ]
+  },
+  {
+   "name": "Principality of Samtskhe (sword)",
+   "difficulty": 3,
+   "note": "Flag of the Principality of Samtskhe (sword).",
+   "aliases": [],
+   "files": [
+    "Flag of the Principality of Samtskhe.svg"
+   ]
+  },
+  {
+   "name": "Kingdom of Lithuania (sword and shield)",
+   "difficulty": 3,
+   "note": "Flag of the Kingdom of Lithuania (sword and shield).",
+   "aliases": [],
+   "files": [
+    "Flag of Lithuania (1918).svg"
+   ]
+  }
+ ]
+}

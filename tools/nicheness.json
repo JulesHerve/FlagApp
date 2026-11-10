@@ -10,14 +10,26 @@
   ],
   "defaultSpread": 16,
   "packs": {
-    "world-countries": {"score": 10, "spread": 20},
-    "gb-countries": {"score": 10, "spread": 8},
-    "us-states": {"score": 16, "spread": 20},
+    "world-countries": {
+      "score": 10,
+      "spread": 20
+    },
+    "gb-countries": {
+      "score": 10,
+      "spread": 8
+    },
+    "us-states": {
+      "score": 16,
+      "spread": 20
+    },
     "ca-provinces": 22,
     "international-bodies": 24,
     "au-states-territories": 26,
     "crown-dependencies": 28,
-    "territories": {"score": 30, "spread": 24},
+    "territories": {
+      "score": 30,
+      "spread": 24
+    },
     "de-states": 30,
     "es-autonomous-communities": 32,
     "partially-recognised": 34,
@@ -25,7 +37,10 @@
     "ie-provinces": 36,
     "it-regions": 36,
     "br-states": 36,
-    "former-countries": {"score": 36, "spread": 24},
+    "former-countries": {
+      "score": 36,
+      "spread": 24
+    },
     "fr-regions": 38,
     "jp-prefectures": 38,
     "maritime": 40,
@@ -44,7 +59,6 @@
     "pl-voivodeships": 50,
     "be-provinces": 50,
     "autonomous-regions": 50,
-    "fictional": 50,
     "dk-regions": 52,
     "no-counties": 52,
     "pk-provinces-territories": 52,
@@ -136,7 +150,75 @@
     "cv-municipalities": 86,
     "mt-local-councils": 88,
     "micronations": 90,
-    "si-municipalities": 91
+    "si-municipalities": 91,
+    "military-flags": 52,
+    "former-presidential-standards": 78,
+    "pirate-flags": 44,
+    "channel-islands": 72,
+    "empires": {
+      "score": 48,
+      "spread": 30
+    },
+    "historical-flags": {
+      "score": 46,
+      "spread": 24
+    },
+    "extinct-states": {
+      "score": 70,
+      "spread": 24
+    },
+    "peoples": {
+      "score": 50,
+      "spread": 28
+    },
+    "disputed-territories": {
+      "score": 38,
+      "spread": 24
+    },
+    "breakaway-regions": {
+      "score": 62,
+      "spread": 24
+    },
+    "design-solid-bicolour": {
+      "score": 40,
+      "spread": 40
+    },
+    "design-tricolours": {
+      "score": 40,
+      "spread": 40
+    },
+    "design-stripes": {
+      "score": 40,
+      "spread": 40
+    },
+    "design-crosses": {
+      "score": 40,
+      "spread": 40
+    },
+    "design-cantons-borders": {
+      "score": 40,
+      "spread": 40
+    },
+    "design-shapes": {
+      "score": 40,
+      "spread": 40
+    },
+    "design-living-things": {
+      "score": 40,
+      "spread": 40
+    },
+    "design-objects": {
+      "score": 40,
+      "spread": 40
+    },
+    "design-stars-suns-moons": {
+      "score": 40,
+      "spread": 40
+    },
+    "design-inscriptions": {
+      "score": 40,
+      "spread": 40
+    }
   },
   "flags": {
     "us-states/US-TX": 6,

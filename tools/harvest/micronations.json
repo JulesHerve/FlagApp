@@ -1,0 +1,292 @@
+{
+ "id": "micronations",
+ "title": "Micronations",
+ "subtitle": "Sealand, Seborga, Liberland and friends",
+ "category": "bonus",
+ "group": "Micronations",
+ "folder": "Micronations",
+ "flagNote": "Micronations claim to be independent states but aren't recognised by any country.",
+ "ignoredWords": [
+  "principality",
+  "republic",
+  "kingdom",
+  "free",
+  "empire",
+  "of",
+  "the"
+ ],
+ "items": [
+  {
+   "name": "Sealand",
+   "wiki": "Principality of Sealand",
+   "difficulty": 1,
+   "note": "A wartime sea fort off Suffolk, England, claimed as a principality since 1967.",
+   "aliases": [
+    "Principality of Sealand"
+   ]
+  },
+  {
+   "name": "Seborga",
+   "wiki": "Principality of Seborga",
+   "difficulty": 2,
+   "note": "A village in Liguria, Italy, whose residents revived a claim to an ancient principality in 1963.",
+   "aliases": [
+    "Principality of Seborga"
+   ]
+  },
+  {
+   "name": "Liberland",
+   "wiki": "Liberland",
+   "difficulty": 1,
+   "note": "Claims unclaimed land on the Danube between Croatia and Serbia, declared in 2015.",
+   "aliases": [
+    "Free Republic of Liberland"
+   ]
+  },
+  {
+   "name": "Hutt River",
+   "wiki": "Principality of Hutt River",
+   "difficulty": 2,
+   "note": "A farm in Western Australia that declared independence in 1970 and was dissolved in 2020.",
+   "aliases": [
+    "Principality of Hutt River",
+    "Hutt River Province"
+   ]
+  },
+  {
+   "name": "Molossia",
+   "wiki": "Republic of Molossia",
+   "difficulty": 2,
+   "note": "A homestead in Nevada, USA, run as a republic since 1977.",
+   "aliases": [
+    "Republic of Molossia"
+   ]
+  },
+  {
+   "name": "Ladonia",
+   "wiki": "Ladonia (micronation)",
+   "difficulty": 2,
+   "note": "Founded in 1996 around Lars Vilks's sculptures in a Swedish nature reserve.",
+   "aliases": [
+    "Royal Republic of Ladonia"
+   ]
+  },
+  {
+   "name": "Christiania",
+   "wiki": "Freetown Christiania",
+   "difficulty": 2,
+   "note": "A self-governing commune in Copenhagen, Denmark, since 1971.",
+   "aliases": [
+    "Freetown Christiania"
+   ]
+  },
+  {
+   "name": "Užupis",
+   "wiki": "Užupis",
+   "difficulty": 2,
+   "note": "An artists' district of Vilnius, Lithuania, that declared itself a republic on April Fools' Day 1997.",
+   "aliases": [
+    "Uzupis",
+    "Republic of Uzupis"
+   ]
+  },
+  {
+   "name": "Talossa",
+   "wiki": "Kingdom of Talossa",
+   "difficulty": 3,
+   "note": "Founded in Milwaukee, USA, in 1979; one of the oldest online micronations.",
+   "aliases": [
+    "Kingdom of Talossa"
+   ]
+  },
+  {
+   "name": "Conch Republic",
+   "wiki": "Conch Republic",
+   "difficulty": 2,
+   "note": "Key West, Florida, which 'seceded' in protest at a 1982 Border Patrol roadblock.",
+   "aliases": [
+    "Key West"
+   ]
+  },
+  {
+   "name": "Republic of Rose Island",
+   "wiki": "Republic of Rose Island",
+   "difficulty": 2,
+   "note": "A platform in the Adriatic declared independent in 1968 and blown up by Italy in 1969.",
+   "aliases": [
+    "Rose Island",
+    "Isola delle Rose"
+   ]
+  },
+  {
+   "name": "Republic of Minerva",
+   "wiki": "Republic of Minerva",
+   "difficulty": 3,
+   "note": "Reefs in the South Pacific claimed in 1972, then annexed by Tonga.",
+   "aliases": [
+    "Minerva"
+   ]
+  },
+  {
+   "name": "Kingdom of Redonda",
+   "wiki": "Kingdom of Redonda",
+   "difficulty": 3,
+   "note": "A literary kingdom claimed over an uninhabited Caribbean island near Montserrat.",
+   "aliases": [
+    "Redonda"
+   ]
+  },
+  {
+   "name": "Asgardia",
+   "wiki": "Asgardia",
+   "difficulty": 2,
+   "note": "A 'space nation' founded in 2016.",
+   "aliases": [
+    "Space Kingdom of Asgardia"
+   ]
+  },
+  {
+   "name": "Elgaland-Vargaland",
+   "wiki": "Kingdoms of Elgaland-Vargaland",
+   "difficulty": 3,
+   "note": "An art project claiming every border zone in the world, founded in 1992.",
+   "aliases": [
+    "Elgaland Vargaland",
+    "KREV"
+   ]
+  },
+  {
+   "name": "Outer Baldonia",
+   "wiki": "Outer Baldonia",
+   "difficulty": 3,
+   "note": "A rocky island off Nova Scotia claimed by an American businessman in 1948.",
+   "aliases": [
+    "Principality of Outer Baldonia"
+   ]
+  },
+  {
+   "name": "Kugelmugel",
+   "wiki": "Kugelmugel",
+   "difficulty": 3,
+   "note": "A spherical house in Vienna's Prater park, a republic since 1984.",
+   "aliases": [
+    "Republic of Kugelmugel"
+   ]
+  },
+  {
+   "name": "Saugeais",
+   "wiki": "Republic of Saugeais",
+   "difficulty": 3,
+   "note": "Eleven villages in eastern France with a tongue-in-cheek republic since 1947.",
+   "aliases": [
+    "Republic of Saugeais"
+   ]
+  },
+  {
+   "name": "Wirtland",
+   "wiki": "Wirtland",
+   "difficulty": 3,
+   "note": "An online-only micronation founded in 2008.",
+   "aliases": [
+    "Principality of Wirtland"
+   ]
+  },
+  {
+   "name": "Aerican Empire",
+   "wiki": "Aerican Empire",
+   "difficulty": 3,
+   "note": "A humorous micronation founded in Canada in 1987."
+  },
+  {
+   "name": "Atlantium",
+   "wiki": "Empire of Atlantium",
+   "difficulty": 3,
+   "note": "Founded in Sydney, Australia, in 1981.",
+   "aliases": [
+    "Empire of Atlantium"
+   ]
+  },
+  {
+   "name": "Akhzivland",
+   "wiki": "Akhzivland",
+   "difficulty": 3,
+   "note": "A beach on Israel's northern coast held by its founder from 1971 until his death.",
+   "aliases": [
+    "Akhziv"
+   ]
+  },
+  {
+   "name": "Westarctica",
+   "wiki": "Westarctica",
+   "difficulty": 3,
+   "note": "Claims Marie Byrd Land in Antarctica, the largest unclaimed area on Earth.",
+   "aliases": [
+    "Grand Duchy of Westarctica"
+   ]
+  },
+  {
+   "name": "Hay-on-Wye",
+   "wiki": "Hay-on-Wye",
+   "difficulty": 3,
+   "note": "The Welsh book town 'declared independent' by Richard Booth on April Fools' Day 1977.",
+   "aliases": [
+    "Kingdom of Hay"
+   ],
+   "excludeFromQuiz": false
+  },
+  {
+   "name": "Principality of Pontinha",
+   "wiki": "Principality of Pontinha",
+   "difficulty": 3,
+   "note": "A small fort in Funchal harbour, Madeira, claimed in 2007.",
+   "aliases": [
+    "Pontinha"
+   ]
+  },
+  {
+   "name": "North Dumpling Island",
+   "wiki": "North Dumpling Island",
+   "difficulty": 3,
+   "note": "An island off Connecticut whose owner, inventor Dean Kamen, 'seceded' in jest.",
+   "aliases": [
+    "Dumpling"
+   ]
+  },
+  {
+   "name": "Slowjamastan",
+   "wiki": "Republic of Slowjamastan",
+   "difficulty": 3,
+   "note": "A patch of California desert claimed by a radio host in 2021.",
+   "aliases": [
+    "Slowjamastan"
+   ]
+  },
+  {
+   "name": "Republic of Frestonia",
+   "wiki": "Frestonia",
+   "difficulty": 3,
+   "note": "Squatters on a London street declared independence from Britain in 1977.",
+   "aliases": [
+    "Frestonia"
+   ]
+  },
+  {
+   "name": "Kingdom of North Sudan",
+   "wiki": "Kingdom of North Sudan",
+   "difficulty": 3,
+   "note": "Bir Tawil, unclaimed land between Egypt and Sudan, claimed by an American in 2014.",
+   "aliases": [
+    "North Sudan"
+   ]
+  },
+  {
+   "name": "Republic of Indian Stream",
+   "wiki": "Republic of Indian Stream",
+   "difficulty": 3,
+   "note": "A real but unrecognised republic on the US–Canada border, 1832–1835.",
+   "aliases": [
+    "Indian Stream"
+   ]
+  }
+ ]
+}

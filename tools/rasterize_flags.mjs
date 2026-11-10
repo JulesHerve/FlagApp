@@ -36,7 +36,8 @@ async function download(url) {
   } catch {}
   for (let attempt = 1; ; attempt++) {
     try {
-      const res = await fetch(url);
+      // Wikimedia asks for a descriptive User-Agent (harvest_flags.py fills the cache first).
+      const res = await fetch(url, { headers: { "User-Agent": "NicheStandardFlagBuilder/1.0 (https://github.com/julesherve/flagapp)" } });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       await fs.writeFile(file, Buffer.from(await res.arrayBuffer()));
       return file;

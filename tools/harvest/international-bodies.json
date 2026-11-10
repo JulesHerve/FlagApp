@@ -1,0 +1,507 @@
+{
+ "id": "international-bodies",
+ "title": "International Bodies",
+ "subtitle": "UN, EU, NATO, African Union and more",
+ "category": "organisations",
+ "group": "Organisations",
+ "folder": "International",
+ "ignoredWords": [
+  "organisation",
+  "organization",
+  "of",
+  "the",
+  "union",
+  "community"
+ ],
+ "items": [
+  {
+   "name": "United Nations",
+   "wiki": "United Nations",
+   "difficulty": 1,
+   "note": "Founded 1945; 193 member states.",
+   "aliases": [
+    "UN"
+   ]
+  },
+  {
+   "name": "European Union",
+   "wiki": "European Union",
+   "difficulty": 1,
+   "note": "The twelve stars stand for unity, not the number of members. Also the Council of Europe's flag.",
+   "aliases": [
+    "EU",
+    "Council of Europe",
+    "Europe"
+   ]
+  },
+  {
+   "name": "NATO",
+   "wiki": "NATO",
+   "difficulty": 1,
+   "note": "North Atlantic Treaty Organization, a military alliance founded in 1949.",
+   "aliases": [
+    "North Atlantic Treaty Organization",
+    "OTAN"
+   ]
+  },
+  {
+   "name": "African Union",
+   "wiki": "African Union",
+   "difficulty": 2,
+   "note": "Successor to the Organisation of African Unity; 55 member states.",
+   "aliases": [
+    "AU"
+   ]
+  },
+  {
+   "name": "ASEAN",
+   "wiki": "ASEAN",
+   "difficulty": 2,
+   "note": "Association of Southeast Asian Nations.",
+   "aliases": [
+    "Association of Southeast Asian Nations"
+   ],
+   "files": [
+    "Flag of ASEAN.svg"
+   ]
+  },
+  {
+   "name": "Arab League",
+   "wiki": "Arab League",
+   "difficulty": 2,
+   "note": "League of Arab States, founded in Cairo in 1945.",
+   "aliases": [
+    "League of Arab States"
+   ]
+  },
+  {
+   "name": "Commonwealth of Nations",
+   "wiki": "Commonwealth of Nations",
+   "difficulty": 2,
+   "note": "56 countries, most once part of the British Empire.",
+   "aliases": [
+    "Commonwealth",
+    "The Commonwealth"
+   ]
+  },
+  {
+   "name": "Olympic Games",
+   "wiki": "Olympic Games",
+   "difficulty": 1,
+   "note": "The five rings, designed by Pierre de Coubertin in 1913.",
+   "aliases": [
+    "Olympics",
+    "Olympic flag",
+    "IOC"
+   ],
+   "qid": "Q5389"
+  },
+  {
+   "name": "Paralympic Games",
+   "wiki": "Paralympic Games",
+   "difficulty": 2,
+   "note": "The three agitos ('I move' in Latin).",
+   "aliases": [
+    "Paralympics"
+   ]
+  },
+  {
+   "name": "Red Cross",
+   "wiki": "International Red Cross and Red Crescent Movement",
+   "difficulty": 1,
+   "note": "The protective emblem of the Geneva Conventions.",
+   "aliases": [
+    "ICRC",
+    "International Committee of the Red Cross"
+   ],
+   "file": "Flag of the Red Cross.svg"
+  },
+  {
+   "name": "Red Crescent",
+   "wiki": "Red Crescent",
+   "difficulty": 2,
+   "note": "Used instead of the red cross in most Muslim-majority countries.",
+   "aliases": [
+    "Red Crescent Movement"
+   ],
+   "file": "Flag of the Red Crescent.svg"
+  },
+  {
+   "name": "Red Crystal",
+   "wiki": "Red Crystal",
+   "difficulty": 3,
+   "note": "A neutral protective emblem adopted in 2005.",
+   "aliases": [
+    "Red Diamond"
+   ],
+   "file": "Flag of the Red Crystal.svg"
+  },
+  {
+   "name": "Organization of American States",
+   "wiki": "Organization of American States",
+   "difficulty": 3,
+   "aliases": [
+    "OAS"
+   ]
+  },
+  {
+   "name": "CARICOM",
+   "wiki": "Caribbean Community",
+   "difficulty": 3,
+   "note": "Caribbean Community.",
+   "aliases": [
+    "Caribbean Community"
+   ]
+  },
+  {
+   "name": "Mercosur",
+   "wiki": "Mercosur",
+   "difficulty": 2,
+   "note": "Southern Common Market of South America.",
+   "aliases": [
+    "Mercosul",
+    "Southern Common Market"
+   ]
+  },
+  {
+   "name": "Organisation internationale de la Francophonie",
+   "wiki": "Organisation internationale de la Francophonie",
+   "difficulty": 3,
+   "note": "French-speaking countries and regions.",
+   "aliases": [
+    "Francophonie",
+    "OIF"
+   ]
+  },
+  {
+   "name": "Commonwealth of Independent States",
+   "wiki": "Commonwealth of Independent States",
+   "difficulty": 3,
+   "note": "Formed by former Soviet republics in 1991.",
+   "aliases": [
+    "CIS"
+   ]
+  },
+  {
+   "name": "Gulf Cooperation Council",
+   "wiki": "Gulf Cooperation Council",
+   "difficulty": 3,
+   "aliases": [
+    "GCC"
+   ]
+  },
+  {
+   "name": "Shanghai Cooperation Organisation",
+   "wiki": "Shanghai Cooperation Organisation",
+   "difficulty": 3,
+   "aliases": [
+    "SCO"
+   ],
+   "files": [
+    "Flag of the Shanghai Cooperation Organization.svg",
+    "Flag of SCO.svg"
+   ]
+  },
+  {
+   "name": "ECOWAS",
+   "wiki": "Economic Community of West African States",
+   "difficulty": 3,
+   "note": "Economic Community of West African States.",
+   "aliases": [
+    "Economic Community of West African States"
+   ],
+   "files": [
+    "Flag of ECOWAS.svg",
+    "Flag of the Economic Community of West African States.svg"
+   ]
+  },
+  {
+   "name": "SADC",
+   "wiki": "Southern African Development Community",
+   "difficulty": 3,
+   "note": "Southern African Development Community.",
+   "aliases": [
+    "Southern African Development Community"
+   ]
+  },
+  {
+   "name": "East African Community",
+   "wiki": "East African Community",
+   "difficulty": 3,
+   "aliases": [
+    "EAC"
+   ]
+  },
+  {
+   "name": "Nordic Council",
+   "wiki": "Nordic Council",
+   "difficulty": 3,
+   "note": "Also flown for Nordic co-operation generally.",
+   "aliases": [
+    "Nordic Council of Ministers",
+    "Nordic co-operation"
+   ]
+  },
+  {
+   "name": "Pacific Islands Forum",
+   "wiki": "Pacific Islands Forum",
+   "difficulty": 3,
+   "aliases": [
+    "PIF"
+   ],
+   "files": [
+    "Flag of the Pacific Islands Forum.svg"
+   ]
+  },
+  {
+   "name": "Andean Community",
+   "wiki": "Andean Community",
+   "difficulty": 3,
+   "aliases": [
+    "CAN",
+    "Comunidad Andina"
+   ]
+  },
+  {
+   "name": "Central American Integration System",
+   "wiki": "Central American Integration System",
+   "difficulty": 3,
+   "aliases": [
+    "SICA"
+   ]
+  },
+  {
+   "name": "Organisation of Islamic Cooperation",
+   "wiki": "Organisation of Islamic Cooperation",
+   "difficulty": 3,
+   "aliases": [
+    "OIC"
+   ]
+  },
+  {
+   "name": "Union for the Mediterranean",
+   "wiki": "Union for the Mediterranean",
+   "difficulty": 3,
+   "aliases": [
+    "UfM"
+   ],
+   "files": [
+    "Flag of the Union for the Mediterranean.svg"
+   ]
+  },
+  {
+   "name": "Benelux",
+   "wiki": "Benelux",
+   "difficulty": 3,
+   "note": "Belgium, the Netherlands and Luxembourg."
+  },
+  {
+   "name": "UNESCO",
+   "wiki": "UNESCO",
+   "difficulty": 2,
+   "note": "UN Educational, Scientific and Cultural Organization."
+  },
+  {
+   "name": "UNICEF",
+   "wiki": "UNICEF",
+   "difficulty": 2,
+   "note": "UN Children's Fund."
+  },
+  {
+   "name": "World Health Organization",
+   "wiki": "World Health Organization",
+   "difficulty": 2,
+   "note": "The Rod of Asclepius over the UN emblem.",
+   "aliases": [
+    "WHO"
+   ]
+  },
+  {
+   "name": "Interpol",
+   "wiki": "Interpol",
+   "difficulty": 2,
+   "note": "International Criminal Police Organization.",
+   "aliases": [
+    "International Criminal Police Organization",
+    "ICPO"
+   ],
+   "files": [
+    "Flag of Interpol.svg",
+    "Flag of INTERPOL.svg"
+   ]
+  },
+  {
+   "name": "Antarctic Treaty System",
+   "wiki": "Antarctic Treaty System",
+   "difficulty": 3,
+   "note": "The treaty that keeps Antarctica for peace and science.",
+   "aliases": [
+    "Antarctic Treaty"
+   ],
+   "files": [
+    "Flag of the Antarctic Treaty.svg"
+   ]
+  },
+  {
+   "name": "Esperanto",
+   "wiki": "Esperanto",
+   "difficulty": 2,
+   "note": "The flag of the international language Esperanto.",
+   "aliases": [
+    "Esperanto flag"
+   ],
+   "file": "Flag of Esperanto.svg"
+  },
+  {
+   "name": "World Scout Movement",
+   "wiki": "World Organization of the Scout Movement",
+   "difficulty": 3,
+   "aliases": [
+    "Scouts",
+    "WOSM"
+   ],
+   "files": [
+    "WOSM flag.svg",
+    "Flag of the World Organization of the Scout Movement.svg"
+   ]
+  },
+  {
+   "name": "Eurasian Economic Union",
+   "wiki": "Eurasian Economic Union",
+   "difficulty": 3,
+   "aliases": [
+    "EAEU"
+   ]
+  },
+  {
+   "name": "Organization of Turkic States",
+   "wiki": "Organization of Turkic States",
+   "difficulty": 3,
+   "aliases": [
+    "Turkic Council"
+   ]
+  },
+  {
+   "name": "CEFTA",
+   "wiki": "Central European Free Trade Agreement",
+   "difficulty": 3,
+   "note": "Central European Free Trade Agreement."
+  },
+  {
+   "name": "Visegrád Group",
+   "wiki": "Visegrád Group",
+   "difficulty": 3,
+   "note": "Czechia, Hungary, Poland and Slovakia.",
+   "aliases": [
+    "V4",
+    "Visegrad Group"
+   ],
+   "files": [
+    "Flag of the Visegrád Group.svg"
+   ]
+  },
+  {
+   "name": "Council of the Baltic Sea States",
+   "wiki": "Council of the Baltic Sea States",
+   "difficulty": 3,
+   "aliases": [
+    "CBSS"
+   ],
+   "files": [
+    "Flag of the Council of the Baltic Sea States.svg"
+   ]
+  },
+  {
+   "name": "Indian Ocean Commission",
+   "wiki": "Indian Ocean Commission",
+   "difficulty": 3,
+   "files": [
+    "Flag of the Indian Ocean Commission.svg"
+   ]
+  },
+  {
+   "name": "Community of Portuguese Language Countries",
+   "wiki": "Community of Portuguese Language Countries",
+   "difficulty": 3,
+   "aliases": [
+    "CPLP",
+    "Lusophone"
+   ]
+  },
+  {
+   "name": "Unrepresented Nations and Peoples Organization",
+   "wiki": "Unrepresented Nations and Peoples Organization",
+   "difficulty": 3,
+   "aliases": [
+    "UNPO"
+   ]
+  },
+  {
+   "name": "International Maritime Organization",
+   "wiki": "International Maritime Organization",
+   "difficulty": 3,
+   "aliases": [
+    "IMO"
+   ]
+  },
+  {
+   "name": "World Meteorological Organization",
+   "wiki": "World Meteorological Organization",
+   "difficulty": 3,
+   "aliases": [
+    "WMO"
+   ]
+  },
+  {
+   "name": "International Atomic Energy Agency",
+   "wiki": "International Atomic Energy Agency",
+   "difficulty": 3,
+   "aliases": [
+    "IAEA"
+   ]
+  },
+  {
+   "name": "Food and Agriculture Organization",
+   "wiki": "Food and Agriculture Organization",
+   "difficulty": 3,
+   "aliases": [
+    "FAO"
+   ],
+   "files": [
+    "Flag of FAO.svg",
+    "Flag of the Food and Agriculture Organization.svg"
+   ]
+  },
+  {
+   "name": "Universal Postal Union",
+   "wiki": "Universal Postal Union",
+   "difficulty": 3,
+   "aliases": [
+    "UPU"
+   ]
+  },
+  {
+   "name": "International Telecommunication Union",
+   "wiki": "International Telecommunication Union",
+   "difficulty": 3,
+   "aliases": [
+    "ITU"
+   ],
+   "files": [
+    "Flag of ITU.svg",
+    "Flag of the International Telecommunication Union.svg"
+   ]
+  },
+  {
+   "name": "Sovereign Order of Malta",
+   "wiki": "Sovereign Military Order of Malta",
+   "difficulty": 2,
+   "note": "A Catholic order with observer status at the UN.",
+   "aliases": [
+    "Order of Malta",
+    "SMOM",
+    "Knights of Malta"
+   ]
+  }
+ ]
+}

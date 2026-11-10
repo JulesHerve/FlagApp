@@ -1,0 +1,388 @@
+{
+  "id": "international-bodies",
+  "title": "International Bodies",
+  "subtitle": "UN, EU, NATO, African Union and more",
+  "category": "organisations",
+  "group": "Organisations",
+  "folder": "International",
+  "ignoredWords": [
+    "organisation",
+    "organization",
+    "of",
+    "the",
+    "union",
+    "community"
+  ],
+  "source": "none",
+  "flags": "custom",
+  "regions": [
+    {
+      "id": "UNITED-NATIONS",
+      "name": "United Nations",
+      "difficulty": 1,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Flag_of_the_United_Nations.svg/500px-Flag_of_the_United_Nations.svg.png",
+      "aliases": [
+        "UN"
+      ],
+      "note": "Founded 1945; 193 member states."
+    },
+    {
+      "id": "EUROPEAN-UNION",
+      "name": "European Union",
+      "difficulty": 1,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Flag_of_Europe.svg/500px-Flag_of_Europe.svg.png",
+      "aliases": [
+        "EU",
+        "Council of Europe",
+        "Europe"
+      ],
+      "note": "The twelve stars stand for unity, not the number of members. Also the Council of Europe's flag."
+    },
+    {
+      "id": "NATO",
+      "name": "NATO",
+      "difficulty": 1,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Flag_of_NATO.svg/500px-Flag_of_NATO.svg.png",
+      "aliases": [
+        "North Atlantic Treaty Organization",
+        "OTAN"
+      ],
+      "note": "North Atlantic Treaty Organization, a military alliance founded in 1949."
+    },
+    {
+      "id": "AFRICAN-UNION",
+      "name": "African Union",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Flag_of_the_African_Union.svg/500px-Flag_of_the_African_Union.svg.png",
+      "aliases": [
+        "AU"
+      ],
+      "note": "Successor to the Organisation of African Unity; 55 member states."
+    },
+    {
+      "id": "ARAB-LEAGUE",
+      "name": "Arab League",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Flag_of_the_Arab_League.svg/500px-Flag_of_the_Arab_League.svg.png",
+      "aliases": [
+        "League of Arab States"
+      ],
+      "note": "League of Arab States, founded in Cairo in 1945."
+    },
+    {
+      "id": "COMMONWEALTH-OF-NATIONS",
+      "name": "Commonwealth of Nations",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Commonwealth_Flag_2013.png/500px-Commonwealth_Flag_2013.png",
+      "aliases": [
+        "Commonwealth",
+        "The Commonwealth"
+      ],
+      "note": "56 countries, most once part of the British Empire."
+    },
+    {
+      "id": "OLYMPIC-GAMES",
+      "name": "Olympic Games",
+      "difficulty": 1,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Olympic_flag.svg/500px-Olympic_flag.svg.png",
+      "aliases": [
+        "Olympics",
+        "Olympic flag",
+        "IOC"
+      ],
+      "note": "The five rings, designed by Pierre de Coubertin in 1913."
+    },
+    {
+      "id": "PARALYMPIC-GAMES",
+      "name": "Paralympic Games",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Paralympic_flag_%282019%29.svg/500px-Paralympic_flag_%282019%29.svg.png",
+      "aliases": [
+        "Paralympics"
+      ],
+      "note": "The three agitos ('I move' in Latin)."
+    },
+    {
+      "id": "RED-CROSS",
+      "name": "Red Cross",
+      "difficulty": 1,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Flag_of_the_Red_Cross.svg/500px-Flag_of_the_Red_Cross.svg.png",
+      "aliases": [
+        "ICRC",
+        "International Committee of the Red Cross"
+      ],
+      "note": "The protective emblem of the Geneva Conventions."
+    },
+    {
+      "id": "RED-CRESCENT",
+      "name": "Red Crescent",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Flag_of_the_Red_Crescent.svg/500px-Flag_of_the_Red_Crescent.svg.png",
+      "aliases": [
+        "Red Crescent Movement"
+      ],
+      "note": "Used instead of the red cross in most Muslim-majority countries."
+    },
+    {
+      "id": "RED-CRYSTAL",
+      "name": "Red Crystal",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Flag_of_the_Red_Crystal.svg/500px-Flag_of_the_Red_Crystal.svg.png",
+      "aliases": [
+        "Red Diamond"
+      ],
+      "note": "A neutral protective emblem adopted in 2005."
+    },
+    {
+      "id": "ORGANIZATION-OF-AMERICAN-STATES",
+      "name": "Organization of American States",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Flag_of_the_Organization_of_American_States.svg/500px-Flag_of_the_Organization_of_American_States.svg.png",
+      "aliases": [
+        "OAS"
+      ]
+    },
+    {
+      "id": "CARICOM",
+      "name": "CARICOM",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Flag_of_CARICOM.svg/500px-Flag_of_CARICOM.svg.png",
+      "aliases": [
+        "Caribbean Community"
+      ],
+      "note": "Caribbean Community."
+    },
+    {
+      "id": "MERCOSUR",
+      "name": "Mercosur",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Flag_of_Mercosur_Mercosul.svg/500px-Flag_of_Mercosur_Mercosul.svg.png",
+      "aliases": [
+        "Mercosul",
+        "Southern Common Market"
+      ],
+      "note": "Southern Common Market of South America."
+    },
+    {
+      "id": "ORGANISATION-INTERNATIONALE-DE-LA-FRANCOPHONIE",
+      "name": "Organisation internationale de la Francophonie",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Flag_of_La_Francophonie.svg/500px-Flag_of_La_Francophonie.svg.png",
+      "aliases": [
+        "Francophonie",
+        "OIF"
+      ],
+      "note": "French-speaking countries and regions."
+    },
+    {
+      "id": "COMMONWEALTH-OF-INDEPENDENT-STATES",
+      "name": "Commonwealth of Independent States",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Flag_of_the_CIS.svg/500px-Flag_of_the_CIS.svg.png",
+      "aliases": [
+        "CIS"
+      ],
+      "note": "Formed by former Soviet republics in 1991."
+    },
+    {
+      "id": "GULF-COOPERATION-COUNCIL",
+      "name": "Gulf Cooperation Council",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Flag_of_the_Cooperation_Council_for_the_Arab_States_of_the_Gulf.svg/500px-Flag_of_the_Cooperation_Council_for_the_Arab_States_of_the_Gulf.svg.png",
+      "aliases": [
+        "GCC"
+      ]
+    },
+    {
+      "id": "SADC",
+      "name": "SADC",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Flag_of_SADC.svg/500px-Flag_of_SADC.svg.png",
+      "aliases": [
+        "Southern African Development Community"
+      ],
+      "note": "Southern African Development Community."
+    },
+    {
+      "id": "EAST-AFRICAN-COMMUNITY",
+      "name": "East African Community",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Bendera_ya_Afrika_ya_Mashariki.png/500px-Bendera_ya_Afrika_ya_Mashariki.png",
+      "aliases": [
+        "EAC"
+      ]
+    },
+    {
+      "id": "NORDIC-COUNCIL",
+      "name": "Nordic Council",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Flag_of_the_Nordic_Council_2016.svg/500px-Flag_of_the_Nordic_Council_2016.svg.png",
+      "aliases": [
+        "Nordic Council of Ministers",
+        "Nordic co-operation"
+      ],
+      "note": "Also flown for Nordic co-operation generally."
+    },
+    {
+      "id": "ANDEAN-COMMUNITY",
+      "name": "Andean Community",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Flag_of_the_Andean_Community_of_Nations.svg/500px-Flag_of_the_Andean_Community_of_Nations.svg.png",
+      "aliases": [
+        "CAN",
+        "Comunidad Andina"
+      ]
+    },
+    {
+      "id": "CENTRAL-AMERICAN-INTEGRATION-SYSTEM",
+      "name": "Central American Integration System",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Flag_of_the_Central_American_Integration_System.svg/500px-Flag_of_the_Central_American_Integration_System.svg.png",
+      "aliases": [
+        "SICA"
+      ]
+    },
+    {
+      "id": "ORGANISATION-OF-ISLAMIC-COOPERATION",
+      "name": "Organisation of Islamic Cooperation",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/OIC_Logo_since_2011.svg/500px-OIC_Logo_since_2011.svg.png",
+      "aliases": [
+        "OIC"
+      ]
+    },
+    {
+      "id": "BENELUX",
+      "name": "Benelux",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Flag_of_Benelux.svg/500px-Flag_of_Benelux.svg.png",
+      "note": "Belgium, the Netherlands and Luxembourg."
+    },
+    {
+      "id": "UNESCO",
+      "name": "UNESCO",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Flag_of_UNESCO.svg/500px-Flag_of_UNESCO.svg.png",
+      "note": "UN Educational, Scientific and Cultural Organization."
+    },
+    {
+      "id": "UNICEF",
+      "name": "UNICEF",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Flag_of_UNICEF.svg/500px-Flag_of_UNICEF.svg.png",
+      "note": "UN Children's Fund."
+    },
+    {
+      "id": "WORLD-HEALTH-ORGANIZATION",
+      "name": "World Health Organization",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Flag_of_WHO.svg/500px-Flag_of_WHO.svg.png",
+      "aliases": [
+        "WHO"
+      ],
+      "note": "The Rod of Asclepius over the UN emblem."
+    },
+    {
+      "id": "ESPERANTO",
+      "name": "Esperanto",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Flag_of_Esperanto.svg/500px-Flag_of_Esperanto.svg.png",
+      "aliases": [
+        "Esperanto flag"
+      ],
+      "note": "The flag of the international language Esperanto."
+    },
+    {
+      "id": "EURASIAN-ECONOMIC-UNION",
+      "name": "Eurasian Economic Union",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Flag_of_the_Eurasian_Economic_Union.svg/500px-Flag_of_the_Eurasian_Economic_Union.svg.png",
+      "aliases": [
+        "EAEU"
+      ]
+    },
+    {
+      "id": "ORGANIZATION-OF-TURKIC-STATES",
+      "name": "Organization of Turkic States",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Flag_of_the_Organization_of_Turkic_States.svg/500px-Flag_of_the_Organization_of_Turkic_States.svg.png",
+      "aliases": [
+        "Turkic Council"
+      ]
+    },
+    {
+      "id": "CEFTA",
+      "name": "CEFTA",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Flag_of_CEFTA.svg/500px-Flag_of_CEFTA.svg.png",
+      "note": "Central European Free Trade Agreement."
+    },
+    {
+      "id": "COMMUNITY-OF-PORTUGUESE-LANGUAGE-COUNTRIES",
+      "name": "Community of Portuguese Language Countries",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Flag_CPLP.svg/500px-Flag_CPLP.svg.png",
+      "aliases": [
+        "CPLP",
+        "Lusophone"
+      ]
+    },
+    {
+      "id": "UNREPRESENTED-NATIONS-AND-PEOPLES-ORGANIZATION",
+      "name": "Unrepresented Nations and Peoples Organization",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Flag_of_the_Unrepresented_Nations_and_Peoples_Organisation.svg/500px-Flag_of_the_Unrepresented_Nations_and_Peoples_Organisation.svg.png",
+      "aliases": [
+        "UNPO"
+      ]
+    },
+    {
+      "id": "INTERNATIONAL-MARITIME-ORGANIZATION",
+      "name": "International Maritime Organization",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Flag_of_the_International_Maritime_Organization.svg/500px-Flag_of_the_International_Maritime_Organization.svg.png",
+      "aliases": [
+        "IMO"
+      ]
+    },
+    {
+      "id": "WORLD-METEOROLOGICAL-ORGANIZATION",
+      "name": "World Meteorological Organization",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Flag_of_the_World_Meteorological_Organization.svg/500px-Flag_of_the_World_Meteorological_Organization.svg.png",
+      "aliases": [
+        "WMO"
+      ]
+    },
+    {
+      "id": "INTERNATIONAL-ATOMIC-ENERGY-AGENCY",
+      "name": "International Atomic Energy Agency",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Flag_of_IAEA.svg/500px-Flag_of_IAEA.svg.png",
+      "aliases": [
+        "IAEA"
+      ]
+    },
+    {
+      "id": "UNIVERSAL-POSTAL-UNION",
+      "name": "Universal Postal Union",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Flag_of_UPU.svg/500px-Flag_of_UPU.svg.png",
+      "aliases": [
+        "UPU"
+      ]
+    },
+    {
+      "id": "SOVEREIGN-ORDER-OF-MALTA",
+      "name": "Sovereign Order of Malta",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Flag_of_the_Order_of_St._John_%28various%29.svg/500px-Flag_of_the_Order_of_St._John_%28various%29.svg.png",
+      "aliases": [
+        "Order of Malta",
+        "SMOM",
+        "Knights of Malta"
+      ],
+      "note": "A Catholic order with observer status at the UN."
+    }
+  ]
+}

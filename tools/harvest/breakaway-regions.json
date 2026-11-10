@@ -1,0 +1,464 @@
+{
+ "id": "breakaway-regions",
+ "title": "Breakaway Regions",
+ "subtitle": "De facto states and separatist flags, past and present",
+ "category": "disputed",
+ "group": "Breakaway regions",
+ "folder": "Breakaway",
+ "flagNote": "Including a flag isn't an endorsement of any claim.",
+ "ignoredWords": [
+  "republic",
+  "people's",
+  "of",
+  "the",
+  "state",
+  "free"
+ ],
+ "items": [
+  {
+   "name": "Abkhazia",
+   "wiki": "Abkhazia",
+   "difficulty": 2,
+   "note": "Broke away from Georgia in 1992–93."
+  },
+  {
+   "name": "South Ossetia",
+   "wiki": "South Ossetia",
+   "difficulty": 2,
+   "note": "Broke away from Georgia in 1991–92.",
+   "aliases": [
+    "Alania"
+   ]
+  },
+  {
+   "name": "Transnistria",
+   "wiki": "Transnistria",
+   "difficulty": 2,
+   "note": "Broke away from Moldova in 1990–92.",
+   "aliases": [
+    "Pridnestrovie",
+    "PMR"
+   ]
+  },
+  {
+   "name": "Artsakh",
+   "wiki": "Republic of Artsakh",
+   "difficulty": 2,
+   "note": "Broke away from Azerbaijan in 1991; dissolved in 2024.",
+   "aliases": [
+    "Nagorno-Karabakh"
+   ]
+  },
+  {
+   "name": "Somaliland",
+   "wiki": "Somaliland",
+   "difficulty": 2,
+   "note": "Broke away from Somalia in 1991."
+  },
+  {
+   "name": "Northern Cyprus",
+   "wiki": "Northern Cyprus",
+   "difficulty": 2,
+   "note": "Declared independence in 1983 after the 1974 Turkish invasion.",
+   "aliases": [
+    "TRNC"
+   ]
+  },
+  {
+   "name": "Puntland",
+   "wiki": "Puntland",
+   "difficulty": 3,
+   "note": "An autonomous state of Somalia since 1998."
+  },
+  {
+   "name": "Jubaland",
+   "wiki": "Jubaland",
+   "difficulty": 3,
+   "note": "An autonomous state in southern Somalia."
+  },
+  {
+   "name": "Galmudug",
+   "wiki": "Galmudug",
+   "difficulty": 3,
+   "note": "A federal member state of Somalia."
+  },
+  {
+   "name": "Rojava",
+   "wiki": "Autonomous Administration of North and East Syria",
+   "difficulty": 2,
+   "note": "The Kurdish-led Autonomous Administration of North and East Syria.",
+   "aliases": [
+    "AANES",
+    "North and East Syria",
+    "Rojava"
+   ]
+  },
+  {
+   "name": "Kurdistan Region",
+   "wiki": "Kurdistan Region",
+   "difficulty": 2,
+   "note": "An autonomous region of Iraq.",
+   "aliases": [
+    "Iraqi Kurdistan"
+   ]
+  },
+  {
+   "name": "Bougainville",
+   "wiki": "Autonomous Region of Bougainville",
+   "difficulty": 2,
+   "note": "Voted 98% for independence from Papua New Guinea in 2019."
+  },
+  {
+   "name": "Gagauzia",
+   "wiki": "Gagauzia",
+   "difficulty": 3,
+   "note": "An autonomous region of Moldova.",
+   "aliases": [
+    "Gagauz Yeri"
+   ]
+  },
+  {
+   "name": "Wa State",
+   "wiki": "Wa State",
+   "difficulty": 3,
+   "note": "A de facto independent state in north-eastern Myanmar.",
+   "aliases": [
+    "Wa"
+   ]
+  },
+  {
+   "name": "Ambazonia",
+   "wiki": "Ambazonia",
+   "difficulty": 3,
+   "note": "Declared by separatists in Anglophone Cameroon in 2017.",
+   "aliases": [
+    "Southern Cameroons"
+   ]
+  },
+  {
+   "name": "Cabinda",
+   "wiki": "Republic of Cabinda",
+   "difficulty": 3,
+   "note": "A separatist claim to Angola's Cabinda exclave.",
+   "aliases": [
+    "Republic of Cabinda"
+   ]
+  },
+  {
+   "name": "Azawad",
+   "wiki": "Azawad",
+   "difficulty": 3,
+   "note": "Declared by Tuareg rebels in northern Mali in 2012."
+  },
+  {
+   "name": "Biafra",
+   "wiki": "Biafra",
+   "difficulty": 2,
+   "note": "Broke away from Nigeria in 1967; reabsorbed in 1970 after a devastating war.",
+   "aliases": [
+    "Republic of Biafra"
+   ]
+  },
+  {
+   "name": "Katanga",
+   "wiki": "State of Katanga",
+   "difficulty": 3,
+   "note": "Broke away from the Congo in 1960–63.",
+   "aliases": [
+    "State of Katanga"
+   ]
+  },
+  {
+   "name": "South Kasai",
+   "wiki": "South Kasai",
+   "difficulty": 3,
+   "note": "Broke away from the Congo in 1960–62."
+  },
+  {
+   "name": "Republic of Serbian Krajina",
+   "wiki": "Republic of Serbian Krajina",
+   "difficulty": 3,
+   "note": "A Serb breakaway state in Croatia, 1991–95.",
+   "aliases": [
+    "Krajina"
+   ]
+  },
+  {
+   "name": "Republika Srpska",
+   "wiki": "Republika Srpska",
+   "difficulty": 2,
+   "note": "Declared during the Bosnian War; now an entity of Bosnia and Herzegovina."
+  },
+  {
+   "name": "Herzeg-Bosnia",
+   "wiki": "Croatian Republic of Herzeg-Bosnia",
+   "difficulty": 3,
+   "note": "A Croat statelet in Bosnia, 1991–96.",
+   "aliases": [
+    "Herceg-Bosna"
+   ]
+  },
+  {
+   "name": "Chechen Republic of Ichkeria",
+   "wiki": "Chechen Republic of Ichkeria",
+   "difficulty": 2,
+   "note": "De facto independent of Russia 1991–2000.",
+   "aliases": [
+    "Ichkeria",
+    "Chechnya"
+   ]
+  },
+  {
+   "name": "Tamil Eelam",
+   "wiki": "Tamil Eelam",
+   "difficulty": 3,
+   "note": "The state the Tamil Tigers fought for in Sri Lanka until 2009.",
+   "aliases": [
+    "Eelam"
+   ]
+  },
+  {
+   "name": "Republic of the Rif",
+   "wiki": "Republic of the Rif",
+   "difficulty": 3,
+   "note": "Broke away from Spanish Morocco in 1921–26.",
+   "aliases": [
+    "Rif Republic"
+   ]
+  },
+  {
+   "name": "Donetsk People's Republic",
+   "wiki": "Donetsk People's Republic",
+   "difficulty": 3,
+   "note": "A Russian-backed entity in eastern Ukraine from 2014; annexed by Russia in 2022, internationally recognised as Ukraine.",
+   "aliases": [
+    "DPR",
+    "DNR"
+   ]
+  },
+  {
+   "name": "Luhansk People's Republic",
+   "wiki": "Luhansk People's Republic",
+   "difficulty": 3,
+   "note": "A Russian-backed entity in eastern Ukraine from 2014; annexed by Russia in 2022, internationally recognised as Ukraine.",
+   "aliases": [
+    "LPR",
+    "LNR"
+   ]
+  },
+  {
+   "name": "Catalan Republic (2017)",
+   "wiki": "Catalan Republic (2017)",
+   "difficulty": 3,
+   "note": "Declared by Catalonia's parliament in October 2017 and suspended within days. Shown: the estelada.",
+   "aliases": [
+    "Estelada"
+   ],
+   "file": "Estelada blava.svg"
+  },
+  {
+   "name": "Republic of Texas",
+   "wiki": "Republic of Texas",
+   "difficulty": 2,
+   "note": "Broke away from Mexico in 1836; joined the US in 1845.",
+   "aliases": [
+    "Texas"
+   ]
+  },
+  {
+   "name": "California Republic",
+   "wiki": "California Republic",
+   "difficulty": 3,
+   "note": "The Bear Flag Revolt of 1846, which lasted 25 days.",
+   "aliases": [
+    "Bear Flag Republic"
+   ],
+   "file": "Bear Flag Revolt flag.svg"
+  },
+  {
+   "name": "Republic of the Rio Grande",
+   "wiki": "Republic of the Rio Grande",
+   "difficulty": 3,
+   "note": "Broke away from Mexico in 1840 for ten months."
+  },
+  {
+   "name": "Republic of Yucatán",
+   "wiki": "Republic of Yucatán",
+   "difficulty": 3,
+   "note": "Independent of Mexico twice, in 1823 and 1841–48.",
+   "aliases": [
+    "Yucatan"
+   ]
+  },
+  {
+   "name": "Riograndense Republic",
+   "wiki": "Riograndense Republic",
+   "difficulty": 3,
+   "note": "Broke away from Brazil, 1836–45.",
+   "aliases": [
+    "Ragamuffin Republic"
+   ]
+  },
+  {
+   "name": "Ukrainian People's Republic",
+   "wiki": "Ukrainian People's Republic",
+   "difficulty": 3,
+   "note": "Declared in 1917 as the Russian Empire collapsed."
+  },
+  {
+   "name": "Republic of Central Lithuania",
+   "wiki": "Republic of Central Lithuania",
+   "difficulty": 3,
+   "note": "A Polish puppet state, 1920–22.",
+   "aliases": [
+    "Central Lithuania"
+   ]
+  },
+  {
+   "name": "Kuban People's Republic",
+   "wiki": "Kuban People's Republic",
+   "difficulty": 3,
+   "note": "1918–1920.",
+   "aliases": [
+    "Kuban"
+   ]
+  },
+  {
+   "name": "Mountainous Republic of the Northern Caucasus",
+   "wiki": "Mountainous Republic of the Northern Caucasus",
+   "difficulty": 3,
+   "note": "1917–1920."
+  },
+  {
+   "name": "Free State of Fiume",
+   "wiki": "Free State of Fiume",
+   "difficulty": 3,
+   "note": "1920–1924, today's Rijeka.",
+   "aliases": [
+    "Fiume"
+   ]
+  },
+  {
+   "name": "Republic of Ezo",
+   "wiki": "Republic of Ezo",
+   "difficulty": 3,
+   "note": "Founded by Tokugawa loyalists on Hokkaido, 1869.",
+   "aliases": [
+    "Ezo"
+   ]
+  },
+  {
+   "name": "Lanfang Republic",
+   "wiki": "Lanfang Republic",
+   "difficulty": 3,
+   "note": "A Chinese kongsi state on Borneo, 1777–1884."
+  },
+  {
+   "name": "East Turkestan Republic",
+   "wiki": "First East Turkestan Republic",
+   "difficulty": 3,
+   "note": "1933–1934, in Xinjiang.",
+   "aliases": [
+    "First East Turkestan Republic"
+   ]
+  },
+  {
+   "name": "Republic of Mahabad",
+   "wiki": "Republic of Mahabad",
+   "difficulty": 3,
+   "note": "A Kurdish state in Iran, 1946.",
+   "aliases": [
+    "Mahabad"
+   ]
+  },
+  {
+   "name": "Manchukuo",
+   "wiki": "Manchukuo",
+   "difficulty": 3,
+   "note": "1932–1945, a Japanese puppet state."
+  },
+  {
+   "name": "Republic of Formosa",
+   "wiki": "Republic of Formosa",
+   "difficulty": 3,
+   "note": "Taiwan's short-lived republic of 1895.",
+   "aliases": [
+    "Formosa"
+   ]
+  },
+  {
+   "name": "Kingdom of Araucanía and Patagonia",
+   "wiki": "Kingdom of Araucanía and Patagonia",
+   "difficulty": 3,
+   "note": "Proclaimed by a French adventurer in 1860.",
+   "aliases": [
+    "Araucania"
+   ]
+  },
+  {
+   "name": "Anjouan (1997–2008)",
+   "wiki": "Anjouan",
+   "difficulty": 3,
+   "note": "Broke away from the Comoros until an invasion in 2008."
+  },
+  {
+   "name": "Republic of South Maluku",
+   "wiki": "Republic of South Maluku",
+   "difficulty": 3,
+   "note": "Declared in 1950; its government in exile is in the Netherlands.",
+   "aliases": [
+    "RMS",
+    "South Moluccas"
+   ]
+  },
+  {
+   "name": "Free Aceh Movement",
+   "wiki": "Free Aceh Movement",
+   "difficulty": 3,
+   "note": "The rebels' flag, now Aceh's provincial flag in all but name.",
+   "aliases": [
+    "GAM",
+    "Aceh"
+   ]
+  },
+  {
+   "name": "West Papua (Morning Star)",
+   "wiki": "Morning Star flag",
+   "difficulty": 2,
+   "note": "The Morning Star flag of the West Papuan independence movement.",
+   "aliases": [
+    "Morning Star",
+    "West Papua"
+   ]
+  },
+  {
+   "name": "Kabylia",
+   "wiki": "Movement for the Self-Determination of Kabylie",
+   "difficulty": 3,
+   "note": "The flag of the Kabyle independence movement in Algeria.",
+   "aliases": [
+    "Kabylie"
+   ]
+  },
+  {
+   "name": "Balochistan Liberation",
+   "wiki": "Free Balochistan movement",
+   "difficulty": 3,
+   "aliases": [
+    "Balochistan"
+   ]
+  },
+  {
+   "name": "Sindhudesh",
+   "wiki": "Sindhudesh",
+   "difficulty": 3,
+   "note": "The flag of the Sindhi independence movement."
+  },
+  {
+   "name": "Khalistan",
+   "wiki": "Khalistan movement",
+   "difficulty": 3,
+   "note": "The flag of the Sikh independence movement."
+  }
+ ]
+}

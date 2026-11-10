@@ -1,0 +1,561 @@
+{
+  "id": "military-flags",
+  "title": "Military Flags",
+  "subtitle": "Armies, air forces, marines and war flags",
+  "category": "organisations",
+  "group": "Military flags",
+  "folder": "Military",
+  "flagNote": "Flags of armed forces past and present. Flags of regimes built on hatred, such as Nazi Germany's, aren't included.",
+  "ignoredWords": [
+    "flag",
+    "of",
+    "the",
+    "ensign",
+    "royal"
+  ],
+  "source": "none",
+  "flags": "custom",
+  "regions": [
+    {
+      "id": "RISING-SUN-FLAG",
+      "name": "Rising Sun Flag",
+      "difficulty": 1,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/War_flag_of_the_Imperial_Japanese_Army_%281868%E2%80%931945%29.svg/500px-War_flag_of_the_Imperial_Japanese_Army_%281868%E2%80%931945%29.svg.png",
+      "aliases": [
+        "Rising Sun",
+        "Imperial Japanese Army",
+        "Kyokujitsu-ki"
+      ],
+      "note": "The war flag of the Imperial Japanese Army; a 16-ray version is still the JMSDF ensign."
+    },
+    {
+      "id": "NAVAL-ENSIGN-OF-THE-EMPIRE-OF-JAPAN",
+      "name": "Naval Ensign of the Empire of Japan",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Naval_ensign_of_Japan_%281889%E2%80%931945%29.svg/500px-Naval_ensign_of_Japan_%281889%E2%80%931945%29.svg.png",
+      "aliases": [
+        "Imperial Japanese Navy"
+      ],
+      "note": "The Imperial Japanese Navy's ensign."
+    },
+    {
+      "id": "US-ARMY",
+      "name": "US Army",
+      "difficulty": 1,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Flag_of_the_United_States_Army.svg/500px-Flag_of_the_United_States_Army.svg.png",
+      "aliases": [
+        "United States Army",
+        "Army"
+      ],
+      "note": "The flag of the United States Army."
+    },
+    {
+      "id": "US-NAVY",
+      "name": "US Navy",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Flag_of_the_United_States_Navy.svg/500px-Flag_of_the_United_States_Navy.svg.png",
+      "aliases": [
+        "United States Navy"
+      ],
+      "note": "The flag of the United States Navy."
+    },
+    {
+      "id": "US-MARINE-CORPS",
+      "name": "US Marine Corps",
+      "difficulty": 1,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Flag_of_the_United_States_Marine_Corps.svg/500px-Flag_of_the_United_States_Marine_Corps.svg.png",
+      "aliases": [
+        "USMC",
+        "Marines",
+        "United States Marine Corps"
+      ],
+      "note": "Semper fidelis."
+    },
+    {
+      "id": "US-AIR-FORCE",
+      "name": "US Air Force",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Flag_of_the_United_States_Air_Force.svg/500px-Flag_of_the_United_States_Air_Force.svg.png",
+      "aliases": [
+        "USAF",
+        "United States Air Force"
+      ]
+    },
+    {
+      "id": "US-SPACE-FORCE",
+      "name": "US Space Force",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Flag_of_the_United_States_Space_Force.svg/500px-Flag_of_the_United_States_Space_Force.svg.png",
+      "aliases": [
+        "USSF",
+        "United States Space Force",
+        "Space Force"
+      ],
+      "note": "Founded in 2019."
+    },
+    {
+      "id": "US-COAST-GUARD",
+      "name": "US Coast Guard",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Ensign_of_the_United_States_Coast_Guard.svg/500px-Ensign_of_the_United_States_Coast_Guard.svg.png",
+      "aliases": [
+        "USCG",
+        "United States Coast Guard",
+        "Coast Guard"
+      ]
+    },
+    {
+      "id": "ROYAL-AIR-FORCE",
+      "name": "Royal Air Force",
+      "difficulty": 1,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Air_Force_Ensign_of_the_United_Kingdom.svg/500px-Air_Force_Ensign_of_the_United_Kingdom.svg.png",
+      "aliases": [
+        "RAF"
+      ],
+      "note": "The RAF ensign, with the roundel."
+    },
+    {
+      "id": "BRITISH-ARMY",
+      "name": "British Army",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Flag_of_the_British_Army.svg/500px-Flag_of_the_British_Army.svg.png",
+      "aliases": [
+        "Army (UK)"
+      ],
+      "note": "The British Army's non-ceremonial flag."
+    },
+    {
+      "id": "ROYAL-MARINES",
+      "name": "Royal Marines",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Flag_of_the_Royal_Marines.svg/500px-Flag_of_the_Royal_Marines.svg.png",
+      "aliases": [
+        "RM"
+      ]
+    },
+    {
+      "id": "ROYAL-CANADIAN-AIR-FORCE",
+      "name": "Royal Canadian Air Force",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Air_Force_Ensign_of_Canada.svg/500px-Air_Force_Ensign_of_Canada.svg.png",
+      "aliases": [
+        "RCAF"
+      ]
+    },
+    {
+      "id": "ROYAL-AUSTRALIAN-AIR-FORCE",
+      "name": "Royal Australian Air Force",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Air_Force_Ensign_of_Australia.svg/500px-Air_Force_Ensign_of_Australia.svg.png",
+      "aliases": [
+        "RAAF"
+      ]
+    },
+    {
+      "id": "INDIAN-ARMED-FORCES",
+      "name": "Indian Armed Forces",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Flag_of_the_Indian_Armed_Forces.svg/500px-Flag_of_the_Indian_Armed_Forces.svg.png",
+      "aliases": [
+        "India"
+      ]
+    },
+    {
+      "id": "INDIAN-AIR-FORCE",
+      "name": "Indian Air Force",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Air_Force_Ensign_of_India.svg/500px-Air_Force_Ensign_of_India.svg.png",
+      "aliases": [
+        "IAF"
+      ]
+    },
+    {
+      "id": "PEOPLE-S-LIBERATION-ARMY",
+      "name": "People's Liberation Army",
+      "difficulty": 1,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Flag_of_the_People%27s_Liberation_Army.svg/500px-Flag_of_the_People%27s_Liberation_Army.svg.png",
+      "aliases": [
+        "PLA",
+        "China"
+      ],
+      "note": "The flag of China's armed forces."
+    },
+    {
+      "id": "REPUBLIC-OF-CHINA-ARMY",
+      "name": "Republic of China Army",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Flag_of_the_Republic_of_China_Army.svg/500px-Flag_of_the_Republic_of_China_Army.svg.png",
+      "aliases": [
+        "ROC Army",
+        "Taiwan Army"
+      ],
+      "note": "Taiwan's army."
+    },
+    {
+      "id": "RUSSIAN-AIR-FORCE",
+      "name": "Russian Air Force",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Flag_of_the_Russian_Air_Force.svg/500px-Flag_of_the_Russian_Air_Force.svg.png",
+      "aliases": [
+        "VKS"
+      ]
+    },
+    {
+      "id": "SOVIET-NAVY",
+      "name": "Soviet Navy",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Naval_Ensign_of_the_Soviet_Union_%281950%E2%80%931991%29.svg/500px-Naval_Ensign_of_the_Soviet_Union_%281950%E2%80%931991%29.svg.png",
+      "aliases": [
+        "USSR Navy"
+      ],
+      "note": "The Soviet naval ensign, 1950–1991."
+    },
+    {
+      "id": "IMPERIAL-GERMAN-NAVY",
+      "name": "Imperial German Navy",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/War_Ensign_of_Germany_%281903%E2%80%931919%29.svg/500px-War_Ensign_of_Germany_%281903%E2%80%931919%29.svg.png",
+      "aliases": [
+        "Kaiserliche Marine",
+        "German Empire"
+      ],
+      "note": "The Kaiserliche Marine's war ensign, 1903–1918."
+    },
+    {
+      "id": "PRUSSIAN-WAR-ENSIGN",
+      "name": "Prussian War Ensign",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/War_Ensign_of_Prussia_%281816%29.svg/500px-War_Ensign_of_Prussia_%281816%29.svg.png",
+      "aliases": [
+        "Prussia"
+      ],
+      "note": "1816."
+    },
+    {
+      "id": "UKRAINIAN-ARMED-FORCES",
+      "name": "Ukrainian Armed Forces",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Ensign_of_the_Ukrainian_Armed_Forces.svg/500px-Ensign_of_the_Ukrainian_Armed_Forces.svg.png",
+      "aliases": [
+        "Ukraine"
+      ]
+    },
+    {
+      "id": "UKRAINIAN-AIR-FORCE",
+      "name": "Ukrainian Air Force",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Ensign_of_the_Ukrainian_Air_Force.svg/500px-Ensign_of_the_Ukrainian_Air_Force.svg.png",
+      "aliases": []
+    },
+    {
+      "id": "POLISH-AIR-FORCE",
+      "name": "Polish Air Force",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Flag_of_the_Polish_Air_Force.svg/500px-Flag_of_the_Polish_Air_Force.svg.png",
+      "aliases": []
+    },
+    {
+      "id": "ISRAEL-DEFENSE-FORCES-ARMY",
+      "name": "Israel Defense Forces (Army)",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Flag_of_the_Israeli_Army_%28Land_Arm%29.svg/500px-Flag_of_the_Israeli_Army_%28Land_Arm%29.svg.png",
+      "aliases": [
+        "IDF",
+        "Israeli Army"
+      ]
+    },
+    {
+      "id": "REPUBLIC-OF-KOREA-ARMY",
+      "name": "Republic of Korea Army",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Flag_of_the_Republic_of_Korea_Army.svg/500px-Flag_of_the_Republic_of_Korea_Army.svg.png",
+      "aliases": [
+        "ROK Army",
+        "South Korean Army"
+      ]
+    },
+    {
+      "id": "REPUBLIC-OF-KOREA-NAVY",
+      "name": "Republic of Korea Navy",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Flag_of_the_Republic_of_Korea_Navy.svg/500px-Flag_of_the_Republic_of_Korea_Navy.svg.png",
+      "aliases": [
+        "ROK Navy"
+      ]
+    },
+    {
+      "id": "REPUBLIC-OF-KOREA-AIR-FORCE",
+      "name": "Republic of Korea Air Force",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Flag_of_the_Republic_of_Korea_Air_Force.svg/500px-Flag_of_the_Republic_of_Korea_Air_Force.svg.png",
+      "aliases": [
+        "ROKAF"
+      ]
+    },
+    {
+      "id": "BRAZILIAN-ARMY",
+      "name": "Brazilian Army",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Flag_of_the_Brazilian_Army.svg/500px-Flag_of_the_Brazilian_Army.svg.png",
+      "aliases": []
+    },
+    {
+      "id": "BRAZILIAN-NAVY",
+      "name": "Brazilian Navy",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Flag_of_the_Brazilian_Navy.svg/500px-Flag_of_the_Brazilian_Navy.svg.png",
+      "aliases": []
+    },
+    {
+      "id": "ROYAL-THAI-ARMY",
+      "name": "Royal Thai Army",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Flag_of_the_Royal_Thai_Army.svg/500px-Flag_of_the_Royal_Thai_Army.svg.png",
+      "aliases": []
+    },
+    {
+      "id": "ROYAL-THAI-NAVY",
+      "name": "Royal Thai Navy",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Flag_of_the_Royal_Thai_Navy.svg/500px-Flag_of_the_Royal_Thai_Navy.svg.png",
+      "aliases": []
+    },
+    {
+      "id": "ROYAL-NETHERLANDS-ARMY",
+      "name": "Royal Netherlands Army",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Flag_of_the_Royal_Netherlands_Army.svg/500px-Flag_of_the_Royal_Netherlands_Army.svg.png",
+      "aliases": []
+    },
+    {
+      "id": "ROYAL-NORWEGIAN-AIR-FORCE",
+      "name": "Royal Norwegian Air Force",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Royal_Norwegian_Air_Force_Flag.svg/500px-Royal_Norwegian_Air_Force_Flag.svg.png",
+      "aliases": []
+    },
+    {
+      "id": "ROYAL-MOROCCAN-NAVY",
+      "name": "Royal Moroccan Navy",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Flag_of_the_Royal_Moroccan_Navy.svg/500px-Flag_of_the_Royal_Moroccan_Navy.svg.png",
+      "aliases": []
+    },
+    {
+      "id": "ROYAL-MALAYSIAN-AIR-FORCE",
+      "name": "Royal Malaysian Air Force",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Air_Force_Ensign_of_Malaysia.svg/500px-Air_Force_Ensign_of_Malaysia.svg.png",
+      "aliases": [
+        "RMAF"
+      ]
+    },
+    {
+      "id": "ROYAL-CAMBODIAN-ARMED-FORCES",
+      "name": "Royal Cambodian Armed Forces",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Flag_of_the_Royal_Cambodian_Armed_Forces.svg/500px-Flag_of_the_Royal_Cambodian_Armed_Forces.svg.png",
+      "aliases": []
+    },
+    {
+      "id": "ROYAL-BHUTAN-ARMY",
+      "name": "Royal Bhutan Army",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Flag_of_the_Royal_Bhutan_Army.svg/500px-Flag_of_the_Royal_Bhutan_Army.svg.png",
+      "aliases": []
+    },
+    {
+      "id": "ROYAL-SAUDI-LAND-FORCES",
+      "name": "Royal Saudi Land Forces",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Flag_of_the_Royal_Saudi_Land_Forces.svg/500px-Flag_of_the_Royal_Saudi_Land_Forces.svg.png",
+      "aliases": []
+    },
+    {
+      "id": "ROYAL-ITALIAN-ARMY",
+      "name": "Royal Italian Army",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Flag_of_the_Royal_Italian_Army.svg/500px-Flag_of_the_Royal_Italian_Army.svg.png",
+      "aliases": [
+        "Regio Esercito"
+      ],
+      "note": "The Regio Esercito's flag."
+    },
+    {
+      "id": "FREE-FRANCE",
+      "name": "Free France",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Naval_Jack_of_Free_France.svg/500px-Naval_Jack_of_Free_France.svg.png",
+      "aliases": [
+        "Free French",
+        "Cross of Lorraine"
+      ],
+      "note": "The Cross of Lorraine of de Gaulle's Free French Naval Forces."
+    },
+    {
+      "id": "CHINESE-RED-ARMY-1931",
+      "name": "Chinese Red Army (1931)",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Chinese_Red_Army_Flag_1931.svg/500px-Chinese_Red_Army_Flag_1931.svg.png",
+      "aliases": [
+        "Red Army"
+      ]
+    },
+    {
+      "id": "EIGHTH-ROUTE-ARMY",
+      "name": "Eighth Route Army",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Flag_of_the_8th_route_army.svg/500px-Flag_of_the_8th_route_army.svg.png",
+      "aliases": []
+    },
+    {
+      "id": "UKRAINIAN-INSURGENT-ARMY",
+      "name": "Ukrainian Insurgent Army",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Flag_of_the_Ukrainian_Insurgent_Army.svg/500px-Flag_of_the_Ukrainian_Insurgent_Army.svg.png",
+      "aliases": [
+        "UPA"
+      ],
+      "note": "The red-and-black flag of the UPA."
+    },
+    {
+      "id": "ARMY-OF-THE-ANDES",
+      "name": "Army of the Andes",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Flag_of_the_Army_of_the_Andes.svg/500px-Flag_of_the_Army_of_the_Andes.svg.png",
+      "aliases": [
+        "Ejército de los Andes"
+      ],
+      "note": "San Martín's army that freed Chile and Peru."
+    },
+    {
+      "id": "GREEN-ENSIGN-IRELAND",
+      "name": "Green Ensign (Ireland)",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Green_Ensign.svg/500px-Green_Ensign.svg.png",
+      "aliases": [
+        "Green Ensign"
+      ],
+      "note": "An old Irish merchant ensign."
+    },
+    {
+      "id": "BLUE-ENSIGN",
+      "name": "Blue Ensign",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Government_Ensign_of_the_United_Kingdom.svg/500px-Government_Ensign_of_the_United_Kingdom.svg.png",
+      "aliases": [
+        "Government Ensign"
+      ],
+      "note": "Flown by British government ships and some yacht clubs."
+    },
+    {
+      "id": "RED-ENSIGN",
+      "name": "Red Ensign",
+      "difficulty": 1,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Civil_ensign_of_the_United_Kingdom.svg/500px-Civil_ensign_of_the_United_Kingdom.svg.png",
+      "aliases": [
+        "Red Duster",
+        "Civil Ensign"
+      ],
+      "note": "The British merchant ensign, the 'Red Duster'."
+    },
+    {
+      "id": "RNLI",
+      "name": "RNLI",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Ensign_of_the_Royal_National_Lifeboat_Institution.svg/500px-Ensign_of_the_Royal_National_Lifeboat_Institution.svg.png",
+      "aliases": [
+        "Royal National Lifeboat Institution",
+        "Lifeboat"
+      ],
+      "note": "The ensign of the Royal National Lifeboat Institution."
+    },
+    {
+      "id": "LORD-HIGH-ADMIRAL",
+      "name": "Lord High Admiral",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Flag_of_the_Lord_High_Admiral_of_the_United_Kingdom.svg/500px-Flag_of_the_Lord_High_Admiral_of_the_United_Kingdom.svg.png",
+      "aliases": [],
+      "note": "The flag of the Lord High Admiral of the United Kingdom."
+    },
+    {
+      "id": "GREAT-BRITAIN-NAVAL-ENSIGN-17071800",
+      "name": "Great Britain Naval Ensign (1707–1800)",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/White_Ensign_of_Great_Britain_%281707%E2%80%931800%29.svg/500px-White_Ensign_of_Great_Britain_%281707%E2%80%931800%29.svg.png",
+      "aliases": []
+    },
+    {
+      "id": "KINGDOM-OF-YUGOSLAVIA-NAVY",
+      "name": "Kingdom of Yugoslavia Navy",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Naval_ensign_of_the_Kingdom_of_Yugoslavia.svg/500px-Naval_ensign_of_the_Kingdom_of_Yugoslavia.svg.png",
+      "aliases": []
+    },
+    {
+      "id": "YUGOSLAV-NAVY-19491993",
+      "name": "Yugoslav Navy (1949–1993)",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Naval_Ensign_of_Yugoslavia_%281949%E2%80%931993%29.svg/500px-Naval_Ensign_of_Yugoslavia_%281949%E2%80%931993%29.svg.png",
+      "aliases": [
+        "Yugoslav Navy"
+      ]
+    },
+    {
+      "id": "IRANIAN-NAVY-19641979",
+      "name": "Iranian Navy (1964–1979)",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Naval_ensign_of_Iran_%281964%E2%80%931979%29.svg/500px-Naval_ensign_of_Iran_%281964%E2%80%931979%29.svg.png",
+      "aliases": [
+        "Imperial Iranian Navy"
+      ],
+      "note": "With the Lion and Sun."
+    },
+    {
+      "id": "HAWAIIAN-KINGDOM-NAVY",
+      "name": "Hawaiian Kingdom Navy",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Naval_ensign_of_the_Kingdom_of_Hawaii.svg/500px-Naval_ensign_of_the_Kingdom_of_Hawaii.svg.png",
+      "aliases": []
+    },
+    {
+      "id": "TEXAS-NAVY",
+      "name": "Texas Navy",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Naval_ensign_of_Texas.svg/500px-Naval_ensign_of_Texas.svg.png",
+      "aliases": [
+        "Texas"
+      ],
+      "note": "The Republic of Texas navy, 1836–1845."
+    },
+    {
+      "id": "MASSACHUSETTS-NAVY",
+      "name": "Massachusetts Navy",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Naval_Ensign_of_Massachusetts.svg/500px-Naval_Ensign_of_Massachusetts.svg.png",
+      "aliases": [
+        "Pine Tree Flag",
+        "Appeal to Heaven"
+      ],
+      "note": "The Pine Tree flag of the Massachusetts State Navy, 1776."
+    },
+    {
+      "id": "ROYAL-CEYLON-NAVY",
+      "name": "Royal Ceylon Navy",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Naval_Ensign_of_the_Royal_Ceylon_Navy.svg/500px-Naval_Ensign_of_the_Royal_Ceylon_Navy.svg.png",
+      "aliases": [
+        "Ceylon"
+      ]
+    },
+    {
+      "id": "SOUTH-VIETNAMESE-NAVY",
+      "name": "South Vietnamese Navy",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Naval_ensign_of_South_Vietnam.svg/500px-Naval_ensign_of_South_Vietnam.svg.png",
+      "aliases": [
+        "South Vietnam"
+      ]
+    }
+  ]
+}

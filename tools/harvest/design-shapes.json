@@ -1,0 +1,822 @@
+{
+ "id": "design-shapes",
+ "title": "Shapes",
+ "subtitle": "Circles, diamonds, spirals, squares and triangles",
+ "category": "design",
+ "group": "Flags by design",
+ "folder": "Design",
+ "flagNote": "From Wikipedia's list of flags by design.",
+ "ignoredWords": [
+  "flag",
+  "of",
+  "the"
+ ],
+ "items": [
+  {
+   "name": "Switzerland",
+   "difficulty": 1,
+   "note": "Flag of Switzerland. /> — the aspect ratio is 1:1 — square-shaped.",
+   "aliases": [],
+   "asset": "Countries/Switzerland"
+  },
+  {
+   "name": "Vatican City",
+   "difficulty": 1,
+   "note": "Flag of Vatican City. /> — the aspect ratio was defined as 1:1 in Article 23 of the 2023 Fundamental Law of Vatican City State — square-shaped — the prior flag of 2001→2023 was, but did not have to be square-shaped..",
+   "aliases": [],
+   "asset": "Countries/VaticanCity"
+  },
+  {
+   "name": "Wiphala",
+   "difficulty": 3,
+   "note": "Wiphala. /> — the aspect ratio is 1:1 — square-shaped — with implied 13 diagonals of squares in a rainbow pattern of seven colours in a seven-by-seven square.",
+   "aliases": [],
+   "files": [
+    "Banner of the Qulla Suyu (1979).svg"
+   ]
+  },
+  {
+   "name": "Belgium",
+   "difficulty": 1,
+   "note": "Flag of Belgium. /> — the aspect ratio is 13:15 ≈ 1:1.1538.",
+   "aliases": [],
+   "asset": "Countries/Belgium"
+  },
+  {
+   "name": "Monaco",
+   "difficulty": 1,
+   "note": "Flag of Monaco. /> — the aspect ratio is 4:5 ≡ 1:1.25.",
+   "aliases": [],
+   "asset": "Countries/Monaco"
+  },
+  {
+   "name": "Niger",
+   "difficulty": 1,
+   "note": "Flag of Niger. /> — the aspect ratio is 6:7 ≈ 1:1.667.",
+   "aliases": [],
+   "asset": "Countries/Niger"
+  },
+  {
+   "name": "France",
+   "difficulty": 1,
+   "note": "Flag of France. /> — the aspect ratio is 2:3, one of the most common and conventional aspect ratios for national flags.",
+   "aliases": [],
+   "asset": "Countries/France"
+  },
+  {
+   "name": "Togo",
+   "difficulty": 1,
+   "note": "Flag of Togo. /> — the aspect ratio is of Fibonacci's golden ratio that is approximately 1:1.618 ≈ 13:21.",
+   "aliases": [],
+   "asset": "Countries/Togo"
+  },
+  {
+   "name": "El Salvador",
+   "difficulty": 3,
+   "note": "Flag of El Salvador. /> — the aspect ratio is 18:29 ≈ 1:1.611.",
+   "aliases": [],
+   "files": [
+    "Civil Ensign of El Salvador.svg"
+   ]
+  },
+  {
+   "name": "Qatar",
+   "difficulty": 1,
+   "note": "Flag of Qatar. /> — the largest aspect ratio of any national flag — being over 2½ times as long as the height — of 11:28 ≈ 1:2.545.",
+   "aliases": [],
+   "asset": "Countries/Qatar"
+  },
+  {
+   "name": "Republic of Venice / The Banner of Saint Mark the Evangelist",
+   "difficulty": 3,
+   "note": "Flag of the Republic of Venice / The Banner of Saint Mark the Evangelist. /> — an oblong flag with six fringes also serve to prevent damage being caused to the central section of the flag by wind..",
+   "aliases": [],
+   "files": [
+    "Flag of Republic of Venice (1659-1675).svg"
+   ]
+  },
+  {
+   "name": "Venice",
+   "difficulty": 3,
+   "note": "Flag of Venice. /> — an oblong flag with six fringes in a simplified variation of the Banner of Saint Mark, but still highly decorated orle bordered with insets of the Madonna and Child with Christian saints.",
+   "aliases": [],
+   "files": [
+    "Flag of Venice.svg"
+   ]
+  },
+  {
+   "name": "Denmark",
+   "difficulty": 3,
+   "note": "Flag of Denmark. /> — a swallowtail shape particular to Nordic nations.",
+   "aliases": [],
+   "files": [
+    "Flag of Denmark (state).svg"
+   ]
+  },
+  {
+   "name": "Iceland",
+   "difficulty": 3,
+   "note": "Flag of Iceland. /> — a swallowtail shape particular to Nordic nations.",
+   "aliases": [],
+   "files": [
+    "Flag of Iceland (state).svg"
+   ]
+  },
+  {
+   "name": "Norway",
+   "difficulty": 1,
+   "note": "Flag of Norway. /> — a swallowtail shape particular to Nordic nations.",
+   "aliases": [],
+   "asset": "Countries/Norway"
+  },
+  {
+   "name": "Ohio",
+   "difficulty": 3,
+   "note": "Flag of Ohio, United States. /> — a non-rectangular guidon (burgee) form — the only U.S. state flag not rectangular — with a proportion of 8:13.",
+   "aliases": [],
+   "files": [
+    "Flag of Ohio.svg"
+   ]
+  },
+  {
+   "name": "China",
+   "difficulty": 3,
+   "note": "Flag of China. /> — a triangular pennon form.",
+   "aliases": [],
+   "files": [
+    "Flag of China (1862–1889).svg"
+   ]
+  },
+  {
+   "name": "Nepal",
+   "difficulty": 1,
+   "note": "Flag of Nepal. /> — currently the only non-rectangular national civil flag — being made with 5 sides — and the only one that is taller than wide, with the bordering aspect ratio of ≈ 6:5.",
+   "aliases": [],
+   "asset": "Countries/Nepal"
+  },
+  {
+   "name": "Raven banner",
+   "difficulty": 3,
+   "note": "Raven banner. /> — a tasseled circle quadrant shape.",
+   "aliases": [],
+   "files": [
+    "Raven Banner.svg"
+   ]
+  },
+  {
+   "name": "Brazil",
+   "difficulty": 1,
+   "note": "Flag of Brazil.",
+   "aliases": [],
+   "asset": "Countries/Brazil"
+  },
+  {
+   "name": "Europe",
+   "difficulty": 3,
+   "note": "Flag of Europe.",
+   "aliases": [],
+   "files": [
+    "Flag of Europe.svg"
+   ]
+  },
+  {
+   "name": "Supreme Court of Brazil",
+   "difficulty": 3,
+   "note": "Flag of the Supreme Court of Brazil.",
+   "aliases": [],
+   "files": [
+    "Flag of the Federal Supreme Court of Brazil.svg"
+   ]
+  },
+  {
+   "name": "India",
+   "difficulty": 1,
+   "note": "Flag of India.",
+   "aliases": [],
+   "asset": "Countries/India"
+  },
+  {
+   "name": "Japan",
+   "difficulty": 1,
+   "note": "Flag of Japan.",
+   "aliases": [],
+   "asset": "Countries/Japan"
+  },
+  {
+   "name": "Bangladesh",
+   "difficulty": 1,
+   "note": "Flag of Bangladesh.",
+   "aliases": [],
+   "asset": "Countries/Bangladesh"
+  },
+  {
+   "name": "South Korea",
+   "difficulty": 1,
+   "note": "Flag of South Korea.",
+   "aliases": [],
+   "asset": "Countries/SouthKorea"
+  },
+  {
+   "name": "North Korea",
+   "difficulty": 1,
+   "note": "Flag of North Korea.",
+   "aliases": [],
+   "asset": "Countries/NorthKorea"
+  },
+  {
+   "name": "Australian Aboriginal Flag",
+   "difficulty": 3,
+   "note": "Australian Aboriginal Flag.",
+   "aliases": [],
+   "files": [
+    "Australian Aboriginal Flag.svg"
+   ]
+  },
+  {
+   "name": "Palau",
+   "difficulty": 1,
+   "note": "Flag of Palau.",
+   "aliases": [],
+   "asset": "Countries/Palau"
+  },
+  {
+   "name": "Vietnamese National Party",
+   "difficulty": 3,
+   "note": "Flag of the Vietnamese National Party.",
+   "aliases": [],
+   "files": [
+    "VNQDD.svg"
+   ]
+  },
+  {
+   "name": "Laos",
+   "difficulty": 1,
+   "note": "Flag of Laos.",
+   "aliases": [],
+   "asset": "Countries/Laos"
+  },
+  {
+   "name": "Ethiopia",
+   "difficulty": 1,
+   "note": "Flag of Ethiopia.",
+   "aliases": [],
+   "asset": "Countries/Ethiopia"
+  },
+  {
+   "name": "NATO",
+   "difficulty": 3,
+   "note": "Flag of NATO.",
+   "aliases": [],
+   "files": [
+    "Flag of NATO.svg"
+   ]
+  },
+  {
+   "name": "ASEAN",
+   "difficulty": 3,
+   "note": "Flag of ASEAN.",
+   "aliases": [],
+   "files": [
+    "ASEAN Flag.svg"
+   ]
+  },
+  {
+   "name": "Eurasian Economic Union",
+   "difficulty": 3,
+   "note": "Flag of the Eurasian Economic Union.",
+   "aliases": [],
+   "files": [
+    "Flag of the Eurasian Economic Union.svg"
+   ]
+  },
+  {
+   "name": "Community of Portuguese Language Countries",
+   "difficulty": 3,
+   "note": "Flag of the Community of Portuguese Language Countries.",
+   "aliases": [],
+   "files": [
+    "Flag CPLP.svg"
+   ]
+  },
+  {
+   "name": "Commonwealth of Independent States",
+   "difficulty": 3,
+   "note": "Flag of the Commonwealth of Independent States.",
+   "aliases": [],
+   "files": [
+    "Flag of the CIS.svg"
+   ]
+  },
+  {
+   "name": "ECOWAS",
+   "difficulty": 3,
+   "note": "Flag of ECOWAS.",
+   "aliases": [],
+   "files": [
+    "ECOWAS Flag.png"
+   ]
+  },
+  {
+   "name": "Caribbean Community",
+   "difficulty": 3,
+   "note": "Flag of the Caribbean Community.",
+   "aliases": [],
+   "files": [
+    "Flag of CARICOM.svg"
+   ]
+  },
+  {
+   "name": "Organization of American States",
+   "difficulty": 3,
+   "note": "Flag of the Organization of American States.",
+   "aliases": [],
+   "files": [
+    "Flag of the Organization of American States.svg"
+   ]
+  },
+  {
+   "name": "Mars (Thomas O. Paine)",
+   "difficulty": 3,
+   "note": "Flag of Mars (Thomas O. Paine).",
+   "aliases": [],
+   "files": [
+    "Flag of Mars (Thomas O Paine 1984).svg"
+   ]
+  },
+  {
+   "name": "Gulf Cooperation Council",
+   "difficulty": 3,
+   "note": "Flag of the Gulf Cooperation Council.",
+   "aliases": [],
+   "files": [
+    "Flag of the Cooperation Council for the Arab States of the Gulf.svg"
+   ]
+  },
+  {
+   "name": "OPEC",
+   "difficulty": 3,
+   "note": "Flag of OPEC.",
+   "aliases": [],
+   "files": [
+    "Flag of OPEC.svg"
+   ]
+  },
+  {
+   "name": "Organisation of African",
+   "difficulty": 3,
+   "note": "Flag of the Organisation of African, Caribbean and Pacific States.",
+   "aliases": [],
+   "files": [
+    "African-Caribbean-And-Pacific-Group-Of-States-ACP-Flag.svg"
+   ]
+  },
+  {
+   "name": "Southern African Development Community",
+   "difficulty": 3,
+   "note": "Flag of the Southern African Development Community.",
+   "aliases": [],
+   "files": [
+    "Flag of SADC.svg"
+   ]
+  },
+  {
+   "name": "African and Malagasy Union",
+   "difficulty": 3,
+   "note": "Flag of the African and Malagasy Union.",
+   "aliases": [],
+   "files": [
+    "Flag of African and Malagasy Union.svg"
+   ]
+  },
+  {
+   "name": "Nazi Germany",
+   "difficulty": 3,
+   "note": "Flag of Nazi Germany.",
+   "aliases": [],
+   "files": [
+    "Flag of Germany (1935–1945).svg"
+   ]
+  },
+  {
+   "name": "Central American Integration System",
+   "difficulty": 3,
+   "note": "Flag of the Central American Integration System.",
+   "aliases": [],
+   "files": [
+    "Flag of the Central American Integration System.svg"
+   ]
+  },
+  {
+   "name": "Earth (Tijs Bonekamp)",
+   "difficulty": 3,
+   "note": "Flag of Earth (Tijs Bonekamp).",
+   "aliases": [],
+   "files": [
+    "BandeiraBlueDot.svg"
+   ]
+  },
+  {
+   "name": "Citizen of the World Flag (George Dibbern)",
+   "difficulty": 3,
+   "note": "Citizen of the World Flag (George Dibbern).",
+   "aliases": [],
+   "files": [
+    "Citizen of the World Flag.svg"
+   ]
+  },
+  {
+   "name": "Earth (James W. Cadle)",
+   "difficulty": 3,
+   "note": "Flag of Earth (James W. Cadle).",
+   "aliases": [],
+   "files": [
+    "Flag of Earth.svg"
+   ]
+  },
+  {
+   "name": "World Service Authority",
+   "difficulty": 3,
+   "note": "Flag of the World Service Authority.",
+   "aliases": [],
+   "files": [
+    "World Citizen Flag.svg"
+   ]
+  },
+  {
+   "name": "Saba (island)",
+   "difficulty": 3,
+   "note": "Flag of Saba (island).",
+   "aliases": [],
+   "files": [
+    "Flag of Saba.svg"
+   ]
+  },
+  {
+   "name": "Mato Grosso",
+   "difficulty": 3,
+   "note": "Flag of Mato Grosso, Brazil.",
+   "aliases": [],
+   "files": [
+    "File:Bandeira de Mato Grosso.svg"
+   ]
+  },
+  {
+   "name": "Kingdom of Italy (1805–1814)",
+   "difficulty": 3,
+   "note": "Flag of the Kingdom of Italy (1805–1814).",
+   "aliases": [
+    "Kingdom of Italy"
+   ],
+   "files": [
+    "Flag of the Napoleonic Kingdom of Italy.svg"
+   ]
+  },
+  {
+   "name": "Arkansas",
+   "difficulty": 3,
+   "note": "Flag of Arkansas, United States.",
+   "aliases": [],
+   "files": [
+    "Flag of Arkansas.svg"
+   ]
+  },
+  {
+   "name": "Antarctica (True South)",
+   "difficulty": 3,
+   "note": "Flag of Antarctica (True South).",
+   "aliases": [],
+   "files": [
+    "True South Antarctic Flag.svg"
+   ]
+  },
+  {
+   "name": "Republic of the Rif",
+   "difficulty": 3,
+   "note": "Flag of the Republic of the Rif.",
+   "aliases": [],
+   "files": [
+    "Flag of the Republic of the Rif.svg"
+   ]
+  },
+  {
+   "name": "Hamburger SV",
+   "difficulty": 3,
+   "note": "Flag of Hamburger SV.",
+   "aliases": [],
+   "files": [
+    "Hamburger SV logo.svg"
+   ]
+  },
+  {
+   "name": "Red Crystal",
+   "difficulty": 3,
+   "note": "Flag of the Red Crystal.",
+   "aliases": [],
+   "files": [
+    "File:Flag of the Red Crystal.svg"
+   ]
+  },
+  {
+   "name": "Yokohama",
+   "difficulty": 3,
+   "note": "Flag of Yokohama, Japan.",
+   "aliases": [],
+   "files": [
+    "Flag of Yokohama, Japan.svg"
+   ]
+  },
+  {
+   "name": "Forest Finns",
+   "difficulty": 3,
+   "note": "Flag of the Forest Finns.",
+   "aliases": [],
+   "files": [
+    "Forest Finns flag.svg"
+   ]
+  },
+  {
+   "name": "Union of Belarusian Youth",
+   "difficulty": 3,
+   "note": "Flag of the Union of Belarusian Youth.",
+   "aliases": [],
+   "files": [
+    "Union of Belarusian Youth flag.jpg"
+   ]
+  },
+  {
+   "name": "Saint Vincent and the Grenadines",
+   "difficulty": 1,
+   "note": "Flag of Saint Vincent and the Grenadines.",
+   "aliases": [],
+   "asset": "Countries/SaintVincentAndTheGrenadines"
+  },
+  {
+   "name": "Amapá",
+   "difficulty": 3,
+   "note": "Flag of Amapá.",
+   "aliases": [],
+   "files": [
+    "Bandeira do Amapá.svg"
+   ]
+  },
+  {
+   "name": "Civil ensign of Monaco (lozengy)",
+   "difficulty": 3,
+   "note": "Civil ensign of Monaco (lozengy).",
+   "aliases": [],
+   "files": [
+    "Lozenge flag of Monaco.svg"
+   ]
+  },
+  {
+   "name": "Bavaria (bendy lozengy)",
+   "difficulty": 3,
+   "note": "Flag of Bavaria (bendy lozengy).",
+   "aliases": [],
+   "files": [
+    "Flag of Bavaria (lozengy).svg"
+   ]
+  },
+  {
+   "name": "the national Māori flag",
+   "difficulty": 3,
+   "note": "the national Māori flag.",
+   "aliases": [],
+   "files": [
+    "Tino Rangatiratanga Maori sovereignty movement flag.svg"
+   ]
+  },
+  {
+   "name": "Ottawa",
+   "difficulty": 3,
+   "note": "Flag of Ottawa.",
+   "aliases": [],
+   "files": [
+    "Flag of Ottawa, Ontario.svg"
+   ]
+  },
+  {
+   "name": "Ibaraki Prefecture",
+   "difficulty": 3,
+   "note": "Flag of Ibaraki Prefecture.",
+   "aliases": [],
+   "files": [
+    "Flag of Ibaraki.svg"
+   ]
+  },
+  {
+   "name": "Haiti (1820–1849, 1859–1964)",
+   "difficulty": 3,
+   "note": "Flag of Haiti (1820–1849, 1859–1964).",
+   "aliases": [
+    "Haiti"
+   ],
+   "files": [
+    "Flag of Haiti (1820–1849, 1859–1964).svg"
+   ]
+  },
+  {
+   "name": "White Tai (square in flag)",
+   "difficulty": 3,
+   "note": "Flag of the White Tai (square in flag).",
+   "aliases": [],
+   "files": [
+    "Flag of Tay Khao.svg"
+   ]
+  },
+  {
+   "name": "ICS flag sierra (square in flag)",
+   "difficulty": 3,
+   "note": "ICS flag sierra (square in flag).",
+   "aliases": [],
+   "files": [
+    "ICS Sierra.svg"
+   ]
+  },
+  {
+   "name": "Storm warning flag (USA)",
+   "difficulty": 3,
+   "note": "Storm warning flag (USA).",
+   "aliases": [],
+   "files": [
+    "Weather Warning Flag (United States).svg"
+   ]
+  },
+  {
+   "name": "Almohad Caliphate",
+   "difficulty": 3,
+   "note": "Flag of the Almohad Caliphate.",
+   "aliases": [],
+   "files": [
+    "Flag of Almohad Dynasty (1147-1269).svg"
+   ]
+  },
+  {
+   "name": "The checkered flag",
+   "difficulty": 3,
+   "note": "The checkered flag.",
+   "aliases": [],
+   "files": [
+    "Auto Racing Chequered.svg"
+   ]
+  },
+  {
+   "name": "North Brabant (Netherlands)",
+   "difficulty": 3,
+   "note": "Flag of North Brabant (Netherlands), chequered flag.",
+   "aliases": [],
+   "files": [
+    "Flag of North Brabant.svg"
+   ]
+  },
+  {
+   "name": "Antwerp Province (Belgium)",
+   "difficulty": 3,
+   "note": "Flag of Antwerp Province (Belgium), chequered flag.",
+   "aliases": [],
+   "files": [
+    "Flag of Antwerp.svg"
+   ]
+  },
+  {
+   "name": "Chile (square canton)",
+   "difficulty": 3,
+   "note": "Flag of Chile (square canton).",
+   "aliases": [],
+   "files": [
+    "Flag of Chile.svg"
+   ]
+  },
+  {
+   "name": "Croatia",
+   "difficulty": 1,
+   "note": "Flag of Croatia.",
+   "aliases": [],
+   "asset": "Countries/Croatia"
+  },
+  {
+   "name": "Organization for Security and Co-operation in Europe",
+   "difficulty": 3,
+   "note": "Flag of the Organization for Security and Co-operation in Europe.",
+   "aliases": [],
+   "files": [
+    "Flag of the Organization for Security and Co-operation in Europe.svg"
+   ]
+  },
+  {
+   "name": "Kuwait",
+   "difficulty": 1,
+   "note": "Flag of Kuwait.",
+   "aliases": [],
+   "asset": "Countries/Kuwait"
+  },
+  {
+   "name": "Aden (1963–1967)",
+   "difficulty": 3,
+   "note": "Flag of Aden (1963–1967).",
+   "aliases": [
+    "Aden"
+   ],
+   "files": [
+    "Flag of the State of Aden 1963–1967.svg"
+   ]
+  },
+  {
+   "name": "J. Lauritzen A/S",
+   "difficulty": 3,
+   "note": "Flag of J. Lauritzen A/S.",
+   "aliases": [],
+   "files": [
+    "House flag of the J. Lauritzen.svg"
+   ]
+  },
+  {
+   "name": "Antigua and Barbuda",
+   "difficulty": 1,
+   "note": "Flag of Antigua and Barbuda.",
+   "aliases": [],
+   "asset": "Countries/AntiguaAndBarbuda"
+  },
+  {
+   "name": "Saint Lucia|",
+   "difficulty": 3,
+   "note": "Flag of Saint Lucia|.",
+   "aliases": [],
+   "files": [
+    "Flag of Saint Lucia.svg"
+   ]
+  },
+  {
+   "name": "Bahia",
+   "difficulty": 3,
+   "note": "Flag of Bahia, Brazil.",
+   "aliases": [],
+   "files": [
+    "Bandeira da Bahia.svg"
+   ]
+  },
+  {
+   "name": "Minas Gerais",
+   "difficulty": 3,
+   "note": "Flag of Minas Gerais, Brazil.",
+   "aliases": [],
+   "files": [
+    "Bandeira de Minas Gerais.svg"
+   ]
+  },
+  {
+   "name": "Proposal for a Flag of Europe (1951)",
+   "difficulty": 3,
+   "note": "Proposal for a Flag of Europe (1951).",
+   "aliases": [
+    "Proposal for a Flag of Europe"
+   ],
+   "files": [
+    "Alwin Mondon Flag Proposal (15 July 1951).svg"
+   ]
+  },
+  {
+   "name": "United States Coast and Geodetic Survey (1899-1970)",
+   "difficulty": 3,
+   "note": "United States Coast and Geodetic Survey (1899-1970).",
+   "aliases": [
+    "United States Coast and Geodetic Survey"
+   ],
+   "files": [
+    "Flag of the United States Coast and Geodetic Survey.svg"
+   ]
+  },
+  {
+   "name": "Lesbian pride flag",
+   "difficulty": 3,
+   "note": "Lesbian pride flag.",
+   "aliases": [],
+   "files": [
+    "Lesbian pride labrys flag.svg"
+   ]
+  },
+  {
+   "name": "Salinas",
+   "difficulty": 3,
+   "note": "Flag of Salinas, Puerto Rico.",
+   "aliases": [],
+   "files": [
+    "Flag of Salinas, Puerto Rico.svg"
+   ]
+  },
+  {
+   "name": "Bosnia and Herzegovina",
+   "difficulty": 1,
+   "note": "Flag of Bosnia and Herzegovina.",
+   "aliases": [],
+   "asset": "Countries/BosniaAndHerzegovina"
+  },
+  {
+   "name": "Nicaragua",
+   "difficulty": 1,
+   "note": "Flag of Nicaragua.",
+   "aliases": [],
+   "asset": "Countries/Nicaragua"
+  }
+ ]
+}

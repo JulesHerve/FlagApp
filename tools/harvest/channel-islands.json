@@ -1,0 +1,420 @@
+{
+ "id": "channel-islands",
+ "title": "Channel Islands Parishes",
+ "subtitle": "Jersey's and Guernsey's parishes and islands",
+ "category": "subnational",
+ "group": "Parishes",
+ "folder": "ChannelIslands",
+ "country": "JE",
+ "flagNote": "Most parishes are represented by their arms, flown as banners or shown on crests.",
+ "ignoredWords": [
+  "parish",
+  "jersey",
+  "guernsey",
+  "of"
+ ],
+ "items": [
+  {
+   "name": "Grouville, Jersey",
+   "wiki": "Grouville",
+   "prop": [
+    "P41",
+    "P94"
+   ],
+   "files": [
+    "Blason ville uk Grouville (Jersey).svg"
+   ],
+   "difficulty": 3,
+   "note": "A parish of Jersey.",
+   "aliases": [
+    "Grouville",
+    "Grouville",
+    "Grouville"
+   ]
+  },
+  {
+   "name": "St Brelade, Jersey",
+   "wiki": "St Brelade",
+   "prop": [
+    "P41",
+    "P94"
+   ],
+   "files": [
+    "Blason St Brelade Jersey.svg"
+   ],
+   "difficulty": 3,
+   "note": "A parish of Jersey.",
+   "aliases": [
+    "St Brelade",
+    "Saint Brelade",
+    "St. Brelade"
+   ]
+  },
+  {
+   "name": "St Clement, Jersey",
+   "wiki": "St Clement, Jersey",
+   "prop": [
+    "P41",
+    "P94"
+   ],
+   "files": [
+    "Blason ville uk Saint-Clément (Jersey).svg"
+   ],
+   "difficulty": 3,
+   "note": "A parish of Jersey.",
+   "aliases": [
+    "St Clement",
+    "Saint Clement",
+    "St. Clement"
+   ]
+  },
+  {
+   "name": "St Helier, Jersey",
+   "wiki": "St Helier",
+   "prop": [
+    "P41",
+    "P94"
+   ],
+   "files": [
+    "Blason ville uk Saint-Hélier (Jersey).svg"
+   ],
+   "difficulty": 2,
+   "note": "A parish of Jersey. Home to the capital.",
+   "aliases": [
+    "St Helier",
+    "Saint Helier",
+    "St. Helier"
+   ]
+  },
+  {
+   "name": "St John, Jersey",
+   "wiki": "St John, Jersey",
+   "prop": [
+    "P41",
+    "P94"
+   ],
+   "files": [
+    "Blason ville uk Saint-Jean (Jersey).svg"
+   ],
+   "difficulty": 3,
+   "note": "A parish of Jersey.",
+   "aliases": [
+    "St John",
+    "Saint John",
+    "St. John"
+   ]
+  },
+  {
+   "name": "St Lawrence, Jersey",
+   "wiki": "St Lawrence, Jersey",
+   "prop": [
+    "P41",
+    "P94"
+   ],
+   "files": [
+    "Blason Saint Lawrence Jersey.svg"
+   ],
+   "difficulty": 3,
+   "note": "A parish of Jersey.",
+   "aliases": [
+    "St Lawrence",
+    "Saint Lawrence",
+    "St. Lawrence"
+   ]
+  },
+  {
+   "name": "St Martin, Jersey",
+   "wiki": "St Martin, Jersey",
+   "prop": [
+    "P41",
+    "P94"
+   ],
+   "files": [
+    "Blason ville uk Saint-Martin (Jersey).svg"
+   ],
+   "difficulty": 3,
+   "note": "A parish of Jersey.",
+   "aliases": [
+    "St Martin",
+    "Saint Martin",
+    "St. Martin"
+   ]
+  },
+  {
+   "name": "St Mary, Jersey",
+   "wiki": "St Mary, Jersey",
+   "prop": [
+    "P41",
+    "P94"
+   ],
+   "files": [
+    "Blason ville uk Sainte-Marie (Jersey).svg"
+   ],
+   "difficulty": 3,
+   "note": "A parish of Jersey.",
+   "aliases": [
+    "St Mary",
+    "Saint Mary",
+    "St. Mary"
+   ]
+  },
+  {
+   "name": "St Ouen, Jersey",
+   "wiki": "St Ouen, Jersey",
+   "prop": [
+    "P41",
+    "P94"
+   ],
+   "files": [
+    "Blason ville uk Saint-Ouen (Jersey).svg"
+   ],
+   "difficulty": 3,
+   "note": "A parish of Jersey.",
+   "aliases": [
+    "St Ouen",
+    "Saint Ouen",
+    "St. Ouen"
+   ]
+  },
+  {
+   "name": "St Peter, Jersey",
+   "wiki": "St Peter, Jersey",
+   "prop": [
+    "P41",
+    "P94"
+   ],
+   "files": [
+    "Blason ville uk Saint-Pierre (Jersey).svg"
+   ],
+   "difficulty": 3,
+   "note": "A parish of Jersey.",
+   "aliases": [
+    "St Peter",
+    "Saint Peter",
+    "St. Peter"
+   ]
+  },
+  {
+   "name": "St Saviour, Jersey",
+   "wiki": "St Saviour, Jersey",
+   "prop": [
+    "P41",
+    "P94"
+   ],
+   "files": [
+    "Blason ville uk Saint-Sauveur (Jersey).svg"
+   ],
+   "difficulty": 3,
+   "note": "A parish of Jersey.",
+   "aliases": [
+    "St Saviour",
+    "Saint Saviour",
+    "St. Saviour"
+   ]
+  },
+  {
+   "name": "Trinity, Jersey",
+   "wiki": "Trinity, Jersey",
+   "prop": [
+    "P41",
+    "P94"
+   ],
+   "files": [
+    "Trinity-Parish-Jersey-Coat-of-Arms.svg"
+   ],
+   "difficulty": 3,
+   "note": "A parish of Jersey.",
+   "aliases": [
+    "Trinity",
+    "Trinity",
+    "Trinity"
+   ]
+  },
+  {
+   "name": "Castel, Guernsey",
+   "wiki": "Castel, Guernsey",
+   "prop": [
+    "P41",
+    "P94"
+   ],
+   "difficulty": 3,
+   "note": "A parish of Guernsey.",
+   "aliases": [
+    "Castel",
+    "Castel",
+    "Castel"
+   ]
+  },
+  {
+   "name": "Forest, Guernsey",
+   "wiki": "Forest, Guernsey",
+   "prop": [
+    "P41",
+    "P94"
+   ],
+   "difficulty": 3,
+   "note": "A parish of Guernsey.",
+   "aliases": [
+    "Forest",
+    "Forest",
+    "Forest"
+   ]
+  },
+  {
+   "name": "St Andrew, Guernsey",
+   "wiki": "St Andrew, Guernsey",
+   "prop": [
+    "P41",
+    "P94"
+   ],
+   "difficulty": 3,
+   "note": "A parish of Guernsey.",
+   "aliases": [
+    "St Andrew",
+    "Saint Andrew",
+    "St. Andrew"
+   ]
+  },
+  {
+   "name": "St Martin, Guernsey",
+   "wiki": "St Martin, Guernsey",
+   "prop": [
+    "P41",
+    "P94"
+   ],
+   "difficulty": 3,
+   "note": "A parish of Guernsey.",
+   "aliases": [
+    "St Martin",
+    "Saint Martin",
+    "St. Martin"
+   ]
+  },
+  {
+   "name": "St Peter Port, Guernsey",
+   "wiki": "St Peter Port",
+   "prop": [
+    "P41",
+    "P94"
+   ],
+   "difficulty": 2,
+   "note": "A parish of Guernsey. Home to the capital.",
+   "aliases": [
+    "St Peter Port",
+    "Saint Peter Port",
+    "St. Peter Port"
+   ]
+  },
+  {
+   "name": "St Pierre du Bois, Guernsey",
+   "wiki": "St Pierre du Bois",
+   "prop": [
+    "P41",
+    "P94"
+   ],
+   "difficulty": 3,
+   "note": "A parish of Guernsey.",
+   "aliases": [
+    "St Pierre du Bois",
+    "Saint Pierre du Bois",
+    "St. Pierre du Bois"
+   ]
+  },
+  {
+   "name": "St Sampson, Guernsey",
+   "wiki": "St Sampson, Guernsey",
+   "prop": [
+    "P41",
+    "P94"
+   ],
+   "difficulty": 3,
+   "note": "A parish of Guernsey.",
+   "aliases": [
+    "St Sampson",
+    "Saint Sampson",
+    "St. Sampson"
+   ]
+  },
+  {
+   "name": "St Saviour, Guernsey",
+   "wiki": "St Saviour, Guernsey",
+   "prop": [
+    "P41",
+    "P94"
+   ],
+   "difficulty": 3,
+   "note": "A parish of Guernsey.",
+   "aliases": [
+    "St Saviour",
+    "Saint Saviour",
+    "St. Saviour"
+   ]
+  },
+  {
+   "name": "Torteval, Guernsey",
+   "wiki": "Torteval",
+   "prop": [
+    "P41",
+    "P94"
+   ],
+   "difficulty": 3,
+   "note": "A parish of Guernsey.",
+   "aliases": [
+    "Torteval",
+    "Torteval",
+    "Torteval"
+   ]
+  },
+  {
+   "name": "Vale, Guernsey",
+   "wiki": "Vale, Guernsey",
+   "prop": [
+    "P41",
+    "P94"
+   ],
+   "difficulty": 3,
+   "note": "A parish of Guernsey.",
+   "aliases": [
+    "Vale",
+    "Vale",
+    "Vale"
+   ]
+  },
+  {
+   "name": "Alderney",
+   "wiki": "Alderney",
+   "difficulty": 2,
+   "note": "Part of the Bailiwick of Guernsey."
+  },
+  {
+   "name": "Sark",
+   "wiki": "Sark",
+   "difficulty": 2,
+   "note": "Part of the Bailiwick of Guernsey; Europe's last feudal state until 2008."
+  },
+  {
+   "name": "Herm",
+   "wiki": "Herm",
+   "difficulty": 2,
+   "note": "A small island in the Bailiwick of Guernsey."
+  },
+  {
+   "name": "Brecqhou",
+   "wiki": "Brecqhou",
+   "difficulty": 2,
+   "note": "A private island next to Sark."
+  },
+  {
+   "name": "Jersey",
+   "wiki": "Jersey",
+   "difficulty": 1,
+   "note": "The Bailiwick of Jersey."
+  },
+  {
+   "name": "Guernsey",
+   "wiki": "Guernsey",
+   "difficulty": 1,
+   "note": "The Bailiwick of Guernsey."
+  }
+ ]
+}

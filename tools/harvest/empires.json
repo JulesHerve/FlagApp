@@ -1,0 +1,1331 @@
+{
+ "id": "empires",
+ "title": "Empires & Kingdoms",
+ "subtitle": "Ottoman, Roman, Mughal, Benin and more",
+ "category": "historical",
+ "group": "Empires",
+ "folder": "Empires",
+ "flagNote": "Many old states had no flag as we'd know it; some flags here are banners or standards reconstructed from historical sources.",
+ "ignoredWords": [
+  "empire",
+  "kingdom",
+  "of",
+  "the",
+  "caliphate",
+  "sultanate",
+  "dynasty",
+  "republic"
+ ],
+ "items": [
+  {
+   "name": "Ottoman Empire",
+   "wiki": "Ottoman Empire",
+   "difficulty": 1,
+   "note": "c. 1299–1922. This flag was used from 1844.",
+   "aliases": [
+    "Ottomans"
+   ]
+  },
+  {
+   "name": "Roman Empire",
+   "wiki": "Roman Empire",
+   "difficulty": 1,
+   "note": "27 BC – AD 476 in the west. A vexillum with SPQR, 'the Senate and People of Rome'.",
+   "aliases": [
+    "Rome",
+    "SPQR"
+   ]
+  },
+  {
+   "name": "Byzantine Empire",
+   "wiki": "Byzantine Empire",
+   "difficulty": 2,
+   "note": "330–1453.",
+   "aliases": [
+    "Byzantium",
+    "Eastern Roman Empire"
+   ]
+  },
+  {
+   "name": "Holy Roman Empire",
+   "wiki": "Holy Roman Empire",
+   "difficulty": 1,
+   "note": "800/962–1806.",
+   "aliases": [
+    "HRE"
+   ]
+  },
+  {
+   "name": "Almohad Caliphate",
+   "wiki": "Almohad Caliphate",
+   "difficulty": 2,
+   "note": "1121–1269, ruling North Africa and al-Andalus.",
+   "aliases": [
+    "Almohads",
+    "Almohad"
+   ]
+  },
+  {
+   "name": "Kingdom of Benin",
+   "wiki": "Kingdom of Benin",
+   "difficulty": 2,
+   "note": "c. 1180–1897, in today's southern Nigeria.",
+   "aliases": [
+    "Benin Empire",
+    "Edo Kingdom"
+   ]
+  },
+  {
+   "name": "Mughal Empire",
+   "wiki": "Mughal Empire",
+   "difficulty": 2,
+   "note": "1526–1857, across the Indian subcontinent.",
+   "aliases": [
+    "Mughals",
+    "Mogul Empire"
+   ]
+  },
+  {
+   "name": "Russian Empire",
+   "wiki": "Russian Empire",
+   "difficulty": 1,
+   "note": "1721–1917.",
+   "aliases": [
+    "Imperial Russia",
+    "Tsarist Russia"
+   ]
+  },
+  {
+   "name": "Austrian Empire",
+   "wiki": "Austrian Empire",
+   "difficulty": 2,
+   "note": "1804–1867."
+  },
+  {
+   "name": "Austria-Hungary",
+   "wiki": "Austria-Hungary",
+   "difficulty": 1,
+   "note": "1867–1918.",
+   "aliases": [
+    "Austro-Hungarian Empire",
+    "Dual Monarchy"
+   ]
+  },
+  {
+   "name": "German Empire",
+   "wiki": "German Empire",
+   "difficulty": 1,
+   "note": "1871–1918.",
+   "aliases": [
+    "Imperial Germany",
+    "Kaiserreich",
+    "Second Reich"
+   ]
+  },
+  {
+   "name": "Empire of Japan",
+   "wiki": "Empire of Japan",
+   "difficulty": 2,
+   "note": "1868–1947.",
+   "aliases": [
+    "Imperial Japan"
+   ]
+  },
+  {
+   "name": "Qing dynasty",
+   "wiki": "Qing dynasty",
+   "difficulty": 1,
+   "note": "1644–1912. The Yellow Dragon Flag was used from 1889.",
+   "aliases": [
+    "Qing Empire",
+    "Manchu Empire",
+    "Yellow Dragon Flag"
+   ]
+  },
+  {
+   "name": "Ethiopian Empire",
+   "wiki": "Ethiopian Empire",
+   "difficulty": 2,
+   "note": "c. 1270–1974.",
+   "aliases": [
+    "Abyssinia",
+    "Abyssinian Empire"
+   ]
+  },
+  {
+   "name": "Mongol Empire",
+   "wiki": "Mongol Empire",
+   "difficulty": 2,
+   "note": "1206–1368, the largest contiguous empire in history.",
+   "aliases": [
+    "Mongols"
+   ]
+  },
+  {
+   "name": "British Empire",
+   "wiki": "British Empire",
+   "difficulty": 1,
+   "note": "At its height the largest empire in history.",
+   "file": "Flag of the United Kingdom.svg"
+  },
+  {
+   "name": "Spanish Empire",
+   "wiki": "Spanish Empire",
+   "difficulty": 2,
+   "note": "1492–1976. The Cross of Burgundy flew over Spain's colonies for centuries.",
+   "aliases": [
+    "Cross of Burgundy"
+   ],
+   "file": "Flag of Cross of Burgundy.svg"
+  },
+  {
+   "name": "Portuguese Empire",
+   "wiki": "Portuguese Empire",
+   "difficulty": 2,
+   "note": "1415–1999."
+  },
+  {
+   "name": "First French Empire",
+   "wiki": "First French Empire",
+   "difficulty": 2,
+   "note": "Napoleon's empire, 1804–1815.",
+   "aliases": [
+    "Napoleonic Empire",
+    "French Empire"
+   ]
+  },
+  {
+   "name": "Second French Empire",
+   "wiki": "Second French Empire",
+   "difficulty": 3,
+   "note": "Napoleon III, 1852–1870.",
+   "aliases": [
+    "Second Empire"
+   ]
+  },
+  {
+   "name": "Dutch East India Company",
+   "wiki": "Dutch East India Company",
+   "difficulty": 2,
+   "note": "The VOC, 1602–1799.",
+   "aliases": [
+    "VOC",
+    "Dutch Empire"
+   ]
+  },
+  {
+   "name": "Swedish Empire",
+   "wiki": "Swedish Empire",
+   "difficulty": 3,
+   "note": "1611–1721, when Sweden dominated the Baltic."
+  },
+  {
+   "name": "Maratha Empire",
+   "wiki": "Maratha Confederacy",
+   "difficulty": 2,
+   "note": "1674–1818. The saffron Bhagwa Dhwaj.",
+   "aliases": [
+    "Maratha",
+    "Bhagwa Dhwaj"
+   ]
+  },
+  {
+   "name": "Sikh Empire",
+   "wiki": "Sikh Empire",
+   "difficulty": 3,
+   "note": "1799–1849, in Punjab.",
+   "aliases": [
+    "Sikh Khalsa Raj",
+    "Sarkar-i-Khalsa"
+   ]
+  },
+  {
+   "name": "Durrani Empire",
+   "wiki": "Durrani Empire",
+   "difficulty": 3,
+   "note": "1747–1826, the founding empire of Afghanistan.",
+   "aliases": [
+    "Afghan Empire"
+   ]
+  },
+  {
+   "name": "Safavid Empire",
+   "wiki": "Safavid Iran",
+   "difficulty": 2,
+   "note": "1501–1736.",
+   "aliases": [
+    "Safavid dynasty",
+    "Safavids"
+   ]
+  },
+  {
+   "name": "Qajar Iran",
+   "wiki": "Qajar Iran",
+   "difficulty": 2,
+   "note": "1789–1925, with the Lion and Sun.",
+   "aliases": [
+    "Qajar dynasty",
+    "Persia"
+   ]
+  },
+  {
+   "name": "Achaemenid Empire",
+   "wiki": "Achaemenid Empire",
+   "difficulty": 2,
+   "note": "c. 550–330 BC. The falcon standard of Cyrus the Great.",
+   "aliases": [
+    "Persian Empire",
+    "Achaemenids"
+   ]
+  },
+  {
+   "name": "Timurid Empire",
+   "wiki": "Timurid Empire",
+   "difficulty": 3,
+   "note": "1370–1507, founded by Timur (Tamerlane).",
+   "aliases": [
+    "Timurids"
+   ]
+  },
+  {
+   "name": "Golden Horde",
+   "wiki": "Golden Horde",
+   "difficulty": 3,
+   "note": "c. 1240s–1502.",
+   "aliases": [
+    "Ulus of Jochi",
+    "Kipchak Khanate"
+   ]
+  },
+  {
+   "name": "Abbasid Caliphate",
+   "wiki": "Abbasid Caliphate",
+   "difficulty": 2,
+   "note": "750–1258. Black was the Abbasids' colour.",
+   "aliases": [
+    "Abbasids"
+   ]
+  },
+  {
+   "name": "Umayyad Caliphate",
+   "wiki": "Umayyad Caliphate",
+   "difficulty": 2,
+   "note": "661–750. White was the Umayyads' colour.",
+   "aliases": [
+    "Umayyads"
+   ]
+  },
+  {
+   "name": "Fatimid Caliphate",
+   "wiki": "Fatimid Caliphate",
+   "difficulty": 3,
+   "note": "909–1171, centred on Cairo.",
+   "aliases": [
+    "Fatimids"
+   ]
+  },
+  {
+   "name": "Ayyubid Sultanate",
+   "wiki": "Ayyubid dynasty",
+   "difficulty": 3,
+   "note": "1171–1341, founded by Saladin.",
+   "aliases": [
+    "Ayyubids"
+   ]
+  },
+  {
+   "name": "Mamluk Sultanate",
+   "wiki": "Mamluk Sultanate",
+   "difficulty": 3,
+   "note": "1250–1517, in Egypt and Syria.",
+   "aliases": [
+    "Mamluks"
+   ]
+  },
+  {
+   "name": "Seljuk Empire",
+   "wiki": "Seljuk Empire",
+   "difficulty": 3,
+   "note": "1037–1194.",
+   "aliases": [
+    "Great Seljuk Empire",
+    "Seljuks"
+   ]
+  },
+  {
+   "name": "Empire of Brazil",
+   "wiki": "Empire of Brazil",
+   "difficulty": 2,
+   "note": "1822–1889.",
+   "aliases": [
+    "Brazilian Empire"
+   ]
+  },
+  {
+   "name": "First Mexican Empire",
+   "wiki": "First Mexican Empire",
+   "difficulty": 3,
+   "note": "1821–1823."
+  },
+  {
+   "name": "Second Mexican Empire",
+   "wiki": "Second Mexican Empire",
+   "difficulty": 3,
+   "note": "1864–1867, under Maximilian I."
+  },
+  {
+   "name": "Korean Empire",
+   "wiki": "Korean Empire",
+   "difficulty": 3,
+   "note": "1897–1910.",
+   "aliases": [
+    "Daehan Empire"
+   ]
+  },
+  {
+   "name": "Central African Empire",
+   "wiki": "Central African Empire",
+   "difficulty": 3,
+   "note": "1976–1979, under Emperor Bokassa."
+  },
+  {
+   "name": "Empire of Haiti",
+   "wiki": "First Empire of Haiti",
+   "difficulty": 3,
+   "note": "1804–1806, under Emperor Jacques I.",
+   "aliases": [
+    "First Empire of Haiti"
+   ]
+  },
+  {
+   "name": "Bulgarian Empire",
+   "wiki": "Second Bulgarian Empire",
+   "difficulty": 3,
+   "note": "1185–1396.",
+   "aliases": [
+    "Second Bulgarian Empire"
+   ]
+  },
+  {
+   "name": "Serbian Empire",
+   "wiki": "Serbian Empire",
+   "difficulty": 3,
+   "note": "1346–1371."
+  },
+  {
+   "name": "Latin Empire",
+   "wiki": "Latin Empire",
+   "difficulty": 3,
+   "note": "1204–1261, set up by the Fourth Crusade.",
+   "aliases": [
+    "Latin Empire of Constantinople"
+   ]
+  },
+  {
+   "name": "Empire of Trebizond",
+   "wiki": "Empire of Trebizond",
+   "difficulty": 3,
+   "note": "1204–1461.",
+   "aliases": [
+    "Trebizond"
+   ]
+  },
+  {
+   "name": "Ashanti Empire",
+   "wiki": "Ashanti Empire",
+   "difficulty": 2,
+   "note": "1701–1901, in today's Ghana.",
+   "aliases": [
+    "Asante Empire",
+    "Asante"
+   ]
+  },
+  {
+   "name": "Sokoto Caliphate",
+   "wiki": "Sokoto Caliphate",
+   "difficulty": 3,
+   "note": "1804–1903, in today's northern Nigeria.",
+   "aliases": [
+    "Sokoto"
+   ]
+  },
+  {
+   "name": "Kingdom of Kongo",
+   "wiki": "Kingdom of Kongo",
+   "difficulty": 3,
+   "note": "c. 1390–1914.",
+   "aliases": [
+    "Kongo"
+   ]
+  },
+  {
+   "name": "Zulu Kingdom",
+   "wiki": "Zulu Kingdom",
+   "difficulty": 3,
+   "note": "1816–1897.",
+   "aliases": [
+    "Zululand"
+   ]
+  },
+  {
+   "name": "Empire of Vietnam",
+   "wiki": "Nguyễn dynasty",
+   "difficulty": 3,
+   "note": "The Nguyễn dynasty, 1802–1945.",
+   "aliases": [
+    "Đại Nam",
+    "Nguyen dynasty"
+   ]
+  },
+  {
+   "name": "Kingdom of Hawaii",
+   "wiki": "Hawaiian Kingdom",
+   "difficulty": 2,
+   "note": "1795–1893. Its flag is still Hawaii's state flag.",
+   "aliases": [
+    "Hawaiian Kingdom"
+   ]
+  },
+  {
+   "name": "Tibetan Empire",
+   "wiki": "Tibetan Empire",
+   "difficulty": 3,
+   "note": "7th–9th centuries."
+  },
+  {
+   "name": "Khmer Empire",
+   "wiki": "Khmer Empire",
+   "difficulty": 3,
+   "note": "802–1431, builders of Angkor.",
+   "aliases": [
+    "Angkor"
+   ]
+  },
+  {
+   "name": "Majapahit",
+   "wiki": "Majapahit",
+   "difficulty": 3,
+   "note": "1293–c. 1527, based on Java.",
+   "aliases": [
+    "Majapahit Empire"
+   ]
+  },
+  {
+   "name": "Ming dynasty",
+   "wiki": "Ming dynasty",
+   "difficulty": 3,
+   "note": "1368–1644.",
+   "aliases": [
+    "Ming Empire"
+   ]
+  },
+  {
+   "name": "Yuan dynasty",
+   "wiki": "Yuan dynasty",
+   "difficulty": 3,
+   "note": "1271–1368, founded by Kublai Khan.",
+   "aliases": [
+    "Yuan Empire"
+   ]
+  },
+  {
+   "name": "Aztec Empire",
+   "wiki": "Aztec Empire",
+   "difficulty": 3,
+   "note": "c. 1428–1521.",
+   "aliases": [
+    "Aztecs",
+    "Mexica",
+    "Triple Alliance"
+   ]
+  },
+  {
+   "name": "Inca Empire",
+   "wiki": "Inca Empire",
+   "difficulty": 3,
+   "note": "1438–1533.",
+   "aliases": [
+    "Tawantinsuyu",
+    "Incas"
+   ]
+  },
+  {
+   "name": "Kingdom of Jerusalem",
+   "wiki": "Kingdom of Jerusalem",
+   "difficulty": 2,
+   "note": "1099–1291, the crusader state.",
+   "aliases": [
+    "Crusader Jerusalem"
+   ]
+  },
+  {
+   "name": "Republic of Venice",
+   "wiki": "Republic of Venice",
+   "difficulty": 2,
+   "note": "697–1797, with the winged Lion of Saint Mark.",
+   "aliases": [
+    "Venice",
+    "Serenissima"
+   ]
+  },
+  {
+   "name": "Kingdom of Sardinia",
+   "wiki": "Kingdom of Sardinia",
+   "difficulty": 3,
+   "note": "The kingdom that unified Italy.",
+   "aliases": [
+    "Piedmont-Sardinia"
+   ]
+  },
+  {
+   "name": "Kingdom of Prussia",
+   "wiki": "Kingdom of Prussia",
+   "difficulty": 2,
+   "note": "1701–1918.",
+   "aliases": [
+    "Prussia"
+   ]
+  },
+  {
+   "name": "Polish–Lithuanian Commonwealth",
+   "wiki": "Polish–Lithuanian Commonwealth",
+   "difficulty": 2,
+   "note": "1569–1795.",
+   "aliases": [
+    "Rzeczpospolita"
+   ]
+  },
+  {
+   "name": "Grand Duchy of Lithuania",
+   "wiki": "Grand Duchy of Lithuania",
+   "difficulty": 3,
+   "note": "c. 1236–1795, with the Vytis."
+  },
+  {
+   "name": "Kievan Rus'",
+   "wiki": "Kievan Rus'",
+   "difficulty": 3,
+   "note": "9th–13th centuries.",
+   "aliases": [
+    "Kyivan Rus",
+    "Rus'"
+   ]
+  },
+  {
+   "name": "Tsardom of Russia",
+   "wiki": "Tsardom of Russia",
+   "difficulty": 3,
+   "note": "1547–1721.",
+   "aliases": [
+    "Muscovy"
+   ]
+  },
+  {
+   "name": "Kingdom of Hungary",
+   "wiki": "Kingdom of Hungary",
+   "difficulty": 3,
+   "note": "1000–1946."
+  },
+  {
+   "name": "Kingdom of Bohemia",
+   "wiki": "Kingdom of Bohemia",
+   "difficulty": 3,
+   "note": "1198–1918.",
+   "aliases": [
+    "Bohemia"
+   ]
+  },
+  {
+   "name": "Kingdom of Scotland",
+   "wiki": "Kingdom of Scotland",
+   "difficulty": 2,
+   "note": "Until 1707. The Saltire.",
+   "aliases": [
+    "Saltire"
+   ]
+  },
+  {
+   "name": "Kingdom of England",
+   "wiki": "Kingdom of England",
+   "difficulty": 2,
+   "note": "Until 1707. The Cross of Saint George.",
+   "aliases": [
+    "St George's Cross"
+   ]
+  },
+  {
+   "name": "Kingdom of Great Britain",
+   "wiki": "Kingdom of Great Britain",
+   "difficulty": 2,
+   "note": "1707–1800, before Ireland's saltire was added.",
+   "aliases": [
+    "Great Britain"
+   ]
+  },
+  {
+   "name": "Kingdom of Ireland",
+   "wiki": "Kingdom of Ireland",
+   "difficulty": 3,
+   "note": "1542–1800."
+  },
+  {
+   "name": "Kingdom of Navarre",
+   "wiki": "Kingdom of Navarre",
+   "difficulty": 3,
+   "note": "824–1841.",
+   "aliases": [
+    "Navarre"
+   ]
+  },
+  {
+   "name": "Crown of Aragon",
+   "wiki": "Crown of Aragon",
+   "difficulty": 3,
+   "note": "1162–1716.",
+   "aliases": [
+    "Aragon"
+   ]
+  },
+  {
+   "name": "Crown of Castile",
+   "wiki": "Crown of Castile",
+   "difficulty": 3,
+   "note": "1230–1715.",
+   "aliases": [
+    "Castile",
+    "Kingdom of Castile"
+   ]
+  },
+  {
+   "name": "Emirate of Granada",
+   "wiki": "Emirate of Granada",
+   "difficulty": 3,
+   "note": "1232–1492, the last Muslim state in Iberia.",
+   "aliases": [
+    "Nasrid Granada"
+   ]
+  },
+  {
+   "name": "Marinid Sultanate",
+   "wiki": "Marinid Sultanate",
+   "difficulty": 3,
+   "note": "1244–1465, in Morocco.",
+   "aliases": [
+    "Marinids"
+   ]
+  },
+  {
+   "name": "Kingdom of Kandy",
+   "wiki": "Kingdom of Kandy",
+   "difficulty": 3,
+   "note": "1469–1815; its lion flag inspired Sri Lanka's.",
+   "aliases": [
+    "Kandy"
+   ]
+  },
+  {
+   "name": "Kingdom of Mysore",
+   "wiki": "Kingdom of Mysore",
+   "difficulty": 3,
+   "note": "1399–1950.",
+   "aliases": [
+    "Mysore"
+   ]
+  },
+  {
+   "name": "Ryukyu Kingdom",
+   "wiki": "Ryukyu Kingdom",
+   "difficulty": 3,
+   "note": "1429–1879.",
+   "aliases": [
+    "Ryukyu"
+   ]
+  },
+  {
+   "name": "Kingdom of Madagascar",
+   "wiki": "Merina Kingdom",
+   "difficulty": 3,
+   "note": "c. 1540–1897.",
+   "aliases": [
+    "Merina Kingdom"
+   ]
+  },
+  {
+   "name": "Sultanate of Zanzibar",
+   "wiki": "Sultanate of Zanzibar",
+   "difficulty": 3,
+   "note": "1856–1964.",
+   "aliases": [
+    "Zanzibar"
+   ]
+  },
+  {
+   "name": "Kingdom of Tahiti",
+   "wiki": "Kingdom of Tahiti",
+   "difficulty": 3,
+   "note": "1788–1880.",
+   "aliases": [
+    "Tahiti"
+   ]
+  },
+  {
+   "name": "Raj of Sarawak",
+   "wiki": "Raj of Sarawak",
+   "difficulty": 3,
+   "note": "Ruled by the 'White Rajahs', 1841–1946.",
+   "aliases": [
+    "Kingdom of Sarawak"
+   ]
+  },
+  {
+   "name": "Kingdom of Afghanistan",
+   "wiki": "Kingdom of Afghanistan",
+   "difficulty": 3,
+   "note": "1926–1973."
+  },
+  {
+   "name": "Kingdom of Egypt",
+   "wiki": "Kingdom of Egypt",
+   "difficulty": 2,
+   "note": "1922–1953."
+  },
+  {
+   "name": "Kingdom of Iraq",
+   "wiki": "Kingdom of Iraq",
+   "difficulty": 3,
+   "note": "1932–1958."
+  },
+  {
+   "name": "Kingdom of Libya",
+   "wiki": "Kingdom of Libya",
+   "difficulty": 2,
+   "note": "1951–1969; readopted by Libya in 2011."
+  },
+  {
+   "name": "Mutawakkilite Kingdom of Yemen",
+   "wiki": "Mutawakkilite Kingdom of Yemen",
+   "difficulty": 3,
+   "note": "1918–1970.",
+   "aliases": [
+    "North Yemen"
+   ]
+  },
+  {
+   "name": "Kingdom of Laos",
+   "wiki": "Kingdom of Laos",
+   "difficulty": 3,
+   "note": "1947–1975, with the three-headed elephant."
+  },
+  {
+   "name": "Imperial State of Iran",
+   "wiki": "Pahlavi Iran",
+   "difficulty": 2,
+   "note": "1925–1979, under the Pahlavi shahs.",
+   "aliases": [
+    "Pahlavi Iran"
+   ]
+  },
+  {
+   "name": "Kingdom of Yugoslavia",
+   "wiki": "Kingdom of Yugoslavia",
+   "difficulty": 2,
+   "note": "1918–1941."
+  },
+  {
+   "name": "Kingdom of Italy",
+   "wiki": "Kingdom of Italy",
+   "difficulty": 2,
+   "note": "1861–1946."
+  },
+  {
+   "name": "Kingdom of Romania",
+   "wiki": "Kingdom of Romania",
+   "difficulty": 3,
+   "note": "1881–1947."
+  },
+  {
+   "name": "Kingdom of Bulgaria",
+   "wiki": "Kingdom of Bulgaria",
+   "difficulty": 3,
+   "note": "1908–1946."
+  },
+  {
+   "name": "Kingdom of Montenegro",
+   "wiki": "Kingdom of Montenegro",
+   "difficulty": 3,
+   "note": "1910–1918."
+  },
+  {
+   "name": "Kingdom of Serbia",
+   "wiki": "Kingdom of Serbia",
+   "difficulty": 3,
+   "note": "1882–1918."
+  },
+  {
+   "name": "Kingdom of Greece",
+   "wiki": "Kingdom of Greece",
+   "difficulty": 3,
+   "note": "1832–1924 and 1935–1973."
+  },
+  {
+   "name": "Kingdom of Hejaz",
+   "wiki": "Kingdom of Hejaz",
+   "difficulty": 3,
+   "note": "1916–1925.",
+   "aliases": [
+    "Hejaz"
+   ]
+  },
+  {
+   "name": "Emirate of Transjordan",
+   "wiki": "Emirate of Transjordan",
+   "difficulty": 3,
+   "note": "1921–1946.",
+   "aliases": [
+    "Transjordan"
+   ]
+  },
+  {
+   "name": "Manchukuo",
+   "wiki": "Manchukuo",
+   "difficulty": 3,
+   "note": "1932–1945, a Japanese puppet state."
+  },
+  {
+   "name": "Beiyang government",
+   "wiki": "Beiyang government",
+   "difficulty": 2,
+   "note": "The Five-Coloured Flag of the Republic of China, 1912–1928.",
+   "aliases": [
+    "Five Races Under One Union"
+   ]
+  },
+  {
+   "name": "Taiping Heavenly Kingdom",
+   "wiki": "Taiping Heavenly Kingdom",
+   "difficulty": 3,
+   "note": "1851–1864.",
+   "aliases": [
+    "Taiping"
+   ]
+  },
+  {
+   "name": "Kingdom of Bavaria",
+   "wiki": "Kingdom of Bavaria",
+   "difficulty": 3,
+   "note": "1806–1918."
+  },
+  {
+   "name": "Kingdom of the Two Sicilies",
+   "wiki": "Kingdom of the Two Sicilies",
+   "difficulty": 3,
+   "note": "1816–1861.",
+   "aliases": [
+    "Two Sicilies"
+   ]
+  },
+  {
+   "name": "Papal States",
+   "wiki": "Papal States",
+   "difficulty": 2,
+   "note": "756–1870.",
+   "aliases": [
+    "States of the Church"
+   ]
+  },
+  {
+   "name": "Grand Duchy of Tuscany",
+   "wiki": "Grand Duchy of Tuscany",
+   "difficulty": 3,
+   "note": "1569–1859.",
+   "aliases": [
+    "Tuscany"
+   ]
+  },
+  {
+   "name": "Republic of Genoa",
+   "wiki": "Republic of Genoa",
+   "difficulty": 3,
+   "note": "1005–1797.",
+   "aliases": [
+    "Genoa"
+   ]
+  },
+  {
+   "name": "State of the Teutonic Order",
+   "wiki": "State of the Teutonic Order",
+   "difficulty": 3,
+   "note": "1226–1561.",
+   "aliases": [
+    "Teutonic Order",
+    "Teutonic Knights"
+   ]
+  },
+  {
+   "name": "Knights Hospitaller",
+   "wiki": "Knights Hospitaller",
+   "difficulty": 3,
+   "note": "The Order of St John, rulers of Rhodes and then Malta.",
+   "aliases": [
+    "Order of St John",
+    "Hospitallers"
+   ]
+  },
+  {
+   "name": "Confederation of the Rhine",
+   "wiki": "Confederation of the Rhine",
+   "difficulty": 3,
+   "note": "1806–1813.",
+   "aliases": [
+    "Rheinbund"
+   ]
+  },
+  {
+   "name": "German Confederation",
+   "wiki": "German Confederation",
+   "difficulty": 3,
+   "note": "1815–1866.",
+   "aliases": [
+    "Deutscher Bund"
+   ]
+  },
+  {
+   "name": "North German Confederation",
+   "wiki": "North German Confederation",
+   "difficulty": 3,
+   "note": "1867–1871."
+  },
+  {
+   "name": "Weimar Republic",
+   "wiki": "Weimar Republic",
+   "difficulty": 2,
+   "note": "1919–1933."
+  },
+  {
+   "name": "Kingdom of Hanover",
+   "wiki": "Kingdom of Hanover",
+   "difficulty": 3,
+   "note": "1814–1866."
+  },
+  {
+   "name": "Kingdom of Saxony",
+   "wiki": "Kingdom of Saxony",
+   "difficulty": 3,
+   "note": "1806–1918."
+  },
+  {
+   "name": "Kingdom of Württemberg",
+   "wiki": "Kingdom of Württemberg",
+   "difficulty": 3,
+   "note": "1806–1918."
+  },
+  {
+   "name": "Grand Duchy of Finland",
+   "wiki": "Grand Duchy of Finland",
+   "difficulty": 3,
+   "note": "1809–1917, under Russia."
+  },
+  {
+   "name": "Duchy of Burgundy",
+   "wiki": "Duchy of Burgundy",
+   "difficulty": 3,
+   "note": "Until 1477."
+  },
+  {
+   "name": "Kingdom of Portugal",
+   "wiki": "Kingdom of Portugal",
+   "difficulty": 3,
+   "note": "1139–1910."
+  },
+  {
+   "name": "United Kingdom of the Netherlands",
+   "wiki": "United Kingdom of the Netherlands",
+   "difficulty": 3,
+   "note": "1815–1839."
+  },
+  {
+   "name": "Dutch Republic",
+   "wiki": "Dutch Republic",
+   "difficulty": 2,
+   "note": "1579–1795. The Prince's Flag in orange, white and blue.",
+   "aliases": [
+    "United Provinces",
+    "Prince's Flag"
+   ]
+  },
+  {
+   "name": "Kalmar Union",
+   "wiki": "Kalmar Union",
+   "difficulty": 3,
+   "note": "1397–1523, uniting Denmark, Norway and Sweden."
+  },
+  {
+   "name": "Denmark–Norway",
+   "wiki": "Denmark–Norway",
+   "difficulty": 3,
+   "note": "1524–1814."
+  },
+  {
+   "name": "Sweden–Norway",
+   "wiki": "Union between Sweden and Norway",
+   "difficulty": 3,
+   "note": "1814–1905."
+  },
+  {
+   "name": "Kingdom of Kush",
+   "wiki": "Kingdom of Kush",
+   "difficulty": 3,
+   "note": "c. 1070 BC – AD 350.",
+   "aliases": [
+    "Kush",
+    "Nubia"
+   ]
+  },
+  {
+   "name": "Mali Empire",
+   "wiki": "Mali Empire",
+   "difficulty": 3,
+   "note": "c. 1235–1670."
+  },
+  {
+   "name": "Songhai Empire",
+   "wiki": "Songhai Empire",
+   "difficulty": 3,
+   "note": "c. 1430–1591."
+  },
+  {
+   "name": "Oyo Empire",
+   "wiki": "Oyo Empire",
+   "difficulty": 3,
+   "note": "c. 1300–1896."
+  },
+  {
+   "name": "Bornu Empire",
+   "wiki": "Bornu Empire",
+   "difficulty": 3,
+   "aliases": [
+    "Kanem-Bornu"
+   ]
+  },
+  {
+   "name": "Kingdom of Dahomey",
+   "wiki": "Kingdom of Dahomey",
+   "difficulty": 3,
+   "note": "c. 1600–1904."
+  },
+  {
+   "name": "Buganda",
+   "wiki": "Buganda",
+   "difficulty": 3,
+   "note": "Still a kingdom within Uganda.",
+   "aliases": [
+    "Kingdom of Buganda"
+   ]
+  },
+  {
+   "name": "Kingdom of Rwanda",
+   "wiki": "Kingdom of Rwanda",
+   "difficulty": 3,
+   "note": "Until 1961."
+  },
+  {
+   "name": "Kingdom of Burundi",
+   "wiki": "Kingdom of Burundi",
+   "difficulty": 3,
+   "note": "1680–1966."
+  },
+  {
+   "name": "Kingdom of Kaffa",
+   "wiki": "Kingdom of Kaffa",
+   "difficulty": 3,
+   "note": "1390–1897."
+  },
+  {
+   "name": "Emirate of Bukhara",
+   "wiki": "Emirate of Bukhara",
+   "difficulty": 3,
+   "note": "1785–1920."
+  },
+  {
+   "name": "Khanate of Khiva",
+   "wiki": "Khanate of Khiva",
+   "difficulty": 3,
+   "note": "1511–1920."
+  },
+  {
+   "name": "Crimean Khanate",
+   "wiki": "Crimean Khanate",
+   "difficulty": 3,
+   "note": "1441–1783."
+  },
+  {
+   "name": "Kingdom of Georgia",
+   "wiki": "Kingdom of Georgia",
+   "difficulty": 3,
+   "note": "1008–1490."
+  },
+  {
+   "name": "Empire of Nicaea",
+   "wiki": "Empire of Nicaea",
+   "difficulty": 3,
+   "note": "1204–1261."
+  },
+  {
+   "name": "Despotate of Epirus",
+   "wiki": "Despotate of Epirus",
+   "difficulty": 3,
+   "note": "1205–1479."
+  },
+  {
+   "name": "Wallachia",
+   "wiki": "Wallachia",
+   "difficulty": 3,
+   "note": "1330–1859.",
+   "aliases": [
+    "Principality of Wallachia"
+   ]
+  },
+  {
+   "name": "Moldavia",
+   "wiki": "Moldavia",
+   "difficulty": 3,
+   "note": "1346–1859.",
+   "aliases": [
+    "Principality of Moldavia"
+   ]
+  },
+  {
+   "name": "Cossack Hetmanate",
+   "wiki": "Cossack Hetmanate",
+   "difficulty": 3,
+   "note": "1649–1764.",
+   "aliases": [
+    "Hetmanate"
+   ]
+  },
+  {
+   "name": "Novgorod Republic",
+   "wiki": "Novgorod Republic",
+   "difficulty": 3,
+   "note": "1136–1478."
+  },
+  {
+   "name": "Kingdom of Hejaz and Nejd",
+   "wiki": "Kingdom of Hejaz and Nejd",
+   "difficulty": 3,
+   "note": "1926–1932."
+  },
+  {
+   "name": "Emirate of Afghanistan",
+   "wiki": "Emirate of Afghanistan",
+   "difficulty": 3,
+   "note": "1823–1926."
+  },
+  {
+   "name": "Kingdom of Nepal",
+   "wiki": "Kingdom of Nepal",
+   "difficulty": 3,
+   "note": "1768–2008."
+  },
+  {
+   "name": "Joseon",
+   "wiki": "Joseon",
+   "difficulty": 3,
+   "note": "1392–1897, Korea's longest dynasty.",
+   "aliases": [
+    "Joseon dynasty"
+   ]
+  },
+  {
+   "name": "Ilkhanate",
+   "wiki": "Ilkhanate",
+   "difficulty": 3,
+   "note": "1256–1335."
+  },
+  {
+   "name": "Chagatai Khanate",
+   "wiki": "Chagatai Khanate",
+   "difficulty": 3,
+   "note": "1225–1680s."
+  },
+  {
+   "name": "Delhi Sultanate",
+   "wiki": "Delhi Sultanate",
+   "difficulty": 3,
+   "note": "1206–1526."
+  },
+  {
+   "name": "Vijayanagara Empire",
+   "wiki": "Vijayanagara Empire",
+   "difficulty": 3,
+   "note": "1336–1646."
+  },
+  {
+   "name": "Ayutthaya Kingdom",
+   "wiki": "Ayutthaya Kingdom",
+   "difficulty": 3,
+   "note": "1351–1767.",
+   "aliases": [
+    "Ayutthaya"
+   ]
+  },
+  {
+   "name": "Dzungar Khanate",
+   "wiki": "Dzungar Khanate",
+   "difficulty": 3,
+   "note": "1634–1758."
+  },
+  {
+   "name": "Bogd Khanate of Mongolia",
+   "wiki": "Bogd Khanate of Mongolia",
+   "difficulty": 3,
+   "note": "1911–1924.",
+   "aliases": [
+    "Bogd Khanate"
+   ]
+  },
+  {
+   "name": "Beylik of Tunis",
+   "wiki": "Beylik of Tunis",
+   "difficulty": 3,
+   "note": "1705–1957."
+  },
+  {
+   "name": "Regency of Algiers",
+   "wiki": "Regency of Algiers",
+   "difficulty": 3,
+   "note": "1516–1830."
+  },
+  {
+   "name": "Muscat and Oman",
+   "wiki": "Sultanate of Muscat and Oman",
+   "difficulty": 3,
+   "note": "Muscat and Oman's plain red flag, until 1970.",
+   "aliases": [
+    "Sultanate of Muscat and Oman"
+   ]
+  },
+  {
+   "name": "Sultanate of Egypt",
+   "wiki": "Sultanate of Egypt",
+   "difficulty": 3,
+   "note": "1914–1922."
+  },
+  {
+   "name": "Khedivate of Egypt",
+   "wiki": "Khedivate of Egypt",
+   "difficulty": 3,
+   "note": "1867–1914."
+  },
+  {
+   "name": "Rattanakosin Kingdom (Siam)",
+   "wiki": "Rattanakosin Kingdom",
+   "difficulty": 3,
+   "note": "Siam's white elephant flag.",
+   "aliases": [
+    "Siam",
+    "Kingdom of Siam"
+   ]
+  }
+ ]
+}

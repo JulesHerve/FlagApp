@@ -1,0 +1,594 @@
+{
+ "id": "peoples",
+ "title": "Flags of Peoples",
+ "subtitle": "Sámi, Amazigh, Aboriginal, Assyrian and more",
+ "category": "peoples",
+ "group": "Peoples",
+ "folder": "Peoples",
+ "flagNote": "Flags of peoples and nations without a state of their own, or spread across several.",
+ "ignoredWords": [
+  "people",
+  "peoples",
+  "the",
+  "flag"
+ ],
+ "items": [
+  {
+   "name": "Sámi",
+   "wiki": "Sámi people",
+   "difficulty": 1,
+   "note": "The Sámi of northern Norway, Sweden, Finland and Russia. Adopted 1986.",
+   "aliases": [
+    "Sami",
+    "Saami",
+    "Lapp"
+   ]
+  },
+  {
+   "name": "Amazigh (Berber)",
+   "wiki": "Berbers",
+   "difficulty": 1,
+   "note": "The Amazigh peoples of North Africa; the red letter is yaz, 'free man'.",
+   "aliases": [
+    "Berber",
+    "Amazigh",
+    "Imazighen"
+   ]
+  },
+  {
+   "name": "Aboriginal Australians",
+   "wiki": "Aboriginal Australians",
+   "difficulty": 1,
+   "note": "Designed by Harold Thomas in 1971; an official flag of Australia since 1995.",
+   "aliases": [
+    "Aboriginal",
+    "Australian Aboriginal",
+    "Aboriginal flag"
+   ],
+   "file": "Australian Aboriginal Flag.svg"
+  },
+  {
+   "name": "Assyrians",
+   "wiki": "Assyrian people",
+   "difficulty": 2,
+   "aliases": [
+    "Assyrian"
+   ]
+  },
+  {
+   "name": "Kurds",
+   "wiki": "Kurds",
+   "difficulty": 1,
+   "note": "Also the flag of the Kurdistan Region of Iraq.",
+   "aliases": [
+    "Kurdish",
+    "Kurdistan"
+   ]
+  },
+  {
+   "name": "Romani",
+   "wiki": "Romani people",
+   "difficulty": 1,
+   "note": "Adopted at the first World Romani Congress in 1971.",
+   "aliases": [
+    "Roma",
+    "Romani people",
+    "Gypsy"
+   ]
+  },
+  {
+   "name": "Māori",
+   "wiki": "Māori people",
+   "difficulty": 2,
+   "note": "The Tino Rangatiratanga flag, recognised by New Zealand in 2009.",
+   "aliases": [
+    "Maori",
+    "Tino Rangatiratanga"
+   ],
+   "file": "Tino Rangatiratanga Maori sovereignty movement flag.svg"
+  },
+  {
+   "name": "Inuit",
+   "wiki": "Inuit",
+   "difficulty": 3,
+   "note": "The flag of the Inuit Circumpolar Council.",
+   "aliases": [
+    "Inuit Circumpolar Council"
+   ]
+  },
+  {
+   "name": "Métis",
+   "wiki": "Métis",
+   "difficulty": 2,
+   "note": "The Métis of Canada; the infinity symbol dates from 1815.",
+   "aliases": [
+    "Metis"
+   ]
+  },
+  {
+   "name": "Acadians",
+   "wiki": "Acadians",
+   "difficulty": 2,
+   "note": "French-speaking people of the Canadian Maritimes, flag since 1884.",
+   "aliases": [
+    "Acadian",
+    "Acadia"
+   ]
+  },
+  {
+   "name": "Bretons",
+   "wiki": "Bretons",
+   "difficulty": 1,
+   "note": "The Gwenn-ha-du, flag of Brittany.",
+   "aliases": [
+    "Breton",
+    "Brittany",
+    "Gwenn ha du"
+   ],
+   "file": "Flag of Brittany (Gwenn ha du).svg"
+  },
+  {
+   "name": "Cornish",
+   "wiki": "Cornish people",
+   "difficulty": 2,
+   "note": "Saint Piran's Flag.",
+   "aliases": [
+    "Cornwall",
+    "St Piran",
+    "Kernow"
+   ],
+   "file": "Flag of Cornwall.svg"
+  },
+  {
+   "name": "Basques",
+   "wiki": "Basques",
+   "difficulty": 1,
+   "note": "The ikurriña, designed in 1894.",
+   "aliases": [
+    "Basque",
+    "Ikurrina",
+    "Euskadi"
+   ],
+   "file": "Flag of the Basque Country.svg"
+  },
+  {
+   "name": "Catalans",
+   "wiki": "Catalans",
+   "difficulty": 1,
+   "note": "The senyera, one of Europe's oldest flags.",
+   "aliases": [
+    "Catalan",
+    "Catalonia",
+    "Senyera"
+   ],
+   "file": "Flag of Catalonia.svg"
+  },
+  {
+   "name": "Occitans",
+   "wiki": "Occitans",
+   "difficulty": 2,
+   "note": "The Occitan cross.",
+   "aliases": [
+    "Occitan",
+    "Occitania"
+   ],
+   "file": "Occitania flag.svg"
+  },
+  {
+   "name": "Galicians",
+   "wiki": "Galicians",
+   "difficulty": 2,
+   "aliases": [
+    "Galician",
+    "Galicia"
+   ],
+   "file": "Flag of Galicia.svg"
+  },
+  {
+   "name": "Frisians",
+   "wiki": "Frisians",
+   "difficulty": 2,
+   "note": "The Interfrisian flag.",
+   "aliases": [
+    "Frisian",
+    "Friesland"
+   ],
+   "file": "Interfrisian flag.svg"
+  },
+  {
+   "name": "Sorbs",
+   "wiki": "Sorbs",
+   "difficulty": 3,
+   "note": "A Slavic people of eastern Germany.",
+   "aliases": [
+    "Sorbian",
+    "Wends"
+   ]
+  },
+  {
+   "name": "Kashubians",
+   "wiki": "Kashubians",
+   "difficulty": 3,
+   "note": "A West Slavic people of northern Poland.",
+   "aliases": [
+    "Kashubian",
+    "Kashubia"
+   ]
+  },
+  {
+   "name": "Silesians",
+   "wiki": "Silesians",
+   "difficulty": 3,
+   "aliases": [
+    "Silesian",
+    "Silesia"
+   ]
+  },
+  {
+   "name": "Rusyns",
+   "wiki": "Rusyns",
+   "difficulty": 3,
+   "aliases": [
+    "Rusyn",
+    "Ruthenians"
+   ]
+  },
+  {
+   "name": "Aromanians",
+   "wiki": "Aromanians",
+   "difficulty": 3,
+   "aliases": [
+    "Aromanian",
+    "Vlachs"
+   ]
+  },
+  {
+   "name": "Székelys",
+   "wiki": "Székelys",
+   "difficulty": 3,
+   "note": "Hungarian-speaking people of Transylvania.",
+   "aliases": [
+    "Szekely",
+    "Székely Land"
+   ]
+  },
+  {
+   "name": "Karelians",
+   "wiki": "Karelians",
+   "difficulty": 3,
+   "aliases": [
+    "Karelian"
+   ]
+  },
+  {
+   "name": "Kvens",
+   "wiki": "Kvens",
+   "difficulty": 3,
+   "note": "A Finnic minority of northern Norway.",
+   "aliases": [
+    "Kven"
+   ]
+  },
+  {
+   "name": "Tornedalians",
+   "wiki": "Tornedalians",
+   "difficulty": 3,
+   "aliases": [
+    "Tornedalian",
+    "Meänmaa"
+   ]
+  },
+  {
+   "name": "Livonians",
+   "wiki": "Livonians",
+   "difficulty": 3,
+   "note": "A Finnic people of Latvia.",
+   "aliases": [
+    "Livonian"
+   ]
+  },
+  {
+   "name": "Crimean Tatars",
+   "wiki": "Crimean Tatars",
+   "difficulty": 2,
+   "aliases": [
+    "Crimean Tatar"
+   ]
+  },
+  {
+   "name": "Circassians",
+   "wiki": "Circassians",
+   "difficulty": 2,
+   "note": "Twelve stars for twelve Circassian tribes.",
+   "aliases": [
+    "Circassian",
+    "Adyghe"
+   ]
+  },
+  {
+   "name": "Chechens",
+   "wiki": "Chechens",
+   "difficulty": 3,
+   "aliases": [
+    "Chechen"
+   ],
+   "pick": "Ichkeria"
+  },
+  {
+   "name": "Ossetians",
+   "wiki": "Ossetians",
+   "difficulty": 3,
+   "aliases": [
+    "Ossetian"
+   ]
+  },
+  {
+   "name": "Tatars",
+   "wiki": "Volga Tatars",
+   "difficulty": 3,
+   "aliases": [
+    "Tatar",
+    "Volga Tatars"
+   ]
+  },
+  {
+   "name": "Bashkirs",
+   "wiki": "Bashkirs",
+   "difficulty": 3,
+   "aliases": [
+    "Bashkir"
+   ]
+  },
+  {
+   "name": "Chuvash",
+   "wiki": "Chuvash people",
+   "difficulty": 3,
+   "aliases": [
+    "Chuvash people"
+   ]
+  },
+  {
+   "name": "Uyghurs",
+   "wiki": "Uyghurs",
+   "difficulty": 2,
+   "note": "The Kök Bayraq, flag of the East Turkestan independence movement.",
+   "aliases": [
+    "Uyghur",
+    "East Turkestan",
+    "Kok Bayraq"
+   ]
+  },
+  {
+   "name": "Tibetans",
+   "wiki": "Tibetan people",
+   "difficulty": 2,
+   "note": "The Snow Lion flag, used by the Tibetan government in exile.",
+   "aliases": [
+    "Tibet",
+    "Tibetan",
+    "Snow Lion flag"
+   ],
+   "file": "Flag of Tibet.svg"
+  },
+  {
+   "name": "Mongols",
+   "wiki": "Mongols",
+   "difficulty": 3,
+   "aliases": [
+    "Mongol"
+   ]
+  },
+  {
+   "name": "Ainu",
+   "wiki": "Ainu people",
+   "difficulty": 3,
+   "note": "The indigenous people of Hokkaido, Japan.",
+   "aliases": [
+    "Ainu people"
+   ]
+  },
+  {
+   "name": "Hmong",
+   "wiki": "Hmong people",
+   "difficulty": 3,
+   "aliases": [
+    "Hmong people"
+   ]
+  },
+  {
+   "name": "Karen",
+   "wiki": "Karen people",
+   "difficulty": 3,
+   "note": "Of Myanmar and Thailand.",
+   "aliases": [
+    "Karen people",
+    "Kayin"
+   ]
+  },
+  {
+   "name": "Druze",
+   "wiki": "Druze",
+   "difficulty": 2,
+   "aliases": [
+    "Druse"
+   ]
+  },
+  {
+   "name": "Yazidis",
+   "wiki": "Yazidis",
+   "difficulty": 3,
+   "aliases": [
+    "Yazidi",
+    "Ezidi"
+   ]
+  },
+  {
+   "name": "Baloch",
+   "wiki": "Baloch people",
+   "difficulty": 3,
+   "aliases": [
+    "Baloch",
+    "Balochi",
+    "Baluch"
+   ]
+  },
+  {
+   "name": "Pashtuns",
+   "wiki": "Pashtuns",
+   "difficulty": 3,
+   "aliases": [
+    "Pashtun",
+    "Pathan"
+   ]
+  },
+  {
+   "name": "Tamils",
+   "wiki": "Tamils",
+   "difficulty": 3,
+   "aliases": [
+    "Tamil"
+   ]
+  },
+  {
+   "name": "Mapuche",
+   "wiki": "Mapuche",
+   "difficulty": 2,
+   "note": "The Wenufoye, adopted in 1992.",
+   "aliases": [
+    "Wenufoye"
+   ]
+  },
+  {
+   "name": "Andean peoples (Wiphala)",
+   "wiki": "Wiphala",
+   "difficulty": 2,
+   "note": "The Wiphala, an emblem of Andean peoples; a national symbol of Bolivia.",
+   "aliases": [
+    "Wiphala",
+    "Aymara",
+    "Quechua"
+   ]
+  },
+  {
+   "name": "Haudenosaunee (Iroquois)",
+   "wiki": "Iroquois",
+   "difficulty": 2,
+   "note": "The Hiawatha belt flag.",
+   "aliases": [
+    "Iroquois",
+    "Haudenosaunee",
+    "Six Nations"
+   ]
+  },
+  {
+   "name": "Navajo Nation",
+   "wiki": "Navajo Nation",
+   "difficulty": 3,
+   "aliases": [
+    "Navajo",
+    "Diné"
+   ]
+  },
+  {
+   "name": "Cherokee Nation",
+   "wiki": "Cherokee Nation",
+   "difficulty": 3,
+   "aliases": [
+    "Cherokee"
+   ]
+  },
+  {
+   "name": "Kanaka Maoli (Native Hawaiians)",
+   "wiki": "Native Hawaiians",
+   "difficulty": 3,
+   "aliases": [
+    "Native Hawaiians",
+    "Kanaka Maoli",
+    "Hawaiian"
+   ],
+   "pick": "Kanaka"
+  },
+  {
+   "name": "Igbo",
+   "wiki": "Igbo people",
+   "difficulty": 3,
+   "aliases": [
+    "Igbo people",
+    "Ibo"
+   ]
+  },
+  {
+   "name": "Yoruba",
+   "wiki": "Yoruba people",
+   "difficulty": 3,
+   "aliases": [
+    "Yoruba people"
+   ]
+  },
+  {
+   "name": "Ashanti",
+   "wiki": "Ashanti people",
+   "difficulty": 3,
+   "note": "Also the flag of the Asante kingdom in Ghana.",
+   "aliases": [
+    "Asante",
+    "Ashanti people"
+   ]
+  },
+  {
+   "name": "Zulu",
+   "wiki": "Zulu people",
+   "difficulty": 3,
+   "aliases": [
+    "Zulu people"
+   ]
+  },
+  {
+   "name": "Tuareg",
+   "wiki": "Tuareg people",
+   "difficulty": 3,
+   "aliases": [
+    "Tuareg people"
+   ]
+  },
+  {
+   "name": "Copts",
+   "wiki": "Copts",
+   "difficulty": 3,
+   "aliases": [
+    "Coptic"
+   ]
+  },
+  {
+   "name": "Pan-African",
+   "wiki": "Pan-African flag",
+   "difficulty": 1,
+   "note": "Red, black and green, adopted by the UNIA in 1920.",
+   "aliases": [
+    "UNIA",
+    "Pan-African flag",
+    "Black liberation flag"
+   ]
+  },
+  {
+   "name": "Pan-Slavic",
+   "wiki": "Pan-Slavic colors",
+   "difficulty": 3,
+   "note": "Blue, white and red, adopted at the 1848 Prague Slavic Congress.",
+   "aliases": [
+    "Pan-Slavic colors",
+    "Slavic"
+   ]
+  },
+  {
+   "name": "Arab Revolt",
+   "wiki": "Flag of the Arab Revolt",
+   "difficulty": 2,
+   "note": "The 1916 flag behind most pan-Arab flags.",
+   "aliases": [
+    "Pan-Arab",
+    "Arab Revolt flag"
+   ]
+  }
+ ]
+}

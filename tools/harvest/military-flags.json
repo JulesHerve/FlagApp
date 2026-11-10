@@ -1,0 +1,620 @@
+{
+ "id": "military-flags",
+ "title": "Military Flags",
+ "subtitle": "Armies, air forces, marines and war flags",
+ "category": "organisations",
+ "group": "Military flags",
+ "folder": "Military",
+ "flagNote": "Flags of armed forces past and present. Flags of regimes built on hatred, such as Nazi Germany's, aren't included.",
+ "ignoredWords": [
+  "flag",
+  "of",
+  "the",
+  "ensign",
+  "royal"
+ ],
+ "items": [
+  {
+   "name": "Rising Sun Flag",
+   "difficulty": 1,
+   "aliases": [
+    "Rising Sun",
+    "Imperial Japanese Army",
+    "Kyokujitsu-ki"
+   ],
+   "files": [
+    "War flag of the Imperial Japanese Army (1868-1945).svg"
+   ],
+   "note": "The war flag of the Imperial Japanese Army; a 16-ray version is still the JMSDF ensign."
+  },
+  {
+   "name": "Naval Ensign of the Empire of Japan",
+   "difficulty": 3,
+   "aliases": [
+    "Imperial Japanese Navy"
+   ],
+   "files": [
+    "Naval ensign of the Empire of Japan.svg"
+   ],
+   "note": "The Imperial Japanese Navy's ensign."
+  },
+  {
+   "name": "US Army",
+   "difficulty": 1,
+   "aliases": [
+    "United States Army",
+    "Army"
+   ],
+   "files": [
+    "Flag of the United States Army (official proportions).svg",
+    "Flag of the United States Army.svg"
+   ],
+   "note": "The flag of the United States Army."
+  },
+  {
+   "name": "US Navy",
+   "difficulty": 2,
+   "aliases": [
+    "United States Navy"
+   ],
+   "files": [
+    "Flag of the United States Navy.svg"
+   ],
+   "note": "The flag of the United States Navy."
+  },
+  {
+   "name": "US Marine Corps",
+   "difficulty": 1,
+   "aliases": [
+    "USMC",
+    "Marines",
+    "United States Marine Corps"
+   ],
+   "files": [
+    "Flag of the United States Marine Corps.svg"
+   ],
+   "note": "Semper fidelis."
+  },
+  {
+   "name": "US Air Force",
+   "difficulty": 2,
+   "aliases": [
+    "USAF",
+    "United States Air Force"
+   ],
+   "files": [
+    "Flag of the United States Air Force.svg"
+   ]
+  },
+  {
+   "name": "US Space Force",
+   "difficulty": 2,
+   "aliases": [
+    "USSF",
+    "United States Space Force",
+    "Space Force"
+   ],
+   "files": [
+    "Flag of the United States Space Force.svg"
+   ],
+   "note": "Founded in 2019."
+  },
+  {
+   "name": "US Coast Guard",
+   "difficulty": 2,
+   "aliases": [
+    "USCG",
+    "United States Coast Guard",
+    "Coast Guard"
+   ],
+   "files": [
+    "Ensign of the United States Coast Guard.svg",
+    "Flag of the United States Coast Guard.svg"
+   ]
+  },
+  {
+   "name": "Royal Air Force",
+   "difficulty": 1,
+   "aliases": [
+    "RAF"
+   ],
+   "files": [
+    "Ensign of the Royal Air Force.svg"
+   ],
+   "note": "The RAF ensign, with the roundel."
+  },
+  {
+   "name": "British Army",
+   "difficulty": 2,
+   "aliases": [
+    "Army (UK)"
+   ],
+   "files": [
+    "Flag of the British Army.svg"
+   ],
+   "note": "The British Army's non-ceremonial flag."
+  },
+  {
+   "name": "Royal Marines",
+   "difficulty": 2,
+   "aliases": [
+    "RM"
+   ],
+   "files": [
+    "Flag of the Royal Marines.svg"
+   ]
+  },
+  {
+   "name": "Royal Canadian Air Force",
+   "difficulty": 2,
+   "aliases": [
+    "RCAF"
+   ],
+   "files": [
+    "Royal Canadian Air Force ensign.svg"
+   ]
+  },
+  {
+   "name": "Royal Australian Air Force",
+   "difficulty": 2,
+   "aliases": [
+    "RAAF"
+   ],
+   "files": [
+    "Ensign of the Royal Australian Air Force.svg"
+   ]
+  },
+  {
+   "name": "Indian Armed Forces",
+   "difficulty": 2,
+   "aliases": [
+    "India"
+   ],
+   "files": [
+    "Flag of the Indian Armed Forces.svg"
+   ]
+  },
+  {
+   "name": "Indian Air Force",
+   "difficulty": 2,
+   "aliases": [
+    "IAF"
+   ],
+   "files": [
+    "Air Force Ensign of India (2023).svg"
+   ]
+  },
+  {
+   "name": "People's Liberation Army",
+   "difficulty": 1,
+   "aliases": [
+    "PLA",
+    "China"
+   ],
+   "files": [
+    "People's Liberation Army Flag of the People's Republic of China.svg"
+   ],
+   "note": "The flag of China's armed forces."
+  },
+  {
+   "name": "Republic of China Army",
+   "difficulty": 3,
+   "aliases": [
+    "ROC Army",
+    "Taiwan Army"
+   ],
+   "files": [
+    "Republic of China Army Flag.svg"
+   ],
+   "note": "Taiwan's army."
+  },
+  {
+   "name": "Russian Air Force",
+   "difficulty": 3,
+   "aliases": [
+    "VKS"
+   ],
+   "files": [
+    "Flag of the Air Force of the Russian Federation.svg"
+   ]
+  },
+  {
+   "name": "Soviet Navy",
+   "difficulty": 2,
+   "aliases": [
+    "USSR Navy"
+   ],
+   "files": [
+    "Naval Ensign of the Soviet Union (1950-1991).svg"
+   ],
+   "note": "The Soviet naval ensign, 1950–1991."
+  },
+  {
+   "name": "Imperial German Navy",
+   "difficulty": 2,
+   "aliases": [
+    "Kaiserliche Marine",
+    "German Empire"
+   ],
+   "files": [
+    "War Ensign of Germany 1903-1918.svg"
+   ],
+   "note": "The Kaiserliche Marine's war ensign, 1903–1918."
+  },
+  {
+   "name": "Prussian War Ensign",
+   "difficulty": 3,
+   "aliases": [
+    "Prussia"
+   ],
+   "files": [
+    "War Ensign of Prussia (1816).svg"
+   ],
+   "note": "1816."
+  },
+  {
+   "name": "Ukrainian Armed Forces",
+   "difficulty": 2,
+   "aliases": [
+    "Ukraine"
+   ],
+   "files": [
+    "Ensign of the Ukrainian Armed Forces.svg"
+   ]
+  },
+  {
+   "name": "Ukrainian Air Force",
+   "difficulty": 3,
+   "aliases": [],
+   "files": [
+    "Ensign of the Ukrainian Air Force.svg"
+   ]
+  },
+  {
+   "name": "Polish Air Force",
+   "difficulty": 3,
+   "aliases": [],
+   "files": [
+    "Flag of the Polish Air Force.svg"
+   ]
+  },
+  {
+   "name": "Israel Defense Forces (Army)",
+   "difficulty": 2,
+   "aliases": [
+    "IDF",
+    "Israeli Army"
+   ],
+   "files": [
+    "Flag of the Israeli Army (Land Arm).svg"
+   ]
+  },
+  {
+   "name": "Republic of Korea Army",
+   "difficulty": 3,
+   "aliases": [
+    "ROK Army",
+    "South Korean Army"
+   ],
+   "files": [
+    "Flag of the Army of the Republic of Korea.svg"
+   ]
+  },
+  {
+   "name": "Republic of Korea Navy",
+   "difficulty": 3,
+   "aliases": [
+    "ROK Navy"
+   ],
+   "files": [
+    "Flag of the Republic of Korea Navy.svg"
+   ]
+  },
+  {
+   "name": "Republic of Korea Air Force",
+   "difficulty": 3,
+   "aliases": [
+    "ROKAF"
+   ],
+   "files": [
+    "Flag of the Republic of Korea Air Force.svg"
+   ]
+  },
+  {
+   "name": "Brazilian Army",
+   "difficulty": 3,
+   "aliases": [],
+   "files": [
+    "Flag of the Brazilian Army.svg"
+   ]
+  },
+  {
+   "name": "Brazilian Navy",
+   "difficulty": 3,
+   "aliases": [],
+   "files": [
+    "Flag of the Brazilian Navy.svg"
+   ]
+  },
+  {
+   "name": "Royal Thai Army",
+   "difficulty": 3,
+   "aliases": [],
+   "files": [
+    "Royal Thai Army Flag.svg"
+   ]
+  },
+  {
+   "name": "Royal Thai Navy",
+   "difficulty": 3,
+   "aliases": [],
+   "files": [
+    "Royal Thai Navy Flag.svg"
+   ]
+  },
+  {
+   "name": "Royal Netherlands Army",
+   "difficulty": 3,
+   "aliases": [],
+   "files": [
+    "Flag of the Royal Netherlands Army.svg"
+   ]
+  },
+  {
+   "name": "Royal Norwegian Air Force",
+   "difficulty": 3,
+   "aliases": [],
+   "files": [
+    "Royal Norwegian Air Force Flag.svg"
+   ]
+  },
+  {
+   "name": "Royal Moroccan Navy",
+   "difficulty": 3,
+   "aliases": [],
+   "files": [
+    "Flag of the Royal Moroccan Navy.svg"
+   ]
+  },
+  {
+   "name": "Royal Malaysian Air Force",
+   "difficulty": 3,
+   "aliases": [
+    "RMAF"
+   ],
+   "files": [
+    "Ensign of the Royal Malaysian Air Force.svg"
+   ]
+  },
+  {
+   "name": "Royal Cambodian Armed Forces",
+   "difficulty": 3,
+   "aliases": [],
+   "files": [
+    "Flag of the Royal Cambodian Armed Forces.svg"
+   ]
+  },
+  {
+   "name": "Royal Bhutan Army",
+   "difficulty": 3,
+   "aliases": [],
+   "files": [
+    "Flag of the Royal Bhutan Army.svg"
+   ]
+  },
+  {
+   "name": "Royal Saudi Land Forces",
+   "difficulty": 3,
+   "aliases": [],
+   "files": [
+    "Flag of the Royal Saudi Land Forces.svg"
+   ]
+  },
+  {
+   "name": "Royal Italian Army",
+   "difficulty": 3,
+   "aliases": [
+    "Regio Esercito"
+   ],
+   "files": [
+    "Flag of the Royal Italian Army.svg"
+   ],
+   "note": "The Regio Esercito's flag."
+  },
+  {
+   "name": "Free France",
+   "difficulty": 2,
+   "aliases": [
+    "Free French",
+    "Cross of Lorraine"
+   ],
+   "files": [
+    "Naval Jack of Free France.svg"
+   ],
+   "note": "The Cross of Lorraine of de Gaulle's Free French Naval Forces."
+  },
+  {
+   "name": "Chinese Red Army (1931)",
+   "difficulty": 3,
+   "aliases": [
+    "Red Army"
+   ],
+   "files": [
+    "Chinese Red Army Flag 1931.svg"
+   ]
+  },
+  {
+   "name": "Eighth Route Army",
+   "difficulty": 3,
+   "aliases": [],
+   "files": [
+    "Flag of the 8th route army.svg"
+   ]
+  },
+  {
+   "name": "Ukrainian Insurgent Army",
+   "difficulty": 3,
+   "aliases": [
+    "UPA"
+   ],
+   "files": [
+    "Flag of the Ukrainian Insurgent Army.svg"
+   ],
+   "note": "The red-and-black flag of the UPA."
+  },
+  {
+   "name": "Army of the Andes",
+   "difficulty": 3,
+   "aliases": [
+    "Ejército de los Andes"
+   ],
+   "files": [
+    "Flag of the Army of the Andes.svg"
+   ],
+   "note": "San Martín's army that freed Chile and Peru."
+  },
+  {
+   "name": "Green Ensign (Ireland)",
+   "difficulty": 3,
+   "aliases": [
+    "Green Ensign"
+   ],
+   "files": [
+    "Green Ensign.svg"
+   ],
+   "note": "An old Irish merchant ensign."
+  },
+  {
+   "name": "Blue Ensign",
+   "difficulty": 2,
+   "aliases": [
+    "Government Ensign"
+   ],
+   "files": [
+    "Government Ensign of the United Kingdom.svg"
+   ],
+   "note": "Flown by British government ships and some yacht clubs."
+  },
+  {
+   "name": "Red Ensign",
+   "difficulty": 1,
+   "aliases": [
+    "Red Duster",
+    "Civil Ensign"
+   ],
+   "files": [
+    "Civil Ensign of the United Kingdom.svg"
+   ],
+   "note": "The British merchant ensign, the 'Red Duster'."
+  },
+  {
+   "name": "RNLI",
+   "difficulty": 3,
+   "aliases": [
+    "Royal National Lifeboat Institution",
+    "Lifeboat"
+   ],
+   "files": [
+    "Ensign of the Royal National Lifeboat Institution.svg"
+   ],
+   "note": "The ensign of the Royal National Lifeboat Institution."
+  },
+  {
+   "name": "Lord High Admiral",
+   "difficulty": 3,
+   "aliases": [],
+   "files": [
+    "Flag of the Lord High Admiral of the United Kingdom.svg"
+   ],
+   "note": "The flag of the Lord High Admiral of the United Kingdom."
+  },
+  {
+   "name": "Great Britain Naval Ensign (1707–1800)",
+   "difficulty": 3,
+   "aliases": [],
+   "files": [
+    "Naval Ensign of Great Britain (1707–1800).svg"
+   ]
+  },
+  {
+   "name": "Kingdom of Yugoslavia Navy",
+   "difficulty": 3,
+   "aliases": [],
+   "files": [
+    "Naval Ensign of the Kingdom of Yugoslavia.svg"
+   ]
+  },
+  {
+   "name": "Yugoslav Navy (1949–1993)",
+   "difficulty": 3,
+   "aliases": [
+    "Yugoslav Navy"
+   ],
+   "files": [
+    "Naval Ensign of Yugoslavia (1949–1993).svg"
+   ]
+  },
+  {
+   "name": "Iranian Navy (1964–1979)",
+   "difficulty": 3,
+   "aliases": [
+    "Imperial Iranian Navy"
+   ],
+   "files": [
+    "Naval ensign of Iran (1964–1979).svg"
+   ],
+   "note": "With the Lion and Sun."
+  },
+  {
+   "name": "Hawaiian Kingdom Navy",
+   "difficulty": 3,
+   "aliases": [],
+   "files": [
+    "Naval ensign of the Kingdom of Hawaii.svg"
+   ]
+  },
+  {
+   "name": "Texas Navy",
+   "difficulty": 3,
+   "aliases": [
+    "Texas"
+   ],
+   "files": [
+    "Naval ensign of Texas.svg"
+   ],
+   "note": "The Republic of Texas navy, 1836–1845."
+  },
+  {
+   "name": "Massachusetts Navy",
+   "difficulty": 3,
+   "aliases": [
+    "Pine Tree Flag",
+    "Appeal to Heaven"
+   ],
+   "files": [
+    "Naval Ensign of Massachusetts.svg"
+   ],
+   "note": "The Pine Tree flag of the Massachusetts State Navy, 1776."
+  },
+  {
+   "name": "Royal Ceylon Navy",
+   "difficulty": 3,
+   "aliases": [
+    "Ceylon"
+   ],
+   "files": [
+    "Naval Ensign of the Royal Ceylon Navy.svg"
+   ]
+  },
+  {
+   "name": "South Vietnamese Navy",
+   "difficulty": 3,
+   "aliases": [
+    "South Vietnam"
+   ],
+   "files": [
+    "Naval ensign of South Vietnam.svg"
+   ]
+  }
+ ]
+}

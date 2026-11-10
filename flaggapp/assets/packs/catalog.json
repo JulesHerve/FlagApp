@@ -54,8 +54,6 @@
     },
     {
      "id": "antarctic",
-     "title": "Antarctic Flags",
-     "subtitle": "Proposed and territorial flags of Antarctica",
      "niche": 62,
      "level": 4,
      "available": false
@@ -541,6 +539,13 @@
      "level": 3,
      "available": false,
      "countryFlag": "Countries/UnitedKingdom"
+    },
+    {
+     "id": "channel-islands",
+     "niche": 72,
+     "level": 4,
+     "available": false,
+     "countryFlag": "Territories/Jersey"
     }
    ]
   },
@@ -1290,6 +1295,25 @@
      "countryFlag": "FormerCountries/SovietUnion"
     },
     {
+     "id": "empires",
+     "niche": 48,
+     "level": 3,
+     "available": false
+    },
+    {
+     "id": "historical-flags",
+     "niche": 46,
+     "level": 3,
+     "available": false
+    },
+    {
+     "id": "extinct-states",
+     "niche": 70,
+     "level": 4,
+     "available": false,
+     "countryFlag": "FormerCountries/SovietUnion"
+    },
+    {
      "id": "soviet-republics",
      "title": "Soviet & Yugoslav Republics",
      "subtitle": "Defunct subdivisions",
@@ -1335,33 +1359,78 @@
    ]
   },
   {
+   "id": "peoples-disputed",
+   "title": "Peoples & Disputed Lands",
+   "symbol": "person.3.fill",
+   "packs": [
+    {
+     "id": "peoples",
+     "niche": 50,
+     "level": 3,
+     "available": false
+    },
+    {
+     "id": "disputed-territories",
+     "niche": 38,
+     "level": 2,
+     "available": false
+    },
+    {
+     "id": "breakaway-regions",
+     "niche": 62,
+     "level": 4,
+     "available": false
+    }
+   ]
+  },
+  {
    "id": "organisations",
    "title": "Organisations & International",
    "symbol": "flag.2.crossed.fill",
    "packs": [
     {
      "id": "international-bodies",
-     "title": "International Bodies",
-     "subtitle": "UN, EU, AU, ASEAN and more",
      "niche": 24,
      "level": 2,
-     "available": false
+     "title": "International Bodies",
+     "subtitle": "UN, EU, NATO, African Union and more",
+     "regionCount": 38,
+     "available": true,
+     "hasMap": false,
+     "countryFlag": "International/UnitedNations"
     },
     {
      "id": "maritime",
-     "title": "Maritime Signal Flags",
-     "subtitle": "The international code of signals",
      "niche": 40,
      "level": 3,
-     "available": false
+     "title": "Maritime Signal Flags",
+     "subtitle": "The International Code of Signals",
+     "regionCount": 36,
+     "available": true,
+     "hasMap": false,
+     "countryFlag": "SignalFlags/AAlfa"
     },
     {
      "id": "naval-ensigns",
-     "title": "Naval Ensigns",
-     "subtitle": "Military and civil ensigns",
      "niche": 56,
      "level": 3,
-     "available": false
+     "title": "Naval Ensigns",
+     "subtitle": "The flags navies fly at sea",
+     "regionCount": 67,
+     "available": true,
+     "hasMap": false,
+     "countryFlag": "NavalEnsigns/UnitedKingdom"
+    },
+    {
+     "id": "military-flags",
+     "niche": 52,
+     "level": 3,
+     "title": "Military Flags",
+     "subtitle": "Armies, air forces, marines and war flags",
+     "regionCount": 59,
+     "available": true,
+     "hasMap": false,
+     "countryFlag": "Military/RisingSunFlag"
     }
    ]
   },
@@ -1372,17 +1441,19 @@
    "packs": [
     {
      "id": "royal-standards",
-     "title": "Royal Standards",
-     "subtitle": "Monarchs' personal flags",
      "niche": 64,
      "level": 4,
      "available": false
     },
     {
      "id": "presidential-standards",
-     "title": "Presidential Standards",
-     "subtitle": "Flags of presidents and governors-general",
      "niche": 70,
+     "level": 4,
+     "available": false
+    },
+    {
+     "id": "former-presidential-standards",
+     "niche": 78,
      "level": 4,
      "available": false
     }
@@ -1395,22 +1466,85 @@
    "packs": [
     {
      "id": "micronations",
-     "title": "Micronations",
-     "subtitle": "Sealand, Seborga and friends",
      "niche": 90,
      "level": 5,
      "available": false
     },
     {
-     "id": "fictional",
-     "title": "Fictional Flags",
-     "subtitle": "Flags from books, films and games",
-     "niche": 50,
+     "id": "pirate-flags",
+     "niche": 44,
+     "level": 3,
+     "available": false
+    }
+   ]
+  },
+  {
+   "id": "design",
+   "title": "Flags by Design",
+   "symbol": "square.grid.3x3.fill",
+   "packs": [
+    {
+     "id": "design-tricolours",
+     "niche": 40,
+     "level": 3,
+     "available": false
+    },
+    {
+     "id": "design-crosses",
+     "niche": 40,
+     "level": 3,
+     "available": false
+    },
+    {
+     "id": "design-stars-suns-moons",
+     "niche": 40,
+     "level": 3,
+     "available": false
+    },
+    {
+     "id": "design-solid-bicolour",
+     "niche": 40,
+     "level": 3,
+     "available": false
+    },
+    {
+     "id": "design-stripes",
+     "niche": 40,
+     "level": 3,
+     "available": false
+    },
+    {
+     "id": "design-cantons-borders",
+     "niche": 40,
+     "level": 3,
+     "available": false
+    },
+    {
+     "id": "design-shapes",
+     "niche": 40,
+     "level": 3,
+     "available": false
+    },
+    {
+     "id": "design-living-things",
+     "niche": 40,
+     "level": 3,
+     "available": false
+    },
+    {
+     "id": "design-objects",
+     "niche": 40,
+     "level": 3,
+     "available": false
+    },
+    {
+     "id": "design-inscriptions",
+     "niche": 40,
      "level": 3,
      "available": false
     }
    ]
   }
  ],
- "rankedFlags": 2202
+ "rankedFlags": 2402
 }

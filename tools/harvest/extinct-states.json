@@ -1,0 +1,1458 @@
+{
+ "id": "extinct-states",
+ "title": "Extinct States",
+ "subtitle": "Flags of countries that no longer exist",
+ "category": "historical",
+ "group": "Extinct states",
+ "folder": "ExtinctStates",
+ "flagNote": "From Wikimedia Commons' gallery of flags of extinct states. Flags of regimes built on hatred aren't included.",
+ "ignoredWords": [
+  "republic",
+  "kingdom",
+  "state",
+  "of",
+  "the",
+  "people's"
+ ],
+ "items": [
+  {
+   "name": "State of Anjouan",
+   "difficulty": 3,
+   "note": "De facto independent 1997–2012.",
+   "files": [
+    "Flag of Anjouan (1997-2012).svg"
+   ]
+  },
+  {
+   "name": "Ashanti Empire",
+   "difficulty": 3,
+   "note": "Independent until 1957.",
+   "files": [
+    "Flag of Ashanti.svg"
+   ]
+  },
+  {
+   "name": "Biafra",
+   "difficulty": 3,
+   "note": "De facto independent 1967–1970.",
+   "files": [
+    "Flag of Biafra.svg"
+   ]
+  },
+  {
+   "name": "Bophuthatswana",
+   "difficulty": 3,
+   "note": "Independent 1977–1994; recognized by South Africa.",
+   "files": [
+    "Flag of Bophuthatswana.svg"
+   ]
+  },
+  {
+   "name": "Cabinda",
+   "difficulty": 3,
+   "note": "De facto independent 1975–1976; current flags of independence movement FLEC are different.",
+   "files": [
+    "Flag of Cabinda.svg"
+   ]
+  },
+  {
+   "name": "Ciskei",
+   "difficulty": 3,
+   "note": "Independent 1981–1994; recognized by South Africa.",
+   "files": [
+    "Flag of Ciskei.svg"
+   ]
+  },
+  {
+   "name": "Emirate of Cyrenaica",
+   "difficulty": 3,
+   "note": "Independent 1949-1951.",
+   "files": [
+    "Flag of Cyrenaica.svg"
+   ]
+  },
+  {
+   "name": "State of Katanga",
+   "difficulty": 3,
+   "note": "De facto independent 1960–1963.",
+   "files": [
+    "Flag of Katanga.svg"
+   ]
+  },
+  {
+   "name": "Kingdom of Kongo",
+   "difficulty": 3,
+   "note": "12th century-1857; de jure until 1914.",
+   "files": [
+    "Flag of the Kingdom of Kongo.svg"
+   ]
+  },
+  {
+   "name": "Mali Empire",
+   "difficulty": 3,
+   "note": "13th century-1670.",
+   "files": [
+    "Flag of the Mali Empire.svg"
+   ]
+  },
+  {
+   "name": "Republic of Maryland",
+   "difficulty": 3,
+   "note": "Independent 1854-1857.",
+   "files": [
+    "Flag of the Republic of Maryland.svg"
+   ]
+  },
+  {
+   "name": "Kingdom of Merina",
+   "difficulty": 3,
+   "note": "Independent until 1896.",
+   "files": [
+    "Merina Kingdom flag.svg"
+   ]
+  },
+  {
+   "name": "Mohéli",
+   "difficulty": 3,
+   "note": "De facto independent 1997; current local flag is different.",
+   "files": [
+    "Flag of Mohéli.svg"
+   ]
+  },
+  {
+   "name": "Natalia Republic",
+   "difficulty": 3,
+   "note": "Independent 1839–1843.",
+   "files": [
+    "Flag of Natalia Republic.svg"
+   ]
+  },
+  {
+   "name": "Orange Free State",
+   "difficulty": 3,
+   "note": "Independent 1854–1902.",
+   "files": [
+    "Flag of the Orange Free State.svg"
+   ]
+  },
+  {
+   "name": "Islands of Refreshment",
+   "difficulty": 3,
+   "note": "De facto independent 1811–1816.",
+   "files": [
+    "Flag of the Islands of Refreshment.svg"
+   ]
+  },
+  {
+   "name": "Rhodesia (1964–1968)",
+   "difficulty": 3,
+   "note": "De facto independent 1965–1968.",
+   "files": [
+    "Flag of Rhodesia (1964–1968).svg"
+   ]
+  },
+  {
+   "name": "Rhodesia (1968–1979)",
+   "difficulty": 2,
+   "note": "De facto independent 1968–1979.",
+   "files": [
+    "Flag of Rhodesia (1968–1979).svg"
+   ]
+  },
+  {
+   "name": "Republic of the Rif",
+   "difficulty": 3,
+   "note": "De facto independent 1921–1926.",
+   "files": [
+    "Flag of the Republic of the Rif.svg"
+   ]
+  },
+  {
+   "name": "Union of South Africa",
+   "difficulty": 3,
+   "note": "Existed 1910–1961, flag shown used 1928–1961.",
+   "files": [
+    "Flag of South Africa (1928-1994).svg"
+   ]
+  },
+  {
+   "name": "South African Republic",
+   "difficulty": 3,
+   "note": "Independent 1856–1877, 1881–1902.",
+   "files": [
+    "Flag of Transvaal.svg"
+   ]
+  },
+  {
+   "name": "South Kasai",
+   "difficulty": 3,
+   "note": "De facto independent 1960–1962.",
+   "files": [
+    "Flag of South Kasai.svg"
+   ]
+  },
+  {
+   "name": "Tanganyika",
+   "difficulty": 3,
+   "note": "Independent 1961-1964.",
+   "files": [
+    "Flag of Tanganyika.svg"
+   ]
+  },
+  {
+   "name": "Transkei",
+   "difficulty": 3,
+   "note": "Independent 1976–1994; recognized by South Africa.",
+   "files": [
+    "Flag of Transkei.svg"
+   ]
+  },
+  {
+   "name": "Venda",
+   "difficulty": 3,
+   "note": "Independent 1979–1994; recognized by South Africa.",
+   "files": [
+    "Flag of Venda.svg"
+   ]
+  },
+  {
+   "name": "People's Republic of Zanzibar",
+   "difficulty": 3,
+   "note": "Independent 1964.",
+   "files": [
+    "Flag of Zanzibar (January-April 1964).svg"
+   ]
+  },
+  {
+   "name": "Sultanate of Zanzibar",
+   "difficulty": 3,
+   "note": "Independent 1856-1885 and 1963-1964.",
+   "files": [
+    "Flag of the Sultanate of Zanzibar (1963).svg"
+   ]
+  },
+  {
+   "name": "Zimbabwe Rhodesia",
+   "difficulty": 3,
+   "note": "De facto independent 1979.",
+   "files": [
+    "Flag of Zimbabwe Rhodesia (1979).svg"
+   ]
+  },
+  {
+   "name": "First Republic of Acre",
+   "difficulty": 3,
+   "note": "Independent 1899–1900.",
+   "files": [
+    "Bandeira do Estado Independente do Acre.svg"
+   ]
+  },
+  {
+   "name": "Third Republic of Acre",
+   "difficulty": 3,
+   "note": "Independent January–November, 1903.",
+   "files": [
+    "Bandeira da Terceira República do Acre.svg"
+   ]
+  },
+  {
+   "name": "Republic of Anguilla",
+   "difficulty": 3,
+   "note": "De facto independent 1967–1969.",
+   "files": [
+    "Flag of Anguilla (1967-1969).svg"
+   ]
+  },
+  {
+   "name": "Kingdom of Araucanía and Patagonia",
+   "difficulty": 3,
+   "note": "De facto independent 1862–1865.",
+   "files": [
+    "Flag of the Kingdom of Araucanía and Patagonia.svg"
+   ]
+  },
+  {
+   "name": "California Republic",
+   "difficulty": 3,
+   "note": "Independent 1846.",
+   "files": [
+    "First Bear Flag of California (1846).svg"
+   ]
+  },
+  {
+   "name": "Federal Republic of Central America",
+   "difficulty": 3,
+   "note": "Independent 1823-1838.",
+   "files": [
+    "Flag of the Federal Republic of Central America.svg"
+   ]
+  },
+  {
+   "name": "State of Deseret",
+   "difficulty": 3,
+   "note": "Self-proclaimed US state 1849–1850.",
+   "files": [
+    "Alleged Mormon flag 1877.svg"
+   ]
+  },
+  {
+   "name": "Republic of East Florida",
+   "difficulty": 3,
+   "note": "Independent 1812.",
+   "files": [
+    "East Florida Patriot Flag.svg"
+   ]
+  },
+  {
+   "name": "Juliana Republic",
+   "difficulty": 3,
+   "note": "Independent July–November, 1839.",
+   "files": [
+    "Flag of República Juliana (1839).svg"
+   ]
+  },
+  {
+   "name": "Republic of Los Altos",
+   "difficulty": 3,
+   "note": "Independent 1844, 1848, 1849.",
+   "files": [
+    "Flag of Los Altos.svg"
+   ]
+  },
+  {
+   "name": "Republic of Lower California",
+   "difficulty": 3,
+   "note": "Independent 1853-1854.",
+   "files": [
+    "Flag of the Republic of Lower California.svg"
+   ]
+  },
+  {
+   "name": "Republic of Lower Canada",
+   "difficulty": 3,
+   "note": "1838.",
+   "files": [
+    "Flag of the Patriote movement (Lower Canada).svg"
+   ]
+  },
+  {
+   "name": "State of Muskogee",
+   "difficulty": 3,
+   "note": "Independent 1799-1803.",
+   "files": [
+    "Flag of the Creek Nation.svg"
+   ]
+  },
+  {
+   "name": "Dominion of Newfoundland",
+   "difficulty": 3,
+   "note": "Self-governing 1907-1934.",
+   "files": [
+    "Flag of Newfoundland (1904–1949).svg"
+   ]
+  },
+  {
+   "name": "Republic of the Rio Grande",
+   "difficulty": 3,
+   "note": "Independent 1840.",
+   "files": [
+    "Flag of the Republic of the Rio Grande.svg"
+   ]
+  },
+  {
+   "name": "Riograndense Republic",
+   "difficulty": 3,
+   "note": "Independent 1836–1845, similar to the flag of Brazilian state of Rio Grande do Sul.",
+   "files": [
+    "Flag of Piratini Republic.svg"
+   ]
+  },
+  {
+   "name": "Saint Christopher-Nevis-Anguilla",
+   "difficulty": 3,
+   "note": "British colony 1883-1983, Flag 1958-1983.",
+   "files": [
+    "Flag of Saint Christopher-Nevis-Anguilla.svg"
+   ]
+  },
+  {
+   "name": "Republic of Sonora",
+   "difficulty": 3,
+   "note": "Independent 1854.",
+   "files": [
+    "Flag of the Republic of Sonora.svg"
+   ]
+  },
+  {
+   "name": "Republic of Texas",
+   "difficulty": 2,
+   "note": "Independent 1836-1845; flag flown 1836-1839.",
+   "files": [
+    "Flag of Republic of Texas (1836-1839).svg"
+   ]
+  },
+  {
+   "name": "Principality of Trinidad",
+   "difficulty": 3,
+   "note": "Independent 1893–1895.",
+   "files": [
+    "Flag of the Principality of Trinidad.svg"
+   ]
+  },
+  {
+   "name": "Republic of Tucumán",
+   "difficulty": 3,
+   "note": "Independent 1820-1821.",
+   "files": [
+    "Flag of the Republic of Tucuman.svg"
+   ]
+  },
+  {
+   "name": "Republic of Upper Canada",
+   "difficulty": 3,
+   "note": "1837-1838.",
+   "files": [
+    "Flag of the Republic of Canada (variant).svg"
+   ]
+  },
+  {
+   "name": "Vermont Republic",
+   "difficulty": 3,
+   "note": "Independent 1777-1791.",
+   "files": [
+    "Flag of the Vermont Republic.svg"
+   ]
+  },
+  {
+   "name": "Republic of West Florida",
+   "difficulty": 3,
+   "note": "Independent 1810.",
+   "files": [
+    "West Florida Flag.svg"
+   ]
+  },
+  {
+   "name": "West Indies Federation",
+   "difficulty": 3,
+   "note": "British colony 1958-1962.",
+   "files": [
+    "Flag of the West Indies Federation.svg"
+   ]
+  },
+  {
+   "name": "Republic of Yucatán",
+   "difficulty": 3,
+   "note": "Independent 1841-1843, 1846-1848; currently flag of Free and Sovereign State of Yucatán.",
+   "files": [
+    "Flag of the Republic of Yucatan.svg"
+   ]
+  },
+  {
+   "name": "Aceh Sultanate",
+   "difficulty": 3,
+   "note": "Independent until 1874.",
+   "files": [
+    "Flag of the Aceh Sultanate.png"
+   ]
+  },
+  {
+   "name": "Republic of Ararat",
+   "difficulty": 3,
+   "note": "De facto independent 1927–1931.",
+   "files": [
+    "Kurdish flag (Khoiboun).svg"
+   ]
+  },
+  {
+   "name": "Sultanate of Banten",
+   "difficulty": 3,
+   "note": "Independent until 1808.",
+   "files": [
+    "Flag of the Sultanate of Banten.svg"
+   ]
+  },
+  {
+   "name": "Republic of Biak-na-Bato",
+   "difficulty": 3,
+   "note": "De facto independent 1897.",
+   "files": [
+    "Flag of the Tagalog people.svg"
+   ]
+  },
+  {
+   "name": "State of Burma",
+   "difficulty": 3,
+   "note": "Nominally independent 1942-1945.",
+   "files": [
+    "Flag of Burma 1943.svg"
+   ]
+  },
+  {
+   "name": "Kingdom of Champasak",
+   "difficulty": 3,
+   "note": "Independent 1713-1904.",
+   "files": [
+    "Flag of the Kingdom of Champasak.svg"
+   ]
+  },
+  {
+   "name": "East Turkestan",
+   "difficulty": 3,
+   "note": "De facto independent 1933-1949.",
+   "files": [
+    "Flag of East Turkestan.svg"
+   ]
+  },
+  {
+   "name": "Republic of Ezo",
+   "difficulty": 3,
+   "note": "Independent 1869.",
+   "files": [
+    "Flag of the Republic of Ezo.svg"
+   ]
+  },
+  {
+   "name": "Far Eastern Republic",
+   "difficulty": 3,
+   "note": "Nominally independent 1920-1922.",
+   "files": [
+    "Flag of Far Eastern Republic.svg"
+   ]
+  },
+  {
+   "name": "Goryeo",
+   "difficulty": 3,
+   "files": [
+    "Royal flag of Goryeo (Bong-gi).svg"
+   ]
+  },
+  {
+   "name": "Ha'il state under the Al-Rasheed Dynasty",
+   "difficulty": 3,
+   "note": "1834-1921.",
+   "files": [
+    "Flag of the Emirate of Ha'il.svg"
+   ]
+  },
+  {
+   "name": "Kingdom of Hejaz",
+   "difficulty": 2,
+   "note": "Independent 1916–1925; flag flown 1917–1920.",
+   "files": [
+    "Flag of Hejaz 1917.svg"
+   ]
+  },
+  {
+   "name": "Hyderabad State",
+   "difficulty": 3,
+   "note": "Nominally independent 1724-1947, independent 1947–1948.",
+   "files": [
+    "Asafia flag of Hyderabad State.svg"
+   ]
+  },
+  {
+   "name": "Empire of Japan",
+   "difficulty": 2,
+   "note": "Existed 1868–1947, flag used 1870–1947.",
+   "files": [
+    "Flag of Japan (1870-1999).svg"
+   ]
+  },
+  {
+   "name": "Khmer Empire",
+   "difficulty": 3,
+   "note": "Independent 802–1431.",
+   "files": [
+    "Flag of Cambodia (pre-1863).svg"
+   ]
+  },
+  {
+   "name": "Korean Empire",
+   "difficulty": 3,
+   "note": "Existed 1897-1910, flag used 1882-1910.",
+   "files": [
+    "Flag of Korea (1882–1910).svg"
+   ]
+  },
+  {
+   "name": "Kingdom of Kurdistan",
+   "difficulty": 3,
+   "note": "De facto independent 1922–1924.",
+   "files": [
+    "Flag of kurdistan-1922 1924.svg"
+   ]
+  },
+  {
+   "name": "Kingdom of Luang Prabang",
+   "difficulty": 3,
+   "note": "Independent 1707–1893.",
+   "files": [
+    "Flag of the Kingdom of Luang Phrabang (1707-1893).svg"
+   ]
+  },
+  {
+   "name": "Manchukuo",
+   "difficulty": 3,
+   "note": "Nominally independent 1932–1945.",
+   "files": [
+    "Flag of Manchukuo.svg"
+   ]
+  },
+  {
+   "name": "Sultanate of Maguindanao",
+   "difficulty": 3,
+   "note": "Independent 1500–1888.",
+   "files": [
+    "Flag of Maguindanao.svg"
+   ]
+  },
+  {
+   "name": "Republic of Mahabad",
+   "difficulty": 3,
+   "note": "De facto independent 1946.",
+   "files": [
+    "Flag of the Republic of Mahabad.svg"
+   ]
+  },
+  {
+   "name": "Mataram Sultanate",
+   "difficulty": 3,
+   "note": "Independent 1588–1755.",
+   "files": [
+    "Flag of the Sultanate of Mataram.svg"
+   ]
+  },
+  {
+   "name": "Mengjiang",
+   "difficulty": 3,
+   "note": "Nominally independent 1936–1945.",
+   "files": [
+    "Flag of the Mengjiang.svg"
+   ]
+  },
+  {
+   "name": "Cantonal Republic of Negros",
+   "difficulty": 3,
+   "note": "De jure independent 1898–1900.",
+   "files": [
+    "Flag of Negros Republic.svg"
+   ]
+  },
+  {
+   "name": "Sultanate of Nejd",
+   "difficulty": 3,
+   "note": "Existed 1921–1926.",
+   "files": [
+    "Flag of Nejd (1921).svg"
+   ]
+  },
+  {
+   "name": "Ottoman Empire",
+   "difficulty": 2,
+   "note": "Independent 14th century–1922.",
+   "files": [
+    "Flag of the Ottoman Empire (1844–1922).svg"
+   ]
+  },
+  {
+   "name": "Qing dynasty",
+   "difficulty": 2,
+   "note": "Existed 1644–1912, flag used 1889–1912.",
+   "files": [
+    "Flag of China (1889–1912).svg"
+   ]
+  },
+  {
+   "name": "Siberian Republic",
+   "difficulty": 3,
+   "note": "Independent 1918.",
+   "files": [
+    "Flag of Siberia.svg"
+   ]
+  },
+  {
+   "name": "Sikh Empire",
+   "difficulty": 3,
+   "note": "Independent until 1849.",
+   "files": [
+    "Sikh Empire flag.svg"
+   ]
+  },
+  {
+   "name": "Kingdom of Sikkim",
+   "difficulty": 3,
+   "note": "Independent until 1975.",
+   "files": [
+    "Flag of Sikkim (1967-1975).svg"
+   ]
+  },
+  {
+   "name": "Federation of South Arabia",
+   "difficulty": 3,
+   "note": "Independent 1962–1967.",
+   "files": [
+    "Flag of the Federation of South Arabia.svg"
+   ]
+  },
+  {
+   "name": "South Moluccas",
+   "difficulty": 3,
+   "note": "De facto independent 1950.",
+   "files": [
+    "Flag of South Moluccas.svg"
+   ]
+  },
+  {
+   "name": "South Vietnam",
+   "difficulty": 2,
+   "note": "Independent 1955–1975.",
+   "files": [
+    "Flag of South Vietnam.svg"
+   ]
+  },
+  {
+   "name": "South Yemen",
+   "difficulty": 3,
+   "note": "Independent 1967–1990.",
+   "files": [
+    "Flag of South Yemen.svg"
+   ]
+  },
+  {
+   "name": "Sultanate of Sulu",
+   "difficulty": 3,
+   "note": "Independent 1578–1851, 1898–1903.",
+   "files": [
+    "Late 19th Century Flag of Sulu.svg"
+   ]
+  },
+  {
+   "name": "Tagalog Republic",
+   "difficulty": 3,
+   "note": "Independent 1902–1906.",
+   "files": [
+    "Flag of the Sovereign Tagalog Nation.svg"
+   ]
+  },
+  {
+   "name": "Tibet",
+   "difficulty": 2,
+   "note": "De facto independent 1912–1951.",
+   "files": [
+    "Flag of Tibet (1916-1951).svg"
+   ]
+  },
+  {
+   "name": "Transcaucasian Democratic Federative Republic",
+   "difficulty": 3,
+   "note": "Independent 1918.",
+   "files": [
+    "Flag of the Transcaucasian Federation.svg"
+   ]
+  },
+  {
+   "name": "Tannu Tuva",
+   "difficulty": 3,
+   "note": "Independent 1921–1944.",
+   "files": [
+    "Flag of the Tuvan People's Republic (1930).svg"
+   ]
+  },
+  {
+   "name": "United Arab Republic",
+   "difficulty": 3,
+   "note": "Existed 1958–1972; also used by Syria from 1980–2024.",
+   "files": [
+    "Flag of the United Arab Republic (1958–1971), Flag of Syria (1980–2024).svg"
+   ]
+  },
+  {
+   "name": "United Suvadive Republic",
+   "difficulty": 3,
+   "note": "Independent 1958–1963.",
+   "files": [
+    "Flag of the United Suvadive Republic.svg"
+   ]
+  },
+  {
+   "name": "Empire of Vietnam",
+   "difficulty": 3,
+   "note": "Nominally independent 1945.",
+   "files": [
+    "Flag of the Empire of Vietnam (1945).svg"
+   ]
+  },
+  {
+   "name": "Republic of Zamboanga",
+   "difficulty": 3,
+   "note": "Independent 1899–1903.",
+   "files": [
+    "Purported flag of the Republic of Zamboanga.svg"
+   ]
+  },
+  {
+   "name": "Kingdom of Bau",
+   "difficulty": 3,
+   "note": "1867–1869.",
+   "files": [
+    "Flag of the Kingdom of Bau.svg"
+   ]
+  },
+  {
+   "name": "Kingdom of Bora Bora",
+   "difficulty": 3,
+   "note": "Independent until 1895.",
+   "files": [
+    "Flag of Bora Bora.svg"
+   ]
+  },
+  {
+   "name": "Kingdom of Fiji",
+   "difficulty": 3,
+   "note": "Independent 1871–1874.",
+   "files": [
+    "Flag of the Kingdom of Fiji (1871-1874).svg"
+   ]
+  },
+  {
+   "name": "Franceville",
+   "difficulty": 3,
+   "note": "Independent 1889.",
+   "files": [
+    "Flag of Franceville.svg"
+   ]
+  },
+  {
+   "name": "Kingdom of Huahine",
+   "difficulty": 3,
+   "note": "Independent until 1895.",
+   "files": [
+    "Flag of Huahine.svg"
+   ]
+  },
+  {
+   "name": "Kingdom of Mangareva",
+   "difficulty": 3,
+   "note": "Independent until 1881.",
+   "files": [
+    "Flag of the Kingdom of Mangareva 1832-1843.svg"
+   ]
+  },
+  {
+   "name": "Kingdom of Raʻiātea",
+   "difficulty": 3,
+   "note": "Independent until 1888.",
+   "files": [
+    "Flag of Raiatea.svg"
+   ]
+  },
+  {
+   "name": "Kingdom of Rapa Nui",
+   "difficulty": 3,
+   "note": "Independent until 1888.",
+   "files": [
+    "Easter Island flag 1876 to 1888.svg"
+   ]
+  },
+  {
+   "name": "Kingdom of Rarotonga",
+   "difficulty": 3,
+   "note": "Independent 1858–1888.",
+   "files": [
+    "Flag of Rarotonga 1858-1888.svg"
+   ]
+  },
+  {
+   "name": "Kingdom of Rimatara",
+   "difficulty": 3,
+   "note": "Independent until 1901.",
+   "files": [
+    "Flag of the Kingdom of Rimatara 1856-1891.svg"
+   ]
+  },
+  {
+   "name": "Kingdom of Rūrutu",
+   "difficulty": 3,
+   "note": "Independent until 1900.",
+   "files": [
+    "Flag of Rurutu.svg"
+   ]
+  },
+  {
+   "name": "Kingdom of Tahiti",
+   "difficulty": 3,
+   "note": "Independent until 1880.",
+   "files": [
+    "Flag of the Kingdom of Tahiti.svg"
+   ]
+  },
+  {
+   "name": "Kingdom of Tuamotu",
+   "difficulty": 3,
+   "note": "Independent until ?.",
+   "files": [
+    "Flag of the Tuamotu Kingdom 1832-1843.svg"
+   ]
+  },
+  {
+   "name": "Kingdom of Uvea",
+   "difficulty": 3,
+   "note": "15th century–1887.",
+   "files": [
+    "Flag of Uvea (1842-1860).svg"
+   ]
+  },
+  {
+   "name": "Republic of Alsace-Lorraine",
+   "difficulty": 3,
+   "note": "Independent November 1918.",
+   "files": [
+    "Flag of the Republic of Alsace-Lorraine.svg"
+   ]
+  },
+  {
+   "name": "Kingdom of Aragon",
+   "difficulty": 3,
+   "note": "1035–1707.",
+   "files": [
+    "Royal Banner of Aragón.svg"
+   ]
+  },
+  {
+   "name": "Artsakh",
+   "difficulty": 3,
+   "note": "1991–2023.",
+   "files": [
+    "Flag of Artsakh.svg"
+   ]
+  },
+  {
+   "name": "Austrian Empire",
+   "difficulty": 2,
+   "note": "Independent 1804–1867.",
+   "files": [
+    "Flag of the Habsburg Monarchy.svg"
+   ]
+  },
+  {
+   "name": "Grand Duchy of Baden",
+   "difficulty": 3,
+   "note": "Independent 1806–1871.",
+   "files": [
+    "Flagge Großherzogtum Baden (1891–1918).svg"
+   ]
+  },
+  {
+   "name": "Kingdom of Bavaria",
+   "difficulty": 3,
+   "note": "Independent 1806–1871; also used as the current flag of the Free State of Bavaria.",
+   "files": [
+    "Flag of Bavaria (striped).svg"
+   ]
+  },
+  {
+   "name": "Brittany",
+   "difficulty": 3,
+   "note": "Independent until 16th century—see also current flag.",
+   "files": [
+    "Kroaz Du.svg"
+   ]
+  },
+  {
+   "name": "Byelorussian Soviet Socialist Republic",
+   "difficulty": 3,
+   "note": "Constituent republic of the USSR, but separate member of the United Nations, 1919–1927.",
+   "files": [
+    "Flag of the Byelorussian Soviet Socialist Republic (1919–1927).svg"
+   ]
+  },
+  {
+   "name": "Carpatho-Ukraine",
+   "difficulty": 3,
+   "note": "De facto independent 1939.",
+   "files": [
+    "Flag of Ukraine (1917–1921).svg"
+   ]
+  },
+  {
+   "name": "Kingdom of Castille",
+   "difficulty": 3,
+   "note": "1065–1715.",
+   "files": [
+    "Royal Banner of the Crown of Castille (15th Century Style).svg"
+   ]
+  },
+  {
+   "name": "Catalan Republic",
+   "difficulty": 3,
+   "note": "Independent for short periods 1641, 1873, 1931, 1934.",
+   "files": [
+    "Flag of Catalonia.svg"
+   ]
+  },
+  {
+   "name": "Chechen Republic of Ichkeria",
+   "difficulty": 3,
+   "note": "De facto independent 1991–2000.",
+   "files": [
+    "Flag of Chechen Republic of Ichkeria.svg"
+   ]
+  },
+  {
+   "name": "Republic of Cospaia",
+   "difficulty": 3,
+   "note": "Independent 1440–1826.",
+   "files": [
+    "Flag of Cospaia.svg"
+   ]
+  },
+  {
+   "name": "Cornwall",
+   "difficulty": 3,
+   "note": "Independent until 11th century.",
+   "files": [
+    "Flag of Cornwall.svg"
+   ]
+  },
+  {
+   "name": "Corsican Republic",
+   "difficulty": 3,
+   "note": "Independent 1755–1769.",
+   "files": [
+    "Flag of Corsica.svg"
+   ]
+  },
+  {
+   "name": "Couto Misto",
+   "difficulty": 3,
+   "note": "Independent 10th century–1868.",
+   "files": [
+    "Flag of the Couto Misto.svg"
+   ]
+  },
+  {
+   "name": "Cretan State",
+   "difficulty": 3,
+   "note": "Independent 1898–1913.",
+   "files": [
+    "Flag of Cretan State.svg"
+   ]
+  },
+  {
+   "name": "Czechoslovakia",
+   "difficulty": 2,
+   "note": "Existed 1918–1939 and 1945–1992; currently national flag of Czech Republic.",
+   "files": [
+    "Flag of the Czech Republic.svg"
+   ]
+  },
+  {
+   "name": "Free City of Danzig",
+   "difficulty": 3,
+   "note": "Independent 1920–1939.",
+   "files": [
+    "Gdansk flag.svg"
+   ]
+  },
+  {
+   "name": "East Germany",
+   "difficulty": 2,
+   "note": "Independent 1949–1990.",
+   "files": [
+    "Flag of East Germany.svg"
+   ]
+  },
+  {
+   "name": "Eastern Rumelia",
+   "difficulty": 3,
+   "note": "De facto independent 1878–1908.",
+   "files": [
+    "Flag of Eastern Rumelia.svg"
+   ]
+  },
+  {
+   "name": "Principality of Elba",
+   "difficulty": 3,
+   "note": "Independent 1814–1815.",
+   "files": [
+    "Bandiera Elba.svg"
+   ]
+  },
+  {
+   "name": "Kingdom of England",
+   "difficulty": 3,
+   "note": "Independent 927–1707.",
+   "files": [
+    "Flag of England.svg"
+   ]
+  },
+  {
+   "name": "Free State of Fiume",
+   "difficulty": 3,
+   "note": "Independent 1920–1924.",
+   "files": [
+    "Flag of the Free State of Fiume.svg"
+   ]
+  },
+  {
+   "name": "Kingdom of France",
+   "difficulty": 3,
+   "note": "Independent 843–1792.",
+   "files": [
+    "Royal Standard of the King of France.svg"
+   ]
+  },
+  {
+   "name": "Free City of Frankfurt",
+   "difficulty": 3,
+   "note": "Independent 1372–1866.",
+   "files": [
+    "Flag of the Free City of Frankfurt.svg"
+   ]
+  },
+  {
+   "name": "Patriarch State of Friuli",
+   "difficulty": 3,
+   "note": "Independent 1077–1420.",
+   "files": [
+    "Bandiere dal Friûl.svg"
+   ]
+  },
+  {
+   "name": "Gagauz Republic",
+   "difficulty": 3,
+   "note": "Independent 1990–1994.",
+   "files": [
+    "Flag of the Gagauz people.svg"
+   ]
+  },
+  {
+   "name": "Galician Soviet Socialist Republic",
+   "difficulty": 3,
+   "note": "Independent 1920.",
+   "files": [
+    "Flag of the Galician SSR.svg"
+   ]
+  },
+  {
+   "name": "Most Serene Republic of Genoa",
+   "difficulty": 3,
+   "note": "Independent 1005–1814, with interruptions.",
+   "files": [
+    "Flag of Genoa.svg"
+   ]
+  },
+  {
+   "name": "Emirate of Granada",
+   "difficulty": 3,
+   "note": "1230–1492.",
+   "files": [
+    "Royal Standard of Nasrid Dynasty Kingdom of Grenade.svg"
+   ]
+  },
+  {
+   "name": "Free City of Hamburg",
+   "difficulty": 3,
+   "note": "Before 1900–1950.",
+   "files": [
+    "Kreuzer Hamburg Toppflagge.svg"
+   ]
+  },
+  {
+   "name": "Kingdom of Hanover",
+   "difficulty": 3,
+   "note": "Independent 1814–1866.",
+   "files": [
+    "Flag of Hanover 1837-1866.svg"
+   ]
+  },
+  {
+   "name": "Grand Duchy of Hesse",
+   "difficulty": 3,
+   "note": "Independent 1806–1871.",
+   "files": [
+    "Flagge Großherzogtum Hessen ohne Wappen.svg"
+   ]
+  },
+  {
+   "name": "Holy Roman Empire",
+   "difficulty": 2,
+   "note": "Independent 843–1806.",
+   "files": [
+    "Heiliges Römisches Reich - Reichssturmfahne vor 1433 (Nimbierter Adler).svg"
+   ]
+  },
+  {
+   "name": "Idel-Ural State",
+   "difficulty": 3,
+   "note": "Independent 1917–1918.",
+   "files": [
+    "Flag of Idel-Ural State.svg"
+   ]
+  },
+  {
+   "name": "United States of the Ionian Islands",
+   "difficulty": 3,
+   "note": "British protectorate 1815–1864.",
+   "files": [
+    "Flag of the United States of the Ionian Islands.svg"
+   ]
+  },
+  {
+   "name": "Kuban People's Republic",
+   "difficulty": 3,
+   "note": "Independent 1918–1920.",
+   "files": [
+    "Flag of Kuban People's Republic.svg"
+   ]
+  },
+  {
+   "name": "Kruševo Republic",
+   "difficulty": 3,
+   "note": "Independent 1903.",
+   "files": [
+    "Flag of Kruševo Republic.svg"
+   ]
+  },
+  {
+   "name": "League of Lezhë",
+   "difficulty": 3,
+   "note": "1444–1479.",
+   "files": [
+    "Albania Flag.png"
+   ]
+  },
+  {
+   "name": "Duchy of Lorraine",
+   "difficulty": 3,
+   "note": "Independent 959–1766.",
+   "files": [
+    "Flag of Lorraine.svg"
+   ]
+  },
+  {
+   "name": "Menton and Roquebrune",
+   "difficulty": 3,
+   "note": "Independent 1848–1861.",
+   "files": [
+    "Flag of the Free Cities of Menton and Roquebrune (1848-1849).svg"
+   ]
+  },
+  {
+   "name": "Moldavian Democratic Republic",
+   "difficulty": 3,
+   "note": "Independent 1917–1918.",
+   "files": [
+    "Flag of the Moldavian Democratic Republic.svg"
+   ]
+  },
+  {
+   "name": "Soviet Republic of Naissaar",
+   "difficulty": 3,
+   "note": "Independent 1917–1918.",
+   "files": [
+    "Petropavlovsk-Krondstadt flag.svg"
+   ]
+  },
+  {
+   "name": "Kingdom of Navarre",
+   "difficulty": 3,
+   "note": "Existed 842-1795; de jure until 1841.",
+   "files": [
+    "Bandera de Reino de Navarra.svg"
+   ]
+  },
+  {
+   "name": "Mountainous Republic of the Northern Caucasus",
+   "difficulty": 3,
+   "note": "Independent 1918–1919.",
+   "files": [
+    "Flag of the Mountain Republic.svg"
+   ]
+  },
+  {
+   "name": "Kingdom of Norway",
+   "difficulty": 3,
+   "note": "Independent before 1380.",
+   "files": [
+    "Royal Standard of Norway.svg"
+   ]
+  },
+  {
+   "name": "Republic of Ragusa",
+   "difficulty": 3,
+   "note": "Independent 1358–1808.",
+   "files": [
+    "St. Blaise - National Flag of the Ragusan Republic.png"
+   ]
+  },
+  {
+   "name": "Saar Protectorate",
+   "difficulty": 3,
+   "note": "French protectorate 1947–1956.",
+   "files": [
+    "Flag of Saar (1947–1956).svg"
+   ]
+  },
+  {
+   "name": "Kingdom of Sardinia",
+   "difficulty": 2,
+   "note": "Independent 1720–1861.",
+   "files": [
+    "Flag of Italy (1861-1946) crowned.svg"
+   ]
+  },
+  {
+   "name": "Kingdom of Saxony",
+   "difficulty": 3,
+   "note": "Independent 1806–1871; also used as current provincial flag.",
+   "files": [
+    "Flag of Saxony.svg"
+   ]
+  },
+  {
+   "name": "Kingdom of Scotland",
+   "difficulty": 3,
+   "note": "Independent 843–1707.",
+   "files": [
+    "Flag of Scotland.svg"
+   ]
+  },
+  {
+   "name": "Septinsular Republic",
+   "difficulty": 3,
+   "note": "1800–1807.",
+   "files": [
+    "Flag of the Septinsular Republic.svg"
+   ]
+  },
+  {
+   "name": "Republic of Serbian Krajina",
+   "difficulty": 3,
+   "note": "De facto independent 1991–1995.",
+   "files": [
+    "State Flag of Serbian Krajina (1991).svg"
+   ]
+  },
+  {
+   "name": "Second Spanish Republic",
+   "difficulty": 3,
+   "note": "Existed 1931–1939.",
+   "files": [
+    "Flag of Spain (1931–1939).svg"
+   ]
+  },
+  {
+   "name": "Tavolara",
+   "difficulty": 3,
+   "note": "Independent 1836–1962.",
+   "files": [
+    "Flag of Tavolara.svg"
+   ]
+  },
+  {
+   "name": "Tavolaran Republic",
+   "difficulty": 3,
+   "note": "1886–1899.",
+   "files": [
+    "Flag of Tavolaran Republic.svg"
+   ]
+  },
+  {
+   "name": "Free Territory of Trieste",
+   "difficulty": 3,
+   "note": "Independent 1947–1954.",
+   "files": [
+    "Free Territory Trieste Flag.svg"
+   ]
+  },
+  {
+   "name": "Grand Duchy of Tuscany",
+   "difficulty": 3,
+   "note": "Independent 1569–1807 and 1814–1859.",
+   "files": [
+    "State flag simple of the Grand Duchy of Tuscany.svg"
+   ]
+  },
+  {
+   "name": "Kingdom of the Two Sicilies",
+   "difficulty": 3,
+   "note": "Independent 1130 [as Kingdom of Sicily]–1861.",
+   "files": [
+    "Flag of the Kingdom of the Two Sicilies (1738).svg"
+   ]
+  },
+  {
+   "name": "Ukrainian Soviet Socialist Republic",
+   "difficulty": 3,
+   "note": "1937–1941, 1945–1949.",
+   "files": [
+    "Flag of the Ukrainian Soviet Socialist Republic (1937-1949).svg"
+   ]
+  },
+  {
+   "name": "Soviet Union",
+   "difficulty": 2,
+   "note": "Existed 1922–1991.",
+   "files": [
+    "Flag of the Soviet Union.svg"
+   ]
+  },
+  {
+   "name": "Most Serene Republic of Venice",
+   "difficulty": 3,
+   "note": "Independent 9th century–1797.",
+   "files": [
+    "Flag of Most Serene Republic of Venice.svg"
+   ]
+  },
+  {
+   "name": "Wales",
+   "difficulty": 3,
+   "note": "Independent until 1282.",
+   "files": [
+    "Flag of Gwynedd.svg"
+   ]
+  },
+  {
+   "name": "West Ukrainian People's Republic",
+   "difficulty": 3,
+   "note": "Independent 1918–1919, currently national flag of Ukraine.",
+   "files": [
+    "Flag of Ukraine.svg"
+   ]
+  },
+  {
+   "name": "Republic of Western Bosnia",
+   "difficulty": 3,
+   "note": "De facto independent 1993–1995.",
+   "files": [
+    "Flag of the Republic of Western Bosnia (1995).svg"
+   ]
+  },
+  {
+   "name": "Kingdom of Württemberg",
+   "difficulty": 3,
+   "note": "Independent 1806–1871.",
+   "files": [
+    "Flagge Königreich Württemberg.svg"
+   ]
+  },
+  {
+   "name": "Kingdom of Yugoslavia",
+   "difficulty": 3,
+   "note": "Existed 1918–1941.",
+   "files": [
+    "Flag of the Kingdom of Yugoslavia.svg"
+   ]
+  },
+  {
+   "name": "SFR Yugoslavia",
+   "difficulty": 2,
+   "note": "Existed 1943–1992.",
+   "files": [
+    "Flag of SFR Yugoslavia.svg"
+   ]
+  }
+ ]
+}

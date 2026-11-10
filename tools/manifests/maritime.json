@@ -1,0 +1,428 @@
+{
+  "id": "maritime",
+  "title": "Maritime Signal Flags",
+  "subtitle": "The International Code of Signals",
+  "category": "organisations",
+  "group": "Signal flags",
+  "folder": "SignalFlags",
+  "flagNote": "Each letter flag has a meaning when flown alone. Type the letter or its code word (Alfa, Bravo…).",
+  "ignoredWords": [
+    "flag",
+    "pennant",
+    "signal"
+  ],
+  "source": "none",
+  "flags": "custom",
+  "regions": [
+    {
+      "id": "LETTER-A",
+      "name": "A (Alfa)",
+      "difficulty": 1,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/ICS_Alfa.svg/500px-ICS_Alfa.svg.png",
+      "aliases": [
+        "A",
+        "Alfa",
+        "Alpha"
+      ],
+      "note": "Signal flag A. On its own: I have a diver down; keep well clear at slow speed."
+    },
+    {
+      "id": "LETTER-B",
+      "name": "B (Bravo)",
+      "difficulty": 1,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/ICS_Bravo.svg/500px-ICS_Bravo.svg.png",
+      "aliases": [
+        "B",
+        "Bravo"
+      ],
+      "note": "Signal flag B. On its own: I am taking in, discharging or carrying dangerous goods."
+    },
+    {
+      "id": "LETTER-C",
+      "name": "C (Charlie)",
+      "difficulty": 1,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/ICS_Charlie.svg/500px-ICS_Charlie.svg.png",
+      "aliases": [
+        "C",
+        "Charlie"
+      ],
+      "note": "Signal flag C. On its own: Affirmative."
+    },
+    {
+      "id": "LETTER-D",
+      "name": "D (Delta)",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/ICS_Delta.svg/500px-ICS_Delta.svg.png",
+      "aliases": [
+        "D",
+        "Delta"
+      ],
+      "note": "Signal flag D. On its own: Keep clear of me; I am manoeuvring with difficulty."
+    },
+    {
+      "id": "LETTER-E",
+      "name": "E (Echo)",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/ICS_Echo.svg/500px-ICS_Echo.svg.png",
+      "aliases": [
+        "E",
+        "Echo"
+      ],
+      "note": "Signal flag E. On its own: I am altering my course to starboard."
+    },
+    {
+      "id": "LETTER-F",
+      "name": "F (Foxtrot)",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/ICS_Foxtrot.svg/500px-ICS_Foxtrot.svg.png",
+      "aliases": [
+        "F",
+        "Foxtrot"
+      ],
+      "note": "Signal flag F. On its own: I am disabled; communicate with me."
+    },
+    {
+      "id": "LETTER-G",
+      "name": "G (Golf)",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/ICS_Golf.svg/500px-ICS_Golf.svg.png",
+      "aliases": [
+        "G",
+        "Golf"
+      ],
+      "note": "Signal flag G. On its own: I require a pilot."
+    },
+    {
+      "id": "LETTER-H",
+      "name": "H (Hotel)",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/ICS_Hotel.svg/500px-ICS_Hotel.svg.png",
+      "aliases": [
+        "H",
+        "Hotel"
+      ],
+      "note": "Signal flag H. On its own: I have a pilot on board."
+    },
+    {
+      "id": "LETTER-I",
+      "name": "I (India)",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/ICS_India.svg/500px-ICS_India.svg.png",
+      "aliases": [
+        "I",
+        "India"
+      ],
+      "note": "Signal flag I. On its own: I am altering my course to port."
+    },
+    {
+      "id": "LETTER-J",
+      "name": "J (Juliett)",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/ICS_Juliett.svg/500px-ICS_Juliett.svg.png",
+      "aliases": [
+        "J",
+        "Juliett",
+        "Juliet"
+      ],
+      "note": "Signal flag J. On its own: I am on fire and have dangerous cargo on board; keep well clear of me."
+    },
+    {
+      "id": "LETTER-K",
+      "name": "K (Kilo)",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/ICS_Kilo.svg/500px-ICS_Kilo.svg.png",
+      "aliases": [
+        "K",
+        "Kilo"
+      ],
+      "note": "Signal flag K. On its own: I wish to communicate with you."
+    },
+    {
+      "id": "LETTER-L",
+      "name": "L (Lima)",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/ICS_Lima.svg/500px-ICS_Lima.svg.png",
+      "aliases": [
+        "L",
+        "Lima"
+      ],
+      "note": "Signal flag L. On its own: You should stop your vessel instantly."
+    },
+    {
+      "id": "LETTER-M",
+      "name": "M (Mike)",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/ICS_Mike.svg/500px-ICS_Mike.svg.png",
+      "aliases": [
+        "M",
+        "Mike"
+      ],
+      "note": "Signal flag M. On its own: My vessel is stopped and making no way through the water."
+    },
+    {
+      "id": "LETTER-N",
+      "name": "N (November)",
+      "difficulty": 1,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/ICS_November.svg/500px-ICS_November.svg.png",
+      "aliases": [
+        "N",
+        "November"
+      ],
+      "note": "Signal flag N. On its own: Negative."
+    },
+    {
+      "id": "LETTER-O",
+      "name": "O (Oscar)",
+      "difficulty": 1,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/ICS_Oscar.svg/500px-ICS_Oscar.svg.png",
+      "aliases": [
+        "O",
+        "Oscar"
+      ],
+      "note": "Signal flag O. On its own: Man overboard."
+    },
+    {
+      "id": "LETTER-P",
+      "name": "P (Papa)",
+      "difficulty": 1,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/ICS_Papa.svg/500px-ICS_Papa.svg.png",
+      "aliases": [
+        "P",
+        "Papa",
+        "Blue Peter"
+      ],
+      "note": "Signal flag P. On its own: In harbour: all persons should report on board as the vessel is about to sail. The 'Blue Peter'."
+    },
+    {
+      "id": "LETTER-Q",
+      "name": "Q (Quebec)",
+      "difficulty": 1,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/ICS_Quebec.svg/500px-ICS_Quebec.svg.png",
+      "aliases": [
+        "Q",
+        "Quebec"
+      ],
+      "note": "Signal flag Q. On its own: My vessel is healthy and I request free pratique."
+    },
+    {
+      "id": "LETTER-R",
+      "name": "R (Romeo)",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/ICS_Romeo.svg/500px-ICS_Romeo.svg.png",
+      "aliases": [
+        "R",
+        "Romeo"
+      ],
+      "note": "Signal flag R. On its own: No meaning on its own in the current code."
+    },
+    {
+      "id": "LETTER-S",
+      "name": "S (Sierra)",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/ICS_Sierra.svg/500px-ICS_Sierra.svg.png",
+      "aliases": [
+        "S",
+        "Sierra"
+      ],
+      "note": "Signal flag S. On its own: I am operating astern propulsion."
+    },
+    {
+      "id": "LETTER-T",
+      "name": "T (Tango)",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/ICS_Tango.svg/500px-ICS_Tango.svg.png",
+      "aliases": [
+        "T",
+        "Tango"
+      ],
+      "note": "Signal flag T. On its own: Keep clear of me; I am engaged in pair trawling."
+    },
+    {
+      "id": "LETTER-U",
+      "name": "U (Uniform)",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/ICS_Uniform.svg/500px-ICS_Uniform.svg.png",
+      "aliases": [
+        "U",
+        "Uniform"
+      ],
+      "note": "Signal flag U. On its own: You are running into danger."
+    },
+    {
+      "id": "LETTER-V",
+      "name": "V (Victor)",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/ICS_Victor.svg/500px-ICS_Victor.svg.png",
+      "aliases": [
+        "V",
+        "Victor"
+      ],
+      "note": "Signal flag V. On its own: I require assistance."
+    },
+    {
+      "id": "LETTER-W",
+      "name": "W (Whiskey)",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/ICS_Whiskey.svg/500px-ICS_Whiskey.svg.png",
+      "aliases": [
+        "W",
+        "Whiskey",
+        "Whisky"
+      ],
+      "note": "Signal flag W. On its own: I require medical assistance."
+    },
+    {
+      "id": "LETTER-X",
+      "name": "X (X-ray)",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/ICS_X-ray.svg/500px-ICS_X-ray.svg.png",
+      "aliases": [
+        "X",
+        "X-ray",
+        "Xray"
+      ],
+      "note": "Signal flag X. On its own: Stop carrying out your intentions and watch for my signals."
+    },
+    {
+      "id": "LETTER-Y",
+      "name": "Y (Yankee)",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/ICS_Yankee.svg/500px-ICS_Yankee.svg.png",
+      "aliases": [
+        "Y",
+        "Yankee"
+      ],
+      "note": "Signal flag Y. On its own: I am dragging my anchor."
+    },
+    {
+      "id": "LETTER-Z",
+      "name": "Z (Zulu)",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/ICS_Zulu.svg/500px-ICS_Zulu.svg.png",
+      "aliases": [
+        "Z",
+        "Zulu"
+      ],
+      "note": "Signal flag Z. On its own: I require a tug."
+    },
+    {
+      "id": "PENNANT-0",
+      "name": "Pennant 0",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/ICS_Pennant_Zero.svg/500px-ICS_Pennant_Zero.svg.png",
+      "aliases": [
+        "0",
+        "Zero",
+        "Number 0"
+      ],
+      "note": "Numeral pennant 0 (Zero)."
+    },
+    {
+      "id": "PENNANT-1",
+      "name": "Pennant 1",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/ICS_Pennant_One.svg/500px-ICS_Pennant_One.svg.png",
+      "aliases": [
+        "1",
+        "One",
+        "Number 1"
+      ],
+      "note": "Numeral pennant 1 (One)."
+    },
+    {
+      "id": "PENNANT-2",
+      "name": "Pennant 2",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/ICS_Pennant_Two.svg/500px-ICS_Pennant_Two.svg.png",
+      "aliases": [
+        "2",
+        "Two",
+        "Number 2"
+      ],
+      "note": "Numeral pennant 2 (Two)."
+    },
+    {
+      "id": "PENNANT-3",
+      "name": "Pennant 3",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/ICS_Pennant_Three.svg/500px-ICS_Pennant_Three.svg.png",
+      "aliases": [
+        "3",
+        "Three",
+        "Number 3"
+      ],
+      "note": "Numeral pennant 3 (Three)."
+    },
+    {
+      "id": "PENNANT-4",
+      "name": "Pennant 4",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/ICS_Pennant_Four.svg/500px-ICS_Pennant_Four.svg.png",
+      "aliases": [
+        "4",
+        "Four",
+        "Number 4"
+      ],
+      "note": "Numeral pennant 4 (Four)."
+    },
+    {
+      "id": "PENNANT-5",
+      "name": "Pennant 5",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/ICS_Pennant_Five.svg/500px-ICS_Pennant_Five.svg.png",
+      "aliases": [
+        "5",
+        "Five",
+        "Number 5"
+      ],
+      "note": "Numeral pennant 5 (Five)."
+    },
+    {
+      "id": "PENNANT-6",
+      "name": "Pennant 6",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/ICS_Pennant_Six.svg/500px-ICS_Pennant_Six.svg.png",
+      "aliases": [
+        "6",
+        "Six",
+        "Number 6"
+      ],
+      "note": "Numeral pennant 6 (Six)."
+    },
+    {
+      "id": "PENNANT-7",
+      "name": "Pennant 7",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/ICS_Pennant_Seven.svg/500px-ICS_Pennant_Seven.svg.png",
+      "aliases": [
+        "7",
+        "Seven",
+        "Number 7"
+      ],
+      "note": "Numeral pennant 7 (Seven)."
+    },
+    {
+      "id": "PENNANT-8",
+      "name": "Pennant 8",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/ICS_Pennant_Eight.svg/500px-ICS_Pennant_Eight.svg.png",
+      "aliases": [
+        "8",
+        "Eight",
+        "Number 8"
+      ],
+      "note": "Numeral pennant 8 (Eight)."
+    },
+    {
+      "id": "ANSWER",
+      "name": "Answering Pennant",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/ICS_Answer.svg/500px-ICS_Answer.svg.png",
+      "aliases": [
+        "Code pennant",
+        "Answer"
+      ],
+      "note": "Acknowledges a signal; also the code pennant."
+    }
+  ]
+}

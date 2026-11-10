@@ -1,0 +1,513 @@
+{
+ "id": "maritime",
+ "title": "Maritime Signal Flags",
+ "subtitle": "The International Code of Signals",
+ "category": "organisations",
+ "group": "Signal flags",
+ "folder": "SignalFlags",
+ "flagNote": "Each letter flag has a meaning when flown alone. Type the letter or its code word (Alfa, Bravo…).",
+ "ignoredWords": [
+  "flag",
+  "pennant",
+  "signal"
+ ],
+ "items": [
+  {
+   "name": "A (Alfa)",
+   "id": "LETTER-A",
+   "difficulty": 1,
+   "note": "Signal flag A. On its own: I have a diver down; keep well clear at slow speed.",
+   "aliases": [
+    "A",
+    "Alfa",
+    "Alpha"
+   ],
+   "file": "ICS Alfa.svg"
+  },
+  {
+   "name": "B (Bravo)",
+   "id": "LETTER-B",
+   "difficulty": 1,
+   "note": "Signal flag B. On its own: I am taking in, discharging or carrying dangerous goods.",
+   "aliases": [
+    "B",
+    "Bravo"
+   ],
+   "file": "ICS Bravo.svg"
+  },
+  {
+   "name": "C (Charlie)",
+   "id": "LETTER-C",
+   "difficulty": 1,
+   "note": "Signal flag C. On its own: Affirmative.",
+   "aliases": [
+    "C",
+    "Charlie"
+   ],
+   "file": "ICS Charlie.svg"
+  },
+  {
+   "name": "D (Delta)",
+   "id": "LETTER-D",
+   "difficulty": 2,
+   "note": "Signal flag D. On its own: Keep clear of me; I am manoeuvring with difficulty.",
+   "aliases": [
+    "D",
+    "Delta"
+   ],
+   "file": "ICS Delta.svg"
+  },
+  {
+   "name": "E (Echo)",
+   "id": "LETTER-E",
+   "difficulty": 2,
+   "note": "Signal flag E. On its own: I am altering my course to starboard.",
+   "aliases": [
+    "E",
+    "Echo"
+   ],
+   "file": "ICS Echo.svg"
+  },
+  {
+   "name": "F (Foxtrot)",
+   "id": "LETTER-F",
+   "difficulty": 2,
+   "note": "Signal flag F. On its own: I am disabled; communicate with me.",
+   "aliases": [
+    "F",
+    "Foxtrot"
+   ],
+   "file": "ICS Foxtrot.svg"
+  },
+  {
+   "name": "G (Golf)",
+   "id": "LETTER-G",
+   "difficulty": 2,
+   "note": "Signal flag G. On its own: I require a pilot.",
+   "aliases": [
+    "G",
+    "Golf"
+   ],
+   "file": "ICS Golf.svg"
+  },
+  {
+   "name": "H (Hotel)",
+   "id": "LETTER-H",
+   "difficulty": 2,
+   "note": "Signal flag H. On its own: I have a pilot on board.",
+   "aliases": [
+    "H",
+    "Hotel"
+   ],
+   "file": "ICS Hotel.svg"
+  },
+  {
+   "name": "I (India)",
+   "id": "LETTER-I",
+   "difficulty": 2,
+   "note": "Signal flag I. On its own: I am altering my course to port.",
+   "aliases": [
+    "I",
+    "India"
+   ],
+   "file": "ICS India.svg"
+  },
+  {
+   "name": "J (Juliett)",
+   "id": "LETTER-J",
+   "difficulty": 2,
+   "note": "Signal flag J. On its own: I am on fire and have dangerous cargo on board; keep well clear of me.",
+   "aliases": [
+    "J",
+    "Juliett",
+    "Juliet"
+   ],
+   "file": "ICS Juliett.svg"
+  },
+  {
+   "name": "K (Kilo)",
+   "id": "LETTER-K",
+   "difficulty": 2,
+   "note": "Signal flag K. On its own: I wish to communicate with you.",
+   "aliases": [
+    "K",
+    "Kilo"
+   ],
+   "file": "ICS Kilo.svg"
+  },
+  {
+   "name": "L (Lima)",
+   "id": "LETTER-L",
+   "difficulty": 2,
+   "note": "Signal flag L. On its own: You should stop your vessel instantly.",
+   "aliases": [
+    "L",
+    "Lima"
+   ],
+   "file": "ICS Lima.svg"
+  },
+  {
+   "name": "M (Mike)",
+   "id": "LETTER-M",
+   "difficulty": 2,
+   "note": "Signal flag M. On its own: My vessel is stopped and making no way through the water.",
+   "aliases": [
+    "M",
+    "Mike"
+   ],
+   "file": "ICS Mike.svg"
+  },
+  {
+   "name": "N (November)",
+   "id": "LETTER-N",
+   "difficulty": 1,
+   "note": "Signal flag N. On its own: Negative.",
+   "aliases": [
+    "N",
+    "November"
+   ],
+   "file": "ICS November.svg"
+  },
+  {
+   "name": "O (Oscar)",
+   "id": "LETTER-O",
+   "difficulty": 1,
+   "note": "Signal flag O. On its own: Man overboard.",
+   "aliases": [
+    "O",
+    "Oscar"
+   ],
+   "file": "ICS Oscar.svg"
+  },
+  {
+   "name": "P (Papa)",
+   "id": "LETTER-P",
+   "difficulty": 1,
+   "note": "Signal flag P. On its own: In harbour: all persons should report on board as the vessel is about to sail. The 'Blue Peter'.",
+   "aliases": [
+    "P",
+    "Papa",
+    "Blue Peter"
+   ],
+   "file": "ICS Papa.svg"
+  },
+  {
+   "name": "Q (Quebec)",
+   "id": "LETTER-Q",
+   "difficulty": 1,
+   "note": "Signal flag Q. On its own: My vessel is healthy and I request free pratique.",
+   "aliases": [
+    "Q",
+    "Quebec"
+   ],
+   "file": "ICS Quebec.svg"
+  },
+  {
+   "name": "R (Romeo)",
+   "id": "LETTER-R",
+   "difficulty": 2,
+   "note": "Signal flag R. On its own: No meaning on its own in the current code.",
+   "aliases": [
+    "R",
+    "Romeo"
+   ],
+   "file": "ICS Romeo.svg"
+  },
+  {
+   "name": "S (Sierra)",
+   "id": "LETTER-S",
+   "difficulty": 2,
+   "note": "Signal flag S. On its own: I am operating astern propulsion.",
+   "aliases": [
+    "S",
+    "Sierra"
+   ],
+   "file": "ICS Sierra.svg"
+  },
+  {
+   "name": "T (Tango)",
+   "id": "LETTER-T",
+   "difficulty": 2,
+   "note": "Signal flag T. On its own: Keep clear of me; I am engaged in pair trawling.",
+   "aliases": [
+    "T",
+    "Tango"
+   ],
+   "file": "ICS Tango.svg"
+  },
+  {
+   "name": "U (Uniform)",
+   "id": "LETTER-U",
+   "difficulty": 2,
+   "note": "Signal flag U. On its own: You are running into danger.",
+   "aliases": [
+    "U",
+    "Uniform"
+   ],
+   "file": "ICS Uniform.svg"
+  },
+  {
+   "name": "V (Victor)",
+   "id": "LETTER-V",
+   "difficulty": 2,
+   "note": "Signal flag V. On its own: I require assistance.",
+   "aliases": [
+    "V",
+    "Victor"
+   ],
+   "file": "ICS Victor.svg"
+  },
+  {
+   "name": "W (Whiskey)",
+   "id": "LETTER-W",
+   "difficulty": 2,
+   "note": "Signal flag W. On its own: I require medical assistance.",
+   "aliases": [
+    "W",
+    "Whiskey",
+    "Whisky"
+   ],
+   "file": "ICS Whiskey.svg"
+  },
+  {
+   "name": "X (X-ray)",
+   "id": "LETTER-X",
+   "difficulty": 2,
+   "note": "Signal flag X. On its own: Stop carrying out your intentions and watch for my signals.",
+   "aliases": [
+    "X",
+    "X-ray",
+    "Xray"
+   ],
+   "file": "ICS X-ray.svg"
+  },
+  {
+   "name": "Y (Yankee)",
+   "id": "LETTER-Y",
+   "difficulty": 2,
+   "note": "Signal flag Y. On its own: I am dragging my anchor.",
+   "aliases": [
+    "Y",
+    "Yankee"
+   ],
+   "file": "ICS Yankee.svg"
+  },
+  {
+   "name": "Z (Zulu)",
+   "id": "LETTER-Z",
+   "difficulty": 2,
+   "note": "Signal flag Z. On its own: I require a tug.",
+   "aliases": [
+    "Z",
+    "Zulu"
+   ],
+   "file": "ICS Zulu.svg"
+  },
+  {
+   "name": "Pennant 0",
+   "id": "PENNANT-0",
+   "difficulty": 3,
+   "note": "Numeral pennant 0 (Zero).",
+   "aliases": [
+    "0",
+    "Zero",
+    "Number 0"
+   ],
+   "file": "ICS Pennant Zero.svg"
+  },
+  {
+   "name": "Pennant 1",
+   "id": "PENNANT-1",
+   "difficulty": 3,
+   "note": "Numeral pennant 1 (One).",
+   "aliases": [
+    "1",
+    "One",
+    "Number 1"
+   ],
+   "file": "ICS Pennant One.svg"
+  },
+  {
+   "name": "Pennant 2",
+   "id": "PENNANT-2",
+   "difficulty": 3,
+   "note": "Numeral pennant 2 (Two).",
+   "aliases": [
+    "2",
+    "Two",
+    "Number 2"
+   ],
+   "file": "ICS Pennant Two.svg"
+  },
+  {
+   "name": "Pennant 3",
+   "id": "PENNANT-3",
+   "difficulty": 3,
+   "note": "Numeral pennant 3 (Three).",
+   "aliases": [
+    "3",
+    "Three",
+    "Number 3"
+   ],
+   "file": "ICS Pennant Three.svg"
+  },
+  {
+   "name": "Pennant 4",
+   "id": "PENNANT-4",
+   "difficulty": 3,
+   "note": "Numeral pennant 4 (Four).",
+   "aliases": [
+    "4",
+    "Four",
+    "Number 4"
+   ],
+   "file": "ICS Pennant Four.svg"
+  },
+  {
+   "name": "Pennant 5",
+   "id": "PENNANT-5",
+   "difficulty": 3,
+   "note": "Numeral pennant 5 (Five).",
+   "aliases": [
+    "5",
+    "Five",
+    "Number 5"
+   ],
+   "file": "ICS Pennant Five.svg"
+  },
+  {
+   "name": "Pennant 6",
+   "id": "PENNANT-6",
+   "difficulty": 3,
+   "note": "Numeral pennant 6 (Six).",
+   "aliases": [
+    "6",
+    "Six",
+    "Number 6"
+   ],
+   "file": "ICS Pennant Six.svg"
+  },
+  {
+   "name": "Pennant 7",
+   "id": "PENNANT-7",
+   "difficulty": 3,
+   "note": "Numeral pennant 7 (Seven).",
+   "aliases": [
+    "7",
+    "Seven",
+    "Number 7"
+   ],
+   "file": "ICS Pennant Seven.svg"
+  },
+  {
+   "name": "Pennant 8",
+   "id": "PENNANT-8",
+   "difficulty": 3,
+   "note": "Numeral pennant 8 (Eight).",
+   "aliases": [
+    "8",
+    "Eight",
+    "Number 8"
+   ],
+   "file": "ICS Pennant Eight.svg"
+  },
+  {
+   "name": "Pennant 9",
+   "id": "PENNANT-9",
+   "difficulty": 3,
+   "note": "Numeral pennant 9 (Nine).",
+   "aliases": [
+    "9",
+    "Nine",
+    "Number 9"
+   ],
+   "file": "ICS Pennant Nine.svg",
+   "files": [
+    "ICS Pennant Niner.svg"
+   ]
+  },
+  {
+   "name": "First Substitute",
+   "id": "SUBSTITUTE-1",
+   "difficulty": 3,
+   "note": "Repeats the first flag of the same kind higher up in the hoist.",
+   "aliases": [
+    "First repeater",
+    "Repeater 1",
+    "Substitute 1"
+   ],
+   "file": "ICS Repeater One.svg",
+   "files": [
+    "ICS Repeat One.svg",
+    "ICS Substitute One.svg",
+    "ICS Substitute 1.svg",
+    "ICS Repeater 1.svg"
+   ]
+  },
+  {
+   "name": "Second Substitute",
+   "id": "SUBSTITUTE-2",
+   "difficulty": 3,
+   "note": "Repeats the second flag of the same kind higher up in the hoist.",
+   "aliases": [
+    "Second repeater",
+    "Repeater 2",
+    "Substitute 2"
+   ],
+   "file": "ICS Repeater Two.svg",
+   "files": [
+    "ICS Repeat Two.svg",
+    "ICS Substitute Two.svg",
+    "ICS Substitute 2.svg",
+    "ICS Repeater 2.svg"
+   ]
+  },
+  {
+   "name": "Third Substitute",
+   "id": "SUBSTITUTE-3",
+   "difficulty": 3,
+   "note": "Repeats the third flag of the same kind higher up in the hoist.",
+   "aliases": [
+    "Third repeater",
+    "Repeater 3",
+    "Substitute 3"
+   ],
+   "file": "ICS Repeater Three.svg",
+   "files": [
+    "ICS Repeat Three.svg",
+    "ICS Substitute Three.svg",
+    "ICS Substitute 3.svg",
+    "ICS Repeater 3.svg"
+   ]
+  },
+  {
+   "name": "Fourth Substitute",
+   "id": "SUBSTITUTE-4",
+   "difficulty": 3,
+   "note": "Repeats the fourth flag of the same kind higher up in the hoist.",
+   "aliases": [
+    "Fourth repeater",
+    "Repeater 4",
+    "Substitute 4"
+   ],
+   "file": "ICS Repeater Four.svg",
+   "files": [
+    "ICS Repeat Four.svg",
+    "ICS Substitute Four.svg",
+    "ICS Substitute 4.svg",
+    "ICS Repeater 4.svg"
+   ]
+  },
+  {
+   "name": "Answering Pennant",
+   "id": "ANSWER",
+   "difficulty": 3,
+   "note": "Acknowledges a signal; also the code pennant.",
+   "aliases": [
+    "Code pennant",
+    "Answer"
+   ],
+   "file": "ICS Answer.svg"
+  }
+ ]
+}

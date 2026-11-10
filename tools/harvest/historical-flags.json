@@ -1,0 +1,529 @@
+{
+ "id": "historical-flags",
+ "title": "Historical Flags",
+ "subtitle": "Raven banners, revolutions and famous flags of the past",
+ "category": "historical",
+ "group": "Historical flags",
+ "folder": "HistoricalFlags",
+ "ignoredWords": [
+  "flag",
+  "banner",
+  "the",
+  "of"
+ ],
+ "items": [
+  {
+   "name": "Raven banner",
+   "difficulty": 1,
+   "note": "Viking era. Flown by Norse chieftains; said to flap its wings before a victory.",
+   "aliases": [
+    "Raven flag",
+    "Hrafnsmerki"
+   ],
+   "files": [
+    "Raven Banner.svg"
+   ]
+  },
+  {
+   "name": "Oriflamme",
+   "difficulty": 2,
+   "note": "The sacred red battle standard of the French kings, from the 12th century.",
+   "aliases": [],
+   "files": [
+    "Oriflamme.svg",
+    "Oriflamme de France.svg"
+   ]
+  },
+  {
+   "name": "Labarum",
+   "difficulty": 2,
+   "note": "Constantine the Great's standard with the Chi-Rho, from AD 312.",
+   "aliases": [
+    "Chi-Rho"
+   ],
+   "files": [
+    "Labarum of Constantine the Great.svg",
+    "Labarum.svg"
+   ]
+  },
+  {
+   "name": "Roman vexillum",
+   "difficulty": 1,
+   "note": "A Roman military standard with SPQR.",
+   "aliases": [
+    "Vexillum",
+    "SPQR"
+   ],
+   "files": [
+    "Vexilloid of the Roman Empire.svg"
+   ]
+  },
+  {
+   "name": "Betsy Ross flag",
+   "difficulty": 1,
+   "note": "An early US flag with 13 stars in a circle, 1777.",
+   "aliases": [
+    "Betsy Ross"
+   ],
+   "files": [
+    "Flag of the United States (1777–1795).svg",
+    "Betsy Ross flag.svg"
+   ]
+  },
+  {
+   "name": "Grand Union Flag",
+   "difficulty": 2,
+   "note": "The first flag of the United Colonies, 1775–1777.",
+   "aliases": [
+    "Continental Colors",
+    "Continental Union Flag"
+   ],
+   "files": [
+    "Grand Union Flag.svg"
+   ]
+  },
+  {
+   "name": "Gadsden flag",
+   "difficulty": 1,
+   "note": "'Don't tread on me', designed in 1775.",
+   "aliases": [
+    "Don't Tread on Me"
+   ],
+   "files": [
+    "Gadsden flag.svg"
+   ]
+  },
+  {
+   "name": "Bennington flag",
+   "difficulty": 3,
+   "note": "A Revolutionary War-era flag with '76'.",
+   "aliases": [
+    "Spirit of 76"
+   ],
+   "files": [
+    "Bennington flag.svg"
+   ]
+  },
+  {
+   "name": "Serapis flag",
+   "difficulty": 3,
+   "note": "Flown by John Paul Jones in 1779.",
+   "aliases": [
+    "John Paul Jones"
+   ],
+   "files": [
+    "Serapis flag.svg"
+   ]
+  },
+  {
+   "name": "Star-Spangled Banner",
+   "difficulty": 2,
+   "note": "The 15-star flag of 1795–1818 that inspired the US anthem.",
+   "aliases": [
+    "15-star flag"
+   ],
+   "files": [
+    "Flag of the United States (1795-1818).svg",
+    "Flag of the United States (1795–1818).svg"
+   ]
+  },
+  {
+   "name": "Bear Flag",
+   "difficulty": 2,
+   "note": "The 1846 Bear Flag of the California Republic.",
+   "aliases": [
+    "California Republic"
+   ],
+   "files": [
+    "Bear Flag Revolt flag.svg"
+   ]
+  },
+  {
+   "name": "Burnet flag",
+   "difficulty": 3,
+   "note": "The Republic of Texas's first national flag, 1836–1839.",
+   "aliases": [
+    "Republic of Texas"
+   ],
+   "files": [
+    "Flag of the Republic of Texas (1836–1839).svg",
+    "Burnet Flag.svg"
+   ]
+  },
+  {
+   "name": "Union Flag (1606)",
+   "difficulty": 1,
+   "note": "The first Union Flag, combining England's and Scotland's crosses.",
+   "aliases": [
+    "King's Colours",
+    "Great Britain"
+   ],
+   "files": [
+    "Flag of Great Britain (1707–1800).svg"
+   ]
+  },
+  {
+   "name": "Commonwealth of England",
+   "difficulty": 3,
+   "note": "The Protectorate's flag, 1658–1659.",
+   "aliases": [
+    "Protectorate"
+   ],
+   "files": [
+    "Flag of The Protectorate (1658-1659).svg",
+    "Flag of the Commonwealth of England (1649-1651).svg"
+   ]
+  },
+  {
+   "name": "Cross of Burgundy",
+   "difficulty": 2,
+   "note": "Spain's military flag from the 16th century, carried to the Americas.",
+   "aliases": [
+    "Burgundy cross"
+   ],
+   "files": [
+    "Flag of Cross of Burgundy.svg"
+   ]
+  },
+  {
+   "name": "Beauceant",
+   "difficulty": 2,
+   "note": "The black-and-white banner of the Knights Templar.",
+   "aliases": [
+    "Knights Templar",
+    "Templars"
+   ],
+   "files": [
+    "Beauceant.svg",
+    "Bauceant.svg"
+   ]
+  },
+  {
+   "name": "Knights Templar cross",
+   "difficulty": 3,
+   "note": "The red cross of the Templars.",
+   "aliases": [
+    "Templar cross"
+   ],
+   "files": [
+    "Cross of the Knights Templar.svg"
+   ]
+  },
+  {
+   "name": "Teutonic Order",
+   "difficulty": 2,
+   "note": "The black cross of the Teutonic Knights.",
+   "aliases": [
+    "Teutonic Knights"
+   ],
+   "files": [
+    "Flag of the Teutonic Order.svg"
+   ]
+  },
+  {
+   "name": "Knights Hospitaller",
+   "difficulty": 2,
+   "note": "The white cross on red of the Order of St John.",
+   "aliases": [
+    "Order of St John",
+    "Hospitallers"
+   ],
+   "files": [
+    "Flag of the Order of St. John (various).svg",
+    "Flag of the Knights Hospitaller.svg"
+   ]
+  },
+  {
+   "name": "Irish Republic (Easter Rising)",
+   "difficulty": 3,
+   "note": "Flown over the GPO in Dublin in the 1916 Easter Rising.",
+   "aliases": [
+    "Easter Rising",
+    "Irish Republic"
+   ],
+   "files": [
+    "Irish Republic Flag.svg",
+    "Flag of the Irish Republic (1916).svg"
+   ]
+  },
+  {
+   "name": "Starry Plough",
+   "difficulty": 2,
+   "note": "The Irish Citizen Army's flag, 1914.",
+   "aliases": [
+    "Irish Citizen Army"
+   ],
+   "files": [
+    "Starry Plough flag (original).svg",
+    "Starry Plough flag.svg"
+   ]
+  },
+  {
+   "name": "Harp flag (Green Flag)",
+   "difficulty": 2,
+   "note": "Ireland's green harp flag, used since the 17th century.",
+   "aliases": [
+    "Green Flag",
+    "Irish harp"
+   ],
+   "files": [
+    "Green harp flag of Ireland.svg"
+   ]
+  },
+  {
+   "name": "Tricolore of 1794",
+   "difficulty": 3,
+   "note": "France's tricolour as first adopted, with red at the hoist.",
+   "aliases": [
+    "France 1790"
+   ],
+   "files": [
+    "Flag of France (1790–1794).svg"
+   ]
+  },
+  {
+   "name": "Kingdom of France (fleur-de-lis)",
+   "difficulty": 2,
+   "note": "The royal white flag of Bourbon France.",
+   "aliases": [
+    "Bourbon flag",
+    "Royal France"
+   ],
+   "files": [
+    "Royal flag of France.svg"
+   ]
+  },
+  {
+   "name": "Bonnie Blue Flag",
+   "difficulty": 2,
+   "note": "A single white star on blue, first flown by the Republic of West Florida in 1810.",
+   "aliases": [
+    "Republic of West Florida",
+    "West Florida"
+   ],
+   "files": [
+    "Bonnie Blue Flag.svg"
+   ]
+  },
+  {
+   "name": "Liberty Tree flag",
+   "difficulty": 3,
+   "note": "A 1765 flag of the Sons of Liberty.",
+   "aliases": [
+    "Sons of Liberty",
+    "Rebellious Stripes"
+   ],
+   "files": [
+    "Sons of Liberty flag.svg"
+   ]
+  },
+  {
+   "name": "Appeal to Heaven",
+   "difficulty": 2,
+   "note": "The Pine Tree Flag of George Washington's cruisers, 1775.",
+   "aliases": [
+    "Pine Tree Flag"
+   ],
+   "files": [
+    "Pine Tree Flag.svg"
+   ]
+  },
+  {
+   "name": "Eureka Flag",
+   "difficulty": 2,
+   "note": "Flown at the Eureka Stockade rebellion in Australia, 1854.",
+   "aliases": [
+    "Southern Cross",
+    "Eureka Stockade"
+   ],
+   "files": [
+    "Eureka Flag.svg"
+   ]
+  },
+  {
+   "name": "Australian Red Ensign",
+   "difficulty": 3,
+   "note": "Australia's merchant ensign, flown on land by many until 1954.",
+   "aliases": [],
+   "files": [
+    "Flag of Australia (Red Ensign).svg",
+    "Australian Red Ensign.svg"
+   ]
+  },
+  {
+   "name": "Canadian Red Ensign",
+   "difficulty": 2,
+   "note": "Canada's flag in practice until the Maple Leaf of 1965.",
+   "aliases": [
+    "Red Ensign"
+   ],
+   "files": [
+    "Canadian Red Ensign (1957-1965).svg",
+    "Canadian Red Ensign 1957-1965.svg"
+   ]
+  },
+  {
+   "name": "Pearson Pennant",
+   "difficulty": 3,
+   "note": "Lester Pearson's 1964 proposal for Canada's flag.",
+   "aliases": [
+    "Pearson flag"
+   ],
+   "files": [
+    "Pearson Pennant.svg"
+   ]
+  },
+  {
+   "name": "Flag of the Ottoman Navy (1793)",
+   "difficulty": 3,
+   "note": "The Ottoman naval flag of 1793.",
+   "aliases": [],
+   "files": [
+    "Ottoman Navy Flag (1793).svg",
+    "Flag of the Ottoman Empire (1793–1844).svg"
+   ]
+  },
+  {
+   "name": "Zulfiqar flag",
+   "difficulty": 3,
+   "note": "A flag with the sword of Ali, used in the Islamic world.",
+   "aliases": [
+    "Zulfiqar"
+   ],
+   "files": [
+    "Zulfiqar flag.svg",
+    "Ottoman Zulfikar flag.svg"
+   ]
+  },
+  {
+   "name": "Black Standard",
+   "difficulty": 3,
+   "note": "The Abbasid black banner.",
+   "aliases": [
+    "Rayat al-Uqab"
+   ],
+   "files": [
+    "Flag of the Abbasid Caliphate.svg"
+   ]
+  },
+  {
+   "name": "Flag of the Arab Revolt",
+   "difficulty": 2,
+   "note": "The 1916 revolt against the Ottomans; the model for many Arab flags.",
+   "aliases": [
+    "Arab Revolt"
+   ],
+   "files": [
+    "Flag of Hejaz 1917.svg",
+    "Flag of the Arab Revolt.svg"
+   ]
+  },
+  {
+   "name": "Yellow Dragon Flag",
+   "difficulty": 1,
+   "note": "The Qing dynasty's flag, 1889–1912.",
+   "aliases": [
+    "Qing flag"
+   ],
+   "files": [
+    "Flag of China (1889–1912).svg"
+   ]
+  },
+  {
+   "name": "Five-Coloured Flag",
+   "difficulty": 2,
+   "note": "The Republic of China's first flag, 1912–1928.",
+   "aliases": [
+    "Five Races Under One Union"
+   ],
+   "files": [
+    "Flag of China (1912–1928).svg"
+   ]
+  },
+  {
+   "name": "Tricolour of Haiti (1803)",
+   "difficulty": 3,
+   "note": "Made by tearing the white out of the French tricolour.",
+   "aliases": [
+    "Haiti 1803"
+   ],
+   "files": [
+    "Flag of Haiti (1803).svg",
+    "Flag of Haiti (1803–1804).svg"
+   ]
+  },
+  {
+   "name": "Vexilloid of the Achaemenid Empire",
+   "difficulty": 2,
+   "note": "The falcon standard of Cyrus the Great.",
+   "aliases": [
+    "Derafsh Shahbazi",
+    "Achaemenid"
+   ],
+   "files": [
+    "Standard of Cyrus the Great (Achaemenid Empire).svg"
+   ]
+  },
+  {
+   "name": "Derafsh Kaviani",
+   "difficulty": 2,
+   "note": "The legendary royal banner of the Sasanian kings.",
+   "aliases": [
+    "Kaviani"
+   ],
+   "files": [
+    "Derafsh Kaviani flag of the late Sassanid Empire.svg",
+    "Derafsh Kaviani.svg"
+   ]
+  },
+  {
+   "name": "Banner of Arms of Wales",
+   "difficulty": 3,
+   "note": "The arms of the princes of Gwynedd.",
+   "aliases": [
+    "Gwynedd"
+   ],
+   "files": [
+    "Banner of the Princes of Wales.svg",
+    "Royal Badge of Wales (1953).svg"
+   ]
+  },
+  {
+   "name": "Senyera of Aragon",
+   "difficulty": 2,
+   "note": "The red and gold stripes of the Crown of Aragon.",
+   "aliases": [
+    "Aragon"
+   ],
+   "files": [
+    "Royal Banner of Aragón.svg"
+   ]
+  },
+  {
+   "name": "White flag",
+   "difficulty": 1,
+   "note": "The flag of truce and surrender.",
+   "aliases": [
+    "Surrender",
+    "Truce"
+   ],
+   "files": [
+    "White flag icon.svg",
+    "White flag.svg"
+   ]
+  },
+  {
+   "name": "Rainbow peace flag",
+   "difficulty": 2,
+   "note": "The Italian PACE flag, first used in 1961.",
+   "aliases": [
+    "PACE",
+    "Peace"
+   ],
+   "files": [
+    "Peace flag.svg",
+    "Bandiera della pace.svg"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,176 @@
+{
+ "id": "antarctic",
+ "title": "Antarctic Flags",
+ "subtitle": "Territorial claims and flags of Antarctica",
+ "category": "national",
+ "group": "Antarctica",
+ "folder": "Antarctic",
+ "flagNote": "No country's claim in Antarctica is universally recognised; the Antarctic Treaty sets claims aside.",
+ "ignoredWords": [
+  "antarctic",
+  "antarctica",
+  "territory",
+  "the",
+  "of"
+ ],
+ "items": [
+  {
+   "name": "Argentine Antarctica",
+   "difficulty": 2,
+   "note": "Claimed by Argentina as part of Tierra del Fuego province, whose flag it flies.",
+   "aliases": [
+    "Antártida Argentina",
+    "Tierra del Fuego"
+   ],
+   "files": [
+    "Flag of Tierra del Fuego Province in Argentina.svg",
+    "Flag of Tierra del Fuego Province.svg"
+   ]
+  },
+  {
+   "name": "Chilean Antarctic Territory",
+   "difficulty": 2,
+   "note": "Claimed by Chile as part of the Magallanes region.",
+   "aliases": [
+    "Antártica Chilena",
+    "Magallanes"
+   ],
+   "files": [
+    "Flag of Magallanes, Chile.svg",
+    "Flag of Magallanes y la Antártica Chilena, Chile.svg",
+    "Flag of the Magallanes and Chilean Antarctica Region.svg"
+   ]
+  },
+  {
+   "name": "British Antarctic Territory",
+   "difficulty": 1,
+   "note": "The UK's claim, overlapping Argentina's and Chile's.",
+   "aliases": [
+    "BAT"
+   ],
+   "files": [
+    "Flag of the British Antarctic Territory.svg"
+   ]
+  },
+  {
+   "name": "French Southern and Antarctic Lands",
+   "difficulty": 2,
+   "note": "Including Adélie Land on the Antarctic mainland.",
+   "aliases": [
+    "TAAF",
+    "Adélie Land",
+    "Adelie Land"
+   ],
+   "files": [
+    "Flag of the French Southern and Antarctic Lands.svg"
+   ]
+  },
+  {
+   "name": "Ross Dependency",
+   "difficulty": 3,
+   "note": "New Zealand's claim. Its flag is unofficial.",
+   "aliases": [
+    "Ross"
+   ],
+   "files": [
+    "Flag of the Ross Dependency (proposed).svg",
+    "Flag of the Ross Dependency.svg"
+   ]
+  },
+  {
+   "name": "Australian Antarctic Territory",
+   "difficulty": 3,
+   "note": "Australia's claim, the largest in Antarctica. Its flag is unofficial.",
+   "aliases": [
+    "AAT"
+   ],
+   "files": [
+    "Flag of the Australian Antarctic Territory (unofficial).svg",
+    "Flag of the Australian Antarctic Territory.svg"
+   ]
+  },
+  {
+   "name": "Queen Maud Land",
+   "difficulty": 3,
+   "note": "Norway's claim, which flies the Norwegian flag.",
+   "aliases": [
+    "Dronning Maud Land"
+   ],
+   "asset": "Countries/Norway"
+  },
+  {
+   "name": "South Georgia and the South Sandwich Islands",
+   "difficulty": 2,
+   "note": "A British territory on the edge of the Southern Ocean.",
+   "aliases": [
+    "South Georgia"
+   ],
+   "files": [
+    "Flag of South Georgia and the South Sandwich Islands.svg"
+   ]
+  },
+  {
+   "name": "Antarctic Treaty",
+   "difficulty": 2,
+   "note": "The flag of the Antarctic Treaty System.",
+   "aliases": [
+    "Antarctic Treaty System"
+   ],
+   "files": [
+    "Flag of the Antarctic Treaty.svg"
+   ]
+  },
+  {
+   "name": "True South",
+   "difficulty": 1,
+   "note": "Designed by Evan Townsend in 2018 and flown by many research stations.",
+   "aliases": [
+    "True South flag"
+   ],
+   "files": [
+    "True South Antarctic Flag.svg"
+   ]
+  },
+  {
+   "name": "Antarctica (Graham Bartram)",
+   "difficulty": 2,
+   "note": "A white map of Antarctica on blue, designed by Graham Bartram in 1996.",
+   "aliases": [
+    "Graham Bartram",
+    "Antarctica"
+   ],
+   "files": [
+    "Proposed flag of Antarctica (Graham Bartram).svg"
+   ]
+  },
+  {
+   "name": "Antarctica (Whitney Smith)",
+   "difficulty": 3,
+   "note": "Whitney Smith's 1978 proposal.",
+   "aliases": [
+    "Whitney Smith"
+   ],
+   "files": [
+    "Proposed flag of Antarctica (Whitney Smith).svg"
+   ]
+  },
+  {
+   "name": "Heard Island and McDonald Islands",
+   "difficulty": 3,
+   "note": "An Australian territory; uses Australia's flag.",
+   "aliases": [
+    "Heard Island"
+   ],
+   "asset": "Countries/Australia"
+  },
+  {
+   "name": "Westarctica",
+   "difficulty": 3,
+   "note": "A micronation claiming Marie Byrd Land, the largest unclaimed area on Earth.",
+   "aliases": [],
+   "files": [
+    "Flag of Westarctica.svg"
+   ]
+  }
+ ]
+}

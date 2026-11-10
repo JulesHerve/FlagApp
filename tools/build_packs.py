@@ -553,7 +553,9 @@ def select_composite(manifest, report):
 
 def build_pack(manifest, report, notes, flag_sources, nicheness):
     admin0 = is_admin0(manifest["source"])
-    composite = manifest["source"] == "composite"
+    # "none": a pack of flags with no place on the map (signal flags, pirates, standards…).
+    mapless = manifest["source"] == "none"
+    composite = manifest["source"] in ("composite", "none")
     source = [] if composite else load_source(manifest["source"])
     precision = manifest.get("precision", 3)
     folder = manifest["folder"]
@@ -561,8 +563,8 @@ def build_pack(manifest, report, notes, flag_sources, nicheness):
     flag_rows = subdivision_flags(manifest.get("country_filter", "")) if flag_mode == "subdivision" else {}
     used_flag_codes = set()
 
-    if manifest["source"] == "composite":
-        selected = select_composite(manifest, report)
+    if composite:
+        selected = [(r["id"], []) for r in manifest["regions"]] if mapless else select_composite(manifest, report)
         admin0 = False
         # Each region's description doubles as its overrides (name, flagUrl, point, …).
         manifest.setdefault("overrides", {}).update({r["id"]: r for r in manifest["regions"]})
@@ -579,7 +581,7 @@ def build_pack(manifest, report, notes, flag_sources, nicheness):
             features.append({"type": "Feature", "properties": {"_rid": key}, "geometry": feat["geometry"]})
     workdir = os.path.join(CACHE, "work")
     os.makedirs(workdir, exist_ok=True)
-    simplified = simplify(features, manifest, workdir, dissolve=any(len(f) > 1 for _, f in selected))
+    simplified = {} if mapless else simplify(features, manifest, workdir, dissolve=any(len(f) > 1 for _, f in selected))
 
     overrides = manifest.get("overrides", {})
     total_area = sum(area_km2(polygons_of(f["geometry"])) for _, feats in selected for f in feats)
@@ -715,12 +717,12 @@ def build_pack(manifest, report, notes, flag_sources, nicheness):
         "level": level_for(found[0]) if found else None,
         "group": manifest.get("group"),
         "country": manifest.get("country"),
-        "camera": manifest.get("camera") or camera_for(regions),
+        "camera": manifest.get("camera") or ({"center": [0, 0], "span": [170, 360]} if mapless else camera_for(regions)),
         "ignoredWords": manifest.get("ignoredWords", []),
         "hasMap": False if manifest.get("source") == "none" else None,
         "disputedNote": manifest.get("disputedNote"),
         "flagNote": manifest.get("flagNote"),
-        "attribution": [ATTRIBUTION_NE, flag_attribution],
+        "attribution": [flag_attribution] if mapless else [ATTRIBUTION_NE, flag_attribution],
         "regions": regions,
     }
     return {k: v for k, v in pack.items() if v is not None}
@@ -830,6 +832,10 @@ def build_catalog(built, nicheness, ranked_flags, report, flag_sources):
             if isinstance(icon, dict):
                 flag_sources[icon["asset"]] = icon["url"]
                 icon = icon["asset"]
+            if icon and not os.path.exists(os.path.join(OUT_FLAGS, icon + ".png")):
+                if entry["available"]:
+                    report.append(f"[{entry['id']}] catalog icon {icon} has no image")
+                icon = None
             country_flag = icon or flag_for_country(built, entry.get("country"))
             if country_flag:
                 entry["countryFlag"] = country_flag
