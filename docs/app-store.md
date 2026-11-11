@@ -70,7 +70,7 @@ Matches `ios.privacyManifests` in `flaggapp/app.json`. In App Store Connect → 
 - Sign-in is optional; the app works fully without an account (5.1.1).
 - In-app account deletion, which also deletes synced data and revokes the Sign in with Apple
   token (5.1.1(v)).
-- **Restore Purchases** button (You → Account & settings, and the paywall) (3.1.1).
+- **Restore purchases** row (You → Account & settings), and purchases restore automatically at launch (3.1.1).
 - Privacy manifest (`ios.privacyManifests` in `app.json`); `ios.config.usesNonExemptEncryption: false` (export compliance).
 - Terms of use link: Apple's standard EULA (`AppLinks.termsOfUse`).
 - Disputed territories are labelled neutrally with notes.
