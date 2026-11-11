@@ -1,7 +1,7 @@
-import * as Haptics from 'expo-haptics';
 import { Pressable } from 'react-native';
 
 import { regionKey } from '@/data/regions';
+import { haptics } from '@/lib/haptics';
 import { toggleFavourite } from '@/services/activity';
 import { useAppStore } from '@/state/store';
 import { usePalette } from '@/theme';
@@ -12,7 +12,7 @@ import { Button } from './ui';
 export const useOnShelf = (packID: string, regionID: string) => useAppStore((s) => Boolean(s.favourites[regionKey(packID, regionID)]));
 
 function toggle(packID: string, regionID: string) {
-  void Haptics.selectionAsync().catch(() => {});
+  haptics.success();
   toggleFavourite(packID, regionID);
 }
 

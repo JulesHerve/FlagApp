@@ -747,13 +747,22 @@ def camera_for(regions):
 
 
 def build_basemap():
-    """Coarse world land outlines drawn beneath every pack for geographic context."""
-    features = load_source("ne_110m_land")
+    """World land outlines drawn beneath every pack for geographic context. From Natural
+    Earth's 1:50m land, the same scale as the country shapes, lightly simplified, so coasts
+    line up with the packs' regions (the 1:110m land used before was visibly off when zoomed in)."""
+    workdir = os.path.join(CACHE, "work")
+    os.makedirs(workdir, exist_ok=True)
+    dst = os.path.join(workdir, "basemap.out.geojson")
+    subprocess.run([MAPSHAPER, "-i", source_path("ne_50m_land"), "-filter-islands", "min-area=150km2",
+                    "-simplify", "45%", "keep-shapes", "-o", dst, "format=geojson", "precision=0.01"],
+                   check=True, capture_output=True)
+    with open(dst, encoding="utf-8") as f:
+        features = json.load(f)["features"]
     polygons = []
     for feat in features:
         for poly in polygons_of(feat["geometry"]):
             # Skip Antarctica: it wraps the whole globe and breaks Mercator rendering.
-            if poly and ring_area_km2(poly[0]) > 2000 and max(p[1] for p in poly[0]) > -60:
+            if poly and max(p[1] for p in poly[0]) > -60:
                 polygons.append([flatten_ring(poly[0], 2)])
     return {"attribution": ATTRIBUTION_NE, "polygons": polygons}
 
@@ -923,7 +932,7 @@ def main(argv):
             print(f"wrote {pack_id}: {os.path.getsize(pack_path) // 1024} KB")
     if not wanted:
         # Packs whose manifest was removed (e.g. a country moved to SKIP).
-        generated = {"basemap", "catalog", "flag-of-the-day", "niche", "flag-directory", "flag-colours", "flag-shapes"}
+        generated = {"basemap", "catalog", "flag-of-the-day", "niche", "flag-directory", "flag-colours", "flag-shapes", "flag-tones"}
         for filename in os.listdir(OUT_PACKS):
             name, ext = os.path.splitext(filename)
             if ext == ".json" and name not in built and name not in generated:

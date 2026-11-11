@@ -18,15 +18,20 @@ import { nichePacks } from '@/lib/niches';
 import { usePackProgress } from '@/state/hooks';
 import { Fonts, usePalette } from '@/theme';
 
-/** Learn by kind of place; "lost" (former countries) shows as Historical here. */
+/** Learn by kind of flag. Each filter shows the packs of one or more niches (src/lib/niches.ts). */
 const CATEGORIES = [
-  { id: 'all', title: 'All' },
-  { id: 'countries', title: 'Countries' },
-  { id: 'states', title: 'States & provinces' },
-  { id: 'counties', title: 'Counties & shires' },
-  { id: 'towns', title: 'Cities & towns' },
-  { id: 'islands', title: 'Islands' },
-  { id: 'lost', title: 'Historical' },
+  { id: 'all', title: 'All', niches: [] },
+  { id: 'countries', title: 'Countries', niches: ['countries'] },
+  { id: 'states', title: 'States & provinces', niches: ['states'] },
+  { id: 'counties', title: 'Counties & shires', niches: ['counties'] },
+  { id: 'towns', title: 'Cities & towns', niches: ['towns'] },
+  { id: 'islands', title: 'Islands', niches: ['islands'] },
+  { id: 'lost', title: 'Historical', niches: ['lost'] },
+  { id: 'peoples', title: 'Peoples & disputed lands', niches: ['peoples'] },
+  { id: 'organisations', title: 'Organisations & international', niches: ['organisations', 'signals'] },
+  { id: 'heads', title: 'Heads of state', niches: ['royals'] },
+  { id: 'bonus', title: 'Bonus', niches: ['micronations', 'pirates'] },
+  { id: 'design', title: 'Flags by design', niches: ['design'] },
 ] as const;
 
 type CategoryID = (typeof CATEGORIES)[number]['id'];
@@ -54,7 +59,7 @@ export default function LearnScreen() {
     .slice(0, 3);
   const categoryPacks = category === 'all'
     ? []
-    : (packsByCategory[category] ?? [])
+    : [...new Set(CATEGORIES.find((item) => item.id === category)!.niches.flatMap((niche) => packsByCategory[niche] ?? []))]
         .map((id) => catalogEntry(id))
         .filter((entry) => entry != null)
         .sort((a, b) => entryLevel(a) - entryLevel(b) || (a.niche ?? 0) - (b.niche ?? 0));

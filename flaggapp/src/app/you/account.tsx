@@ -159,7 +159,7 @@ function PurchasesSection() {
       )}
       <Separator />
       {mode === 'store' ? (
-        <Row title="Restore Purchases" onPress={() => void restorePurchases()} />
+        <Row title="Restore purchases" subtitle="Purchases also come back on their own when the app opens." onPress={() => void restorePurchases()} />
       ) : (
         <View style={{ padding: 12 }}>
           <Button title="Reset test purchases" kind="plain" size="small" onPress={resetTestPurchases} />

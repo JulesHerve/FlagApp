@@ -18,29 +18,27 @@
   "regions": [
     {
       "id": "AFGHANISTAN",
-      "name": "Afghanistan",
+      "name": "President of Afghanistan",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Standard_of_the_President_of_Afghanistan_%282004-2021%29.svg/500px-Standard_of_the_President_of_Afghanistan_%282004-2021%29.svg.png",
       "aliases": [
-        "Afghanistan",
-        "President of Afghanistan"
+        "Afghanistan"
       ],
       "note": "Used 2004–2021."
     },
     {
       "id": "CZECHOSLOVAKIA",
-      "name": "Czechoslovakia",
+      "name": "President of Czechoslovakia",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Flag_of_the_President_of_Czechoslovakia_%281920-1939%2C_1945-1960%29.svg/500px-Flag_of_the_President_of_Czechoslovakia_%281920-1939%2C_1945-1960%29.svg.png",
       "aliases": [
-        "Czechoslovakia",
-        "President of Czechoslovakia"
+        "Czechoslovakia"
       ],
       "note": "Used 1920–1939, 1945–1960."
     },
     {
       "id": "STATE-OF-EAST-INDONESIA",
-      "name": "State of East Indonesia",
+      "name": "President of the State of East Indonesia",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Flag_of_the_President_of_East_Indonesia.svg/500px-Flag_of_the_President_of_East_Indonesia.svg.png",
       "aliases": [
@@ -51,62 +49,57 @@
     },
     {
       "id": "EAST-GERMANY",
-      "name": "East Germany",
+      "name": "President of East Germany",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Flag_of_the_President_of_East_Germany_%281955%E2%80%931960%29.svg/500px-Flag_of_the_President_of_East_Germany_%281955%E2%80%931960%29.svg.png",
       "aliases": [
-        "East Germany",
-        "President of East Germany"
+        "East Germany"
       ],
       "note": "Used 1955–1960."
     },
     {
       "id": "CHECHEN-REPUBLIC-OF-ICHKERIA",
-      "name": "Chechen Republic of Ichkeria",
+      "name": "President of Chechen Republic of Ichkeria",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Ichkeria_president_flag.png/500px-Ichkeria_president_flag.png",
       "aliases": [
-        "Chechen Republic of Ichkeria",
-        "President of Chechen Republic of Ichkeria"
+        "Chechen Republic of Ichkeria"
       ],
       "note": "Used 1991–2007."
     },
     {
       "id": "INDIA",
-      "name": "India",
+      "name": "President of India",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Flag_of_the_President_of_India_%281950%E2%80%931971%29.svg/500px-Flag_of_the_President_of_India_%281950%E2%80%931971%29.svg.png",
       "aliases": [
-        "India",
-        "President of India"
+        "India"
       ],
       "note": "Used 1950–1971."
     },
     {
       "id": "RHODESIA",
-      "name": "Rhodesia",
+      "name": "President of Rhodesia",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Flag_of_the_President_of_Rhodesia_%281970%E2%80%931979%29.svg/500px-Flag_of_the_President_of_Rhodesia_%281970%E2%80%931979%29.svg.png",
       "aliases": [
-        "Rhodesia",
-        "President of Rhodesia"
+        "Rhodesia"
       ],
       "note": "Used 1970–1979."
     },
     {
       "id": "SOUTH-AFRICA",
-      "name": "South Africa",
+      "name": "President of South Africa",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Flag_of_the_President_of_South_Africa_%281984%E2%80%931994%29.svg/500px-Flag_of_the_President_of_South_Africa_%281984%E2%80%931994%29.svg.png",
       "aliases": [
-        "South Africa",
-        "President of South Africa"
+        "South Africa"
       ],
       "note": "Used 1984–1994."
     },
     {
       "id": "SECOND-SPANISH-REPUBLIC",
-      "name": "Second Spanish Republic",
+      "name": "President of the Second Spanish Republic",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Estandarte_Presidencial_NA.svg/500px-Estandarte_Presidencial_NA.svg.png",
       "aliases": [
@@ -117,18 +110,17 @@
     },
     {
       "id": "SRI-LANKA",
-      "name": "Sri Lanka",
+      "name": "President of Sri Lanka",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Flag_of_the_President_of_Sri_Lanka_%282015%E2%80%932019%29.svg/500px-Flag_of_the_President_of_Sri_Lanka_%282015%E2%80%932019%29.svg.png",
       "aliases": [
-        "Sri Lanka",
-        "President of Sri Lanka"
+        "Sri Lanka"
       ],
       "note": "Used 1972–2022 (this design 2015–2019)."
     },
     {
       "id": "UNITED-ARAB-REPUBLIC",
-      "name": "United Arab Republic",
+      "name": "President of the United Arab Republic",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Standard_of_the_President_of_United_Arab_Republic_%281958%E2%80%931971%29.svg/500px-Standard_of_the_President_of_United_Arab_Republic_%281958%E2%80%931971%29.svg.png",
       "aliases": [
@@ -139,221 +131,235 @@
     },
     {
       "id": "UPPER-VOLTA",
-      "name": "Upper Volta",
+      "name": "President of Upper Volta",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Presidential_Standard_of_Upper_Volta_%281959-1984%29.svg/500px-Presidential_Standard_of_Upper_Volta_%281959-1984%29.svg.png",
       "aliases": [
-        "Upper Volta",
-        "President of Upper Volta"
+        "Upper Volta"
       ],
       "note": "Used 1959–1984."
     },
     {
       "id": "SOUTH-VIETNAM",
-      "name": "South Vietnam",
+      "name": "President of South Vietnam",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Presidential_Standard_of_South_Vietnam_%281955%E2%80%931963%29.svg/500px-Presidential_Standard_of_South_Vietnam_%281955%E2%80%931963%29.svg.png",
       "aliases": [
-        "South Vietnam",
-        "President of South Vietnam"
+        "South Vietnam"
       ],
       "note": "Used 1955–1963."
     },
     {
       "id": "FINLAND-19201978",
-      "name": "Finland (1920–1978)",
+      "name": "President of Finland (1920–1978)",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Flag_of_the_President_of_Finland_%281920%E2%80%931944_and_1946%E2%80%931978%29.svg/500px-Flag_of_the_President_of_Finland_%281920%E2%80%931944_and_1946%E2%80%931978%29.svg.png",
       "aliases": [
         "Finland",
-        "President of Finland"
+        "President of Finland",
+        "Finland (1920–1978)"
       ],
       "note": "Used 1920–1944 and 1946–1978."
     },
     {
       "id": "GABON-19601990",
-      "name": "Gabon (1960–1990)",
+      "name": "President of Gabon (1960–1990)",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Flag_of_the_President_of_Gabon_%281960%E2%80%931990%29.svg/500px-Flag_of_the_President_of_Gabon_%281960%E2%80%931990%29.svg.png",
       "aliases": [
         "Gabon",
-        "President of Gabon"
+        "President of Gabon",
+        "Gabon (1960–1990)"
       ],
       "note": "Used 1960–1990."
     },
     {
       "id": "PHILIPPINES-19351946",
-      "name": "Philippines (1935–1946)",
+      "name": "President of the Philippines (1935–1946)",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Flag_of_the_President_of_the_Philippines_%281935%E2%80%931940%2C_1941%E2%80%931946%29.svg/500px-Flag_of_the_President_of_the_Philippines_%281935%E2%80%931940%2C_1941%E2%80%931946%29.svg.png",
       "aliases": [
         "Philippines",
-        "President of Philippines"
+        "President of Philippines",
+        "Philippines (1935–1946)"
       ],
       "note": "Used 1935–1946."
     },
     {
       "id": "EGYPT-19721984",
-      "name": "Egypt (1972–1984)",
+      "name": "President of Egypt (1972–1984)",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Presidential_Standard_of_Egypt_1972-1984.svg/500px-Presidential_Standard_of_Egypt_1972-1984.svg.png",
       "aliases": [
         "Egypt",
-        "President of Egypt"
+        "President of Egypt",
+        "Egypt (1972–1984)"
       ],
       "note": "Used 1972–1984."
     },
     {
       "id": "KAZAKHSTAN-19952012",
-      "name": "Kazakhstan (1995–2012)",
+      "name": "President of Kazakhstan (1995–2012)",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Flag_of_the_President_of_Kazakhstan_%281995%E2%80%932012%29.svg/500px-Flag_of_the_President_of_Kazakhstan_%281995%E2%80%932012%29.svg.png",
       "aliases": [
         "Kazakhstan",
-        "President of Kazakhstan"
+        "President of Kazakhstan",
+        "Kazakhstan (1995–2012)"
       ],
       "note": "Used 1995–2012."
     },
     {
       "id": "GEORGIA-20042020",
-      "name": "Georgia (2004–2020)",
+      "name": "President of Georgia (2004–2020)",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Standard_of_the_President_of_Georgia_%282004-2020%29.svg/500px-Standard_of_the_President_of_Georgia_%282004-2020%29.svg.png",
       "aliases": [
         "Georgia",
-        "President of Georgia"
+        "President of Georgia",
+        "Georgia (2004–2020)"
       ],
       "note": "Used 2004–2020."
     },
     {
       "id": "BELARUS-19972012",
-      "name": "Belarus (1997–2012)",
+      "name": "President of Belarus (1997–2012)",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Flag_of_the_President_of_Belarus_%281997%E2%80%932012%29.svg/500px-Flag_of_the_President_of_Belarus_%281997%E2%80%932012%29.svg.png",
       "aliases": [
         "Belarus",
-        "President of Belarus"
+        "President of Belarus",
+        "Belarus (1997–2012)"
       ],
       "note": "Used 1997–2012."
     },
     {
       "id": "GUINEA-19581984",
-      "name": "Guinea (1958–1984)",
+      "name": "President of Guinea (1958–1984)",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Presidential_Standard_of_Guinea_%281958-1984%29.svg/500px-Presidential_Standard_of_Guinea_%281958-1984%29.svg.png",
       "aliases": [
         "Guinea",
-        "President of Guinea"
+        "President of Guinea",
+        "Guinea (1958–1984)"
       ],
       "note": "Used 1958–1984."
     },
     {
       "id": "MOZAMBIQUE-19751982",
-      "name": "Mozambique (1975–1982)",
+      "name": "President of Mozambique (1975–1982)",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Presidential_Standard_of_Mozambique_%281975-1982%29.svg/500px-Presidential_Standard_of_Mozambique_%281975-1982%29.svg.png",
       "aliases": [
         "Mozambique",
-        "President of Mozambique"
+        "President of Mozambique",
+        "Mozambique (1975–1982)"
       ],
       "note": "Used 1975–1982."
     },
     {
       "id": "VENEZUELA-19972006",
-      "name": "Venezuela (1997–2006)",
+      "name": "President of Venezuela (1997–2006)",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Presidential_Standard_of_Venezuela_%281997-2006%29.svg/500px-Presidential_Standard_of_Venezuela_%281997-2006%29.svg.png",
       "aliases": [
         "Venezuela",
-        "President of Venezuela"
+        "President of Venezuela",
+        "Venezuela (1997–2006)"
       ],
       "note": "Used 1997–2006."
     },
     {
       "id": "SYRIA-19631972",
-      "name": "Syria (1963–1972)",
+      "name": "President of Syria (1963–1972)",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Standard_of_the_President_of_Syria_%281963%E2%80%931972%29.svg/500px-Standard_of_the_President_of_Syria_%281963%E2%80%931972%29.svg.png",
       "aliases": [
         "Syria",
-        "President of Syria"
+        "President of Syria",
+        "Syria (1963–1972)"
       ],
       "note": "Used 1963–1972."
     },
     {
       "id": "SEYCHELLES-19771996",
-      "name": "Seychelles (1977–1996)",
+      "name": "President of Seychelles (1977–1996)",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Flag_of_the_President_of_Seychelles_%281977%E2%80%931996%29.svg/500px-Flag_of_the_President_of_Seychelles_%281977%E2%80%931996%29.svg.png",
       "aliases": [
         "Seychelles",
-        "President of Seychelles"
+        "President of Seychelles",
+        "Seychelles (1977–1996)"
       ],
       "note": "Used 1977–1996."
     },
     {
       "id": "UNITED-ARAB-EMIRATES-19732008",
-      "name": "United Arab Emirates (1973–2008)",
+      "name": "President of the United Arab Emirates (1973–2008)",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Flag_of_the_President_of_the_United_Arab_Emirates_%281973%E2%80%932008%29.svg/500px-Flag_of_the_President_of_the_United_Arab_Emirates_%281973%E2%80%932008%29.svg.png",
       "aliases": [
         "United Arab Emirates",
-        "President of United Arab Emirates"
+        "President of United Arab Emirates",
+        "United Arab Emirates (1973–2008)"
       ],
       "note": "Used 1973–2008."
     },
     {
       "id": "ZIMBABWE-19811986",
-      "name": "Zimbabwe (1981–1986)",
+      "name": "President of Zimbabwe (1981–1986)",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Flag_of_the_President_of_Zimbabwe_%281981%E2%80%931986%29.svg/500px-Flag_of_the_President_of_Zimbabwe_%281981%E2%80%931986%29.svg.png",
       "aliases": [
         "Zimbabwe",
-        "President of Zimbabwe"
+        "President of Zimbabwe",
+        "Zimbabwe (1981–1986)"
       ],
       "note": "Used 1981–1986."
     },
     {
       "id": "SOUTH-YEMEN",
-      "name": "South Yemen",
+      "name": "President of South Yemen",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Presidential_standard_of_South_Yemen_1967-1990.svg/500px-Presidential_standard_of_South_Yemen_1967-1990.svg.png",
       "aliases": [
-        "South Yemen",
-        "President of South Yemen"
+        "South Yemen"
       ],
       "note": "Used 1967–1990."
     },
     {
       "id": "GREECE-19241935",
-      "name": "Greece (1924–1935)",
+      "name": "President of Greece (1924–1935)",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Flag_of_the_President_of_Greece_%281924%E2%80%931935%29.svg/500px-Flag_of_the_President_of_Greece_%281924%E2%80%931935%29.svg.png",
       "aliases": [
         "Greece",
-        "President of Greece"
+        "President of Greece",
+        "Greece (1924–1935)"
       ],
       "note": "Used 1924–1935."
     },
     {
       "id": "FRANCE-19952020",
-      "name": "France (1995–2020)",
+      "name": "President of France (1995–2020)",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Standard_of_the_President_of_France_%281995%E2%80%932020%29.svg/500px-Standard_of_the_President_of_France_%281995%E2%80%932020%29.svg.png",
       "aliases": [
         "France",
-        "President of France"
+        "President of France",
+        "France (1995–2020)"
       ],
       "note": "Used 1995–2020."
     },
     {
       "id": "ITALY-19922000",
-      "name": "Italy (1992–2000)",
+      "name": "President of Italy (1992–2000)",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Flag_of_the_President_of_Italy_%281992%E2%80%932000%29.svg/500px-Flag_of_the_President_of_Italy_%281992%E2%80%932000%29.svg.png",
       "aliases": [
         "Italy",
-        "President of Italy"
+        "President of Italy",
+        "Italy (1992–2000)"
       ],
       "note": "Used 1992–2000."
     }

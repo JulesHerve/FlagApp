@@ -1,4 +1,3 @@
-import * as Haptics from 'expo-haptics';
 import { router, Stack } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
@@ -11,6 +10,7 @@ import { NicheSummary } from '@/components/NicheViews';
 import { PackMap } from '@/components/PackMap';
 import { Button, EmptyState, ProgressBar, StatTile } from '@/components/ui';
 import { catalog, type Region } from '@/data/catalog';
+import { haptics } from '@/lib/haptics';
 import {
   advance, answerChoice, answeredCount, answerTapped, answerTyped, correctCount, createQuiz, currentQuestion,
   finish, GAME_MODE_INFO, giveUp, hint, isCorrectOutcome, isTypedAnswerExact, mistakes, nichestCorrect, quizProgress, tick, timeRemaining,
@@ -80,9 +80,8 @@ export default function QuizScreen() {
     setState(next);
     if (review) recordReview(next.pack.id, review.region.id, review.grade);
     if (next.outcome) {
-      void Haptics.notificationAsync(isCorrectOutcome(next.outcome)
-        ? Haptics.NotificationFeedbackType.Success
-        : Haptics.NotificationFeedbackType.Error).catch(() => {});
+      if (isCorrectOutcome(next.outcome)) haptics.success();
+      else haptics.error();
     }
   };
 

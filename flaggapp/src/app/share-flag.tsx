@@ -1,12 +1,13 @@
 import { useLocalSearchParams } from 'expo-router';
 import { Text, View } from 'react-native';
 
+import { ColourFieldCard } from '@/components/ColourField';
 import { FlagImage } from '@/components/FlagImage';
-import { CardBase, CardBrand, CardStat, cardStyles, ShareCardPicker, type ShareCard } from '@/components/ShareCards';
-import { DepthBar, DepthTag, LevelTag, PoleFlag } from '@/components/Specimen';
+import { CardBase, CardBrand, cardStyles, ShareCardPicker, type ShareCard } from '@/components/ShareCards';
+import { DepthBar, LevelTag } from '@/components/Specimen';
 import { EmptyState } from '@/components/ui';
 import { catalog, findRegion, loadPack } from '@/data/catalog';
-import { flagShape, flagSignatures } from '@/data/directory';
+import { flagShape, flagSignatures, flagTone } from '@/data/directory';
 import { dexNumber } from '@/lib/directory';
 import { formatCount, levelForScore, NICHE_INFO } from '@/lib/niche';
 import { flagRatio, placeOf, tincturesOf } from '@/lib/specimen';
@@ -32,6 +33,7 @@ export default function ShareFlagScreen() {
   const number = rank ? dexNumber({ k: rank }).toUpperCase() : 'NO. ----';
   const signature = asset ? flagSignatures(asset) : null;
   const tinctures = signature ? tincturesOf(signature) : [];
+  const tone = flagTone(asset);
   // Share of ranked flags that are better known than this one.
   const percentile = rank && total ? Math.min(99, Math.max(1, Math.round((rank / total) * 100))) : null;
 
@@ -39,26 +41,21 @@ export default function ShareFlagScreen() {
     {
       name: 'Specimen',
       render: (w) => (
-        <CardBase width={w} background={Tinctures.field}>
-          <View style={[cardStyles.row, { justifyContent: 'space-between' }]}>
-            <Text style={{ fontFamily: Fonts.mono, fontSize: w * 0.03, color: '#5F626A', letterSpacing: 1 }}>{number}</Text>
-            <DepthTag label={`Depth ${depth}`} />
-          </View>
-          <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: Tinctures.argent, borderRadius: w * 0.05, marginVertical: w * 0.04 }}>
-            <PoleFlag asset={region.flag} width={w * 0.7} height={w * 0.5} />
-            <View style={{ position: 'absolute', left: w * 0.04, bottom: w * 0.04 }}>
-              <LevelTag score={depth} />
+        <ColourFieldCard
+          flag={region.flag}
+          name={region.name}
+          place={placeLine}
+          number={rank ? number : undefined}
+          score={depth}
+          percentile={percentile}
+          width={w}
+          style={{ flex: 1, borderRadius: 0, justifyContent: 'space-between' }}
+          footer={
+            <View style={{ marginTop: w * 0.05 }}>
+              <CardBrand width={w} color={tone.text === 'white' ? '#FFFFFF' : Tinctures.sable} ring={tone.text === 'white' ? '#FFFFFF' : Tinctures.gules} />
             </View>
-          </View>
-          <Text style={{ fontFamily: Fonts.display, fontSize: w * 0.1, color: Tinctures.sable, letterSpacing: -1 }} numberOfLines={1} adjustsFontSizeToFit>{region.name}</Text>
-          <Text style={{ fontFamily: Fonts.body, fontSize: w * 0.038, color: '#5F626A', marginBottom: w * 0.04 }}>{placeLine}</Text>
-          <View style={[cardStyles.row, { gap: w * 0.03, borderTopWidth: 1, borderColor: '#C9CBD0', paddingTop: w * 0.03, marginBottom: w * 0.05 }]}>
-            <CardStat width={w} label="DEPTH" value={String(depth)} color={Tinctures.sable} muted="#5F626A" />
-            <CardStat width={w} label="RATIO" value={ratio} color={Tinctures.sable} muted="#5F626A" />
-            <CardStat width={w} label="RANK" value={rank ? `#${formatCount(rank)}` : '–'} color={Tinctures.sable} muted="#5F626A" />
-          </View>
-          <CardBrand width={w} color={Tinctures.sable} />
-        </CardBase>
+          }
+        />
       ),
     },
     {

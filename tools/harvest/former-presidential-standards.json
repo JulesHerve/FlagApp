@@ -15,31 +15,29 @@
  ],
  "items": [
   {
-   "name": "Afghanistan",
+   "name": "President of Afghanistan",
    "difficulty": 3,
    "note": "Used 2004–2021.",
    "aliases": [
-    "Afghanistan",
-    "President of Afghanistan"
+    "Afghanistan"
    ],
    "files": [
     "Standard of the President of Afghanistan (2004-2021).svg"
    ]
   },
   {
-   "name": "Czechoslovakia",
+   "name": "President of Czechoslovakia",
    "difficulty": 3,
    "note": "Used 1920–1939, 1945–1960.",
    "aliases": [
-    "Czechoslovakia",
-    "President of Czechoslovakia"
+    "Czechoslovakia"
    ],
    "files": [
     "Flag of the President of Czechoslovakia (1920-1939, 1945-1960).svg"
    ]
   },
   {
-   "name": "State of East Indonesia",
+   "name": "President of the State of East Indonesia",
    "difficulty": 3,
    "note": "Used 1946–1950.",
    "aliases": [
@@ -51,36 +49,33 @@
    ]
   },
   {
-   "name": "East Germany",
+   "name": "President of East Germany",
    "difficulty": 3,
    "note": "Used 1955–1960.",
    "aliases": [
-    "East Germany",
-    "President of East Germany"
+    "East Germany"
    ],
    "files": [
     "Flag of the President of East Germany (1955–1960).svg"
    ]
   },
   {
-   "name": "Chechen Republic of Ichkeria",
+   "name": "President of Chechen Republic of Ichkeria",
    "difficulty": 3,
    "note": "Used 1991–2007.",
    "aliases": [
-    "Chechen Republic of Ichkeria",
-    "President of Chechen Republic of Ichkeria"
+    "Chechen Republic of Ichkeria"
    ],
    "files": [
     "Ichkeria president flag.png"
    ]
   },
   {
-   "name": "India",
+   "name": "President of India",
    "difficulty": 3,
    "note": "Used 1950–1971.",
    "aliases": [
-    "India",
-    "President of India"
+    "India"
    ],
    "files": [
     "Presidential Standard of India (1950-1971).svg",
@@ -89,31 +84,29 @@
    ]
   },
   {
-   "name": "Rhodesia",
+   "name": "President of Rhodesia",
    "difficulty": 3,
    "note": "Used 1970–1979.",
    "aliases": [
-    "Rhodesia",
-    "President of Rhodesia"
+    "Rhodesia"
    ],
    "files": [
     "Flag of the President of Rhodesia (1970–1979).svg"
    ]
   },
   {
-   "name": "South Africa",
+   "name": "President of South Africa",
    "difficulty": 3,
    "note": "Used 1984–1994.",
    "aliases": [
-    "South Africa",
-    "President of South Africa"
+    "South Africa"
    ],
    "files": [
     "Flag of the President of South Africa (1984–1994).svg"
    ]
   },
   {
-   "name": "Second Spanish Republic",
+   "name": "President of the Second Spanish Republic",
    "difficulty": 3,
    "note": "Used 1931–1939.",
    "aliases": [
@@ -125,19 +118,18 @@
    ]
   },
   {
-   "name": "Sri Lanka",
+   "name": "President of Sri Lanka",
    "difficulty": 3,
    "note": "Used 1972–2022 (this design 2015–2019).",
    "aliases": [
-    "Sri Lanka",
-    "President of Sri Lanka"
+    "Sri Lanka"
    ],
    "files": [
     "Presidential Standard of Sri Lanka (Maithripala Sirisena).svg"
    ]
   },
   {
-   "name": "United Arab Republic",
+   "name": "President of the United Arab Republic",
    "difficulty": 3,
    "note": "Used 1958–1971.",
    "aliases": [
@@ -149,240 +141,254 @@
    ]
   },
   {
-   "name": "Upper Volta",
+   "name": "President of Upper Volta",
    "difficulty": 3,
    "note": "Used 1959–1984.",
    "aliases": [
-    "Upper Volta",
-    "President of Upper Volta"
+    "Upper Volta"
    ],
    "files": [
     "Presidential Standard of Upper Volta (1959-1984).svg"
    ]
   },
   {
-   "name": "South Vietnam",
+   "name": "President of South Vietnam",
    "difficulty": 3,
    "note": "Used 1955–1963.",
    "aliases": [
-    "South Vietnam",
-    "President of South Vietnam"
+    "South Vietnam"
    ],
    "files": [
     "Presidential Standard of South Vietnam (1955–1963).svg"
    ]
   },
   {
-   "name": "Finland (1920–1978)",
+   "name": "President of Finland (1920–1978)",
    "difficulty": 3,
    "note": "Used 1920–1944 and 1946–1978.",
    "aliases": [
     "Finland",
-    "President of Finland"
+    "President of Finland",
+    "Finland (1920–1978)"
    ],
    "files": [
     "Flag of the President of Finland (1920–1944 and 1946–1978).svg"
    ]
   },
   {
-   "name": "Gabon (1960–1990)",
+   "name": "President of Gabon (1960–1990)",
    "difficulty": 3,
    "note": "Used 1960–1990.",
    "aliases": [
     "Gabon",
-    "President of Gabon"
+    "President of Gabon",
+    "Gabon (1960–1990)"
    ],
    "files": [
     "Flag of the President of Gabon (1960–1990).svg"
    ]
   },
   {
-   "name": "Philippines (1935–1946)",
+   "name": "President of the Philippines (1935–1946)",
    "difficulty": 3,
    "note": "Used 1935–1946.",
    "aliases": [
     "Philippines",
-    "President of Philippines"
+    "President of Philippines",
+    "Philippines (1935–1946)"
    ],
    "files": [
     "Flag of the President of the Philippines (1935–1940, 1941–1946).svg"
    ]
   },
   {
-   "name": "Egypt (1972–1984)",
+   "name": "President of Egypt (1972–1984)",
    "difficulty": 3,
    "note": "Used 1972–1984.",
    "aliases": [
     "Egypt",
-    "President of Egypt"
+    "President of Egypt",
+    "Egypt (1972–1984)"
    ],
    "files": [
     "Presidential Standard of Egypt 1972-1984.svg"
    ]
   },
   {
-   "name": "Kazakhstan (1995–2012)",
+   "name": "President of Kazakhstan (1995–2012)",
    "difficulty": 3,
    "note": "Used 1995–2012.",
    "aliases": [
     "Kazakhstan",
-    "President of Kazakhstan"
+    "President of Kazakhstan",
+    "Kazakhstan (1995–2012)"
    ],
    "files": [
     "Flag of the President of Kazakhstan (1995–2012).svg"
    ]
   },
   {
-   "name": "Georgia (2004–2020)",
+   "name": "President of Georgia (2004–2020)",
    "difficulty": 3,
    "note": "Used 2004–2020.",
    "aliases": [
     "Georgia",
-    "President of Georgia"
+    "President of Georgia",
+    "Georgia (2004–2020)"
    ],
    "files": [
     "Standard of the President of Georgia (2004-2020).svg"
    ]
   },
   {
-   "name": "Belarus (1997–2012)",
+   "name": "President of Belarus (1997–2012)",
    "difficulty": 3,
    "note": "Used 1997–2012.",
    "aliases": [
     "Belarus",
-    "President of Belarus"
+    "President of Belarus",
+    "Belarus (1997–2012)"
    ],
    "files": [
     "Flag of the President of Belarus (1997–2012).svg"
    ]
   },
   {
-   "name": "Guinea (1958–1984)",
+   "name": "President of Guinea (1958–1984)",
    "difficulty": 3,
    "note": "Used 1958–1984.",
    "aliases": [
     "Guinea",
-    "President of Guinea"
+    "President of Guinea",
+    "Guinea (1958–1984)"
    ],
    "files": [
     "Presidential Standard of Guinea (1958-1984).svg"
    ]
   },
   {
-   "name": "Mozambique (1975–1982)",
+   "name": "President of Mozambique (1975–1982)",
    "difficulty": 3,
    "note": "Used 1975–1982.",
    "aliases": [
     "Mozambique",
-    "President of Mozambique"
+    "President of Mozambique",
+    "Mozambique (1975–1982)"
    ],
    "files": [
     "Presidential Standard of Mozambique (1975-1982).svg"
    ]
   },
   {
-   "name": "Venezuela (1997–2006)",
+   "name": "President of Venezuela (1997–2006)",
    "difficulty": 3,
    "note": "Used 1997–2006.",
    "aliases": [
     "Venezuela",
-    "President of Venezuela"
+    "President of Venezuela",
+    "Venezuela (1997–2006)"
    ],
    "files": [
     "Presidential Standard of Venezuela (1997-2006).svg"
    ]
   },
   {
-   "name": "Syria (1963–1972)",
+   "name": "President of Syria (1963–1972)",
    "difficulty": 3,
    "note": "Used 1963–1972.",
    "aliases": [
     "Syria",
-    "President of Syria"
+    "President of Syria",
+    "Syria (1963–1972)"
    ],
    "files": [
     "Standard of the President of Syria (1963–1972).svg"
    ]
   },
   {
-   "name": "Seychelles (1977–1996)",
+   "name": "President of Seychelles (1977–1996)",
    "difficulty": 3,
    "note": "Used 1977–1996.",
    "aliases": [
     "Seychelles",
-    "President of Seychelles"
+    "President of Seychelles",
+    "Seychelles (1977–1996)"
    ],
    "files": [
     "Flag of the President of Seychelles (1977–1996).svg"
    ]
   },
   {
-   "name": "United Arab Emirates (1973–2008)",
+   "name": "President of the United Arab Emirates (1973–2008)",
    "difficulty": 3,
    "note": "Used 1973–2008.",
    "aliases": [
     "United Arab Emirates",
-    "President of United Arab Emirates"
+    "President of United Arab Emirates",
+    "United Arab Emirates (1973–2008)"
    ],
    "files": [
     "Flag of the President of the United Arab Emirates (1973–2008).svg"
    ]
   },
   {
-   "name": "Zimbabwe (1981–1986)",
+   "name": "President of Zimbabwe (1981–1986)",
    "difficulty": 3,
    "note": "Used 1981–1986.",
    "aliases": [
     "Zimbabwe",
-    "President of Zimbabwe"
+    "President of Zimbabwe",
+    "Zimbabwe (1981–1986)"
    ],
    "files": [
     "Flag of the President of Zimbabwe (1981–1986).svg"
    ]
   },
   {
-   "name": "South Yemen",
+   "name": "President of South Yemen",
    "difficulty": 3,
    "note": "Used 1967–1990.",
    "aliases": [
-    "South Yemen",
-    "President of South Yemen"
+    "South Yemen"
    ],
    "files": [
     "Presidential standard of South Yemen 1967-1990.svg"
    ]
   },
   {
-   "name": "Greece (1924–1935)",
+   "name": "President of Greece (1924–1935)",
    "difficulty": 3,
    "note": "Used 1924–1935.",
    "aliases": [
     "Greece",
-    "President of Greece"
+    "President of Greece",
+    "Greece (1924–1935)"
    ],
    "files": [
     "Flag of the President of Greece (1924–1935).svg"
    ]
   },
   {
-   "name": "France (1995–2020)",
+   "name": "President of France (1995–2020)",
    "difficulty": 3,
    "note": "Used 1995–2020.",
    "aliases": [
     "France",
-    "President of France"
+    "President of France",
+    "France (1995–2020)"
    ],
    "files": [
     "Standard of the President of France (1995–2020).svg"
    ]
   },
   {
-   "name": "Italy (1992–2000)",
+   "name": "President of Italy (1992–2000)",
    "difficulty": 3,
    "note": "Used 1992–2000.",
    "aliases": [
     "Italy",
-    "President of Italy"
+    "President of Italy",
+    "Italy (1992–2000)"
    ],
    "files": [
     "Flag of the President of Italy (1992–2000).svg"

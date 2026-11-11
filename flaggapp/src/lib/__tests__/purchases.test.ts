@@ -1,7 +1,7 @@
 import mockAsyncStorage from '@react-native-async-storage/async-storage/jest/async-storage-mock';
 
 import { NicheLevel } from '../niche';
-import { isLevelUnlocked, NICHE_PRODUCT_ID, productIDForLevel, tierForLevel, UNCOMMON_PRODUCT_ID } from '@/services/purchases';
+import { isLevelUnlocked, NICHE_PRODUCT_ID, NICHE_UPGRADE_PRODUCT_ID, productForTier, productIDForLevel, TIERS, tierForLevel, UNCOMMON_PRODUCT_ID } from '@/services/purchases';
 
 jest.mock('@react-native-async-storage/async-storage', () => mockAsyncStorage);
 
@@ -22,4 +22,13 @@ test('Uncommon unlocks its levels; Niche unlocks everything', () => {
   for (const level of [NicheLevel.OffTheBeatenTrack, NicheLevel.Niche, NicheLevel.VeryNiche, NicheLevel.UltraNiche]) {
     expect(isLevelUnlocked(level, [NICHE_PRODUCT_ID])).toBe(true);
   }
+});
+
+test('Uncommon owners upgrade to Niche for the difference', () => {
+  const niche = TIERS.find((tier) => tier.id === 'niche')!;
+  expect(productForTier(niche, [])).toBe(NICHE_PRODUCT_ID);
+  expect(productForTier(niche, [UNCOMMON_PRODUCT_ID])).toBe(NICHE_UPGRADE_PRODUCT_ID);
+  expect(isLevelUnlocked(NicheLevel.UltraNiche, [UNCOMMON_PRODUCT_ID, NICHE_UPGRADE_PRODUCT_ID])).toBe(true);
+  // The upgrade alone (say, if Uncommon was refunded) unlocks nothing.
+  expect(isLevelUnlocked(NicheLevel.UltraNiche, [NICHE_UPGRADE_PRODUCT_ID])).toBe(false);
 });

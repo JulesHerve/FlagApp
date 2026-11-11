@@ -546,7 +546,7 @@
         },
         {
           "id": "naval-ensigns",
-          "icon": "NavalEnsigns/UnitedKingdom"
+          "icon": "NavalEnsigns/NavyOfTheUnitedKingdom"
         },
         {
           "id": "military-flags",
@@ -561,15 +561,15 @@
       "packs": [
         {
           "id": "royal-standards",
-          "icon": "RoyalStandards/UnitedKingdom"
+          "icon": "RoyalStandards/KingOfTheUnitedKingdom"
         },
         {
           "id": "presidential-standards",
-          "icon": "PresidentialStandards/UnitedStates"
+          "icon": "PresidentialStandards/PresidentOfTheUnitedStates"
         },
         {
           "id": "former-presidential-standards",
-          "icon": "FormerPresidentialStandards/Czechoslovakia"
+          "icon": "FormerPresidentialStandards/PresidentOfCzechoslovakia"
         }
       ]
     },

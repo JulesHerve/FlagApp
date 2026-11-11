@@ -18,1111 +18,1117 @@
   "regions": [
     {
       "id": "ABKHAZIA",
-      "name": "Abkhazia",
+      "name": "President of Abkhazia",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Flag_of_the_President_of_Abkhazia.svg/500px-Flag_of_the_President_of_Abkhazia.svg.png",
       "aliases": [
-        "President of Abkhazia"
+        "Abkhazia"
       ],
       "note": "The standard of the President of Abkhazia."
     },
     {
       "id": "ALBANIA",
-      "name": "Albania",
+      "name": "President of Albania",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Flag_of_the_President_of_Albania.svg/500px-Flag_of_the_President_of_Albania.svg.png",
       "aliases": [
-        "President of Albania"
+        "Albania"
       ],
       "note": "The standard of the President of Albania."
     },
     {
       "id": "ALGERIA",
-      "name": "Algeria",
+      "name": "President of Algeria",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Flag_of_the_President_of_Algeria.svg/500px-Flag_of_the_President_of_Algeria.svg.png",
       "aliases": [
-        "President of Algeria"
+        "Algeria"
       ],
       "note": "The standard of the President of Algeria."
     },
     {
       "id": "ANGOLA",
-      "name": "Angola",
+      "name": "President of Angola",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Flag_of_the_President_of_Angola.svg/500px-Flag_of_the_President_of_Angola.svg.png",
       "aliases": [
-        "President of Angola"
+        "Angola"
       ],
       "note": "The standard of the President of Angola."
     },
     {
       "id": "ARGENTINA",
-      "name": "Argentina",
+      "name": "President of Argentina",
       "difficulty": 1,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Flag_of_the_President_of_Argentina.svg/500px-Flag_of_the_President_of_Argentina.svg.png",
       "aliases": [
-        "President of Argentina"
+        "Argentina"
       ],
       "note": "The standard of the President of Argentina."
     },
     {
       "id": "ARMENIA",
-      "name": "Armenia",
+      "name": "President of Armenia",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Flag_of_the_President_of_Armenia.svg/500px-Flag_of_the_President_of_Armenia.svg.png",
       "aliases": [
-        "President of Armenia"
+        "Armenia"
       ],
       "note": "The standard of the President of Armenia."
     },
     {
       "id": "AZERBAIJAN",
-      "name": "Azerbaijan",
+      "name": "President of Azerbaijan",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Flag_of_the_President_of_Azerbaijan.svg/500px-Flag_of_the_President_of_Azerbaijan.svg.png",
       "aliases": [
-        "President of Azerbaijan"
+        "Azerbaijan"
       ],
       "note": "The standard of the President of Azerbaijan."
     },
     {
       "id": "BANGLADESH",
-      "name": "Bangladesh",
+      "name": "President of Bangladesh",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Flag_of_the_President_of_Bangladesh.svg/500px-Flag_of_the_President_of_Bangladesh.svg.png",
       "aliases": [
-        "President of Bangladesh"
+        "Bangladesh"
       ],
       "note": "The standard of the President of Bangladesh."
     },
     {
       "id": "BARBADOS",
-      "name": "Barbados",
+      "name": "President of Barbados",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Flag_of_the_President_of_Barbados.svg/500px-Flag_of_the_President_of_Barbados.svg.png",
       "aliases": [
-        "President of Barbados"
+        "Barbados"
       ],
       "note": "The standard of the President of Barbados."
     },
     {
       "id": "BELARUS",
-      "name": "Belarus",
+      "name": "President of Belarus",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Flag_of_the_President_of_Belarus.svg/500px-Flag_of_the_President_of_Belarus.svg.png",
       "aliases": [
-        "President of Belarus"
+        "Belarus"
       ],
       "note": "The standard of the President of Belarus."
     },
     {
       "id": "BOTSWANA",
-      "name": "Botswana",
+      "name": "President of Botswana",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Flag_of_the_President_of_Botswana.svg/500px-Flag_of_the_President_of_Botswana.svg.png",
       "aliases": [
-        "President of Botswana"
+        "Botswana"
       ],
       "note": "The standard of the President of Botswana."
     },
     {
       "id": "BRAZIL",
-      "name": "Brazil",
+      "name": "President of Brazil",
       "difficulty": 1,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Flag_of_the_President_of_Brazil.svg/500px-Flag_of_the_President_of_Brazil.svg.png",
       "aliases": [
-        "President of Brazil"
+        "Brazil"
       ],
       "note": "The standard of the President of Brazil."
     },
     {
       "id": "BURKINA-FASO",
-      "name": "Burkina Faso",
+      "name": "President of Burkina Faso",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Presidential_Standard_of_Burkina_Faso.svg/500px-Presidential_Standard_of_Burkina_Faso.svg.png",
       "aliases": [
-        "President of Burkina Faso"
+        "Burkina Faso"
       ],
       "note": "The standard of the President of Burkina Faso."
     },
     {
       "id": "CENTRAL-AFRICAN-REPUBLIC",
-      "name": "Central African Republic",
+      "name": "President of the Central African Republic",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Standard_of_the_President_of_Central_Africa.svg/500px-Standard_of_the_President_of_Central_Africa.svg.png",
       "aliases": [
-        "President of Central African Republic"
+        "President of Central African Republic",
+        "Central African Republic"
       ],
       "note": "The standard of the President of the Central African Republic."
     },
     {
       "id": "CHILE",
-      "name": "Chile",
+      "name": "President of Chile",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Flag_of_the_President_of_Chile.svg/500px-Flag_of_the_President_of_Chile.svg.png",
       "aliases": [
-        "President of Chile"
+        "Chile"
       ],
       "note": "The standard of the President of Chile."
     },
     {
       "id": "COLOMBIA",
-      "name": "Colombia",
+      "name": "President of Colombia",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Flag_of_the_President_of_Colombia.svg/500px-Flag_of_the_President_of_Colombia.svg.png",
       "aliases": [
-        "President of Colombia"
+        "Colombia"
       ],
       "note": "The standard of the President of Colombia."
     },
     {
       "id": "DR-CONGO",
-      "name": "DR Congo",
+      "name": "President of DR Congo",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Flag_of_the_President_of_the_Democratic_Republic_of_the_Congo.svg/500px-Flag_of_the_President_of_the_Democratic_Republic_of_the_Congo.svg.png",
       "aliases": [
-        "President of DR Congo"
+        "DR Congo"
       ],
       "note": "The standard of the President of DR Congo."
     },
     {
       "id": "CROATIA",
-      "name": "Croatia",
+      "name": "President of Croatia",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Flag_of_the_President_of_Croatia.svg/500px-Flag_of_the_President_of_Croatia.svg.png",
       "aliases": [
-        "President of Croatia"
+        "Croatia"
       ],
       "note": "The standard of the President of Croatia."
     },
     {
       "id": "CUBA",
-      "name": "Cuba",
+      "name": "President of Cuba",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Flag_of_the_President_of_Cuba.svg/500px-Flag_of_the_President_of_Cuba.svg.png",
       "aliases": [
-        "President of Cuba"
+        "Cuba"
       ],
       "note": "The standard of the President of Cuba."
     },
     {
       "id": "CYPRUS",
-      "name": "Cyprus",
+      "name": "President of Cyprus",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Presidential_Standard_of_Cyprus.svg/500px-Presidential_Standard_of_Cyprus.svg.png",
       "aliases": [
-        "President of Cyprus"
+        "Cyprus"
       ],
       "note": "The standard of the President of Cyprus."
     },
     {
       "id": "CZECH-REPUBLIC",
-      "name": "Czech Republic",
+      "name": "President of the Czech Republic",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Flag_of_the_President_of_the_Czech_Republic.svg/500px-Flag_of_the_President_of_the_Czech_Republic.svg.png",
       "aliases": [
-        "President of Czech Republic"
+        "President of Czech Republic",
+        "Czech Republic"
       ],
       "note": "The standard of the President of the Czech Republic."
     },
     {
       "id": "DOMINICA",
-      "name": "Dominica",
+      "name": "President of Dominica",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Flag_of_the_President_of_Dominica.svg/500px-Flag_of_the_President_of_Dominica.svg.png",
       "aliases": [
-        "President of Dominica"
+        "Dominica"
       ],
       "note": "The standard of the President of Dominica."
     },
     {
       "id": "DOMINICAN-REPUBLIC",
-      "name": "Dominican Republic",
+      "name": "President of the Dominican Republic",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Presidential_Standard_of_the_Dominican_Republic_%28At_Sea%29.svg/500px-Presidential_Standard_of_the_Dominican_Republic_%28At_Sea%29.svg.png",
       "aliases": [
-        "President of Dominican Republic"
+        "President of Dominican Republic",
+        "Dominican Republic"
       ],
       "note": "The standard of the President of the Dominican Republic."
     },
     {
       "id": "EGYPT",
-      "name": "Egypt",
+      "name": "President of Egypt",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Flag_of_the_President_of_Egypt.svg/500px-Flag_of_the_President_of_Egypt.svg.png",
       "aliases": [
-        "President of Egypt"
+        "Egypt"
       ],
       "note": "The standard of the President of Egypt."
     },
     {
       "id": "ERITREA",
-      "name": "Eritrea",
+      "name": "President of Eritrea",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Flag_of_the_President_of_Eritrea.svg/500px-Flag_of_the_President_of_Eritrea.svg.png",
       "aliases": [
-        "President of Eritrea"
+        "Eritrea"
       ],
       "note": "The standard of the President of Eritrea."
     },
     {
       "id": "ESTONIA",
-      "name": "Estonia",
+      "name": "President of Estonia",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Flag_of_the_President_of_Estonia.svg/500px-Flag_of_the_President_of_Estonia.svg.png",
       "aliases": [
-        "President of Estonia"
+        "Estonia"
       ],
       "note": "The standard of the President of Estonia."
     },
     {
       "id": "FIJI",
-      "name": "Fiji",
+      "name": "President of Fiji",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Flag_of_the_President_of_Fiji.svg/500px-Flag_of_the_President_of_Fiji.svg.png",
       "aliases": [
-        "President of Fiji"
+        "Fiji"
       ],
       "note": "The standard of the President of Fiji."
     },
     {
       "id": "FINLAND",
-      "name": "Finland",
+      "name": "President of Finland",
       "difficulty": 1,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Flag_of_the_President_of_Finland.svg/500px-Flag_of_the_President_of_Finland.svg.png",
       "aliases": [
-        "President of Finland"
+        "Finland"
       ],
       "note": "The standard of the President of Finland."
     },
     {
       "id": "FRANCE",
-      "name": "France",
+      "name": "President of France",
       "difficulty": 1,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Standard_of_the_President_of_France.svg/500px-Standard_of_the_President_of_France.svg.png",
       "aliases": [
-        "President of France"
+        "France"
       ],
       "note": "The standard of the President of France."
     },
     {
       "id": "GABON",
-      "name": "Gabon",
+      "name": "President of Gabon",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Flag_of_the_President_of_Gabon.svg/500px-Flag_of_the_President_of_Gabon.svg.png",
       "aliases": [
-        "President of Gabon"
+        "Gabon"
       ],
       "note": "The standard of the President of Gabon."
     },
     {
       "id": "THE-GAMBIA",
-      "name": "The Gambia",
+      "name": "President of The Gambia",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Flag_of_the_President_of_The_Gambia.svg/500px-Flag_of_the_President_of_The_Gambia.svg.png",
       "aliases": [
-        "President of The Gambia"
+        "The Gambia"
       ],
       "note": "The standard of the President of The Gambia."
     },
     {
       "id": "GEORGIA",
-      "name": "Georgia",
+      "name": "President of Georgia",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Flag_of_the_President_of_Georgia.svg/500px-Flag_of_the_President_of_Georgia.svg.png",
       "aliases": [
-        "President of Georgia"
+        "Georgia"
       ],
       "note": "The standard of the President of Georgia."
     },
     {
       "id": "GERMANY",
-      "name": "Germany",
+      "name": "President of Germany",
       "difficulty": 1,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Standard_of_the_President_of_Germany.svg/500px-Standard_of_the_President_of_Germany.svg.png",
       "aliases": [
-        "President of Germany"
+        "Germany"
       ],
       "note": "The standard of the President of Germany."
     },
     {
       "id": "GHANA",
-      "name": "Ghana",
+      "name": "President of Ghana",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Presidential_Standard_of_Ghana.svg/500px-Presidential_Standard_of_Ghana.svg.png",
       "aliases": [
-        "President of Ghana"
+        "Ghana"
       ],
       "note": "The standard of the President of Ghana."
     },
     {
       "id": "GREECE",
-      "name": "Greece",
+      "name": "President of Greece",
       "difficulty": 1,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Flag_of_the_President_of_Greece.svg/500px-Flag_of_the_President_of_Greece.svg.png",
       "aliases": [
-        "President of Greece"
+        "Greece"
       ],
       "note": "The standard of the President of Greece."
     },
     {
       "id": "GUATEMALA",
-      "name": "Guatemala",
+      "name": "President of Guatemala",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Flag_of_the_President_of_Guatemala.svg/500px-Flag_of_the_President_of_Guatemala.svg.png",
       "aliases": [
-        "President of Guatemala"
+        "Guatemala"
       ],
       "note": "The standard of the President of Guatemala."
     },
     {
       "id": "GUINEA",
-      "name": "Guinea",
+      "name": "President of Guinea",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Presidential_Standard_of_Guinea.svg/500px-Presidential_Standard_of_Guinea.svg.png",
       "aliases": [
-        "President of Guinea"
+        "Guinea"
       ],
       "note": "The standard of the President of Guinea."
     },
     {
       "id": "GUINEA-BISSAU",
-      "name": "Guinea-Bissau",
+      "name": "President of Guinea-Bissau",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Presidential_flag_of_Guinea_Bissau.svg/500px-Presidential_flag_of_Guinea_Bissau.svg.png",
       "aliases": [
-        "President of Guinea-Bissau"
+        "Guinea-Bissau"
       ],
       "note": "The standard of the President of Guinea-Bissau."
     },
     {
       "id": "GUYANA",
-      "name": "Guyana",
+      "name": "President of Guyana",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Presidential_Standard_of_Guyana_1970-1980.svg/500px-Presidential_Standard_of_Guyana_1970-1980.svg.png",
       "aliases": [
-        "President of Guyana"
+        "Guyana"
       ],
       "note": "The standard of the President of Guyana."
     },
     {
       "id": "HAITI",
-      "name": "Haiti",
+      "name": "President of Haiti",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Presidential_Standard_of_Haiti.svg/500px-Presidential_Standard_of_Haiti.svg.png",
       "aliases": [
-        "President of Haiti"
+        "Haiti"
       ],
       "note": "The standard of the President of Haiti."
     },
     {
       "id": "HUNGARY",
-      "name": "Hungary",
+      "name": "President of Hungary",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Flag_of_the_President_of_Hungary.svg/500px-Flag_of_the_President_of_Hungary.svg.png",
       "aliases": [
-        "President of Hungary"
+        "Hungary"
       ],
       "note": "The standard of the President of Hungary."
     },
     {
       "id": "ICELAND",
-      "name": "Iceland",
+      "name": "President of Iceland",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Flag_of_the_President_of_Iceland.svg/500px-Flag_of_the_President_of_Iceland.svg.png",
       "aliases": [
-        "President of Iceland"
+        "Iceland"
       ],
       "note": "The standard of the President of Iceland."
     },
     {
       "id": "INDONESIA",
-      "name": "Indonesia",
+      "name": "President of Indonesia",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Presidential_Standard_of_Indonesia.svg/500px-Presidential_Standard_of_Indonesia.svg.png",
       "aliases": [
-        "President of Indonesia"
+        "Indonesia"
       ],
       "note": "The standard of the President of Indonesia."
     },
     {
       "id": "IRELAND",
-      "name": "Ireland",
+      "name": "President of Ireland",
       "difficulty": 1,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Flag_of_the_President_of_Ireland.svg/500px-Flag_of_the_President_of_Ireland.svg.png",
       "aliases": [
-        "President of Ireland"
+        "Ireland"
       ],
       "note": "The standard of the President of Ireland."
     },
     {
       "id": "ISRAEL",
-      "name": "Israel",
+      "name": "President of Israel",
       "difficulty": 1,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Flag_of_Israel_President.svg/500px-Flag_of_Israel_President.svg.png",
       "aliases": [
-        "President of Israel"
+        "Israel"
       ],
       "note": "The standard of the President of Israel."
     },
     {
       "id": "ITALY",
-      "name": "Italy",
+      "name": "President of Italy",
       "difficulty": 1,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Flag_of_the_President_of_Italy.svg/500px-Flag_of_the_President_of_Italy.svg.png",
       "aliases": [
-        "President of Italy"
+        "Italy"
       ],
       "note": "The standard of the President of Italy."
     },
     {
       "id": "KAZAKHSTAN",
-      "name": "Kazakhstan",
+      "name": "President of Kazakhstan",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Flag_of_the_President_of_Kazakhstan.svg/500px-Flag_of_the_President_of_Kazakhstan.svg.png",
       "aliases": [
-        "President of Kazakhstan"
+        "Kazakhstan"
       ],
       "note": "The standard of the President of Kazakhstan."
     },
     {
       "id": "KENYA",
-      "name": "Kenya",
+      "name": "President of Kenya",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Kenya_presidential_standard_William_Ruto.svg/500px-Kenya_presidential_standard_William_Ruto.svg.png",
       "aliases": [
-        "President of Kenya"
+        "Kenya"
       ],
       "note": "The standard of the President of Kenya."
     },
     {
       "id": "SOUTH-KOREA",
-      "name": "South Korea",
+      "name": "President of South Korea",
       "difficulty": 1,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Flag_of_the_President_of_South_Korea.svg/500px-Flag_of_the_President_of_South_Korea.svg.png",
       "aliases": [
-        "President of South Korea"
+        "South Korea"
       ],
       "note": "The standard of the President of South Korea."
     },
     {
       "id": "KYRGYZSTAN",
-      "name": "Kyrgyzstan",
+      "name": "President of Kyrgyzstan",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Flag_of_the_President_of_Kyrgyzstan.svg/500px-Flag_of_the_President_of_Kyrgyzstan.svg.png",
       "aliases": [
-        "President of Kyrgyzstan"
+        "Kyrgyzstan"
       ],
       "note": "The standard of the President of Kyrgyzstan."
     },
     {
       "id": "LATVIA",
-      "name": "Latvia",
+      "name": "President of Latvia",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Flag_of_the_President_of_Latvia.svg/500px-Flag_of_the_President_of_Latvia.svg.png",
       "aliases": [
-        "President of Latvia"
+        "Latvia"
       ],
       "note": "The standard of the President of Latvia."
     },
     {
       "id": "LIBERIA",
-      "name": "Liberia",
+      "name": "President of Liberia",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Flag_of_the_President_of_Liberia.svg/500px-Flag_of_the_President_of_Liberia.svg.png",
       "aliases": [
-        "President of Liberia"
+        "Liberia"
       ],
       "note": "The standard of the President of Liberia."
     },
     {
       "id": "LITHUANIA",
-      "name": "Lithuania",
+      "name": "President of Lithuania",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Flag_of_the_President_of_Lithuania.svg/500px-Flag_of_the_President_of_Lithuania.svg.png",
       "aliases": [
-        "President of Lithuania"
+        "Lithuania"
       ],
       "note": "The standard of the President of Lithuania."
     },
     {
       "id": "MADAGASCAR",
-      "name": "Madagascar",
+      "name": "President of Madagascar",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Presidential_Standard_of_Madagascar.svg/500px-Presidential_Standard_of_Madagascar.svg.png",
       "aliases": [
-        "President of Madagascar"
+        "Madagascar"
       ],
       "note": "The standard of the President of Madagascar."
     },
     {
       "id": "MALAWI",
-      "name": "Malawi",
+      "name": "President of Malawi",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Flag_of_the_President_of_Malawi.svg/500px-Flag_of_the_President_of_Malawi.svg.png",
       "aliases": [
-        "President of Malawi"
+        "Malawi"
       ],
       "note": "The standard of the President of Malawi."
     },
     {
       "id": "MALDIVES",
-      "name": "Maldives",
+      "name": "President of Maldives",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Flag_of_the_President_of_Maldives.svg/500px-Flag_of_the_President_of_Maldives.svg.png",
       "aliases": [
-        "President of Maldives"
+        "Maldives"
       ],
       "note": "The standard of the President of Maldives."
     },
     {
       "id": "MALTA",
-      "name": "Malta",
+      "name": "President of Malta",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Flag_of_the_President_of_Malta.svg/500px-Flag_of_the_President_of_Malta.svg.png",
       "aliases": [
-        "President of Malta"
+        "Malta"
       ],
       "note": "The standard of the President of Malta."
     },
     {
       "id": "MAURITANIA",
-      "name": "Mauritania",
+      "name": "President of Mauritania",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Flag_of_the_president_of_Mauritania.svg/500px-Flag_of_the_president_of_Mauritania.svg.png",
       "aliases": [
-        "President of Mauritania"
+        "Mauritania"
       ],
       "note": "The standard of the President of Mauritania."
     },
     {
       "id": "MAURITIUS",
-      "name": "Mauritius",
+      "name": "President of Mauritius",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Presidential_Standard_of_Mauritius.svg/500px-Presidential_Standard_of_Mauritius.svg.png",
       "aliases": [
-        "President of Mauritius"
+        "Mauritius"
       ],
       "note": "The standard of the President of Mauritius."
     },
     {
       "id": "MEXICO",
-      "name": "Mexico",
+      "name": "President of Mexico",
       "difficulty": 1,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Bandera_Presidencial_Mexico-comandante_supremo.svg/500px-Bandera_Presidencial_Mexico-comandante_supremo.svg.png",
       "aliases": [
-        "President of Mexico"
+        "Mexico"
       ],
       "note": "The standard of the President of Mexico."
     },
     {
       "id": "MOLDOVA",
-      "name": "Moldova",
+      "name": "President of Moldova",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Flag_of_the_President_of_Moldova.svg/500px-Flag_of_the_President_of_Moldova.svg.png",
       "aliases": [
-        "President of Moldova"
+        "Moldova"
       ],
       "note": "The standard of the President of Moldova."
     },
     {
       "id": "MONTENEGRO",
-      "name": "Montenegro",
+      "name": "President of Montenegro",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Presidential_Standard_of_Montenegro.svg/500px-Presidential_Standard_of_Montenegro.svg.png",
       "aliases": [
-        "President of Montenegro"
+        "Montenegro"
       ],
       "note": "The standard of the President of Montenegro."
     },
     {
       "id": "MOZAMBIQUE",
-      "name": "Mozambique",
+      "name": "President of Mozambique",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Presidential_Standard_of_Mozambique.svg/500px-Presidential_Standard_of_Mozambique.svg.png",
       "aliases": [
-        "President of Mozambique"
+        "Mozambique"
       ],
       "note": "The standard of the President of Mozambique."
     },
     {
       "id": "NAMIBIA",
-      "name": "Namibia",
+      "name": "President of Namibia",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Flag_of_the_President_of_Namibia.svg/500px-Flag_of_the_President_of_Namibia.svg.png",
       "aliases": [
-        "President of Namibia"
+        "Namibia"
       ],
       "note": "The standard of the President of Namibia."
     },
     {
       "id": "NIGERIA",
-      "name": "Nigeria",
+      "name": "President of Nigeria",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Flag_of_the_President_of_Nigeria.svg/500px-Flag_of_the_President_of_Nigeria.svg.png",
       "aliases": [
-        "President of Nigeria"
+        "Nigeria"
       ],
       "note": "The standard of the President of Nigeria."
     },
     {
       "id": "NORTHERN-CYPRUS",
-      "name": "Northern Cyprus",
+      "name": "President of Northern Cyprus",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Flag_of_the_President_of_the_Turkish_Republic_of_Northern_Cyprus.svg/500px-Flag_of_the_President_of_the_Turkish_Republic_of_Northern_Cyprus.svg.png",
       "aliases": [
-        "President of Northern Cyprus"
+        "Northern Cyprus"
       ],
       "note": "The standard of the President of Northern Cyprus."
     },
     {
       "id": "PAKISTAN",
-      "name": "Pakistan",
+      "name": "President of Pakistan",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Flag_of_the_President_of_Pakistan.svg/500px-Flag_of_the_President_of_Pakistan.svg.png",
       "aliases": [
-        "President of Pakistan"
+        "Pakistan"
       ],
       "note": "The standard of the President of Pakistan."
     },
     {
       "id": "PALAU",
-      "name": "Palau",
+      "name": "President of Palau",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Presidential_Standard_of_Palau.svg/500px-Presidential_Standard_of_Palau.svg.png",
       "aliases": [
-        "President of Palau"
+        "Palau"
       ],
       "note": "The standard of the President of Palau."
     },
     {
       "id": "PALESTINE",
-      "name": "Palestine",
+      "name": "President of Palestine",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Presidential_Standard_of_Palestine.svg/500px-Presidential_Standard_of_Palestine.svg.png",
       "aliases": [
-        "President of Palestine"
+        "Palestine"
       ],
       "note": "The standard of the President of Palestine."
     },
     {
       "id": "PANAMA",
-      "name": "Panama",
+      "name": "President of Panama",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Presidential_Flag_of_Panama.svg/500px-Presidential_Flag_of_Panama.svg.png",
       "aliases": [
-        "President of Panama"
+        "Panama"
       ],
       "note": "The standard of the President of Panama."
     },
     {
       "id": "PARAGUAY",
-      "name": "Paraguay",
+      "name": "President of Paraguay",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Flag_of_the_President_of_Paraguay.svg/500px-Flag_of_the_President_of_Paraguay.svg.png",
       "aliases": [
-        "President of Paraguay"
+        "Paraguay"
       ],
       "note": "The standard of the President of Paraguay."
     },
     {
       "id": "PERU",
-      "name": "Peru",
+      "name": "President of Peru",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Insignia_of_the_President_of_Peru.svg/500px-Insignia_of_the_President_of_Peru.svg.png",
       "aliases": [
-        "President of Peru"
+        "Peru"
       ],
       "note": "The standard of the President of Peru."
     },
     {
       "id": "PHILIPPINES",
-      "name": "Philippines",
+      "name": "President of the Philippines",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Flag_of_the_President_of_the_Philippines.svg/500px-Flag_of_the_President_of_the_Philippines.svg.png",
       "aliases": [
-        "President of Philippines"
+        "President of Philippines",
+        "Philippines"
       ],
       "note": "The standard of the President of the Philippines."
     },
     {
       "id": "POLAND",
-      "name": "Poland",
+      "name": "President of Poland",
       "difficulty": 1,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Flag_of_the_President_of_Poland.svg/500px-Flag_of_the_President_of_Poland.svg.png",
       "aliases": [
-        "President of Poland"
+        "Poland"
       ],
       "note": "The standard of the President of Poland."
     },
     {
       "id": "PORTUGAL",
-      "name": "Portugal",
+      "name": "President of Portugal",
       "difficulty": 1,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Flag_of_the_President_of_Portugal.svg/500px-Flag_of_the_President_of_Portugal.svg.png",
       "aliases": [
-        "President of Portugal"
+        "Portugal"
       ],
       "note": "The standard of the President of Portugal."
     },
     {
       "id": "ROMANIA",
-      "name": "Romania",
+      "name": "President of Romania",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Flag_of_the_President_of_Romania.svg/500px-Flag_of_the_President_of_Romania.svg.png",
       "aliases": [
-        "President of Romania"
+        "Romania"
       ],
       "note": "The standard of the President of Romania."
     },
     {
       "id": "RUSSIA",
-      "name": "Russia",
+      "name": "President of Russia",
       "difficulty": 1,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Flag_of_the_President_of_Russia.svg/500px-Flag_of_the_President_of_Russia.svg.png",
       "aliases": [
-        "President of Russia"
+        "Russia"
       ],
       "note": "The standard of the President of Russia."
     },
     {
       "id": "RWANDA",
-      "name": "Rwanda",
+      "name": "President of Rwanda",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Flag_of_the_President_of_Rwanda.svg/500px-Flag_of_the_President_of_Rwanda.svg.png",
       "aliases": [
-        "President of Rwanda"
+        "Rwanda"
       ],
       "note": "The standard of the President of Rwanda."
     },
     {
       "id": "SAO-TOME-AND-PRINCIPE",
-      "name": "São Tomé and Príncipe",
+      "name": "President of São Tomé and Príncipe",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Flag_of_the_President_of_Sao_Tome_and_Principe.svg/500px-Flag_of_the_President_of_Sao_Tome_and_Principe.svg.png",
       "aliases": [
-        "President of São Tomé and Príncipe"
+        "São Tomé and Príncipe"
       ],
       "note": "The standard of the President of São Tomé and Príncipe."
     },
     {
       "id": "SERBIA",
-      "name": "Serbia",
+      "name": "President of Serbia",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Flag_of_the_President_of_Serbia.svg/500px-Flag_of_the_President_of_Serbia.svg.png",
       "aliases": [
-        "President of Serbia"
+        "Serbia"
       ],
       "note": "The standard of the President of Serbia."
     },
     {
       "id": "SEYCHELLES",
-      "name": "Seychelles",
+      "name": "President of Seychelles",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Flag_of_the_President_of_Seychelles.svg/500px-Flag_of_the_President_of_Seychelles.svg.png",
       "aliases": [
-        "President of Seychelles"
+        "Seychelles"
       ],
       "note": "The standard of the President of Seychelles."
     },
     {
       "id": "SIERRA-LEONE",
-      "name": "Sierra Leone",
+      "name": "President of Sierra Leone",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Flag_of_the_President_of_Sierra_Leone.svg/500px-Flag_of_the_President_of_Sierra_Leone.svg.png",
       "aliases": [
-        "President of Sierra Leone"
+        "Sierra Leone"
       ],
       "note": "The standard of the President of Sierra Leone."
     },
     {
       "id": "SINGAPORE",
-      "name": "Singapore",
+      "name": "President of Singapore",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Flag_of_the_President_of_Singapore.svg/500px-Flag_of_the_President_of_Singapore.svg.png",
       "aliases": [
-        "President of Singapore"
+        "Singapore"
       ],
       "note": "The standard of the President of Singapore."
     },
     {
       "id": "SLOVAKIA",
-      "name": "Slovakia",
+      "name": "President of Slovakia",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Flag_of_the_President_of_Slovakia.svg/500px-Flag_of_the_President_of_Slovakia.svg.png",
       "aliases": [
-        "President of Slovakia"
+        "Slovakia"
       ],
       "note": "The standard of the President of Slovakia."
     },
     {
       "id": "SLOVENIA",
-      "name": "Slovenia",
+      "name": "President of Slovenia",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Naval_flag_of_the_President_of_Slovenia.svg/500px-Naval_flag_of_the_President_of_Slovenia.svg.png",
       "aliases": [
-        "President of Slovenia"
+        "Slovenia"
       ],
       "note": "The standard of the President of Slovenia."
     },
     {
       "id": "SOMALILAND",
-      "name": "Somaliland",
+      "name": "President of Somaliland",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Flag_of_the_President_of_Somaliland.svg/500px-Flag_of_the_President_of_Somaliland.svg.png",
       "aliases": [
-        "President of Somaliland"
+        "Somaliland"
       ],
       "note": "The standard of the President of Somaliland."
     },
     {
       "id": "SOUTH-OSSETIA",
-      "name": "South Ossetia",
+      "name": "President of South Ossetia",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Flag_of_the_President_of_South_Ossetia.svg/500px-Flag_of_the_President_of_South_Ossetia.svg.png",
       "aliases": [
-        "President of South Ossetia"
+        "South Ossetia"
       ],
       "note": "The standard of the President of South Ossetia."
     },
     {
       "id": "SOUTH-SUDAN",
-      "name": "South Sudan",
+      "name": "President of South Sudan",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Flag_of_the_President_of_South_Sudan.svg/500px-Flag_of_the_President_of_South_Sudan.svg.png",
       "aliases": [
-        "President of South Sudan"
+        "South Sudan"
       ],
       "note": "The standard of the President of South Sudan."
     },
     {
       "id": "REPUBLIKA-SRPSKA",
-      "name": "Republika Srpska",
+      "name": "President of Republika Srpska",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Flag_of_the_President_of_Republika_Srpska.svg/500px-Flag_of_the_President_of_Republika_Srpska.svg.png",
       "aliases": [
-        "President of Republika Srpska"
+        "Republika Srpska"
       ],
       "note": "The standard of the President of Republika Srpska."
     },
     {
       "id": "SUDAN",
-      "name": "Sudan",
+      "name": "President of Sudan",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Presidential_Standard_of_Sudan.svg/500px-Presidential_Standard_of_Sudan.svg.png",
       "aliases": [
-        "President of Sudan"
+        "Sudan"
       ],
       "note": "The standard of the President of Sudan."
     },
     {
       "id": "SURINAME",
-      "name": "Suriname",
+      "name": "President of Suriname",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Flag_of_the_President_of_Suriname.svg/500px-Flag_of_the_President_of_Suriname.svg.png",
       "aliases": [
-        "President of Suriname"
+        "Suriname"
       ],
       "note": "The standard of the President of Suriname."
     },
     {
       "id": "SYRIA",
-      "name": "Syria",
+      "name": "President of Syria",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Standard_of_the_President_of_Syria.svg/500px-Standard_of_the_President_of_Syria.svg.png",
       "aliases": [
-        "President of Syria"
+        "Syria"
       ],
       "note": "The standard of the President of Syria."
     },
     {
       "id": "TAIWAN",
-      "name": "Taiwan",
+      "name": "President of Taiwan",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Commander-in-Chief_Flag_of_the_Republic_of_China.svg/500px-Commander-in-Chief_Flag_of_the_Republic_of_China.svg.png",
       "aliases": [
-        "President of Taiwan"
+        "Taiwan"
       ],
       "note": "The standard of the President of Taiwan."
     },
     {
       "id": "TAJIKISTAN",
-      "name": "Tajikistan",
+      "name": "President of Tajikistan",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Flag_of_the_President_of_Tajikistan.svg/500px-Flag_of_the_President_of_Tajikistan.svg.png",
       "aliases": [
-        "President of Tajikistan"
+        "Tajikistan"
       ],
       "note": "The standard of the President of Tajikistan."
     },
     {
       "id": "TANZANIA",
-      "name": "Tanzania",
+      "name": "President of Tanzania",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Flag_of_the_President_of_Tanzania.svg/500px-Flag_of_the_President_of_Tanzania.svg.png",
       "aliases": [
-        "President of Tanzania"
+        "Tanzania"
       ],
       "note": "The standard of the President of Tanzania."
     },
     {
       "id": "TOGO",
-      "name": "Togo",
+      "name": "President of Togo",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Presidential_Standard_of_Togo_v2.png/500px-Presidential_Standard_of_Togo_v2.png",
       "aliases": [
-        "President of Togo"
+        "Togo"
       ],
       "note": "The standard of the President of Togo."
     },
     {
       "id": "TRANSNISTRIA",
-      "name": "Transnistria",
+      "name": "President of Transnistria",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Presidential_Standard_of_the_Pridnestrovian_Moldavian_Republic.svg/500px-Presidential_Standard_of_the_Pridnestrovian_Moldavian_Republic.svg.png",
       "aliases": [
-        "President of Transnistria"
+        "Transnistria"
       ],
       "note": "The standard of the President of Transnistria."
     },
     {
       "id": "TRINIDAD-AND-TOBAGO",
-      "name": "Trinidad and Tobago",
+      "name": "President of Trinidad and Tobago",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Flag_of_the_President_of_Trinidad_and_Tobago.svg/500px-Flag_of_the_President_of_Trinidad_and_Tobago.svg.png",
       "aliases": [
-        "President of Trinidad and Tobago"
+        "Trinidad and Tobago"
       ],
       "note": "The standard of the President of Trinidad and Tobago."
     },
     {
       "id": "TUNISIA",
-      "name": "Tunisia",
+      "name": "President of Tunisia",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Presidential_Standard_of_Tunisia.svg/500px-Presidential_Standard_of_Tunisia.svg.png",
       "aliases": [
-        "President of Tunisia"
+        "Tunisia"
       ],
       "note": "The standard of the President of Tunisia."
     },
     {
       "id": "TURKEY",
-      "name": "Turkey",
+      "name": "President of Turkey",
       "difficulty": 1,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Flag_of_the_President_of_Turkey.svg/500px-Flag_of_the_President_of_Turkey.svg.png",
       "aliases": [
-        "President of Turkey"
+        "Turkey"
       ],
       "note": "The standard of the President of Turkey."
     },
     {
       "id": "TURKMENISTAN",
-      "name": "Turkmenistan",
+      "name": "President of Turkmenistan",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Flag_of_the_President_of_Turkmenistan.svg/500px-Flag_of_the_President_of_Turkmenistan.svg.png",
       "aliases": [
-        "President of Turkmenistan"
+        "Turkmenistan"
       ],
       "note": "The standard of the President of Turkmenistan."
     },
     {
       "id": "UGANDA",
-      "name": "Uganda",
+      "name": "President of Uganda",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Flag_of_the_President_of_Uganda.svg/500px-Flag_of_the_President_of_Uganda.svg.png",
       "aliases": [
-        "President of Uganda"
+        "Uganda"
       ],
       "note": "The standard of the President of Uganda."
     },
     {
       "id": "UKRAINE",
-      "name": "Ukraine",
+      "name": "President of Ukraine",
       "difficulty": 1,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Flag_of_the_President_of_Ukraine.svg/500px-Flag_of_the_President_of_Ukraine.svg.png",
       "aliases": [
-        "President of Ukraine"
+        "Ukraine"
       ],
       "note": "The standard of the President of Ukraine."
     },
     {
       "id": "UNITED-ARAB-EMIRATES",
-      "name": "United Arab Emirates",
+      "name": "President of the United Arab Emirates",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Flag_of_the_President_of_the_United_Arab_Emirates.svg/500px-Flag_of_the_President_of_the_United_Arab_Emirates.svg.png",
       "aliases": [
-        "President of United Arab Emirates"
+        "President of United Arab Emirates",
+        "United Arab Emirates"
       ],
       "note": "The standard of the President of the United Arab Emirates."
     },
     {
       "id": "UNITED-STATES",
-      "name": "United States",
+      "name": "President of the United States",
       "difficulty": 1,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Flag_of_the_President_of_the_United_States.svg/500px-Flag_of_the_President_of_the_United_States.svg.png",
       "aliases": [
-        "President of United States"
+        "President of United States",
+        "United States"
       ],
       "note": "The standard of the President of the United States."
     },
     {
       "id": "UZBEKISTAN",
-      "name": "Uzbekistan",
+      "name": "President of Uzbekistan",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Flag_of_the_President_of_Uzbekistan.svg/500px-Flag_of_the_President_of_Uzbekistan.svg.png",
       "aliases": [
-        "President of Uzbekistan"
+        "Uzbekistan"
       ],
       "note": "The standard of the President of Uzbekistan."
     },
     {
       "id": "VANUATU",
-      "name": "Vanuatu",
+      "name": "President of Vanuatu",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Flag_of_the_President_of_Vanuatu.svg/500px-Flag_of_the_President_of_Vanuatu.svg.png",
       "aliases": [
-        "President of Vanuatu"
+        "Vanuatu"
       ],
       "note": "The standard of the President of Vanuatu."
     },
     {
       "id": "VENEZUELA",
-      "name": "Venezuela",
+      "name": "President of Venezuela",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Presidential_Standard_of_Venezuela.svg/500px-Presidential_Standard_of_Venezuela.svg.png",
       "aliases": [
-        "President of Venezuela"
+        "Venezuela"
       ],
       "note": "The standard of the President of Venezuela."
     },
     {
       "id": "YEMEN",
-      "name": "Yemen",
+      "name": "President of Yemen",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Presidential_Standard_of_Yemen.svg/500px-Presidential_Standard_of_Yemen.svg.png",
       "aliases": [
-        "President of Yemen"
+        "Yemen"
       ],
       "note": "The standard of the President of Yemen."
     },
     {
       "id": "ZAMBIA",
-      "name": "Zambia",
+      "name": "President of Zambia",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Flag_of_the_President_of_Zambia.svg/500px-Flag_of_the_President_of_Zambia.svg.png",
       "aliases": [
-        "President of Zambia"
+        "Zambia"
       ],
       "note": "The standard of the President of Zambia."
     },
     {
       "id": "ZIMBABWE",
-      "name": "Zimbabwe",
+      "name": "President of Zimbabwe",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Flag_of_the_President_of_Zimbabwe.svg/500px-Flag_of_the_President_of_Zimbabwe.svg.png",
       "aliases": [
-        "President of Zimbabwe"
+        "Zimbabwe"
       ],
       "note": "The standard of the President of Zimbabwe."
     }

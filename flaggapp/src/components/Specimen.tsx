@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, Text, View, type StyleProp, type TextProps, type
 import Svg, { Path } from 'react-native-svg';
 
 import type { FlagSource } from '@/data/types';
+import { haptics } from '@/lib/haptics';
 import { levelForScore, NICHE_INFO, NicheLevel } from '@/lib/niche';
 import { Fonts, Tinctures, usePalette } from '@/theme';
 
@@ -128,7 +129,10 @@ export function Chip({ label, selected, onPress, disabled, check, style }: {
   const palette = usePalette();
   return (
     <Pressable
-      onPress={onPress}
+      onPress={() => {
+        haptics.select();
+        onPress();
+      }}
       disabled={disabled}
       accessibilityRole={check ? 'checkbox' : 'button'}
       accessibilityState={check ? { checked: selected, disabled } : { selected, disabled }}

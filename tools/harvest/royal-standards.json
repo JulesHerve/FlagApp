@@ -7,17 +7,24 @@
  "folder": "RoyalStandards",
  "flagNote": "Name the kingdom (or the monarch's realm) the standard belongs to.",
  "ignoredWords": [
+  "duke",
+  "emir",
+  "emperor",
+  "grand",
+  "king",
+  "kingdom",
+  "of",
+  "prince",
+  "queen",
   "royal",
   "standard",
-  "of",
+  "sultan",
   "the",
-  "king",
-  "queen",
-  "kingdom"
+  "tsar"
  ],
  "items": [
   {
-   "name": "United Kingdom",
+   "name": "King of the United Kingdom",
    "difficulty": 1,
    "note": "The King's standard, flown wherever the monarch is present.",
    "aliases": [
@@ -29,42 +36,42 @@
    ]
   },
   {
-   "name": "United Kingdom (in Scotland)",
+   "name": "King of the United Kingdom (in Scotland)",
    "difficulty": 2,
    "note": "The version used in Scotland, with Scotland's lion in two quarters.",
    "aliases": [
-    "Scotland"
+    "Scotland",
+    "United Kingdom (in Scotland)",
+    "United Kingdom"
    ],
    "files": [
     "Royal Standard of the United Kingdom in Scotland.svg"
    ]
   },
   {
-   "name": "Canada",
+   "name": "King of Canada",
    "difficulty": 2,
    "note": "The King's personal flag for Canada.",
    "aliases": [
-    "Canada",
-    "King of Canada"
+    "Canada"
    ],
    "files": [
     "Royal standard of Canada.svg"
    ]
   },
   {
-   "name": "Australia",
+   "name": "King of Australia",
    "difficulty": 2,
    "note": "The King's personal flag for Australia.",
    "aliases": [
-    "Australia",
-    "King of Australia"
+    "Australia"
    ],
    "files": [
     "Royal Standard of Australia.svg"
    ]
   },
   {
-   "name": "New Zealand",
+   "name": "Queen of New Zealand (1962–2022)",
    "difficulty": 3,
    "note": "The Queen's personal flag for New Zealand, 1962–2022.",
    "aliases": [
@@ -76,12 +83,11 @@
    ]
   },
   {
-   "name": "Spain",
+   "name": "King of Spain",
    "difficulty": 2,
    "note": "The King of Spain's standard.",
    "aliases": [
-    "Spain",
-    "King of Spain"
+    "Spain"
    ],
    "files": [
     "Royal Standard of Spain.svg",
@@ -90,7 +96,7 @@
    ]
   },
   {
-   "name": "Netherlands",
+   "name": "King of the Netherlands",
    "difficulty": 2,
    "note": "The King of the Netherlands' standard.",
    "aliases": [
@@ -102,7 +108,7 @@
    ]
   },
   {
-   "name": "Belgium",
+   "name": "King of the Belgians",
    "difficulty": 2,
    "note": "King Philippe's standard, with his monogram.",
    "aliases": [
@@ -114,43 +120,40 @@
    ]
   },
   {
-   "name": "Denmark",
+   "name": "King of Denmark",
    "difficulty": 2,
    "note": "The Danish monarch's standard.",
    "aliases": [
-    "Denmark",
-    "King of Denmark"
+    "Denmark"
    ],
    "files": [
     "Royal Standard of Denmark.svg"
    ]
   },
   {
-   "name": "Norway",
+   "name": "King of Norway",
    "difficulty": 2,
    "note": "The King of Norway's banner of arms.",
    "aliases": [
-    "Norway",
-    "King of Norway"
+    "Norway"
    ],
    "files": [
     "Royal Standard of Norway.svg"
    ]
   },
   {
-   "name": "Sweden",
+   "name": "King of Sweden",
    "difficulty": 2,
    "note": "The King of Sweden's swallow-tailed standard.",
    "aliases": [
-    "Sweden",
-    "King of Sweden"
+    "Sweden"
    ],
    "files": [
     "Royal standard of Sweden.svg"
    ]
   },
   {
-   "name": "Monaco",
+   "name": "Prince of Monaco",
    "difficulty": 2,
    "note": "Prince Albert II's standard.",
    "aliases": [
@@ -162,7 +165,7 @@
    ]
   },
   {
-   "name": "Luxembourg",
+   "name": "Grand Duke of Luxembourg",
    "difficulty": 3,
    "note": "The Grand Duke's standard.",
    "aliases": [
@@ -176,7 +179,7 @@
    ]
   },
   {
-   "name": "Liechtenstein",
+   "name": "Prince of Liechtenstein",
    "difficulty": 3,
    "note": "The Prince of Liechtenstein's standard.",
    "aliases": [
@@ -190,7 +193,7 @@
    ]
   },
   {
-   "name": "Japan",
+   "name": "Emperor of Japan",
    "difficulty": 2,
    "note": "The Emperor's chrysanthemum standard.",
    "aliases": [
@@ -204,31 +207,30 @@
    ]
   },
   {
-   "name": "Thailand",
+   "name": "King of Thailand",
    "difficulty": 2,
    "note": "King Vajiralongkorn's personal flag.",
    "aliases": [
-    "Thailand",
-    "King of Thailand"
+    "Thailand"
    ],
    "files": [
     "Royal Flag of King Rama X.svg"
    ]
   },
   {
-   "name": "Thailand (King's Standard)",
+   "name": "King of Thailand (King's Standard)",
    "difficulty": 3,
    "note": "The King's standard, with the Garuda.",
    "aliases": [
     "Thailand (King's Standard)",
-    "King of Thailand (King's Standard)"
+    "Thailand"
    ],
    "files": [
     "King's Standard of Thailand.svg"
    ]
   },
   {
-   "name": "Brunei",
+   "name": "Sultan of Brunei",
    "difficulty": 3,
    "note": "The Sultan of Brunei's standard.",
    "aliases": [
@@ -242,24 +244,22 @@
    ]
   },
   {
-   "name": "Cambodia",
+   "name": "King of Cambodia",
    "difficulty": 3,
    "note": "The King of Cambodia's standard.",
    "aliases": [
-    "Cambodia",
-    "King of Cambodia"
+    "Cambodia"
    ],
    "files": [
     "Royal Standard of the King of Cambodia.svg"
    ]
   },
   {
-   "name": "Morocco",
+   "name": "King of Morocco",
    "difficulty": 2,
    "note": "The King of Morocco's standard.",
    "aliases": [
-    "Morocco",
-    "King of Morocco"
+    "Morocco"
    ],
    "files": [
     "Royal standard of Morocco.svg",
@@ -267,24 +267,22 @@
    ]
   },
   {
-   "name": "Saudi Arabia",
+   "name": "King of Saudi Arabia",
    "difficulty": 2,
    "note": "The King's standard: the national flag with the royal emblem.",
    "aliases": [
-    "Saudi Arabia",
-    "King of Saudi Arabia"
+    "Saudi Arabia"
    ],
    "files": [
     "Royal Standard of Saudi Arabia.svg"
    ]
   },
   {
-   "name": "Jordan",
+   "name": "King of Jordan",
    "difficulty": 2,
    "note": "The King of Jordan's standard.",
    "aliases": [
-    "Jordan",
-    "King of Jordan"
+    "Jordan"
    ],
    "files": [
     "Royal Standard of Jordan.svg",
@@ -293,19 +291,18 @@
    ]
   },
   {
-   "name": "Bahrain",
+   "name": "King of Bahrain",
    "difficulty": 3,
    "note": "The King of Bahrain's standard.",
    "aliases": [
-    "Bahrain",
-    "King of Bahrain"
+    "Bahrain"
    ],
    "files": [
     "Royal Standard of Bahrain.svg"
    ]
   },
   {
-   "name": "Kuwait",
+   "name": "Emir of Kuwait",
    "difficulty": 3,
    "note": "The Emir of Kuwait's standard.",
    "aliases": [
@@ -317,7 +314,7 @@
    ]
   },
   {
-   "name": "Oman",
+   "name": "Sultan of Oman",
    "difficulty": 3,
    "note": "The Sultan of Oman's standard.",
    "aliases": [
@@ -329,12 +326,11 @@
    ]
   },
   {
-   "name": "Eswatini",
+   "name": "King of Eswatini",
    "difficulty": 3,
    "note": "The King of Eswatini's standard.",
    "aliases": [
-    "Eswatini",
-    "King of Eswatini"
+    "Eswatini"
    ],
    "files": [
     "Royal Standard of Eswatini.svg",
@@ -343,12 +339,11 @@
    ]
   },
   {
-   "name": "Lesotho",
+   "name": "King of Lesotho",
    "difficulty": 3,
    "note": "The King of Lesotho's standard.",
    "aliases": [
-    "Lesotho",
-    "King of Lesotho"
+    "Lesotho"
    ],
    "files": [
     "Royal Standard of Lesotho.svg",
@@ -356,12 +351,11 @@
    ]
   },
   {
-   "name": "Tonga",
+   "name": "King of Tonga",
    "difficulty": 3,
    "note": "The King of Tonga's standard.",
    "aliases": [
-    "Tonga",
-    "King of Tonga"
+    "Tonga"
    ],
    "files": [
     "Royal Standard of Tonga.svg",
@@ -369,44 +363,48 @@
    ]
   },
   {
-   "name": "Kedah (Malaysia)",
+   "name": "Sultan of Kedah",
    "difficulty": 3,
    "note": "The Sultan of Kedah's standard.",
    "aliases": [
-    "Kedah"
+    "Kedah",
+    "Kedah (Malaysia)"
    ],
    "files": [
     "Royal Standard of the Sultan of Kedah (2020–present.svg"
    ]
   },
   {
-   "name": "Selangor (Malaysia)",
+   "name": "Sultan of Selangor",
    "difficulty": 3,
    "note": "The Sultan of Selangor's standard.",
    "aliases": [
-    "Selangor"
+    "Selangor",
+    "Selangor (Malaysia)"
    ],
    "files": [
     "Royal Standard of the Sultan of Selangor.svg"
    ]
   },
   {
-   "name": "Perak (Malaysia)",
+   "name": "Sultan of Perak",
    "difficulty": 3,
    "note": "The Sultan of Perak's standard.",
    "aliases": [
-    "Perak"
+    "Perak",
+    "Perak (Malaysia)"
    ],
    "files": [
     "Royal Standard of the Sultan of Perak.svg"
    ]
   },
   {
-   "name": "Johor (Malaysia)",
+   "name": "Sultan of Johor",
    "difficulty": 3,
    "note": "The Sultan of Johor's standard.",
    "aliases": [
-    "Johor"
+    "Johor",
+    "Johor (Malaysia)"
    ],
    "files": [
     "BenderaSultanJohor.svg"
@@ -424,12 +422,12 @@
    ]
   },
   {
-   "name": "Russian Empire",
+   "name": "Tsar of Russia",
    "difficulty": 2,
    "note": "The Tsar's black eagle on gold, 1858–1917.",
    "aliases": [
-    "Tsar of Russia",
-    "Russia"
+    "Russia",
+    "Russian Empire"
    ],
    "files": [
     "Russian Imperial Standard.png",
@@ -439,36 +437,39 @@
    ]
   },
   {
-   "name": "Kingdom of France",
+   "name": "King of France",
    "difficulty": 2,
    "note": "The fleurs-de-lis of the Bourbon kings.",
    "aliases": [
     "France",
-    "Bourbon"
+    "Bourbon",
+    "Kingdom of France"
    ],
    "files": [
     "Royal Standard of the King of France.svg"
    ]
   },
   {
-   "name": "England (Plantagenet)",
+   "name": "King of England (Plantagenet)",
    "difficulty": 1,
    "note": "Three lions passant, the royal banner of England from 1198.",
    "aliases": [
     "England",
-    "Three Lions"
+    "Three Lions",
+    "England (Plantagenet)"
    ],
    "files": [
     "Royal Standard of England.svg"
    ]
   },
   {
-   "name": "Scotland (Lion Rampant)",
+   "name": "King of Scots (Lion Rampant)",
    "difficulty": 1,
    "note": "The Lion Rampant, the Scottish monarch's banner.",
    "aliases": [
     "Scotland",
-    "Lion Rampant"
+    "Lion Rampant",
+    "Scotland (Lion Rampant)"
    ],
    "files": [
     "Royal Banner of Scotland.svg",
@@ -476,46 +477,50 @@
    ]
   },
   {
-   "name": "Great Britain (1714–1801)",
+   "name": "King of Great Britain (1714–1801)",
    "difficulty": 3,
    "note": "The Hanoverian kings' standard.",
    "aliases": [
     "Great Britain",
-    "Hanover"
+    "Hanover",
+    "Great Britain (1714–1801)"
    ],
    "files": [
     "Royal standard of Great Britain (1714–1801).svg"
    ]
   },
   {
-   "name": "Austria-Hungary",
+   "name": "Emperor of Austria-Hungary",
    "difficulty": 3,
    "note": "The Emperor's standard, before 1915.",
    "aliases": [
     "Austria",
-    "Habsburg"
+    "Habsburg",
+    "Austria-Hungary"
    ],
    "files": [
     "Imperial Standard of Austria-Hungary (Before 1915).svg"
    ]
   },
   {
-   "name": "Netherlands (1908–2013)",
+   "name": "Queen of the Netherlands (1908–2013)",
    "difficulty": 3,
    "note": "Used by Queens Wilhelmina, Juliana and Beatrix.",
    "aliases": [
-    "Netherlands"
+    "Netherlands",
+    "Netherlands (1908–2013)"
    ],
    "files": [
     "Royal Standard of the Netherlands (1908–2013).svg"
    ]
   },
   {
-   "name": "Saudi Arabia (1938–1953)",
+   "name": "King of Saudi Arabia (1938–1953)",
    "difficulty": 3,
    "note": "King Abdulaziz's standard.",
    "aliases": [
-    "Saudi Arabia"
+    "Saudi Arabia",
+    "Saudi Arabia (1938–1953)"
    ],
    "files": [
     "Royal Standard of Saudi Arabia (1938-1953).svg"

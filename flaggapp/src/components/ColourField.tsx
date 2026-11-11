@@ -1,0 +1,131 @@
+import type { ReactNode } from 'react';
+import { StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
+import Svg, { Path } from 'react-native-svg';
+
+import { flagShape, flagTone } from '@/data/directory';
+import type { FlagSource } from '@/data/types';
+import { INK } from '@/lib/flagTone';
+import { levelForScore, NICHE_INFO, NICHE_LEVELS } from '@/lib/niche';
+import { Fonts } from '@/theme';
+
+import { FlagImage } from './FlagImage';
+
+/** A flag in a thin white frame, lifted off a colour field, in its own proportions. */
+export function FramedFlag({ flag, maxWidth, maxHeight }: { flag: FlagSource; maxWidth: number; maxHeight: number }) {
+  const shape = flag.asset ? flagShape(flag.asset) : undefined;
+  const aspect = shape ? shape[1] / shape[0] : 2 / 3;
+  const width = Math.min(maxWidth, maxHeight / aspect);
+  const height = width * aspect;
+  return (
+    <View style={[styles.frame, { width: width + 4, height: height + 4 }]}>
+      <FlagImage flag={flag} width={width} height={height} cornerRadius={0} />
+    </View>
+  );
+}
+
+/** Five dashes filled up to a flag's depth level, in the field's text colour. */
+export function DepthLadder({ score, color, style }: { score: number; color: string; style?: StyleProp<ViewStyle> }) {
+  const steps = NICHE_LEVELS.indexOf(levelForScore(score)) + 1;
+  return (
+    <View style={[styles.ladder, style]} accessible accessibilityLabel={`Depth level ${steps} of 5`}>
+      {NICHE_LEVELS.map((_, i) => (
+        <View key={i} style={[styles.dash, { backgroundColor: color, opacity: i < steps ? 1 : 0.3 }]} />
+      ))}
+    </View>
+  );
+}
+
+/** A level tag in the field's colours: text-coloured, with the field colour as its text. */
+export function FieldTag({ label, color, background }: { label: string; color: string; background: string }) {
+  const height = 22;
+  const notch = height * 0.35;
+  return (
+    <View style={{ flexDirection: 'row', height }}>
+      <View style={{ justifyContent: 'center', paddingLeft: 8, paddingRight: 2, backgroundColor: color, borderTopLeftRadius: 2, borderBottomLeftRadius: 2 }}>
+        <Text style={{ fontFamily: Fonts.monoBold, fontSize: 10.5, letterSpacing: 0.8, color: background }}>{label.toUpperCase()}</Text>
+      </View>
+      <Svg width={notch + 2} height={height}>
+        <Path d={`M0 0H${notch + 2}L2 ${height / 2}L${notch + 2} ${height}H0Z`} fill={color} />
+      </Svg>
+    </View>
+  );
+}
+
+/**
+ * A flag on its own main colour, with its depth: Today's specimen and the specimen share
+ * image. The field colour and text colour come from flag-tones.json (src/lib/flagTone.ts),
+ * the same as the home-screen widget.
+ */
+export function ColourFieldCard({ flag, name, place, number, score, percentile, width, footer, style }: {
+  flag: FlagSource;
+  name: string;
+  /** "Province · Thailand" */
+  place?: string;
+  /** "No. 0417" */
+  number?: string;
+  /** Depth, 0–100. */
+  score?: number | null;
+  /** "More niche than 98%" */
+  percentile?: number | null;
+  width: number;
+  /** Shown at the foot, e.g. the brand on a share image. */
+  footer?: ReactNode;
+  style?: StyleProp<ViewStyle>;
+}) {
+  const tone = flagTone(flag.asset);
+  const text = tone.text === 'white' ? '#FFFFFF' : INK;
+  const pad = Math.round(width * 0.055);
+  const depth = score != null ? Math.round(score) : null;
+  return (
+    <View style={[styles.card, { backgroundColor: tone.background, padding: pad, borderRadius: Math.round(width * 0.07) }, style]}>
+      <View style={styles.row}>
+        <Text style={[styles.mono, { color: text, fontSize: Math.max(11, width * 0.032) }]}>{(number ?? 'Today').toUpperCase()}</Text>
+        {depth != null && <FieldTag label={NICHE_INFO[levelForScore(depth)].title} color={text} background={tone.background} />}
+      </View>
+      <View style={{ alignItems: 'center', marginTop: pad * 1.1, marginBottom: pad * 1.2 }}>
+        <FramedFlag flag={flag} maxWidth={width - pad * 2 - 4} maxHeight={width * 0.56} />
+      </View>
+      <View style={[styles.row, { alignItems: 'flex-end', gap: pad }]}>
+        <View style={{ flex: 1, gap: 6 }}>
+          {depth != null && <DepthLadder score={depth} color={text} />}
+          <Text style={[styles.name, { color: text, fontSize: width * 0.085 }]} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.6}>
+            {name}
+          </Text>
+          {place ? <Text style={[styles.place, { color: text, fontSize: Math.max(13, width * 0.038) }]} numberOfLines={1}>{place}</Text> : null}
+        </View>
+        {depth != null && (
+          <View style={{ alignItems: 'flex-end' }}>
+            <Text style={[styles.mono, { color: text, opacity: 0.85, fontSize: Math.max(10, width * 0.028) }]}>DEPTH</Text>
+            <Text style={[styles.depth, { color: text, fontSize: width * 0.2, lineHeight: width * 0.21 }]} accessibilityLabel={`Depth ${depth}`}>
+              {depth}
+            </Text>
+            {percentile ? (
+              <Text style={[styles.place, { color: text, fontSize: Math.max(11, width * 0.03) }]}>More niche than {percentile}%</Text>
+            ) : null}
+          </View>
+        )}
+      </View>
+      {footer}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  card: { overflow: 'hidden' },
+  row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  mono: { fontFamily: Fonts.mono, letterSpacing: 1 },
+  frame: {
+    backgroundColor: '#FFFFFF',
+    padding: 2,
+    shadowColor: '#000000',
+    shadowOpacity: 0.28,
+    shadowRadius: 10,
+    shadowOffset: { width: 0, height: 5 },
+    elevation: 6,
+  },
+  ladder: { flexDirection: 'row', gap: 5, maxWidth: 170 },
+  dash: { flex: 1, height: 5, borderRadius: 3 },
+  name: { fontFamily: Fonts.display, letterSpacing: -0.8 },
+  place: { fontFamily: Fonts.semibold, opacity: 0.9 },
+  depth: { fontFamily: Fonts.display, letterSpacing: -3 },
+});

@@ -11,7 +11,7 @@ in the `flaggapp/` folder.
       and creates the certificates and provisioning profiles for you.
 - [ ] **(you)** Pick a final bundle ID if `com.julesherve.flagapp` isn't yours: change
       `ios.bundleIdentifier` and `android.package` in `flaggapp/app.json`, and the product IDs
-      (`com.julesherve.flagapp.uncommon` and `com.julesherve.flagapp.niche`) in `src/services/purchases.ts`
+      (`com.julesherve.flagapp.uncommon`, `com.julesherve.flagapp.niche` and `com.julesherve.flagapp.niche.upgrade`) in `src/services/purchases.ts`
       and `store/NicheStandard.storekit`.
 - [ ] **(you)** Firebase: set up sign-in as described in `docs/setup-guide.md`, then
       **Firestore Database → Create database** (production mode) and paste `firestore.rules` into **Rules**.
@@ -26,19 +26,22 @@ Packs are sold in three tiers. **Free**: Known packs (Countries of the World, UK
 states), the daily challenge and the flag of the day. **Uncommon** and **Niche** are one-off
 purchases; Niche includes everything in Uncommon.
 
-App Store Connect → your app → **Monetization → In-App Purchases → +**, twice. Both are
-**Non-Consumable** with **Family Sharing** on:
+App Store Connect → your app → **Monetization → In-App Purchases → +**, three times. All
+are **Non-Consumable** with **Family Sharing** on. The upgrade is only offered in the app to
+people who already own Uncommon (Apple can't change one product's price per customer, so a
+separate, cheaper product is the standard way to charge only the difference):
 
 | Product ID | Reference / display name | Suggested price | Description |
 | --- | --- | --- | --- |
 | `com.julesherve.flagapp.uncommon` | Uncommon | US$2.99 | Regional and Niche packs: territories, famous states and provinces, and flags from history. |
 | `com.julesherve.flagapp.niche` | Niche | US$5.99 | Deep cut and Singular packs, down to municipalities and micro-states. Includes Uncommon. |
+| `com.julesherve.flagapp.niche.upgrade` | Niche (upgrade) | US$2.99 | Niche for people who already own Uncommon: Deep cut and Singular packs, for the difference in price. |
 
 Change the prices freely; the app shows whatever App Store Connect returns. Which packs are in
 which tier follows each pack's depth level (`tools/nicheness.json`) and `TIERS` in
 `src/services/purchases.ts`.
 
-Review screenshot for each: the paywall ladder (You → Account & settings → Go deeper: unlock levels).
+Review screenshot for each: the paywall (You → Account & settings → Go deeper: unlock more packs). For the upgrade, take it after buying Uncommon in a test build.
 
 Submit the purchase together with the first app version.
 
@@ -163,7 +166,7 @@ Then, in App Store Connect:
       restore with a Sandbox account, delete an account, turn on the daily reminder.
 - [ ] Check flag licences: country flags are public domain; some subdivision flags on
       Wikimedia Commons have other licences (see README → Data & licences).
-- [ ] Attach the five in-app purchases to the version, fill in the listing, and submit for review.
+- [ ] Attach the three in-app purchases to the version, fill in the listing, and submit for review.
 
 The version number is `version` in `app.json`; build numbers are counted up by EAS
 (`autoIncrement` in `eas.json`).

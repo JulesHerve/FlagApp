@@ -7,20 +7,27 @@
   "folder": "RoyalStandards",
   "flagNote": "Name the kingdom (or the monarch's realm) the standard belongs to.",
   "ignoredWords": [
+    "duke",
+    "emir",
+    "emperor",
+    "grand",
+    "king",
+    "kingdom",
+    "of",
+    "prince",
+    "queen",
     "royal",
     "standard",
-    "of",
+    "sultan",
     "the",
-    "king",
-    "queen",
-    "kingdom"
+    "tsar"
   ],
   "source": "none",
   "flags": "custom",
   "regions": [
     {
       "id": "UNITED-KINGDOM",
-      "name": "United Kingdom",
+      "name": "King of the United Kingdom",
       "difficulty": 1,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Royal_standard_of_the_United_Kingdom.svg/500px-Royal_standard_of_the_United_Kingdom.svg.png",
       "aliases": [
@@ -31,39 +38,39 @@
     },
     {
       "id": "UNITED-KINGDOM-IN-SCOTLAND",
-      "name": "United Kingdom (in Scotland)",
+      "name": "King of the United Kingdom (in Scotland)",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Royal_Standard_of_the_United_Kingdom_%28in_Scotland%29.svg/500px-Royal_Standard_of_the_United_Kingdom_%28in_Scotland%29.svg.png",
       "aliases": [
-        "Scotland"
+        "Scotland",
+        "United Kingdom (in Scotland)",
+        "United Kingdom"
       ],
       "note": "The version used in Scotland, with Scotland's lion in two quarters."
     },
     {
       "id": "CANADA",
-      "name": "Canada",
+      "name": "King of Canada",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Royal_standard_of_Canada.svg/500px-Royal_standard_of_Canada.svg.png",
       "aliases": [
-        "Canada",
-        "King of Canada"
+        "Canada"
       ],
       "note": "The King's personal flag for Canada."
     },
     {
       "id": "AUSTRALIA",
-      "name": "Australia",
+      "name": "King of Australia",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Royal_Standard_of_Australia.svg/500px-Royal_Standard_of_Australia.svg.png",
       "aliases": [
-        "Australia",
-        "King of Australia"
+        "Australia"
       ],
       "note": "The King's personal flag for Australia."
     },
     {
       "id": "NEW-ZEALAND",
-      "name": "New Zealand",
+      "name": "Queen of New Zealand (1962–2022)",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Royal_Standard_of_New_Zealand_%281962%E2%80%932022%29.svg/500px-Royal_Standard_of_New_Zealand_%281962%E2%80%932022%29.svg.png",
       "aliases": [
@@ -74,18 +81,17 @@
     },
     {
       "id": "SPAIN",
-      "name": "Spain",
+      "name": "King of Spain",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Royal_Standard_of_Spain.svg/500px-Royal_Standard_of_Spain.svg.png",
       "aliases": [
-        "Spain",
-        "King of Spain"
+        "Spain"
       ],
       "note": "The King of Spain's standard."
     },
     {
       "id": "NETHERLANDS",
-      "name": "Netherlands",
+      "name": "King of the Netherlands",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Royal_Standard_of_the_Netherlands.svg/500px-Royal_Standard_of_the_Netherlands.svg.png",
       "aliases": [
@@ -96,7 +102,7 @@
     },
     {
       "id": "BELGIUM",
-      "name": "Belgium",
+      "name": "King of the Belgians",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Royal_Standard_of_King_Philippe_of_Belgium.svg/500px-Royal_Standard_of_King_Philippe_of_Belgium.svg.png",
       "aliases": [
@@ -107,40 +113,37 @@
     },
     {
       "id": "DENMARK",
-      "name": "Denmark",
+      "name": "King of Denmark",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Royal_Standard_of_Denmark.svg/500px-Royal_Standard_of_Denmark.svg.png",
       "aliases": [
-        "Denmark",
-        "King of Denmark"
+        "Denmark"
       ],
       "note": "The Danish monarch's standard."
     },
     {
       "id": "NORWAY",
-      "name": "Norway",
+      "name": "King of Norway",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Royal_Standard_of_Norway.svg/500px-Royal_Standard_of_Norway.svg.png",
       "aliases": [
-        "Norway",
-        "King of Norway"
+        "Norway"
       ],
       "note": "The King of Norway's banner of arms."
     },
     {
       "id": "SWEDEN",
-      "name": "Sweden",
+      "name": "King of Sweden",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Royal_standard_of_Sweden.svg/500px-Royal_standard_of_Sweden.svg.png",
       "aliases": [
-        "Sweden",
-        "King of Sweden"
+        "Sweden"
       ],
       "note": "The King of Sweden's swallow-tailed standard."
     },
     {
       "id": "MONACO",
-      "name": "Monaco",
+      "name": "Prince of Monaco",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Royal_Standard_of_Albert_II_of_Monaco.svg/500px-Royal_Standard_of_Albert_II_of_Monaco.svg.png",
       "aliases": [
@@ -151,7 +154,7 @@
     },
     {
       "id": "LUXEMBOURG",
-      "name": "Luxembourg",
+      "name": "Grand Duke of Luxembourg",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Standard_of_the_Grand_Duke_of_Luxembourg.svg/500px-Standard_of_the_Grand_Duke_of_Luxembourg.svg.png",
       "aliases": [
@@ -162,7 +165,7 @@
     },
     {
       "id": "LIECHTENSTEIN",
-      "name": "Liechtenstein",
+      "name": "Prince of Liechtenstein",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Standard_of_the_Prince_of_Liechtenstein.svg/500px-Standard_of_the_Prince_of_Liechtenstein.svg.png",
       "aliases": [
@@ -173,7 +176,7 @@
     },
     {
       "id": "JAPAN",
-      "name": "Japan",
+      "name": "Emperor of Japan",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Flag_of_the_Japanese_Emperor.svg/500px-Flag_of_the_Japanese_Emperor.svg.png",
       "aliases": [
@@ -184,29 +187,28 @@
     },
     {
       "id": "THAILAND",
-      "name": "Thailand",
+      "name": "King of Thailand",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Royal_Flag_of_King_Rama_X.svg/500px-Royal_Flag_of_King_Rama_X.svg.png",
       "aliases": [
-        "Thailand",
-        "King of Thailand"
+        "Thailand"
       ],
       "note": "King Vajiralongkorn's personal flag."
     },
     {
       "id": "THAILAND-KING-S-STANDARD",
-      "name": "Thailand (King's Standard)",
+      "name": "King of Thailand (King's Standard)",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/King%27s_Standard_of_Thailand.svg/500px-King%27s_Standard_of_Thailand.svg.png",
       "aliases": [
         "Thailand (King's Standard)",
-        "King of Thailand (King's Standard)"
+        "Thailand"
       ],
       "note": "The King's standard, with the Garuda."
     },
     {
       "id": "BRUNEI",
-      "name": "Brunei",
+      "name": "Sultan of Brunei",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Royal_Standard_of_Brunei.svg/500px-Royal_Standard_of_Brunei.svg.png",
       "aliases": [
@@ -217,62 +219,57 @@
     },
     {
       "id": "CAMBODIA",
-      "name": "Cambodia",
+      "name": "King of Cambodia",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Royal_Standard_of_the_King_of_Cambodia.svg/500px-Royal_Standard_of_the_King_of_Cambodia.svg.png",
       "aliases": [
-        "Cambodia",
-        "King of Cambodia"
+        "Cambodia"
       ],
       "note": "The King of Cambodia's standard."
     },
     {
       "id": "MOROCCO",
-      "name": "Morocco",
+      "name": "King of Morocco",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Royal_standard_of_Morocco.svg/500px-Royal_standard_of_Morocco.svg.png",
       "aliases": [
-        "Morocco",
-        "King of Morocco"
+        "Morocco"
       ],
       "note": "The King of Morocco's standard."
     },
     {
       "id": "SAUDI-ARABIA",
-      "name": "Saudi Arabia",
+      "name": "King of Saudi Arabia",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Royal_Standard_of_Saudi_Arabia.svg/500px-Royal_Standard_of_Saudi_Arabia.svg.png",
       "aliases": [
-        "Saudi Arabia",
-        "King of Saudi Arabia"
+        "Saudi Arabia"
       ],
       "note": "The King's standard: the national flag with the royal emblem."
     },
     {
       "id": "JORDAN",
-      "name": "Jordan",
+      "name": "King of Jordan",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Royal_standard_of_Jordan.svg/500px-Royal_standard_of_Jordan.svg.png",
       "aliases": [
-        "Jordan",
-        "King of Jordan"
+        "Jordan"
       ],
       "note": "The King of Jordan's standard."
     },
     {
       "id": "BAHRAIN",
-      "name": "Bahrain",
+      "name": "King of Bahrain",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Royal_Standard_of_Bahrain.svg/500px-Royal_Standard_of_Bahrain.svg.png",
       "aliases": [
-        "Bahrain",
-        "King of Bahrain"
+        "Bahrain"
       ],
       "note": "The King of Bahrain's standard."
     },
     {
       "id": "KUWAIT",
-      "name": "Kuwait",
+      "name": "Emir of Kuwait",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Standard_of_the_Emir_of_Kuwait.svg/500px-Standard_of_the_Emir_of_Kuwait.svg.png",
       "aliases": [
@@ -283,7 +280,7 @@
     },
     {
       "id": "OMAN",
-      "name": "Oman",
+      "name": "Sultan of Oman",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Royal_Standard_of_Oman.svg/500px-Royal_Standard_of_Oman.svg.png",
       "aliases": [
@@ -294,74 +291,75 @@
     },
     {
       "id": "ESWATINI",
-      "name": "Eswatini",
+      "name": "King of Eswatini",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Royal_Standard_of_Eswatini.svg/500px-Royal_Standard_of_Eswatini.svg.png",
       "aliases": [
-        "Eswatini",
-        "King of Eswatini"
+        "Eswatini"
       ],
       "note": "The King of Eswatini's standard."
     },
     {
       "id": "LESOTHO",
-      "name": "Lesotho",
+      "name": "King of Lesotho",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Royal_Standard_of_Lesotho.svg/500px-Royal_Standard_of_Lesotho.svg.png",
       "aliases": [
-        "Lesotho",
-        "King of Lesotho"
+        "Lesotho"
       ],
       "note": "The King of Lesotho's standard."
     },
     {
       "id": "TONGA",
-      "name": "Tonga",
+      "name": "King of Tonga",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Royal_Standard_of_Tonga.svg/500px-Royal_Standard_of_Tonga.svg.png",
       "aliases": [
-        "Tonga",
-        "King of Tonga"
+        "Tonga"
       ],
       "note": "The King of Tonga's standard."
     },
     {
       "id": "KEDAH-MALAYSIA",
-      "name": "Kedah (Malaysia)",
+      "name": "Sultan of Kedah",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Royal_Standard_of_the_Sultan_of_Kedah_%282020%E2%80%93present.svg/500px-Royal_Standard_of_the_Sultan_of_Kedah_%282020%E2%80%93present.svg.png",
       "aliases": [
-        "Kedah"
+        "Kedah",
+        "Kedah (Malaysia)"
       ],
       "note": "The Sultan of Kedah's standard."
     },
     {
       "id": "SELANGOR-MALAYSIA",
-      "name": "Selangor (Malaysia)",
+      "name": "Sultan of Selangor",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Royal_Standard_of_the_Sultan_of_Selangor.svg/500px-Royal_Standard_of_the_Sultan_of_Selangor.svg.png",
       "aliases": [
-        "Selangor"
+        "Selangor",
+        "Selangor (Malaysia)"
       ],
       "note": "The Sultan of Selangor's standard."
     },
     {
       "id": "PERAK-MALAYSIA",
-      "name": "Perak (Malaysia)",
+      "name": "Sultan of Perak",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Royal_Standard_of_the_Sultan_of_Perak.svg/500px-Royal_Standard_of_the_Sultan_of_Perak.svg.png",
       "aliases": [
-        "Perak"
+        "Perak",
+        "Perak (Malaysia)"
       ],
       "note": "The Sultan of Perak's standard."
     },
     {
       "id": "JOHOR-MALAYSIA",
-      "name": "Johor (Malaysia)",
+      "name": "Sultan of Johor",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/BenderaSultanJohor.svg/500px-BenderaSultanJohor.svg.png",
       "aliases": [
-        "Johor"
+        "Johor",
+        "Johor (Malaysia)"
       ],
       "note": "The Sultan of Johor's standard."
     },
@@ -377,87 +375,94 @@
     },
     {
       "id": "RUSSIAN-EMPIRE",
-      "name": "Russian Empire",
+      "name": "Tsar of Russia",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Russian_Imperial_Standard.png/500px-Russian_Imperial_Standard.png",
       "aliases": [
-        "Tsar of Russia",
-        "Russia"
+        "Russia",
+        "Russian Empire"
       ],
       "note": "The Tsar's black eagle on gold, 1858–1917."
     },
     {
       "id": "KINGDOM-OF-FRANCE",
-      "name": "Kingdom of France",
+      "name": "King of France",
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Royal_Standard_of_the_King_of_France.svg/500px-Royal_Standard_of_the_King_of_France.svg.png",
       "aliases": [
         "France",
-        "Bourbon"
+        "Bourbon",
+        "Kingdom of France"
       ],
       "note": "The fleurs-de-lis of the Bourbon kings."
     },
     {
       "id": "ENGLAND-PLANTAGENET",
-      "name": "England (Plantagenet)",
+      "name": "King of England (Plantagenet)",
       "difficulty": 1,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Royal_Standard_of_England.svg/500px-Royal_Standard_of_England.svg.png",
       "aliases": [
         "England",
-        "Three Lions"
+        "Three Lions",
+        "England (Plantagenet)"
       ],
       "note": "Three lions passant, the royal banner of England from 1198."
     },
     {
       "id": "SCOTLAND-LION-RAMPANT",
-      "name": "Scotland (Lion Rampant)",
+      "name": "King of Scots (Lion Rampant)",
       "difficulty": 1,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Royal_Banner_of_Scotland.svg/500px-Royal_Banner_of_Scotland.svg.png",
       "aliases": [
         "Scotland",
-        "Lion Rampant"
+        "Lion Rampant",
+        "Scotland (Lion Rampant)"
       ],
       "note": "The Lion Rampant, the Scottish monarch's banner."
     },
     {
       "id": "GREAT-BRITAIN-17141801",
-      "name": "Great Britain (1714–1801)",
+      "name": "King of Great Britain (1714–1801)",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Royal_standard_of_Great_Britain_%281714%E2%80%931801%29.svg/500px-Royal_standard_of_Great_Britain_%281714%E2%80%931801%29.svg.png",
       "aliases": [
         "Great Britain",
-        "Hanover"
+        "Hanover",
+        "Great Britain (1714–1801)"
       ],
       "note": "The Hanoverian kings' standard."
     },
     {
       "id": "AUSTRIA-HUNGARY",
-      "name": "Austria-Hungary",
+      "name": "Emperor of Austria-Hungary",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Imperial_Standard_of_Austria-Hungary_%28Before_1915%29.svg/500px-Imperial_Standard_of_Austria-Hungary_%28Before_1915%29.svg.png",
       "aliases": [
         "Austria",
-        "Habsburg"
+        "Habsburg",
+        "Austria-Hungary"
       ],
       "note": "The Emperor's standard, before 1915."
     },
     {
       "id": "NETHERLANDS-19082013",
-      "name": "Netherlands (1908–2013)",
+      "name": "Queen of the Netherlands (1908–2013)",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Royal_Standard_of_the_Netherlands_%281908%E2%80%932013%29.svg/500px-Royal_Standard_of_the_Netherlands_%281908%E2%80%932013%29.svg.png",
       "aliases": [
-        "Netherlands"
+        "Netherlands",
+        "Netherlands (1908–2013)"
       ],
       "note": "Used by Queens Wilhelmina, Juliana and Beatrix."
     },
     {
       "id": "SAUDI-ARABIA-19381953",
-      "name": "Saudi Arabia (1938–1953)",
+      "name": "King of Saudi Arabia (1938–1953)",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Royal_Standard_of_Saudi_Arabia_%281938-1953%29.svg/500px-Royal_Standard_of_Saudi_Arabia_%281938-1953%29.svg.png",
       "aliases": [
-        "Saudi Arabia"
+        "Saudi Arabia",
+        "Saudi Arabia (1938–1953)"
       ],
       "note": "King Abdulaziz's standard."
     },

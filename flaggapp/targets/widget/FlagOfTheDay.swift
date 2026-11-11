@@ -11,6 +11,11 @@ struct DailyFlag: Decodable {
   let depth: Int
   let level: String
   let rank: Int
+  /// Share of ranked flags less niche than this one.
+  let percentile: Int
+  /// The colour field behind the flag ("RRGGBB") and whether its text is ink, not white.
+  let background: String
+  let inkText: Bool
   let packID: String
   let regionID: String
 }
@@ -81,22 +86,52 @@ struct FlagProvider: TimelineProvider {
 
 // MARK: - Views
 
-private let gules = Color(red: 212 / 255, green: 55 / 255, blue: 28 / 255)
+private let ink = Color(red: 0x12 / 255, green: 0x13 / 255, blue: 0x16 / 255)
+private let levels = ["Known", "Regional", "Niche", "Deep cut", "Singular"]
 
-/// A catalogue tag with a swallowtail notch, like the app's depth tags.
-struct DepthTag: View {
-  let text: String
-  var deep = false
+extension Color {
+  /// A colour from "RRGGBB".
+  init(hex: String) {
+    let value = UInt64(hex, radix: 16) ?? 0x121316
+    self.init(red: Double((value >> 16) & 0xFF) / 255, green: Double((value >> 8) & 0xFF) / 255, blue: Double(value & 0xFF) / 255)
+  }
+}
+
+extension DailyFlag {
+  var fieldColour: Color { Color(hex: background) }
+  var textColour: Color { inkText ? ink : .white }
+  /// 1 (Known) to 5 (Singular): how much of the depth ladder is filled.
+  var ladderSteps: Int { (levels.firstIndex(of: level) ?? 0) + 1 }
+}
+
+/// The depth ladder: five dashes, filled up to the flag's level.
+struct DepthLadder: View {
+  let flag: DailyFlag
 
   var body: some View {
-    Text(text.uppercased())
+    HStack(spacing: 4) {
+      ForEach(0..<5, id: \.self) { step in
+        Capsule()
+          .fill(flag.textColour.opacity(step < flag.ladderSteps ? 1 : 0.3))
+          .frame(height: 4)
+      }
+    }
+  }
+}
+
+/// A catalogue tag with a swallowtail notch, like the app's depth tags.
+struct LevelTag: View {
+  let flag: DailyFlag
+
+  var body: some View {
+    Text(flag.level.uppercased())
       .font(.system(size: 9, weight: .bold, design: .monospaced))
       .tracking(0.6)
-      .foregroundStyle(deep ? Color.white : Color("InkText"))
+      .foregroundStyle(flag.inkText ? Color.white : ink)
       .padding(.leading, 6)
       .padding(.trailing, 10)
       .padding(.vertical, 3)
-      .background(NotchedTag().fill(deep ? gules : Color("Ink")))
+      .background(NotchedTag().fill(flag.textColour))
   }
 }
 
@@ -114,6 +149,7 @@ struct NotchedTag: Shape {
   }
 }
 
+/// The flag with a thin white frame, lifted off the colour field.
 struct FlagPicture: View {
   let flag: DailyFlag
 
@@ -121,8 +157,22 @@ struct FlagPicture: View {
     Image(flag.image)
       .resizable()
       .aspectRatio(contentMode: .fit)
-      .clipShape(RoundedRectangle(cornerRadius: 2))
-      .overlay(RoundedRectangle(cornerRadius: 2).stroke(Color.black.opacity(0.15), lineWidth: 0.5))
+      .overlay(Rectangle().stroke(Color.white, lineWidth: 1.5))
+      .shadow(color: .black.opacity(0.25), radius: 6, y: 3)
+  }
+}
+
+struct FlagName: View {
+  let flag: DailyFlag
+  var size: CGFloat = 20
+
+  var body: some View {
+    Text(flag.name)
+      .font(.system(size: size, weight: .heavy))
+      .tracking(-0.4)
+      .foregroundStyle(flag.textColour)
+      .lineLimit(1)
+      .minimumScaleFactor(0.6)
   }
 }
 
@@ -137,56 +187,56 @@ struct FlagOfTheDayView: View {
     } else {
       Text("Open Niche Standard to load today's flag.")
         .font(.caption)
-        .foregroundStyle(Color("Secondary"))
+        .foregroundStyle(.white)
     }
   }
 
   @ViewBuilder
   private func content(_ flag: DailyFlag) -> some View {
-    let deep = flag.depth >= 60
     switch family {
     case .systemMedium:
-      HStack(spacing: 14) {
-        FlagPicture(flag: flag)
-          .frame(maxWidth: 150, maxHeight: 100)
-          .padding(10)
-          .background(RoundedRectangle(cornerRadius: 14).fill(Color("Specimen")))
-        VStack(alignment: .leading, spacing: 4) {
-          Text("FLAG OF THE DAY")
-            .font(.system(size: 9, weight: .semibold, design: .monospaced))
-            .tracking(0.8)
-            .foregroundStyle(Color("Secondary"))
-          Text(flag.name)
-            .font(.system(size: 22, weight: .heavy))
-            .foregroundStyle(Color("Ink"))
-            .lineLimit(2)
-            .minimumScaleFactor(0.7)
-          Text(flag.place)
-            .font(.system(size: 12))
-            .foregroundStyle(Color("Secondary"))
-            .lineLimit(1)
-          Spacer(minLength: 2)
-          DepthTag(text: "\(flag.level) · \(flag.depth)", deep: deep)
+      // Wide: the flag and its name on the left; depth, level, ladder and stats on the right.
+      HStack(alignment: .center, spacing: 16) {
+        VStack(alignment: .leading, spacing: 0) {
+          FlagPicture(flag: flag)
+            .frame(maxWidth: .infinity, maxHeight: 84, alignment: .leading)
+          Spacer(minLength: 6)
+          FlagName(flag: flag, size: 20)
         }
-        Spacer(minLength: 0)
+        VStack(alignment: .leading, spacing: 4) {
+          HStack {
+            Text("DEPTH")
+              .font(.system(size: 9, weight: .semibold, design: .monospaced))
+              .tracking(1)
+              .foregroundStyle(flag.textColour.opacity(0.85))
+            Spacer(minLength: 4)
+            LevelTag(flag: flag)
+          }
+          Text("\(flag.depth)")
+            .font(.system(size: 54, weight: .black))
+            .tracking(-2)
+            .foregroundStyle(flag.textColour)
+            .lineLimit(1)
+            .minimumScaleFactor(0.6)
+          DepthLadder(flag: flag)
+          if flag.percentile > 0 {
+            Text("More niche than \(flag.percentile)%")
+              .font(.system(size: 11, weight: .medium))
+              .foregroundStyle(flag.textColour.opacity(0.9))
+              .lineLimit(1)
+              .minimumScaleFactor(0.8)
+          }
+        }
+        .frame(width: 140)
       }
     default:
-      VStack(alignment: .leading, spacing: 6) {
-        HStack {
-          Text(flag.rank > 0 ? String(format: "NO. %04d", flag.rank) : "TODAY")
-            .font(.system(size: 9, weight: .semibold, design: .monospaced))
-            .foregroundStyle(Color("Secondary"))
-          Spacer()
-        }
+      // Small: the flag, its depth ladder and its name.
+      VStack(alignment: .leading, spacing: 8) {
         FlagPicture(flag: flag)
-          .frame(maxWidth: .infinity, maxHeight: 62)
+          .frame(maxWidth: .infinity, maxHeight: 76)
         Spacer(minLength: 0)
-        Text(flag.name)
-          .font(.system(size: 15, weight: .heavy))
-          .foregroundStyle(Color("Ink"))
-          .lineLimit(1)
-          .minimumScaleFactor(0.7)
-        DepthTag(text: "\(flag.level) · \(flag.depth)", deep: deep)
+        DepthLadder(flag: flag)
+        FlagName(flag: flag, size: 18)
       }
     }
   }
@@ -196,7 +246,7 @@ struct FlagOfTheDayWidget: Widget {
   var body: some WidgetConfiguration {
     StaticConfiguration(kind: "FlagOfTheDay", provider: FlagProvider()) { entry in
       FlagOfTheDayView(entry: entry)
-        .containerBackground(for: .widget) { Color("$widgetBackground") }
+        .containerBackground(for: .widget) { entry.flag.map { $0.fieldColour } ?? ink }
     }
     .configurationDisplayName("Flag of the Day")
     .description("Today's specimen from Niche Standard: the same flag as in the app.")

@@ -1,31 +1,34 @@
 import { router } from 'expo-router';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useMemo } from 'react';
+import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { ColourFieldCard } from '@/components/ColourField';
 import { FlagCard } from '@/components/FlagCard';
 import { Icon } from '@/components/Icon';
 import { ProfileButton } from '@/components/ProfileButton';
 import { AddToShelfButton } from '@/components/ShelfButton';
-import { DepthTag, Display, LevelTag, Mono, SpecimenCard } from '@/components/Specimen';
+import { Display, Mono } from '@/components/Specimen';
 import { DailyChallengeCard } from '@/components/TodayCards';
 import { Caption } from '@/components/ui';
 import { catalog, dailyFlags } from '@/data/catalog';
 import { flagDirectory } from '@/data/directory';
-import { flagOfTheDay } from '@/lib/daily';
+import { flagOfTheDay, streakSummary } from '@/lib/daily';
 import { dexNumber } from '@/lib/directory';
 import { nicheFeed, nichePacks } from '@/lib/niches';
 import { placeOf } from '@/lib/specimen';
 import { dayNumber } from '@/lib/random';
 import { useNow } from '@/state/hooks';
 import { useAppStore } from '@/state/store';
-import { Fonts, usePalette } from '@/theme';
+import { Fonts, Tinctures, usePalette } from '@/theme';
 
 const packsByNiche = nichePacks(catalog);
 
-/** Today: the flag of the day as a specimen, the daily challenge, and picks from your niches. */
+/** Today: your streak, the flag of the day on its own colour, the daily challenge, and picks from your niches. */
 export default function TodayScreen() {
   const palette = usePalette();
   const insets = useSafeAreaInsets();
+  const { width: windowWidth } = useWindowDimensions();
   const now = useNow();
   const niches = useAppStore((s) => s.niches) ?? [];
   const specimen = flagOfTheDay(now, dailyFlags);
@@ -34,43 +37,44 @@ export default function TodayScreen() {
   const place = specimen ? placeOf(specimen.packTitle) : null;
   const openFlag = (packId: string, regionId: string) => router.push({ pathname: '/region', params: { packId, regionId } });
 
+  const width = Math.min(windowWidth, 700) - 32;
+  const percentile = specimen?.nicheRank && catalog.rankedFlags
+    ? Math.min(99, Math.max(1, Math.round((specimen.nicheRank / catalog.rankedFlags) * 100)))
+    : null;
+
   return (
     <ScrollView
       style={{ flex: 1, backgroundColor: palette.background }}
-      contentContainerStyle={[styles.page, { paddingTop: insets.top + 4 }]}>
+      contentContainerStyle={[styles.page, { paddingTop: insets.top + 2 }]}>
       <View style={styles.header}>
         <View style={{ flex: 1 }}>
           <Mono>{date.toUpperCase()}</Mono>
-          <Display>Today’s{'\n'}specimen</Display>
+          <Display style={{ fontSize: 28 }}>Today</Display>
         </View>
-        <View style={{ alignItems: 'flex-end', gap: 14 }}>
-          <ProfileButton />
-          {specimen?.niche != null && <DepthTag label={`Depth ${Math.round(specimen.niche)}`} />}
-        </View>
+        <StreakPill />
+        <ProfileButton />
       </View>
 
       {specimen && (
-        <View style={[styles.card, { backgroundColor: palette.card }]}>
+        <View style={{ gap: 10 }}>
           <Pressable
             onPress={() => openFlag(specimen.packID, specimen.regionID)}
             accessibilityRole="button"
-            accessibilityLabel={`Today's specimen: ${specimen.name}. Open details`}>
-            <SpecimenCard
-              asset={specimen.asset}
-              number={specimen.nicheRank ? dexNumber({ k: specimen.nicheRank }) : undefined}
-              tag={specimen.niche != null ? <LevelTag score={specimen.niche} /> : undefined}
-              height={190}
+            accessibilityLabel={`Today's specimen: ${specimen.name}. Open details`}
+            style={({ pressed }) => ({ opacity: pressed ? 0.92 : 1 })}>
+            <ColourFieldCard
+              flag={{ asset: specimen.asset }}
+              name={specimen.name}
+              place={[place?.kind, place?.country].filter(Boolean).join(' · ')}
+              number={specimen.nicheRank ? dexNumber({ k: specimen.nicheRank }) : 'Flag of the day'}
+              score={specimen.niche}
+              percentile={percentile}
+              width={width}
             />
           </Pressable>
-          <View style={styles.cardText}>
-            <Text style={[styles.name, { color: palette.text }]}>{specimen.name}</Text>
-            <Text style={[styles.note, { color: palette.secondaryText }]}>
-              {[place?.kind, place?.country].filter(Boolean).join(' · ')}
-            </Text>
-            {specimen.note ? (
-              <Text style={[styles.note, { color: palette.text }]} numberOfLines={3}>{specimen.note}</Text>
-            ) : null}
-          </View>
+          {specimen.note ? (
+            <Text style={[styles.note, { color: palette.secondaryText }]} numberOfLines={3}>{specimen.note}</Text>
+          ) : null}
           <View style={styles.actions}>
             <AddToShelfButton packID={specimen.packID} regionID={specimen.regionID} style={{ flex: 1 }} />
             <Pressable
@@ -83,6 +87,10 @@ export default function TodayScreen() {
           </View>
         </View>
       )}
+
+      <View style={[styles.card, { backgroundColor: palette.card }]}>
+        <DailyChallengeCard />
+      </View>
 
       <View style={styles.rowHeader}>
         <Text style={[styles.rowTitle, { color: palette.text }]} accessibilityRole="header">From your niches</Text>
@@ -104,22 +112,40 @@ export default function TodayScreen() {
       ) : (
         <Caption>Pick some niches to get a few of their flags here every day.</Caption>
       )}
-
-      <View style={[styles.card, { backgroundColor: palette.card, padding: 0 }]}>
-        <DailyChallengeCard />
-      </View>
     </ScrollView>
+  );
+}
+
+/** The streak at the top of Today: a flame and the day count. Taps through to You. */
+function StreakPill() {
+  const palette = usePalette();
+  const now = useNow();
+  const results = useAppStore((s) => s.results);
+  const streak = useMemo(() => streakSummary(results.map((r) => r.date), now), [results, now]);
+  const lit = streak.current > 0;
+  return (
+    <Pressable
+      onPress={() => router.push('/you')}
+      accessibilityRole="button"
+      accessibilityLabel={`${streak.current}-day streak${streak.practisedToday ? '' : '. Play today to keep it'}`}
+      hitSlop={6}
+      style={({ pressed }) => [
+        styles.streakPill,
+        { backgroundColor: lit ? `${Tinctures.gules}1A` : palette.card, borderColor: !streak.practisedToday && lit ? Tinctures.gules : 'transparent', opacity: pressed ? 0.7 : 1 },
+      ]}>
+      <Icon name="flame" size={18} color={lit ? Tinctures.gules : palette.tertiaryText} />
+      <Text style={{ fontFamily: Fonts.display, fontSize: 18, color: palette.text, fontVariant: ['tabular-nums'] }}>{streak.current}</Text>
+    </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
   page: { paddingHorizontal: 16, paddingBottom: 48, gap: 16 },
-  header: { flexDirection: 'row', alignItems: 'flex-start' },
-  card: { borderRadius: 24, padding: 8, overflow: 'hidden' },
-  cardText: { paddingHorizontal: 10, paddingTop: 14, gap: 4 },
-  name: { fontFamily: Fonts.display, fontSize: 28, letterSpacing: -0.6 },
-  note: { fontFamily: Fonts.body, fontSize: 15, lineHeight: 20 },
-  actions: { flexDirection: 'row', alignItems: 'center', gap: 10, padding: 10 },
+  header: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  card: { borderRadius: 24, overflow: 'hidden' },
+  note: { fontFamily: Fonts.body, fontSize: 14, lineHeight: 19, paddingHorizontal: 4 },
+  actions: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  streakPill: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingHorizontal: 12, height: 40, borderRadius: 20, borderWidth: 1.5 },
   round: { width: 50, height: 50, borderRadius: 25, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   rowHeader: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', marginTop: 4 },
   rowTitle: { fontFamily: Fonts.displayBold, fontSize: 20 },

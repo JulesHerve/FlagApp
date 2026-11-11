@@ -12,7 +12,7 @@ import { availableEntries } from '@/data/catalog';
 import { AppLinks } from '@/lib/links';
 import { formatCount, levelFromNumber } from '@/lib/niche';
 import { showMessage } from '@/services/dialogs';
-import { clearPurchaseError, isLevelUnlocked, purchase, restorePurchases, TIERS, tierForLevel, usePurchases, type Tier } from '@/services/purchases';
+import { clearPurchaseError, isLevelUnlocked, NICHE_UPGRADE_PRODUCT_ID, productForTier, purchase, TIERS, tierForLevel, usePurchases, type Tier } from '@/services/purchases';
 import { useAppStore } from '@/state/store';
 import { Fonts, usePalette } from '@/theme';
 
@@ -24,7 +24,6 @@ export default function PaywallScreen() {
   const owned = useAppStore((s) => s.ownedProducts);
   const mode = usePurchases((s) => s.mode);
   const errorMessage = usePurchases((s) => s.errorMessage);
-  const ownsAll = TIERS.every((tier) => tier.levels.every((level) => isLevelUnlocked(level, owned)));
 
   // Close once the tier the user wanted is unlocked.
   const unlockedWanted = wanted != null && wanted.productID != null && isLevelUnlocked(wanted.levels[0], owned);
@@ -71,8 +70,6 @@ export default function PaywallScreen() {
         <TierCard key={tier.id} tier={tier} highlighted={tier.id === wanted?.id} owned={owned} />
       ))}
 
-      {!ownsAll && mode === 'store' && <Button title="Restore Purchases" kind="plain" onPress={() => void restorePurchases()} />}
-
       <Text style={{ color: palette.secondaryText, fontFamily: Fonts.body, fontSize: 12, textAlign: 'center' }}>
         Payment is charged to your Apple Account. The daily challenge and the flag of the day are always free.
       </Text>
@@ -116,7 +113,14 @@ function TierCard({ tier, highlighted, owned }: { tier: Tier; highlighted: boole
           <Text style={{ color: palette.success, fontFamily: Fonts.semibold }}>Unlocked</Text>
         </View>
       ) : (
-        <PurchaseButton productID={tier.productID} prominent={highlighted || tier.id === 'niche'} />
+        <>
+          {productForTier(tier, owned) === NICHE_UPGRADE_PRODUCT_ID && (
+            <Text style={{ color: palette.success, fontFamily: Fonts.semibold, fontSize: 13 }}>
+              You own Uncommon, so you only pay the difference.
+            </Text>
+          )}
+          <PurchaseButton productID={productForTier(tier, owned) ?? tier.productID} prominent={highlighted || tier.id === 'niche'} />
+        </>
       )}
     </View>
   );
@@ -127,7 +131,7 @@ function PurchaseButton({ productID, prominent }: { productID: string; prominent
   const purchasingID = usePurchases((s) => s.purchasingID);
   return (
     <Button
-      title={product ? `Unlock for ${product.displayPrice}` : 'Unavailable right now'}
+      title={product ? `${productID === NICHE_UPGRADE_PRODUCT_ID ? 'Upgrade' : 'Unlock'} for ${product.displayPrice}` : 'Unavailable right now'}
       kind={prominent ? 'prominent' : 'bordered'}
       busy={purchasingID === productID}
       disabled={!product || purchasingID != null}

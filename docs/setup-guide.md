@@ -105,7 +105,8 @@ A free account can have 3 such apps on a phone at once.
 
 ## 6. Test purchases (no developer account needed)
 
-The repo has a StoreKit test file with the two purchases, Uncommon and Niche
+The repo has a StoreKit test file with the three purchases, Uncommon, Niche and the Niche
+upgrade for Uncommon owners
 (`flaggapp/store/NicheStandard.storekit`).
 Xcode uses it instead of the App Store, so nothing is charged:
 
@@ -116,9 +117,10 @@ Xcode uses it instead of the App Store, so nothing is charged:
    **NicheStandard.storekit**.
 3. Run the app. Open a locked pack (e.g. Japan — Prefectures) → **Unlock**: the paywall shows
    Free, Uncommon and Niche; buy one and a test payment sheet appears; confirm it and the
-   tier unlocks.
+   tier unlocks. Buy Uncommon first and Niche then shows *Upgrade for $2.99* instead of $5.99.
 4. To try again: **Debug → StoreKit → Manage Transactions…**, select the purchase and delete it.
-   **Restore Purchases** (You → Account & settings) brings back purchases you haven't deleted.
+   Purchases you haven't deleted come back by themselves when the app starts (and from
+   You → Account & settings → Restore purchases).
 
 This works in the Simulator and on your iPhone when run from Xcode. Redo steps 1–2 after a
 `prebuild --clean`, which recreates the project.

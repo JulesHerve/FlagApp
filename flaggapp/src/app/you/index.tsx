@@ -5,21 +5,19 @@ import { StyleSheet, Text, View } from 'react-native';
 import { FlagImage } from '@/components/FlagImage';
 import { Icon } from '@/components/Icon';
 import { NicheMeter, NicheSummary } from '@/components/NicheViews';
-import { ProgressBar, Row, Screen, Section, Separator, StatTile, ValueRow } from '@/components/ui';
-import { catalog, catalogEntry, findRegion, nicheIndex, packSizes, parseRegionKey } from '@/data/catalog';
+import { StreakHero } from '@/components/TodayCards';
+import { ProgressBar, Row, Screen, Section, Separator, ValueRow } from '@/components/ui';
+import { catalog, findRegion, nicheIndex, packSizes, parseRegionKey } from '@/data/catalog';
 import { shelfStats } from '@/data/directory';
 import { achievementProgress, ACHIEVEMENTS, computeStats, type Achievement, type AchievementStats } from '@/lib/achievements';
-import { recentDays, streakSummary } from '@/lib/daily';
 import { makeNicheProfile, NICHE_INFO, NICHE_LEVELS, nextGoal, profileTitle, reachedLevel, formatCount } from '@/lib/niche';
 import { nicheSummary } from '@/lib/niches';
-import { GAME_MODE_INFO } from '@/lib/quiz';
-import { STUDY_MODE, type QuizResult } from '@/lib/records';
 import { Mastery, masteryOf } from '@/lib/srs';
 import { useNow } from '@/state/hooks';
 import { useAppStore } from '@/state/store';
 import { Fonts, usePalette } from '@/theme';
 
-/** You: your depth, streaks, stats, achievements and recent activity, and links to your niches and settings. */
+/** You: your streak first, then your depth, stats and achievements, and links to your niches and settings. */
 export default function YouScreen() {
   const palette = usePalette();
   const now = useNow();
@@ -29,9 +27,6 @@ export default function YouScreen() {
   const unlocks = useAppStore((s) => s.achievements);
   const niches = useAppStore((s) => s.niches) ?? [];
 
-  const dates = useMemo(() => results.map((r) => r.date), [results]);
-  const streak = streakSummary(dates, now);
-  const week = recentDays(dates, 7, now);
   const records = useMemo(() => Object.values(reviews), [reviews]);
   const stats = useMemo(
     () => computeStats({
@@ -48,10 +43,13 @@ export default function YouScreen() {
   const goal = nextGoal(profile);
   const nichestRef = profile.nichestKey ? parseRegionKey(profile.nichestKey) : null;
   const nichest = nichestRef ? findRegion(nichestRef.packID, nichestRef.regionID) : undefined;
-  const recent = [...results].sort((a, b) => b.date - a.date).slice(0, 15);
 
   return (
     <Screen>
+      <View style={[styles.streak, { backgroundColor: palette.card }]}>
+        <StreakHero />
+      </View>
+
       <Section>
         <Row icon="binoculars" title="Your niches" subtitle={nicheSummary(niches)} chevron onPress={() => router.push('/niches')} />
         <Separator />
@@ -105,24 +103,6 @@ export default function YouScreen() {
         )}
       </Section>
 
-      <Section header="Streak" plain>
-        <View style={styles.tiles}>
-          <StatTile title="Current streak" value={`${streak.current} 🔥`} />
-          <StatTile title="Longest streak" value={String(streak.longest)} />
-        </View>
-        <View style={[styles.week, { backgroundColor: palette.card }]} accessible accessibilityLabel={`Practised on ${week.filter(Boolean).length} of the last 7 days`}>
-          {week.map((practised, i) => {
-            const day = new Date(now.getFullYear(), now.getMonth(), now.getDate() - (week.length - 1 - i));
-            return (
-              <View key={i} style={{ alignItems: 'center', gap: 4, flex: 1 }}>
-                <View style={[styles.dayDot, { backgroundColor: practised ? '#F97316' : palette.fill }]} />
-                <Text style={{ color: palette.secondaryText, fontSize: 11 }}>{'SMTWTFS'[day.getDay()]}</Text>
-              </View>
-            );
-          })}
-        </View>
-      </Section>
-
       <Section header="Stats">
         {([
           ['Flags studied', stats.flagsStudied],
@@ -148,16 +128,6 @@ export default function YouScreen() {
         </View>
       </Section>
 
-      {recent.length > 0 && (
-        <Section header="Recent activity">
-          {recent.map((result, i) => (
-            <View key={result.syncID}>
-              {i > 0 && <Separator />}
-              <ActivityRow result={result} />
-            </View>
-          ))}
-        </Section>
-      )}
     </Screen>
   );
 }
@@ -184,37 +154,13 @@ function AchievementBadge({ achievement, stats, unlockedAt }: { achievement: Ach
   );
 }
 
-function ActivityRow({ result }: { result: QuizResult }) {
-  const palette = usePalette();
-  const title = result.isDaily
-    ? 'Daily Challenge'
-    : result.mode === STUDY_MODE
-      ? 'Flashcards'
-      : `${GAME_MODE_INFO[result.mode].title}${result.isSprint ? ' · Sprint' : ''}`;
-  return (
-    <View style={styles.activity}>
-      <View style={{ flex: 1 }}>
-        <Text style={{ color: palette.text, fontSize: 15, fontWeight: '500' }}>{catalogEntry(result.packID)?.title ?? result.packID}</Text>
-        <Text style={{ color: palette.secondaryText, fontSize: 12 }}>{title}</Text>
-      </View>
-      <View style={{ alignItems: 'flex-end' }}>
-        <Text style={{ color: palette.text, fontVariant: ['tabular-nums'] }}>{result.correct}/{result.total}</Text>
-        <Text style={{ color: palette.secondaryText, fontSize: 12 }}>{new Date(result.date).toLocaleDateString()}</Text>
-      </View>
-    </View>
-  );
-}
-
 const styles = StyleSheet.create({
   profile: { flexDirection: 'row', alignItems: 'center', gap: 14, padding: 16 },
   profileIcon: { width: 52, height: 52, borderRadius: 26, alignItems: 'center', justifyContent: 'center' },
   levelRow: { paddingHorizontal: 16, paddingVertical: 10, gap: 6 },
   inline: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  tiles: { flexDirection: 'row', gap: 12, marginBottom: 10 },
-  week: { flexDirection: 'row', borderRadius: 12, paddingVertical: 12 },
-  dayDot: { width: 22, height: 22, borderRadius: 11 },
+  streak: { borderRadius: 22, padding: 16, marginBottom: 20 },
   badges: { flexDirection: 'row', flexWrap: 'wrap', padding: 8 },
   badge: { width: '33.33%', alignItems: 'center', gap: 4, padding: 8 },
   badgeIcon: { width: 56, height: 56, borderRadius: 28, alignItems: 'center', justifyContent: 'center' },
-  activity: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingVertical: 10 },
 });

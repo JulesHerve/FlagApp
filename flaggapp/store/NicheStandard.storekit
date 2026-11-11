@@ -31,6 +31,21 @@
       "productID": "com.julesherve.flagapp.niche",
       "referenceName": "Niche",
       "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "2.99",
+      "familyShareable": true,
+      "internalID": "6740000103",
+      "localizations": [
+        {
+          "description": "Niche for Uncommon owners: Deep cut and Singular packs, for the difference in price.",
+          "displayName": "Niche (upgrade)",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.julesherve.flagapp.niche.upgrade",
+      "referenceName": "Niche upgrade",
+      "type": "NonConsumable"
     }
   ],
   "settings": {},

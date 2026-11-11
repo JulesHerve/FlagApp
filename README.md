@@ -1,15 +1,17 @@
 # Niche Standard
 
-A flag app for people who've moved past the famous ones: learn flags on a map, from
-countries of the world down to Japanese prefectures, overseas territories and Slovenian
-municipalities, and spot real flags in the wild to collect on your shelf. Every flag is
-ranked by its depth: how niche it is.
+A flag app for people who've moved past the famous ones: learn over 4,000 flags, from
+countries of the world down to Japanese prefectures and Slovenian municipalities, plus
+pirate flags, royal and presidential standards, empires, micronations, signal flags, flags of
+peoples and flags grouped by design. Collect them on your shelf and keep a daily streak.
+Every flag is ranked by its depth: how niche it is.
 
 **Design**: the *Niche Standard* identity. A flag under a magnifying glass for the mark,
 colours named for heraldic tinctures (Gules `#D4371C`, Sable `#121316`, Argent `#ECEDEF`,
 Field `#E3E5E9`, Blush `#FBE4DE`), and three typefaces: Bricolage Grotesque for display,
 Instrument Sans for the interface and Azeret Mono for catalogue numbers and tags. Flags are
-shown as catalogue specimens, on a pole with a notched depth tag.
+shown as catalogue specimens with a notched depth tag. Today's specimen, the share image and
+the widget put the flag on a *colour field*: its own main colour, with white or ink text.
 
 It's a React Native app built with [Expo](https://expo.dev) in [`flaggapp/`](flaggapp), with
 a native WidgetKit home-screen widget in [`flaggapp/targets/widget`](flaggapp/targets/widget).
@@ -30,22 +32,24 @@ open ios/NicheStandard.xcworkspace     # set your Team for both targets, then pr
 ## What's in the app
 
 <!-- packs:start -->
-**Map packs**: 94 packs and 2,224 flags to learn, built from open data by the
-pipeline in `tools/`. Flag images live in one folder per pack under `flaggapp/assets/flags/`.
+**121 packs and 4,088 flags** (3,830 distinct ranked flags), built from open data by the pipeline in `tools/`. Flag images live in one folder per pack under `flaggapp/assets/flags/`. Packs marked *no map* are quizzed without the Find on Map mode.
 
-**Current National**
+<details><summary><b>Current National: 4 packs, 257 flags</b></summary>
 
-| Pack | Regions | Level | Flag folder |
+| Pack | Flags | Level | Flag folder |
 | --- | --- | --- | --- |
 | Countries of the World | 195 | Known | `Countries` |
-| Territories & Special Regions | 42 | Regional | `Territories` |
+| Territories & Special Regions | 43 | Regional | `Territories` |
 | Partially Recognised & De Facto States | 5 | Regional | `PartiallyRecognised` |
+| Antarctic Flags *(no map)* | 14 | Deep cut | `Antarctic`, `Countries` |
 
-*Coming soon:* Crown Dependencies & SARs, Autonomous Regions, Antarctic Flags.
+*Coming soon:* Crown Dependencies & SARs, Autonomous Regions.
 
-<details><summary><b>Subnational — Europe: 35 packs, 920 regions</b></summary>
+</details>
 
-| Pack | Regions | Level | Flag folder |
+<details><summary><b>Subnational — Europe: 36 packs, 941 flags</b></summary>
+
+| Pack | Flags | Level | Flag folder |
 | --- | --- | --- | --- |
 | Albania — Counties | 12 | Deep cut | `AlbanianCounties` |
 | Andorra — Parishes | 7 | Deep cut | `AndorranParishes` |
@@ -82,14 +86,15 @@ pipeline in `tools/`. Flag images live in one folder per pack under `flaggapp/as
 | Switzerland — Cantons | 26 | Regional | `SwissCantons` |
 | Ukraine — Oblasts | 27 | Niche | `UkrainianOblasts` |
 | United Kingdom — Countries | 4 | Known | `UKCountries` |
+| Channel Islands Parishes *(no map)* | 21 | Deep cut | `ChannelIslands`, `Territories` |
 
 *Coming soon:* Bosnia and Herzegovina — Entities & Cantons, Bulgaria — Provinces, Cyprus — Districts, Greece — Regions, Iceland — Regions, Latvia — Municipalities, Luxembourg — Cantons, Serbia — Districts, United Kingdom — Counties.
 
 </details>
 
-<details><summary><b>Subnational — North America: 10 packs, 202 regions</b></summary>
+<details><summary><b>Subnational — North America: 10 packs, 202 flags</b></summary>
 
-| Pack | Regions | Level | Flag folder |
+| Pack | Flags | Level | Flag folder |
 | --- | --- | --- | --- |
 | Canada — Provinces & Territories | 13 | Regional | `CanadianProvinces` |
 | Costa Rica — Provinces | 7 | Deep cut | `CostaRicaProvinces` |
@@ -106,9 +111,9 @@ pipeline in `tools/`. Flag images live in one folder per pack under `flaggapp/as
 
 </details>
 
-<details><summary><b>Subnational — South America: 11 packs, 229 regions</b></summary>
+<details><summary><b>Subnational — South America: 11 packs, 229 flags</b></summary>
 
-| Pack | Regions | Level | Flag folder |
+| Pack | Flags | Level | Flag folder |
 | --- | --- | --- | --- |
 | Argentina — Provinces | 24 | Niche | `ArgentinaProvinces` |
 | Bolivia — Departments | 9 | Niche | `BoliviaDepartments` |
@@ -124,9 +129,9 @@ pipeline in `tools/`. Flag images live in one folder per pack under `flaggapp/as
 
 </details>
 
-<details><summary><b>Subnational — Asia: 15 packs, 374 regions</b></summary>
+<details><summary><b>Subnational — Asia: 15 packs, 374 flags</b></summary>
 
-| Pack | Regions | Level | Flag folder |
+| Pack | Flags | Level | Flag folder |
 | --- | --- | --- | --- |
 | Bahrain — Governorates | 4 | Deep cut | `BahrainGovernorates` |
 | Georgia — Regions & Autonomous Republics | 12 | Deep cut | `GeorgiaRegions` |
@@ -148,9 +153,9 @@ pipeline in `tools/`. Flag images live in one folder per pack under `flaggapp/as
 
 </details>
 
-<details><summary><b>Subnational — Africa: 12 packs, 173 regions</b></summary>
+<details><summary><b>Subnational — Africa: 12 packs, 173 flags</b></summary>
 
-| Pack | Regions | Level | Flag folder |
+| Pack | Flags | Level | Flag folder |
 | --- | --- | --- | --- |
 | Cabo Verde — Municipalities | 22 | Singular | `CaboVerdeMunicipalities` |
 | Comoros — Islands | 3 | Deep cut | `ComorosIslands` |
@@ -169,9 +174,9 @@ pipeline in `tools/`. Flag images live in one folder per pack under `flaggapp/as
 
 </details>
 
-<details><summary><b>Subnational — Oceania: 7 packs, 66 regions</b></summary>
+<details><summary><b>Subnational — Oceania: 7 packs, 66 flags</b></summary>
 
-| Pack | Regions | Level | Flag folder |
+| Pack | Flags | Level | Flag folder |
 | --- | --- | --- | --- |
 | Australia — States & Territories | 8 | Regional | `AustraliaStates` |
 | Federated States of Micronesia — States | 4 | Deep cut | `FederatedStatesOfMicronesiaStates` |
@@ -183,31 +188,73 @@ pipeline in `tools/`. Flag images live in one folder per pack under `flaggapp/as
 
 </details>
 
-<details><summary><b>Historical: 1 pack, 18 regions</b></summary>
+<details><summary><b>Historical: 4 packs, 376 flags</b></summary>
 
-| Pack | Regions | Level | Flag folder |
+| Pack | Flags | Level | Flag folder |
 | --- | --- | --- | --- |
 | Former Countries | 18 | Regional | `FormerCountries` |
+| Empires & Kingdoms *(no map)* | 146 | Niche | `Empires` |
+| Historical Flags *(no map)* | 32 | Niche | `HistoricalFlags` |
+| Extinct States *(no map)* | 180 | Deep cut | `ExtinctStates` |
 
 *Coming soon:* Soviet & Yugoslav Republics, Japan — Han Domains, Holy Roman Empire States, Indian Princely States, Colonial & Imperial Flags.
 
 </details>
 
-<details><summary><b>Organisations & International: coming soon</b></summary>
+<details><summary><b>Peoples & Disputed Lands: 3 packs, 126 flags</b></summary>
 
-*Coming soon:* International Bodies, Maritime Signal Flags, Naval Ensigns.
-
-</details>
-
-<details><summary><b>Heads of State: coming soon</b></summary>
-
-*Coming soon:* Royal Standards, Presidential Standards.
+| Pack | Flags | Level | Flag folder |
+| --- | --- | --- | --- |
+| Flags of Peoples *(no map)* | 50 | Niche | `Peoples` |
+| Disputed Territories *(no map)* | 26 | Regional | `Disputed`, `FrenchRegions` … |
+| Breakaway Regions *(no map)* | 50 | Deep cut | `Breakaway`, `ComorosIslands` … |
 
 </details>
 
-<details><summary><b>Bonus: coming soon</b></summary>
+<details><summary><b>Organisations & International: 4 packs, 207 flags</b></summary>
 
-*Coming soon:* Micronations, Fictional Flags.
+| Pack | Flags | Level | Flag folder |
+| --- | --- | --- | --- |
+| International Bodies *(no map)* | 40 | Regional | `International` |
+| Maritime Signal Flags *(no map)* | 41 | Niche | `SignalFlags` |
+| Naval Ensigns *(no map)* | 67 | Niche | `NavalEnsigns` |
+| Military Flags *(no map)* | 59 | Niche | `Military` |
+
+</details>
+
+<details><summary><b>Heads of State: 3 packs, 184 flags</b></summary>
+
+| Pack | Flags | Level | Flag folder |
+| --- | --- | --- | --- |
+| Royal Standards *(no map)* | 42 | Deep cut | `RoyalStandards` |
+| Presidential Standards *(no map)* | 111 | Deep cut | `PresidentialStandards` |
+| Former Presidential Standards *(no map)* | 31 | Deep cut | `FormerPresidentialStandards` |
+
+</details>
+
+<details><summary><b>Bonus: 2 packs, 60 flags</b></summary>
+
+| Pack | Flags | Level | Flag folder |
+| --- | --- | --- | --- |
+| Micronations *(no map)* | 24 | Singular | `Micronations` |
+| Pirate Flags *(no map)* | 36 | Niche | `Pirates` |
+
+</details>
+
+<details><summary><b>Flags by Design: 10 packs, 893 flags</b></summary>
+
+| Pack | Flags | Level | Flag folder |
+| --- | --- | --- | --- |
+| Tricolours & Tribands *(no map)* | 142 | Niche | `Countries`, `Design` |
+| Crosses & Divisions *(no map)* | 83 | Niche | `Countries`, `Design` … |
+| Stars, Suns & Moons *(no map)* | 145 | Niche | `Countries`, `Design` … |
+| Solid & Bicolour Flags *(no map)* | 111 | Niche | `Countries`, `Design` |
+| Stripes & Rays *(no map)* | 48 | Niche | `Countries`, `Design` … |
+| Cantons & Borders *(no map)* | 48 | Niche | `Countries`, `Design` … |
+| Shapes *(no map)* | 90 | Niche | `Countries`, `Design` |
+| Animals, People & Plants *(no map)* | 89 | Niche | `Design` |
+| Objects *(no map)* | 127 | Niche | `Countries`, `Design` … |
+| Inscriptions *(no map)* | 10 | Niche | `Design` |
 
 </details>
 <!-- packs:end -->
@@ -215,8 +262,8 @@ pipeline in `tools/`. Flag images live in one folder per pack under `flaggapp/as
 **Depth** (nicheness) is the app's theme: every flag is ranked from the most famous to the most obscure.
 
 - **Scores and ranks.** Each flag has a nicheness score from 0 (everyone has seen it) to
-  100 (almost nobody has) and a rank among all 2,201 distinct flags, from #1 (China) to
-  the most obscure Slovenian municipality. A pack's score is set editorially in
+  100 (almost nobody has) and a rank among all distinct flags, from #1 (China) to the most
+  obscure Slovenian municipality. A pack's score is set editorially in
   `tools/nicheness.json`. Within a pack, each flag moves up or down by how prominent its
   place is (Natural Earth label rank, population and area, plus the manifest's
   famous/obscure lists). Individual flags can be pinned there too (e.g. Texas).
@@ -240,28 +287,42 @@ pipeline in `tools/`. Flag images live in one folder per pack under `flaggapp/as
 
 **Tabs**
 
-- **Today**: the flag of the day as a specimen (the same for everyone), with *Add to shelf*
-  and share, *From your niches* (eight flags a day from the kinds of flag you follow) and
-  the daily challenge. The person button opens **You**.
-- **Learn**: every pack, by kind of place (Countries, States & provinces, Counties & shires,
-  Cities & towns, Islands, Historical) or grouped by category or depth; search across flags
-  and packs; *Continue learning*. Each pack has its map, flashcards and four game modes.
+- **Today**: your streak (a flame and day count by the person button), the flag of the day
+  on its colour field (the same for everyone) with its depth, ladder and "more niche than
+  X%", *Add to shelf* and share, then the daily challenge with the streak panel (current and
+  best streak, the last seven days, the next streak goal), then *From your niches* (eight
+  flags a day from the kinds of flag you follow). The person button opens **You**.
+- **Learn**: every pack, filtered by kind (Countries, States & provinces, Counties & shires,
+  Cities & towns, Islands, Historical, Peoples & disputed lands, Organisations &
+  international, Heads of state, Bonus, Flags by design) or grouped by category or depth;
+  search across flags and packs; *Continue learning*. Each pack has flashcards, a map where
+  it has one, and its game modes.
 - **Atlas**: maps coloured by the flags you've learned, at three zoom levels: **Countries**
   (the world), **Regions** (a country's states, provinces or counties) and **Cities & towns**,
   with the flags you know below each map.
 - **Shelf**: the flags you've collected with *Add to shelf* (new ones tagged), your depth,
   and progress by depth.
-- **You** (from the person button): your depth as a learner, streaks, stats, achievements,
-  recent activity, your niches, and Account & settings.
+- **You** (from the person button): the streak panel first, then your niches, Account &
+  settings, your depth as a learner, stats and achievements.
 
-**Home-screen widget**: *Flag of the Day*, small and medium, in SwiftUI/WidgetKit
-(`flaggapp/targets/widget`). It shows the same flag as Today: `tools/widget_data.mjs` exports
-the app's own daily order and the flag images, and a test checks the two agree every day.
-Tapping it opens that flag in the app.
+**Home-screen widget**: *Flag of the Day* in SwiftUI/WidgetKit (`flaggapp/targets/widget`),
+on the flag's colour field. Small: the flag, its depth ladder and its name. Wide: the flag
+and name, plus the depth number, level tag, ladder and "More niche than X%". It shows the
+same flag as Today: `tools/widget_data.mjs` exports the app's own daily order, the flag
+images and each flag's colours, and a test checks the two agree every day. Tapping it
+opens that flag in the app.
 
 **Onboarding**: *Pick your niche* on first launch: cities & towns, counties & shires,
-islands, states & provinces, countries, lost countries (micronations, signal flags and royal
-standards are shown as coming soon). Change them any time from Today or You.
+islands, states & provinces, countries, lost countries, micronations, signal flags, royal &
+presidential standards, organisations & militaries, pirate flags, peoples & disputed lands,
+and flags by design. Change them any time from Today or You.
+
+**Colour fields**: `tools/flag_signatures.mjs` works out every flag's main colour (its
+biggest colour, skipping white and grey; darkened until white text reads clearly, or ink
+text on light colours) into `flag-tones.json` (`src/lib/flagTone.ts`).
+
+**Haptics** (`src/lib/haptics.ts`): a light tap on buttons, a tick on chips and toggles,
+success and error buzzes on right and wrong answers, and a success buzz on *Add to shelf*.
 
 **Flag pages** show the flag as a specimen with its catalogue number, kind and place
 ("State flag · United States"), depth, proportions ("8:13", from the bundled image), rank,
@@ -275,7 +336,8 @@ the map.
 - **Pick the Flag**: multiple choice, name → flag
 - **Type the Name**: free text, forgiving accents, punctuation, "St/Saint" and small
   typos (but naming a *different* region, e.g. "Austria" for "Australia", is wrong)
-- **Find on Map**: see a flag, tap its region. Tiny countries get tappable markers.
+- **Find on Map**: see a flag, tap its region. Tiny countries get tappable markers. (Not
+  in packs without a map, such as signal flags or royal standards.)
 - Options: 10 / 20 / all questions, 60-second sprint, repeat mistakes, favourites only
 
 **Learning**: SM-2 spaced repetition. Each answer updates that flag's review schedule;
@@ -289,7 +351,8 @@ it; *Shelf only* in quiz options practises just those. (Stored and synced as fav
 account deletion). Signing in is optional; the whole app works as a guest.
 
 **Maps**: drawn by the app as SVG (no map service), in an "atlas" look with no place
-names to give answers away and a coarse land layer for context. Pinch to zoom, drag to pan,
+names to give answers away, over Natural Earth's 1:50m land (the same scale as the country
+shapes, so coasts line up), cropped to the area around each pack. Pinch to zoom, drag to pan,
 tap a region. Places too small to tap get a dot until you zoom in.
 
 **Flashcards** (*Study* on any pack): see the flag, flip the card, and grade yourself
@@ -300,18 +363,23 @@ from a rotating game mode. Any practice counts towards the daily streak. An opti
 reminder (You → Account & settings → Reminders) fires at a time you pick, and skips days you've already
 practised.
 
-**Achievements and sharing**: 34 badges (first quiz, streaks, packs completed, sprint
-scores, flags on your shelf, …) under You. *Share* renders your mastery map as an image.
+**Achievements and sharing**: 33 badges (first quiz, streaks, packs completed, sprint
+scores, flags on your shelf, …) under You. *Share* renders your mastery map as an image; any flag can be shared as one of four 4:5
+images (Specimen, on the flag's colour field; Poster; Catalogue; Rarity), and the shelf as
+its own set.
 
 **Sync**: when signed in, the shelf, review progress, quiz history and achievements sync
 through Firestore and merge with what's already on the device. Rules are in
 `firestore.rules`.
 
 **Payments**: in-app purchases through [expo-iap](https://github.com/hyochan/expo-iap)
-(StoreKit 2), in three tiers: **Free** (Known packs), **Uncommon** (`com.julesherve.flagapp.uncommon`:
-Regional and Niche packs) and **Niche** (`com.julesherve.flagapp.niche`: Deep cut and Singular
-packs, and everything in Uncommon). The daily challenge, the flag of the day and the shelf
-are free. In Xcode, `flaggapp/store/NicheStandard.storekit` tests purchases with no charge and
+(StoreKit 2), in three tiers: **Free** (Known packs), **Uncommon** (`com.julesherve.flagapp.uncommon`,
+$2.99: Regional and Niche packs) and **Niche** (`com.julesherve.flagapp.niche`, $5.99: Deep cut
+and Singular packs, and everything in Uncommon). People who own Uncommon see Niche as an
+upgrade, `com.julesherve.flagapp.niche.upgrade` at $2.99 (the difference; Apple has no $3.00
+price point), so nobody pays twice. Purchases come back by themselves at every launch;
+Account & settings keeps a small *Restore purchases* row because App Review asks for one.
+The daily challenge, the flag of the day and the shelf are free. In Xcode, `flaggapp/store/NicheStandard.storekit` tests purchases with no charge and
 no developer account; on the web, a clearly labelled test store unlocks tiers for free.
 
 **App Store paperwork**: `docs/app-store.md` (setup checklist, in-app purchase, privacy
@@ -348,7 +416,12 @@ npm run flags               # download + render the flags in flags_needed.txt (r
                             # then write their colour signatures and proportions
 npm run icons               # redraw the app icons and splash screens from the brand mark
 python3 build_packs.py      # re-run so the gap report sees the new flags
+npm run widget              # the widget's flags, order and colours
+python3 readme_packs.py     # refresh the pack tables in this README
 ```
+
+`npm run everything` does all of that (and downloads any missing flags for the packs
+without a map, see below) in one go.
 
 `build_packs.py`:
 
@@ -511,15 +584,14 @@ remains in the git history (commit `42e38f4`).
 
 ## Next steps
 
-- **Historical packs**: Soviet & Yugoslav Republics and Empires & Kingdoms are planned; their
-  flags come from Wikimedia Commons, which needs a machine that Wikimedia doesn't rate-limit
-  (run `npm run flags` in `tools/` after adding the manifests).
 - **Coming-soon packs**: the remaining historical packs (Soviet and Yugoslav republics,
-  Japanese han, Holy Roman Empire states, …) need a flag source and, for most, historical
-  boundaries. Countries listed as *Coming soon* in the subnational sections need either
-  updated boundaries or flags.
-- **Flag licences**: check the Wikimedia Commons licence of each subdivision flag before
-  shipping the paid packs.
+  Japanese han, Holy Roman Empire states, Indian princely states, colonial flags) and the
+  subnational packs marked *Coming soon* need a flag source and, for most, boundaries.
+- **Flags still missing**: a few places have no reliable flag image yet (Saint-Martin's local
+  flag, Mae Hong Son, several Honduran departments and Nigerian states); they're left out of
+  quizzes until one is found. `tools/harvest/_fixes.json` is where to add them.
+- **Flag licences**: most flags are public domain, but some Commons files (coats of arms,
+  logos of organisations) carry other licences; check the paid packs' files before launch.
 - **Fictional flags** (films, TV, books): most are owned by their studios (Star Wars is
   Lucasfilm's, Gotham City is DC's, Wadiya is Paramount's), and Apple rejects apps that use
   others' intellectual property without permission (guideline 5.2). Only public-domain or

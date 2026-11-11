@@ -110,10 +110,19 @@ export function projectPack(pack: Pack, basemap: number[][][], markerRegion: (re
       label,
     };
   });
-  const basemapPolygons = basemap.map((polygon) => projectPolygon(polygon, centerLongitude));
   const top = projectY(Math.min(MAX_LATITUDE, centerLatitude + latitudeSpan / 2));
   const bottom = projectY(Math.max(-MAX_LATITUDE, centerLatitude - latitudeSpan / 2));
   const initial = { x: wrap(centerLongitude, centerLongitude) - longitudeSpan / 2, y: top, width: longitudeSpan, height: bottom - top };
+  // Only the land near the pack: the detailed basemap is the whole world, and drawing all of
+  // it under a map of Andorra would be slow for no benefit.
+  const margin = Math.max(initial.width, initial.height) * 1.5 + 4;
+  const near = { x: initial.x - margin, y: initial.y - margin, width: initial.width + margin * 2, height: initial.height + margin * 2 };
+  const basemapPolygons = basemap
+    .map((polygon) => projectPolygon(polygon, centerLongitude))
+    .filter((polygon) => {
+      const b = boundsOf([polygon]);
+      return b != null && b.x < near.x + near.width && b.x + b.width > near.x && b.y < near.y + near.height && b.y + b.height > near.y;
+    });
   return {
     regions,
     basemapPath: pathFor(basemapPolygons),

@@ -1,6 +1,7 @@
 import { findRegion } from '@/data/catalog';
 import { regionKey } from '@/data/regions';
 import { shelfSummary, signatureLookup, type DirectoryFlag, type FlagDirectory } from '@/lib/directory';
+import { decodeTone, INK, type FlagTone } from '@/lib/flagTone';
 import { NicheLevel } from '@/lib/niche';
 import type { FavouriteRecord } from '@/lib/records';
 
@@ -19,6 +20,12 @@ const flagShapes: Record<string, [number, number]> = require('../../assets/packs
 
 /** A bundled flag's [width, height], in its own proportions. */
 export const flagShape = (asset: string): [number, number] | undefined => flagShapes[asset];
+
+const flagTones: Record<string, string> = require('../../assets/packs/flag-tones.json');
+
+/** A flag's colour field: its main colour and the text colour that reads on it. */
+export const flagTone = (asset: string | undefined): FlagTone =>
+  (asset && flagTones[asset] ? decodeTone(flagTones[asset]) : { background: INK, text: 'white' });
 
 /**
  * The flags on the shelf (stored as favourites, keyed "packID/regionID"), newest first. A

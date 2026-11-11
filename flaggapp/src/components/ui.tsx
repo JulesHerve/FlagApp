@@ -4,6 +4,7 @@ import {
   type ScrollViewProps, type StyleProp, type TextStyle, type ViewStyle,
 } from 'react-native';
 
+import { haptics } from '@/lib/haptics';
 import { Fonts, usePalette } from '@/theme';
 
 import { Icon } from './Icon';
@@ -149,7 +150,10 @@ export function Button({ title, onPress, kind = 'prominent', color, disabled, bu
   const foreground = kind === 'prominent' ? (tint === palette.ink ? palette.onInk : palette.onTint) : tint;
   return (
     <Pressable
-      onPress={onPress}
+      onPress={() => {
+        haptics.tap();
+        onPress();
+      }}
       disabled={disabled || busy}
       accessibilityRole="button"
       accessibilityLabel={title}

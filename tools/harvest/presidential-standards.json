@@ -15,33 +15,33 @@
  ],
  "items": [
   {
-   "name": "Abkhazia",
+   "name": "President of Abkhazia",
    "difficulty": 2,
    "note": "The standard of the President of Abkhazia.",
    "aliases": [
-    "President of Abkhazia"
+    "Abkhazia"
    ],
    "files": [
     "Flag of the President of Abkhazia.svg"
    ]
   },
   {
-   "name": "Albania",
+   "name": "President of Albania",
    "difficulty": 2,
    "note": "The standard of the President of Albania.",
    "aliases": [
-    "President of Albania"
+    "Albania"
    ],
    "files": [
     "Flag of the President of Albania.svg"
    ]
   },
   {
-   "name": "Algeria",
+   "name": "President of Algeria",
    "difficulty": 2,
    "note": "The standard of the President of Algeria.",
    "aliases": [
-    "President of Algeria"
+    "Algeria"
    ],
    "files": [
     "Flag of the President of Algeria.svg",
@@ -49,44 +49,44 @@
    ]
   },
   {
-   "name": "Angola",
+   "name": "President of Angola",
    "difficulty": 2,
    "note": "The standard of the President of Angola.",
    "aliases": [
-    "President of Angola"
+    "Angola"
    ],
    "files": [
     "Flag of the President of Angola.svg"
    ]
   },
   {
-   "name": "Argentina",
+   "name": "President of Argentina",
    "difficulty": 1,
    "note": "The standard of the President of Argentina.",
    "aliases": [
-    "President of Argentina"
+    "Argentina"
    ],
    "files": [
     "Flag of the President of Argentina.svg"
    ]
   },
   {
-   "name": "Armenia",
+   "name": "President of Armenia",
    "difficulty": 2,
    "note": "The standard of the President of Armenia.",
    "aliases": [
-    "President of Armenia"
+    "Armenia"
    ],
    "files": [
     "Flag of the President of Armenia.svg"
    ]
   },
   {
-   "name": "Azerbaijan",
+   "name": "President of Azerbaijan",
    "difficulty": 3,
    "note": "The standard of the President of Azerbaijan.",
    "aliases": [
-    "President of Azerbaijan"
+    "Azerbaijan"
    ],
    "files": [
     "Presidential Standard of Azerbaijan.svg",
@@ -94,88 +94,89 @@
    ]
   },
   {
-   "name": "Bangladesh",
+   "name": "President of Bangladesh",
    "difficulty": 3,
    "note": "The standard of the President of Bangladesh.",
    "aliases": [
-    "President of Bangladesh"
+    "Bangladesh"
    ],
    "files": [
     "Flag of the President of Bangladesh.svg"
    ]
   },
   {
-   "name": "Barbados",
+   "name": "President of Barbados",
    "difficulty": 2,
    "note": "The standard of the President of Barbados.",
    "aliases": [
-    "President of Barbados"
+    "Barbados"
    ],
    "files": [
     "Flag of the President of Barbados.svg"
    ]
   },
   {
-   "name": "Belarus",
+   "name": "President of Belarus",
    "difficulty": 2,
    "note": "The standard of the President of Belarus.",
    "aliases": [
-    "President of Belarus"
+    "Belarus"
    ],
    "files": [
     "Flag of the President of Belarus.svg"
    ]
   },
   {
-   "name": "Botswana",
+   "name": "President of Botswana",
    "difficulty": 2,
    "note": "The standard of the President of Botswana.",
    "aliases": [
-    "President of Botswana"
+    "Botswana"
    ],
    "files": [
     "Flag of the President of Botswana.svg"
    ]
   },
   {
-   "name": "Brazil",
+   "name": "President of Brazil",
    "difficulty": 1,
    "note": "The standard of the President of Brazil.",
    "aliases": [
-    "President of Brazil"
+    "Brazil"
    ],
    "files": [
     "Flag President of Brazil.svg"
    ]
   },
   {
-   "name": "Burkina Faso",
+   "name": "President of Burkina Faso",
    "difficulty": 3,
    "note": "The standard of the President of Burkina Faso.",
    "aliases": [
-    "President of Burkina Faso"
+    "Burkina Faso"
    ],
    "files": [
     "Presidential Standard of Burkina Faso.svg"
    ]
   },
   {
-   "name": "Central African Republic",
+   "name": "President of the Central African Republic",
    "difficulty": 3,
    "note": "The standard of the President of the Central African Republic.",
    "aliases": [
-    "President of Central African Republic"
+    "President of Central African Republic",
+    "Central African Republic"
    ],
    "files": [
     "Standard of the President of Central Africa.svg"
    ]
   },
   {
-   "name": "Chile",
+   "name": "President of Chile",
    "difficulty": 2,
    "note": "The standard of the President of Chile.",
    "aliases": [
-    "President of Chile"
+    "Chile"
    ],
    "files": [
     "Flag of the President of Chile.svg",
@@ -183,11 +184,11 @@
    ]
   },
   {
-   "name": "Colombia",
+   "name": "President of Colombia",
    "difficulty": 2,
    "note": "The standard of the President of Colombia.",
    "aliases": [
-    "President of Colombia"
+    "Colombia"
    ],
    "files": [
     "Flag of the President of Colombia.svg",
@@ -195,77 +196,79 @@
    ]
   },
   {
-   "name": "DR Congo",
+   "name": "President of DR Congo",
    "difficulty": 2,
    "note": "The standard of the President of DR Congo.",
    "aliases": [
-    "President of DR Congo"
+    "DR Congo"
    ],
    "files": [
     "Flag of the President of the Democratic Republic of the Congo.svg"
    ]
   },
   {
-   "name": "Croatia",
+   "name": "President of Croatia",
    "difficulty": 2,
    "note": "The standard of the President of Croatia.",
    "aliases": [
-    "President of Croatia"
+    "Croatia"
    ],
    "files": [
     "Flag of the President of Croatia.svg"
    ]
   },
   {
-   "name": "Cuba",
+   "name": "President of Cuba",
    "difficulty": 2,
    "note": "The standard of the President of Cuba.",
    "aliases": [
-    "President of Cuba"
+    "Cuba"
    ],
    "files": [
     "Flag of the President of Cuba.svg"
    ]
   },
   {
-   "name": "Cyprus",
+   "name": "President of Cyprus",
    "difficulty": 2,
    "note": "The standard of the President of Cyprus.",
    "aliases": [
-    "President of Cyprus"
+    "Cyprus"
    ],
    "files": [
     "Presidential Standard of Cyprus.svg"
    ]
   },
   {
-   "name": "Czech Republic",
+   "name": "President of the Czech Republic",
    "difficulty": 3,
    "note": "The standard of the President of the Czech Republic.",
    "aliases": [
-    "President of Czech Republic"
+    "President of Czech Republic",
+    "Czech Republic"
    ],
    "files": [
     "Flag of the President of the Czech Republic.svg"
    ]
   },
   {
-   "name": "Dominica",
+   "name": "President of Dominica",
    "difficulty": 2,
    "note": "The standard of the President of Dominica.",
    "aliases": [
-    "President of Dominica"
+    "Dominica"
    ],
    "files": [
     "Flag of the President of Dominica.svg"
    ]
   },
   {
-   "name": "Dominican Republic",
+   "name": "President of the Dominican Republic",
    "difficulty": 3,
    "note": "The standard of the President of the Dominican Republic.",
    "aliases": [
-    "President of Dominican Republic"
+    "President of Dominican Republic",
+    "Dominican Republic"
    ],
    "files": [
     "Presidential Standard of the Dominican Republic.svg",
@@ -273,110 +276,110 @@
    ]
   },
   {
-   "name": "Egypt",
+   "name": "President of Egypt",
    "difficulty": 2,
    "note": "The standard of the President of Egypt.",
    "aliases": [
-    "President of Egypt"
+    "Egypt"
    ],
    "files": [
     "Presidential Standard of Egypt.svg"
    ]
   },
   {
-   "name": "Eritrea",
+   "name": "President of Eritrea",
    "difficulty": 2,
    "note": "The standard of the President of Eritrea.",
    "aliases": [
-    "President of Eritrea"
+    "Eritrea"
    ],
    "files": [
     "Flag of the President of Eritrea.svg"
    ]
   },
   {
-   "name": "Estonia",
+   "name": "President of Estonia",
    "difficulty": 2,
    "note": "The standard of the President of Estonia.",
    "aliases": [
-    "President of Estonia"
+    "Estonia"
    ],
    "files": [
     "Flag of the President of Estonia.svg"
    ]
   },
   {
-   "name": "Fiji",
+   "name": "President of Fiji",
    "difficulty": 2,
    "note": "The standard of the President of Fiji.",
    "aliases": [
-    "President of Fiji"
+    "Fiji"
    ],
    "files": [
     "Flag of the President of Fiji.svg"
    ]
   },
   {
-   "name": "Finland",
+   "name": "President of Finland",
    "difficulty": 1,
    "note": "The standard of the President of Finland.",
    "aliases": [
-    "President of Finland"
+    "Finland"
    ],
    "files": [
     "Flag of the President of Finland.svg"
    ]
   },
   {
-   "name": "France",
+   "name": "President of France",
    "difficulty": 1,
    "note": "The standard of the President of France.",
    "aliases": [
-    "President of France"
+    "France"
    ],
    "files": [
     "Standard of the President of France.svg"
    ]
   },
   {
-   "name": "Gabon",
+   "name": "President of Gabon",
    "difficulty": 2,
    "note": "The standard of the President of Gabon.",
    "aliases": [
-    "President of Gabon"
+    "Gabon"
    ],
    "files": [
     "Flag of the President of Gabon.svg"
    ]
   },
   {
-   "name": "The Gambia",
+   "name": "President of The Gambia",
    "difficulty": 3,
    "note": "The standard of the President of The Gambia.",
    "aliases": [
-    "President of The Gambia"
+    "The Gambia"
    ],
    "files": [
     "Flag of the President of The Gambia.svg"
    ]
   },
   {
-   "name": "Georgia",
+   "name": "President of Georgia",
    "difficulty": 2,
    "note": "The standard of the President of Georgia.",
    "aliases": [
-    "President of Georgia"
+    "Georgia"
    ],
    "files": [
     "Flag of the President of Georgia.svg"
    ]
   },
   {
-   "name": "Germany",
+   "name": "President of Germany",
    "difficulty": 1,
    "note": "The standard of the President of Germany.",
    "aliases": [
-    "President of Germany"
+    "Germany"
    ],
    "files": [
     "Flag of the President of Germany.svg",
@@ -384,66 +387,66 @@
    ]
   },
   {
-   "name": "Ghana",
+   "name": "President of Ghana",
    "difficulty": 2,
    "note": "The standard of the President of Ghana.",
    "aliases": [
-    "President of Ghana"
+    "Ghana"
    ],
    "files": [
     "Presidential Standard of Ghana.svg"
    ]
   },
   {
-   "name": "Greece",
+   "name": "President of Greece",
    "difficulty": 1,
    "note": "The standard of the President of Greece.",
    "aliases": [
-    "President of Greece"
+    "Greece"
    ],
    "files": [
     "Flag of the President of Greece.svg"
    ]
   },
   {
-   "name": "Guatemala",
+   "name": "President of Guatemala",
    "difficulty": 3,
    "note": "The standard of the President of Guatemala.",
    "aliases": [
-    "President of Guatemala"
+    "Guatemala"
    ],
    "files": [
     "Flag of the President of Guatemala.svg"
    ]
   },
   {
-   "name": "Guinea",
+   "name": "President of Guinea",
    "difficulty": 2,
    "note": "The standard of the President of Guinea.",
    "aliases": [
-    "President of Guinea"
+    "Guinea"
    ],
    "files": [
     "Presidential Standard of Guinea.svg"
    ]
   },
   {
-   "name": "Guinea-Bissau",
+   "name": "President of Guinea-Bissau",
    "difficulty": 3,
    "note": "The standard of the President of Guinea-Bissau.",
    "aliases": [
-    "President of Guinea-Bissau"
+    "Guinea-Bissau"
    ],
    "files": [
     "Presidential flag of Guinea Bissau.svg"
    ]
   },
   {
-   "name": "Guyana",
+   "name": "President of Guyana",
    "difficulty": 2,
    "note": "The standard of the President of Guyana.",
    "aliases": [
-    "President of Guyana"
+    "Guyana"
    ],
    "files": [
     "Presidential Standard of Guyana.svg",
@@ -451,22 +454,22 @@
    ]
   },
   {
-   "name": "Haiti",
+   "name": "President of Haiti",
    "difficulty": 2,
    "note": "The standard of the President of Haiti.",
    "aliases": [
-    "President of Haiti"
+    "Haiti"
    ],
    "files": [
     "Presidential Standard of Haiti.svg"
    ]
   },
   {
-   "name": "Hungary",
+   "name": "President of Hungary",
    "difficulty": 2,
    "note": "The standard of the President of Hungary.",
    "aliases": [
-    "President of Hungary"
+    "Hungary"
    ],
    "files": [
     "Flag of the President of Hungary.svg",
@@ -474,286 +477,286 @@
    ]
   },
   {
-   "name": "Iceland",
+   "name": "President of Iceland",
    "difficulty": 2,
    "note": "The standard of the President of Iceland.",
    "aliases": [
-    "President of Iceland"
+    "Iceland"
    ],
    "files": [
     "Flag of the President of Iceland.svg"
    ]
   },
   {
-   "name": "Indonesia",
+   "name": "President of Indonesia",
    "difficulty": 3,
    "note": "The standard of the President of Indonesia.",
    "aliases": [
-    "President of Indonesia"
+    "Indonesia"
    ],
    "files": [
     "Presidential Standard of Indonesia.svg"
    ]
   },
   {
-   "name": "Ireland",
+   "name": "President of Ireland",
    "difficulty": 1,
    "note": "The standard of the President of Ireland.",
    "aliases": [
-    "President of Ireland"
+    "Ireland"
    ],
    "files": [
     "Flag of the President of Ireland.svg"
    ]
   },
   {
-   "name": "Israel",
+   "name": "President of Israel",
    "difficulty": 1,
    "note": "The standard of the President of Israel.",
    "aliases": [
-    "President of Israel"
+    "Israel"
    ],
    "files": [
     "Flag of Israel President.svg"
    ]
   },
   {
-   "name": "Italy",
+   "name": "President of Italy",
    "difficulty": 1,
    "note": "The standard of the President of Italy.",
    "aliases": [
-    "President of Italy"
+    "Italy"
    ],
    "files": [
     "Flag of the President of Italy.svg"
    ]
   },
   {
-   "name": "Kazakhstan",
+   "name": "President of Kazakhstan",
    "difficulty": 3,
    "note": "The standard of the President of Kazakhstan.",
    "aliases": [
-    "President of Kazakhstan"
+    "Kazakhstan"
    ],
    "files": [
     "Flag of the President of Kazakhstan.svg"
    ]
   },
   {
-   "name": "Kenya",
+   "name": "President of Kenya",
    "difficulty": 2,
    "note": "The standard of the President of Kenya.",
    "aliases": [
-    "President of Kenya"
+    "Kenya"
    ],
    "files": [
     "Kenya presidential standard William Ruto.svg"
    ]
   },
   {
-   "name": "South Korea",
+   "name": "President of South Korea",
    "difficulty": 1,
    "note": "The standard of the President of South Korea.",
    "aliases": [
-    "President of South Korea"
+    "South Korea"
    ],
    "files": [
     "Flag of the President of South Korea.svg"
    ]
   },
   {
-   "name": "Kyrgyzstan",
+   "name": "President of Kyrgyzstan",
    "difficulty": 3,
    "note": "The standard of the President of Kyrgyzstan.",
    "aliases": [
-    "President of Kyrgyzstan"
+    "Kyrgyzstan"
    ],
    "files": [
     "Flag of the President of Kyrgyzstan.svg"
    ]
   },
   {
-   "name": "Latvia",
+   "name": "President of Latvia",
    "difficulty": 2,
    "note": "The standard of the President of Latvia.",
    "aliases": [
-    "President of Latvia"
+    "Latvia"
    ],
    "files": [
     "Flag of the President of Latvia.svg"
    ]
   },
   {
-   "name": "Liberia",
+   "name": "President of Liberia",
    "difficulty": 2,
    "note": "The standard of the President of Liberia.",
    "aliases": [
-    "President of Liberia"
+    "Liberia"
    ],
    "files": [
     "Flag of the President of Liberia.svg"
    ]
   },
   {
-   "name": "Lithuania",
+   "name": "President of Lithuania",
    "difficulty": 3,
    "note": "The standard of the President of Lithuania.",
    "aliases": [
-    "President of Lithuania"
+    "Lithuania"
    ],
    "files": [
     "Flag of the President of Lithuania.svg"
    ]
   },
   {
-   "name": "Madagascar",
+   "name": "President of Madagascar",
    "difficulty": 3,
    "note": "The standard of the President of Madagascar.",
    "aliases": [
-    "President of Madagascar"
+    "Madagascar"
    ],
    "files": [
     "Presidential Standard of Madagascar.svg"
    ]
   },
   {
-   "name": "Malawi",
+   "name": "President of Malawi",
    "difficulty": 2,
    "note": "The standard of the President of Malawi.",
    "aliases": [
-    "President of Malawi"
+    "Malawi"
    ],
    "files": [
     "Flag of the President of Malawi.svg"
    ]
   },
   {
-   "name": "Maldives",
+   "name": "President of Maldives",
    "difficulty": 2,
    "note": "The standard of the President of Maldives.",
    "aliases": [
-    "President of Maldives"
+    "Maldives"
    ],
    "files": [
     "Flag of the President of Maldives.svg"
    ]
   },
   {
-   "name": "Malta",
+   "name": "President of Malta",
    "difficulty": 2,
    "note": "The standard of the President of Malta.",
    "aliases": [
-    "President of Malta"
+    "Malta"
    ],
    "files": [
     "Flag of the President of Malta.svg"
    ]
   },
   {
-   "name": "Mauritania",
+   "name": "President of Mauritania",
    "difficulty": 3,
    "note": "The standard of the President of Mauritania.",
    "aliases": [
-    "President of Mauritania"
+    "Mauritania"
    ],
    "files": [
     "Flag of the president of Mauritania.svg"
    ]
   },
   {
-   "name": "Mauritius",
+   "name": "President of Mauritius",
    "difficulty": 3,
    "note": "The standard of the President of Mauritius.",
    "aliases": [
-    "President of Mauritius"
+    "Mauritius"
    ],
    "files": [
     "Presidential Standard of Mauritius.svg"
    ]
   },
   {
-   "name": "Mexico",
+   "name": "President of Mexico",
    "difficulty": 1,
    "note": "The standard of the President of Mexico.",
    "aliases": [
-    "President of Mexico"
+    "Mexico"
    ],
    "files": [
     "Bandera Presidencial Mexico-comandante supremo.svg"
    ]
   },
   {
-   "name": "Moldova",
+   "name": "President of Moldova",
    "difficulty": 2,
    "note": "The standard of the President of Moldova.",
    "aliases": [
-    "President of Moldova"
+    "Moldova"
    ],
    "files": [
     "Flag of the President of Moldova.svg"
    ]
   },
   {
-   "name": "Montenegro",
+   "name": "President of Montenegro",
    "difficulty": 3,
    "note": "The standard of the President of Montenegro.",
    "aliases": [
-    "President of Montenegro"
+    "Montenegro"
    ],
    "files": [
     "Standard of the President of Montenegro.svg"
    ]
   },
   {
-   "name": "Mozambique",
+   "name": "President of Mozambique",
    "difficulty": 3,
    "note": "The standard of the President of Mozambique.",
    "aliases": [
-    "President of Mozambique"
+    "Mozambique"
    ],
    "files": [
     "Presidential Standard of Mozambique.svg"
    ]
   },
   {
-   "name": "Namibia",
+   "name": "President of Namibia",
    "difficulty": 2,
    "note": "The standard of the President of Namibia.",
    "aliases": [
-    "President of Namibia"
+    "Namibia"
    ],
    "files": [
     "Flag of the President of Namibia.svg"
    ]
   },
   {
-   "name": "Nigeria",
+   "name": "President of Nigeria",
    "difficulty": 2,
    "note": "The standard of the President of Nigeria.",
    "aliases": [
-    "President of Nigeria"
+    "Nigeria"
    ],
    "files": [
     "Flag of the President of Nigeria.svg"
    ]
   },
   {
-   "name": "Northern Cyprus",
+   "name": "President of Northern Cyprus",
    "difficulty": 3,
    "note": "The standard of the President of Northern Cyprus.",
    "aliases": [
-    "President of Northern Cyprus"
+    "Northern Cyprus"
    ],
    "files": [
     "Flag of the President of the Turkish Republic of Northern Cyprus.svg"
    ]
   },
   {
-   "name": "Pakistan",
+   "name": "President of Pakistan",
    "difficulty": 2,
    "note": "The standard of the President of Pakistan.",
    "aliases": [
-    "President of Pakistan"
+    "Pakistan"
    ],
    "files": [
     "Flag of the President of Pakistan.svg",
@@ -761,44 +764,44 @@
    ]
   },
   {
-   "name": "Palau",
+   "name": "President of Palau",
    "difficulty": 2,
    "note": "The standard of the President of Palau.",
    "aliases": [
-    "President of Palau"
+    "Palau"
    ],
    "files": [
     "Presidental Standard of Palau.svg"
    ]
   },
   {
-   "name": "Palestine",
+   "name": "President of Palestine",
    "difficulty": 3,
    "note": "The standard of the President of Palestine.",
    "aliases": [
-    "President of Palestine"
+    "Palestine"
    ],
    "files": [
     "Presidential Standard of Palestine.svg"
    ]
   },
   {
-   "name": "Panama",
+   "name": "President of Panama",
    "difficulty": 2,
    "note": "The standard of the President of Panama.",
    "aliases": [
-    "President of Panama"
+    "Panama"
    ],
    "files": [
     "Presidential Flag of Panama.svg"
    ]
   },
   {
-   "name": "Paraguay",
+   "name": "President of Paraguay",
    "difficulty": 2,
    "note": "The standard of the President of Paraguay.",
    "aliases": [
-    "President of Paraguay"
+    "Paraguay"
    ],
    "files": [
     "Flag of the President of Paraguay.svg",
@@ -806,242 +809,243 @@
    ]
   },
   {
-   "name": "Peru",
+   "name": "President of Peru",
    "difficulty": 2,
    "note": "The standard of the President of Peru.",
    "aliases": [
-    "President of Peru"
+    "Peru"
    ],
    "files": [
     "Presidential Standard of Peru.svg"
    ]
   },
   {
-   "name": "Philippines",
+   "name": "President of the Philippines",
    "difficulty": 3,
    "note": "The standard of the President of the Philippines.",
    "aliases": [
-    "President of Philippines"
+    "President of Philippines",
+    "Philippines"
    ],
    "files": [
     "Flag of the President of the Philippines.svg"
    ]
   },
   {
-   "name": "Poland",
+   "name": "President of Poland",
    "difficulty": 1,
    "note": "The standard of the President of Poland.",
    "aliases": [
-    "President of Poland"
+    "Poland"
    ],
    "files": [
     "Flag of the President of Poland.svg"
    ]
   },
   {
-   "name": "Portugal",
+   "name": "President of Portugal",
    "difficulty": 1,
    "note": "The standard of the President of Portugal.",
    "aliases": [
-    "President of Portugal"
+    "Portugal"
    ],
    "files": [
     "Flag of the President of Portugal.svg"
    ]
   },
   {
-   "name": "Romania",
+   "name": "President of Romania",
    "difficulty": 2,
    "note": "The standard of the President of Romania.",
    "aliases": [
-    "President of Romania"
+    "Romania"
    ],
    "files": [
     "Flag of the President of Romania.svg"
    ]
   },
   {
-   "name": "Russia",
+   "name": "President of Russia",
    "difficulty": 1,
    "note": "The standard of the President of Russia.",
    "aliases": [
-    "President of Russia"
+    "Russia"
    ],
    "files": [
     "Flag of the President of Russia.svg"
    ]
   },
   {
-   "name": "Rwanda",
+   "name": "President of Rwanda",
    "difficulty": 2,
    "note": "The standard of the President of Rwanda.",
    "aliases": [
-    "President of Rwanda"
+    "Rwanda"
    ],
    "files": [
     "Flag of the President of Rwanda.svg"
    ]
   },
   {
-   "name": "São Tomé and Príncipe",
+   "name": "President of São Tomé and Príncipe",
    "difficulty": 3,
    "note": "The standard of the President of São Tomé and Príncipe.",
    "aliases": [
-    "President of São Tomé and Príncipe"
+    "São Tomé and Príncipe"
    ],
    "files": [
     "Flag of the President of Sao Tome and Principe.svg"
    ]
   },
   {
-   "name": "Serbia",
+   "name": "President of Serbia",
    "difficulty": 2,
    "note": "The standard of the President of Serbia.",
    "aliases": [
-    "President of Serbia"
+    "Serbia"
    ],
    "files": [
     "Flag of the President of Serbia.svg"
    ]
   },
   {
-   "name": "Seychelles",
+   "name": "President of Seychelles",
    "difficulty": 3,
    "note": "The standard of the President of Seychelles.",
    "aliases": [
-    "President of Seychelles"
+    "Seychelles"
    ],
    "files": [
     "Flag of the President of Seychelles.svg"
    ]
   },
   {
-   "name": "Sierra Leone",
+   "name": "President of Sierra Leone",
    "difficulty": 3,
    "note": "The standard of the President of Sierra Leone.",
    "aliases": [
-    "President of Sierra Leone"
+    "Sierra Leone"
    ],
    "files": [
     "Flag of the President of Sierra Leone.svg"
    ]
   },
   {
-   "name": "Singapore",
+   "name": "President of Singapore",
    "difficulty": 3,
    "note": "The standard of the President of Singapore.",
    "aliases": [
-    "President of Singapore"
+    "Singapore"
    ],
    "files": [
     "Flag of the President of Singapore.svg"
    ]
   },
   {
-   "name": "Slovakia",
+   "name": "President of Slovakia",
    "difficulty": 2,
    "note": "The standard of the President of Slovakia.",
    "aliases": [
-    "President of Slovakia"
+    "Slovakia"
    ],
    "files": [
     "Flag of the President of Slovakia.svg"
    ]
   },
   {
-   "name": "Slovenia",
+   "name": "President of Slovenia",
    "difficulty": 2,
    "note": "The standard of the President of Slovenia.",
    "aliases": [
-    "President of Slovenia"
+    "Slovenia"
    ],
    "files": [
     "Flag of the President of Slovenia.svg"
    ]
   },
   {
-   "name": "Somaliland",
+   "name": "President of Somaliland",
    "difficulty": 3,
    "note": "The standard of the President of Somaliland.",
    "aliases": [
-    "President of Somaliland"
+    "Somaliland"
    ],
    "files": [
     "Flag of the President of Somaliland.svg"
    ]
   },
   {
-   "name": "South Ossetia",
+   "name": "President of South Ossetia",
    "difficulty": 3,
    "note": "The standard of the President of South Ossetia.",
    "aliases": [
-    "President of South Ossetia"
+    "South Ossetia"
    ],
    "files": [
     "Flag of the President of South Ossetia.svg"
    ]
   },
   {
-   "name": "South Sudan",
+   "name": "President of South Sudan",
    "difficulty": 3,
    "note": "The standard of the President of South Sudan.",
    "aliases": [
-    "President of South Sudan"
+    "South Sudan"
    ],
    "files": [
     "Flag of the President of South Sudan.svg"
    ]
   },
   {
-   "name": "Republika Srpska",
+   "name": "President of Republika Srpska",
    "difficulty": 3,
    "note": "The standard of the President of Republika Srpska.",
    "aliases": [
-    "President of Republika Srpska"
+    "Republika Srpska"
    ],
    "files": [
     "Flag of the President of Republika Srpska.svg"
    ]
   },
   {
-   "name": "Sudan",
+   "name": "President of Sudan",
    "difficulty": 2,
    "note": "The standard of the President of Sudan.",
    "aliases": [
-    "President of Sudan"
+    "Sudan"
    ],
    "files": [
     "Presidential Standard of Sudan.svg"
    ]
   },
   {
-   "name": "Suriname",
+   "name": "President of Suriname",
    "difficulty": 2,
    "note": "The standard of the President of Suriname.",
    "aliases": [
-    "President of Suriname"
+    "Suriname"
    ],
    "files": [
     "Flag of the President of Suriname.svg"
    ]
   },
   {
-   "name": "Syria",
+   "name": "President of Syria",
    "difficulty": 2,
    "note": "The standard of the President of Syria.",
    "aliases": [
-    "President of Syria"
+    "Syria"
    ],
    "files": [
     "Standard of the President of Syria (1941–1958, 1961–1963, 2025–present).svg"
    ]
   },
   {
-   "name": "Taiwan",
+   "name": "President of Taiwan",
    "difficulty": 2,
    "note": "The standard of the President of Taiwan.",
    "aliases": [
-    "President of Taiwan"
+    "Taiwan"
    ],
    "files": [
     "Flag of the President of the Republic of China.svg",
@@ -1049,77 +1053,77 @@
    ]
   },
   {
-   "name": "Tajikistan",
+   "name": "President of Tajikistan",
    "difficulty": 3,
    "note": "The standard of the President of Tajikistan.",
    "aliases": [
-    "President of Tajikistan"
+    "Tajikistan"
    ],
    "files": [
     "Flag of the President of Tajikistan.svg"
    ]
   },
   {
-   "name": "Tanzania",
+   "name": "President of Tanzania",
    "difficulty": 2,
    "note": "The standard of the President of Tanzania.",
    "aliases": [
-    "President of Tanzania"
+    "Tanzania"
    ],
    "files": [
     "Flag of the President of Tanzania.svg"
    ]
   },
   {
-   "name": "Togo",
+   "name": "President of Togo",
    "difficulty": 2,
    "note": "The standard of the President of Togo.",
    "aliases": [
-    "President of Togo"
+    "Togo"
    ],
    "files": [
     "Presidential Standard of Togo v2.png"
    ]
   },
   {
-   "name": "Transnistria",
+   "name": "President of Transnistria",
    "difficulty": 3,
    "note": "The standard of the President of Transnistria.",
    "aliases": [
-    "President of Transnistria"
+    "Transnistria"
    ],
    "files": [
     "Presidential Standard of the Pridnestrovian Moldavian Republic.svg"
    ]
   },
   {
-   "name": "Trinidad and Tobago",
+   "name": "President of Trinidad and Tobago",
    "difficulty": 3,
    "note": "The standard of the President of Trinidad and Tobago.",
    "aliases": [
-    "President of Trinidad and Tobago"
+    "Trinidad and Tobago"
    ],
    "files": [
     "Flag of the President of Trinidad and Tobago.svg"
    ]
   },
   {
-   "name": "Tunisia",
+   "name": "President of Tunisia",
    "difficulty": 2,
    "note": "The standard of the President of Tunisia.",
    "aliases": [
-    "President of Tunisia"
+    "Tunisia"
    ],
    "files": [
     "Presidential Standard of Tunisia.svg"
    ]
   },
   {
-   "name": "Turkey",
+   "name": "President of Turkey",
    "difficulty": 1,
    "note": "The standard of the President of Turkey.",
    "aliases": [
-    "President of Turkey"
+    "Turkey"
    ],
    "files": [
     "Presidential Standard of Turkey.svg",
@@ -1127,33 +1131,33 @@
    ]
   },
   {
-   "name": "Turkmenistan",
+   "name": "President of Turkmenistan",
    "difficulty": 3,
    "note": "The standard of the President of Turkmenistan.",
    "aliases": [
-    "President of Turkmenistan"
+    "Turkmenistan"
    ],
    "files": [
     "Flag of the President of Turkmenistan.svg"
    ]
   },
   {
-   "name": "Uganda",
+   "name": "President of Uganda",
    "difficulty": 2,
    "note": "The standard of the President of Uganda.",
    "aliases": [
-    "President of Uganda"
+    "Uganda"
    ],
    "files": [
     "Flag of the President of Uganda.svg"
    ]
   },
   {
-   "name": "Ukraine",
+   "name": "President of Ukraine",
    "difficulty": 1,
    "note": "The standard of the President of Ukraine.",
    "aliases": [
-    "President of Ukraine"
+    "Ukraine"
    ],
    "files": [
     "Flag of the President of Ukraine.svg",
@@ -1161,88 +1165,90 @@
    ]
   },
   {
-   "name": "United Arab Emirates",
+   "name": "President of the United Arab Emirates",
    "difficulty": 3,
    "note": "The standard of the President of the United Arab Emirates.",
    "aliases": [
-    "President of United Arab Emirates"
+    "President of United Arab Emirates",
+    "United Arab Emirates"
    ],
    "files": [
     "Flag of the President of the United Arab Emirates.svg"
    ]
   },
   {
-   "name": "United States",
+   "name": "President of the United States",
    "difficulty": 1,
    "note": "The standard of the President of the United States.",
    "aliases": [
-    "President of United States"
+    "President of United States",
+    "United States"
    ],
    "files": [
     "Flag of the President of the United States.svg"
    ]
   },
   {
-   "name": "Uzbekistan",
+   "name": "President of Uzbekistan",
    "difficulty": 3,
    "note": "The standard of the President of Uzbekistan.",
    "aliases": [
-    "President of Uzbekistan"
+    "Uzbekistan"
    ],
    "files": [
     "Flag of the President of Uzbekistan.svg"
    ]
   },
   {
-   "name": "Vanuatu",
+   "name": "President of Vanuatu",
    "difficulty": 2,
    "note": "The standard of the President of Vanuatu.",
    "aliases": [
-    "President of Vanuatu"
+    "Vanuatu"
    ],
    "files": [
     "Flag of the President of Vanuatu.svg"
    ]
   },
   {
-   "name": "Venezuela",
+   "name": "President of Venezuela",
    "difficulty": 3,
    "note": "The standard of the President of Venezuela.",
    "aliases": [
-    "President of Venezuela"
+    "Venezuela"
    ],
    "files": [
     "Presidential Standard of Venezuela.svg"
    ]
   },
   {
-   "name": "Yemen",
+   "name": "President of Yemen",
    "difficulty": 2,
    "note": "The standard of the President of Yemen.",
    "aliases": [
-    "President of Yemen"
+    "Yemen"
    ],
    "files": [
     "Presidential Standard of Yemen.svg"
    ]
   },
   {
-   "name": "Zambia",
+   "name": "President of Zambia",
    "difficulty": 2,
    "note": "The standard of the President of Zambia.",
    "aliases": [
-    "President of Zambia"
+    "Zambia"
    ],
    "files": [
     "Flag of the President of Zambia.svg"
    ]
   },
   {
-   "name": "Zimbabwe",
+   "name": "President of Zimbabwe",
    "difficulty": 2,
    "note": "The standard of the President of Zimbabwe.",
    "aliases": [
-    "President of Zimbabwe"
+    "Zimbabwe"
    ],
    "files": [
     "Flag of the President of Zimbabwe.svg"

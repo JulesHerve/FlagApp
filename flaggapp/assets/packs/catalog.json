@@ -1458,7 +1458,7 @@
      "regionCount": 67,
      "available": true,
      "hasMap": false,
-     "countryFlag": "NavalEnsigns/UnitedKingdom"
+     "countryFlag": "NavalEnsigns/NavyOfTheUnitedKingdom"
     },
     {
      "id": "military-flags",
@@ -1487,7 +1487,7 @@
      "regionCount": 42,
      "available": true,
      "hasMap": false,
-     "countryFlag": "RoyalStandards/UnitedKingdom"
+     "countryFlag": "RoyalStandards/KingOfTheUnitedKingdom"
     },
     {
      "id": "presidential-standards",
@@ -1498,7 +1498,7 @@
      "regionCount": 111,
      "available": true,
      "hasMap": false,
-     "countryFlag": "PresidentialStandards/UnitedStates"
+     "countryFlag": "PresidentialStandards/PresidentOfTheUnitedStates"
     },
     {
      "id": "former-presidential-standards",
@@ -1509,7 +1509,7 @@
      "regionCount": 31,
      "available": true,
      "hasMap": false,
-     "countryFlag": "FormerPresidentialStandards/Czechoslovakia"
+     "countryFlag": "FormerPresidentialStandards/PresidentOfCzechoslovakia"
     }
    ]
   },

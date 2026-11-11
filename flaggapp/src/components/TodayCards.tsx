@@ -16,14 +16,72 @@ import { Icon } from './Icon';
 import { NicheBadge } from './NicheViews';
 import { Button } from './ui';
 
-/** Today's challenge, the current streak and the last week at a glance. */
-export function DailyChallengeCard() {
+/** Streak goals, for "4 more days to a 7-day streak". */
+const STREAK_MILESTONES = [3, 7, 14, 30, 50, 100, 200, 365, 500, 1000];
+
+/** The current streak, front and centre: today's status, your best, and the last 7 days. */
+export function StreakHero({ compact = false }: { compact?: boolean }) {
   const palette = usePalette();
   const now = useNow();
   const results = useAppStore((s) => s.results);
   const dates = useMemo(() => results.map((r) => r.date), [results]);
   const streak = streakSummary(dates, now);
   const week = recentDays(dates, 7, now);
+  const lit = streak.current > 0;
+  const next = STREAK_MILESTONES.find((m) => m > streak.current);
+  const status = streak.practisedToday
+    ? next ? `Safe for today. ${next - streak.current} more day${next - streak.current === 1 ? '' : 's'} to a ${next}-day streak.` : 'Safe for today. Legendary.'
+    : lit ? 'Play today to keep your streak alive.' : 'Play today to start a streak.';
+  return (
+    <View style={[styles.hero, compact && { paddingVertical: 14 }]}>
+      <View style={styles.heroTop}>
+        <View style={[styles.flame, { backgroundColor: lit ? `${Tinctures.gules}1F` : palette.fill }]}>
+          <Icon name="flame" size={compact ? 28 : 34} color={lit ? Tinctures.gules : palette.tertiaryText} />
+        </View>
+        <View style={{ flex: 1 }} accessible accessibilityLabel={`${streak.current}-day streak. Best ${streak.longest}.`}>
+          <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 6 }}>
+            <Text style={[styles.heroNumber, { color: palette.text, fontSize: compact ? 40 : 52 }]}>{streak.current}</Text>
+            <Text style={[styles.heroUnit, { color: palette.text }]}>day streak</Text>
+          </View>
+          <Text style={{ color: streak.practisedToday ? palette.success : lit ? Tinctures.gules : palette.secondaryText, fontFamily: Fonts.semibold, fontSize: 13 }}>
+            {status}
+          </Text>
+        </View>
+        <View style={{ alignItems: 'flex-end' }}>
+          <Text style={{ fontFamily: Fonts.mono, fontSize: 10, letterSpacing: 1, color: palette.secondaryText }}>BEST</Text>
+          <Text style={{ fontFamily: Fonts.display, fontSize: 22, color: palette.text }}>{streak.longest}</Text>
+        </View>
+      </View>
+      <View style={styles.weekRow} accessible accessibilityLabel={`Practised on ${week.filter(Boolean).length} of the last 7 days`}>
+        {week.map((practised, i) => {
+          const day = new Date(now.getFullYear(), now.getMonth(), now.getDate() - (week.length - 1 - i));
+          const isToday = i === week.length - 1;
+          return (
+            <View key={i} style={{ alignItems: 'center', gap: 5, flex: 1 }}>
+              <View
+                style={[
+                  styles.dayDot,
+                  { backgroundColor: practised ? Tinctures.gules : palette.fill },
+                  isToday && !practised && { borderWidth: 2, borderColor: Tinctures.gules, backgroundColor: 'transparent' },
+                ]}>
+                {practised && <Icon name="flame" size={13} color="#FFFFFF" />}
+              </View>
+              <Text style={{ color: isToday ? palette.text : palette.secondaryText, fontSize: 11, fontFamily: isToday ? Fonts.semibold : Fonts.body }}>
+                {isToday ? 'Today' : 'SMTWTFS'[day.getDay()]}
+              </Text>
+            </View>
+          );
+        })}
+      </View>
+    </View>
+  );
+}
+
+/** Today's challenge, with the streak it keeps alive. */
+export function DailyChallengeCard() {
+  const palette = usePalette();
+  const now = useNow();
+  const results = useAppStore((s) => s.results);
   const today = dayNumber(now);
   const done = results.findLast((r) => r.isDaily && dayNumber(new Date(r.date)) === today);
   const pack = loadPack(DailyChallenge.packID(now, catalogEntries));
@@ -41,6 +99,8 @@ export function DailyChallengeCard() {
 
   return (
     <View style={styles.card}>
+      <StreakHero />
+      <View style={[styles.divider, { backgroundColor: palette.separator }]} />
       <View style={styles.header}>
         <View style={{ flex: 1, gap: 4 }}>
           <Text style={[styles.title, { color: palette.text }]}>Daily challenge</Text>
@@ -55,22 +115,6 @@ export function DailyChallengeCard() {
             </View>
           )}
         </View>
-        <View style={{ alignItems: 'center' }} accessible accessibilityLabel={`${streak.current}-day streak`}>
-          <Icon name="flame" size={26} color={streak.current > 0 ? Tinctures.gules : palette.tertiaryText} />
-          <Text style={{ color: palette.text, fontFamily: Fonts.monoBold, fontVariant: ['tabular-nums'] }}>{streak.current}</Text>
-        </View>
-      </View>
-
-      <View style={styles.inline} accessible accessibilityLabel={`Practised on ${week.filter(Boolean).length} of the last 7 days`}>
-        {week.map((practised, i) => (
-          <View
-            key={i}
-            style={[styles.weekDot, { backgroundColor: practised ? Tinctures.gules : palette.fill }, i === week.length - 1 && { borderWidth: 1, borderColor: palette.secondaryText }]}
-          />
-        ))}
-        <Text style={{ color: palette.secondaryText, fontFamily: Fonts.body, fontSize: 12, marginLeft: 4 }}>
-          {streak.practisedToday ? 'Practised today' : 'Practise today to keep your streak'}
-        </Text>
       </View>
 
       {done ? (
@@ -92,8 +136,15 @@ export function DailyChallengeCard() {
 
 const styles = StyleSheet.create({
   card: { padding: 16, gap: 12 },
+  divider: { height: StyleSheet.hairlineWidth },
+  hero: { gap: 14, paddingVertical: 4 },
+  heroTop: { flexDirection: 'row', alignItems: 'center', gap: 14 },
+  flame: { width: 60, height: 60, borderRadius: 30, alignItems: 'center', justifyContent: 'center' },
+  heroNumber: { fontFamily: Fonts.display, letterSpacing: -1.5 },
+  heroUnit: { fontFamily: Fonts.displayBold, fontSize: 17 },
+  weekRow: { flexDirection: 'row' },
   header: { flexDirection: 'row', alignItems: 'flex-start' },
   title: { fontFamily: Fonts.displayBold, fontSize: 20 },
   inline: { flexDirection: 'row', alignItems: 'center', gap: 6, flexWrap: 'wrap' },
-  weekDot: { width: 10, height: 10, borderRadius: 5 },
+  dayDot: { width: 26, height: 26, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
 });

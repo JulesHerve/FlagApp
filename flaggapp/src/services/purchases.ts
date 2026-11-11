@@ -29,6 +29,11 @@ export interface Tier {
 
 export const UNCOMMON_PRODUCT_ID = 'com.julesherve.flagapp.uncommon';
 export const NICHE_PRODUCT_ID = 'com.julesherve.flagapp.niche';
+/**
+ * Niche for people who already own Uncommon, priced at the difference (5.99 − 2.99), so
+ * nobody pays twice for Uncommon's packs. Only offered to Uncommon owners.
+ */
+export const NICHE_UPGRADE_PRODUCT_ID = 'com.julesherve.flagapp.niche.upgrade';
 
 export const TIERS: Tier[] = [
   {
@@ -59,7 +64,10 @@ export const tierForLevel = (level: NicheLevel): Tier => TIERS.find((tier) => ti
 /** The purchase that unlocks a level's packs, or null when they're free. */
 export const productIDForLevel = (level: NicheLevel): string | null => tierForLevel(level).productID;
 
-export const ALL_PRODUCT_IDS = [UNCOMMON_PRODUCT_ID, NICHE_PRODUCT_ID];
+export const ALL_PRODUCT_IDS = [UNCOMMON_PRODUCT_ID, NICHE_PRODUCT_ID, NICHE_UPGRADE_PRODUCT_ID];
+
+const ownsNiche = (owned: readonly string[]) =>
+  owned.includes(NICHE_PRODUCT_ID) || (owned.includes(NICHE_UPGRADE_PRODUCT_ID) && owned.includes(UNCOMMON_PRODUCT_ID));
 
 /** Whether `owned` product IDs unlock a level. Niche includes everything in Uncommon. */
 export function isLevelUnlocked(level: NicheLevel, owned: readonly string[]): boolean {
@@ -67,10 +75,16 @@ export function isLevelUnlocked(level: NicheLevel, owned: readonly string[]): bo
     case 'free':
       return true;
     case 'uncommon':
-      return owned.includes(UNCOMMON_PRODUCT_ID) || owned.includes(NICHE_PRODUCT_ID);
+      return owned.includes(UNCOMMON_PRODUCT_ID) || ownsNiche(owned);
     case 'niche':
-      return owned.includes(NICHE_PRODUCT_ID);
+      return ownsNiche(owned);
   }
+}
+
+/** The product that unlocks a tier for this person: Niche is the cheaper upgrade for Uncommon owners. */
+export function productForTier(tier: Tier, owned: readonly string[]): string | null {
+  if (tier.id === 'niche' && owned.includes(UNCOMMON_PRODUCT_ID)) return NICHE_UPGRADE_PRODUCT_ID;
+  return tier.productID;
 }
 
 export interface StoreProduct {
@@ -83,6 +97,7 @@ export interface StoreProduct {
 const TEST_PRODUCTS: StoreProduct[] = [
   { id: UNCOMMON_PRODUCT_ID, title: 'Uncommon', displayPrice: '$2.99' },
   { id: NICHE_PRODUCT_ID, title: 'Niche', displayPrice: '$5.99' },
+  { id: NICHE_UPGRADE_PRODUCT_ID, title: 'Niche (upgrade from Uncommon)', displayPrice: '$2.99' },
 ];
 
 interface PurchaseState {
@@ -184,7 +199,11 @@ export async function purchase(productID: string): Promise<void> {
   }
 }
 
-/** Required by the App Store: restores purchases made with the same Apple Account. */
+/**
+ * Restores purchases made with the same Apple Account. Purchases also come back on their own
+ * at every launch (refreshEntitlements); App Review still expects a way to ask for it, so
+ * Account & settings keeps a small "Restore purchases" row.
+ */
 export async function restorePurchases(): Promise<void> {
   if (!iap) return;
   try {

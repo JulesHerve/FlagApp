@@ -13,6 +13,8 @@ const app = path.join(here, "..", "flaggapp");
 const target = path.join(app, "targets", "widget");
 const daily = JSON.parse(fs.readFileSync(path.join(app, "assets", "packs", "flag-of-the-day.json"), "utf8"));
 const catalog = JSON.parse(fs.readFileSync(path.join(app, "assets", "packs", "catalog.json"), "utf8"));
+const tones = JSON.parse(fs.readFileSync(path.join(app, "assets", "packs", "flag-tones.json"), "utf8"));
+const totalRanked = catalog.rankedFlags ?? 1;
 const titles = Object.fromEntries(catalog.sections.flatMap((s) => s.packs.map((p) => [p.id, p.title])));
 
 // Must match flagOfTheDay in flaggapp/src/lib/daily.ts.
@@ -30,6 +32,11 @@ const flags = order.map((flag) => {
     depth,
     level: LEVELS[Math.min(4, Math.floor(depth / 20))],
     rank: flag.nicheRank ?? 0,
+    // Share of ranked flags less niche than this one, for "More niche than 98%".
+    percentile: flag.nicheRank ? Math.min(99, Math.max(1, Math.round((flag.nicheRank / totalRanked) * 100))) : 0,
+    // The colour field behind the flag and the text on it (src/lib/flagTone.ts).
+    background: (tones[flag.asset] ?? "121316w").slice(0, 6),
+    inkText: (tones[flag.asset] ?? "w").endsWith("i"),
     packID: flag.packID,
     regionID: flag.regionID,
   };
