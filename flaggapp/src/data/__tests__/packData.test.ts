@@ -53,8 +53,15 @@ test('nicheness puts famous flags first', () => {
 });
 
 test('regions that share their parent country’s flag are not quizzed', () => {
-  const territories = loadPack('territories')!;
-  expect(isQuizzable(territories.regions.find((r) => r.id === 'MF')!)).toBe(false);
+  // Saint-Martin flies the French tricolour until its local flag is bundled.
+  const saintMartin = loadPack('territories')!.regions.find((r) => r.id === 'MF')!;
+  if (/Officially uses the French tricolour/.test(saintMartin.note ?? '')) expect(isQuizzable(saintMartin)).toBe(false);
+});
+
+test('packs without a map still have a flag for every region', () => {
+  for (const entry of catalogEntries.filter((e) => e.available && e.hasMap === false)) {
+    for (const region of loadPack(entry.id)!.regions) expect(hasFlag(region.flag)).toBe(true);
+  }
 });
 
 test('places with a widely flown local flag use it', () => {

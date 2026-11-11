@@ -1,0 +1,1067 @@
+{
+  "id": "empires",
+  "title": "Empires & Kingdoms",
+  "subtitle": "Ottoman, Roman, Mughal, Benin and more",
+  "category": "historical",
+  "group": "Empires",
+  "folder": "Empires",
+  "flagNote": "Many old states had no flag as we'd know it; some flags here are banners or standards reconstructed from historical sources.",
+  "ignoredWords": [
+    "empire",
+    "kingdom",
+    "of",
+    "the",
+    "caliphate",
+    "sultanate",
+    "dynasty",
+    "republic"
+  ],
+  "source": "none",
+  "flags": "custom",
+  "regions": [
+    {
+      "id": "OTTOMAN-EMPIRE",
+      "name": "Ottoman Empire",
+      "difficulty": 1,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Flag_of_the_Ottoman_Empire_%281844%E2%80%931922%29.svg/500px-Flag_of_the_Ottoman_Empire_%281844%E2%80%931922%29.svg.png",
+      "aliases": [
+        "Ottomans"
+      ],
+      "note": "c. 1299–1922. This flag was used from 1844."
+    },
+    {
+      "id": "HOLY-ROMAN-EMPIRE",
+      "name": "Holy Roman Empire",
+      "difficulty": 1,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Heiliges_R%C3%B6misches_Reich_-_Reichssturmfahne_vor_1433_%28Nimbierter_Adler%29.svg/500px-Heiliges_R%C3%B6misches_Reich_-_Reichssturmfahne_vor_1433_%28Nimbierter_Adler%29.svg.png",
+      "aliases": [
+        "HRE"
+      ],
+      "note": "800/962–1806."
+    },
+    {
+      "id": "RUSSIAN-EMPIRE",
+      "name": "Russian Empire",
+      "difficulty": 1,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Flag_of_Russia.svg/500px-Flag_of_Russia.svg.png",
+      "aliases": [
+        "Imperial Russia",
+        "Tsarist Russia"
+      ],
+      "note": "1721–1917."
+    },
+    {
+      "id": "AUSTRIAN-EMPIRE",
+      "name": "Austrian Empire",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Flag_of_the_Habsburg_Monarchy.svg/500px-Flag_of_the_Habsburg_Monarchy.svg.png",
+      "note": "1804–1867."
+    },
+    {
+      "id": "GERMAN-EMPIRE",
+      "name": "German Empire",
+      "difficulty": 1,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Flag_of_Germany_%281867%E2%80%931918%29.svg/500px-Flag_of_Germany_%281867%E2%80%931918%29.svg.png",
+      "aliases": [
+        "Imperial Germany",
+        "Kaiserreich",
+        "Second Reich"
+      ],
+      "note": "1871–1918."
+    },
+    {
+      "id": "EMPIRE-OF-JAPAN",
+      "name": "Empire of Japan",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Flag_of_Japan_%281870%E2%80%931999%29.svg/500px-Flag_of_Japan_%281870%E2%80%931999%29.svg.png",
+      "aliases": [
+        "Imperial Japan"
+      ],
+      "note": "1868–1947."
+    },
+    {
+      "id": "QING-DYNASTY",
+      "name": "Qing dynasty",
+      "difficulty": 1,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Flag_of_China_%281889%E2%80%931912%29.svg/500px-Flag_of_China_%281889%E2%80%931912%29.svg.png",
+      "aliases": [
+        "Qing Empire",
+        "Manchu Empire",
+        "Yellow Dragon Flag"
+      ],
+      "note": "1644–1912. The Yellow Dragon Flag was used from 1889."
+    },
+    {
+      "id": "ETHIOPIAN-EMPIRE",
+      "name": "Ethiopian Empire",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Flag_of_Ethiopia_%281897%E2%80%931974%29.svg/500px-Flag_of_Ethiopia_%281897%E2%80%931974%29.svg.png",
+      "aliases": [
+        "Abyssinia",
+        "Abyssinian Empire"
+      ],
+      "note": "c. 1270–1974."
+    },
+    {
+      "id": "MONGOL-EMPIRE",
+      "name": "Mongol Empire",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Flag_of_the_Mongol_Empire_3.svg/500px-Flag_of_the_Mongol_Empire_3.svg.png",
+      "aliases": [
+        "Mongols"
+      ],
+      "note": "1206–1368, the largest contiguous empire in history."
+    },
+    {
+      "id": "BRITISH-EMPIRE",
+      "name": "British Empire",
+      "difficulty": 1,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Flag_of_the_United_Kingdom_%283-5%29.svg/500px-Flag_of_the_United_Kingdom_%283-5%29.svg.png",
+      "note": "At its height the largest empire in history."
+    },
+    {
+      "id": "SPANISH-EMPIRE",
+      "name": "Spanish Empire",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Flag_of_Cross_of_Burgundy.svg/500px-Flag_of_Cross_of_Burgundy.svg.png",
+      "aliases": [
+        "Cross of Burgundy"
+      ],
+      "note": "1492–1976. The Cross of Burgundy flew over Spain's colonies for centuries."
+    },
+    {
+      "id": "PORTUGUESE-EMPIRE",
+      "name": "Portuguese Empire",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Flag_of_Portugal_%28official%29.svg/500px-Flag_of_Portugal_%28official%29.svg.png",
+      "note": "1415–1999."
+    },
+    {
+      "id": "FIRST-FRENCH-EMPIRE",
+      "name": "First French Empire",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Flag_of_France.svg/500px-Flag_of_France.svg.png",
+      "aliases": [
+        "Napoleonic Empire",
+        "French Empire"
+      ],
+      "note": "Napoleon's empire, 1804–1815."
+    },
+    {
+      "id": "SECOND-FRENCH-EMPIRE",
+      "name": "Second French Empire",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Flag_of_France.svg/500px-Flag_of_France.svg.png",
+      "aliases": [
+        "Second Empire"
+      ],
+      "note": "Napoleon III, 1852–1870."
+    },
+    {
+      "id": "DUTCH-EAST-INDIA-COMPANY",
+      "name": "Dutch East India Company",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Flag_of_the_Dutch_East_India_Company.svg/500px-Flag_of_the_Dutch_East_India_Company.svg.png",
+      "aliases": [
+        "VOC",
+        "Dutch Empire"
+      ],
+      "note": "The VOC, 1602–1799."
+    },
+    {
+      "id": "SWEDISH-EMPIRE",
+      "name": "Swedish Empire",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Flag_of_Sweden_%281562%E2%80%931650%29.svg/500px-Flag_of_Sweden_%281562%E2%80%931650%29.svg.png",
+      "note": "1611–1721, when Sweden dominated the Baltic."
+    },
+    {
+      "id": "MARATHA-EMPIRE",
+      "name": "Maratha Empire",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Flag_of_the_Maratha_Empire.svg/500px-Flag_of_the_Maratha_Empire.svg.png",
+      "aliases": [
+        "Maratha",
+        "Bhagwa Dhwaj"
+      ],
+      "note": "1674–1818. The saffron Bhagwa Dhwaj."
+    },
+    {
+      "id": "DURRANI-EMPIRE",
+      "name": "Durrani Empire",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Flag_of_Herat_until_1842.svg/500px-Flag_of_Herat_until_1842.svg.png",
+      "aliases": [
+        "Afghan Empire"
+      ],
+      "note": "1747–1826, the founding empire of Afghanistan."
+    },
+    {
+      "id": "SAFAVID-EMPIRE",
+      "name": "Safavid Empire",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Safavid_Flag.svg/500px-Safavid_Flag.svg.png",
+      "aliases": [
+        "Safavid dynasty",
+        "Safavids"
+      ],
+      "note": "1501–1736."
+    },
+    {
+      "id": "QAJAR-IRAN",
+      "name": "Qajar Iran",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/State_flag_of_Persia_%281907%E2%80%931933%29.svg/500px-State_flag_of_Persia_%281907%E2%80%931933%29.svg.png",
+      "aliases": [
+        "Qajar dynasty",
+        "Persia"
+      ],
+      "note": "1789–1925, with the Lion and Sun."
+    },
+    {
+      "id": "GOLDEN-HORDE",
+      "name": "Golden Horde",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Golden_Horde_flag_1339.svg/500px-Golden_Horde_flag_1339.svg.png",
+      "aliases": [
+        "Ulus of Jochi",
+        "Kipchak Khanate"
+      ],
+      "note": "c. 1240s–1502."
+    },
+    {
+      "id": "ABBASID-CALIPHATE",
+      "name": "Abbasid Caliphate",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Black_flag.svg/500px-Black_flag.svg.png",
+      "aliases": [
+        "Abbasids"
+      ],
+      "note": "750–1258. Black was the Abbasids' colour."
+    },
+    {
+      "id": "EMPIRE-OF-BRAZIL",
+      "name": "Empire of Brazil",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Flag_of_Brazil_%281822%E2%80%931853%29.svg/500px-Flag_of_Brazil_%281822%E2%80%931853%29.svg.png",
+      "aliases": [
+        "Brazilian Empire"
+      ],
+      "note": "1822–1889."
+    },
+    {
+      "id": "FIRST-MEXICAN-EMPIRE",
+      "name": "First Mexican Empire",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Bandera_del_Primer_Imperio_Mexicano.svg/500px-Bandera_del_Primer_Imperio_Mexicano.svg.png",
+      "note": "1821–1823."
+    },
+    {
+      "id": "SECOND-MEXICAN-EMPIRE",
+      "name": "Second Mexican Empire",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Flag_of_the_Second_Mexican_Empire_%281865-1867%29.svg/500px-Flag_of_the_Second_Mexican_Empire_%281865-1867%29.svg.png",
+      "note": "1864–1867, under Maximilian I."
+    },
+    {
+      "id": "KOREAN-EMPIRE",
+      "name": "Korean Empire",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Flag_of_Korea_%281899%29.svg/500px-Flag_of_Korea_%281899%29.svg.png",
+      "aliases": [
+        "Daehan Empire"
+      ],
+      "note": "1897–1910."
+    },
+    {
+      "id": "CENTRAL-AFRICAN-EMPIRE",
+      "name": "Central African Empire",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Flag_of_the_Central_African_Republic.svg/500px-Flag_of_the_Central_African_Republic.svg.png",
+      "note": "1976–1979, under Emperor Bokassa."
+    },
+    {
+      "id": "EMPIRE-OF-HAITI",
+      "name": "Empire of Haiti",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Flag_of_the_First_Empire_of_Haiti.svg/500px-Flag_of_the_First_Empire_of_Haiti.svg.png",
+      "aliases": [
+        "First Empire of Haiti"
+      ],
+      "note": "1804–1806, under Emperor Jacques I."
+    },
+    {
+      "id": "ASHANTI-EMPIRE",
+      "name": "Ashanti Empire",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Flag_of_Ashanti.svg/500px-Flag_of_Ashanti.svg.png",
+      "aliases": [
+        "Asante Empire",
+        "Asante"
+      ],
+      "note": "1701–1901, in today's Ghana."
+    },
+    {
+      "id": "KINGDOM-OF-KONGO",
+      "name": "Kingdom of Kongo",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Flag_of_the_Kingdom_of_Kongo_according_to_Giovanni_Cavazzi_da_Montecuccolo.svg/500px-Flag_of_the_Kingdom_of_Kongo_according_to_Giovanni_Cavazzi_da_Montecuccolo.svg.png",
+      "aliases": [
+        "Kongo"
+      ],
+      "note": "c. 1390–1914."
+    },
+    {
+      "id": "ZULU-KINGDOM",
+      "name": "Zulu Kingdom",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Conjectural_flag_of_Zululand_%281884-1897%29_by_Roberto_Breschi_taken_from_The_South_African_Flag_Book_by_A.P.Burgers.png/500px-Conjectural_flag_of_Zululand_%281884-1897%29_by_Roberto_Breschi_taken_from_The_South_African_Flag_Book_by_A.P.Burgers.png",
+      "aliases": [
+        "Zululand"
+      ],
+      "note": "1816–1897."
+    },
+    {
+      "id": "KINGDOM-OF-HAWAII",
+      "name": "Kingdom of Hawaii",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Flag_of_Hawaii_%281896%29.svg/500px-Flag_of_Hawaii_%281896%29.svg.png",
+      "aliases": [
+        "Hawaiian Kingdom"
+      ],
+      "note": "1795–1893. Its flag is still Hawaii's state flag."
+    },
+    {
+      "id": "TIBETAN-EMPIRE",
+      "name": "Tibetan Empire",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Tibetan_snow_leopard.svg/500px-Tibetan_snow_leopard.svg.png",
+      "note": "7th–9th centuries."
+    },
+    {
+      "id": "AZTEC-EMPIRE",
+      "name": "Aztec Empire",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Glyphs_for_the_member_States_of_the_Aztec_Triple_Alliance.svg/500px-Glyphs_for_the_member_States_of_the_Aztec_Triple_Alliance.svg.png",
+      "aliases": [
+        "Aztecs",
+        "Mexica",
+        "Triple Alliance"
+      ],
+      "note": "c. 1428–1521."
+    },
+    {
+      "id": "INCA-EMPIRE",
+      "name": "Inca Empire",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Banner_of_the_Inca_Empire.svg/500px-Banner_of_the_Inca_Empire.svg.png",
+      "aliases": [
+        "Tawantinsuyu",
+        "Incas"
+      ],
+      "note": "1438–1533."
+    },
+    {
+      "id": "KINGDOM-OF-JERUSALEM",
+      "name": "Kingdom of Jerusalem",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Vexillum_Regni_Hierosolymae.svg/500px-Vexillum_Regni_Hierosolymae.svg.png",
+      "aliases": [
+        "Crusader Jerusalem"
+      ],
+      "note": "1099–1291, the crusader state."
+    },
+    {
+      "id": "REPUBLIC-OF-VENICE",
+      "name": "Republic of Venice",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Flag_of_Republic_of_Venice_%281659-1675%29.svg/500px-Flag_of_Republic_of_Venice_%281659-1675%29.svg.png",
+      "aliases": [
+        "Venice",
+        "Serenissima"
+      ],
+      "note": "697–1797, with the winged Lion of Saint Mark."
+    },
+    {
+      "id": "KINGDOM-OF-PRUSSIA",
+      "name": "Kingdom of Prussia",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Flag_of_the_Kingdom_of_Prussia_%281701-1750%29.svg/500px-Flag_of_the_Kingdom_of_Prussia_%281701-1750%29.svg.png",
+      "aliases": [
+        "Prussia"
+      ],
+      "note": "1701–1918."
+    },
+    {
+      "id": "GRAND-DUCHY-OF-LITHUANIA",
+      "name": "Grand Duchy of Lithuania",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Royal_banner_of_the_Grand_Duchy_of_Lithuania.svg/500px-Royal_banner_of_the_Grand_Duchy_of_Lithuania.svg.png",
+      "note": "c. 1236–1795, with the Vytis."
+    },
+    {
+      "id": "TSARDOM-OF-RUSSIA",
+      "name": "Tsardom of Russia",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Flag_of_Russia_%281668%E2%80%931693%29.svg/500px-Flag_of_Russia_%281668%E2%80%931693%29.svg.png",
+      "aliases": [
+        "Muscovy"
+      ],
+      "note": "1547–1721."
+    },
+    {
+      "id": "KINGDOM-OF-HUNGARY",
+      "name": "Kingdom of Hungary",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Flag_of_Hungary_%2813th_century%29.svg/500px-Flag_of_Hungary_%2813th_century%29.svg.png",
+      "note": "1000–1946."
+    },
+    {
+      "id": "KINGDOM-OF-BOHEMIA",
+      "name": "Kingdom of Bohemia",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Flag_of_Bohemia.svg/500px-Flag_of_Bohemia.svg.png",
+      "aliases": [
+        "Bohemia"
+      ],
+      "note": "1198–1918."
+    },
+    {
+      "id": "KINGDOM-OF-SCOTLAND",
+      "name": "Kingdom of Scotland",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Flag_of_Scotland_%281542%E2%80%932003%2C_sky_blue%29.svg/500px-Flag_of_Scotland_%281542%E2%80%932003%2C_sky_blue%29.svg.png",
+      "aliases": [
+        "Saltire"
+      ],
+      "note": "Until 1707. The Saltire."
+    },
+    {
+      "id": "KINGDOM-OF-ENGLAND",
+      "name": "Kingdom of England",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Flag_of_England.svg/500px-Flag_of_England.svg.png",
+      "aliases": [
+        "St George's Cross"
+      ],
+      "note": "Until 1707. The Cross of Saint George."
+    },
+    {
+      "id": "KINGDOM-OF-GREAT-BRITAIN",
+      "name": "Kingdom of Great Britain",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Flag_of_Great_Britain_%281707%E2%80%931800%29.svg/500px-Flag_of_Great_Britain_%281707%E2%80%931800%29.svg.png",
+      "aliases": [
+        "Great Britain"
+      ],
+      "note": "1707–1800, before Ireland's saltire was added."
+    },
+    {
+      "id": "KINGDOM-OF-IRELAND",
+      "name": "Kingdom of Ireland",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Saint_Patrick%27s_Saltire.svg/500px-Saint_Patrick%27s_Saltire.svg.png",
+      "note": "1542–1800."
+    },
+    {
+      "id": "KINGDOM-OF-NAVARRE",
+      "name": "Kingdom of Navarre",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Bandera_de_Reino_de_Navarra.svg/500px-Bandera_de_Reino_de_Navarra.svg.png",
+      "aliases": [
+        "Navarre"
+      ],
+      "note": "824–1841."
+    },
+    {
+      "id": "CROWN-OF-ARAGON",
+      "name": "Crown of Aragon",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Royal_Banner_of_Arag%C3%B3n.svg/500px-Royal_Banner_of_Arag%C3%B3n.svg.png",
+      "aliases": [
+        "Aragon"
+      ],
+      "note": "1162–1716."
+    },
+    {
+      "id": "CROWN-OF-CASTILE",
+      "name": "Crown of Castile",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Royal_Banner_of_the_Crown_of_Castille_%2815th_Century_Style%29.svg/500px-Royal_Banner_of_the_Crown_of_Castille_%2815th_Century_Style%29.svg.png",
+      "aliases": [
+        "Castile",
+        "Kingdom of Castile"
+      ],
+      "note": "1230–1715."
+    },
+    {
+      "id": "EMIRATE-OF-GRANADA",
+      "name": "Emirate of Granada",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Royal_Standard_of_Nasrid_Dynasty_Kingdom_of_Grenade.svg/500px-Royal_Standard_of_Nasrid_Dynasty_Kingdom_of_Grenade.svg.png",
+      "aliases": [
+        "Nasrid Granada"
+      ],
+      "note": "1232–1492, the last Muslim state in Iberia."
+    },
+    {
+      "id": "KINGDOM-OF-KANDY",
+      "name": "Kingdom of Kandy",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/King_of_Kandy.svg/500px-King_of_Kandy.svg.png",
+      "aliases": [
+        "Kandy"
+      ],
+      "note": "1469–1815; its lion flag inspired Sri Lanka's."
+    },
+    {
+      "id": "KINGDOM-OF-MYSORE",
+      "name": "Kingdom of Mysore",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Flag_of_Kingdom_of_Mysore.svg/500px-Flag_of_Kingdom_of_Mysore.svg.png",
+      "aliases": [
+        "Mysore"
+      ],
+      "note": "1399–1950."
+    },
+    {
+      "id": "RYUKYU-KINGDOM",
+      "name": "Ryukyu Kingdom",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Merchant_flag_of_the_Ryukyu_Kingdom.svg/500px-Merchant_flag_of_the_Ryukyu_Kingdom.svg.png",
+      "aliases": [
+        "Ryukyu"
+      ],
+      "note": "1429–1879."
+    },
+    {
+      "id": "KINGDOM-OF-MADAGASCAR",
+      "name": "Kingdom of Madagascar",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Flag_of_the_Merina_Kingdom.svg/500px-Flag_of_the_Merina_Kingdom.svg.png",
+      "aliases": [
+        "Merina Kingdom"
+      ],
+      "note": "c. 1540–1897."
+    },
+    {
+      "id": "SULTANATE-OF-ZANZIBAR",
+      "name": "Sultanate of Zanzibar",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Flag_of_the_Sultanate_of_Zanzibar_%281963%29.svg/500px-Flag_of_the_Sultanate_of_Zanzibar_%281963%29.svg.png",
+      "aliases": [
+        "Zanzibar"
+      ],
+      "note": "1856–1964."
+    },
+    {
+      "id": "KINGDOM-OF-TAHITI",
+      "name": "Kingdom of Tahiti",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Flag_of_the_Kingdom_of_Tahiti.svg/500px-Flag_of_the_Kingdom_of_Tahiti.svg.png",
+      "aliases": [
+        "Tahiti"
+      ],
+      "note": "1788–1880."
+    },
+    {
+      "id": "RAJ-OF-SARAWAK",
+      "name": "Raj of Sarawak",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Flag_of_Sarawak_%281870%E2%80%931946%2C_1963%E2%80%931973%29.svg/500px-Flag_of_Sarawak_%281870%E2%80%931946%2C_1963%E2%80%931973%29.svg.png",
+      "aliases": [
+        "Kingdom of Sarawak"
+      ],
+      "note": "Ruled by the 'White Rajahs', 1841–1946."
+    },
+    {
+      "id": "KINGDOM-OF-AFGHANISTAN",
+      "name": "Kingdom of Afghanistan",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Flag_of_Afghanistan_%281931%E2%80%931973%29.svg/500px-Flag_of_Afghanistan_%281931%E2%80%931973%29.svg.png",
+      "note": "1926–1973."
+    },
+    {
+      "id": "KINGDOM-OF-EGYPT",
+      "name": "Kingdom of Egypt",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Flag_of_Egypt_%281922-1958%29.svg/500px-Flag_of_Egypt_%281922-1958%29.svg.png",
+      "note": "1922–1953."
+    },
+    {
+      "id": "KINGDOM-OF-IRAQ",
+      "name": "Kingdom of Iraq",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Flag_of_Iraq_%281924%E2%80%931959%29.svg/500px-Flag_of_Iraq_%281924%E2%80%931959%29.svg.png",
+      "note": "1932–1958."
+    },
+    {
+      "id": "KINGDOM-OF-LIBYA",
+      "name": "Kingdom of Libya",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Flag_of_Libya.svg/500px-Flag_of_Libya.svg.png",
+      "note": "1951–1969; readopted by Libya in 2011."
+    },
+    {
+      "id": "MUTAWAKKILITE-KINGDOM-OF-YEMEN",
+      "name": "Mutawakkilite Kingdom of Yemen",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Flag_of_the_Mutawakkilite_Kingdom_of_Yemen.svg/500px-Flag_of_the_Mutawakkilite_Kingdom_of_Yemen.svg.png",
+      "aliases": [
+        "North Yemen"
+      ],
+      "note": "1918–1970."
+    },
+    {
+      "id": "KINGDOM-OF-LAOS",
+      "name": "Kingdom of Laos",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Flag_of_Laos_%281952%E2%80%931975%29.svg/500px-Flag_of_Laos_%281952%E2%80%931975%29.svg.png",
+      "note": "1947–1975, with the three-headed elephant."
+    },
+    {
+      "id": "IMPERIAL-STATE-OF-IRAN",
+      "name": "Imperial State of Iran",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/State_flag_of_Iran_%281964%E2%80%931980%29.svg/500px-State_flag_of_Iran_%281964%E2%80%931980%29.svg.png",
+      "aliases": [
+        "Pahlavi Iran"
+      ],
+      "note": "1925–1979, under the Pahlavi shahs."
+    },
+    {
+      "id": "KINGDOM-OF-YUGOSLAVIA",
+      "name": "Kingdom of Yugoslavia",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Flag_of_Yugoslavia_%281918%E2%80%931941%29.svg/500px-Flag_of_Yugoslavia_%281918%E2%80%931941%29.svg.png",
+      "note": "1918–1941."
+    },
+    {
+      "id": "KINGDOM-OF-ITALY",
+      "name": "Kingdom of Italy",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Flag_of_Italy_%281861%E2%80%931946%29.svg/500px-Flag_of_Italy_%281861%E2%80%931946%29.svg.png",
+      "note": "1861–1946."
+    },
+    {
+      "id": "KINGDOM-OF-ROMANIA",
+      "name": "Kingdom of Romania",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Flag_of_Romania.svg/500px-Flag_of_Romania.svg.png",
+      "note": "1881–1947."
+    },
+    {
+      "id": "KINGDOM-OF-BULGARIA",
+      "name": "Kingdom of Bulgaria",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Flag_of_Bulgaria.svg/500px-Flag_of_Bulgaria.svg.png",
+      "note": "1908–1946."
+    },
+    {
+      "id": "KINGDOM-OF-MONTENEGRO",
+      "name": "Kingdom of Montenegro",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Flag_of_Montenegro_%281905%E2%80%931918%29.svg/500px-Flag_of_Montenegro_%281905%E2%80%931918%29.svg.png",
+      "note": "1910–1918."
+    },
+    {
+      "id": "KINGDOM-OF-SERBIA",
+      "name": "Kingdom of Serbia",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Flag_of_Serbia_%281882%E2%80%931918%29.svg/500px-Flag_of_Serbia_%281882%E2%80%931918%29.svg.png",
+      "note": "1882–1918."
+    },
+    {
+      "id": "KINGDOM-OF-GREECE",
+      "name": "Kingdom of Greece",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/State_Flag_of_Greece_%281863-1924_and_1935-1973%29.svg/500px-State_Flag_of_Greece_%281863-1924_and_1935-1973%29.svg.png",
+      "note": "1832–1924 and 1935–1973."
+    },
+    {
+      "id": "KINGDOM-OF-HEJAZ",
+      "name": "Kingdom of Hejaz",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Flag_of_Hejaz_%281920%29.svg/500px-Flag_of_Hejaz_%281920%29.svg.png",
+      "aliases": [
+        "Hejaz"
+      ],
+      "note": "1916–1925."
+    },
+    {
+      "id": "EMIRATE-OF-TRANSJORDAN",
+      "name": "Emirate of Transjordan",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Flag_of_the_Emirate_of_Transjordan.svg/500px-Flag_of_the_Emirate_of_Transjordan.svg.png",
+      "aliases": [
+        "Transjordan"
+      ],
+      "note": "1921–1946."
+    },
+    {
+      "id": "MANCHUKUO",
+      "name": "Manchukuo",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Flag_of_Manchukuo.svg/500px-Flag_of_Manchukuo.svg.png",
+      "note": "1932–1945, a Japanese puppet state."
+    },
+    {
+      "id": "BEIYANG-GOVERNMENT",
+      "name": "Beiyang government",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Flag_of_China_%281912%E2%80%931928%29.svg/500px-Flag_of_China_%281912%E2%80%931928%29.svg.png",
+      "aliases": [
+        "Five Races Under One Union"
+      ],
+      "note": "The Five-Coloured Flag of the Republic of China, 1912–1928."
+    },
+    {
+      "id": "KINGDOM-OF-BAVARIA",
+      "name": "Kingdom of Bavaria",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Flag_of_Bavaria_%28striped%29.svg/500px-Flag_of_Bavaria_%28striped%29.svg.png",
+      "note": "1806–1918."
+    },
+    {
+      "id": "KINGDOM-OF-THE-TWO-SICILIES",
+      "name": "Kingdom of the Two Sicilies",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Flag_of_the_Kingdom_of_the_Two_Sicilies_%281816%29_%28Sodacan_style%29.svg/500px-Flag_of_the_Kingdom_of_the_Two_Sicilies_%281816%29_%28Sodacan_style%29.svg.png",
+      "aliases": [
+        "Two Sicilies"
+      ],
+      "note": "1816–1861."
+    },
+    {
+      "id": "PAPAL-STATES",
+      "name": "Papal States",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Flag_of_the_Papal_States_%281825-1870%29.svg/500px-Flag_of_the_Papal_States_%281825-1870%29.svg.png",
+      "aliases": [
+        "States of the Church"
+      ],
+      "note": "756–1870."
+    },
+    {
+      "id": "GRAND-DUCHY-OF-TUSCANY",
+      "name": "Grand Duchy of Tuscany",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Flag_of_the_Grand_Duchy_of_Tuscany_with_Great_Coat_of_arms.svg/500px-Flag_of_the_Grand_Duchy_of_Tuscany_with_Great_Coat_of_arms.svg.png",
+      "aliases": [
+        "Tuscany"
+      ],
+      "note": "1569–1859."
+    },
+    {
+      "id": "REPUBLIC-OF-GENOA",
+      "name": "Republic of Genoa",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Flag_of_Genoa.svg/500px-Flag_of_Genoa.svg.png",
+      "aliases": [
+        "Genoa"
+      ],
+      "note": "1005–1797."
+    },
+    {
+      "id": "STATE-OF-THE-TEUTONIC-ORDER",
+      "name": "State of the Teutonic Order",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Flag_of_the_State_of_the_Teutonic_Order.svg/500px-Flag_of_the_State_of_the_Teutonic_Order.svg.png",
+      "aliases": [
+        "Teutonic Order",
+        "Teutonic Knights"
+      ],
+      "note": "1226–1561."
+    },
+    {
+      "id": "KNIGHTS-HOSPITALLER",
+      "name": "Knights Hospitaller",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Flag_of_the_Order_of_St._John_%28various%29.svg/500px-Flag_of_the_Order_of_St._John_%28various%29.svg.png",
+      "aliases": [
+        "Order of St John",
+        "Hospitallers"
+      ],
+      "note": "The Order of St John, rulers of Rhodes and then Malta."
+    },
+    {
+      "id": "GERMAN-CONFEDERATION",
+      "name": "German Confederation",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/War_ensign_of_the_German_Empire_Navy_1848-1852.svg/500px-War_ensign_of_the_German_Empire_Navy_1848-1852.svg.png",
+      "aliases": [
+        "Deutscher Bund"
+      ],
+      "note": "1815–1866."
+    },
+    {
+      "id": "NORTH-GERMAN-CONFEDERATION",
+      "name": "North German Confederation",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Flag_of_Germany_%281867%E2%80%931918%29.svg/500px-Flag_of_Germany_%281867%E2%80%931918%29.svg.png",
+      "note": "1867–1871."
+    },
+    {
+      "id": "WEIMAR-REPUBLIC",
+      "name": "Weimar Republic",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Flag_of_Germany_%283-2%29.svg/500px-Flag_of_Germany_%283-2%29.svg.png",
+      "note": "1919–1933."
+    },
+    {
+      "id": "KINGDOM-OF-HANOVER",
+      "name": "Kingdom of Hanover",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Flag_of_Hanover_1837-1866.svg/500px-Flag_of_Hanover_1837-1866.svg.png",
+      "note": "1814–1866."
+    },
+    {
+      "id": "KINGDOM-OF-SAXONY",
+      "name": "Kingdom of Saxony",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Flagge_K%C3%B6nigreich_Sachsen_%281815-1918%29.svg/500px-Flagge_K%C3%B6nigreich_Sachsen_%281815-1918%29.svg.png",
+      "note": "1806–1918."
+    },
+    {
+      "id": "KINGDOM-OF-WURTTEMBERG",
+      "name": "Kingdom of Württemberg",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Flagge_K%C3%B6nigreich_W%C3%BCrttemberg.svg/500px-Flagge_K%C3%B6nigreich_W%C3%BCrttemberg.svg.png",
+      "note": "1806–1918."
+    },
+    {
+      "id": "DUCHY-OF-BURGUNDY",
+      "name": "Duchy of Burgundy",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Ancient_Flag_of_Burgundy.svg/500px-Ancient_Flag_of_Burgundy.svg.png",
+      "note": "Until 1477."
+    },
+    {
+      "id": "KINGDOM-OF-PORTUGAL",
+      "name": "Kingdom of Portugal",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Flag_of_Portugal_%281830%E2%80%931910%29.svg/500px-Flag_of_Portugal_%281830%E2%80%931910%29.svg.png",
+      "note": "1139–1910."
+    },
+    {
+      "id": "UNITED-KINGDOM-OF-THE-NETHERLANDS",
+      "name": "United Kingdom of the Netherlands",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Flag_of_the_Netherlands.svg/500px-Flag_of_the_Netherlands.svg.png",
+      "note": "1815–1839."
+    },
+    {
+      "id": "DUTCH-REPUBLIC",
+      "name": "Dutch Republic",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Statenvlag.svg/500px-Statenvlag.svg.png",
+      "aliases": [
+        "United Provinces",
+        "Prince's Flag"
+      ],
+      "note": "1579–1795. The Prince's Flag in orange, white and blue."
+    },
+    {
+      "id": "DENMARKNORWAY",
+      "name": "Denmark–Norway",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Flag_of_Denmark.svg/500px-Flag_of_Denmark.svg.png",
+      "note": "1524–1814."
+    },
+    {
+      "id": "SWEDENNORWAY",
+      "name": "Sweden–Norway",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Jack_of_Sweden_and_Norway_%281844%E2%80%931905%29.svg/500px-Jack_of_Sweden_and_Norway_%281844%E2%80%931905%29.svg.png",
+      "note": "1814–1905."
+    },
+    {
+      "id": "BORNU-EMPIRE",
+      "name": "Bornu Empire",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Flag_of_the_Bornu_Empire.svg/500px-Flag_of_the_Bornu_Empire.svg.png",
+      "aliases": [
+        "Kanem-Bornu"
+      ]
+    },
+    {
+      "id": "KINGDOM-OF-DAHOMEY",
+      "name": "Kingdom of Dahomey",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Dahomey_flag_1889.svg/500px-Dahomey_flag_1889.svg.png",
+      "note": "c. 1600–1904."
+    },
+    {
+      "id": "BUGANDA",
+      "name": "Buganda",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Flag_of_Buganda.svg/500px-Flag_of_Buganda.svg.png",
+      "aliases": [
+        "Kingdom of Buganda"
+      ],
+      "note": "Still a kingdom within Uganda."
+    },
+    {
+      "id": "KINGDOM-OF-RWANDA",
+      "name": "Kingdom of Rwanda",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Flag_of_Rwanda_%28January_%E2%80%93_September_1961%29.svg/500px-Flag_of_Rwanda_%28January_%E2%80%93_September_1961%29.svg.png",
+      "note": "Until 1961."
+    },
+    {
+      "id": "KINGDOM-OF-BURUNDI",
+      "name": "Kingdom of Burundi",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Flag_of_Burundi_%281962%E2%80%931966%29.svg/500px-Flag_of_Burundi_%281962%E2%80%931966%29.svg.png",
+      "note": "1680–1966."
+    },
+    {
+      "id": "EMIRATE-OF-BUKHARA",
+      "name": "Emirate of Bukhara",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Flag_of_the_Emirate_of_Bukhara.svg/500px-Flag_of_the_Emirate_of_Bukhara.svg.png",
+      "note": "1785–1920."
+    },
+    {
+      "id": "CRIMEAN-KHANATE",
+      "name": "Crimean Khanate",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Flag_of_the_Crimean_Khanate_%2815th_century%29.svg/500px-Flag_of_the_Crimean_Khanate_%2815th_century%29.svg.png",
+      "note": "1441–1783."
+    },
+    {
+      "id": "KINGDOM-OF-GEORGIA",
+      "name": "Kingdom of Georgia",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Flag_of_the_Kingdom_of_Georgia.svg/500px-Flag_of_the_Kingdom_of_Georgia.svg.png",
+      "note": "1008–1490."
+    },
+    {
+      "id": "MOLDAVIA",
+      "name": "Moldavia",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Civil_ensign_of_the_Principality_of_Moldavia_%281834-1861%29.png/500px-Civil_ensign_of_the_Principality_of_Moldavia_%281834-1861%29.png",
+      "aliases": [
+        "Principality of Moldavia"
+      ],
+      "note": "1346–1859."
+    },
+    {
+      "id": "COSSACK-HETMANATE",
+      "name": "Cossack Hetmanate",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Hetmanate_Army_flag.png/500px-Hetmanate_Army_flag.png",
+      "aliases": [
+        "Hetmanate"
+      ],
+      "note": "1649–1764."
+    },
+    {
+      "id": "EMIRATE-OF-AFGHANISTAN",
+      "name": "Emirate of Afghanistan",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Flag_of_Afghanistan_%281909%E2%80%931926%29.svg/500px-Flag_of_Afghanistan_%281909%E2%80%931926%29.svg.png",
+      "note": "1823–1926."
+    },
+    {
+      "id": "KINGDOM-OF-NEPAL",
+      "name": "Kingdom of Nepal",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Flag_of_Nepal_%281743%E2%80%931962%29.svg/500px-Flag_of_Nepal_%281743%E2%80%931962%29.svg.png",
+      "note": "1768–2008."
+    },
+    {
+      "id": "JOSEON",
+      "name": "Joseon",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Flag_of_the_king_of_Joseon.svg/500px-Flag_of_the_king_of_Joseon.svg.png",
+      "aliases": [
+        "Joseon dynasty"
+      ],
+      "note": "1392–1897, Korea's longest dynasty."
+    },
+    {
+      "id": "ILKHANATE",
+      "name": "Ilkhanate",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Flag_of_Ilkhanate.svg/500px-Flag_of_Ilkhanate.svg.png",
+      "note": "1256–1335."
+    },
+    {
+      "id": "AYUTTHAYA-KINGDOM",
+      "name": "Ayutthaya Kingdom",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Flag_of_Thailand_%28Ayutthaya_period%29.svg/500px-Flag_of_Thailand_%28Ayutthaya_period%29.svg.png",
+      "aliases": [
+        "Ayutthaya"
+      ],
+      "note": "1351–1767."
+    },
+    {
+      "id": "DZUNGAR-KHANATE",
+      "name": "Dzungar Khanate",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Banner_of_the_Dzungar_Khanate.png/500px-Banner_of_the_Dzungar_Khanate.png",
+      "note": "1634–1758."
+    },
+    {
+      "id": "BOGD-KHANATE-OF-MONGOLIA",
+      "name": "Bogd Khanate of Mongolia",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Flag_of_Bogd_Khaanate_Mongolia.svg/500px-Flag_of_Bogd_Khaanate_Mongolia.svg.png",
+      "aliases": [
+        "Bogd Khanate"
+      ],
+      "note": "1911–1924."
+    },
+    {
+      "id": "BEYLIK-OF-TUNIS",
+      "name": "Beylik of Tunis",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Flag_of_the_Beylik_of_Tunis_%281831%E2%80%931881%29_and_Tunisia_%281881%E2%80%931959%29.svg/500px-Flag_of_the_Beylik_of_Tunis_%281831%E2%80%931881%29_and_Tunisia_%281881%E2%80%931959%29.svg.png",
+      "note": "1705–1957."
+    },
+    {
+      "id": "REGENCY-OF-ALGIERS",
+      "name": "Regency of Algiers",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Flag_of_Regency_of_Algiers.svg/500px-Flag_of_Regency_of_Algiers.svg.png",
+      "note": "1516–1830."
+    },
+    {
+      "id": "MUSCAT-AND-OMAN",
+      "name": "Muscat and Oman",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Flag_of_Muscat.svg/500px-Flag_of_Muscat.svg.png",
+      "aliases": [
+        "Sultanate of Muscat and Oman"
+      ],
+      "note": "Muscat and Oman's plain red flag, until 1970."
+    },
+    {
+      "id": "SULTANATE-OF-EGYPT",
+      "name": "Sultanate of Egypt",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Protectorate_ensign_of_the_Sultanate_of_Egypt.svg/500px-Protectorate_ensign_of_the_Sultanate_of_Egypt.svg.png",
+      "note": "1914–1922."
+    },
+    {
+      "id": "KHEDIVATE-OF-EGYPT",
+      "name": "Khedivate of Egypt",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Flag_of_Egypt_%281882%E2%80%931922%29.svg/500px-Flag_of_Egypt_%281882%E2%80%931922%29.svg.png",
+      "note": "1867–1914."
+    },
+    {
+      "id": "RATTANAKOSIN-KINGDOM-SIAM",
+      "name": "Rattanakosin Kingdom (Siam)",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Flag_of_Thailand.svg/500px-Flag_of_Thailand.svg.png",
+      "aliases": [
+        "Siam",
+        "Kingdom of Siam"
+      ],
+      "note": "Siam's white elephant flag."
+    }
+  ]
+}

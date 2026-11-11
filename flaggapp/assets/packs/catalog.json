@@ -1298,7 +1298,12 @@
      "id": "empires",
      "niche": 48,
      "level": 3,
-     "available": false
+     "title": "Empires & Kingdoms",
+     "subtitle": "Ottoman, Roman, Mughal, Benin and more",
+     "regionCount": 117,
+     "available": true,
+     "hasMap": false,
+     "countryFlag": "Empires/OttomanEmpire"
     },
     {
      "id": "historical-flags",
@@ -1310,7 +1315,11 @@
      "id": "extinct-states",
      "niche": 70,
      "level": 4,
-     "available": false,
+     "title": "Extinct States",
+     "subtitle": "Flags of countries that no longer exist",
+     "regionCount": 180,
+     "available": true,
+     "hasMap": false,
      "countryFlag": "FormerCountries/SovietUnion"
     },
     {
@@ -1571,5 +1580,5 @@
    ]
   }
  ],
- "rankedFlags": 2639
+ "rankedFlags": 2936
 }

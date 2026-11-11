@@ -218,6 +218,29 @@ npm run widget              # the widget's flag list (after the packs or flag of
 npm run icons               # redraw the app icons from the brand mark
 ```
 
+### Downloading the rest of the new flags
+
+The packs without a map (pirate flags, empires, peoples, flags by design and so on) are
+lists in `tools/harvest/`; their images come from Wikimedia Commons. Wikimedia throttles
+shared cloud networks hard, so some packs may still show as "coming soon" in the app and
+`docs/flag-categories.md` says which. A home connection fetches them all in about 30–40
+minutes:
+
+```sh
+cd ~/Documents/FlagApp/tools
+git pull
+npm install
+npm run everything          # download any missing flags, build the packs, render the images
+cd ..
+git add -A
+git commit -m "Download the remaining flags"
+git push
+```
+
+`npm run everything` is safe to run again: anything already downloaded is skipped, and it
+prints each flag it couldn't find (those are simply left out of their pack). Then rebuild
+in Xcode (part 10) to see the new packs.
+
 ## 12. The App Store
 
 See `docs/app-store.md`: products, privacy answers, the listing copy and screenshots, review

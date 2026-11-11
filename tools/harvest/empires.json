@@ -34,6 +34,9 @@
    "aliases": [
     "Rome",
     "SPQR"
+   ],
+   "files": [
+    "Vexilloid of the Roman Empire.svg"
    ]
   },
   {
@@ -44,6 +47,11 @@
    "aliases": [
     "Byzantium",
     "Eastern Roman Empire"
+   ],
+   "files": [
+    "Byzantine imperial flag, 14th century.svg",
+    "Flag of the Byzantine Empire.svg",
+    "Byzantine imperial flag, 14th century, square.svg"
    ]
   },
   {
@@ -63,6 +71,11 @@
    "aliases": [
     "Almohads",
     "Almohad"
+   ],
+   "files": [
+    "Flag of Almohad Dynasty.svg",
+    "Almohad Flag.svg",
+    "Flag of the Almohad Caliphate.svg"
    ]
   },
   {
@@ -73,6 +86,10 @@
    "aliases": [
     "Benin Empire",
     "Edo Kingdom"
+   ],
+   "files": [
+    "Flag of the Kingdom of Benin.svg",
+    "Flag of Benin Empire.svg"
    ]
   },
   {
@@ -83,6 +100,11 @@
    "aliases": [
     "Mughals",
     "Mogul Empire"
+   ],
+   "files": [
+    "Alam of the Mughal Empire.svg",
+    "Flag of the Mughal Empire.svg",
+    "Mughal Empire flag.svg"
    ]
   },
   {
@@ -109,6 +131,11 @@
    "aliases": [
     "Austro-Hungarian Empire",
     "Dual Monarchy"
+   ],
+   "files": [
+    "Flag of Austria-Hungary (1869-1918).svg",
+    "Civil Ensign of Austria-Hungary (1869-1918).svg",
+    "Flag of Austria-Hungary.svg"
    ]
   },
   {
@@ -237,6 +264,9 @@
    "aliases": [
     "Sikh Khalsa Raj",
     "Sarkar-i-Khalsa"
+   ],
+   "files": [
+    "Flag of the Sikh Empire.svg"
    ]
   },
   {
@@ -276,6 +306,9 @@
    "aliases": [
     "Persian Empire",
     "Achaemenids"
+   ],
+   "files": [
+    "Standard of Cyrus the Great.svg"
    ]
   },
   {
@@ -285,6 +318,10 @@
    "note": "1370–1507, founded by Timur (Tamerlane).",
    "aliases": [
     "Timurids"
+   ],
+   "files": [
+    "Flag of Timurid Empire.svg",
+    "Flag of the Timurid Empire.svg"
    ]
   },
   {
@@ -313,6 +350,10 @@
    "note": "661–750. White was the Umayyads' colour.",
    "aliases": [
     "Umayyads"
+   ],
+   "files": [
+    "Flag of the Umayyad Caliphate.svg",
+    "Umayyad Flag.svg"
    ]
   },
   {
@@ -322,6 +363,10 @@
    "note": "909–1171, centred on Cairo.",
    "aliases": [
     "Fatimids"
+   ],
+   "files": [
+    "Flag of the Fatimid Caliphate.svg",
+    "Fatimid flag.svg"
    ]
   },
   {
@@ -331,6 +376,10 @@
    "note": "1171–1341, founded by Saladin.",
    "aliases": [
     "Ayyubids"
+   ],
+   "files": [
+    "Flag of Ayyubid Dynasty.svg",
+    "Flag of the Ayyubid Sultanate.svg"
    ]
   },
   {
@@ -340,6 +389,10 @@
    "note": "1250–1517, in Egypt and Syria.",
    "aliases": [
     "Mamluks"
+   ],
+   "files": [
+    "Mameluke Flag.svg",
+    "Flag of the Mamluk Sultanate.svg"
    ]
   },
   {
@@ -350,6 +403,9 @@
    "aliases": [
     "Great Seljuk Empire",
     "Seljuks"
+   ],
+   "files": [
+    "Flag of the Seljuk Empire.jpg"
    ]
   },
   {
@@ -404,13 +460,19 @@
    "note": "1185–1396.",
    "aliases": [
     "Second Bulgarian Empire"
+   ],
+   "files": [
+    "Flag of the Second Bulgarian Empire (1325).svg"
    ]
   },
   {
    "name": "Serbian Empire",
    "wiki": "Serbian Empire",
    "difficulty": 3,
-   "note": "1346–1371."
+   "note": "1346–1371.",
+   "files": [
+    "Flag of the Serbian Empire, reconstruction.svg"
+   ]
   },
   {
    "name": "Latin Empire",
@@ -419,6 +481,10 @@
    "note": "1204–1261, set up by the Fourth Crusade.",
    "aliases": [
     "Latin Empire of Constantinople"
+   ],
+   "files": [
+    "Flag of the Latin Empire.svg",
+    "Latin Empire flag.svg"
    ]
   },
   {
@@ -428,6 +494,9 @@
    "note": "1204–1461.",
    "aliases": [
     "Trebizond"
+   ],
+   "files": [
+    "Banner of the Empire of Trebizond.svg"
    ]
   },
   {
@@ -447,6 +516,9 @@
    "note": "1804–1903, in today's northern Nigeria.",
    "aliases": [
     "Sokoto"
+   ],
+   "files": [
+    "Flag_of_the_Sokoto_Caliphate.svg"
    ]
   },
   {
@@ -475,6 +547,9 @@
    "aliases": [
     "Đại Nam",
     "Nguyen dynasty"
+   ],
+   "files": [
+    "Long tinh flag.svg"
    ]
   },
   {
@@ -499,6 +574,9 @@
    "note": "802–1431, builders of Angkor.",
    "aliases": [
     "Angkor"
+   ],
+   "files": [
+    "Flag of the Khmer Empire.svg"
    ]
   },
   {
@@ -508,6 +586,9 @@
    "note": "1293–c. 1527, based on Java.",
    "aliases": [
     "Majapahit Empire"
+   ],
+   "files": [
+    "Naval flag of Majapahit Kingdom.svg"
    ]
   },
   {
@@ -517,6 +598,10 @@
    "note": "1368–1644.",
    "aliases": [
     "Ming Empire"
+   ],
+   "files": [
+    "Flag of the Ming dynasty.svg",
+    "Ming dynasty flag.svg"
    ]
   },
   {
@@ -526,6 +611,9 @@
    "note": "1271–1368, founded by Kublai Khan.",
    "aliases": [
     "Yuan Empire"
+   ],
+   "files": [
+    "Flag of the Yuan dynasty.svg"
    ]
   },
   {
@@ -575,6 +663,9 @@
    "note": "The kingdom that unified Italy.",
    "aliases": [
     "Piedmont-Sardinia"
+   ],
+   "files": [
+    "Flag of the Kingdom of Sardinia (1324-1720).svg"
    ]
   },
   {
@@ -593,6 +684,9 @@
    "note": "1569–1795.",
    "aliases": [
     "Rzeczpospolita"
+   ],
+   "files": [
+    "Chorągiew królewska króla Zygmunta III Wazy.svg"
    ]
   },
   {
@@ -609,6 +703,10 @@
    "aliases": [
     "Kyivan Rus",
     "Rus'"
+   ],
+   "files": [
+    "Flag of Kievan Rus.svg",
+    "Flag of Kievan Rus'.svg"
    ]
   },
   {
@@ -712,6 +810,10 @@
    "note": "1244–1465, in Morocco.",
    "aliases": [
     "Marinids"
+   ],
+   "files": [
+    "Flag of the Marinid Dynasty.svg",
+    "Flag of Morocco (1258-1659).svg"
    ]
   },
   {
@@ -907,6 +1009,9 @@
    "note": "1851–1864.",
    "aliases": [
     "Taiping"
+   ],
+   "files": [
+    "Flag of the Taiping Heavenly Kingdom.svg"
    ]
   },
   {
@@ -978,6 +1083,9 @@
    "note": "1806–1813.",
    "aliases": [
     "Rheinbund"
+   ],
+   "files": [
+    "Flag of the Confederation of the Rhine.svg"
    ]
   },
   {
@@ -1023,7 +1131,10 @@
    "name": "Grand Duchy of Finland",
    "wiki": "Grand Duchy of Finland",
    "difficulty": 3,
-   "note": "1809–1917, under Russia."
+   "note": "1809–1917, under Russia.",
+   "files": [
+    "Flag of the Grand Duchy of Finland.svg"
+   ]
   },
   {
    "name": "Duchy of Burgundy",
@@ -1057,7 +1168,11 @@
    "name": "Kalmar Union",
    "wiki": "Kalmar Union",
    "difficulty": 3,
-   "note": "1397–1523, uniting Denmark, Norway and Sweden."
+   "note": "1397–1523, uniting Denmark, Norway and Sweden.",
+   "files": [
+    "Flag of the Kalmar Union.svg",
+    "Kalmar Union flag.svg"
+   ]
   },
   {
    "name": "Denmark–Norway",
@@ -1079,25 +1194,37 @@
    "aliases": [
     "Kush",
     "Nubia"
+   ],
+   "files": [
+    "Flag of the Kingdom of Kush.svg"
    ]
   },
   {
    "name": "Mali Empire",
    "wiki": "Mali Empire",
    "difficulty": 3,
-   "note": "c. 1235–1670."
+   "note": "c. 1235–1670.",
+   "files": [
+    "Flag of the Mali Empire.svg"
+   ]
   },
   {
    "name": "Songhai Empire",
    "wiki": "Songhai Empire",
    "difficulty": 3,
-   "note": "c. 1430–1591."
+   "note": "c. 1430–1591.",
+   "files": [
+    "Flag of the Songhai Empire.svg"
+   ]
   },
   {
    "name": "Oyo Empire",
    "wiki": "Oyo Empire",
    "difficulty": 3,
-   "note": "c. 1300–1896."
+   "note": "c. 1300–1896.",
+   "files": [
+    "Flag of the Oyo Empire.svg"
+   ]
   },
   {
    "name": "Bornu Empire",
@@ -1138,7 +1265,10 @@
    "name": "Kingdom of Kaffa",
    "wiki": "Kingdom of Kaffa",
    "difficulty": 3,
-   "note": "1390–1897."
+   "note": "1390–1897.",
+   "files": [
+    "Flag of the Kingdom of Kaffa.svg"
+   ]
   },
   {
    "name": "Emirate of Bukhara",
@@ -1150,7 +1280,10 @@
    "name": "Khanate of Khiva",
    "wiki": "Khanate of Khiva",
    "difficulty": 3,
-   "note": "1511–1920."
+   "note": "1511–1920.",
+   "files": [
+    "Flag of the Khanate of Khiva.svg"
+   ]
   },
   {
    "name": "Crimean Khanate",
@@ -1168,13 +1301,19 @@
    "name": "Empire of Nicaea",
    "wiki": "Empire of Nicaea",
    "difficulty": 3,
-   "note": "1204–1261."
+   "note": "1204–1261.",
+   "files": [
+    "Flag of the Empire of Nicaea.svg"
+   ]
   },
   {
    "name": "Despotate of Epirus",
    "wiki": "Despotate of Epirus",
    "difficulty": 3,
-   "note": "1205–1479."
+   "note": "1205–1479.",
+   "files": [
+    "Doukas-Arms.svg"
+   ]
   },
   {
    "name": "Wallachia",
@@ -1183,6 +1322,9 @@
    "note": "1330–1859.",
    "aliases": [
     "Principality of Wallachia"
+   ],
+   "files": [
+    "Flag of Wallachia.svg"
    ]
   },
   {
@@ -1207,13 +1349,10 @@
    "name": "Novgorod Republic",
    "wiki": "Novgorod Republic",
    "difficulty": 3,
-   "note": "1136–1478."
-  },
-  {
-   "name": "Kingdom of Hejaz and Nejd",
-   "wiki": "Kingdom of Hejaz and Nejd",
-   "difficulty": 3,
-   "note": "1926–1932."
+   "note": "1136–1478.",
+   "files": [
+    "Flag of the Novgorod Republic.svg"
+   ]
   },
   {
    "name": "Emirate of Afghanistan",
@@ -1246,19 +1385,28 @@
    "name": "Chagatai Khanate",
    "wiki": "Chagatai Khanate",
    "difficulty": 3,
-   "note": "1225–1680s."
+   "note": "1225–1680s.",
+   "files": [
+    "Flag of the Chagatai Khanate.svg"
+   ]
   },
   {
    "name": "Delhi Sultanate",
    "wiki": "Delhi Sultanate",
    "difficulty": 3,
-   "note": "1206–1526."
+   "note": "1206–1526.",
+   "files": [
+    "Delhi Sultanate Flag.svg"
+   ]
   },
   {
    "name": "Vijayanagara Empire",
    "wiki": "Vijayanagara Empire",
    "difficulty": 3,
-   "note": "1336–1646."
+   "note": "1336–1646.",
+   "files": [
+    "Flag of the Vijayanagara Empire.svg"
+   ]
   },
   {
    "name": "Ayutthaya Kingdom",

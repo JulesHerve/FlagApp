@@ -1,0 +1,163 @@
+{
+ "id": "fixes",
+ "about": "Flags for places in map packs that had none, found the same way as the lists' flags. Written into those packs' manifests.",
+ "patches": [
+  {
+   "manifest": "cv-municipalities",
+   "key": "CV-BV",
+   "qid": "Q2721025"
+  },
+  {
+   "manifest": "cv-municipalities",
+   "key": "CV-CF",
+   "qid": "Q2608046"
+  },
+  {
+   "manifest": "hn-departments",
+   "key": "HN-AT",
+   "qid": "Q622619"
+  },
+  {
+   "manifest": "hn-departments",
+   "key": "HN-IB",
+   "qid": "Q751725"
+  },
+  {
+   "manifest": "hn-departments",
+   "key": "HN-CH",
+   "qid": "Q899272"
+  },
+  {
+   "manifest": "hn-departments",
+   "key": "HN-CR",
+   "qid": "Q767244"
+  },
+  {
+   "manifest": "hn-departments",
+   "key": "HN-EP",
+   "qid": "Q867108"
+  },
+  {
+   "manifest": "hn-departments",
+   "key": "HN-IN",
+   "qid": "Q262125"
+  },
+  {
+   "manifest": "hn-departments",
+   "key": "HN-VA",
+   "qid": "Q867097"
+  },
+  {
+   "manifest": "ng-states",
+   "key": "NG-AD",
+   "qid": "Q337514"
+  },
+  {
+   "manifest": "ng-states",
+   "key": "NG-TA",
+   "qid": "Q463959"
+  },
+  {
+   "manifest": "ng-states",
+   "key": "NG-ZA",
+   "qid": "Q145793"
+  },
+  {
+   "manifest": "no-counties",
+   "key": "NO-32",
+   "qid": "Q50615",
+   "files": [
+    "Flag of Akershus.svg"
+   ]
+  },
+  {
+   "manifest": "no-counties",
+   "key": "NO-33",
+   "qid": "Q50618",
+   "files": [
+    "Flag of Buskerud.svg"
+   ]
+  },
+  {
+   "manifest": "no-counties",
+   "key": "NO-40",
+   "qid": "Q2254",
+   "files": [
+    "Flag of Telemark.svg"
+   ]
+  },
+  {
+   "manifest": "no-counties",
+   "key": "NO-55",
+   "qid": "Q50631",
+   "files": [
+    "Flag of Troms.svg"
+   ]
+  },
+  {
+   "manifest": "pa-provinces-indigenous-regions",
+   "key": "PA-8",
+   "qid": "Q557506"
+  },
+  {
+   "manifest": "ph-provinces",
+   "key": "PH-MAG",
+   "wiki": "Maguindanao",
+   "files": [
+    "Flag of Maguindanao.svg"
+   ]
+  },
+  {
+   "manifest": "ph-provinces",
+   "key": "PH-MNL",
+   "wiki": "Metro Manila",
+   "files": [
+    "Flag of Metro Manila.svg"
+   ]
+  },
+  {
+   "manifest": "th-provinces",
+   "key": "TH-58",
+   "qid": "Q269270",
+   "files": [
+    "Flag of Mae Hong Son Province.png",
+    "Flag of Mae Hong Son Province.svg"
+   ]
+  },
+  {
+   "manifest": "tt-regions-boroughs",
+   "key": "TT-WTO",
+   "qid": "Q185111"
+  },
+  {
+   "manifest": "territories",
+   "key": "MF",
+   "qid": "Q126125",
+   "files": [
+    "Flag of the Collectivity of Saint Martin.svg"
+   ],
+   "note": "Overseas collectivity of France. The local flag is shown; the French tricolour is the official flag."
+  },
+  {
+   "manifest": "territories",
+   "extra": {
+    "id": "RAPA-NUI",
+    "name": "Rapa Nui (Easter Island)",
+    "aliases": [
+     "Easter Island",
+     "Rapa Nui",
+     "Isla de Pascua"
+    ],
+    "point": [
+     -27.12,
+     -109.35
+    ],
+    "difficulty": 2,
+    "note": "A special territory of Chile. The Reimiro flag, a traditional Rapa Nui pectoral, flies beside Chile's."
+   },
+   "files": [
+    "Flag of Rapa Nui, Chile.svg"
+   ]
+  }
+ ]
+}

@@ -8,7 +8,9 @@
     "flags": "node rasterize_flags.mjs && node --experimental-strip-types flag_signatures.mjs",
     "signatures": "node --experimental-strip-types flag_signatures.mjs",
     "icons": "node make_icons.mjs",
-    "widget": "node --experimental-strip-types widget_data.mjs"
+    "widget": "node --experimental-strip-types widget_data.mjs",
+    "harvest": "python3 harvest_flags.py",
+    "everything": "python3 harvest_flags.py; python3 build_packs.py; npm run flags && python3 build_packs.py; npm run widget"
   },
   "dependencies": {
     "mapshaper": "^0.7.95",

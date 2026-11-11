@@ -1,0 +1,1280 @@
+{
+  "id": "extinct-states",
+  "title": "Extinct States",
+  "subtitle": "Flags of countries that no longer exist",
+  "category": "historical",
+  "group": "Extinct states",
+  "folder": "ExtinctStates",
+  "flagNote": "From Wikimedia Commons' gallery of flags of extinct states. Flags of regimes built on hatred aren't included.",
+  "ignoredWords": [
+    "republic",
+    "kingdom",
+    "state",
+    "of",
+    "the",
+    "people's"
+  ],
+  "source": "none",
+  "flags": "custom",
+  "regions": [
+    {
+      "id": "STATE-OF-ANJOUAN",
+      "name": "State of Anjouan",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Flag_of_Anjouan_%281997-2012%29.svg/500px-Flag_of_Anjouan_%281997-2012%29.svg.png",
+      "note": "De facto independent 1997–2012."
+    },
+    {
+      "id": "ASHANTI-EMPIRE",
+      "name": "Ashanti Empire",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Flag_of_Ashanti.svg/500px-Flag_of_Ashanti.svg.png",
+      "note": "Independent until 1957."
+    },
+    {
+      "id": "BIAFRA",
+      "name": "Biafra",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Flag_of_Biafra.svg/500px-Flag_of_Biafra.svg.png",
+      "note": "De facto independent 1967–1970."
+    },
+    {
+      "id": "BOPHUTHATSWANA",
+      "name": "Bophuthatswana",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Flag_of_Bophuthatswana_%281972%E2%80%931994%29.svg/500px-Flag_of_Bophuthatswana_%281972%E2%80%931994%29.svg.png",
+      "note": "Independent 1977–1994; recognized by South Africa."
+    },
+    {
+      "id": "CABINDA",
+      "name": "Cabinda",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Flag_of_Cabinda_%28FLEC_propose%29.svg/500px-Flag_of_Cabinda_%28FLEC_propose%29.svg.png",
+      "note": "De facto independent 1975–1976; current flags of independence movement FLEC are different."
+    },
+    {
+      "id": "CISKEI",
+      "name": "Ciskei",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Flag_of_Ciskei.svg/500px-Flag_of_Ciskei.svg.png",
+      "note": "Independent 1981–1994; recognized by South Africa."
+    },
+    {
+      "id": "EMIRATE-OF-CYRENAICA",
+      "name": "Emirate of Cyrenaica",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Flag_of_Cyrenaica.svg/500px-Flag_of_Cyrenaica.svg.png",
+      "note": "Independent 1949-1951."
+    },
+    {
+      "id": "STATE-OF-KATANGA",
+      "name": "State of Katanga",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Flag_of_Katanga.svg/500px-Flag_of_Katanga.svg.png",
+      "note": "De facto independent 1960–1963."
+    },
+    {
+      "id": "KINGDOM-OF-KONGO",
+      "name": "Kingdom of Kongo",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Flag_of_the_Kingdom_of_Kongo_according_to_Giovanni_Cavazzi_da_Montecuccolo.svg/500px-Flag_of_the_Kingdom_of_Kongo_according_to_Giovanni_Cavazzi_da_Montecuccolo.svg.png",
+      "note": "12th century-1857; de jure until 1914."
+    },
+    {
+      "id": "MALI-EMPIRE",
+      "name": "Mali Empire",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Flag_of_the_Mali_Empire.svg/500px-Flag_of_the_Mali_Empire.svg.png",
+      "note": "13th century-1670."
+    },
+    {
+      "id": "REPUBLIC-OF-MARYLAND",
+      "name": "Republic of Maryland",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Flag_of_the_Republic_of_Maryland.svg/500px-Flag_of_the_Republic_of_Maryland.svg.png",
+      "note": "Independent 1854-1857."
+    },
+    {
+      "id": "KINGDOM-OF-MERINA",
+      "name": "Kingdom of Merina",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Merina_Kingdom_flag.svg/500px-Merina_Kingdom_flag.svg.png",
+      "note": "Independent until 1896."
+    },
+    {
+      "id": "MOHELI",
+      "name": "Mohéli",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Flag_of_Moh%C3%A9li.svg/500px-Flag_of_Moh%C3%A9li.svg.png",
+      "note": "De facto independent 1997; current local flag is different."
+    },
+    {
+      "id": "NATALIA-REPUBLIC",
+      "name": "Natalia Republic",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Flag_of_Natalia_Republic.svg/500px-Flag_of_Natalia_Republic.svg.png",
+      "note": "Independent 1839–1843."
+    },
+    {
+      "id": "ORANGE-FREE-STATE",
+      "name": "Orange Free State",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Flag_of_the_Orange_Free_State.svg/500px-Flag_of_the_Orange_Free_State.svg.png",
+      "note": "Independent 1854–1902."
+    },
+    {
+      "id": "ISLANDS-OF-REFRESHMENT",
+      "name": "Islands of Refreshment",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Flag_of_the_Islands_of_Refreshment.svg/500px-Flag_of_the_Islands_of_Refreshment.svg.png",
+      "note": "De facto independent 1811–1816."
+    },
+    {
+      "id": "RHODESIA-19641968",
+      "name": "Rhodesia (1964–1968)",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Flag_of_Rhodesia_%281964%E2%80%931968%29.svg/500px-Flag_of_Rhodesia_%281964%E2%80%931968%29.svg.png",
+      "note": "De facto independent 1965–1968."
+    },
+    {
+      "id": "RHODESIA-19681979",
+      "name": "Rhodesia (1968–1979)",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Flag_of_Rhodesia_%281968%E2%80%931979%29.svg/500px-Flag_of_Rhodesia_%281968%E2%80%931979%29.svg.png",
+      "note": "De facto independent 1968–1979."
+    },
+    {
+      "id": "REPUBLIC-OF-THE-RIF",
+      "name": "Republic of the Rif",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Flag_of_the_Republic_of_the_Rif.svg/500px-Flag_of_the_Republic_of_the_Rif.svg.png",
+      "note": "De facto independent 1921–1926."
+    },
+    {
+      "id": "UNION-OF-SOUTH-AFRICA",
+      "name": "Union of South Africa",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Flag_of_South_Africa_%281928%E2%80%931994%2C_dark_colors%29.svg/500px-Flag_of_South_Africa_%281928%E2%80%931994%2C_dark_colors%29.svg.png",
+      "note": "Existed 1910–1961, flag shown used 1928–1961."
+    },
+    {
+      "id": "SOUTH-AFRICAN-REPUBLIC",
+      "name": "South African Republic",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Flag_of_Transvaal.svg/500px-Flag_of_Transvaal.svg.png",
+      "note": "Independent 1856–1877, 1881–1902."
+    },
+    {
+      "id": "SOUTH-KASAI",
+      "name": "South Kasai",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Flag_of_South_Kasai.svg/500px-Flag_of_South_Kasai.svg.png",
+      "note": "De facto independent 1960–1962."
+    },
+    {
+      "id": "TANGANYIKA",
+      "name": "Tanganyika",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Flag_of_Tanganyika_%281961%E2%80%931964%29.svg/500px-Flag_of_Tanganyika_%281961%E2%80%931964%29.svg.png",
+      "note": "Independent 1961-1964."
+    },
+    {
+      "id": "TRANSKEI",
+      "name": "Transkei",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Flag_of_Transkei.svg/500px-Flag_of_Transkei.svg.png",
+      "note": "Independent 1976–1994; recognized by South Africa."
+    },
+    {
+      "id": "VENDA",
+      "name": "Venda",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Flag_of_Venda_%281973%E2%80%931994%29.svg/500px-Flag_of_Venda_%281973%E2%80%931994%29.svg.png",
+      "note": "Independent 1979–1994; recognized by South Africa."
+    },
+    {
+      "id": "PEOPLE-S-REPUBLIC-OF-ZANZIBAR",
+      "name": "People's Republic of Zanzibar",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Flag_of_Zanzibar_%28January-April_1964%29.svg/500px-Flag_of_Zanzibar_%28January-April_1964%29.svg.png",
+      "note": "Independent 1964."
+    },
+    {
+      "id": "SULTANATE-OF-ZANZIBAR",
+      "name": "Sultanate of Zanzibar",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Flag_of_the_Sultanate_of_Zanzibar_%281963%29.svg/500px-Flag_of_the_Sultanate_of_Zanzibar_%281963%29.svg.png",
+      "note": "Independent 1856-1885 and 1963-1964."
+    },
+    {
+      "id": "ZIMBABWE-RHODESIA",
+      "name": "Zimbabwe Rhodesia",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Flag_of_Zimbabwe_Rhodesia_%281979%29.svg/500px-Flag_of_Zimbabwe_Rhodesia_%281979%29.svg.png",
+      "note": "De facto independent 1979."
+    },
+    {
+      "id": "FIRST-REPUBLIC-OF-ACRE",
+      "name": "First Republic of Acre",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Bandeira_do_Estado_Independente_do_Acre.svg/500px-Bandeira_do_Estado_Independente_do_Acre.svg.png",
+      "note": "Independent 1899–1900."
+    },
+    {
+      "id": "THIRD-REPUBLIC-OF-ACRE",
+      "name": "Third Republic of Acre",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Bandeira_da_Terceira_Rep%C3%BAblica_do_Acre.svg/500px-Bandeira_da_Terceira_Rep%C3%BAblica_do_Acre.svg.png",
+      "note": "Independent January–November, 1903."
+    },
+    {
+      "id": "REPUBLIC-OF-ANGUILLA",
+      "name": "Republic of Anguilla",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Flag_of_Anguilla_%281967%E2%80%931969%29.svg/500px-Flag_of_Anguilla_%281967%E2%80%931969%29.svg.png",
+      "note": "De facto independent 1967–1969."
+    },
+    {
+      "id": "KINGDOM-OF-ARAUCANIA-AND-PATAGONIA",
+      "name": "Kingdom of Araucanía and Patagonia",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Flag_of_the_Kingdom_of_Araucan%C3%ADa_and_Patagonia.svg/500px-Flag_of_the_Kingdom_of_Araucan%C3%ADa_and_Patagonia.svg.png",
+      "note": "De facto independent 1862–1865."
+    },
+    {
+      "id": "CALIFORNIA-REPUBLIC",
+      "name": "California Republic",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/First_Bear_Flag_of_California_%281846%29.svg/500px-First_Bear_Flag_of_California_%281846%29.svg.png",
+      "note": "Independent 1846."
+    },
+    {
+      "id": "FEDERAL-REPUBLIC-OF-CENTRAL-AMERICA",
+      "name": "Federal Republic of Central America",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Flag_of_the_Federal_Republic_of_Central_America.svg/500px-Flag_of_the_Federal_Republic_of_Central_America.svg.png",
+      "note": "Independent 1823-1838."
+    },
+    {
+      "id": "STATE-OF-DESERET",
+      "name": "State of Deseret",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Alleged_Mormon_flag_1877.svg/500px-Alleged_Mormon_flag_1877.svg.png",
+      "note": "Self-proclaimed US state 1849–1850."
+    },
+    {
+      "id": "REPUBLIC-OF-EAST-FLORIDA",
+      "name": "Republic of East Florida",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/East_Florida_Patriot_Flag.svg/500px-East_Florida_Patriot_Flag.svg.png",
+      "note": "Independent 1812."
+    },
+    {
+      "id": "JULIANA-REPUBLIC",
+      "name": "Juliana Republic",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Flag_of_Rep%C3%BAblica_Juliana_%281839%29.svg/500px-Flag_of_Rep%C3%BAblica_Juliana_%281839%29.svg.png",
+      "note": "Independent July–November, 1839."
+    },
+    {
+      "id": "REPUBLIC-OF-LOS-ALTOS",
+      "name": "Republic of Los Altos",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Flag_of_Los_Altos.svg/500px-Flag_of_Los_Altos.svg.png",
+      "note": "Independent 1844, 1848, 1849."
+    },
+    {
+      "id": "REPUBLIC-OF-LOWER-CALIFORNIA",
+      "name": "Republic of Lower California",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Flag_of_the_Republic_of_Lower_California.svg/500px-Flag_of_the_Republic_of_Lower_California.svg.png",
+      "note": "Independent 1853-1854."
+    },
+    {
+      "id": "REPUBLIC-OF-LOWER-CANADA",
+      "name": "Republic of Lower Canada",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Flag_of_the_Patriote_movement_%28Lower_Canada%29.svg/500px-Flag_of_the_Patriote_movement_%28Lower_Canada%29.svg.png",
+      "note": "1838."
+    },
+    {
+      "id": "STATE-OF-MUSKOGEE",
+      "name": "State of Muskogee",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/State_of_Muskogee_%28Florida%2C_1799-1803%29.svg/500px-State_of_Muskogee_%28Florida%2C_1799-1803%29.svg.png",
+      "note": "Independent 1799-1803."
+    },
+    {
+      "id": "DOMINION-OF-NEWFOUNDLAND",
+      "name": "Dominion of Newfoundland",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Flag_of_Newfoundland_%281904%E2%80%931949%29.svg/500px-Flag_of_Newfoundland_%281904%E2%80%931949%29.svg.png",
+      "note": "Self-governing 1907-1934."
+    },
+    {
+      "id": "REPUBLIC-OF-THE-RIO-GRANDE",
+      "name": "Republic of the Rio Grande",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Flag_of_Laredo.svg/500px-Flag_of_Laredo.svg.png",
+      "note": "Independent 1840."
+    },
+    {
+      "id": "RIOGRANDENSE-REPUBLIC",
+      "name": "Riograndense Republic",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Flag_of_Piratini_Republic.svg/500px-Flag_of_Piratini_Republic.svg.png",
+      "note": "Independent 1836–1845, similar to the flag of Brazilian state of Rio Grande do Sul."
+    },
+    {
+      "id": "SAINT-CHRISTOPHER-NEVIS-ANGUILLA",
+      "name": "Saint Christopher-Nevis-Anguilla",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Flag_of_Saint_Christopher-Nevis-Anguilla.svg/500px-Flag_of_Saint_Christopher-Nevis-Anguilla.svg.png",
+      "note": "British colony 1883-1983, Flag 1958-1983."
+    },
+    {
+      "id": "REPUBLIC-OF-SONORA",
+      "name": "Republic of Sonora",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Flag_of_the_Republic_of_Sonora.svg/500px-Flag_of_the_Republic_of_Sonora.svg.png",
+      "note": "Independent 1854."
+    },
+    {
+      "id": "REPUBLIC-OF-TEXAS",
+      "name": "Republic of Texas",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Flag_of_the_Republic_of_Texas_%281836%E2%80%931839%29.svg/500px-Flag_of_the_Republic_of_Texas_%281836%E2%80%931839%29.svg.png",
+      "note": "Independent 1836-1845; flag flown 1836-1839."
+    },
+    {
+      "id": "PRINCIPALITY-OF-TRINIDAD",
+      "name": "Principality of Trinidad",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Flag_of_the_Principality_of_Trinidad.svg/500px-Flag_of_the_Principality_of_Trinidad.svg.png",
+      "note": "Independent 1893–1895."
+    },
+    {
+      "id": "REPUBLIC-OF-TUCUMAN",
+      "name": "Republic of Tucumán",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Flag_of_the_Republic_of_Tucuman.svg/500px-Flag_of_the_Republic_of_Tucuman.svg.png",
+      "note": "Independent 1820-1821."
+    },
+    {
+      "id": "REPUBLIC-OF-UPPER-CANADA",
+      "name": "Republic of Upper Canada",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Flag_of_the_Republic_of_Canada_%28variant%29.svg/500px-Flag_of_the_Republic_of_Canada_%28variant%29.svg.png",
+      "note": "1837-1838."
+    },
+    {
+      "id": "VERMONT-REPUBLIC",
+      "name": "Vermont Republic",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Flag_of_the_Vermont_Republic.svg/500px-Flag_of_the_Vermont_Republic.svg.png",
+      "note": "Independent 1777-1791."
+    },
+    {
+      "id": "REPUBLIC-OF-WEST-FLORIDA",
+      "name": "Republic of West Florida",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/West_Florida_Flag.svg/500px-West_Florida_Flag.svg.png",
+      "note": "Independent 1810."
+    },
+    {
+      "id": "WEST-INDIES-FEDERATION",
+      "name": "West Indies Federation",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Flag_of_the_West_Indies_Federation_%281958%E2%80%931962%29.svg/500px-Flag_of_the_West_Indies_Federation_%281958%E2%80%931962%29.svg.png",
+      "note": "British colony 1958-1962."
+    },
+    {
+      "id": "REPUBLIC-OF-YUCATAN",
+      "name": "Republic of Yucatán",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Flag_of_the_Republic_of_Yucatan.svg/500px-Flag_of_the_Republic_of_Yucatan.svg.png",
+      "note": "Independent 1841-1843, 1846-1848; currently flag of Free and Sovereign State of Yucatán."
+    },
+    {
+      "id": "ACEH-SULTANATE",
+      "name": "Aceh Sultanate",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Flag_of_the_Aceh_Sultanate.png/500px-Flag_of_the_Aceh_Sultanate.png",
+      "note": "Independent until 1874."
+    },
+    {
+      "id": "REPUBLIC-OF-ARARAT",
+      "name": "Republic of Ararat",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Kurdish_flag_%28Khoiboun%29.svg/500px-Kurdish_flag_%28Khoiboun%29.svg.png",
+      "note": "De facto independent 1927–1931."
+    },
+    {
+      "id": "SULTANATE-OF-BANTEN",
+      "name": "Sultanate of Banten",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Flag_of_the_Sultanate_of_Banten.svg/500px-Flag_of_the_Sultanate_of_Banten.svg.png",
+      "note": "Independent until 1808."
+    },
+    {
+      "id": "REPUBLIC-OF-BIAK-NA-BATO",
+      "name": "Republic of Biak-na-Bato",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Flag_of_the_Tagalog_people.svg/500px-Flag_of_the_Tagalog_people.svg.png",
+      "note": "De facto independent 1897."
+    },
+    {
+      "id": "STATE-OF-BURMA",
+      "name": "State of Burma",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Flag_of_Burma_1943.svg/500px-Flag_of_Burma_1943.svg.png",
+      "note": "Nominally independent 1942-1945."
+    },
+    {
+      "id": "KINGDOM-OF-CHAMPASAK",
+      "name": "Kingdom of Champasak",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Flag_of_the_Kingdom_of_Champasak.svg/500px-Flag_of_the_Kingdom_of_Champasak.svg.png",
+      "note": "Independent 1713-1904."
+    },
+    {
+      "id": "EAST-TURKESTAN",
+      "name": "East Turkestan",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Kokbayraq_flag.svg/500px-Kokbayraq_flag.svg.png",
+      "note": "De facto independent 1933-1949."
+    },
+    {
+      "id": "REPUBLIC-OF-EZO",
+      "name": "Republic of Ezo",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Flag_of_the_Republic_of_Ezo.svg/500px-Flag_of_the_Republic_of_Ezo.svg.png",
+      "note": "Independent 1869."
+    },
+    {
+      "id": "FAR-EASTERN-REPUBLIC",
+      "name": "Far Eastern Republic",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Flag_of_Far_Eastern_Republic.svg/500px-Flag_of_Far_Eastern_Republic.svg.png",
+      "note": "Nominally independent 1920-1922."
+    },
+    {
+      "id": "GORYEO",
+      "name": "Goryeo",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Royal_flag_of_Goryeo_%28Bong-gi%29.svg/500px-Royal_flag_of_Goryeo_%28Bong-gi%29.svg.png"
+    },
+    {
+      "id": "HA-IL-STATE-UNDER-THE-AL-RASHEED-DYNASTY",
+      "name": "Ha'il state under the Al-Rasheed Dynasty",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Flag_of_the_Emirate_of_Ha%27il.svg/500px-Flag_of_the_Emirate_of_Ha%27il.svg.png",
+      "note": "1834-1921."
+    },
+    {
+      "id": "KINGDOM-OF-HEJAZ",
+      "name": "Kingdom of Hejaz",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Flag_of_Hejaz_%281917%29.svg/500px-Flag_of_Hejaz_%281917%29.svg.png",
+      "note": "Independent 1916–1925; flag flown 1917–1920."
+    },
+    {
+      "id": "HYDERABAD-STATE",
+      "name": "Hyderabad State",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Asafia_flag_of_Hyderabad_State.svg/500px-Asafia_flag_of_Hyderabad_State.svg.png",
+      "note": "Nominally independent 1724-1947, independent 1947–1948."
+    },
+    {
+      "id": "EMPIRE-OF-JAPAN",
+      "name": "Empire of Japan",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Flag_of_Japan_%281870%E2%80%931999%29.svg/500px-Flag_of_Japan_%281870%E2%80%931999%29.svg.png",
+      "note": "Existed 1868–1947, flag used 1870–1947."
+    },
+    {
+      "id": "KHMER-EMPIRE",
+      "name": "Khmer Empire",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Flag_of_Cambodia_%28pre-1863%29.svg/500px-Flag_of_Cambodia_%28pre-1863%29.svg.png",
+      "note": "Independent 802–1431."
+    },
+    {
+      "id": "KOREAN-EMPIRE",
+      "name": "Korean Empire",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Flag_of_Korea_%281882%E2%80%931910%29.svg/500px-Flag_of_Korea_%281882%E2%80%931910%29.svg.png",
+      "note": "Existed 1897-1910, flag used 1882-1910."
+    },
+    {
+      "id": "KINGDOM-OF-KURDISTAN",
+      "name": "Kingdom of Kurdistan",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Flag_of_Kingdom_of_Kurdistan_%281922-1924%29.svg/500px-Flag_of_Kingdom_of_Kurdistan_%281922-1924%29.svg.png",
+      "note": "De facto independent 1922–1924."
+    },
+    {
+      "id": "KINGDOM-OF-LUANG-PRABANG",
+      "name": "Kingdom of Luang Prabang",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Flag_of_the_Kingdom_of_Luang_Phrabang_%281707-1893%29.svg/500px-Flag_of_the_Kingdom_of_Luang_Phrabang_%281707-1893%29.svg.png",
+      "note": "Independent 1707–1893."
+    },
+    {
+      "id": "MANCHUKUO",
+      "name": "Manchukuo",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Flag_of_Manchukuo.svg/500px-Flag_of_Manchukuo.svg.png",
+      "note": "Nominally independent 1932–1945."
+    },
+    {
+      "id": "SULTANATE-OF-MAGUINDANAO",
+      "name": "Sultanate of Maguindanao",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Flag_of_Maguindanao.svg/500px-Flag_of_Maguindanao.svg.png",
+      "note": "Independent 1500–1888."
+    },
+    {
+      "id": "REPUBLIC-OF-MAHABAD",
+      "name": "Republic of Mahabad",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Flag_of_the_Republic_of_Mahabad.svg/500px-Flag_of_the_Republic_of_Mahabad.svg.png",
+      "note": "De facto independent 1946."
+    },
+    {
+      "id": "MATARAM-SULTANATE",
+      "name": "Mataram Sultanate",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Flag_of_the_Sultanate_of_Mataram.svg/500px-Flag_of_the_Sultanate_of_Mataram.svg.png",
+      "note": "Independent 1588–1755."
+    },
+    {
+      "id": "MENGJIANG",
+      "name": "Mengjiang",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Flag_of_the_Mengjiang.svg/500px-Flag_of_the_Mengjiang.svg.png",
+      "note": "Nominally independent 1936–1945."
+    },
+    {
+      "id": "CANTONAL-REPUBLIC-OF-NEGROS",
+      "name": "Cantonal Republic of Negros",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Flag_of_the_Negros_Republic.svg/500px-Flag_of_the_Negros_Republic.svg.png",
+      "note": "De jure independent 1898–1900."
+    },
+    {
+      "id": "SULTANATE-OF-NEJD",
+      "name": "Sultanate of Nejd",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Flag_of_Nejd_%281921%29.svg/500px-Flag_of_Nejd_%281921%29.svg.png",
+      "note": "Existed 1921–1926."
+    },
+    {
+      "id": "OTTOMAN-EMPIRE",
+      "name": "Ottoman Empire",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Flag_of_the_Ottoman_Empire_%281844%E2%80%931922%29.svg/500px-Flag_of_the_Ottoman_Empire_%281844%E2%80%931922%29.svg.png",
+      "note": "Independent 14th century–1922."
+    },
+    {
+      "id": "QING-DYNASTY",
+      "name": "Qing dynasty",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Flag_of_China_%281889%E2%80%931912%29.svg/500px-Flag_of_China_%281889%E2%80%931912%29.svg.png",
+      "note": "Existed 1644–1912, flag used 1889–1912."
+    },
+    {
+      "id": "SIBERIAN-REPUBLIC",
+      "name": "Siberian Republic",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Flag_of_Siberia.svg/500px-Flag_of_Siberia.svg.png",
+      "note": "Independent 1918."
+    },
+    {
+      "id": "SIKH-EMPIRE",
+      "name": "Sikh Empire",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Sikh_Empire_flag.svg/500px-Sikh_Empire_flag.svg.png",
+      "note": "Independent until 1849."
+    },
+    {
+      "id": "KINGDOM-OF-SIKKIM",
+      "name": "Kingdom of Sikkim",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Flag_of_Sikkim_%281967-1975%29.svg/500px-Flag_of_Sikkim_%281967-1975%29.svg.png",
+      "note": "Independent until 1975."
+    },
+    {
+      "id": "FEDERATION-OF-SOUTH-ARABIA",
+      "name": "Federation of South Arabia",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Flag_of_the_Federation_of_South_Arabia.svg/500px-Flag_of_the_Federation_of_South_Arabia.svg.png",
+      "note": "Independent 1962–1967."
+    },
+    {
+      "id": "SOUTH-MOLUCCAS",
+      "name": "South Moluccas",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Flag_of_South_Moluccas.svg/500px-Flag_of_South_Moluccas.svg.png",
+      "note": "De facto independent 1950."
+    },
+    {
+      "id": "SOUTH-VIETNAM",
+      "name": "South Vietnam",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Flag_of_South_Vietnam.svg/500px-Flag_of_South_Vietnam.svg.png",
+      "note": "Independent 1955–1975."
+    },
+    {
+      "id": "SOUTH-YEMEN",
+      "name": "South Yemen",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Flag_of_South_Yemen.svg/500px-Flag_of_South_Yemen.svg.png",
+      "note": "Independent 1967–1990."
+    },
+    {
+      "id": "SULTANATE-OF-SULU",
+      "name": "Sultanate of Sulu",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Late_19th_Century_Flag_of_Sulu.svg/500px-Late_19th_Century_Flag_of_Sulu.svg.png",
+      "note": "Independent 1578–1851, 1898–1903."
+    },
+    {
+      "id": "TAGALOG-REPUBLIC",
+      "name": "Tagalog Republic",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Flag_of_the_Sovereign_Tagalog_Nation.svg/500px-Flag_of_the_Sovereign_Tagalog_Nation.svg.png",
+      "note": "Independent 1902–1906."
+    },
+    {
+      "id": "TIBET",
+      "name": "Tibet",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Flag_of_Tibet_%281916-1951%29.svg/500px-Flag_of_Tibet_%281916-1951%29.svg.png",
+      "note": "De facto independent 1912–1951."
+    },
+    {
+      "id": "TRANSCAUCASIAN-DEMOCRATIC-FEDERATIVE-REPUBLIC",
+      "name": "Transcaucasian Democratic Federative Republic",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Flag_of_the_Transcaucasian_Federation.svg/500px-Flag_of_the_Transcaucasian_Federation.svg.png",
+      "note": "Independent 1918."
+    },
+    {
+      "id": "TANNU-TUVA",
+      "name": "Tannu Tuva",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Flag_of_the_Tuvan_People%27s_Republic_%281930%29.svg/500px-Flag_of_the_Tuvan_People%27s_Republic_%281930%29.svg.png",
+      "note": "Independent 1921–1944."
+    },
+    {
+      "id": "UNITED-ARAB-REPUBLIC",
+      "name": "United Arab Republic",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Flag_of_the_United_Arab_Republic_%281958%E2%80%931971%29%2C_Flag_of_Syria_%281980%E2%80%932024%29.svg/500px-Flag_of_the_United_Arab_Republic_%281958%E2%80%931971%29%2C_Flag_of_Syria_%281980%E2%80%932024%29.svg.png",
+      "note": "Existed 1958–1972; also used by Syria from 1980–2024."
+    },
+    {
+      "id": "UNITED-SUVADIVE-REPUBLIC",
+      "name": "United Suvadive Republic",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Flag_of_the_United_Suvadive_Republic.svg/500px-Flag_of_the_United_Suvadive_Republic.svg.png",
+      "note": "Independent 1958–1963."
+    },
+    {
+      "id": "EMPIRE-OF-VIETNAM",
+      "name": "Empire of Vietnam",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Flag_of_the_Empire_of_Vietnam_%281945%29.svg/500px-Flag_of_the_Empire_of_Vietnam_%281945%29.svg.png",
+      "note": "Nominally independent 1945."
+    },
+    {
+      "id": "REPUBLIC-OF-ZAMBOANGA",
+      "name": "Republic of Zamboanga",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Purported_flag_of_the_Republic_of_Zamboanga.svg/500px-Purported_flag_of_the_Republic_of_Zamboanga.svg.png",
+      "note": "Independent 1899–1903."
+    },
+    {
+      "id": "KINGDOM-OF-BAU",
+      "name": "Kingdom of Bau",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Flag_of_the_Kingdom_of_Bau.svg/500px-Flag_of_the_Kingdom_of_Bau.svg.png",
+      "note": "1867–1869."
+    },
+    {
+      "id": "KINGDOM-OF-BORA-BORA",
+      "name": "Kingdom of Bora Bora",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Flag_of_Bora_Bora.svg/500px-Flag_of_Bora_Bora.svg.png",
+      "note": "Independent until 1895."
+    },
+    {
+      "id": "KINGDOM-OF-FIJI",
+      "name": "Kingdom of Fiji",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Flag_of_the_Kingdom_of_Fiji_%281871-1874%29.svg/500px-Flag_of_the_Kingdom_of_Fiji_%281871-1874%29.svg.png",
+      "note": "Independent 1871–1874."
+    },
+    {
+      "id": "FRANCEVILLE",
+      "name": "Franceville",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Flag_of_Franceville.svg/500px-Flag_of_Franceville.svg.png",
+      "note": "Independent 1889."
+    },
+    {
+      "id": "KINGDOM-OF-HUAHINE",
+      "name": "Kingdom of Huahine",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Flag_of_Huahine.svg/500px-Flag_of_Huahine.svg.png",
+      "note": "Independent until 1895."
+    },
+    {
+      "id": "KINGDOM-OF-MANGAREVA",
+      "name": "Kingdom of Mangareva",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Flag_of_the_Kingdom_of_Mangareva_1832-1843.svg/500px-Flag_of_the_Kingdom_of_Mangareva_1832-1843.svg.png",
+      "note": "Independent until 1881."
+    },
+    {
+      "id": "KINGDOM-OF-RAIATEA",
+      "name": "Kingdom of Raʻiātea",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Flag_of_Raiatea.svg/500px-Flag_of_Raiatea.svg.png",
+      "note": "Independent until 1888."
+    },
+    {
+      "id": "KINGDOM-OF-RAPA-NUI",
+      "name": "Kingdom of Rapa Nui",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Easter_Island_flag_1876_to_1888.svg/500px-Easter_Island_flag_1876_to_1888.svg.png",
+      "note": "Independent until 1888."
+    },
+    {
+      "id": "KINGDOM-OF-RAROTONGA",
+      "name": "Kingdom of Rarotonga",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Flag_of_Rarotonga_1858-1888.svg/500px-Flag_of_Rarotonga_1858-1888.svg.png",
+      "note": "Independent 1858–1888."
+    },
+    {
+      "id": "KINGDOM-OF-RIMATARA",
+      "name": "Kingdom of Rimatara",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Flag_of_the_Kingdom_of_Rimatara_1856-1891.svg/500px-Flag_of_the_Kingdom_of_Rimatara_1856-1891.svg.png",
+      "note": "Independent until 1901."
+    },
+    {
+      "id": "KINGDOM-OF-RURUTU",
+      "name": "Kingdom of Rūrutu",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Flag_of_Rurutu.svg/500px-Flag_of_Rurutu.svg.png",
+      "note": "Independent until 1900."
+    },
+    {
+      "id": "KINGDOM-OF-TAHITI",
+      "name": "Kingdom of Tahiti",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Flag_of_the_Kingdom_of_Tahiti.svg/500px-Flag_of_the_Kingdom_of_Tahiti.svg.png",
+      "note": "Independent until 1880."
+    },
+    {
+      "id": "KINGDOM-OF-TUAMOTU",
+      "name": "Kingdom of Tuamotu",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Flag_of_the_Tuamotu_Kingdom_1832-1843.svg/500px-Flag_of_the_Tuamotu_Kingdom_1832-1843.svg.png",
+      "note": "Independent until ?."
+    },
+    {
+      "id": "KINGDOM-OF-UVEA",
+      "name": "Kingdom of Uvea",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Flag_of_Uvea_%281842-1860%29.svg/500px-Flag_of_Uvea_%281842-1860%29.svg.png",
+      "note": "15th century–1887."
+    },
+    {
+      "id": "REPUBLIC-OF-ALSACE-LORRAINE",
+      "name": "Republic of Alsace-Lorraine",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Flag_of_the_Republic_of_Alsace-Lorraine.svg/500px-Flag_of_the_Republic_of_Alsace-Lorraine.svg.png",
+      "note": "Independent November 1918."
+    },
+    {
+      "id": "KINGDOM-OF-ARAGON",
+      "name": "Kingdom of Aragon",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Royal_Banner_of_Arag%C3%B3n.svg/500px-Royal_Banner_of_Arag%C3%B3n.svg.png",
+      "note": "1035–1707."
+    },
+    {
+      "id": "ARTSAKH",
+      "name": "Artsakh",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Flag_of_Artsakh.svg/500px-Flag_of_Artsakh.svg.png",
+      "note": "1991–2023."
+    },
+    {
+      "id": "AUSTRIAN-EMPIRE",
+      "name": "Austrian Empire",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Flag_of_the_Habsburg_Monarchy.svg/500px-Flag_of_the_Habsburg_Monarchy.svg.png",
+      "note": "Independent 1804–1867."
+    },
+    {
+      "id": "GRAND-DUCHY-OF-BADEN",
+      "name": "Grand Duchy of Baden",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Flagge_Gro%C3%9Fherzogtum_Baden_%281891%E2%80%931918%29.svg/500px-Flagge_Gro%C3%9Fherzogtum_Baden_%281891%E2%80%931918%29.svg.png",
+      "note": "Independent 1806–1871."
+    },
+    {
+      "id": "KINGDOM-OF-BAVARIA",
+      "name": "Kingdom of Bavaria",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Flag_of_Bavaria_%28striped%29.svg/500px-Flag_of_Bavaria_%28striped%29.svg.png",
+      "note": "Independent 1806–1871; also used as the current flag of the Free State of Bavaria."
+    },
+    {
+      "id": "BRITTANY",
+      "name": "Brittany",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Kroaz_Du.svg/500px-Kroaz_Du.svg.png",
+      "note": "Independent until 16th century—see also current flag."
+    },
+    {
+      "id": "BYELORUSSIAN-SOVIET-SOCIALIST-REPUBLIC",
+      "name": "Byelorussian Soviet Socialist Republic",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Flag_of_the_Byelorussian_Soviet_Socialist_Republic_%281919%E2%80%931927%29.svg/500px-Flag_of_the_Byelorussian_Soviet_Socialist_Republic_%281919%E2%80%931927%29.svg.png",
+      "note": "Constituent republic of the USSR, but separate member of the United Nations, 1919–1927."
+    },
+    {
+      "id": "CARPATHO-UKRAINE",
+      "name": "Carpatho-Ukraine",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Flag_of_Ukraine_%281917%E2%80%931921%29.svg/500px-Flag_of_Ukraine_%281917%E2%80%931921%29.svg.png",
+      "note": "De facto independent 1939."
+    },
+    {
+      "id": "KINGDOM-OF-CASTILLE",
+      "name": "Kingdom of Castille",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Royal_Banner_of_the_Crown_of_Castille_%2815th_Century_Style%29.svg/500px-Royal_Banner_of_the_Crown_of_Castille_%2815th_Century_Style%29.svg.png",
+      "note": "1065–1715."
+    },
+    {
+      "id": "CATALAN-REPUBLIC",
+      "name": "Catalan Republic",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Flag_of_Catalonia.svg/500px-Flag_of_Catalonia.svg.png",
+      "note": "Independent for short periods 1641, 1873, 1931, 1934."
+    },
+    {
+      "id": "CHECHEN-REPUBLIC-OF-ICHKERIA",
+      "name": "Chechen Republic of Ichkeria",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Flag_of_Chechen_Republic_of_Ichkeria.svg/500px-Flag_of_Chechen_Republic_of_Ichkeria.svg.png",
+      "note": "De facto independent 1991–2000."
+    },
+    {
+      "id": "REPUBLIC-OF-COSPAIA",
+      "name": "Republic of Cospaia",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Flag_of_Cospaia.svg/500px-Flag_of_Cospaia.svg.png",
+      "note": "Independent 1440–1826."
+    },
+    {
+      "id": "CORNWALL",
+      "name": "Cornwall",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Flag_of_Cornwall.svg/500px-Flag_of_Cornwall.svg.png",
+      "note": "Independent until 11th century."
+    },
+    {
+      "id": "CORSICAN-REPUBLIC",
+      "name": "Corsican Republic",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Flag_of_Corsica.svg/500px-Flag_of_Corsica.svg.png",
+      "note": "Independent 1755–1769."
+    },
+    {
+      "id": "COUTO-MISTO",
+      "name": "Couto Misto",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Flag_of_the_Couto_Misto.svg/500px-Flag_of_the_Couto_Misto.svg.png",
+      "note": "Independent 10th century–1868."
+    },
+    {
+      "id": "CRETAN-STATE",
+      "name": "Cretan State",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Flag_of_Cretan_State.svg/500px-Flag_of_Cretan_State.svg.png",
+      "note": "Independent 1898–1913."
+    },
+    {
+      "id": "CZECHOSLOVAKIA",
+      "name": "Czechoslovakia",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Flag_of_the_Czech_Republic.svg/500px-Flag_of_the_Czech_Republic.svg.png",
+      "note": "Existed 1918–1939 and 1945–1992; currently national flag of Czech Republic."
+    },
+    {
+      "id": "FREE-CITY-OF-DANZIG",
+      "name": "Free City of Danzig",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/POL_Gda%C5%84sk_flag.svg/500px-POL_Gda%C5%84sk_flag.svg.png",
+      "note": "Independent 1920–1939."
+    },
+    {
+      "id": "EAST-GERMANY",
+      "name": "East Germany",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Flag_of_East_Germany.svg/500px-Flag_of_East_Germany.svg.png",
+      "note": "Independent 1949–1990."
+    },
+    {
+      "id": "EASTERN-RUMELIA",
+      "name": "Eastern Rumelia",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Flag_of_Eastern_Rumelia.svg/500px-Flag_of_Eastern_Rumelia.svg.png",
+      "note": "De facto independent 1878–1908."
+    },
+    {
+      "id": "PRINCIPALITY-OF-ELBA",
+      "name": "Principality of Elba",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Bandiera_Elba.svg/500px-Bandiera_Elba.svg.png",
+      "note": "Independent 1814–1815."
+    },
+    {
+      "id": "KINGDOM-OF-ENGLAND",
+      "name": "Kingdom of England",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Flag_of_England.svg/500px-Flag_of_England.svg.png",
+      "note": "Independent 927–1707."
+    },
+    {
+      "id": "FREE-STATE-OF-FIUME",
+      "name": "Free State of Fiume",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Flag_of_the_Free_State_of_Fiume.svg/500px-Flag_of_the_Free_State_of_Fiume.svg.png",
+      "note": "Independent 1920–1924."
+    },
+    {
+      "id": "KINGDOM-OF-FRANCE",
+      "name": "Kingdom of France",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Royal_Standard_of_the_King_of_France.svg/500px-Royal_Standard_of_the_King_of_France.svg.png",
+      "note": "Independent 843–1792."
+    },
+    {
+      "id": "FREE-CITY-OF-FRANKFURT",
+      "name": "Free City of Frankfurt",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Flag_of_the_Free_City_of_Frankfurt.svg/500px-Flag_of_the_Free_City_of_Frankfurt.svg.png",
+      "note": "Independent 1372–1866."
+    },
+    {
+      "id": "PATRIARCH-STATE-OF-FRIULI",
+      "name": "Patriarch State of Friuli",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Bandiere_dal_Fri%C3%BBl.svg/500px-Bandiere_dal_Fri%C3%BBl.svg.png",
+      "note": "Independent 1077–1420."
+    },
+    {
+      "id": "GAGAUZ-REPUBLIC",
+      "name": "Gagauz Republic",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Flag_of_the_Gagauz_people.svg/500px-Flag_of_the_Gagauz_people.svg.png",
+      "note": "Independent 1990–1994."
+    },
+    {
+      "id": "GALICIAN-SOVIET-SOCIALIST-REPUBLIC",
+      "name": "Galician Soviet Socialist Republic",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Flag_of_the_Galician_SSR.svg/500px-Flag_of_the_Galician_SSR.svg.png",
+      "note": "Independent 1920."
+    },
+    {
+      "id": "MOST-SERENE-REPUBLIC-OF-GENOA",
+      "name": "Most Serene Republic of Genoa",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Flag_of_Genoa.svg/500px-Flag_of_Genoa.svg.png",
+      "note": "Independent 1005–1814, with interruptions."
+    },
+    {
+      "id": "EMIRATE-OF-GRANADA",
+      "name": "Emirate of Granada",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Royal_Standard_of_Nasrid_Dynasty_Kingdom_of_Grenade.svg/500px-Royal_Standard_of_Nasrid_Dynasty_Kingdom_of_Grenade.svg.png",
+      "note": "1230–1492."
+    },
+    {
+      "id": "FREE-CITY-OF-HAMBURG",
+      "name": "Free City of Hamburg",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Kreuzer_Hamburg_Toppflagge.svg/500px-Kreuzer_Hamburg_Toppflagge.svg.png",
+      "note": "Before 1900–1950."
+    },
+    {
+      "id": "KINGDOM-OF-HANOVER",
+      "name": "Kingdom of Hanover",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Flag_of_Hanover_1837-1866.svg/500px-Flag_of_Hanover_1837-1866.svg.png",
+      "note": "Independent 1814–1866."
+    },
+    {
+      "id": "GRAND-DUCHY-OF-HESSE",
+      "name": "Grand Duchy of Hesse",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Flagge_Gro%C3%9Fherzogtum_Hessen_ohne_Wappen.svg/500px-Flagge_Gro%C3%9Fherzogtum_Hessen_ohne_Wappen.svg.png",
+      "note": "Independent 1806–1871."
+    },
+    {
+      "id": "HOLY-ROMAN-EMPIRE",
+      "name": "Holy Roman Empire",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Heiliges_R%C3%B6misches_Reich_-_Reichssturmfahne_vor_1433_%28Nimbierter_Adler%29.svg/500px-Heiliges_R%C3%B6misches_Reich_-_Reichssturmfahne_vor_1433_%28Nimbierter_Adler%29.svg.png",
+      "note": "Independent 843–1806."
+    },
+    {
+      "id": "IDEL-URAL-STATE",
+      "name": "Idel-Ural State",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Flag_of_Idel-Ural_State.svg/500px-Flag_of_Idel-Ural_State.svg.png",
+      "note": "Independent 1917–1918."
+    },
+    {
+      "id": "UNITED-STATES-OF-THE-IONIAN-ISLANDS",
+      "name": "United States of the Ionian Islands",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Flag_of_the_United_States_of_the_Ionian_Islands.svg/500px-Flag_of_the_United_States_of_the_Ionian_Islands.svg.png",
+      "note": "British protectorate 1815–1864."
+    },
+    {
+      "id": "KUBAN-PEOPLE-S-REPUBLIC",
+      "name": "Kuban People's Republic",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Flag_of_Kuban_People%27s_Republic.svg/500px-Flag_of_Kuban_People%27s_Republic.svg.png",
+      "note": "Independent 1918–1920."
+    },
+    {
+      "id": "KRUSEVO-REPUBLIC",
+      "name": "Kruševo Republic",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Flag_of_the_Kru%C5%A1evo_Republic.svg/500px-Flag_of_the_Kru%C5%A1evo_Republic.svg.png",
+      "note": "Independent 1903."
+    },
+    {
+      "id": "LEAGUE-OF-LEZHE",
+      "name": "League of Lezhë",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Albania_Flag.png/500px-Albania_Flag.png",
+      "note": "1444–1479."
+    },
+    {
+      "id": "DUCHY-OF-LORRAINE",
+      "name": "Duchy of Lorraine",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Flag_of_Lorraine.svg/500px-Flag_of_Lorraine.svg.png",
+      "note": "Independent 959–1766."
+    },
+    {
+      "id": "MENTON-AND-ROQUEBRUNE",
+      "name": "Menton and Roquebrune",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Flag_of_the_Free_Cities_of_Menton_and_Roquebrune_%281848-1849%29.svg/500px-Flag_of_the_Free_Cities_of_Menton_and_Roquebrune_%281848-1849%29.svg.png",
+      "note": "Independent 1848–1861."
+    },
+    {
+      "id": "MOLDAVIAN-DEMOCRATIC-REPUBLIC",
+      "name": "Moldavian Democratic Republic",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Flag_of_the_Moldavian_Democratic_Republic.svg/500px-Flag_of_the_Moldavian_Democratic_Republic.svg.png",
+      "note": "Independent 1917–1918."
+    },
+    {
+      "id": "SOVIET-REPUBLIC-OF-NAISSAAR",
+      "name": "Soviet Republic of Naissaar",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Petropavlovsk-Krondstadt_flag.svg/500px-Petropavlovsk-Krondstadt_flag.svg.png",
+      "note": "Independent 1917–1918."
+    },
+    {
+      "id": "KINGDOM-OF-NAVARRE",
+      "name": "Kingdom of Navarre",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Bandera_de_Reino_de_Navarra.svg/500px-Bandera_de_Reino_de_Navarra.svg.png",
+      "note": "Existed 842-1795; de jure until 1841."
+    },
+    {
+      "id": "MOUNTAINOUS-REPUBLIC-OF-THE-NORTHERN-CAUCASUS",
+      "name": "Mountainous Republic of the Northern Caucasus",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Flag_of_the_Mountain_Republic.svg/500px-Flag_of_the_Mountain_Republic.svg.png",
+      "note": "Independent 1918–1919."
+    },
+    {
+      "id": "KINGDOM-OF-NORWAY",
+      "name": "Kingdom of Norway",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Royal_Standard_of_Norway.svg/500px-Royal_Standard_of_Norway.svg.png",
+      "note": "Independent before 1380."
+    },
+    {
+      "id": "REPUBLIC-OF-RAGUSA",
+      "name": "Republic of Ragusa",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/St._Blaise_-_National_Flag_of_the_Ragusan_Republic.png/500px-St._Blaise_-_National_Flag_of_the_Ragusan_Republic.png",
+      "note": "Independent 1358–1808."
+    },
+    {
+      "id": "SAAR-PROTECTORATE",
+      "name": "Saar Protectorate",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Flag_of_Saar_%281947%E2%80%931956%29.svg/500px-Flag_of_Saar_%281947%E2%80%931956%29.svg.png",
+      "note": "French protectorate 1947–1956."
+    },
+    {
+      "id": "KINGDOM-OF-SARDINIA",
+      "name": "Kingdom of Sardinia",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Flag_of_Italy_%281861-1946%29_crowned.svg/500px-Flag_of_Italy_%281861-1946%29_crowned.svg.png",
+      "note": "Independent 1720–1861."
+    },
+    {
+      "id": "KINGDOM-OF-SAXONY",
+      "name": "Kingdom of Saxony",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Flag_of_Saxony.svg/500px-Flag_of_Saxony.svg.png",
+      "note": "Independent 1806–1871; also used as current provincial flag."
+    },
+    {
+      "id": "KINGDOM-OF-SCOTLAND",
+      "name": "Kingdom of Scotland",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Flag_of_Scotland.svg/500px-Flag_of_Scotland.svg.png",
+      "note": "Independent 843–1707."
+    },
+    {
+      "id": "SEPTINSULAR-REPUBLIC",
+      "name": "Septinsular Republic",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Flag_of_the_Septinsular_Republic.svg/500px-Flag_of_the_Septinsular_Republic.svg.png",
+      "note": "1800–1807."
+    },
+    {
+      "id": "REPUBLIC-OF-SERBIAN-KRAJINA",
+      "name": "Republic of Serbian Krajina",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/State_Flag_of_Serbian_Krajina_%281991%29.svg/500px-State_Flag_of_Serbian_Krajina_%281991%29.svg.png",
+      "note": "De facto independent 1991–1995."
+    },
+    {
+      "id": "SECOND-SPANISH-REPUBLIC",
+      "name": "Second Spanish Republic",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Flag_of_Spain_%281931%E2%80%931939%29.svg/500px-Flag_of_Spain_%281931%E2%80%931939%29.svg.png",
+      "note": "Existed 1931–1939."
+    },
+    {
+      "id": "TAVOLARA",
+      "name": "Tavolara",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Flag_of_Tavolara.svg/500px-Flag_of_Tavolara.svg.png",
+      "note": "Independent 1836–1962."
+    },
+    {
+      "id": "TAVOLARAN-REPUBLIC",
+      "name": "Tavolaran Republic",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Flag_of_Tavolaran_Republic.svg/500px-Flag_of_Tavolaran_Republic.svg.png",
+      "note": "1886–1899."
+    },
+    {
+      "id": "FREE-TERRITORY-OF-TRIESTE",
+      "name": "Free Territory of Trieste",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Free_Territory_Trieste_Flag.svg/500px-Free_Territory_Trieste_Flag.svg.png",
+      "note": "Independent 1947–1954."
+    },
+    {
+      "id": "GRAND-DUCHY-OF-TUSCANY",
+      "name": "Grand Duchy of Tuscany",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/State_flag_simple_of_the_Grand_Duchy_of_Tuscany.svg/500px-State_flag_simple_of_the_Grand_Duchy_of_Tuscany.svg.png",
+      "note": "Independent 1569–1807 and 1814–1859."
+    },
+    {
+      "id": "KINGDOM-OF-THE-TWO-SICILIES",
+      "name": "Kingdom of the Two Sicilies",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Flag_of_the_Kingdom_of_the_Two_Sicilies_%281816%29.svg/500px-Flag_of_the_Kingdom_of_the_Two_Sicilies_%281816%29.svg.png",
+      "note": "Independent 1130 [as Kingdom of Sicily]–1861."
+    },
+    {
+      "id": "UKRAINIAN-SOVIET-SOCIALIST-REPUBLIC",
+      "name": "Ukrainian Soviet Socialist Republic",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Flag_of_the_Ukrainian_Soviet_Socialist_Republic_%281937%E2%80%931949%29.svg/500px-Flag_of_the_Ukrainian_Soviet_Socialist_Republic_%281937%E2%80%931949%29.svg.png",
+      "note": "1937–1941, 1945–1949."
+    },
+    {
+      "id": "SOVIET-UNION",
+      "name": "Soviet Union",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Flag_of_the_Soviet_Union.svg/500px-Flag_of_the_Soviet_Union.svg.png",
+      "note": "Existed 1922–1991."
+    },
+    {
+      "id": "MOST-SERENE-REPUBLIC-OF-VENICE",
+      "name": "Most Serene Republic of Venice",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Flag_of_Most_Serene_Republic_of_Venice.svg/500px-Flag_of_Most_Serene_Republic_of_Venice.svg.png",
+      "note": "Independent 9th century–1797."
+    },
+    {
+      "id": "WALES",
+      "name": "Wales",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Flag_of_Gwynedd.svg/500px-Flag_of_Gwynedd.svg.png",
+      "note": "Independent until 1282."
+    },
+    {
+      "id": "WEST-UKRAINIAN-PEOPLE-S-REPUBLIC",
+      "name": "West Ukrainian People's Republic",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Flag_of_Ukraine.svg/500px-Flag_of_Ukraine.svg.png",
+      "note": "Independent 1918–1919, currently national flag of Ukraine."
+    },
+    {
+      "id": "REPUBLIC-OF-WESTERN-BOSNIA",
+      "name": "Republic of Western Bosnia",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Flag_of_the_Republic_of_Western_Bosnia_%28Fictitious%29.svg/500px-Flag_of_the_Republic_of_Western_Bosnia_%28Fictitious%29.svg.png",
+      "note": "De facto independent 1993–1995."
+    },
+    {
+      "id": "KINGDOM-OF-WURTTEMBERG",
+      "name": "Kingdom of Württemberg",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Flagge_K%C3%B6nigreich_W%C3%BCrttemberg.svg/500px-Flagge_K%C3%B6nigreich_W%C3%BCrttemberg.svg.png",
+      "note": "Independent 1806–1871."
+    },
+    {
+      "id": "KINGDOM-OF-YUGOSLAVIA",
+      "name": "Kingdom of Yugoslavia",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Flag_of_Yugoslavia_%281918%E2%80%931941%29.svg/500px-Flag_of_Yugoslavia_%281918%E2%80%931941%29.svg.png",
+      "note": "Existed 1918–1941."
+    },
+    {
+      "id": "SFR-YUGOSLAVIA",
+      "name": "SFR Yugoslavia",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Flag_of_Yugoslavia_%281946-1992%29.svg/500px-Flag_of_Yugoslavia_%281946-1992%29.svg.png",
+      "note": "Existed 1943–1992."
+    }
+  ]
+}

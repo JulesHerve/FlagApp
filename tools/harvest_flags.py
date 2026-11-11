@@ -10,6 +10,7 @@ substring of the file name) chooses one; otherwise the preferred or current one 
 
     python3 harvest_flags.py                 # every list
     python3 harvest_flags.py pirate-flags    # one list
+    python3 harvest_flags.py _fixes          # flags for map-pack places that had none
 
 Then build as usual: python3 build_packs.py && npm run flags && python3 build_packs.py.
 
@@ -356,11 +357,57 @@ def harvest(path):
     return problems
 
 
+def harvest_fixes(path):
+    """_fixes.json: flags for places in map packs that have none. Each patch names a manifest
+    and either an override `key` (its flag) or an `extra` region to add, plus how to find
+    the flag (wiki / qid / files, as in the lists). Writes flagUrl into that manifest."""
+    with open(path, encoding="utf-8") as f:
+        patches = json.load(f)["patches"]
+    print(f"fixes: {len(patches)} flags")
+    by_title = entities(titles=sorted({p["wiki"] for p in patches if "wiki" in p}))
+    by_id = entities(ids=sorted({p["qid"] for p in patches if "qid" in p}))
+    names = {}
+    for p in patches:
+        entity = by_title.get(p.get("wiki")) or by_id.get(p.get("qid"))
+        found = choose_file(entity, "P41", None) if entity else None
+        names[id(p)] = ([found] if found else []) + p.get("files", [])
+    check_files([n for v in names.values() for n in v])
+    problems = []
+    for p in patches:
+        url = next((u for u in map(fetch_file, names[id(p)]) if u), None)
+        label = p.get("key") or p["extra"]["id"]
+        if not url:
+            problems.append(f"{p['manifest']}/{label}: no flag found")
+            continue
+        mpath = os.path.join(MANIFESTS, p["manifest"] + ".json")
+        with open(mpath, encoding="utf-8") as f:
+            manifest = json.load(f)
+        if "extra" in p:
+            extras = [e for e in manifest.get("extras", []) if e["id"] != p["extra"]["id"]]
+            manifest["extras"] = extras + [{**p["extra"], "flagUrl": url}]
+        else:
+            o = manifest.setdefault("overrides", {}).setdefault(p["key"], {})
+            o["flagUrl"] = url
+            o.pop("excludeFromQuiz", None)
+            if p.get("note"):
+                o["note"] = p["note"]
+            elif "no flag" in o.get("note", "").lower() or "tricolour" in o.get("note", ""):
+                o.pop("note", None)
+        with open(mpath, "w", encoding="utf-8") as f:
+            json.dump(manifest, f, indent=2, ensure_ascii=False)
+            f.write("\n")
+    print(f"  patched {len(patches) - len(problems)} manifests' flags")
+    for line in problems:
+        print("  ! " + line)
+    return problems
+
+
 def main(argv):
     names = argv or sorted(n[:-5] for n in os.listdir(LISTS) if n.endswith(".json"))
     problems = 0
     for name in names:
-        problems += len(harvest(os.path.join(LISTS, name + ".json")))
+        path = os.path.join(LISTS, name + ".json")
+        problems += len(harvest_fixes(path) if name == "_fixes" else harvest(path))
     print(f"\n{problems} problems")
 
 
