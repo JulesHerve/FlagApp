@@ -65,6 +65,23 @@ of the two targets in the list (**NicheStandard**, the app, and **FlagOfTheDay**
 2. Tick **Automatically manage signing**.
 3. **Team**: choose *Your Name (Personal Team)* (or your paid team).
 
+**Skip this step for good**: put your Team ID in `flaggapp/.env` as `APPLE_TEAM_ID=…` and
+every prebuild fills the Team in for both targets. (It also silences the warning
+`Expo config is missing required ios.appleTeamId`, which is only a warning: prebuild still
+works without it.) Your Team ID is 10 letters and digits: in Xcode, **Settings → Accounts**,
+select your Apple ID and the team; or in **Keychain Access**, search "Apple Development" and
+read the code in brackets at the end of the certificate's name.
+
+**App Groups**: the app and the widgets share an app group (`group.com.julesherve.flagapp`)
+so the Daily Streak widget can read your streak. Automatic signing registers it for you. If
+Xcode shows a signing error about App Groups, add `EXPO_PUBLIC_APP_GROUP=off` to
+`flaggapp/.env` and prebuild again: everything else works, and the streak widget asks you to
+open the app instead.
+
+The lines `config values: horizonAppId …, pinnedStore …, amazonAppStoreKey …, vega …,
+onside …` that prebuild prints come from the payments plugin (expo-iap) listing its
+settings. They're normal and need nothing from you.
+
 If Xcode says the bundle identifier isn't available (someone else registered
 `com.julesherve.flagapp`), change `ios.bundleIdentifier` in `flaggapp/app.json` to something
 unique, like `com.yourname.nichestandard`, and run `npx expo prebuild --platform ios --clean`
@@ -84,6 +101,10 @@ again. The widget's identifier follows automatically.
 (⌘⇧H in the Simulator). Press and hold an empty spot → **Edit** (top left) → **Add Widget** →
 search **Niche Standard** → **Flag of the Day** → pick small or medium → **Add Widget**. It
 shows the same flag as Today in the app; tapping it opens that flag's page.
+
+**Daily Streak** is the second widget (swipe across in the widget gallery): your streak on
+red, with *Done* or *Not yet* for today; the wide one adds the last seven days, how far to
+the next streak goal and *Practise today*. Play anything in the app and it updates.
 
 To work on the widget itself: in Xcode's scheme menu (next to ▶) choose **FlagOfTheDay**,
 press ▶, and pick the app when asked; the widget appears on the home screen. Or open

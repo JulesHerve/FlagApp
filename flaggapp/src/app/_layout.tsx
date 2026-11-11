@@ -18,6 +18,7 @@ import { useStackOptions } from '@/components/navigation';
 import { checkAchievements } from '@/services/activity';
 import { startAuth } from '@/services/auth';
 import { startPurchases } from '@/services/purchases';
+import { shareStreak, startWidgetSync } from '@/services/widgets';
 import { configureNotifications, rescheduleReminders } from '@/services/reminders';
 import { syncNow } from '@/services/sync';
 import { useAppStore } from '@/state/store';
@@ -48,14 +49,17 @@ export default function RootLayout() {
   useEffect(() => {
     const stopAuth = startAuth();
     void startPurchases();
+    const stopWidgetSync = startWidgetSync();
     const subscription = AppState.addEventListener('change', (state) => {
       if (state === 'active') {
+        shareStreak();
         void syncNow();
         void rescheduleReminders().catch(() => {});
       }
     });
     return () => {
       stopAuth();
+      stopWidgetSync();
       subscription.remove();
     };
   }, []);

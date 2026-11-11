@@ -1,0 +1,293 @@
+import SwiftUI
+import WidgetKit
+
+// MARK: - Data
+
+/// The streak, worked out from the days you practised (written by the app, see
+/// src/services/widgets.ts) so it stays right after midnight without opening the app.
+struct Streak {
+  /// Days in the current run; still counts yesterday's run until today ends.
+  let current: Int
+  let longest: Int
+  let practisedToday: Bool
+  /// The last seven days, oldest first.
+  let week: [Bool]
+  /// Weekday letters for those days.
+  let weekLetters: [String]
+  /// False when the app hasn't shared anything yet (or can't: no app group).
+  let available: Bool
+
+  /// "2 days to On Fire": the next streak goal, named like the app's achievements.
+  var nextGoal: String? {
+    let goals: [(Int, String)] = [(3, "Warming Up"), (7, "On Fire"), (14, "a 14-day streak"), (30, "Unstoppable"),
+                                  (50, "a 50-day streak"), (100, "a 100-day streak"), (365, "a year-long streak")]
+    guard let goal = goals.first(where: { $0.0 > current }) else { return nil }
+    let left = goal.0 - current
+    return "\(left) day\(left == 1 ? "" : "s") to \(goal.1)"
+  }
+
+  /// The app group: "group." + the app's bundle ID (the widget's ID without ".widget").
+  static var appGroup: String {
+    let id = Bundle.main.bundleIdentifier ?? "com.julesherve.flagapp.widget"
+    return "group." + (id.hasSuffix(".widget") ? String(id.dropLast(".widget".count)) : id)
+  }
+
+  static func load(on date: Date) -> Streak {
+    let defaults = UserDefaults(suiteName: appGroup)
+    let stored = defaults?.string(forKey: "streakDays")
+    let days = Set((stored ?? "").split(separator: ",").compactMap { Int($0) })
+    let today = DailyFlags.dayNumber(date)
+    let practisedToday = days.contains(today)
+    var current = 0
+    var day = practisedToday ? today : today - 1
+    while days.contains(day) {
+      current += 1
+      day -= 1
+    }
+    var calendar = Calendar(identifier: .gregorian)
+    calendar.timeZone = .current
+    let letters = (0..<7).map { offset -> String in
+      let past = calendar.date(byAdding: .day, value: offset - 6, to: date) ?? date
+      return ["S", "M", "T", "W", "T", "F", "S"][calendar.component(.weekday, from: past) - 1]
+    }
+    return Streak(
+      current: current,
+      longest: max(current, defaults?.integer(forKey: "streakLongest") ?? 0),
+      practisedToday: practisedToday,
+      week: (0..<7).map { days.contains(today - 6 + $0) },
+      weekLetters: letters,
+      available: stored != nil
+    )
+  }
+}
+
+// MARK: - Timeline
+
+struct StreakEntry: TimelineEntry {
+  let date: Date
+  let streak: Streak
+}
+
+struct StreakProvider: TimelineProvider {
+  func placeholder(in context: Context) -> StreakEntry {
+    StreakEntry(date: .now, streak: Streak(current: 5, longest: 12, practisedToday: true, week: [true, false, true, true, true, true, true],
+                                            weekLetters: ["T", "F", "S", "S", "M", "T", "W"], available: true))
+  }
+
+  func getSnapshot(in context: Context, completion: @escaping (StreakEntry) -> Void) {
+    let streak = Streak.load(on: .now)
+    completion(context.isPreview && !streak.available ? placeholder(in: context) : StreakEntry(date: .now, streak: streak))
+  }
+
+  /// Now, then each of the next few midnights (when "Done" turns into "Not yet"). The app
+  /// also asks for a reload whenever you practise.
+  func getTimeline(in context: Context, completion: @escaping (Timeline<StreakEntry>) -> Void) {
+    var calendar = Calendar(identifier: .gregorian)
+    calendar.timeZone = .current
+    let today = calendar.startOfDay(for: .now)
+    var entries = [StreakEntry(date: .now, streak: Streak.load(on: .now))]
+    for offset in 1...3 {
+      if let day = calendar.date(byAdding: .day, value: offset, to: today) {
+        entries.append(StreakEntry(date: day, streak: Streak.load(on: day)))
+      }
+    }
+    completion(Timeline(entries: entries, policy: .atEnd))
+  }
+}
+
+// MARK: - Views
+
+/// The "Flame" colourway: a bright red-orange with ink text.
+private let flame = Color(red: 0xFF / 255, green: 0x5A / 255, blue: 0x3C / 255)
+private let streakInk = Color(red: 0x12 / 255, green: 0x13 / 255, blue: 0x16 / 255)
+
+struct FlameBadge: View {
+  var size: CGFloat = 30
+
+  var body: some View {
+    Image(systemName: "flame.fill")
+      .font(.system(size: size * 0.5, weight: .bold))
+      .foregroundStyle(flame)
+      .frame(width: size, height: size)
+      .background(Circle().fill(streakInk))
+  }
+}
+
+/// "DONE" (ink tag) once you've practised today, "NOT YET" (white tag) until then.
+struct StreakTag: View {
+  let text: String
+  let filled: Bool
+
+  var body: some View {
+    Text(text)
+      .font(.system(size: 10, weight: .bold, design: .monospaced))
+      .tracking(0.8)
+      .foregroundStyle(filled ? Color.white : streakInk)
+      .padding(.leading, 7)
+      .padding(.trailing, 11)
+      .padding(.vertical, 4)
+      .background(NotchedTag().fill(filled ? streakInk : Color.white))
+  }
+}
+
+/// A big faded flame in the corner, behind everything.
+struct FlameWatermark: View {
+  var body: some View {
+    GeometryReader { geo in
+      Image(systemName: "flame.fill")
+        .resizable()
+        .aspectRatio(contentMode: .fit)
+        .foregroundStyle(Color.white.opacity(0.28))
+        .frame(width: geo.size.height * 0.95)
+        .position(x: geo.size.width - geo.size.height * 0.3, y: geo.size.height * 0.62)
+    }
+  }
+}
+
+struct StreakNumber: View {
+  let streak: Streak
+  var size: CGFloat
+
+  var body: some View {
+    Text("\(streak.current)")
+      .font(.system(size: size, weight: .black))
+      .tracking(-2)
+      .foregroundStyle(streakInk)
+      .lineLimit(1)
+      .minimumScaleFactor(0.5)
+  }
+}
+
+struct WeekDots: View {
+  let streak: Streak
+
+  var body: some View {
+    HStack(spacing: 5) {
+      ForEach(0..<7, id: \.self) { i in
+        let today = i == 6
+        VStack(spacing: 3) {
+          ZStack {
+            if streak.week[i] {
+              Circle().fill(streakInk)
+              Image(systemName: "checkmark")
+                .font(.system(size: 8, weight: .black))
+                .foregroundStyle(flame)
+            } else {
+              Circle().stroke(streakInk.opacity(0.6), lineWidth: 1.5)
+            }
+            if today {
+              Circle().stroke(streakInk, lineWidth: 1.5).padding(-3)
+            }
+          }
+          .frame(width: 15, height: 15)
+          Text(streak.weekLetters[i])
+            .font(.system(size: 9, weight: today ? .black : .semibold, design: .monospaced))
+            .foregroundStyle(streakInk)
+        }
+      }
+    }
+  }
+}
+
+struct DailyStreakView: View {
+  @Environment(\.widgetFamily) private var family
+  let entry: StreakEntry
+
+  var body: some View {
+    let streak = entry.streak
+    if !streak.available {
+      VStack(alignment: .leading, spacing: 8) {
+        FlameBadge()
+        Spacer(minLength: 0)
+        Text("Open Niche Standard to start your streak.")
+          .font(.system(size: 13, weight: .semibold))
+          .foregroundStyle(streakInk)
+      }
+      .widgetURL(URL(string: "flagapp://"))
+    } else {
+      content(streak)
+        .widgetURL(URL(string: "flagapp://"))
+    }
+  }
+
+  @ViewBuilder
+  private func content(_ streak: Streak) -> some View {
+    switch family {
+    case .systemMedium:
+      HStack(alignment: .top, spacing: 14) {
+        VStack(alignment: .leading, spacing: 0) {
+          HStack(spacing: 8) {
+            FlameBadge()
+            Text("DAY STREAK")
+              .font(.system(size: 10, weight: .semibold, design: .monospaced))
+              .tracking(1)
+              .foregroundStyle(streakInk)
+          }
+          Spacer(minLength: 0)
+          StreakNumber(streak: streak, size: 66)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        VStack(alignment: .leading, spacing: 7) {
+          HStack {
+            Text("LAST 7 DAYS")
+              .font(.system(size: 9, weight: .semibold, design: .monospaced))
+              .tracking(1)
+            Spacer()
+            Text("\(streak.week.filter { $0 }.count)/7")
+              .font(.system(size: 9, weight: .semibold, design: .monospaced))
+          }
+          .foregroundStyle(streakInk)
+          WeekDots(streak: streak)
+          if let goal = streak.nextGoal {
+            Text(goal)
+              .font(.system(size: 12, weight: .semibold))
+              .foregroundStyle(streakInk)
+              .lineLimit(1)
+              .minimumScaleFactor(0.8)
+          }
+          Spacer(minLength: 0)
+          StreakTag(text: streak.practisedToday ? "PRACTISED TODAY" : "PRACTISE TODAY", filled: streak.practisedToday)
+        }
+        .frame(width: 150)
+      }
+    default:
+      VStack(alignment: .leading, spacing: 0) {
+        HStack {
+          FlameBadge()
+          Spacer()
+          StreakTag(text: streak.practisedToday ? "DONE" : "NOT YET", filled: streak.practisedToday)
+        }
+        Spacer(minLength: 0)
+        StreakNumber(streak: streak, size: 58)
+        Text("DAY STREAK")
+          .font(.system(size: 10, weight: .semibold, design: .monospaced))
+          .tracking(1)
+          .foregroundStyle(streakInk)
+      }
+    }
+  }
+}
+
+struct DailyStreakWidget: Widget {
+  var body: some WidgetConfiguration {
+    StaticConfiguration(kind: "DailyStreak", provider: StreakProvider()) { entry in
+      DailyStreakView(entry: entry)
+        .containerBackground(for: .widget) {
+          ZStack {
+            flame
+            FlameWatermark()
+          }
+        }
+    }
+    .configurationDisplayName("Daily Streak")
+    .description("Your streak and the last seven days. Practise today to keep it alive.")
+    .supportedFamilies([.systemSmall, .systemMedium])
+  }
+}
+
+#Preview(as: .systemMedium) {
+  DailyStreakWidget()
+} timeline: {
+  StreakEntry(date: .now, streak: Streak(current: 5, longest: 12, practisedToday: false, week: [false, true, true, true, true, true, false],
+                                         weekLetters: ["T", "F", "S", "S", "M", "T", "W"], available: true))
+}

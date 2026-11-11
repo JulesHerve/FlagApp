@@ -305,12 +305,18 @@ open ios/NicheStandard.xcworkspace     # set your Team for both targets, then pr
 - **You** (from the person button): the streak panel first, then your niches, Account &
   settings, your depth as a learner, stats and achievements.
 
-**Home-screen widget**: *Flag of the Day* in SwiftUI/WidgetKit (`flaggapp/targets/widget`),
-on the flag's colour field. Small: the flag, its depth ladder and its name. Wide: the flag
-and name, plus the depth number, level tag, ladder and "More niche than X%". It shows the
-same flag as Today: `tools/widget_data.mjs` exports the app's own daily order, the flag
-images and each flag's colours, and a test checks the two agree every day. Tapping it
-opens that flag in the app.
+**Home-screen widgets** (SwiftUI/WidgetKit, `flaggapp/targets/widget`), small and wide:
+
+- *Daily Streak*: your streak on red with *Done* / *Not yet* for today; the wide one adds the
+  last seven days, the next streak goal ("2 days to On Fire") and *Practise today*. The app
+  shares the days you practised through an app group (`src/services/widgets.ts`, via
+  `ExtensionStorage` from @bacons/apple-targets) and the widget works out the streak itself,
+  so it turns to *Not yet* at midnight without the app being opened.
+- *Flag of the Day*, on the flag's colour field. Small: the flag, its depth ladder and its
+  name. Wide: the flag and name, plus the depth number, level tag, ladder and "More niche
+  than X%". It shows the same flag as Today: `tools/widget_data.mjs` exports the app's own
+  daily order, the flag images and each flag's colours, and a test checks the two agree
+  every day. Tapping it opens that flag in the app.
 
 **Onboarding**: *Pick your niche* on first launch: cities & towns, counties & shires,
 islands, states & provinces, countries, lost countries, micronations, signal flags, royal &

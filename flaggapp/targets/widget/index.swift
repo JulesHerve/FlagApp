@@ -5,5 +5,6 @@ import WidgetKit
 struct NicheStandardWidgets: WidgetBundle {
   var body: some Widget {
     FlagOfTheDayWidget()
+    DailyStreakWidget()
   }
 }
