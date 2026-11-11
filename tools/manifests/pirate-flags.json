@@ -1,0 +1,405 @@
+{
+  "id": "pirate-flags",
+  "title": "Pirate Flags",
+  "subtitle": "Jolly Rogers of the Golden Age of Piracy",
+  "category": "bonus",
+  "group": "Pirate flags",
+  "folder": "Pirates",
+  "flagNote": "Pirates often used several flags, and many designs here are reconstructions from written descriptions.",
+  "ignoredWords": [
+    "captain",
+    "pirate",
+    "flag",
+    "of",
+    "the"
+  ],
+  "source": "none",
+  "flags": "custom",
+  "regions": [
+    {
+      "id": "EDMUND-COOKE",
+      "name": "Edmund Cooke",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Edmund_Cooke_Flag.svg/500px-Edmund_Cooke_Flag.svg.png",
+      "aliases": [
+        "Edmund Cooke",
+        "Cooke"
+      ],
+      "note": "England, 1673–1683. 'Red colours striped with yellow, with a hand and sword.'"
+    },
+    {
+      "id": "BARTHOLOMEW-SHARP",
+      "name": "Bartholomew Sharp",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Pirate_flag_of_Bartholomew_Sharp.svg/500px-Pirate_flag_of_Bartholomew_Sharp.svg.png",
+      "aliases": [
+        "Bartholomew Sharp",
+        "Sharp"
+      ],
+      "note": "England, 1679–1682. 'A red flag, with a bunch of white and green ribbons.'"
+    },
+    {
+      "id": "HENRY-EVERY",
+      "name": "Henry Every",
+      "difficulty": 1,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Pirate_Flag_of_Henry_Every.svg/500px-Pirate_Flag_of_Henry_Every.svg.png",
+      "aliases": [
+        "Henry Avery",
+        "Every",
+        "Avery"
+      ],
+      "note": "England, 1694–1695. The 'Arch-Pirate', who seized the Mughal treasure ship Ganj-i-Sawai."
+    },
+    {
+      "id": "EMANUEL-WYNNE",
+      "name": "Emanuel Wynne",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Pirate_Flag_of_Emanuel_Wynne.svg/500px-Pirate_Flag_of_Emanuel_Wynne.svg.png",
+      "aliases": [
+        "Emanuel Wynne",
+        "Wynne"
+      ],
+      "note": "France, c. 1700. One of the first recorded skull-and-crossbones flags, with an hourglass."
+    },
+    {
+      "id": "SAMUEL-BELLAMY",
+      "name": "Samuel Bellamy",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Samuel_Bellamy_Flag.svg/500px-Samuel_Bellamy_Flag.svg.png",
+      "aliases": [
+        "Black Sam Bellamy",
+        "Black Sam",
+        "Bellamy"
+      ],
+      "note": "England, 1716–1717. 'Black Sam', captain of the Whydah."
+    },
+    {
+      "id": "STEDE-BONNET",
+      "name": "Stede Bonnet",
+      "difficulty": 1,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Pirate_Flag_of_Stede_Bonnet.svg/500px-Pirate_Flag_of_Stede_Bonnet.svg.png",
+      "aliases": [
+        "Stede Bonnet",
+        "Bonnet"
+      ],
+      "note": "Colony of Barbados, 1717–1718. The 'Gentleman Pirate'."
+    },
+    {
+      "id": "BLACKBEARD",
+      "name": "Blackbeard",
+      "difficulty": 1,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Pirate_Flag_of_Blackbeard_%28Edward_Teach%29.svg/500px-Pirate_Flag_of_Blackbeard_%28Edward_Teach%29.svg.png",
+      "aliases": [
+        "Blackbeard",
+        "Edward Teach",
+        "Edward Thatch",
+        "Teach"
+      ],
+      "note": "Edward Teach, England, 1716–1718. This horned skeleton is a later attribution."
+    },
+    {
+      "id": "OLIVIER-LEVASSEUR",
+      "name": "Olivier Levasseur",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Jolly_Roger_flag_of_pirate_Olivier_Levasseur_%28La_Buse%29_2.svg/500px-Jolly_Roger_flag_of_pirate_Olivier_Levasseur_%28La_Buse%29_2.svg.png",
+      "aliases": [
+        "La Buse",
+        "Levasseur",
+        "The Buzzard"
+      ],
+      "note": "France, 1716–1730. 'La Buse', the Buzzard."
+    },
+    {
+      "id": "WILLIAM-MOODY",
+      "name": "William Moody",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/William_Moody_pirate_flag_2.svg/500px-William_Moody_pirate_flag_2.svg.png",
+      "aliases": [
+        "William Moody",
+        "Moody"
+      ],
+      "note": "England, 1717–1719. 'A heart pierced by an arrow.'"
+    },
+    {
+      "id": "HOWELL-DAVIS",
+      "name": "Howell Davis",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Pirate_flag_of_Howell_Davis.svg/500px-Pirate_flag_of_Howell_Davis.svg.png",
+      "aliases": [
+        "Howell Davis",
+        "Davis"
+      ],
+      "note": "Wales, then England, 1718–1719. 'A gun and a sword.'"
+    },
+    {
+      "id": "CALICO-JACK-RACKHAM",
+      "name": "Calico Jack Rackham",
+      "difficulty": 1,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Pirate_Flag_of_Jack_Rackham.svg/500px-Pirate_Flag_of_Jack_Rackham.svg.png",
+      "aliases": [
+        "Calico Jack",
+        "Jack Rackham",
+        "John Rackham",
+        "Rackham"
+      ],
+      "note": "England, 1718–1720. The crossed swords are popularly attributed to him, but it's a modern invention."
+    },
+    {
+      "id": "THOMAS-ANSTIS",
+      "name": "Thomas Anstis",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Pirate_Flag_of_Thomas_Anstis.svg/500px-Pirate_Flag_of_Thomas_Anstis.svg.png",
+      "aliases": [
+        "Thomas Anstis",
+        "Anstis"
+      ],
+      "note": "England, 1718–1723. 'A Union flag with four blazing balls.'"
+    },
+    {
+      "id": "BARTHOLOMEW-ROBERTS",
+      "name": "Bartholomew Roberts",
+      "difficulty": 1,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Bartholomew_Roberts_Flag.svg/500px-Bartholomew_Roberts_Flag.svg.png",
+      "aliases": [
+        "Black Bart",
+        "Roberts"
+      ],
+      "note": "Wales, then England, 1719–1722. 'Black Bart' and Death holding an hourglass."
+    },
+    {
+      "id": "BARTHOLOMEW-ROBERTS-SECOND-FLAG",
+      "name": "Bartholomew Roberts (second flag)",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Bartholomew_Roberts_Flag1.svg/500px-Bartholomew_Roberts_Flag1.svg.png",
+      "aliases": [
+        "Bartholomew Roberts"
+      ],
+      "note": "Roberts standing on two skulls, for a Barbadian and a Martiniquian."
+    },
+    {
+      "id": "EDWARD-LOW",
+      "name": "Edward Low",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Edward_Low_Flag.svg/500px-Edward_Low_Flag.svg.png",
+      "aliases": [
+        "Edward Low",
+        "Low"
+      ],
+      "note": "England, 1721–1724. 'A black flag, with the figure of Death in red.'"
+    },
+    {
+      "id": "JOHN-PHILLIPS",
+      "name": "John Phillips",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/John_Phillips_Pirate_Flag.svg/500px-John_Phillips_Pirate_Flag.svg.png",
+      "aliases": [
+        "John Phillips",
+        "Phillips"
+      ],
+      "note": "England, 1721–1724. A skeleton, a bleeding heart and an hourglass."
+    },
+    {
+      "id": "FRANCIS-SPRIGGS",
+      "name": "Francis Spriggs",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Francis_Spriggs_Flag.svg/500px-Francis_Spriggs_Flag.svg.png",
+      "aliases": [
+        "Francis Spriggs",
+        "Spriggs"
+      ],
+      "note": "England, 1721–1725. A skeleton spearing a bleeding heart."
+    },
+    {
+      "id": "JEAN-THOMAS-DULAIEN",
+      "name": "Jean Thomas Dulaien",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Jean_Thomas_Dulaien_Pennant.svg/500px-Jean_Thomas_Dulaien_Pennant.svg.png",
+      "aliases": [
+        "Jean Thomas Dulaien",
+        "Dulaien"
+      ],
+      "note": "France, 1727–1728."
+    },
+    {
+      "id": "EDWARD-ENGLAND",
+      "name": "Edward England",
+      "difficulty": 1,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Flag_of_Edward_England.svg/500px-Flag_of_Edward_England.svg.png",
+      "aliases": [
+        "Edward England",
+        "England"
+      ],
+      "note": "England, 1717–1720. The classic skull and crossbones."
+    },
+    {
+      "id": "RICHARD-WORLEY",
+      "name": "Richard Worley",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Richard_Worley_Flag.svg/500px-Richard_Worley_Flag.svg.png",
+      "aliases": [
+        "Richard Worley",
+        "Worley"
+      ],
+      "note": "England, 1718."
+    },
+    {
+      "id": "THOMAS-TEW",
+      "name": "Thomas Tew",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Pirate_Flag_of_Thomas_Tew.svg/500px-Pirate_Flag_of_Thomas_Tew.svg.png",
+      "aliases": [
+        "Thomas Tew",
+        "Tew"
+      ],
+      "note": "England, 1692–1695. An arm brandishing a sword."
+    },
+    {
+      "id": "CHRISTOPHER-CONDENT-ATTRIBUTED",
+      "name": "Christopher Condent (attributed)",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Flag_of_Christopher_Condent.svg/500px-Flag_of_Christopher_Condent.svg.png",
+      "aliases": [
+        "Christopher Condent"
+      ],
+      "note": "Flown by unknown pirates in 1718; often wrongly credited to Christopher Condent."
+    },
+    {
+      "id": "CAPTAIN-KENNEDY",
+      "name": "Captain Kennedy",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Captain_Kennedy_Flag.svg/500px-Captain_Kennedy_Flag.svg.png",
+      "aliases": [
+        "Captain Kennedy",
+        "Kennedy"
+      ],
+      "note": "'A man with a sword and an hourglass, with a death's head and bones.'"
+    },
+    {
+      "id": "THOMAS-NICHOLS",
+      "name": "Thomas Nichols",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Jolly_Roger_flag_of_pirate_Thomas_Nichols.png/500px-Jolly_Roger_flag_of_pirate_Thomas_Nichols.png",
+      "aliases": [
+        "Thomas Nichols",
+        "Nichols"
+      ],
+      "note": "1717. 'A dart and a bleeding heart.'"
+    },
+    {
+      "id": "CAPTAIN-NAPIN",
+      "name": "Captain Napin",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Jolly_Roger_flag_of_pirate_captain_Napin_%28Napping%29.png/500px-Jolly_Roger_flag_of_pirate_captain_Napin_%28Napping%29.png",
+      "aliases": [
+        "Captain Napin",
+        "Napin"
+      ],
+      "note": "1717. 'A death's head and an hour glass.'"
+    },
+    {
+      "id": "PHILIP-LYNE",
+      "name": "Philip Lyne",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Flag_%28Jolly_Roger%29_of_pirate_Philip_Lyne.svg/500px-Flag_%28Jolly_Roger%29_of_pirate_Philip_Lyne.svg.png",
+      "aliases": [
+        "Philip Lyne",
+        "Lyne"
+      ],
+      "note": "'A man with a cutlass in one hand and a pistol in the other.'"
+    },
+    {
+      "id": "JEREMIAH-COCKLYN",
+      "name": "Jeremiah Cocklyn",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Jeremiah_Cocklyn_Flag.svg/500px-Jeremiah_Cocklyn_Flag.svg.png",
+      "aliases": [
+        "Jeremiah Cocklyn",
+        "Cocklyn"
+      ],
+      "note": "A skeleton and a death's head with crossbones."
+    },
+    {
+      "id": "RICHARD-SAWKINS",
+      "name": "Richard Sawkins",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Pirate_flag_of_Richard_Sawkins.svg/500px-Pirate_flag_of_Richard_Sawkins.svg.png",
+      "aliases": [
+        "Richard Sawkins",
+        "Sawkins"
+      ],
+      "note": "Buccaneer, 1680. 'A red flag striped with yellow.'"
+    },
+    {
+      "id": "EDWARD-DAVIS",
+      "name": "Edward Davis",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Flag_of_buccaneer_Edward_Davis.svg/500px-Flag_of_buccaneer_Edward_Davis.svg.png",
+      "aliases": [
+        "Edward Davis",
+        "Davis"
+      ],
+      "note": "Buccaneer, 1680s, sailing under a French commission."
+    },
+    {
+      "id": "HAYREDDIN-BARBAROSSA",
+      "name": "Hayreddin Barbarossa",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/BarbarosSancagi.svg/500px-BarbarosSancagi.svg.png",
+      "aliases": [
+        "Hayreddin Barbarossa",
+        "Barbarossa"
+      ],
+      "note": "The Ottoman admiral and corsair's sanjak."
+    },
+    {
+      "id": "BARBARY-CORSAIRS",
+      "name": "Barbary corsairs",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/16th_Century_Barbary_Corsairs_Flag.svg/500px-16th_Century_Barbary_Corsairs_Flag.svg.png",
+      "aliases": [
+        "Barbary corsairs"
+      ],
+      "note": "16th century: a skull on dark green."
+    },
+    {
+      "id": "MALTESE-CORSAIRS",
+      "name": "Maltese corsairs",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Flag_of_the_Maltese_corsairs.svg/500px-Flag_of_the_Maltese_corsairs.svg.png",
+      "aliases": [
+        "Maltese corsairs"
+      ],
+      "note": "Corsairs of the Order of Saint John."
+    },
+    {
+      "id": "JOLLY-ROGER",
+      "name": "Jolly Roger",
+      "difficulty": 1,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Pirate_Death%27s_Head_Flag.svg/500px-Pirate_Death%27s_Head_Flag.svg.png",
+      "aliases": [
+        "Jolly Roger"
+      ],
+      "note": "The classic pirate flag: a skull and crossbones on black."
+    },
+    {
+      "id": "BLACK-FLAG",
+      "name": "Black flag",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/BlackFlag.svg/500px-BlackFlag.svg.png",
+      "aliases": [
+        "Black flag"
+      ],
+      "note": "A plain black flag: surrender and you'll be spared."
+    },
+    {
+      "id": "BLOODY-FLAG",
+      "name": "Bloody flag",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/BloodyFlag.svg/500px-BloodyFlag.svg.png",
+      "aliases": [
+        "Bloody flag"
+      ],
+      "note": "A plain red flag: no quarter will be given."
+    }
+  ]
+}

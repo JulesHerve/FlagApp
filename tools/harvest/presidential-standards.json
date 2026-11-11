@@ -273,18 +273,6 @@
    ]
   },
   {
-   "name": "Ecuador",
-   "difficulty": 2,
-   "note": "The standard of the President of Ecuador.",
-   "aliases": [
-    "President of Ecuador"
-   ],
-   "files": [
-    "Presidential Standard of Ecuador.svg",
-    "Flag of the President of Ecuador.svg"
-   ]
-  },
-  {
    "name": "Egypt",
    "difficulty": 2,
    "note": "The standard of the President of Egypt.",
@@ -347,8 +335,7 @@
     "President of France"
    ],
    "files": [
-    "Presidential Standard of France.svg",
-    "Flag of the President of France.svg"
+    "Standard of the President of France.svg"
    ]
   },
   {
@@ -572,17 +559,6 @@
    ],
    "files": [
     "Flag of the President of South Korea.svg"
-   ]
-  },
-  {
-   "name": "Kosovo",
-   "difficulty": 2,
-   "note": "The standard of the President of Kosovo.",
-   "aliases": [
-    "President of Kosovo"
-   ],
-   "files": [
-    "Flag of the President of Kosovo.svg"
    ]
   },
   {

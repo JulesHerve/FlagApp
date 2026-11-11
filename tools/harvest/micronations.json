@@ -153,6 +153,10 @@
    "aliases": [
     "Elgaland Vargaland",
     "KREV"
+   ],
+   "files": [
+    "Flag of Elgaland-Vargaland.svg",
+    "Flag of the Kingdoms of Elgaland-Vargaland.svg"
    ]
   },
   {
@@ -171,6 +175,10 @@
    "note": "A spherical house in Vienna's Prater park, a republic since 1984.",
    "aliases": [
     "Republic of Kugelmugel"
+   ],
+   "files": [
+    "Flag of Kugelmugel.svg",
+    "Flag of the Republic of Kugelmugel.svg"
    ]
   },
   {
@@ -189,6 +197,9 @@
    "note": "An online-only micronation founded in 2008.",
    "aliases": [
     "Principality of Wirtland"
+   ],
+   "files": [
+    "Flag of Wirtland.svg"
    ]
   },
   {
@@ -232,7 +243,10 @@
    "aliases": [
     "Kingdom of Hay"
    ],
-   "excludeFromQuiz": false
+   "excludeFromQuiz": false,
+   "files": [
+    "Flag of Hay-on-Wye.svg"
+   ]
   },
   {
    "name": "Principality of Pontinha",
@@ -241,6 +255,10 @@
    "note": "A small fort in Funchal harbour, Madeira, claimed in 2007.",
    "aliases": [
     "Pontinha"
+   ],
+   "files": [
+    "Flag of the Principality of Pontinha.svg",
+    "Flag of Pontinha.svg"
    ]
   },
   {
@@ -250,6 +268,9 @@
    "note": "An island off Connecticut whose owner, inventor Dean Kamen, 'seceded' in jest.",
    "aliases": [
     "Dumpling"
+   ],
+   "files": [
+    "Flag of North Dumpling Island.svg"
    ]
   },
   {
@@ -259,6 +280,9 @@
    "note": "A patch of California desert claimed by a radio host in 2021.",
    "aliases": [
     "Slowjamastan"
+   ],
+   "files": [
+    "Flag of Slowjamastan.svg"
    ]
   },
   {
@@ -286,6 +310,10 @@
    "note": "A real but unrecognised republic on the US–Canada border, 1832–1835.",
    "aliases": [
     "Indian Stream"
+   ],
+   "files": [
+    "Flag of the Republic of Indian Stream.svg",
+    "Flag of Indian Stream.svg"
    ]
   }
  ]

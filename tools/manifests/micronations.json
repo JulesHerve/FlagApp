@@ -1,0 +1,242 @@
+{
+  "id": "micronations",
+  "title": "Micronations",
+  "subtitle": "Sealand, Seborga, Liberland and friends",
+  "category": "bonus",
+  "group": "Micronations",
+  "folder": "Micronations",
+  "flagNote": "Micronations claim to be independent states but aren't recognised by any country.",
+  "ignoredWords": [
+    "principality",
+    "republic",
+    "kingdom",
+    "free",
+    "empire",
+    "of",
+    "the"
+  ],
+  "source": "none",
+  "flags": "custom",
+  "regions": [
+    {
+      "id": "SEALAND",
+      "name": "Sealand",
+      "difficulty": 1,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Flag_of_Sealand.svg/500px-Flag_of_Sealand.svg.png",
+      "aliases": [
+        "Principality of Sealand"
+      ],
+      "note": "A wartime sea fort off Suffolk, England, claimed as a principality since 1967."
+    },
+    {
+      "id": "SEBORGA",
+      "name": "Seborga",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Flag_of_the_Principality_of_Seborga_%28current%29.svg/500px-Flag_of_the_Principality_of_Seborga_%28current%29.svg.png",
+      "aliases": [
+        "Principality of Seborga"
+      ],
+      "note": "A village in Liguria, Italy, whose residents revived a claim to an ancient principality in 1963."
+    },
+    {
+      "id": "LIBERLAND",
+      "name": "Liberland",
+      "difficulty": 1,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Flag_of_Liberland.svg/500px-Flag_of_Liberland.svg.png",
+      "aliases": [
+        "Free Republic of Liberland"
+      ],
+      "note": "Claims unclaimed land on the Danube between Croatia and Serbia, declared in 2015."
+    },
+    {
+      "id": "HUTT-RIVER",
+      "name": "Hutt River",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Hutt_River_Flag.svg/500px-Hutt_River_Flag.svg.png",
+      "aliases": [
+        "Principality of Hutt River",
+        "Hutt River Province"
+      ],
+      "note": "A farm in Western Australia that declared independence in 1970 and was dissolved in 2020."
+    },
+    {
+      "id": "MOLOSSIA",
+      "name": "Molossia",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Flag_of_the_Republic_of_Molossia.svg/500px-Flag_of_the_Republic_of_Molossia.svg.png",
+      "aliases": [
+        "Republic of Molossia"
+      ],
+      "note": "A homestead in Nevada, USA, run as a republic since 1977."
+    },
+    {
+      "id": "LADONIA",
+      "name": "Ladonia",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Flag_of_Ladonia_with_contours.svg/500px-Flag_of_Ladonia_with_contours.svg.png",
+      "aliases": [
+        "Royal Republic of Ladonia"
+      ],
+      "note": "Founded in 1996 around Lars Vilks's sculptures in a Swedish nature reserve."
+    },
+    {
+      "id": "CHRISTIANIA",
+      "name": "Christiania",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Flag_of_Christiania.svg/500px-Flag_of_Christiania.svg.png",
+      "aliases": [
+        "Freetown Christiania"
+      ],
+      "note": "A self-governing commune in Copenhagen, Denmark, since 1971."
+    },
+    {
+      "id": "UZUPIS",
+      "name": "Užupis",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Flag_of_Uzzupis.svg/500px-Flag_of_Uzzupis.svg.png",
+      "aliases": [
+        "Uzupis",
+        "Republic of Uzupis"
+      ],
+      "note": "An artists' district of Vilnius, Lithuania, that declared itself a republic on April Fools' Day 1997."
+    },
+    {
+      "id": "TALOSSA",
+      "name": "Talossa",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Flag_of_the_Kingdom_of_Talossa.svg/500px-Flag_of_the_Kingdom_of_Talossa.svg.png",
+      "aliases": [
+        "Kingdom of Talossa"
+      ],
+      "note": "Founded in Milwaukee, USA, in 1979; one of the oldest online micronations."
+    },
+    {
+      "id": "CONCH-REPUBLIC",
+      "name": "Conch Republic",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Flag_of_Key_West%2C_Florida.svg/500px-Flag_of_Key_West%2C_Florida.svg.png",
+      "aliases": [
+        "Key West"
+      ],
+      "note": "Key West, Florida, which 'seceded' in protest at a 1982 Border Patrol roadblock."
+    },
+    {
+      "id": "REPUBLIC-OF-ROSE-ISLAND",
+      "name": "Republic of Rose Island",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Rose_Island_Micronation_flag.svg/500px-Rose_Island_Micronation_flag.svg.png",
+      "aliases": [
+        "Rose Island",
+        "Isola delle Rose"
+      ],
+      "note": "A platform in the Adriatic declared independent in 1968 and blown up by Italy in 1969."
+    },
+    {
+      "id": "REPUBLIC-OF-MINERVA",
+      "name": "Republic of Minerva",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Flag_Minerva.svg/500px-Flag_Minerva.svg.png",
+      "aliases": [
+        "Minerva"
+      ],
+      "note": "Reefs in the South Pacific claimed in 1972, then annexed by Tonga."
+    },
+    {
+      "id": "KINGDOM-OF-REDONDA",
+      "name": "Kingdom of Redonda",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Flag_of_the_Kingdom_of_Redonda.svg/500px-Flag_of_the_Kingdom_of_Redonda.svg.png",
+      "aliases": [
+        "Redonda"
+      ],
+      "note": "A literary kingdom claimed over an uninhabited Caribbean island near Montserrat."
+    },
+    {
+      "id": "ASGARDIA",
+      "name": "Asgardia",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/%D0%A4%D0%BB%D0%B0%D0%B3_%D0%90%D0%B7%D0%B3%D0%B0%D1%80%D0%B4%D0%B8%D0%B8.jpg/500px-%D0%A4%D0%BB%D0%B0%D0%B3_%D0%90%D0%B7%D0%B3%D0%B0%D1%80%D0%B4%D0%B8%D0%B8.jpg",
+      "aliases": [
+        "Space Kingdom of Asgardia"
+      ],
+      "note": "A 'space nation' founded in 2016."
+    },
+    {
+      "id": "OUTER-BALDONIA",
+      "name": "Outer Baldonia",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Flag_of_Outer_Baldonia.svg/500px-Flag_of_Outer_Baldonia.svg.png",
+      "aliases": [
+        "Principality of Outer Baldonia"
+      ],
+      "note": "A rocky island off Nova Scotia claimed by an American businessman in 1948."
+    },
+    {
+      "id": "SAUGEAIS",
+      "name": "Saugeais",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Flag_of_Saugeais.svg/500px-Flag_of_Saugeais.svg.png",
+      "aliases": [
+        "Republic of Saugeais"
+      ],
+      "note": "Eleven villages in eastern France with a tongue-in-cheek republic since 1947."
+    },
+    {
+      "id": "AERICAN-EMPIRE",
+      "name": "Aerican Empire",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Aerica.png/500px-Aerica.png",
+      "note": "A humorous micronation founded in Canada in 1987."
+    },
+    {
+      "id": "ATLANTIUM",
+      "name": "Atlantium",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Bandera_d%27Atlantium.svg/500px-Bandera_d%27Atlantium.svg.png",
+      "aliases": [
+        "Empire of Atlantium"
+      ],
+      "note": "Founded in Sydney, Australia, in 1981."
+    },
+    {
+      "id": "AKHZIVLAND",
+      "name": "Akhzivland",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Flag_of_Akhzivland.svg/500px-Flag_of_Akhzivland.svg.png",
+      "aliases": [
+        "Akhziv"
+      ],
+      "note": "A beach on Israel's northern coast held by its founder from 1971 until his death."
+    },
+    {
+      "id": "WESTARCTICA",
+      "name": "Westarctica",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Flag_of_Westarctica.png/500px-Flag_of_Westarctica.png",
+      "aliases": [
+        "Grand Duchy of Westarctica"
+      ],
+      "note": "Claims Marie Byrd Land in Antarctica, the largest unclaimed area on Earth."
+    },
+    {
+      "id": "REPUBLIC-OF-FRESTONIA",
+      "name": "Republic of Frestonia",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Flag_of_Frestonia.svg/500px-Flag_of_Frestonia.svg.png",
+      "aliases": [
+        "Frestonia"
+      ],
+      "note": "Squatters on a London street declared independence from Britain in 1977."
+    },
+    {
+      "id": "KINGDOM-OF-NORTH-SUDAN",
+      "name": "Kingdom of North Sudan",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Flag_of_the_Kingdom_of_North_Sudan.svg/500px-Flag_of_the_Kingdom_of_North_Sudan.svg.png",
+      "aliases": [
+        "North Sudan"
+      ],
+      "note": "Bir Tawil, unclaimed land between Egypt and Sudan, claimed by an American in 2014."
+    }
+  ]
+}

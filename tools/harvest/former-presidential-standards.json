@@ -173,19 +173,6 @@
    ]
   },
   {
-   "name": "Yugoslavia",
-   "difficulty": 3,
-   "note": "Used 1949–1992.",
-   "aliases": [
-    "Yugoslavia",
-    "President of Yugoslavia"
-   ],
-   "files": [
-    "Flag of the President of Yugoslavia.svg",
-    "Standard of the President of Yugoslavia.svg"
-   ]
-  },
-  {
    "name": "Finland (1920–1978)",
    "difficulty": 3,
    "note": "Used 1920–1944 and 1946–1978.",
@@ -375,6 +362,30 @@
    ],
    "files": [
     "Flag of the President of Greece (1924–1935).svg"
+   ]
+  },
+  {
+   "name": "France (1995–2020)",
+   "difficulty": 3,
+   "note": "Used 1995–2020.",
+   "aliases": [
+    "France",
+    "President of France"
+   ],
+   "files": [
+    "Standard of the President of France (1995–2020).svg"
+   ]
+  },
+  {
+   "name": "Italy (1992–2000)",
+   "difficulty": 3,
+   "note": "Used 1992–2000.",
+   "aliases": [
+    "Italy",
+    "President of Italy"
+   ],
+   "files": [
+    "Flag of the President of Italy (1992–2000).svg"
    ]
   }
  ]

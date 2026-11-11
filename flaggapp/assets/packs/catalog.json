@@ -1443,19 +1443,34 @@
      "id": "royal-standards",
      "niche": 64,
      "level": 4,
-     "available": false
+     "title": "Royal Standards",
+     "subtitle": "Monarchs' personal flags, past and present",
+     "regionCount": 41,
+     "available": true,
+     "hasMap": false,
+     "countryFlag": "RoyalStandards/UnitedKingdom"
     },
     {
      "id": "presidential-standards",
      "niche": 70,
      "level": 4,
-     "available": false
+     "title": "Presidential Standards",
+     "subtitle": "The flags of today's presidents",
+     "regionCount": 110,
+     "available": true,
+     "hasMap": false,
+     "countryFlag": "PresidentialStandards/UnitedStates"
     },
     {
      "id": "former-presidential-standards",
      "niche": 78,
      "level": 4,
-     "available": false
+     "title": "Former Presidential Standards",
+     "subtitle": "Standards no longer flown",
+     "regionCount": 29,
+     "available": true,
+     "hasMap": false,
+     "countryFlag": "FormerPresidentialStandards/Czechoslovakia"
     }
    ]
   },
@@ -1468,13 +1483,23 @@
      "id": "micronations",
      "niche": 90,
      "level": 5,
-     "available": false
+     "title": "Micronations",
+     "subtitle": "Sealand, Seborga, Liberland and friends",
+     "regionCount": 22,
+     "available": true,
+     "hasMap": false,
+     "countryFlag": "Micronations/Sealand"
     },
     {
      "id": "pirate-flags",
      "niche": 44,
      "level": 3,
-     "available": false
+     "title": "Pirate Flags",
+     "subtitle": "Jolly Rogers of the Golden Age of Piracy",
+     "regionCount": 35,
+     "available": true,
+     "hasMap": false,
+     "countryFlag": "Pirates/JollyRoger"
     }
    ]
   },
@@ -1546,5 +1571,5 @@
    ]
   }
  ],
- "rankedFlags": 2402
+ "rankedFlags": 2639
 }
