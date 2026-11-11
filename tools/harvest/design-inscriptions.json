@@ -13,7 +13,7 @@
  ],
  "items": [
   {
-   "name": "Ethiopia  (Geʽez) (1897–1913)",
+   "name": "Ethiopia (Geʽez) (1897–1913)",
    "difficulty": 3,
    "note": "Flag of Ethiopia (1897–1913) (Geʽez).",
    "aliases": [
@@ -51,7 +51,7 @@
    ]
   },
   {
-   "name": "Russian SFSR  (Cyrillic) (1918–1920)",
+   "name": "Russian SFSR (Cyrillic) (1918–1920)",
    "difficulty": 3,
    "note": "Flag of Russian SFSR (1918–1920) (Cyrillic).",
    "aliases": [
@@ -62,18 +62,7 @@
    ]
   },
   {
-   "name": "Brazilian Integralist Action  (Greek) (1932–1937)",
-   "difficulty": 3,
-   "note": "Flag of the Brazilian Integralist Action (1932–1937) (Greek).",
-   "aliases": [
-    "Brazilian Integralist Action  (Greek)"
-   ],
-   "files": [
-    "Bandeira da Ação Integralista Brasileira.png"
-   ]
-  },
-  {
-   "name": "Lanfang Republic  (Hanzi) (1777–1884)",
+   "name": "Lanfang Republic (Hanzi) (1777–1884)",
    "difficulty": 3,
    "note": "Flag of the Lanfang Republic (1777–1884) (Hanzi).",
    "aliases": [
@@ -102,7 +91,7 @@
    ]
   },
   {
-   "name": "Rwanda  (Latin) (1962–2001)",
+   "name": "Rwanda (Latin) (1962–2001)",
    "difficulty": 3,
    "note": "Flag of Rwanda (1962–2001) (Latin).",
    "aliases": [
@@ -176,7 +165,7 @@
    ]
   },
   {
-   "name": "Islamic Republic of Afghanistan  (Arabic) (2013–2021)",
+   "name": "Islamic Republic of Afghanistan (Arabic) (2013–2021)",
    "difficulty": 3,
    "note": "Flag of the Islamic Republic of Afghanistan (2013–2021) (Arabic).",
    "aliases": [

@@ -101,7 +101,7 @@
     "Spirit of 76"
    ],
    "files": [
-    "Bennington flag.svg"
+    "Bennington Flag.svg"
    ]
   },
   {
@@ -112,7 +112,7 @@
     "John Paul Jones"
    ],
    "files": [
-    "Serapis flag.svg"
+    "Serapis Flag.svg"
    ]
   },
   {
@@ -135,7 +135,7 @@
     "California Republic"
    ],
    "files": [
-    "Bear Flag Revolt flag.svg"
+    "First Bear Flag of California (1846).svg"
    ]
   },
   {
@@ -151,30 +151,6 @@
    ]
   },
   {
-   "name": "Union Flag (1606)",
-   "difficulty": 1,
-   "note": "The first Union Flag, combining England's and Scotland's crosses.",
-   "aliases": [
-    "King's Colours",
-    "Great Britain"
-   ],
-   "files": [
-    "Flag of Great Britain (1707–1800).svg"
-   ]
-  },
-  {
-   "name": "Commonwealth of England",
-   "difficulty": 3,
-   "note": "The Protectorate's flag, 1658–1659.",
-   "aliases": [
-    "Protectorate"
-   ],
-   "files": [
-    "Flag of The Protectorate (1658-1659).svg",
-    "Flag of the Commonwealth of England (1649-1651).svg"
-   ]
-  },
-  {
    "name": "Cross of Burgundy",
    "difficulty": 2,
    "note": "Spain's military flag from the 16th century, carried to the Americas.",
@@ -183,19 +159,6 @@
    ],
    "files": [
     "Flag of Cross of Burgundy.svg"
-   ]
-  },
-  {
-   "name": "Beauceant",
-   "difficulty": 2,
-   "note": "The black-and-white banner of the Knights Templar.",
-   "aliases": [
-    "Knights Templar",
-    "Templars"
-   ],
-   "files": [
-    "Beauceant.svg",
-    "Bauceant.svg"
    ]
   },
   {
@@ -254,8 +217,7 @@
     "Irish Citizen Army"
    ],
    "files": [
-    "Starry Plough flag (original).svg",
-    "Starry Plough flag.svg"
+    "Starry Plough flag (with fringe).svg"
    ]
   },
   {
@@ -306,29 +268,6 @@
    ]
   },
   {
-   "name": "Liberty Tree flag",
-   "difficulty": 3,
-   "note": "A 1765 flag of the Sons of Liberty.",
-   "aliases": [
-    "Sons of Liberty",
-    "Rebellious Stripes"
-   ],
-   "files": [
-    "Sons of Liberty flag.svg"
-   ]
-  },
-  {
-   "name": "Appeal to Heaven",
-   "difficulty": 2,
-   "note": "The Pine Tree Flag of George Washington's cruisers, 1775.",
-   "aliases": [
-    "Pine Tree Flag"
-   ],
-   "files": [
-    "Pine Tree Flag.svg"
-   ]
-  },
-  {
    "name": "Eureka Flag",
    "difficulty": 2,
    "note": "Flown at the Eureka Stockade rebellion in Australia, 1854.",
@@ -360,50 +299,6 @@
    "files": [
     "Canadian Red Ensign (1957-1965).svg",
     "Canadian Red Ensign 1957-1965.svg"
-   ]
-  },
-  {
-   "name": "Pearson Pennant",
-   "difficulty": 3,
-   "note": "Lester Pearson's 1964 proposal for Canada's flag.",
-   "aliases": [
-    "Pearson flag"
-   ],
-   "files": [
-    "Pearson Pennant.svg"
-   ]
-  },
-  {
-   "name": "Flag of the Ottoman Navy (1793)",
-   "difficulty": 3,
-   "note": "The Ottoman naval flag of 1793.",
-   "aliases": [],
-   "files": [
-    "Ottoman Navy Flag (1793).svg",
-    "Flag of the Ottoman Empire (1793–1844).svg"
-   ]
-  },
-  {
-   "name": "Zulfiqar flag",
-   "difficulty": 3,
-   "note": "A flag with the sword of Ali, used in the Islamic world.",
-   "aliases": [
-    "Zulfiqar"
-   ],
-   "files": [
-    "Zulfiqar flag.svg",
-    "Ottoman Zulfikar flag.svg"
-   ]
-  },
-  {
-   "name": "Black Standard",
-   "difficulty": 3,
-   "note": "The Abbasid black banner.",
-   "aliases": [
-    "Rayat al-Uqab"
-   ],
-   "files": [
-    "Flag of the Abbasid Caliphate.svg"
    ]
   },
   {
@@ -477,18 +372,6 @@
    ]
   },
   {
-   "name": "Banner of Arms of Wales",
-   "difficulty": 3,
-   "note": "The arms of the princes of Gwynedd.",
-   "aliases": [
-    "Gwynedd"
-   ],
-   "files": [
-    "Banner of the Princes of Wales.svg",
-    "Royal Badge of Wales (1953).svg"
-   ]
-  },
-  {
    "name": "Senyera of Aragon",
    "difficulty": 2,
    "note": "The red and gold stripes of the Crown of Aragon.",
@@ -497,32 +380,6 @@
    ],
    "files": [
     "Royal Banner of Aragón.svg"
-   ]
-  },
-  {
-   "name": "White flag",
-   "difficulty": 1,
-   "note": "The flag of truce and surrender.",
-   "aliases": [
-    "Surrender",
-    "Truce"
-   ],
-   "files": [
-    "White flag icon.svg",
-    "White flag.svg"
-   ]
-  },
-  {
-   "name": "Rainbow peace flag",
-   "difficulty": 2,
-   "note": "The Italian PACE flag, first used in 1961.",
-   "aliases": [
-    "PACE",
-    "Peace"
-   ],
-   "files": [
-    "Peace flag.svg",
-    "Bandiera della pace.svg"
    ]
   }
  ]

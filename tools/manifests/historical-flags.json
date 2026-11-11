@@ -1,0 +1,344 @@
+{
+  "id": "historical-flags",
+  "title": "Historical Flags",
+  "subtitle": "Raven banners, revolutions and famous flags of the past",
+  "category": "historical",
+  "group": "Historical flags",
+  "folder": "HistoricalFlags",
+  "ignoredWords": [
+    "flag",
+    "banner",
+    "the",
+    "of"
+  ],
+  "source": "none",
+  "flags": "custom",
+  "regions": [
+    {
+      "id": "RAVEN-BANNER",
+      "name": "Raven banner",
+      "difficulty": 1,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Raven_Banner.svg/500px-Raven_Banner.svg.png",
+      "aliases": [
+        "Raven flag",
+        "Hrafnsmerki"
+      ],
+      "note": "Viking era. Flown by Norse chieftains; said to flap its wings before a victory."
+    },
+    {
+      "id": "ORIFLAMME",
+      "name": "Oriflamme",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Oriflamme.svg/500px-Oriflamme.svg.png",
+      "aliases": [],
+      "note": "The sacred red battle standard of the French kings, from the 12th century."
+    },
+    {
+      "id": "LABARUM",
+      "name": "Labarum",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Labarum_of_Constantine_the_Great.svg/500px-Labarum_of_Constantine_the_Great.svg.png",
+      "aliases": [
+        "Chi-Rho"
+      ],
+      "note": "Constantine the Great's standard with the Chi-Rho, from AD 312."
+    },
+    {
+      "id": "ROMAN-VEXILLUM",
+      "name": "Roman vexillum",
+      "difficulty": 1,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Vexilloid_of_the_Roman_Empire.svg/500px-Vexilloid_of_the_Roman_Empire.svg.png",
+      "aliases": [
+        "Vexillum",
+        "SPQR"
+      ],
+      "note": "A Roman military standard with SPQR."
+    },
+    {
+      "id": "BETSY-ROSS-FLAG",
+      "name": "Betsy Ross flag",
+      "difficulty": 1,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Flag_of_the_United_States_%281777%E2%80%931795%29.svg/500px-Flag_of_the_United_States_%281777%E2%80%931795%29.svg.png",
+      "aliases": [
+        "Betsy Ross"
+      ],
+      "note": "An early US flag with 13 stars in a circle, 1777."
+    },
+    {
+      "id": "GRAND-UNION-FLAG",
+      "name": "Grand Union Flag",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Flag_of_the_United_States_%281776%E2%80%931777%29.svg/500px-Flag_of_the_United_States_%281776%E2%80%931777%29.svg.png",
+      "aliases": [
+        "Continental Colors",
+        "Continental Union Flag"
+      ],
+      "note": "The first flag of the United Colonies, 1775–1777."
+    },
+    {
+      "id": "GADSDEN-FLAG",
+      "name": "Gadsden flag",
+      "difficulty": 1,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Gadsden_flag.svg/500px-Gadsden_flag.svg.png",
+      "aliases": [
+        "Don't Tread on Me"
+      ],
+      "note": "'Don't tread on me', designed in 1775."
+    },
+    {
+      "id": "BENNINGTON-FLAG",
+      "name": "Bennington flag",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Bennington_Flag.svg/500px-Bennington_Flag.svg.png",
+      "aliases": [
+        "Spirit of 76"
+      ],
+      "note": "A Revolutionary War-era flag with '76'."
+    },
+    {
+      "id": "SERAPIS-FLAG",
+      "name": "Serapis flag",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Serapis_Flag.svg/500px-Serapis_Flag.svg.png",
+      "aliases": [
+        "John Paul Jones"
+      ],
+      "note": "Flown by John Paul Jones in 1779."
+    },
+    {
+      "id": "STAR-SPANGLED-BANNER",
+      "name": "Star-Spangled Banner",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Flag_of_the_United_States_%281795-1818%29.svg/500px-Flag_of_the_United_States_%281795-1818%29.svg.png",
+      "aliases": [
+        "15-star flag"
+      ],
+      "note": "The 15-star flag of 1795–1818 that inspired the US anthem."
+    },
+    {
+      "id": "BEAR-FLAG",
+      "name": "Bear Flag",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/First_Bear_Flag_of_California_%281846%29.svg/500px-First_Bear_Flag_of_California_%281846%29.svg.png",
+      "aliases": [
+        "California Republic"
+      ],
+      "note": "The 1846 Bear Flag of the California Republic."
+    },
+    {
+      "id": "BURNET-FLAG",
+      "name": "Burnet flag",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Flag_of_the_Republic_of_Texas_%281836%E2%80%931839%29.svg/500px-Flag_of_the_Republic_of_Texas_%281836%E2%80%931839%29.svg.png",
+      "aliases": [
+        "Republic of Texas"
+      ],
+      "note": "The Republic of Texas's first national flag, 1836–1839."
+    },
+    {
+      "id": "CROSS-OF-BURGUNDY",
+      "name": "Cross of Burgundy",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Flag_of_Cross_of_Burgundy.svg/500px-Flag_of_Cross_of_Burgundy.svg.png",
+      "aliases": [
+        "Burgundy cross"
+      ],
+      "note": "Spain's military flag from the 16th century, carried to the Americas."
+    },
+    {
+      "id": "KNIGHTS-TEMPLAR-CROSS",
+      "name": "Knights Templar cross",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Cross_of_the_Knights_Templar.svg/500px-Cross_of_the_Knights_Templar.svg.png",
+      "aliases": [
+        "Templar cross"
+      ],
+      "note": "The red cross of the Templars."
+    },
+    {
+      "id": "TEUTONIC-ORDER",
+      "name": "Teutonic Order",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Flag_of_the_Teutonic_Order.svg/500px-Flag_of_the_Teutonic_Order.svg.png",
+      "aliases": [
+        "Teutonic Knights"
+      ],
+      "note": "The black cross of the Teutonic Knights."
+    },
+    {
+      "id": "KNIGHTS-HOSPITALLER",
+      "name": "Knights Hospitaller",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Flag_of_the_Order_of_St._John_%28various%29.svg/500px-Flag_of_the_Order_of_St._John_%28various%29.svg.png",
+      "aliases": [
+        "Order of St John",
+        "Hospitallers"
+      ],
+      "note": "The white cross on red of the Order of St John."
+    },
+    {
+      "id": "IRISH-REPUBLIC-EASTER-RISING",
+      "name": "Irish Republic (Easter Rising)",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Irish_Republic_Flag.svg/500px-Irish_Republic_Flag.svg.png",
+      "aliases": [
+        "Easter Rising",
+        "Irish Republic"
+      ],
+      "note": "Flown over the GPO in Dublin in the 1916 Easter Rising."
+    },
+    {
+      "id": "STARRY-PLOUGH",
+      "name": "Starry Plough",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Starry_Plough_flag_%28with_fringe%29.svg/500px-Starry_Plough_flag_%28with_fringe%29.svg.png",
+      "aliases": [
+        "Irish Citizen Army"
+      ],
+      "note": "The Irish Citizen Army's flag, 1914."
+    },
+    {
+      "id": "HARP-FLAG-GREEN-FLAG",
+      "name": "Harp flag (Green Flag)",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Green_harp_flag_of_Ireland.svg/500px-Green_harp_flag_of_Ireland.svg.png",
+      "aliases": [
+        "Green Flag",
+        "Irish harp"
+      ],
+      "note": "Ireland's green harp flag, used since the 17th century."
+    },
+    {
+      "id": "TRICOLORE-OF-1794",
+      "name": "Tricolore of 1794",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Flag_of_France_%281790%E2%80%931794%29.svg/500px-Flag_of_France_%281790%E2%80%931794%29.svg.png",
+      "aliases": [
+        "France 1790"
+      ],
+      "note": "France's tricolour as first adopted, with red at the hoist."
+    },
+    {
+      "id": "KINGDOM-OF-FRANCE-FLEUR-DE-LIS",
+      "name": "Kingdom of France (fleur-de-lis)",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Royal_flag_of_France.svg/500px-Royal_flag_of_France.svg.png",
+      "aliases": [
+        "Bourbon flag",
+        "Royal France"
+      ],
+      "note": "The royal white flag of Bourbon France."
+    },
+    {
+      "id": "BONNIE-BLUE-FLAG",
+      "name": "Bonnie Blue Flag",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Bonnie_Blue_Flag.svg/500px-Bonnie_Blue_Flag.svg.png",
+      "aliases": [
+        "Republic of West Florida",
+        "West Florida"
+      ],
+      "note": "A single white star on blue, first flown by the Republic of West Florida in 1810."
+    },
+    {
+      "id": "EUREKA-FLAG",
+      "name": "Eureka Flag",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Eureka_Flag.svg/500px-Eureka_Flag.svg.png",
+      "aliases": [
+        "Southern Cross",
+        "Eureka Stockade"
+      ],
+      "note": "Flown at the Eureka Stockade rebellion in Australia, 1854."
+    },
+    {
+      "id": "AUSTRALIAN-RED-ENSIGN",
+      "name": "Australian Red Ensign",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Australian_Red_Ensign.svg/500px-Australian_Red_Ensign.svg.png",
+      "aliases": [],
+      "note": "Australia's merchant ensign, flown on land by many until 1954."
+    },
+    {
+      "id": "CANADIAN-RED-ENSIGN",
+      "name": "Canadian Red Ensign",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Flag_of_Canada_%281957%E2%80%931965%29.svg/500px-Flag_of_Canada_%281957%E2%80%931965%29.svg.png",
+      "aliases": [
+        "Red Ensign"
+      ],
+      "note": "Canada's flag in practice until the Maple Leaf of 1965."
+    },
+    {
+      "id": "FLAG-OF-THE-ARAB-REVOLT",
+      "name": "Flag of the Arab Revolt",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Flag_of_Hejaz_%281917%29.svg/500px-Flag_of_Hejaz_%281917%29.svg.png",
+      "aliases": [
+        "Arab Revolt"
+      ],
+      "note": "The 1916 revolt against the Ottomans; the model for many Arab flags."
+    },
+    {
+      "id": "YELLOW-DRAGON-FLAG",
+      "name": "Yellow Dragon Flag",
+      "difficulty": 1,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Flag_of_China_%281889%E2%80%931912%29.svg/500px-Flag_of_China_%281889%E2%80%931912%29.svg.png",
+      "aliases": [
+        "Qing flag"
+      ],
+      "note": "The Qing dynasty's flag, 1889–1912."
+    },
+    {
+      "id": "FIVE-COLOURED-FLAG",
+      "name": "Five-Coloured Flag",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Flag_of_China_%281912%E2%80%931928%29.svg/500px-Flag_of_China_%281912%E2%80%931928%29.svg.png",
+      "aliases": [
+        "Five Races Under One Union"
+      ],
+      "note": "The Republic of China's first flag, 1912–1928."
+    },
+    {
+      "id": "TRICOLOUR-OF-HAITI-1803",
+      "name": "Tricolour of Haiti (1803)",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Flag_of_Haiti_%281803%E2%80%931804%29.svg/500px-Flag_of_Haiti_%281803%E2%80%931804%29.svg.png",
+      "aliases": [
+        "Haiti 1803"
+      ],
+      "note": "Made by tearing the white out of the French tricolour."
+    },
+    {
+      "id": "VEXILLOID-OF-THE-ACHAEMENID-EMPIRE",
+      "name": "Vexilloid of the Achaemenid Empire",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Standard_of_Cyrus_the_Great.svg/500px-Standard_of_Cyrus_the_Great.svg.png",
+      "aliases": [
+        "Derafsh Shahbazi",
+        "Achaemenid"
+      ],
+      "note": "The falcon standard of Cyrus the Great."
+    },
+    {
+      "id": "DERAFSH-KAVIANI",
+      "name": "Derafsh Kaviani",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Derafsh_Kaviani_flag_of_the_late_Sassanid_Empire.svg/500px-Derafsh_Kaviani_flag_of_the_late_Sassanid_Empire.svg.png",
+      "aliases": [
+        "Kaviani"
+      ],
+      "note": "The legendary royal banner of the Sasanian kings."
+    },
+    {
+      "id": "SENYERA-OF-ARAGON",
+      "name": "Senyera of Aragon",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Royal_Banner_of_Arag%C3%B3n.svg/500px-Royal_Banner_of_Arag%C3%B3n.svg.png",
+      "aliases": [
+        "Aragon"
+      ],
+      "note": "The red and gold stripes of the Crown of Aragon."
+    }
+  ]
+}

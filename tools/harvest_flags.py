@@ -40,6 +40,11 @@ PACE = {"www.wikidata.org": 1.0, "en.wikipedia.org": 3.0, "commons.wikimedia.org
 # Files on an item that are never the flag we want.
 SKIP_FILES = re.compile(r"fictitious|fictional|proposed|proposal|variant|unofficial version", re.I)
 
+# Flags of regimes and movements built on hatred are never bundled, even when a source
+# list (e.g. Wikipedia's list of flags by design) includes them.
+HATE = re.compile(r"confederate|integralist|nazi|swastika|ustaše|iron guard|arrow cross|fascis|ku klux|"
+                  r"islamic state of iraq|\bisis\b|slavic union|interahamwe", re.I)
+
 _last = {}
 
 
@@ -58,6 +63,7 @@ def fetch(url, binary=False, tries=40):
         with open(cached, encoding="utf-8") as f:
             return json.load(f)
     host = urllib.parse.urlparse(url).netloc
+    long_waits = 0
     for attempt in range(tries):
         _wait(host)
         try:
@@ -77,6 +83,10 @@ def fetch(url, binary=False, tries=40):
             retry_after = e.headers.get("Retry-After")
             if retry_after and retry_after.isdigit():
                 delay = int(retry_after) + 2
+                long_waits += delay >= 300
+                if binary and long_waits > 0:
+                    print(f"    giving up on {url} for now", flush=True)
+                    return None
                 print(f"    {host} asks to wait {delay}s", flush=True)
                 time.sleep(delay)
                 continue
@@ -93,17 +103,17 @@ def fetch(url, binary=False, tries=40):
 THUMB_WIDTH = 500
 
 
-def commons_url(filename, thumb=True):
+def commons_url(filename, thumb=True, width=None):
     """The upload.wikimedia.org URL of a Commons file (by default its 500px PNG thumbnail),
     without an API call."""
     name = filename.replace(" ", "_")
     name = name[0].upper() + name[1:]
     digest = hashlib.md5(name.encode("utf-8")).hexdigest()
     path = f"{digest[0]}/{digest[:2]}/{urllib.parse.quote(name)}"
-    if not thumb or name.lower().endswith(".gif"):
+    if not thumb:
         return f"https://upload.wikimedia.org/wikipedia/commons/{path}"
     suffix = ".png" if name.lower().endswith(".svg") else ""
-    return f"https://upload.wikimedia.org/wikipedia/commons/thumb/{path}/{THUMB_WIDTH}px-{urllib.parse.quote(name)}{suffix}"
+    return f"https://upload.wikimedia.org/wikipedia/commons/thumb/{path}/{width or THUMB_WIDTH}px-{urllib.parse.quote(name)}{suffix}"
 
 
 def fetch_file(filename):
@@ -113,11 +123,16 @@ def fetch_file(filename):
     if known is None:
         return None
     filename = known
-    for url in (commons_url(filename), commons_url(filename, thumb=False)):
+    urls = [commons_url(filename)]
+    if not filename.lower().endswith(".svg"):
+        # Smaller standard sizes first; the original last (Wikimedia limits originals hardest).
+        urls += [commons_url(filename, width=w) for w in (330, 250)] + [commons_url(filename, thumb=False)]
+    cached = next((u for u in urls if os.path.exists(cache_path(u))), None)
+    if cached:
+        return cached
+    for url in urls:
         if download(url):
             return url
-        if filename.lower().endswith(".svg"):
-            break
     return None
 
 
@@ -295,6 +310,9 @@ def harvest(path):
 
     regions, problems, seen = [], [], set()
     for item in items:
+        if HATE.search(json.dumps(item, ensure_ascii=False)):
+            problems.append(f"{item['name']}: left out (a symbol of hate)")
+            continue
         name = item["name"]
         url = None
         if "asset" in item:

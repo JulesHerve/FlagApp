@@ -334,6 +334,28 @@
         "President of Greece"
       ],
       "note": "Used 1924–1935."
+    },
+    {
+      "id": "FRANCE-19952020",
+      "name": "France (1995–2020)",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Standard_of_the_President_of_France_%281995%E2%80%932020%29.svg/500px-Standard_of_the_President_of_France_%281995%E2%80%932020%29.svg.png",
+      "aliases": [
+        "France",
+        "President of France"
+      ],
+      "note": "Used 1995–2020."
+    },
+    {
+      "id": "ITALY-19922000",
+      "name": "Italy (1992–2000)",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Flag_of_the_President_of_Italy_%281992%E2%80%932000%29.svg/500px-Flag_of_the_President_of_Italy_%281992%E2%80%932000%29.svg.png",
+      "aliases": [
+        "Italy",
+        "President of Italy"
+      ],
+      "note": "Used 1992–2000."
     }
   ]
 }

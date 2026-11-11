@@ -1,0 +1,1300 @@
+{
+  "id": "design-stars-suns-moons",
+  "title": "Stars, Suns & Moons",
+  "subtitle": "Celestial flags",
+  "category": "design",
+  "group": "Flags by design",
+  "folder": "Design",
+  "flagNote": "From Wikipedia's list of flags by design.",
+  "ignoredWords": [
+    "flag",
+    "of",
+    "the"
+  ],
+  "source": "none",
+  "flags": "custom",
+  "regions": [
+    {
+      "id": "ABKHAZIA",
+      "name": "Abkhazia",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Flag_of_the_Republic_of_Abkhazia.svg/500px-Flag_of_the_Republic_of_Abkhazia.svg.png",
+      "aliases": [],
+      "note": "Flag of Abkhazia."
+    },
+    {
+      "id": "AFRICAN-UNION",
+      "name": "African Union",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Flag_of_the_African_Union.svg/500px-Flag_of_the_African_Union.svg.png",
+      "aliases": [],
+      "note": "Flag of the African Union."
+    },
+    {
+      "id": "ALGERIA",
+      "name": "Algeria",
+      "difficulty": 1,
+      "flag": {
+        "asset": "Countries/Algeria"
+      },
+      "aliases": [],
+      "note": "Flag of Algeria."
+    },
+    {
+      "id": "AUSTRALIA",
+      "name": "Australia",
+      "difficulty": 1,
+      "flag": {
+        "asset": "Countries/Australia"
+      },
+      "aliases": [],
+      "note": "Flag of Australia."
+    },
+    {
+      "id": "AMAZONAS",
+      "name": "Amazonas",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Bandeira_do_Amazonas.svg/500px-Bandeira_do_Amazonas.svg.png",
+      "aliases": [],
+      "note": "Flag of Amazonas."
+    },
+    {
+      "id": "ASSYRIAN-FLAG",
+      "name": "Assyrian flag",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Flag_of_the_Assyrians.svg/500px-Flag_of_the_Assyrians.svg.png",
+      "aliases": [],
+      "note": "Assyrian flag."
+    },
+    {
+      "id": "AZERBAIJAN-DEMOCRATIC-REPUBLIC",
+      "name": "Azerbaijan Democratic Republic",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Flag_of_the_Democratic_Republic_of_Azerbaijan_%281918%29.svg/500px-Flag_of_the_Democratic_Republic_of_Azerbaijan_%281918%29.svg.png",
+      "aliases": [],
+      "note": "Flag of the Azerbaijan Democratic Republic."
+    },
+    {
+      "id": "BOSNIA-AND-HERZEGOVINA",
+      "name": "Bosnia and Herzegovina",
+      "difficulty": 1,
+      "flag": {
+        "asset": "Countries/BosniaAndHerzegovina"
+      },
+      "aliases": [],
+      "note": "Flag of Bosnia and Herzegovina."
+    },
+    {
+      "id": "BURKINA-FASO",
+      "name": "Burkina Faso",
+      "difficulty": 1,
+      "flag": {
+        "asset": "Countries/BurkinaFaso"
+      },
+      "aliases": [],
+      "note": "Flag of Burkina Faso."
+    },
+    {
+      "id": "CAMEROON",
+      "name": "Cameroon",
+      "difficulty": 1,
+      "flag": {
+        "asset": "Countries/Cameroon"
+      },
+      "aliases": [],
+      "note": "Flag of Cameroon."
+    },
+    {
+      "id": "CAPE-VERDE",
+      "name": "Cape Verde",
+      "difficulty": 1,
+      "flag": {
+        "asset": "Countries/CaboVerde"
+      },
+      "aliases": [],
+      "note": "Flag of Cape Verde."
+    },
+    {
+      "id": "CATALAN-INDEPENDENCE-MOVEMENT",
+      "name": "Catalan independence movement",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Estelada_blava.svg/500px-Estelada_blava.svg.png",
+      "aliases": [],
+      "note": "Flag of the Catalan independence movement."
+    },
+    {
+      "id": "CENTRAL-AFRICAN-REPUBLIC",
+      "name": "Central African Republic",
+      "difficulty": 1,
+      "flag": {
+        "asset": "Countries/CentralAfricanRepublic"
+      },
+      "aliases": [],
+      "note": "Flag of the Central African Republic."
+    },
+    {
+      "id": "CENTRAL-COMMISSION-FOR-THE-NAVIGATION-OF-THE-RHINE",
+      "name": "Central Commission for the Navigation of the Rhine",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Commission_centrale_pour_la_navigation_du_Rhin_-_Drapeau.svg/500px-Commission_centrale_pour_la_navigation_du_Rhin_-_Drapeau.svg.png",
+      "aliases": [],
+      "note": "Flag of the Central Commission for the Navigation of the Rhine."
+    },
+    {
+      "id": "CHICAGO",
+      "name": "Chicago",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Flag_of_Chicago%2C_Illinois.svg/500px-Flag_of_Chicago%2C_Illinois.svg.png",
+      "aliases": [],
+      "note": "Flag of Chicago, Illinois, United States."
+    },
+    {
+      "id": "CHILE",
+      "name": "Chile",
+      "difficulty": 1,
+      "flag": {
+        "asset": "Countries/Chile"
+      },
+      "aliases": [],
+      "note": "Flag of Chile."
+    },
+    {
+      "id": "PEOPLE-S-REPUBLIC-OF-CHINA",
+      "name": "People's Republic of China",
+      "difficulty": 1,
+      "flag": {
+        "asset": "Countries/China"
+      },
+      "aliases": [],
+      "note": "Flag of the People's Republic of China."
+    },
+    {
+      "id": "COMECON",
+      "name": "Comecon",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Flag_of_Comecon.svg/500px-Flag_of_Comecon.svg.png",
+      "aliases": [],
+      "note": "Flag of Comecon."
+    },
+    {
+      "id": "COMMUNITY-OF-MADRID-WHITE-5-POINTED-STARS",
+      "name": "Community of Madrid (white 5-pointed stars)",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Flag_of_the_Community_of_Madrid.svg/500px-Flag_of_the_Community_of_Madrid.svg.png",
+      "aliases": [],
+      "note": "Flag of the Community of Madrid (white 5-pointed stars)."
+    },
+    {
+      "id": "COMOROS",
+      "name": "Comoros",
+      "difficulty": 1,
+      "flag": {
+        "asset": "Countries/Comoros"
+      },
+      "aliases": [],
+      "note": "Flag of the Comoros."
+    },
+    {
+      "id": "COOK-ISLANDS",
+      "name": "Cook Islands",
+      "difficulty": 1,
+      "flag": {
+        "asset": "Territories/CookIslands"
+      },
+      "aliases": [],
+      "note": "Flag of the Cook Islands."
+    },
+    {
+      "id": "CUBA",
+      "name": "Cuba",
+      "difficulty": 1,
+      "flag": {
+        "asset": "Countries/Cuba"
+      },
+      "aliases": [],
+      "note": "Flag of Cuba."
+    },
+    {
+      "id": "DJIBOUTI",
+      "name": "Djibouti",
+      "difficulty": 1,
+      "flag": {
+        "asset": "Countries/Djibouti"
+      },
+      "aliases": [],
+      "note": "Flag of Djibouti."
+    },
+    {
+      "id": "DOMINICA",
+      "name": "Dominica",
+      "difficulty": 1,
+      "flag": {
+        "asset": "Countries/Dominica"
+      },
+      "aliases": [],
+      "note": "Flag of Dominica."
+    },
+    {
+      "id": "DEMOCRATIC-REPUBLIC-OF-THE-CONGO",
+      "name": "Democratic Republic of the Congo",
+      "difficulty": 1,
+      "flag": {
+        "asset": "Countries/DemocraticRepublicOfTheCongo"
+      },
+      "aliases": [],
+      "note": "Flag of the Democratic Republic of the Congo."
+    },
+    {
+      "id": "CITIZEN-OF-THE-WORLD-FLAG-GEORGE-DIBBERN",
+      "name": "Citizen of the World Flag (George Dibbern)",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Citizen_of_the_World_Flag.svg/500px-Citizen_of_the_World_Flag.svg.png",
+      "aliases": [],
+      "note": "Citizen of the World Flag (George Dibbern)."
+    },
+    {
+      "id": "EARTH-JAMES-WILLIAM-VAN-KIRK",
+      "name": "Earth (James William van Kirk)",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Peace_Congress_flag.svg/500px-Peace_Congress_flag.svg.png",
+      "aliases": [],
+      "note": "Flag of Earth (James William van Kirk)."
+    },
+    {
+      "id": "EAST-AFRICAN-COMMUNITY-19671977",
+      "name": "East African Community (1967–1977)",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Flag_of_the_East_African_Community_%281967-1977%29.svg/500px-Flag_of_the_East_African_Community_%281967-1977%29.svg.png",
+      "aliases": [
+        "East African Community"
+      ],
+      "note": "Flag of the East African Community (1967–1977)."
+    },
+    {
+      "id": "EAST-TURKESTAN-INDEPENDENCE-MOVEMENT",
+      "name": "East Turkestan independence movement",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Kokbayraq_flag.svg/500px-Kokbayraq_flag.svg.png",
+      "aliases": [],
+      "note": "Flag of the East Turkestan independence movement."
+    },
+    {
+      "id": "ETHIOPIA-PENTAGRAM",
+      "name": "Ethiopia (pentagram)",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Flag_of_Ethiopia.svg/500px-Flag_of_Ethiopia.svg.png",
+      "aliases": [],
+      "note": "Flag of Ethiopia (pentagram)."
+    },
+    {
+      "id": "EUROPE",
+      "name": "Europe",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Flag_of_Europe.svg/500px-Flag_of_Europe.svg.png",
+      "aliases": [],
+      "note": "Flag of Europe."
+    },
+    {
+      "id": "EUROPEAN-COAL-AND-STEEL-COMMUNITY",
+      "name": "European Coal and Steel Community",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Flag_of_the_European_Coal_and_Steel_Community_12_Star_Version.svg/500px-Flag_of_the_European_Coal_and_Steel_Community_12_Star_Version.svg.png",
+      "aliases": [],
+      "note": "Flag of the European Coal and Steel Community."
+    },
+    {
+      "id": "EUROPEAN-MARITIME-FORCE",
+      "name": "European Maritime Force",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/EUROMARFOR_Flag.svg/500px-EUROMARFOR_Flag.svg.png",
+      "aliases": [],
+      "note": "Flag of the European Maritime Force."
+    },
+    {
+      "id": "GALICIAN-INDEPENDENCE-MOVEMENT",
+      "name": "Galician independence movement",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Bandeira_galega_socialista.svg/500px-Bandeira_galega_socialista.svg.png",
+      "aliases": [],
+      "note": "Flag of the Galician independence movement."
+    },
+    {
+      "id": "GRENADA",
+      "name": "Grenada",
+      "difficulty": 1,
+      "flag": {
+        "asset": "Countries/Grenada"
+      },
+      "aliases": [],
+      "note": "Flag of Grenada."
+    },
+    {
+      "id": "GHANA",
+      "name": "Ghana",
+      "difficulty": 1,
+      "flag": {
+        "asset": "Countries/Ghana"
+      },
+      "aliases": [],
+      "note": "Flag of Ghana."
+    },
+    {
+      "id": "GUINEA-BISSAU",
+      "name": "Guinea-Bissau",
+      "difficulty": 1,
+      "flag": {
+        "asset": "Countries/GuineaBissau"
+      },
+      "aliases": [],
+      "note": "Flag of Guinea-Bissau."
+    },
+    {
+      "id": "HONDURAS",
+      "name": "Honduras",
+      "difficulty": 1,
+      "flag": {
+        "asset": "Countries/Honduras"
+      },
+      "aliases": [],
+      "note": "Flag of Honduras."
+    },
+    {
+      "id": "INDIANA",
+      "name": "Indiana",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Flag_of_Indiana.svg/500px-Flag_of_Indiana.svg.png",
+      "aliases": [],
+      "note": "Flag of Indiana, United States."
+    },
+    {
+      "id": "ISKOLAT",
+      "name": "Iskolat",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Iskolata_karogs.svg/500px-Iskolata_karogs.svg.png",
+      "aliases": [],
+      "note": "Flag of the Iskolat."
+    },
+    {
+      "id": "ISRAEL-BLUE-6-POINTED-STAR-STAR-OF-DAVID",
+      "name": "Israel (blue 6-pointed star – Star of David)",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Flag_of_Israel.svg/500px-Flag_of_Israel.svg.png",
+      "aliases": [],
+      "note": "Flag of Israel (blue 6-pointed star – Star of David)."
+    },
+    {
+      "id": "JORDAN",
+      "name": "Jordan",
+      "difficulty": 1,
+      "flag": {
+        "asset": "Countries/Jordan"
+      },
+      "aliases": [],
+      "note": "Flag of Jordan."
+    },
+    {
+      "id": "KAZAKH-SSR-AND-KAZAKHSTAN-19531992",
+      "name": "Kazakh SSR and Kazakhstan (1953–1992)",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Flag_of_the_Kazakh_Soviet_Socialist_Republic_%281953%E2%80%931991%29%3B_Flag_of_Kazakhstan_%281991%E2%80%931992%29.svg/500px-Flag_of_the_Kazakh_Soviet_Socialist_Republic_%281953%E2%80%931991%29%3B_Flag_of_Kazakhstan_%281991%E2%80%931992%29.svg.png",
+      "aliases": [
+        "Kazakh SSR and Kazakhstan"
+      ],
+      "note": "Flag of the Kazakh SSR and Kazakhstan (1953–1992)."
+    },
+    {
+      "id": "KOSOVO",
+      "name": "Kosovo",
+      "difficulty": 1,
+      "flag": {
+        "asset": "PartiallyRecognised/Kosovo"
+      },
+      "aliases": [],
+      "note": "Flag of Kosovo."
+    },
+    {
+      "id": "KIRGHIZ-SSR-AND-KYRGYSTAN-HAMMER-AND-SICKLE-19521992",
+      "name": "Kirghiz SSR and Kyrgystan (hammer and sickle) (1952–1992)",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Flag_of_the_Kirghiz_Soviet_Socialist_Republic_%281952%E2%80%931991%29%3B_Flag_of_Kyrgyzstan_%281991%E2%80%931992%29.svg/500px-Flag_of_the_Kirghiz_Soviet_Socialist_Republic_%281952%E2%80%931991%29%3B_Flag_of_Kyrgyzstan_%281991%E2%80%931992%29.svg.png",
+      "aliases": [
+        "Kirghiz SSR and Kyrgystan  (hammer and sickle)"
+      ],
+      "note": "Flag of the Kirghiz SSR and Kyrgystan (1952–1992) (hammer and sickle)."
+    },
+    {
+      "id": "LEAGUE-OF-NATIONS",
+      "name": "League of Nations",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Flag_of_the_League_of_Nations_%281939%29.svg/500px-Flag_of_the_League_of_Nations_%281939%29.svg.png",
+      "aliases": [],
+      "note": "Flag of the League of Nations."
+    },
+    {
+      "id": "LIBERIA",
+      "name": "Liberia",
+      "difficulty": 1,
+      "flag": {
+        "asset": "Countries/Liberia"
+      },
+      "aliases": [],
+      "note": "Flag of Liberia."
+    },
+    {
+      "id": "LUHANSK-PEOPLE-S-REPUBLIC-OCTOBER-2014-2017",
+      "name": "Luhansk People's Republic (October 2014 – 2017)",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Flag_of_the_Lugansk_People%27s_Republic_%28Late_2014%29.svg/500px-Flag_of_the_Lugansk_People%27s_Republic_%28Late_2014%29.svg.png",
+      "aliases": [],
+      "note": "Flag of the Luhansk People's Republic (October 2014 – 2017)."
+    },
+    {
+      "id": "LUHANSK-PEOPLE-S-REPUBLIC-2017",
+      "name": "Luhansk People's Republic (2017)",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Nouveau_drapeau_Lougansk.svg/500px-Nouveau_drapeau_Lougansk.svg.png",
+      "aliases": [
+        "Luhansk People's Republic"
+      ],
+      "note": "Flag of the Luhansk People's Republic (2017)."
+    },
+    {
+      "id": "MARS-THOMAS-O-PAINE",
+      "name": "Mars (Thomas O. Paine)",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Flag_of_Mars_%28Thomas_O_Paine_1984%29.svg/500px-Flag_of_Mars_%28Thomas_O_Paine_1984%29.svg.png",
+      "aliases": [],
+      "note": "Flag of Mars (Thomas O. Paine)."
+    },
+    {
+      "id": "MAURITANIA",
+      "name": "Mauritania",
+      "difficulty": 1,
+      "flag": {
+        "asset": "Countries/Mauritania"
+      },
+      "aliases": [],
+      "note": "Flag of Mauritania."
+    },
+    {
+      "id": "MICRONESIA",
+      "name": "Micronesia",
+      "difficulty": 1,
+      "flag": {
+        "asset": "Countries/FederatedStatesOfMicronesia"
+      },
+      "aliases": [],
+      "note": "Flag of Micronesia."
+    },
+    {
+      "id": "MINNESOTA",
+      "name": "Minnesota",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Flag_of_Minnesota.svg/500px-Flag_of_Minnesota.svg.png",
+      "aliases": [],
+      "note": "Flag of Minnesota, United States (Polaris)."
+    },
+    {
+      "id": "MOROCCO-PENTAGRAM",
+      "name": "Morocco (pentagram)",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Flag_of_Morocco.svg/500px-Flag_of_Morocco.svg.png",
+      "aliases": [],
+      "note": "Flag of Morocco (pentagram)."
+    },
+    {
+      "id": "MOZAMBIQUE",
+      "name": "Mozambique",
+      "difficulty": 1,
+      "flag": {
+        "asset": "Countries/Mozambique"
+      },
+      "aliases": [],
+      "note": "Flag of Mozambique."
+    },
+    {
+      "id": "MYANMAR",
+      "name": "Myanmar",
+      "difficulty": 1,
+      "flag": {
+        "asset": "Countries/Myanmar"
+      },
+      "aliases": [],
+      "note": "Flag of Myanmar."
+    },
+    {
+      "id": "NIUE",
+      "name": "Niue",
+      "difficulty": 1,
+      "flag": {
+        "asset": "Territories/Niue"
+      },
+      "aliases": [],
+      "note": "Flag of Niue."
+    },
+    {
+      "id": "NORTH-KOREA",
+      "name": "North Korea",
+      "difficulty": 1,
+      "flag": {
+        "asset": "Countries/NorthKorea"
+      },
+      "aliases": [],
+      "note": "Flag of North Korea."
+    },
+    {
+      "id": "NORTHERN-CYPRUS",
+      "name": "Northern Cyprus",
+      "difficulty": 1,
+      "flag": {
+        "asset": "PartiallyRecognised/NorthernCyprus"
+      },
+      "aliases": [],
+      "note": "Flag of Northern Cyprus."
+    },
+    {
+      "id": "MUSAVAT-PARTY-OF-TURKIC-FEDERALISTS",
+      "name": "Musavat Party of Turkic Federalists",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Flag_of_Musavat_Party.svg/500px-Flag_of_Musavat_Party.svg.png",
+      "aliases": [],
+      "note": "Flag of the Musavat Party of Turkic Federalists."
+    },
+    {
+      "id": "ORGANIZATION-OF-TURKIC-STATES",
+      "name": "Organization of Turkic States",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Flag_of_the_Organization_of_Turkic_States.svg/500px-Flag_of_the_Organization_of_Turkic_States.svg.png",
+      "aliases": [],
+      "note": "Flag of the Organization of Turkic States."
+    },
+    {
+      "id": "PAKISTAN-FIVE-POINT-STAR",
+      "name": "Pakistan (five point star)",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Flag_of_Pakistan.svg/500px-Flag_of_Pakistan.svg.png",
+      "aliases": [],
+      "note": "Flag of Pakistan (five point star)."
+    },
+    {
+      "id": "PANAMA",
+      "name": "Panama",
+      "difficulty": 1,
+      "flag": {
+        "asset": "Countries/Panama"
+      },
+      "aliases": [],
+      "note": "Flag of Panama."
+    },
+    {
+      "id": "PHILIPPINES",
+      "name": "Philippines",
+      "difficulty": 1,
+      "flag": {
+        "asset": "Countries/Philippines"
+      },
+      "aliases": [],
+      "note": "Flag of the Philippines."
+    },
+    {
+      "id": "PORTLAND",
+      "name": "Portland",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Flag_of_Portland%2C_Oregon.svg/500px-Flag_of_Portland%2C_Oregon.svg.png",
+      "aliases": [],
+      "note": "Flag of Portland, Oregon, United States (white 4-pointed star)."
+    },
+    {
+      "id": "PUERTO-RICO",
+      "name": "Puerto Rico",
+      "difficulty": 1,
+      "flag": {
+        "asset": "Territories/PuertoRico"
+      },
+      "aliases": [],
+      "note": "Flag of Puerto Rico."
+    },
+    {
+      "id": "REPUBLIC-OF-ARAS",
+      "name": "Republic of Aras",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Flag_of_the_Republic_of_Aras.svg/500px-Flag_of_the_Republic_of_Aras.svg.png",
+      "aliases": [],
+      "note": "Flag of the Republic of Aras."
+    },
+    {
+      "id": "PRINCIPALITY-OF-MOLDAVIA",
+      "name": "Principality of Moldavia",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Flag_of_Moldavia.svg/500px-Flag_of_Moldavia.svg.png",
+      "aliases": [],
+      "note": "Flag of the Principality of Moldavia."
+    },
+    {
+      "id": "SAO-TOME-AND-PRINCIPE",
+      "name": "São Tomé and Príncipe",
+      "difficulty": 1,
+      "flag": {
+        "asset": "Countries/SaoTomeAndPrincipe"
+      },
+      "aliases": [],
+      "note": "Flag of São Tomé and Príncipe."
+    },
+    {
+      "id": "SECOND-VERMONT-REPUBLIC",
+      "name": "Second Vermont Republic",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Flag_of_the_Vermont_Republic.svg/500px-Flag_of_the_Vermont_Republic.svg.png",
+      "aliases": [],
+      "note": "Flag of the Second Vermont Republic."
+    },
+    {
+      "id": "SENEGAL",
+      "name": "Senegal",
+      "difficulty": 1,
+      "flag": {
+        "asset": "Countries/Senegal"
+      },
+      "aliases": [],
+      "note": "Flag of Senegal."
+    },
+    {
+      "id": "SINGAPORE",
+      "name": "Singapore",
+      "difficulty": 1,
+      "flag": {
+        "asset": "Countries/Singapore"
+      },
+      "aliases": [],
+      "note": "Flag of Singapore."
+    },
+    {
+      "id": "SOLOMON-ISLANDS",
+      "name": "Solomon Islands",
+      "difficulty": 1,
+      "flag": {
+        "asset": "Countries/SolomonIslands"
+      },
+      "aliases": [],
+      "note": "Flag of Solomon Islands."
+    },
+    {
+      "id": "SOMALIA",
+      "name": "Somalia",
+      "difficulty": 1,
+      "flag": {
+        "asset": "Countries/Somalia"
+      },
+      "aliases": [],
+      "note": "Flag of Somalia."
+    },
+    {
+      "id": "SOMALILAND",
+      "name": "Somaliland",
+      "difficulty": 1,
+      "flag": {
+        "asset": "PartiallyRecognised/Somaliland"
+      },
+      "aliases": [],
+      "note": "Flag of Somaliland."
+    },
+    {
+      "id": "SURINAME",
+      "name": "Suriname",
+      "difficulty": 1,
+      "flag": {
+        "asset": "Countries/Suriname"
+      },
+      "aliases": [],
+      "note": "Flag of Suriname."
+    },
+    {
+      "id": "RED-ARMY-OF-THE-SOVIET-UNION-FIMBRIATED-RED-5-POINTED-STAR",
+      "name": "Red Army of the Soviet Union (fimbriated red 5-pointed star)",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Red_Army_flag_%28Fictitious%29.svg/500px-Red_Army_flag_%28Fictitious%29.svg.png",
+      "aliases": [],
+      "note": "Flag of the Red Army of the Soviet Union (fimbriated red 5-pointed star)."
+    },
+    {
+      "id": "SYRIA",
+      "name": "Syria",
+      "difficulty": 1,
+      "flag": {
+        "asset": "Countries/Syria"
+      },
+      "aliases": [],
+      "note": "Flag of Syria."
+    },
+    {
+      "id": "TAIWAN-PEOPLE-S-COMMUNIST-PARTY",
+      "name": "Taiwan People's Communist Party",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Taiwan_People%27s_Communist_Party_Flag_Updated.png/500px-Taiwan_People%27s_Communist_Party_Flag_Updated.png",
+      "aliases": [],
+      "note": "Flag of the Taiwan People's Communist Party."
+    },
+    {
+      "id": "TAJIKISTAN",
+      "name": "Tajikistan",
+      "difficulty": 1,
+      "flag": {
+        "asset": "Countries/Tajikistan"
+      },
+      "aliases": [],
+      "note": "Flag of Tajikistan."
+    },
+    {
+      "id": "TEXAS",
+      "name": "Texas",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Flag_of_Texas.svg/500px-Flag_of_Texas.svg.png",
+      "aliases": [],
+      "note": "Flag of Texas, United States (white 5-pointed star)."
+    },
+    {
+      "id": "TRANSNISTRIA",
+      "name": "Transnistria",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Flag_of_Transnistria_%28state%29.svg/500px-Flag_of_Transnistria_%28state%29.svg.png",
+      "aliases": [],
+      "note": "Flag of Transnistria."
+    },
+    {
+      "id": "TRUST-TERRITORY-OF-THE-PACIFIC-ISLANDS",
+      "name": "Trust Territory of the Pacific Islands",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Flag_of_the_Trust_Territory_of_the_Pacific_Islands.svg/500px-Flag_of_the_Trust_Territory_of_the_Pacific_Islands.svg.png",
+      "aliases": [],
+      "note": "Flag of the Trust Territory of the Pacific Islands."
+    },
+    {
+      "id": "TUVALU",
+      "name": "Tuvalu",
+      "difficulty": 1,
+      "flag": {
+        "asset": "Countries/Tuvalu"
+      },
+      "aliases": [],
+      "note": "Flag of Tuvalu."
+    },
+    {
+      "id": "UKRAINIAN-SOVIET-SOCIALIST-REPUBLIC",
+      "name": "Ukrainian Soviet Socialist Republic",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Flag_of_the_Ukrainian_Soviet_Socialist_Republic_%281949%E2%80%931991%29.svg/500px-Flag_of_the_Ukrainian_Soviet_Socialist_Republic_%281949%E2%80%931991%29.svg.png",
+      "aliases": [],
+      "note": "Flag of the Ukrainian Soviet Socialist Republic."
+    },
+    {
+      "id": "UNION-OF-AFRICAN-STATES",
+      "name": "Union of African States",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Flag_of_the_Union_of_African_States_%281961%E2%80%931962%29.svg/500px-Flag_of_the_Union_of_African_States_%281961%E2%80%931962%29.svg.png",
+      "aliases": [],
+      "note": "Flag of the Union of African States."
+    },
+    {
+      "id": "UNITED-STATES",
+      "name": "United States",
+      "difficulty": 1,
+      "flag": {
+        "asset": "Countries/UnitedStates"
+      },
+      "aliases": [],
+      "note": "Flag of the United States."
+    },
+    {
+      "id": "UZBEKISTAN",
+      "name": "Uzbekistan",
+      "difficulty": 1,
+      "flag": {
+        "asset": "Countries/Uzbekistan"
+      },
+      "aliases": [],
+      "note": "Flag of Uzbekistan."
+    },
+    {
+      "id": "VENEZUELA",
+      "name": "Venezuela",
+      "difficulty": 1,
+      "flag": {
+        "asset": "Countries/Venezuela"
+      },
+      "aliases": [],
+      "note": "Flag of Venezuela (8 arched 5 pointed stars)."
+    },
+    {
+      "id": "VIETNAM",
+      "name": "Vietnam",
+      "difficulty": 1,
+      "flag": {
+        "asset": "Countries/Vietnam"
+      },
+      "aliases": [],
+      "note": "Flag of Vietnam."
+    },
+    {
+      "id": "WESTERN-EUROPEAN-UNION",
+      "name": "Western European Union",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Flag_of_the_Western_European_Union.svg/500px-Flag_of_the_Western_European_Union.svg.png",
+      "aliases": [],
+      "note": "Flag of the Western European Union."
+    },
+    {
+      "id": "WESTERN-SAHARA",
+      "name": "Western Sahara",
+      "difficulty": 1,
+      "flag": {
+        "asset": "PartiallyRecognised/SahrawiArabDemocraticRepublic"
+      },
+      "aliases": [],
+      "note": "Flag of Western Sahara."
+    },
+    {
+      "id": "ANTIGUA-AND-BARBUDA-RISING-SUN",
+      "name": "Antigua and Barbuda (rising sun)",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Flag_of_Antigua_and_Barbuda.svg/500px-Flag_of_Antigua_and_Barbuda.svg.png",
+      "aliases": [],
+      "note": "Flag of Antigua and Barbuda (rising sun)."
+    },
+    {
+      "id": "ARGENTINA-SUN-OF-MAY",
+      "name": "Argentina (Sun of May)",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Flag_of_Argentina.svg/500px-Flag_of_Argentina.svg.png",
+      "aliases": [],
+      "note": "Flag of Argentina (Sun of May)."
+    },
+    {
+      "id": "AUSTRALIAN-ABORIGINAL-FLAG",
+      "name": "Australian Aboriginal Flag",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Australian_Aboriginal_Flag.svg/500px-Australian_Aboriginal_Flag.svg.png",
+      "aliases": [],
+      "note": "Australian Aboriginal Flag."
+    },
+    {
+      "id": "BANGLADESH",
+      "name": "Bangladesh",
+      "difficulty": 1,
+      "flag": {
+        "asset": "Countries/Bangladesh"
+      },
+      "aliases": [],
+      "note": "Flag of Bangladesh."
+    },
+    {
+      "id": "BRITISH-COLUMBIA-SETTING-SUN",
+      "name": "British Columbia (setting sun)",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Flag_of_British_Columbia.svg/500px-Flag_of_British_Columbia.svg.png",
+      "aliases": [],
+      "note": "Flag of British Columbia (setting sun)."
+    },
+    {
+      "id": "COMMONWEALTH-OF-INDEPENDENT-STATES",
+      "name": "Commonwealth of Independent States",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Flag_of_the_CIS.svg/500px-Flag_of_the_CIS.svg.png",
+      "aliases": [],
+      "note": "Flag of the Commonwealth of Independent States."
+    },
+    {
+      "id": "COLORADO",
+      "name": "Colorado",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Flag_of_Colorado.svg/500px-Flag_of_Colorado.svg.png",
+      "aliases": [],
+      "note": "Flag of Colorado, United States."
+    },
+    {
+      "id": "CUSCO",
+      "name": "Cusco",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Flag_of_Cusco_%282021%29.svg/500px-Flag_of_Cusco_%282021%29.svg.png",
+      "aliases": [],
+      "note": "Flag of Cusco."
+    },
+    {
+      "id": "ECUADOR",
+      "name": "Ecuador",
+      "difficulty": 1,
+      "flag": {
+        "asset": "Countries/Ecuador"
+      },
+      "aliases": [],
+      "note": "Flag of Ecuador."
+    },
+    {
+      "id": "GREENLAND-RISING-SETTING-MIDNIGHT-SUN",
+      "name": "Greenland (rising/setting midnight sun)",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Flag_of_Greenland.svg/500px-Flag_of_Greenland.svg.png",
+      "aliases": [],
+      "note": "Flag of Greenland (rising/setting midnight sun)."
+    },
+    {
+      "id": "JAPAN",
+      "name": "Japan",
+      "difficulty": 1,
+      "flag": {
+        "asset": "Countries/Japan"
+      },
+      "aliases": [],
+      "note": "Flag of Japan."
+    },
+    {
+      "id": "KIRIBATI-RISING-SUN",
+      "name": "Kiribati (rising sun)",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Flag_of_Kiribati.svg/500px-Flag_of_Kiribati.svg.png",
+      "aliases": [],
+      "note": "Flag of Kiribati (rising sun)."
+    },
+    {
+      "id": "KURDISTAN",
+      "name": "Kurdistan",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Flag_of_Kurdistan.svg/500px-Flag_of_Kurdistan.svg.png",
+      "aliases": [],
+      "note": "Flag of Kurdistan."
+    },
+    {
+      "id": "KYRGYZSTAN",
+      "name": "Kyrgyzstan",
+      "difficulty": 1,
+      "flag": {
+        "asset": "Countries/Kyrgyzstan"
+      },
+      "aliases": [],
+      "note": "Flag of Kyrgyzstan."
+    },
+    {
+      "id": "KAZAKHSTAN",
+      "name": "Kazakhstan",
+      "difficulty": 1,
+      "flag": {
+        "asset": "Countries/Kazakhstan"
+      },
+      "aliases": [],
+      "note": "Flag of Kazakhstan."
+    },
+    {
+      "id": "MACEDONIA-VERGINA-SUN",
+      "name": "Macedonia (Vergina Sun)",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Flag_of_Greek_Macedonia.svg/500px-Flag_of_Greek_Macedonia.svg.png",
+      "aliases": [],
+      "note": "Flag of Macedonia (Vergina Sun)."
+    },
+    {
+      "id": "MALAWI-RISING-SUN",
+      "name": "Malawi (rising sun)",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Flag_of_Malawi.svg/500px-Flag_of_Malawi.svg.png",
+      "aliases": [],
+      "note": "Flag of Malawi (rising sun)."
+    },
+    {
+      "id": "MOHAWK-WARRIOR-FLAG-SUN",
+      "name": "Mohawk Warrior Flag (sun)",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Flag_of_Mohawk_Warrior_Society.svg/500px-Flag_of_Mohawk_Warrior_Society.svg.png",
+      "aliases": [],
+      "note": "Mohawk Warrior Flag (sun)."
+    },
+    {
+      "id": "MONGOLIA-SUN-AND-MOON",
+      "name": "Mongolia (sun and moon)",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Flag_of_Mongolia.svg/500px-Flag_of_Mongolia.svg.png",
+      "aliases": [],
+      "note": "Flag of Mongolia (sun and moon)."
+    },
+    {
+      "id": "NAMIBIA",
+      "name": "Namibia",
+      "difficulty": 1,
+      "flag": {
+        "asset": "Countries/Namibia"
+      },
+      "aliases": [],
+      "note": "Flag of Namibia."
+    },
+    {
+      "id": "NEW-MEXICO",
+      "name": "New Mexico",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Flag_of_New_Mexico.svg/500px-Flag_of_New_Mexico.svg.png",
+      "aliases": [],
+      "note": "Flag of New Mexico, United States (Zia sun)."
+    },
+    {
+      "id": "NORTH-MACEDONIA-VERGINA-SUN-VARIANT",
+      "name": "North Macedonia (Vergina Sun variant)",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Flag_of_North_Macedonia.svg/500px-Flag_of_North_Macedonia.svg.png",
+      "aliases": [],
+      "note": "Flag of North Macedonia (Vergina Sun variant)."
+    },
+    {
+      "id": "ORLANDO",
+      "name": "Orlando",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Flag_of_Orlando%2C_Florida.svg/500px-Flag_of_Orlando%2C_Florida.svg.png",
+      "aliases": [],
+      "note": "Flag of Orlando, Florida, United States (rising/setting sun)."
+    },
+    {
+      "id": "PERNAMBUCO",
+      "name": "Pernambuco",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Bandeira_de_Pernambuco.svg/500px-Bandeira_de_Pernambuco.svg.png",
+      "aliases": [],
+      "note": "Flag of Pernambuco, Brazil."
+    },
+    {
+      "id": "RWANDA",
+      "name": "Rwanda",
+      "difficulty": 1,
+      "flag": {
+        "asset": "Countries/Rwanda"
+      },
+      "aliases": [],
+      "note": "Flag of Rwanda."
+    },
+    {
+      "id": "SOVIET-UNION",
+      "name": "Soviet Union",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Flag_of_the_Soviet_Union_%281922%E2%80%931923%29.svg/500px-Flag_of_the_Soviet_Union_%281922%E2%80%931923%29.svg.png",
+      "aliases": [],
+      "note": "Flag of the Soviet Union (30 December 1922 – 12 November 1923)."
+    },
+    {
+      "id": "SOUTH-DAKOTA",
+      "name": "South Dakota",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Flag_of_South_Dakota.svg/500px-Flag_of_South_Dakota.svg.png",
+      "aliases": [],
+      "note": "Flag of South Dakota, United States."
+    },
+    {
+      "id": "REPUBLIC-OF-CHINA-TAIWAN",
+      "name": "Republic of China (Taiwan)",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Flag_of_the_Republic_of_China.svg/500px-Flag_of_the_Republic_of_China.svg.png",
+      "aliases": [],
+      "note": "Flag of the Republic of China (Taiwan)."
+    },
+    {
+      "id": "TALYSH-MUGHAN-AUTONOMOUS-REPUBLIC",
+      "name": "Talysh-Mughan Autonomous Republic",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Flag_of_the_Talysh_National_Movement.svg/500px-Flag_of_the_Talysh_National_Movement.svg.png",
+      "aliases": [],
+      "note": "Flag of the Talysh-Mughan Autonomous Republic."
+    },
+    {
+      "id": "TOCANTINS",
+      "name": "Tocantins",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Bandeira_do_Tocantins.svg/500px-Bandeira_do_Tocantins.svg.png",
+      "aliases": [],
+      "note": "Flag of Tocantins, Brazil."
+    },
+    {
+      "id": "URUGUAY-SUN-OF-MAY",
+      "name": "Uruguay (Sun of May)",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Flag_of_Uruguay.svg/500px-Flag_of_Uruguay.svg.png",
+      "aliases": [],
+      "note": "Flag of Uruguay (Sun of May)."
+    },
+    {
+      "id": "ARAB-LEAGUE",
+      "name": "Arab League",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Flag_of_the_Arab_League.svg/500px-Flag_of_the_Arab_League.svg.png",
+      "aliases": [],
+      "note": "Flag of the Arab League."
+    },
+    {
+      "id": "AZERBAIJAN-CRESCENT-FACING-SINGLE-STAR",
+      "name": "Azerbaijan (crescent facing single star)",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Flag_of_Azerbaijan.svg/500px-Flag_of_Azerbaijan.svg.png",
+      "aliases": [],
+      "note": "Flag of Azerbaijan (crescent facing single star)."
+    },
+    {
+      "id": "BRUNEI",
+      "name": "Brunei",
+      "difficulty": 1,
+      "flag": {
+        "asset": "Countries/Brunei"
+      },
+      "aliases": [],
+      "note": "Flag of Brunei."
+    },
+    {
+      "id": "CROATIA",
+      "name": "Croatia",
+      "difficulty": 1,
+      "flag": {
+        "asset": "Countries/Croatia"
+      },
+      "aliases": [],
+      "note": "Flag of Croatia."
+    },
+    {
+      "id": "LIBYA-CRESCENT-FACING-SINGLE-STAR",
+      "name": "Libya (crescent facing single star)",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Flag_of_Libya.svg/500px-Flag_of_Libya.svg.png",
+      "aliases": [],
+      "note": "Flag of Libya (crescent facing single star)."
+    },
+    {
+      "id": "MALAYSIA-CRESCENT-FACING-A-14-POINT-STAR",
+      "name": "Malaysia (crescent facing a 14-point star)",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Flag_of_Malaysia.svg/500px-Flag_of_Malaysia.svg.png",
+      "aliases": [],
+      "note": "Flag of Malaysia (crescent facing a 14-point star)."
+    },
+    {
+      "id": "MALDIVES",
+      "name": "Maldives",
+      "difficulty": 1,
+      "flag": {
+        "asset": "Countries/Maldives"
+      },
+      "aliases": [],
+      "note": "Flag of Maldives."
+    },
+    {
+      "id": "NEPAL-CRESCENT-AND-SUN",
+      "name": "Nepal (crescent and sun)",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Flag_of_Nepal.svg/500px-Flag_of_Nepal.svg.png",
+      "aliases": [],
+      "note": "Flag of Nepal (crescent and sun)."
+    },
+    {
+      "id": "ORGANISATION-OF-ISLAMIC-COOPERATION",
+      "name": "Organisation of Islamic Cooperation",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/OIC_Logo_since_2011.svg/500px-OIC_Logo_since_2011.svg.png",
+      "aliases": [],
+      "note": "Flag of the Organisation of Islamic Cooperation."
+    },
+    {
+      "id": "TUNISIA-CRESCENT-FACING-SINGLE-STAR",
+      "name": "Tunisia (crescent facing single star)",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Flag_of_Tunisia.svg/500px-Flag_of_Tunisia.svg.png",
+      "aliases": [],
+      "note": "Flag of Tunisia (crescent facing single star)."
+    },
+    {
+      "id": "TURKEY-CRESCENT-FACING-SINGLE-STAR",
+      "name": "Turkey (crescent facing single star)",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Flag_of_Turkey.svg/500px-Flag_of_Turkey.svg.png",
+      "aliases": [],
+      "note": "Flag of Turkey (crescent facing single star)."
+    },
+    {
+      "id": "TURKMENISTAN-CRESCENT-AND-FIVE-STARS",
+      "name": "Turkmenistan (crescent and five stars)",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Flag_of_Turkmenistan.svg/500px-Flag_of_Turkmenistan.svg.png",
+      "aliases": [],
+      "note": "Flag of Turkmenistan (crescent and five stars)."
+    },
+    {
+      "id": "ALASKA",
+      "name": "Alaska",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Flag_of_Alaska.svg/500px-Flag_of_Alaska.svg.png",
+      "aliases": [],
+      "note": "Flag of Alaska, United States (Big Dipper and Polaris)."
+    },
+    {
+      "id": "ANTARCTICA-DAVE-HAMILTON-CRUX",
+      "name": "Antarctica (Dave Hamilton) (Crux)",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Proposed_flag_of_Antarctica_%28Dave_Hamilton%29.svg/500px-Proposed_flag_of_Antarctica_%28Dave_Hamilton%29.svg.png",
+      "aliases": [],
+      "note": "Flag of Antarctica (Dave Hamilton) (Crux)."
+    },
+    {
+      "id": "BRAZIL-SEVERAL-CONSTELLATIONS",
+      "name": "Brazil (several constellations)",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Flag_of_Brazil.svg/500px-Flag_of_Brazil.svg.png",
+      "aliases": [],
+      "note": "Flag of Brazil (several constellations)."
+    },
+    {
+      "id": "MERCOSUR-CRUX",
+      "name": "Mercosur (Crux)",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Flag_of_Mercosur.svg/500px-Flag_of_Mercosur.svg.png",
+      "aliases": [],
+      "note": "Flag of Mercosur (Crux)."
+    },
+    {
+      "id": "NEW-ZEALAND-CRUX",
+      "name": "New Zealand (Crux)",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Flag_of_New_Zealand.svg/500px-Flag_of_New_Zealand.svg.png",
+      "aliases": [],
+      "note": "Flag of New Zealand (Crux)."
+    },
+    {
+      "id": "SAMOA-CRUX",
+      "name": "Samoa (Crux)",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Flag_of_Samoa.svg/500px-Flag_of_Samoa.svg.png",
+      "aliases": [],
+      "note": "Flag of Samoa (Crux)."
+    },
+    {
+      "id": "ANTARCTICA-WHITNEY-SMITH-SOUTHERN-SECTION-OF-EARTH",
+      "name": "Antarctica (Whitney Smith) (southern section of Earth)",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Proposed_flag_of_Antarctica_%28Whitney_Smith%29.svg/500px-Proposed_flag_of_Antarctica_%28Whitney_Smith%29.svg.png",
+      "aliases": [],
+      "note": "Flag of Antarctica (Whitney Smith) (southern section of Earth)."
+    },
+    {
+      "id": "LAOS-MOON",
+      "name": "Laos (Moon)",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Flag_of_Laos.svg/500px-Flag_of_Laos.svg.png",
+      "aliases": [],
+      "note": "Flag of Laos (Moon)."
+    },
+    {
+      "id": "PALAU-MOON",
+      "name": "Palau (Moon)",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Flag_of_Palau.svg/500px-Flag_of_Palau.svg.png",
+      "aliases": [],
+      "note": "Flag of Palau (Moon)."
+    },
+    {
+      "id": "EARTH-JOHN-MCCONNELL-EARTH",
+      "name": "Earth (John McConnell) (Earth)",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Earth_Day_Flag.png/500px-Earth_Day_Flag.png",
+      "aliases": [],
+      "note": "Flag of Earth (John McConnell) (Earth)."
+    }
+  ]
+}

@@ -261,6 +261,22 @@
       ],
       "difficulty": 3,
       "note": "External territory of Australia"
+    },
+    {
+      "id": "RAPA-NUI",
+      "name": "Rapa Nui (Easter Island)",
+      "aliases": [
+        "Easter Island",
+        "Rapa Nui",
+        "Isla de Pascua"
+      ],
+      "point": [
+        -27.12,
+        -109.35
+      ],
+      "difficulty": 2,
+      "note": "A special territory of Chile. The Reimiro flag, a traditional Rapa Nui pectoral, flies beside Chile's.",
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Flag_of_Rapa_Nui%2C_Chile.svg/500px-Flag_of_Rapa_Nui%2C_Chile.svg.png"
     }
   ]
 }

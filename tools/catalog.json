@@ -523,7 +523,7 @@
         },
         {
           "id": "disputed-territories",
-          "icon": "Disputed/WesternSaharaSadr"
+          "icon": "Disputed/WesternSaharaSADR"
         },
         {
           "id": "breakaway-regions",
@@ -594,34 +594,44 @@
       "symbol": "square.grid.3x3.fill",
       "packs": [
         {
-          "id": "design-tricolours"
+          "id": "design-tricolours",
+          "icon": "Countries/France"
         },
         {
-          "id": "design-crosses"
+          "id": "design-crosses",
+          "icon": "Countries/Denmark"
         },
         {
-          "id": "design-stars-suns-moons"
+          "id": "design-stars-suns-moons",
+          "icon": "Countries/Turkey"
         },
         {
-          "id": "design-solid-bicolour"
+          "id": "design-solid-bicolour",
+          "icon": "Countries/Poland"
         },
         {
-          "id": "design-stripes"
+          "id": "design-stripes",
+          "icon": "Countries/Greece"
         },
         {
-          "id": "design-cantons-borders"
+          "id": "design-cantons-borders",
+          "icon": "Countries/Australia"
         },
         {
-          "id": "design-shapes"
+          "id": "design-shapes",
+          "icon": "Countries/Nepal"
         },
         {
-          "id": "design-living-things"
+          "id": "design-living-things",
+          "icon": "Countries/Bhutan"
         },
         {
-          "id": "design-objects"
+          "id": "design-objects",
+          "icon": "Countries/Mozambique"
         },
         {
-          "id": "design-inscriptions"
+          "id": "design-inscriptions",
+          "icon": "Countries/SaudiArabia"
         }
       ]
     }

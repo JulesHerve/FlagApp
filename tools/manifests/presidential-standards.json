@@ -297,6 +297,16 @@
       "note": "The standard of the President of Finland."
     },
     {
+      "id": "FRANCE",
+      "name": "France",
+      "difficulty": 1,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Standard_of_the_President_of_France.svg/500px-Standard_of_the_President_of_France.svg.png",
+      "aliases": [
+        "President of France"
+      ],
+      "note": "The standard of the President of France."
+    },
+    {
       "id": "GABON",
       "name": "Gabon",
       "difficulty": 2,

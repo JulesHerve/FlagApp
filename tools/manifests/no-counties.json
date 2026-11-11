@@ -56,10 +56,12 @@
       "flagUrl": "flags/Ostfold.svg"
     },
     "NO-32": {
-      "name": "Akershus"
+      "name": "Akershus",
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Flag_of_Akershus.svg/500px-Flag_of_Akershus.svg.png"
     },
     "NO-33": {
-      "name": "Buskerud"
+      "name": "Buskerud",
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Flag_of_Buskerud.svg/500px-Flag_of_Buskerud.svg.png"
     },
     "NO-34": {
       "name": "Innlandet"
@@ -69,7 +71,8 @@
       "flagUrl": "flags/Vestfold.svg"
     },
     "NO-40": {
-      "name": "Telemark"
+      "name": "Telemark",
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Flag_of_Telemark.svg/500px-Flag_of_Telemark.svg.png"
     },
     "NO-42": {
       "name": "Agder"
@@ -81,7 +84,8 @@
       "name": "Trøndelag"
     },
     "NO-55": {
-      "name": "Troms"
+      "name": "Troms",
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Flag_of_Troms.svg/500px-Flag_of_Troms.svg.png"
     },
     "NO-56": {
       "name": "Finnmark",

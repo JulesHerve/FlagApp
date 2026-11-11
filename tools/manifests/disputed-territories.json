@@ -1,0 +1,291 @@
+{
+  "id": "disputed-territories",
+  "title": "Disputed Territories",
+  "subtitle": "Land claimed by more than one state",
+  "category": "disputed",
+  "group": "Disputed territories",
+  "folder": "Disputed",
+  "flagNote": "Including a flag isn't an endorsement of any claim.",
+  "ignoredWords": [
+    "republic",
+    "of",
+    "the",
+    "islands"
+  ],
+  "source": "none",
+  "flags": "custom",
+  "regions": [
+    {
+      "id": "WESTERN-SAHARA-SADR",
+      "name": "Western Sahara (SADR)",
+      "difficulty": 1,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Flag_of_the_Sahrawi_Arab_Democratic_Republic.svg/500px-Flag_of_the_Sahrawi_Arab_Democratic_Republic.svg.png",
+      "aliases": [
+        "Western Sahara",
+        "SADR",
+        "Sahrawi Republic"
+      ],
+      "note": "Disputed between Morocco and the Polisario Front's Sahrawi Republic."
+    },
+    {
+      "id": "KOSOVO",
+      "name": "Kosovo",
+      "difficulty": 1,
+      "flag": {
+        "asset": "PartiallyRecognised/Kosovo"
+      },
+      "note": "Declared independence from Serbia in 2008; recognised by about half the UN."
+    },
+    {
+      "id": "TAIWAN",
+      "name": "Taiwan",
+      "difficulty": 1,
+      "flag": {
+        "asset": "PartiallyRecognised/Taiwan"
+      },
+      "aliases": [
+        "Republic of China",
+        "ROC"
+      ],
+      "note": "Governed by the Republic of China; claimed by the People's Republic of China."
+    },
+    {
+      "id": "NORTHERN-CYPRUS",
+      "name": "Northern Cyprus",
+      "difficulty": 2,
+      "flag": {
+        "asset": "PartiallyRecognised/NorthernCyprus"
+      },
+      "aliases": [
+        "TRNC",
+        "Turkish Republic of Northern Cyprus"
+      ],
+      "note": "Recognised only by Turkey."
+    },
+    {
+      "id": "FALKLAND-ISLANDS",
+      "name": "Falkland Islands",
+      "difficulty": 1,
+      "flag": {
+        "asset": "Territories/FalklandIslands"
+      },
+      "aliases": [
+        "Falklands",
+        "Malvinas",
+        "Islas Malvinas"
+      ],
+      "note": "A British territory claimed by Argentina as the Islas Malvinas."
+    },
+    {
+      "id": "GIBRALTAR",
+      "name": "Gibraltar",
+      "difficulty": 1,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Flag_of_Gibraltar.svg/500px-Flag_of_Gibraltar.svg.png",
+      "note": "A British territory claimed by Spain."
+    },
+    {
+      "id": "AZAD-KASHMIR",
+      "name": "Azad Kashmir",
+      "difficulty": 2,
+      "flag": {
+        "asset": "PakistanProvinces/AzadKashmir"
+      },
+      "aliases": [
+        "Azad Jammu and Kashmir",
+        "AJK"
+      ],
+      "note": "The Pakistani-administered part of Kashmir; claimed by India."
+    },
+    {
+      "id": "JAMMU-AND-KASHMIR-19522019",
+      "name": "Jammu and Kashmir (1952–2019)",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Flag_of_Jammu_and_Kashmir_%281952-2019%29.svg/500px-Flag_of_Jammu_and_Kashmir_%281952-2019%29.svg.png",
+      "aliases": [
+        "Jammu and Kashmir"
+      ],
+      "note": "The flag of the former Indian state, used until 2019; the region is claimed by Pakistan."
+    },
+    {
+      "id": "GILGIT-BALTISTAN",
+      "name": "Gilgit-Baltistan",
+      "difficulty": 3,
+      "flag": {
+        "asset": "PakistanProvinces/GilgitBaltistan"
+      },
+      "note": "Pakistani-administered, part of the wider Kashmir dispute."
+    },
+    {
+      "id": "CRIMEA",
+      "name": "Crimea",
+      "difficulty": 2,
+      "flag": {
+        "asset": "UkrainianOblasts/Crimea"
+      },
+      "aliases": [
+        "Republic of Crimea",
+        "Autonomous Republic of Crimea"
+      ],
+      "note": "Annexed by Russia in 2014; internationally recognised as part of Ukraine."
+    },
+    {
+      "id": "SEVASTOPOL",
+      "name": "Sevastopol",
+      "difficulty": 3,
+      "flag": {
+        "asset": "UkrainianOblasts/Sevastopol"
+      },
+      "note": "Annexed by Russia with Crimea in 2014."
+    },
+    {
+      "id": "CHAGOS-ISLANDS",
+      "name": "Chagos Islands",
+      "difficulty": 2,
+      "flag": {
+        "asset": "Territories/BritishIndianOceanTerritory"
+      },
+      "aliases": [
+        "British Indian Ocean Territory",
+        "BIOT"
+      ],
+      "note": "British Indian Ocean Territory, being transferred to Mauritius."
+    },
+    {
+      "id": "MAYOTTE",
+      "name": "Mayotte",
+      "difficulty": 2,
+      "flag": {
+        "asset": "FrenchRegions/Mayotte"
+      },
+      "note": "A French department claimed by the Comoros."
+    },
+    {
+      "id": "CEUTA",
+      "name": "Ceuta",
+      "difficulty": 2,
+      "flag": {
+        "asset": "SpanishAutonomousCommunities/Ceuta"
+      },
+      "note": "A Spanish city in North Africa claimed by Morocco."
+    },
+    {
+      "id": "MELILLA",
+      "name": "Melilla",
+      "difficulty": 2,
+      "flag": {
+        "asset": "SpanishAutonomousCommunities/Melilla"
+      },
+      "note": "A Spanish city in North Africa claimed by Morocco."
+    },
+    {
+      "id": "TIBET",
+      "name": "Tibet",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Flag_of_Tibet.svg/500px-Flag_of_Tibet.svg.png",
+      "aliases": [
+        "Snow Lion flag"
+      ],
+      "note": "The Snow Lion flag, banned in China and used by the Tibetan government in exile."
+    },
+    {
+      "id": "EAST-TURKESTAN",
+      "name": "East Turkestan",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Kokbayraq_flag.svg/500px-Kokbayraq_flag.svg.png",
+      "aliases": [
+        "Kok Bayraq",
+        "Uyghuristan"
+      ],
+      "note": "The Kök Bayraq of the Uyghur independence movement; the region is Xinjiang, China."
+    },
+    {
+      "id": "PALESTINE",
+      "name": "Palestine",
+      "difficulty": 1,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Flag_of_Palestine.svg/500px-Flag_of_Palestine.svg.png",
+      "aliases": [
+        "State of Palestine"
+      ],
+      "note": "Recognised by most UN members; Israel and others do not recognise it."
+    },
+    {
+      "id": "JERUSALEM",
+      "name": "Jerusalem",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Flag_of_Jerusalem.svg/500px-Flag_of_Jerusalem.svg.png",
+      "note": "The city's flag; its status is one of the most disputed in the world."
+    },
+    {
+      "id": "SABAH",
+      "name": "Sabah",
+      "difficulty": 2,
+      "flag": {
+        "asset": "MalaysiaStates/Sabah"
+      },
+      "aliases": [
+        "North Borneo"
+      ],
+      "note": "A Malaysian state, part of which the Philippines claims."
+    },
+    {
+      "id": "KURIL-ISLANDS",
+      "name": "Kuril Islands",
+      "difficulty": 3,
+      "flag": {
+        "asset": "RussianFederalSubjects/SakhalinOblast"
+      },
+      "aliases": [
+        "Sakhalin"
+      ],
+      "note": "Russia's Sakhalin Oblast, which governs the southern Kurils claimed by Japan."
+    },
+    {
+      "id": "NAGORNO-KARABAKH",
+      "name": "Nagorno-Karabakh",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Flag_of_Artsakh.svg/500px-Flag_of_Artsakh.svg.png",
+      "aliases": [
+        "Artsakh",
+        "Republic of Artsakh"
+      ],
+      "note": "The breakaway Republic of Artsakh, dissolved after Azerbaijan retook the region in 2023."
+    },
+    {
+      "id": "ABKHAZIA",
+      "name": "Abkhazia",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Flag_of_the_Republic_of_Abkhazia.svg/500px-Flag_of_the_Republic_of_Abkhazia.svg.png",
+      "note": "Recognised by Russia and a few others; internationally part of Georgia."
+    },
+    {
+      "id": "SOUTH-OSSETIA",
+      "name": "South Ossetia",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Flag_of_South_Ossetia.svg/500px-Flag_of_South_Ossetia.svg.png",
+      "aliases": [
+        "Alania"
+      ],
+      "note": "Recognised by Russia and a few others; internationally part of Georgia."
+    },
+    {
+      "id": "TRANSNISTRIA",
+      "name": "Transnistria",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Flag_of_Transnistria_%28state%29.svg/500px-Flag_of_Transnistria_%28state%29.svg.png",
+      "aliases": [
+        "Pridnestrovie",
+        "PMR"
+      ],
+      "note": "A breakaway strip of Moldova, unrecognised by any UN member."
+    },
+    {
+      "id": "SOMALILAND",
+      "name": "Somaliland",
+      "difficulty": 2,
+      "flag": {
+        "asset": "PartiallyRecognised/Somaliland"
+      },
+      "note": "Declared independence from Somalia in 1991; unrecognised."
+    }
+  ]
+}

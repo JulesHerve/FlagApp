@@ -172,6 +172,16 @@
       "note": "A rocky island off Nova Scotia claimed by an American businessman in 1948."
     },
     {
+      "id": "KUGELMUGEL",
+      "name": "Kugelmugel",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Flag_of_Kugelmugel_in_Austria.png/500px-Flag_of_Kugelmugel_in_Austria.png",
+      "aliases": [
+        "Republic of Kugelmugel"
+      ],
+      "note": "A spherical house in Vienna's Prater park, a republic since 1984."
+    },
+    {
       "id": "SAUGEAIS",
       "name": "Saugeais",
       "difficulty": 3,
@@ -217,6 +227,16 @@
         "Grand Duchy of Westarctica"
       ],
       "note": "Claims Marie Byrd Land in Antarctica, the largest unclaimed area on Earth."
+    },
+    {
+      "id": "PRINCIPALITY-OF-PONTINHA",
+      "name": "Principality of Pontinha",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Flag_of_the_Principality_of_Pontinha.svg/500px-Flag_of_the_Principality_of_Pontinha.svg.png",
+      "aliases": [
+        "Pontinha"
+      ],
+      "note": "A small fort in Funchal harbour, Madeira, claimed in 2007."
     },
     {
       "id": "REPUBLIC-OF-FRESTONIA",

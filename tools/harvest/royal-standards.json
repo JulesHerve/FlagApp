@@ -228,20 +228,6 @@
    ]
   },
   {
-   "name": "Malaysia",
-   "difficulty": 3,
-   "note": "The standard of Malaysia's elected king.",
-   "aliases": [
-    "Malaysia",
-    "King of Malaysia"
-   ],
-   "files": [
-    "Standard of the Yang di-Pertuan Agong.svg",
-    "Royal Standard of the Yang di-Pertuan Agong.svg",
-    "Personal standard of the Yang di-Pertuan Agong.svg"
-   ]
-  },
-  {
    "name": "Brunei",
    "difficulty": 3,
    "note": "The Sultan of Brunei's standard.",
@@ -331,19 +317,6 @@
    ]
   },
   {
-   "name": "Qatar",
-   "difficulty": 3,
-   "note": "The Emir of Qatar's standard.",
-   "aliases": [
-    "Qatar",
-    "King of Qatar"
-   ],
-   "files": [
-    "Standard of the Emir of Qatar.svg",
-    "Flag of the Emir of Qatar.svg"
-   ]
-  },
-  {
    "name": "Oman",
    "difficulty": 3,
    "note": "The Sultan of Oman's standard.",
@@ -393,19 +366,6 @@
    "files": [
     "Royal Standard of Tonga.svg",
     "Royal standard of Tonga.svg"
-   ]
-  },
-  {
-   "name": "Bhutan",
-   "difficulty": 3,
-   "note": "The Druk Gyalpo's standard.",
-   "aliases": [
-    "Bhutan",
-    "King of Bhutan"
-   ],
-   "files": [
-    "Royal Standard of Bhutan.svg",
-    "Standard of the King of Bhutan.svg"
    ]
   },
   {
@@ -537,19 +497,6 @@
    ],
    "files": [
     "Imperial Standard of Austria-Hungary (Before 1915).svg"
-   ]
-  },
-  {
-   "name": "Kingdom of Hawaii",
-   "difficulty": 3,
-   "note": "The standard of the Hawaiian monarchs.",
-   "aliases": [
-    "Hawaii"
-   ],
-   "files": [
-    "Royal Standard of the Hawaiian Kingdom.svg",
-    "Royal Standard of Hawaii.svg",
-    "Royal Standard of the Kingdom of Hawaii.svg"
    ]
   },
   {

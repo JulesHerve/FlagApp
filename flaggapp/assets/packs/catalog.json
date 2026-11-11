@@ -22,7 +22,7 @@
      "level": 2,
      "title": "Territories & Special Regions",
      "subtitle": "Dependencies, crown dependencies, SARs and autonomous regions",
-     "regionCount": 42,
+     "regionCount": 43,
      "available": true
     },
     {
@@ -56,7 +56,12 @@
      "id": "antarctic",
      "niche": 62,
      "level": 4,
-     "available": false
+     "title": "Antarctic Flags",
+     "subtitle": "Territorial claims and flags of Antarctica",
+     "regionCount": 14,
+     "available": true,
+     "hasMap": false,
+     "countryFlag": "Antarctic/TrueSouth"
     }
    ]
   },
@@ -544,7 +549,12 @@
      "id": "channel-islands",
      "niche": 72,
      "level": 4,
-     "available": false,
+     "title": "Channel Islands Parishes",
+     "subtitle": "Jersey's and Guernsey's parishes and islands",
+     "country": "JE",
+     "regionCount": 21,
+     "available": true,
+     "hasMap": false,
      "countryFlag": "Territories/Jersey"
     }
    ]
@@ -1300,7 +1310,7 @@
      "level": 3,
      "title": "Empires & Kingdoms",
      "subtitle": "Ottoman, Roman, Mughal, Benin and more",
-     "regionCount": 117,
+     "regionCount": 146,
      "available": true,
      "hasMap": false,
      "countryFlag": "Empires/OttomanEmpire"
@@ -1309,7 +1319,12 @@
      "id": "historical-flags",
      "niche": 46,
      "level": 3,
-     "available": false
+     "title": "Historical Flags",
+     "subtitle": "Raven banners, revolutions and famous flags of the past",
+     "regionCount": 32,
+     "available": true,
+     "hasMap": false,
+     "countryFlag": "HistoricalFlags/RavenBanner"
     },
     {
      "id": "extinct-states",
@@ -1376,19 +1391,34 @@
      "id": "peoples",
      "niche": 50,
      "level": 3,
-     "available": false
+     "title": "Flags of Peoples",
+     "subtitle": "Sámi, Amazigh, Aboriginal, Assyrian and more",
+     "regionCount": 50,
+     "available": true,
+     "hasMap": false,
+     "countryFlag": "Peoples/Sami"
     },
     {
      "id": "disputed-territories",
      "niche": 38,
      "level": 2,
-     "available": false
+     "title": "Disputed Territories",
+     "subtitle": "Land claimed by more than one state",
+     "regionCount": 26,
+     "available": true,
+     "hasMap": false,
+     "countryFlag": "Disputed/WesternSaharaSADR"
     },
     {
      "id": "breakaway-regions",
      "niche": 62,
      "level": 4,
-     "available": false
+     "title": "Breakaway Regions",
+     "subtitle": "De facto states and separatist flags, past and present",
+     "regionCount": 50,
+     "available": true,
+     "hasMap": false,
+     "countryFlag": "Breakaway/Transnistria"
     }
    ]
   },
@@ -1403,7 +1433,7 @@
      "level": 2,
      "title": "International Bodies",
      "subtitle": "UN, EU, NATO, African Union and more",
-     "regionCount": 38,
+     "regionCount": 40,
      "available": true,
      "hasMap": false,
      "countryFlag": "International/UnitedNations"
@@ -1414,7 +1444,7 @@
      "level": 3,
      "title": "Maritime Signal Flags",
      "subtitle": "The International Code of Signals",
-     "regionCount": 36,
+     "regionCount": 41,
      "available": true,
      "hasMap": false,
      "countryFlag": "SignalFlags/AAlfa"
@@ -1454,7 +1484,7 @@
      "level": 4,
      "title": "Royal Standards",
      "subtitle": "Monarchs' personal flags, past and present",
-     "regionCount": 41,
+     "regionCount": 42,
      "available": true,
      "hasMap": false,
      "countryFlag": "RoyalStandards/UnitedKingdom"
@@ -1465,7 +1495,7 @@
      "level": 4,
      "title": "Presidential Standards",
      "subtitle": "The flags of today's presidents",
-     "regionCount": 110,
+     "regionCount": 111,
      "available": true,
      "hasMap": false,
      "countryFlag": "PresidentialStandards/UnitedStates"
@@ -1476,7 +1506,7 @@
      "level": 4,
      "title": "Former Presidential Standards",
      "subtitle": "Standards no longer flown",
-     "regionCount": 29,
+     "regionCount": 31,
      "available": true,
      "hasMap": false,
      "countryFlag": "FormerPresidentialStandards/Czechoslovakia"
@@ -1494,7 +1524,7 @@
      "level": 5,
      "title": "Micronations",
      "subtitle": "Sealand, Seborga, Liberland and friends",
-     "regionCount": 22,
+     "regionCount": 24,
      "available": true,
      "hasMap": false,
      "countryFlag": "Micronations/Sealand"
@@ -1505,7 +1535,7 @@
      "level": 3,
      "title": "Pirate Flags",
      "subtitle": "Jolly Rogers of the Golden Age of Piracy",
-     "regionCount": 35,
+     "regionCount": 36,
      "available": true,
      "hasMap": false,
      "countryFlag": "Pirates/JollyRoger"
@@ -1521,64 +1551,114 @@
      "id": "design-tricolours",
      "niche": 40,
      "level": 3,
-     "available": false
+     "title": "Tricolours & Tribands",
+     "subtitle": "Three-stripe flags from around the world",
+     "regionCount": 142,
+     "available": true,
+     "hasMap": false,
+     "countryFlag": "Countries/France"
     },
     {
      "id": "design-crosses",
      "niche": 40,
      "level": 3,
-     "available": false
+     "title": "Crosses & Divisions",
+     "subtitle": "Crosses, saltires, palls, piles, chevrons and quarters",
+     "regionCount": 83,
+     "available": true,
+     "hasMap": false,
+     "countryFlag": "Countries/Denmark"
     },
     {
      "id": "design-stars-suns-moons",
      "niche": 40,
      "level": 3,
-     "available": false
+     "title": "Stars, Suns & Moons",
+     "subtitle": "Celestial flags",
+     "regionCount": 145,
+     "available": true,
+     "hasMap": false,
+     "countryFlag": "Countries/Turkey"
     },
     {
      "id": "design-solid-bicolour",
      "niche": 40,
      "level": 3,
-     "available": false
+     "title": "Solid & Bicolour Flags",
+     "subtitle": "Plain fields, charged fields and two-colour flags",
+     "regionCount": 111,
+     "available": true,
+     "hasMap": false,
+     "countryFlag": "Countries/Poland"
     },
     {
      "id": "design-stripes",
      "niche": 40,
      "level": 3,
-     "available": false
+     "title": "Stripes & Rays",
+     "subtitle": "Four or more stripes, lines and rays",
+     "regionCount": 48,
+     "available": true,
+     "hasMap": false,
+     "countryFlag": "Countries/Greece"
     },
     {
      "id": "design-cantons-borders",
      "niche": 40,
      "level": 3,
-     "available": false
+     "title": "Cantons & Borders",
+     "subtitle": "Flags with a canton or a border",
+     "regionCount": 48,
+     "available": true,
+     "hasMap": false,
+     "countryFlag": "Countries/Australia"
     },
     {
      "id": "design-shapes",
      "niche": 40,
      "level": 3,
-     "available": false
+     "title": "Shapes",
+     "subtitle": "Circles, diamonds, spirals, squares and triangles",
+     "regionCount": 90,
+     "available": true,
+     "hasMap": false,
+     "countryFlag": "Countries/Nepal"
     },
     {
      "id": "design-living-things",
      "niche": 40,
      "level": 3,
-     "available": false
+     "title": "Animals, People & Plants",
+     "subtitle": "Flags with living things",
+     "regionCount": 89,
+     "available": true,
+     "hasMap": false,
+     "countryFlag": "Countries/Bhutan"
     },
     {
      "id": "design-objects",
      "niche": 40,
      "level": 3,
-     "available": false
+     "title": "Objects",
+     "subtitle": "Ships, books, buildings, tools, weapons and more",
+     "regionCount": 127,
+     "available": true,
+     "hasMap": false,
+     "countryFlag": "Countries/Mozambique"
     },
     {
      "id": "design-inscriptions",
      "niche": 40,
      "level": 3,
-     "available": false
+     "title": "Inscriptions",
+     "subtitle": "Flags with writing on them",
+     "regionCount": 10,
+     "available": true,
+     "hasMap": false,
+     "countryFlag": "Countries/SaudiArabia"
     }
    ]
   }
  ],
- "rankedFlags": 2936
+ "rankedFlags": 3830
 }

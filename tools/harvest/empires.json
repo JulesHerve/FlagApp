@@ -312,19 +312,6 @@
    ]
   },
   {
-   "name": "Timurid Empire",
-   "wiki": "Timurid Empire",
-   "difficulty": 3,
-   "note": "1370–1507, founded by Timur (Tamerlane).",
-   "aliases": [
-    "Timurids"
-   ],
-   "files": [
-    "Flag of Timurid Empire.svg",
-    "Flag of the Timurid Empire.svg"
-   ]
-  },
-  {
    "name": "Golden Horde",
    "wiki": "Golden Horde",
    "difficulty": 3,
@@ -475,19 +462,6 @@
    ]
   },
   {
-   "name": "Latin Empire",
-   "wiki": "Latin Empire",
-   "difficulty": 3,
-   "note": "1204–1261, set up by the Fourth Crusade.",
-   "aliases": [
-    "Latin Empire of Constantinople"
-   ],
-   "files": [
-    "Flag of the Latin Empire.svg",
-    "Latin Empire flag.svg"
-   ]
-  },
-  {
    "name": "Empire of Trebizond",
    "wiki": "Empire of Trebizond",
    "difficulty": 3,
@@ -568,18 +542,6 @@
    "note": "7th–9th centuries."
   },
   {
-   "name": "Khmer Empire",
-   "wiki": "Khmer Empire",
-   "difficulty": 3,
-   "note": "802–1431, builders of Angkor.",
-   "aliases": [
-    "Angkor"
-   ],
-   "files": [
-    "Flag of the Khmer Empire.svg"
-   ]
-  },
-  {
    "name": "Majapahit",
    "wiki": "Majapahit",
    "difficulty": 3,
@@ -589,31 +551,6 @@
    ],
    "files": [
     "Naval flag of Majapahit Kingdom.svg"
-   ]
-  },
-  {
-   "name": "Ming dynasty",
-   "wiki": "Ming dynasty",
-   "difficulty": 3,
-   "note": "1368–1644.",
-   "aliases": [
-    "Ming Empire"
-   ],
-   "files": [
-    "Flag of the Ming dynasty.svg",
-    "Ming dynasty flag.svg"
-   ]
-  },
-  {
-   "name": "Yuan dynasty",
-   "wiki": "Yuan dynasty",
-   "difficulty": 3,
-   "note": "1271–1368, founded by Kublai Khan.",
-   "aliases": [
-    "Yuan Empire"
-   ],
-   "files": [
-    "Flag of the Yuan dynasty.svg"
    ]
   },
   {
@@ -694,20 +631,6 @@
    "wiki": "Grand Duchy of Lithuania",
    "difficulty": 3,
    "note": "c. 1236–1795, with the Vytis."
-  },
-  {
-   "name": "Kievan Rus'",
-   "wiki": "Kievan Rus'",
-   "difficulty": 3,
-   "note": "9th–13th centuries.",
-   "aliases": [
-    "Kyivan Rus",
-    "Rus'"
-   ],
-   "files": [
-    "Flag of Kievan Rus.svg",
-    "Flag of Kievan Rus'.svg"
-   ]
   },
   {
    "name": "Tsardom of Russia",
@@ -1003,18 +926,6 @@
    ]
   },
   {
-   "name": "Taiping Heavenly Kingdom",
-   "wiki": "Taiping Heavenly Kingdom",
-   "difficulty": 3,
-   "note": "1851–1864.",
-   "aliases": [
-    "Taiping"
-   ],
-   "files": [
-    "Flag of the Taiping Heavenly Kingdom.svg"
-   ]
-  },
-  {
    "name": "Kingdom of Bavaria",
    "wiki": "Kingdom of Bavaria",
    "difficulty": 3,
@@ -1077,18 +988,6 @@
    ]
   },
   {
-   "name": "Confederation of the Rhine",
-   "wiki": "Confederation of the Rhine",
-   "difficulty": 3,
-   "note": "1806–1813.",
-   "aliases": [
-    "Rheinbund"
-   ],
-   "files": [
-    "Flag of the Confederation of the Rhine.svg"
-   ]
-  },
-  {
    "name": "German Confederation",
    "wiki": "German Confederation",
    "difficulty": 3,
@@ -1126,15 +1025,6 @@
    "wiki": "Kingdom of Württemberg",
    "difficulty": 3,
    "note": "1806–1918."
-  },
-  {
-   "name": "Grand Duchy of Finland",
-   "wiki": "Grand Duchy of Finland",
-   "difficulty": 3,
-   "note": "1809–1917, under Russia.",
-   "files": [
-    "Flag of the Grand Duchy of Finland.svg"
-   ]
   },
   {
    "name": "Duchy of Burgundy",
@@ -1187,43 +1077,12 @@
    "note": "1814–1905."
   },
   {
-   "name": "Kingdom of Kush",
-   "wiki": "Kingdom of Kush",
-   "difficulty": 3,
-   "note": "c. 1070 BC – AD 350.",
-   "aliases": [
-    "Kush",
-    "Nubia"
-   ],
-   "files": [
-    "Flag of the Kingdom of Kush.svg"
-   ]
-  },
-  {
    "name": "Mali Empire",
    "wiki": "Mali Empire",
    "difficulty": 3,
    "note": "c. 1235–1670.",
    "files": [
     "Flag of the Mali Empire.svg"
-   ]
-  },
-  {
-   "name": "Songhai Empire",
-   "wiki": "Songhai Empire",
-   "difficulty": 3,
-   "note": "c. 1430–1591.",
-   "files": [
-    "Flag of the Songhai Empire.svg"
-   ]
-  },
-  {
-   "name": "Oyo Empire",
-   "wiki": "Oyo Empire",
-   "difficulty": 3,
-   "note": "c. 1300–1896.",
-   "files": [
-    "Flag of the Oyo Empire.svg"
    ]
   },
   {
@@ -1262,15 +1121,6 @@
    "note": "1680–1966."
   },
   {
-   "name": "Kingdom of Kaffa",
-   "wiki": "Kingdom of Kaffa",
-   "difficulty": 3,
-   "note": "1390–1897.",
-   "files": [
-    "Flag of the Kingdom of Kaffa.svg"
-   ]
-  },
-  {
    "name": "Emirate of Bukhara",
    "wiki": "Emirate of Bukhara",
    "difficulty": 3,
@@ -1296,15 +1146,6 @@
    "wiki": "Kingdom of Georgia",
    "difficulty": 3,
    "note": "1008–1490."
-  },
-  {
-   "name": "Empire of Nicaea",
-   "wiki": "Empire of Nicaea",
-   "difficulty": 3,
-   "note": "1204–1261.",
-   "files": [
-    "Flag of the Empire of Nicaea.svg"
-   ]
   },
   {
    "name": "Despotate of Epirus",
@@ -1343,15 +1184,6 @@
    "note": "1649–1764.",
    "aliases": [
     "Hetmanate"
-   ]
-  },
-  {
-   "name": "Novgorod Republic",
-   "wiki": "Novgorod Republic",
-   "difficulty": 3,
-   "note": "1136–1478.",
-   "files": [
-    "Flag of the Novgorod Republic.svg"
    ]
   },
   {
@@ -1397,15 +1229,6 @@
    "note": "1206–1526.",
    "files": [
     "Delhi Sultanate Flag.svg"
-   ]
-  },
-  {
-   "name": "Vijayanagara Empire",
-   "wiki": "Vijayanagara Empire",
-   "difficulty": 3,
-   "note": "1336–1646.",
-   "files": [
-    "Flag of the Vijayanagara Empire.svg"
    ]
   },
   {

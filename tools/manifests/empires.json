@@ -30,6 +30,28 @@
       "note": "c. 1299–1922. This flag was used from 1844."
     },
     {
+      "id": "ROMAN-EMPIRE",
+      "name": "Roman Empire",
+      "difficulty": 1,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Vexilloid_of_the_Roman_Empire.svg/500px-Vexilloid_of_the_Roman_Empire.svg.png",
+      "aliases": [
+        "Rome",
+        "SPQR"
+      ],
+      "note": "27 BC – AD 476 in the west. A vexillum with SPQR, 'the Senate and People of Rome'."
+    },
+    {
+      "id": "BYZANTINE-EMPIRE",
+      "name": "Byzantine Empire",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Byzantine_imperial_flag%2C_14th_century.svg/500px-Byzantine_imperial_flag%2C_14th_century.svg.png",
+      "aliases": [
+        "Byzantium",
+        "Eastern Roman Empire"
+      ],
+      "note": "330–1453."
+    },
+    {
       "id": "HOLY-ROMAN-EMPIRE",
       "name": "Holy Roman Empire",
       "difficulty": 1,
@@ -38,6 +60,39 @@
         "HRE"
       ],
       "note": "800/962–1806."
+    },
+    {
+      "id": "ALMOHAD-CALIPHATE",
+      "name": "Almohad Caliphate",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Flag_of_Almohad_Dynasty.svg/500px-Flag_of_Almohad_Dynasty.svg.png",
+      "aliases": [
+        "Almohads",
+        "Almohad"
+      ],
+      "note": "1121–1269, ruling North Africa and al-Andalus."
+    },
+    {
+      "id": "KINGDOM-OF-BENIN",
+      "name": "Kingdom of Benin",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Unidentified_West_African_flag.svg/500px-Unidentified_West_African_flag.svg.png",
+      "aliases": [
+        "Benin Empire",
+        "Edo Kingdom"
+      ],
+      "note": "c. 1180–1897, in today's southern Nigeria."
+    },
+    {
+      "id": "MUGHAL-EMPIRE",
+      "name": "Mughal Empire",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Alam_of_the_Mughal_Empire.svg/500px-Alam_of_the_Mughal_Empire.svg.png",
+      "aliases": [
+        "Mughals",
+        "Mogul Empire"
+      ],
+      "note": "1526–1857, across the Indian subcontinent."
     },
     {
       "id": "RUSSIAN-EMPIRE",
@@ -56,6 +111,17 @@
       "difficulty": 2,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Flag_of_the_Habsburg_Monarchy.svg/500px-Flag_of_the_Habsburg_Monarchy.svg.png",
       "note": "1804–1867."
+    },
+    {
+      "id": "AUSTRIA-HUNGARY",
+      "name": "Austria-Hungary",
+      "difficulty": 1,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Ensign_of_Austro-Hungarian_civil_fleet_%281869-1918%29.svg/500px-Ensign_of_Austro-Hungarian_civil_fleet_%281869-1918%29.svg.png",
+      "aliases": [
+        "Austro-Hungarian Empire",
+        "Dual Monarchy"
+      ],
+      "note": "1867–1918."
     },
     {
       "id": "GERMAN-EMPIRE",
@@ -187,6 +253,17 @@
       "note": "1674–1818. The saffron Bhagwa Dhwaj."
     },
     {
+      "id": "SIKH-EMPIRE",
+      "name": "Sikh Empire",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Flag_of_the_Sikh_Empire.svg/500px-Flag_of_the_Sikh_Empire.svg.png",
+      "aliases": [
+        "Sikh Khalsa Raj",
+        "Sarkar-i-Khalsa"
+      ],
+      "note": "1799–1849, in Punjab."
+    },
+    {
       "id": "DURRANI-EMPIRE",
       "name": "Durrani Empire",
       "difficulty": 3,
@@ -219,6 +296,17 @@
       "note": "1789–1925, with the Lion and Sun."
     },
     {
+      "id": "ACHAEMENID-EMPIRE",
+      "name": "Achaemenid Empire",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Standard_of_Cyrus_the_Great.svg/500px-Standard_of_Cyrus_the_Great.svg.png",
+      "aliases": [
+        "Persian Empire",
+        "Achaemenids"
+      ],
+      "note": "c. 550–330 BC. The falcon standard of Cyrus the Great."
+    },
+    {
       "id": "GOLDEN-HORDE",
       "name": "Golden Horde",
       "difficulty": 3,
@@ -238,6 +326,57 @@
         "Abbasids"
       ],
       "note": "750–1258. Black was the Abbasids' colour."
+    },
+    {
+      "id": "UMAYYAD-CALIPHATE",
+      "name": "Umayyad Caliphate",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Umayyad_Flag.svg/500px-Umayyad_Flag.svg.png",
+      "aliases": [
+        "Umayyads"
+      ],
+      "note": "661–750. White was the Umayyads' colour."
+    },
+    {
+      "id": "FATIMID-CALIPHATE",
+      "name": "Fatimid Caliphate",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Rectangular_green_flag.svg/500px-Rectangular_green_flag.svg.png",
+      "aliases": [
+        "Fatimids"
+      ],
+      "note": "909–1171, centred on Cairo."
+    },
+    {
+      "id": "AYYUBID-SULTANATE",
+      "name": "Ayyubid Sultanate",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Flag_of_Ayyubid_Dynasty.svg/500px-Flag_of_Ayyubid_Dynasty.svg.png",
+      "aliases": [
+        "Ayyubids"
+      ],
+      "note": "1171–1341, founded by Saladin."
+    },
+    {
+      "id": "MAMLUK-SULTANATE",
+      "name": "Mamluk Sultanate",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Mameluke_Flag.svg/500px-Mameluke_Flag.svg.png",
+      "aliases": [
+        "Mamluks"
+      ],
+      "note": "1250–1517, in Egypt and Syria."
+    },
+    {
+      "id": "SELJUK-EMPIRE",
+      "name": "Seljuk Empire",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Flag_of_the_Seljuk_Empire.jpg/500px-Flag_of_the_Seljuk_Empire.jpg",
+      "aliases": [
+        "Great Seljuk Empire",
+        "Seljuks"
+      ],
+      "note": "1037–1194."
     },
     {
       "id": "EMPIRE-OF-BRAZIL",
@@ -291,6 +430,33 @@
       "note": "1804–1806, under Emperor Jacques I."
     },
     {
+      "id": "BULGARIAN-EMPIRE",
+      "name": "Bulgarian Empire",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Flag_of_the_Second_Bulgarian_Empire_%281325%29.svg/500px-Flag_of_the_Second_Bulgarian_Empire_%281325%29.svg.png",
+      "aliases": [
+        "Second Bulgarian Empire"
+      ],
+      "note": "1185–1396."
+    },
+    {
+      "id": "SERBIAN-EMPIRE",
+      "name": "Serbian Empire",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Flag_of_the_Serbian_Empire%2C_reconstruction.svg/500px-Flag_of_the_Serbian_Empire%2C_reconstruction.svg.png",
+      "note": "1346–1371."
+    },
+    {
+      "id": "EMPIRE-OF-TREBIZOND",
+      "name": "Empire of Trebizond",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Banner_of_the_Empire_of_Trebizond.svg/500px-Banner_of_the_Empire_of_Trebizond.svg.png",
+      "aliases": [
+        "Trebizond"
+      ],
+      "note": "1204–1461."
+    },
+    {
       "id": "ASHANTI-EMPIRE",
       "name": "Ashanti Empire",
       "difficulty": 2,
@@ -300,6 +466,16 @@
         "Asante"
       ],
       "note": "1701–1901, in today's Ghana."
+    },
+    {
+      "id": "SOKOTO-CALIPHATE",
+      "name": "Sokoto Caliphate",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Flag_of_the_Sokoto_Caliphate.svg/500px-Flag_of_the_Sokoto_Caliphate.svg.png",
+      "aliases": [
+        "Sokoto"
+      ],
+      "note": "1804–1903, in today's northern Nigeria."
     },
     {
       "id": "KINGDOM-OF-KONGO",
@@ -322,6 +498,17 @@
       "note": "1816–1897."
     },
     {
+      "id": "EMPIRE-OF-VIETNAM",
+      "name": "Empire of Vietnam",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Long_tinh_flag.svg/500px-Long_tinh_flag.svg.png",
+      "aliases": [
+        "Đại Nam",
+        "Nguyen dynasty"
+      ],
+      "note": "The Nguyễn dynasty, 1802–1945."
+    },
+    {
       "id": "KINGDOM-OF-HAWAII",
       "name": "Kingdom of Hawaii",
       "difficulty": 2,
@@ -337,6 +524,16 @@
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Tibetan_snow_leopard.svg/500px-Tibetan_snow_leopard.svg.png",
       "note": "7th–9th centuries."
+    },
+    {
+      "id": "MAJAPAHIT",
+      "name": "Majapahit",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Naval_flag_of_Majapahit_Kingdom.svg/500px-Naval_flag_of_Majapahit_Kingdom.svg.png",
+      "aliases": [
+        "Majapahit Empire"
+      ],
+      "note": "1293–c. 1527, based on Java."
     },
     {
       "id": "AZTEC-EMPIRE",
@@ -383,6 +580,16 @@
       "note": "697–1797, with the winged Lion of Saint Mark."
     },
     {
+      "id": "KINGDOM-OF-SARDINIA",
+      "name": "Kingdom of Sardinia",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Flag_of_the_Kingdom_of_Sardinia_%281324-1720%29.svg/500px-Flag_of_the_Kingdom_of_Sardinia_%281324-1720%29.svg.png",
+      "aliases": [
+        "Piedmont-Sardinia"
+      ],
+      "note": "The kingdom that unified Italy."
+    },
+    {
       "id": "KINGDOM-OF-PRUSSIA",
       "name": "Kingdom of Prussia",
       "difficulty": 2,
@@ -391,6 +598,16 @@
         "Prussia"
       ],
       "note": "1701–1918."
+    },
+    {
+      "id": "POLISHLITHUANIAN-COMMONWEALTH",
+      "name": "Polish–Lithuanian Commonwealth",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Chor%C4%85giew_kr%C3%B3lewska_kr%C3%B3la_Zygmunta_III_Wazy.svg/500px-Chor%C4%85giew_kr%C3%B3lewska_kr%C3%B3la_Zygmunta_III_Wazy.svg.png",
+      "aliases": [
+        "Rzeczpospolita"
+      ],
+      "note": "1569–1795."
     },
     {
       "id": "GRAND-DUCHY-OF-LITHUANIA",
@@ -503,6 +720,16 @@
         "Nasrid Granada"
       ],
       "note": "1232–1492, the last Muslim state in Iberia."
+    },
+    {
+      "id": "MARINID-SULTANATE",
+      "name": "Marinid Sultanate",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Flag_of_Marinid_and_Saadi_Dynasty_%281258-1420%29_%281554-1659%29.svg/500px-Flag_of_Marinid_and_Saadi_Dynasty_%281258-1420%29_%281554-1659%29.svg.png",
+      "aliases": [
+        "Marinids"
+      ],
+      "note": "1244–1465, in Morocco."
     },
     {
       "id": "KINGDOM-OF-KANDY",
@@ -862,6 +1089,13 @@
       "note": "1579–1795. The Prince's Flag in orange, white and blue."
     },
     {
+      "id": "KALMAR-UNION",
+      "name": "Kalmar Union",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Flag_of_the_Kalmar_Union.svg/500px-Flag_of_the_Kalmar_Union.svg.png",
+      "note": "1397–1523, uniting Denmark, Norway and Sweden."
+    },
+    {
       "id": "DENMARKNORWAY",
       "name": "Denmark–Norway",
       "difficulty": 3,
@@ -874,6 +1108,13 @@
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Jack_of_Sweden_and_Norway_%281844%E2%80%931905%29.svg/500px-Jack_of_Sweden_and_Norway_%281844%E2%80%931905%29.svg.png",
       "note": "1814–1905."
+    },
+    {
+      "id": "MALI-EMPIRE",
+      "name": "Mali Empire",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Flag_of_the_Mali_Empire.svg/500px-Flag_of_the_Mali_Empire.svg.png",
+      "note": "c. 1235–1670."
     },
     {
       "id": "BORNU-EMPIRE",
@@ -923,6 +1164,13 @@
       "note": "1785–1920."
     },
     {
+      "id": "KHANATE-OF-KHIVA",
+      "name": "Khanate of Khiva",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Flag_of_the_Khanate_of_Khiva.svg/500px-Flag_of_the_Khanate_of_Khiva.svg.png",
+      "note": "1511–1920."
+    },
+    {
       "id": "CRIMEAN-KHANATE",
       "name": "Crimean Khanate",
       "difficulty": 3,
@@ -935,6 +1183,23 @@
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Flag_of_the_Kingdom_of_Georgia.svg/500px-Flag_of_the_Kingdom_of_Georgia.svg.png",
       "note": "1008–1490."
+    },
+    {
+      "id": "DESPOTATE-OF-EPIRUS",
+      "name": "Despotate of Epirus",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Doukas-Arms.svg/500px-Doukas-Arms.svg.png",
+      "note": "1205–1479."
+    },
+    {
+      "id": "WALLACHIA",
+      "name": "Wallachia",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Flag_of_Wallachia.svg/500px-Flag_of_Wallachia.svg.png",
+      "aliases": [
+        "Principality of Wallachia"
+      ],
+      "note": "1330–1859."
     },
     {
       "id": "MOLDAVIA",
@@ -986,6 +1251,20 @@
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Flag_of_Ilkhanate.svg/500px-Flag_of_Ilkhanate.svg.png",
       "note": "1256–1335."
+    },
+    {
+      "id": "CHAGATAI-KHANATE",
+      "name": "Chagatai Khanate",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Flag_of_the_Chagatai_Khanate.svg/500px-Flag_of_the_Chagatai_Khanate.svg.png",
+      "note": "1225–1680s."
+    },
+    {
+      "id": "DELHI-SULTANATE",
+      "name": "Delhi Sultanate",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Delhi_Sultanate_Flag.svg/500px-Delhi_Sultanate_Flag.svg.png",
+      "note": "1206–1526."
     },
     {
       "id": "AYUTTHAYA-KINGDOM",

@@ -38,7 +38,8 @@
     },
     "NG-ZA": {
       "flag": {},
-      "note": "No reliable image of this flag yet, so it isn't asked in quizzes."
+      "note": "No reliable image of this flag yet, so it isn't asked in quizzes.",
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Zamfara_State_Flag.svg/500px-Zamfara_State_Flag.svg.png"
     }
   }
 }

@@ -3,61 +3,6 @@
  "about": "Flags for places in map packs that had none, found the same way as the lists' flags. Written into those packs' manifests.",
  "patches": [
   {
-   "manifest": "cv-municipalities",
-   "key": "CV-BV",
-   "qid": "Q2721025"
-  },
-  {
-   "manifest": "cv-municipalities",
-   "key": "CV-CF",
-   "qid": "Q2608046"
-  },
-  {
-   "manifest": "hn-departments",
-   "key": "HN-AT",
-   "qid": "Q622619"
-  },
-  {
-   "manifest": "hn-departments",
-   "key": "HN-IB",
-   "qid": "Q751725"
-  },
-  {
-   "manifest": "hn-departments",
-   "key": "HN-CH",
-   "qid": "Q899272"
-  },
-  {
-   "manifest": "hn-departments",
-   "key": "HN-CR",
-   "qid": "Q767244"
-  },
-  {
-   "manifest": "hn-departments",
-   "key": "HN-EP",
-   "qid": "Q867108"
-  },
-  {
-   "manifest": "hn-departments",
-   "key": "HN-IN",
-   "qid": "Q262125"
-  },
-  {
-   "manifest": "hn-departments",
-   "key": "HN-VA",
-   "qid": "Q867097"
-  },
-  {
-   "manifest": "ng-states",
-   "key": "NG-AD",
-   "qid": "Q337514"
-  },
-  {
-   "manifest": "ng-states",
-   "key": "NG-TA",
-   "qid": "Q463959"
-  },
-  {
    "manifest": "ng-states",
    "key": "NG-ZA",
    "qid": "Q145793"
@@ -95,24 +40,11 @@
    ]
   },
   {
-   "manifest": "pa-provinces-indigenous-regions",
-   "key": "PA-8",
-   "qid": "Q557506"
-  },
-  {
    "manifest": "ph-provinces",
    "key": "PH-MAG",
    "wiki": "Maguindanao",
    "files": [
     "Flag of Maguindanao.svg"
-   ]
-  },
-  {
-   "manifest": "ph-provinces",
-   "key": "PH-MNL",
-   "wiki": "Metro Manila",
-   "files": [
-    "Flag of Metro Manila.svg"
    ]
   },
   {
@@ -123,20 +55,6 @@
     "Flag of Mae Hong Son Province.png",
     "Flag of Mae Hong Son Province.svg"
    ]
-  },
-  {
-   "manifest": "tt-regions-boroughs",
-   "key": "TT-WTO",
-   "qid": "Q185111"
-  },
-  {
-   "manifest": "territories",
-   "key": "MF",
-   "qid": "Q126125",
-   "files": [
-    "Flag of the Collectivity of Saint Martin.svg"
-   ],
-   "note": "Overseas collectivity of France. The local flag is shown; the French tricolour is the official flag."
   },
   {
    "manifest": "territories",

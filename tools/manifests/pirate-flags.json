@@ -254,6 +254,17 @@
       "note": "England, 1692–1695. An arm brandishing a sword."
     },
     {
+      "id": "CHRISTOPHER-MOODY",
+      "name": "Christopher Moody",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Flag_of_Christopher_Moody.svg/500px-Flag_of_Christopher_Moody.svg.png",
+      "aliases": [
+        "Christopher Moody",
+        "Moody"
+      ],
+      "note": "England, c. 1713–1718."
+    },
+    {
       "id": "CHRISTOPHER-CONDENT-ATTRIBUTED",
       "name": "Christopher Condent (attributed)",
       "difficulty": 3,

@@ -50,7 +50,8 @@
       ]
     },
     "PH-MAG": {
-      "name": "Maguindanao"
+      "name": "Maguindanao",
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Flag_of_Maguindanao_%28province%29.svg/500px-Flag_of_Maguindanao_%28province%29.svg.png"
     }
   }
 }

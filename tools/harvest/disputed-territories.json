@@ -172,15 +172,6 @@
    "note": "The city's flag; its status is one of the most disputed in the world."
   },
   {
-   "name": "Golan Heights",
-   "wiki": "Golan Heights",
-   "difficulty": 3,
-   "note": "Occupied by Israel since 1967; claimed by Syria. Shown: the Golan Regional Council flag.",
-   "aliases": [
-    "Golan"
-   ]
-  },
-  {
    "name": "Sabah",
    "wiki": "Sabah",
    "difficulty": 2,
@@ -188,21 +179,6 @@
    "aliases": [
     "North Borneo"
    ]
-  },
-  {
-   "name": "Essequibo",
-   "wiki": "Guayana Esequiba",
-   "difficulty": 3,
-   "note": "Administered by Guyana and claimed by Venezuela, which created a 'Guayana Esequiba' state in 2024.",
-   "aliases": [
-    "Guayana Esequiba"
-   ]
-  },
-  {
-   "name": "Hatay",
-   "wiki": "Hatay Province",
-   "difficulty": 3,
-   "note": "A Turkish province once claimed by Syria."
   },
   {
    "name": "Kuril Islands",

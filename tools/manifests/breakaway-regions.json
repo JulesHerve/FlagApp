@@ -1,0 +1,490 @@
+{
+  "id": "breakaway-regions",
+  "title": "Breakaway Regions",
+  "subtitle": "De facto states and separatist flags, past and present",
+  "category": "disputed",
+  "group": "Breakaway regions",
+  "folder": "Breakaway",
+  "flagNote": "Including a flag isn't an endorsement of any claim.",
+  "ignoredWords": [
+    "republic",
+    "people's",
+    "of",
+    "the",
+    "state",
+    "free"
+  ],
+  "source": "none",
+  "flags": "custom",
+  "regions": [
+    {
+      "id": "ABKHAZIA",
+      "name": "Abkhazia",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Flag_of_the_Republic_of_Abkhazia.svg/500px-Flag_of_the_Republic_of_Abkhazia.svg.png",
+      "note": "Broke away from Georgia in 1992–93."
+    },
+    {
+      "id": "SOUTH-OSSETIA",
+      "name": "South Ossetia",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Flag_of_South_Ossetia.svg/500px-Flag_of_South_Ossetia.svg.png",
+      "aliases": [
+        "Alania"
+      ],
+      "note": "Broke away from Georgia in 1991–92."
+    },
+    {
+      "id": "TRANSNISTRIA",
+      "name": "Transnistria",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Flag_of_Transnistria_%28state%29.svg/500px-Flag_of_Transnistria_%28state%29.svg.png",
+      "aliases": [
+        "Pridnestrovie",
+        "PMR"
+      ],
+      "note": "Broke away from Moldova in 1990–92."
+    },
+    {
+      "id": "ARTSAKH",
+      "name": "Artsakh",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Flag_of_Artsakh.svg/500px-Flag_of_Artsakh.svg.png",
+      "aliases": [
+        "Nagorno-Karabakh"
+      ],
+      "note": "Broke away from Azerbaijan in 1991; dissolved in 2024."
+    },
+    {
+      "id": "SOMALILAND",
+      "name": "Somaliland",
+      "difficulty": 2,
+      "flag": {
+        "asset": "PartiallyRecognised/Somaliland"
+      },
+      "note": "Broke away from Somalia in 1991."
+    },
+    {
+      "id": "NORTHERN-CYPRUS",
+      "name": "Northern Cyprus",
+      "difficulty": 2,
+      "flag": {
+        "asset": "PartiallyRecognised/NorthernCyprus"
+      },
+      "aliases": [
+        "TRNC"
+      ],
+      "note": "Declared independence in 1983 after the 1974 Turkish invasion."
+    },
+    {
+      "id": "PUNTLAND",
+      "name": "Puntland",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Flag_of_Puntland.svg/500px-Flag_of_Puntland.svg.png",
+      "note": "An autonomous state of Somalia since 1998."
+    },
+    {
+      "id": "JUBALAND",
+      "name": "Jubaland",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Flag_of_Jubaland_%28Somalia%29.svg/500px-Flag_of_Jubaland_%28Somalia%29.svg.png",
+      "note": "An autonomous state in southern Somalia."
+    },
+    {
+      "id": "GALMUDUG",
+      "name": "Galmudug",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Flag_of_Galmudug.svg/500px-Flag_of_Galmudug.svg.png",
+      "note": "A federal member state of Somalia."
+    },
+    {
+      "id": "ROJAVA",
+      "name": "Rojava",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Flag_of_Rojava.svg/500px-Flag_of_Rojava.svg.png",
+      "aliases": [
+        "AANES",
+        "North and East Syria",
+        "Rojava"
+      ],
+      "note": "The Kurdish-led Autonomous Administration of North and East Syria."
+    },
+    {
+      "id": "KURDISTAN-REGION",
+      "name": "Kurdistan Region",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Flag_of_Kurdistan.svg/500px-Flag_of_Kurdistan.svg.png",
+      "aliases": [
+        "Iraqi Kurdistan"
+      ],
+      "note": "An autonomous region of Iraq."
+    },
+    {
+      "id": "BOUGAINVILLE",
+      "name": "Bougainville",
+      "difficulty": 2,
+      "flag": {
+        "asset": "PapuaNewGuineaProvinces/Bougainville"
+      },
+      "note": "Voted 98% for independence from Papua New Guinea in 2019."
+    },
+    {
+      "id": "GAGAUZIA",
+      "name": "Gagauzia",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Flag_of_Gagauzia.svg/500px-Flag_of_Gagauzia.svg.png",
+      "aliases": [
+        "Gagauz Yeri"
+      ],
+      "note": "An autonomous region of Moldova."
+    },
+    {
+      "id": "WA-STATE",
+      "name": "Wa State",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Flag_of_Wa_State.svg/500px-Flag_of_Wa_State.svg.png",
+      "aliases": [
+        "Wa"
+      ],
+      "note": "A de facto independent state in north-eastern Myanmar."
+    },
+    {
+      "id": "AMBAZONIA",
+      "name": "Ambazonia",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Flag_of_the_Federal_Republic_of_Southern_Cameroons.svg/500px-Flag_of_the_Federal_Republic_of_Southern_Cameroons.svg.png",
+      "aliases": [
+        "Southern Cameroons"
+      ],
+      "note": "Declared by separatists in Anglophone Cameroon in 2017."
+    },
+    {
+      "id": "CABINDA",
+      "name": "Cabinda",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Bandeira_proposta_da_Rep%C3%BAblica_de_Cabinda.svg/500px-Bandeira_proposta_da_Rep%C3%BAblica_de_Cabinda.svg.png",
+      "aliases": [
+        "Republic of Cabinda"
+      ],
+      "note": "A separatist claim to Angola's Cabinda exclave."
+    },
+    {
+      "id": "AZAWAD",
+      "name": "Azawad",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/MNLA_flag.svg/500px-MNLA_flag.svg.png",
+      "note": "Declared by Tuareg rebels in northern Mali in 2012."
+    },
+    {
+      "id": "BIAFRA",
+      "name": "Biafra",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Flag_of_Biafra.svg/500px-Flag_of_Biafra.svg.png",
+      "aliases": [
+        "Republic of Biafra"
+      ],
+      "note": "Broke away from Nigeria in 1967; reabsorbed in 1970 after a devastating war."
+    },
+    {
+      "id": "KATANGA",
+      "name": "Katanga",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Flag_of_Katanga.svg/500px-Flag_of_Katanga.svg.png",
+      "aliases": [
+        "State of Katanga"
+      ],
+      "note": "Broke away from the Congo in 1960–63."
+    },
+    {
+      "id": "SOUTH-KASAI",
+      "name": "South Kasai",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Flag_of_South_Kasai.svg/500px-Flag_of_South_Kasai.svg.png",
+      "note": "Broke away from the Congo in 1960–62."
+    },
+    {
+      "id": "REPUBLIC-OF-SERBIAN-KRAJINA",
+      "name": "Republic of Serbian Krajina",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/State_Flag_of_Serbian_Krajina_%281991%29.svg/500px-State_Flag_of_Serbian_Krajina_%281991%29.svg.png",
+      "aliases": [
+        "Krajina"
+      ],
+      "note": "A Serb breakaway state in Croatia, 1991–95."
+    },
+    {
+      "id": "REPUBLIKA-SRPSKA",
+      "name": "Republika Srpska",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Flag_of_the_Republika_Srpska.svg/500px-Flag_of_the_Republika_Srpska.svg.png",
+      "note": "Declared during the Bosnian War; now an entity of Bosnia and Herzegovina."
+    },
+    {
+      "id": "HERZEG-BOSNIA",
+      "name": "Herzeg-Bosnia",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Flag_of_the_Croatian_Republic_of_Herzeg-Bosnia.svg/500px-Flag_of_the_Croatian_Republic_of_Herzeg-Bosnia.svg.png",
+      "aliases": [
+        "Herceg-Bosna"
+      ],
+      "note": "A Croat statelet in Bosnia, 1991–96."
+    },
+    {
+      "id": "CHECHEN-REPUBLIC-OF-ICHKERIA",
+      "name": "Chechen Republic of Ichkeria",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Flag_of_Chechen_Republic_of_Ichkeria.svg/500px-Flag_of_Chechen_Republic_of_Ichkeria.svg.png",
+      "aliases": [
+        "Ichkeria",
+        "Chechnya"
+      ],
+      "note": "De facto independent of Russia 1991–2000."
+    },
+    {
+      "id": "TAMIL-EELAM",
+      "name": "Tamil Eelam",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Tamil_Eelam_Flag.svg/500px-Tamil_Eelam_Flag.svg.png",
+      "aliases": [
+        "Eelam"
+      ],
+      "note": "The state the Tamil Tigers fought for in Sri Lanka until 2009."
+    },
+    {
+      "id": "REPUBLIC-OF-THE-RIF",
+      "name": "Republic of the Rif",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Flag_of_the_Republic_of_the_Rif.svg/500px-Flag_of_the_Republic_of_the_Rif.svg.png",
+      "aliases": [
+        "Rif Republic"
+      ],
+      "note": "Broke away from Spanish Morocco in 1921–26."
+    },
+    {
+      "id": "DONETSK-PEOPLE-S-REPUBLIC",
+      "name": "Donetsk People's Republic",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Flag_of_Donetsk_People%27s_Republic.svg/500px-Flag_of_Donetsk_People%27s_Republic.svg.png",
+      "aliases": [
+        "DPR",
+        "DNR"
+      ],
+      "note": "A Russian-backed entity in eastern Ukraine from 2014; annexed by Russia in 2022, internationally recognised as Ukraine."
+    },
+    {
+      "id": "LUHANSK-PEOPLE-S-REPUBLIC",
+      "name": "Luhansk People's Republic",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Flag_of_the_Luhansk_People%27s_Republic.svg/500px-Flag_of_the_Luhansk_People%27s_Republic.svg.png",
+      "aliases": [
+        "LPR",
+        "LNR"
+      ],
+      "note": "A Russian-backed entity in eastern Ukraine from 2014; annexed by Russia in 2022, internationally recognised as Ukraine."
+    },
+    {
+      "id": "CATALAN-REPUBLIC-2017",
+      "name": "Catalan Republic (2017)",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Estelada_blava.svg/500px-Estelada_blava.svg.png",
+      "aliases": [
+        "Estelada"
+      ],
+      "note": "Declared by Catalonia's parliament in October 2017 and suspended within days. Shown: the estelada."
+    },
+    {
+      "id": "REPUBLIC-OF-TEXAS",
+      "name": "Republic of Texas",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Flag_of_Texas.svg/500px-Flag_of_Texas.svg.png",
+      "aliases": [
+        "Texas"
+      ],
+      "note": "Broke away from Mexico in 1836; joined the US in 1845."
+    },
+    {
+      "id": "CALIFORNIA-REPUBLIC",
+      "name": "California Republic",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/First_Bear_Flag_of_California_%281846%29.svg/500px-First_Bear_Flag_of_California_%281846%29.svg.png",
+      "aliases": [
+        "Bear Flag Republic"
+      ],
+      "note": "The Bear Flag Revolt of 1846, which lasted 25 days."
+    },
+    {
+      "id": "REPUBLIC-OF-THE-RIO-GRANDE",
+      "name": "Republic of the Rio Grande",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Flag_of_Laredo.svg/500px-Flag_of_Laredo.svg.png",
+      "note": "Broke away from Mexico in 1840 for ten months."
+    },
+    {
+      "id": "REPUBLIC-OF-YUCATAN",
+      "name": "Republic of Yucatán",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Flag_of_the_Republic_of_Yucatan.svg/500px-Flag_of_the_Republic_of_Yucatan.svg.png",
+      "aliases": [
+        "Yucatan"
+      ],
+      "note": "Independent of Mexico twice, in 1823 and 1841–48."
+    },
+    {
+      "id": "RIOGRANDENSE-REPUBLIC",
+      "name": "Riograndense Republic",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Flag_of_Piratini_Republic.svg/500px-Flag_of_Piratini_Republic.svg.png",
+      "aliases": [
+        "Ragamuffin Republic"
+      ],
+      "note": "Broke away from Brazil, 1836–45."
+    },
+    {
+      "id": "UKRAINIAN-PEOPLE-S-REPUBLIC",
+      "name": "Ukrainian People's Republic",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Flag_of_Ukraine_%281917%E2%80%931921%29.svg/500px-Flag_of_Ukraine_%281917%E2%80%931921%29.svg.png",
+      "note": "Declared in 1917 as the Russian Empire collapsed."
+    },
+    {
+      "id": "REPUBLIC-OF-CENTRAL-LITHUANIA",
+      "name": "Republic of Central Lithuania",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Flag_of_Central_Lithuania_1920.svg/500px-Flag_of_Central_Lithuania_1920.svg.png",
+      "aliases": [
+        "Central Lithuania"
+      ],
+      "note": "A Polish puppet state, 1920–22."
+    },
+    {
+      "id": "KUBAN-PEOPLE-S-REPUBLIC",
+      "name": "Kuban People's Republic",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Flag_of_Kuban.svg/500px-Flag_of_Kuban.svg.png",
+      "aliases": [
+        "Kuban"
+      ],
+      "note": "1918–1920."
+    },
+    {
+      "id": "MOUNTAINOUS-REPUBLIC-OF-THE-NORTHERN-CAUCASUS",
+      "name": "Mountainous Republic of the Northern Caucasus",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Flag_of_the_Mountain_Republic.svg/500px-Flag_of_the_Mountain_Republic.svg.png",
+      "note": "1917–1920."
+    },
+    {
+      "id": "FREE-STATE-OF-FIUME",
+      "name": "Free State of Fiume",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Flag_of_the_Free_State_of_Fiume.svg/500px-Flag_of_the_Free_State_of_Fiume.svg.png",
+      "aliases": [
+        "Fiume"
+      ],
+      "note": "1920–1924, today's Rijeka."
+    },
+    {
+      "id": "LANFANG-REPUBLIC",
+      "name": "Lanfang Republic",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Lanfang_Republic_Reconstructed_Flag.svg/500px-Lanfang_Republic_Reconstructed_Flag.svg.png",
+      "note": "A Chinese kongsi state on Borneo, 1777–1884."
+    },
+    {
+      "id": "EAST-TURKESTAN-REPUBLIC",
+      "name": "East Turkestan Republic",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Flag_of_the_First_East_Turkestan_Republic.svg/500px-Flag_of_the_First_East_Turkestan_Republic.svg.png",
+      "aliases": [
+        "First East Turkestan Republic"
+      ],
+      "note": "1933–1934, in Xinjiang."
+    },
+    {
+      "id": "REPUBLIC-OF-MAHABAD",
+      "name": "Republic of Mahabad",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Flag_of_the_Republic_of_Mahabad.svg/500px-Flag_of_the_Republic_of_Mahabad.svg.png",
+      "aliases": [
+        "Mahabad"
+      ],
+      "note": "A Kurdish state in Iran, 1946."
+    },
+    {
+      "id": "MANCHUKUO",
+      "name": "Manchukuo",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Flag_of_Manchukuo.svg/500px-Flag_of_Manchukuo.svg.png",
+      "note": "1932–1945, a Japanese puppet state."
+    },
+    {
+      "id": "REPUBLIC-OF-FORMOSA",
+      "name": "Republic of Formosa",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Flag_of_the_Republic_of_Formosa_%281895%29.svg/500px-Flag_of_the_Republic_of_Formosa_%281895%29.svg.png",
+      "aliases": [
+        "Formosa"
+      ],
+      "note": "Taiwan's short-lived republic of 1895."
+    },
+    {
+      "id": "KINGDOM-OF-ARAUCANIA-AND-PATAGONIA",
+      "name": "Kingdom of Araucanía and Patagonia",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Flag_of_the_Kingdom_of_Araucan%C3%ADa_and_Patagonia.svg/500px-Flag_of_the_Kingdom_of_Araucan%C3%ADa_and_Patagonia.svg.png",
+      "aliases": [
+        "Araucania"
+      ],
+      "note": "Proclaimed by a French adventurer in 1860."
+    },
+    {
+      "id": "ANJOUAN-19972008",
+      "name": "Anjouan (1997–2008)",
+      "difficulty": 3,
+      "flag": {
+        "asset": "ComorosIslands/Anjouan"
+      },
+      "note": "Broke away from the Comoros until an invasion in 2008."
+    },
+    {
+      "id": "REPUBLIC-OF-SOUTH-MALUKU",
+      "name": "Republic of South Maluku",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Flag_of_South_Moluccas.svg/500px-Flag_of_South_Moluccas.svg.png",
+      "aliases": [
+        "RMS",
+        "South Moluccas"
+      ],
+      "note": "Declared in 1950; its government in exile is in the Netherlands."
+    },
+    {
+      "id": "FREE-ACEH-MOVEMENT",
+      "name": "Free Aceh Movement",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Flag_of_Free_Aceh_Movement.svg/500px-Flag_of_Free_Aceh_Movement.svg.png",
+      "aliases": [
+        "GAM",
+        "Aceh"
+      ],
+      "note": "The rebels' flag, now Aceh's provincial flag in all but name."
+    },
+    {
+      "id": "WEST-PAPUA-MORNING-STAR",
+      "name": "West Papua (Morning Star)",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Morning_Star_flag.svg/500px-Morning_Star_flag.svg.png",
+      "aliases": [
+        "Morning Star",
+        "West Papua"
+      ],
+      "note": "The Morning Star flag of the West Papuan independence movement."
+    },
+    {
+      "id": "SINDHUDESH",
+      "name": "Sindhudesh",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Flag_of_Sindhudesh.svg/500px-Flag_of_Sindhudesh.svg.png",
+      "note": "The flag of the Sindhi independence movement."
+    }
+  ]
+}

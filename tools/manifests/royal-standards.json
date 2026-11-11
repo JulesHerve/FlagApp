@@ -376,6 +376,17 @@
       "note": "The heir to the British throne's standard."
     },
     {
+      "id": "RUSSIAN-EMPIRE",
+      "name": "Russian Empire",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Russian_Imperial_Standard.png/500px-Russian_Imperial_Standard.png",
+      "aliases": [
+        "Tsar of Russia",
+        "Russia"
+      ],
+      "note": "The Tsar's black eagle on gold, 1858–1917."
+    },
+    {
       "id": "KINGDOM-OF-FRANCE",
       "name": "Kingdom of France",
       "difficulty": 2,

@@ -55,14 +55,13 @@
   },
   {
    "name": "ASEAN",
-   "wiki": "ASEAN",
    "difficulty": 2,
    "note": "Association of Southeast Asian Nations.",
    "aliases": [
     "Association of Southeast Asian Nations"
    ],
    "files": [
-    "Flag of ASEAN.svg"
+    "ASEAN Flag.svg"
    ]
   },
   {
@@ -191,28 +190,14 @@
    ]
   },
   {
-   "name": "Shanghai Cooperation Organisation",
-   "wiki": "Shanghai Cooperation Organisation",
-   "difficulty": 3,
-   "aliases": [
-    "SCO"
-   ],
-   "files": [
-    "Flag of the Shanghai Cooperation Organization.svg",
-    "Flag of SCO.svg"
-   ]
-  },
-  {
    "name": "ECOWAS",
-   "wiki": "Economic Community of West African States",
    "difficulty": 3,
    "note": "Economic Community of West African States.",
    "aliases": [
     "Economic Community of West African States"
    ],
    "files": [
-    "Flag of ECOWAS.svg",
-    "Flag of the Economic Community of West African States.svg"
+    "ECOWAS Flag.png"
    ]
   },
   {
@@ -243,17 +228,6 @@
    ]
   },
   {
-   "name": "Pacific Islands Forum",
-   "wiki": "Pacific Islands Forum",
-   "difficulty": 3,
-   "aliases": [
-    "PIF"
-   ],
-   "files": [
-    "Flag of the Pacific Islands Forum.svg"
-   ]
-  },
-  {
    "name": "Andean Community",
    "wiki": "Andean Community",
    "difficulty": 3,
@@ -276,17 +250,6 @@
    "difficulty": 3,
    "aliases": [
     "OIC"
-   ]
-  },
-  {
-   "name": "Union for the Mediterranean",
-   "wiki": "Union for the Mediterranean",
-   "difficulty": 3,
-   "aliases": [
-    "UfM"
-   ],
-   "files": [
-    "Flag of the Union for the Mediterranean.svg"
    ]
   },
   {
@@ -317,32 +280,6 @@
    ]
   },
   {
-   "name": "Interpol",
-   "wiki": "Interpol",
-   "difficulty": 2,
-   "note": "International Criminal Police Organization.",
-   "aliases": [
-    "International Criminal Police Organization",
-    "ICPO"
-   ],
-   "files": [
-    "Flag of Interpol.svg",
-    "Flag of INTERPOL.svg"
-   ]
-  },
-  {
-   "name": "Antarctic Treaty System",
-   "wiki": "Antarctic Treaty System",
-   "difficulty": 3,
-   "note": "The treaty that keeps Antarctica for peace and science.",
-   "aliases": [
-    "Antarctic Treaty"
-   ],
-   "files": [
-    "Flag of the Antarctic Treaty.svg"
-   ]
-  },
-  {
    "name": "Esperanto",
    "wiki": "Esperanto",
    "difficulty": 2,
@@ -354,15 +291,13 @@
   },
   {
    "name": "World Scout Movement",
-   "wiki": "World Organization of the Scout Movement",
    "difficulty": 3,
    "aliases": [
     "Scouts",
     "WOSM"
    ],
    "files": [
-    "WOSM flag.svg",
-    "Flag of the World Organization of the Scout Movement.svg"
+    "Scout Movement Flag.png"
    ]
   },
   {
@@ -386,38 +321,6 @@
    "wiki": "Central European Free Trade Agreement",
    "difficulty": 3,
    "note": "Central European Free Trade Agreement."
-  },
-  {
-   "name": "Visegrád Group",
-   "wiki": "Visegrád Group",
-   "difficulty": 3,
-   "note": "Czechia, Hungary, Poland and Slovakia.",
-   "aliases": [
-    "V4",
-    "Visegrad Group"
-   ],
-   "files": [
-    "Flag of the Visegrád Group.svg"
-   ]
-  },
-  {
-   "name": "Council of the Baltic Sea States",
-   "wiki": "Council of the Baltic Sea States",
-   "difficulty": 3,
-   "aliases": [
-    "CBSS"
-   ],
-   "files": [
-    "Flag of the Council of the Baltic Sea States.svg"
-   ]
-  },
-  {
-   "name": "Indian Ocean Commission",
-   "wiki": "Indian Ocean Commission",
-   "difficulty": 3,
-   "files": [
-    "Flag of the Indian Ocean Commission.svg"
-   ]
   },
   {
    "name": "Community of Portuguese Language Countries",
@@ -461,35 +364,11 @@
    ]
   },
   {
-   "name": "Food and Agriculture Organization",
-   "wiki": "Food and Agriculture Organization",
-   "difficulty": 3,
-   "aliases": [
-    "FAO"
-   ],
-   "files": [
-    "Flag of FAO.svg",
-    "Flag of the Food and Agriculture Organization.svg"
-   ]
-  },
-  {
    "name": "Universal Postal Union",
    "wiki": "Universal Postal Union",
    "difficulty": 3,
    "aliases": [
     "UPU"
-   ]
-  },
-  {
-   "name": "International Telecommunication Union",
-   "wiki": "International Telecommunication Union",
-   "difficulty": 3,
-   "aliases": [
-    "ITU"
-   ],
-   "files": [
-    "Flag of ITU.svg",
-    "Flag of the International Telecommunication Union.svg"
    ]
   },
   {

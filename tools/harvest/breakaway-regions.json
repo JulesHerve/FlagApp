@@ -267,13 +267,14 @@
   },
   {
    "name": "California Republic",
-   "wiki": "California Republic",
    "difficulty": 3,
    "note": "The Bear Flag Revolt of 1846, which lasted 25 days.",
    "aliases": [
     "Bear Flag Republic"
    ],
-   "file": "Bear Flag Revolt flag.svg"
+   "files": [
+    "First Bear Flag of California (1846).svg"
+   ]
   },
   {
    "name": "Republic of the Rio Grande",
@@ -336,15 +337,6 @@
    "note": "1920–1924, today's Rijeka.",
    "aliases": [
     "Fiume"
-   ]
-  },
-  {
-   "name": "Republic of Ezo",
-   "wiki": "Republic of Ezo",
-   "difficulty": 3,
-   "note": "Founded by Tokugawa loyalists on Hokkaido, 1869.",
-   "aliases": [
-    "Ezo"
    ]
   },
   {
@@ -423,29 +415,14 @@
   },
   {
    "name": "West Papua (Morning Star)",
-   "wiki": "Morning Star flag",
    "difficulty": 2,
    "note": "The Morning Star flag of the West Papuan independence movement.",
    "aliases": [
     "Morning Star",
     "West Papua"
-   ]
-  },
-  {
-   "name": "Kabylia",
-   "wiki": "Movement for the Self-Determination of Kabylie",
-   "difficulty": 3,
-   "note": "The flag of the Kabyle independence movement in Algeria.",
-   "aliases": [
-    "Kabylie"
-   ]
-  },
-  {
-   "name": "Balochistan Liberation",
-   "wiki": "Free Balochistan movement",
-   "difficulty": 3,
-   "aliases": [
-    "Balochistan"
+   ],
+   "files": [
+    "Morning Star flag.svg"
    ]
   },
   {
@@ -453,12 +430,6 @@
    "wiki": "Sindhudesh",
    "difficulty": 3,
    "note": "The flag of the Sindhi independence movement."
-  },
-  {
-   "name": "Khalistan",
-   "wiki": "Khalistan movement",
-   "difficulty": 3,
-   "note": "The flag of the Sikh independence movement."
   }
  ]
 }

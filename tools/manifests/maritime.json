@@ -414,6 +414,66 @@
       "note": "Numeral pennant 8 (Eight)."
     },
     {
+      "id": "PENNANT-9",
+      "name": "Pennant 9",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/ICS_Pennant_Niner.svg/500px-ICS_Pennant_Niner.svg.png",
+      "aliases": [
+        "9",
+        "Nine",
+        "Number 9"
+      ],
+      "note": "Numeral pennant 9 (Nine)."
+    },
+    {
+      "id": "SUBSTITUTE-1",
+      "name": "First Substitute",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/ICS_Repeat_One.svg/500px-ICS_Repeat_One.svg.png",
+      "aliases": [
+        "First repeater",
+        "Repeater 1",
+        "Substitute 1"
+      ],
+      "note": "Repeats the first flag of the same kind higher up in the hoist."
+    },
+    {
+      "id": "SUBSTITUTE-2",
+      "name": "Second Substitute",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/ICS_Repeat_Two.svg/500px-ICS_Repeat_Two.svg.png",
+      "aliases": [
+        "Second repeater",
+        "Repeater 2",
+        "Substitute 2"
+      ],
+      "note": "Repeats the second flag of the same kind higher up in the hoist."
+    },
+    {
+      "id": "SUBSTITUTE-3",
+      "name": "Third Substitute",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/ICS_Repeat_Three.svg/500px-ICS_Repeat_Three.svg.png",
+      "aliases": [
+        "Third repeater",
+        "Repeater 3",
+        "Substitute 3"
+      ],
+      "note": "Repeats the third flag of the same kind higher up in the hoist."
+    },
+    {
+      "id": "SUBSTITUTE-4",
+      "name": "Fourth Substitute",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/ICS_Repeat_Four.svg/500px-ICS_Repeat_Four.svg.png",
+      "aliases": [
+        "Fourth repeater",
+        "Repeater 4",
+        "Substitute 4"
+      ],
+      "note": "Repeats the fourth flag of the same kind higher up in the hoist."
+    },
+    {
       "id": "ANSWER",
       "name": "Answering Pennant",
       "difficulty": 3,

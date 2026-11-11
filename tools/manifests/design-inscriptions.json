@@ -1,0 +1,106 @@
+{
+  "id": "design-inscriptions",
+  "title": "Inscriptions",
+  "subtitle": "Flags with writing on them",
+  "category": "design",
+  "group": "Flags by design",
+  "folder": "Design",
+  "flagNote": "From Wikipedia's list of flags by design.",
+  "ignoredWords": [
+    "flag",
+    "of",
+    "the"
+  ],
+  "source": "none",
+  "flags": "custom",
+  "regions": [
+    {
+      "id": "IRAQ-ARABIC",
+      "name": "Iraq (Arabic)",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Flag_of_Iraq.svg/500px-Flag_of_Iraq.svg.png",
+      "aliases": [],
+      "note": "Flag of Iraq (Arabic)."
+    },
+    {
+      "id": "SAUDI-ARABIA-ARABIC",
+      "name": "Saudi Arabia (Arabic)",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Flag_of_Saudi_Arabia.svg/500px-Flag_of_Saudi_Arabia.svg.png",
+      "aliases": [],
+      "note": "Flag of Saudi Arabia (Arabic)."
+    },
+    {
+      "id": "RUSSIAN-SFSR-CYRILLIC-19181920",
+      "name": "Russian SFSR (Cyrillic) (1918–1920)",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Flag_of_the_Russian_Soviet_Federative_Socialist_Republic_%281918%E2%80%931925%29.svg/500px-Flag_of_the_Russian_Soviet_Federative_Socialist_Republic_%281918%E2%80%931925%29.svg.png",
+      "aliases": [
+        "Russian SFSR  (Cyrillic)"
+      ],
+      "note": "Flag of Russian SFSR (1918–1920) (Cyrillic)."
+    },
+    {
+      "id": "LANFANG-REPUBLIC-HANZI-17771884",
+      "name": "Lanfang Republic (Hanzi) (1777–1884)",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Lanfang_Republic_Reconstructed_Flag.svg/500px-Lanfang_Republic_Reconstructed_Flag.svg.png",
+      "aliases": [
+        "Lanfang Republic  (Hanzi)"
+      ],
+      "note": "Flag of the Lanfang Republic (1777–1884) (Hanzi)."
+    },
+    {
+      "id": "JERUSALEM",
+      "name": "Jerusalem",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Flag_of_Jerusalem.svg/500px-Flag_of_Jerusalem.svg.png",
+      "aliases": [],
+      "note": "Flag of Jerusalem, Israel (Hebrew)."
+    },
+    {
+      "id": "RWANDA-LATIN-19622001",
+      "name": "Rwanda (Latin) (1962–2001)",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Flag_of_Rwanda_%281961%E2%80%932001%29.svg/500px-Flag_of_Rwanda_%281961%E2%80%932001%29.svg.png",
+      "aliases": [
+        "Rwanda  (Latin)"
+      ],
+      "note": "Flag of Rwanda (1962–2001) (Latin)."
+    },
+    {
+      "id": "DUTCH-EAST-INDIA-COMPANY-LATIN",
+      "name": "Dutch East India Company (Latin)",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Flag_of_the_Dutch_East_India_Company.svg/500px-Flag_of_the_Dutch_East_India_Company.svg.png",
+      "aliases": [],
+      "note": "Flag of Dutch East India Company (Latin)."
+    },
+    {
+      "id": "BRAZIL-LATIN",
+      "name": "Brazil (Latin)",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Flag_of_Brazil.svg/500px-Flag_of_Brazil.svg.png",
+      "aliases": [],
+      "note": "Flag of Brazil (Latin)."
+    },
+    {
+      "id": "PARAGUAY-LATIN",
+      "name": "Paraguay (Latin)",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Flag_of_Paraguay.svg/500px-Flag_of_Paraguay.svg.png",
+      "aliases": [],
+      "note": "Flag of Paraguay (Latin)."
+    },
+    {
+      "id": "ISLAMIC-REPUBLIC-OF-AFGHANISTAN-ARABIC-20132021",
+      "name": "Islamic Republic of Afghanistan (Arabic) (2013–2021)",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Flag_of_Afghanistan_%282013%E2%80%932021%29.svg/500px-Flag_of_Afghanistan_%282013%E2%80%932021%29.svg.png",
+      "aliases": [
+        "Islamic Republic of Afghanistan  (Arabic)"
+      ],
+      "note": "Flag of the Islamic Republic of Afghanistan (2013–2021) (Arabic)."
+    }
+  ]
+}

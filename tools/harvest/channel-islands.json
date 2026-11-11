@@ -232,7 +232,6 @@
   },
   {
    "name": "Castel, Guernsey",
-   "wiki": "Castel, Guernsey",
    "prop": [
     "P41",
     "P94"
@@ -243,11 +242,14 @@
     "Castel",
     "Castel",
     "Castel"
+   ],
+   "files": [
+    "Flag of Castel Parish, Guernsey.svg",
+    "Flag of Castel Parish, Bailiwick of Guernsey.gif"
    ]
   },
   {
    "name": "Forest, Guernsey",
-   "wiki": "Forest, Guernsey",
    "prop": [
     "P41",
     "P94"
@@ -258,11 +260,13 @@
     "Forest",
     "Forest",
     "Forest"
+   ],
+   "files": [
+    "Flag of Forest Parish, Guernsey.svg"
    ]
   },
   {
    "name": "St Andrew, Guernsey",
-   "wiki": "St Andrew, Guernsey",
    "prop": [
     "P41",
     "P94"
@@ -273,11 +277,14 @@
     "St Andrew",
     "Saint Andrew",
     "St. Andrew"
+   ],
+   "files": [
+    "Flag of Saint Andrew Parish, Guernsey.svg",
+    "Flag of Saint Andrew Parish, Bailiwick of Guernsey.gif"
    ]
   },
   {
    "name": "St Martin, Guernsey",
-   "wiki": "St Martin, Guernsey",
    "prop": [
     "P41",
     "P94"
@@ -288,11 +295,14 @@
     "St Martin",
     "Saint Martin",
     "St. Martin"
+   ],
+   "files": [
+    "Flag of Saint Martin Parish, Guernsey.svg",
+    "Flag of Saint Martin Parish, Bailiwick of Guernsey.gif"
    ]
   },
   {
    "name": "St Peter Port, Guernsey",
-   "wiki": "St Peter Port",
    "prop": [
     "P41",
     "P94"
@@ -303,11 +313,13 @@
     "St Peter Port",
     "Saint Peter Port",
     "St. Peter Port"
+   ],
+   "files": [
+    "Flag of Saint Peter Port, Guernsey.svg"
    ]
   },
   {
    "name": "St Pierre du Bois, Guernsey",
-   "wiki": "St Pierre du Bois",
    "prop": [
     "P41",
     "P94"
@@ -318,11 +330,13 @@
     "St Pierre du Bois",
     "Saint Pierre du Bois",
     "St. Pierre du Bois"
+   ],
+   "files": [
+    "Flag of Saint Pierre du Bois Parish, Guernsey.svg"
    ]
   },
   {
    "name": "St Sampson, Guernsey",
-   "wiki": "St Sampson, Guernsey",
    "prop": [
     "P41",
     "P94"
@@ -333,11 +347,14 @@
     "St Sampson",
     "Saint Sampson",
     "St. Sampson"
+   ],
+   "files": [
+    "Flag of Saint Sampson Parish, Guernsey.svg",
+    "Flag of Saint Sampson Parish, Bailiwick of Guernsey.gif"
    ]
   },
   {
    "name": "St Saviour, Guernsey",
-   "wiki": "St Saviour, Guernsey",
    "prop": [
     "P41",
     "P94"
@@ -348,11 +365,13 @@
     "St Saviour",
     "Saint Saviour",
     "St. Saviour"
+   ],
+   "files": [
+    "Flag of Saint Saviour Parish, Guernsey.svg"
    ]
   },
   {
    "name": "Torteval, Guernsey",
-   "wiki": "Torteval",
    "prop": [
     "P41",
     "P94"
@@ -363,11 +382,13 @@
     "Torteval",
     "Torteval",
     "Torteval"
+   ],
+   "files": [
+    "Flag of Torteval Parish, Guernsey.svg"
    ]
   },
   {
    "name": "Vale, Guernsey",
-   "wiki": "Vale, Guernsey",
    "prop": [
     "P41",
     "P94"
@@ -378,6 +399,9 @@
     "Vale",
     "Vale",
     "Vale"
+   ],
+   "files": [
+    "Flag of Vale Parish, Guernsey.svg"
    ]
   },
   {
@@ -399,22 +423,16 @@
    "note": "A small island in the Bailiwick of Guernsey."
   },
   {
-   "name": "Brecqhou",
-   "wiki": "Brecqhou",
-   "difficulty": 2,
-   "note": "A private island next to Sark."
-  },
-  {
    "name": "Jersey",
-   "wiki": "Jersey",
    "difficulty": 1,
-   "note": "The Bailiwick of Jersey."
+   "note": "The Bailiwick of Jersey.",
+   "asset": "Territories/Jersey"
   },
   {
    "name": "Guernsey",
-   "wiki": "Guernsey",
    "difficulty": 1,
-   "note": "The Bailiwick of Guernsey."
+   "note": "The Bailiwick of Guernsey.",
+   "asset": "Territories/Guernsey"
   }
  ]
 }

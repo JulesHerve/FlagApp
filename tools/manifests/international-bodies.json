@@ -194,6 +194,16 @@
       ]
     },
     {
+      "id": "ECOWAS",
+      "name": "ECOWAS",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/ECOWAS_Flag.png/500px-ECOWAS_Flag.png",
+      "aliases": [
+        "Economic Community of West African States"
+      ],
+      "note": "Economic Community of West African States."
+    },
+    {
       "id": "SADC",
       "name": "SADC",
       "difficulty": 3,
@@ -291,6 +301,16 @@
         "Esperanto flag"
       ],
       "note": "The flag of the international language Esperanto."
+    },
+    {
+      "id": "WORLD-SCOUT-MOVEMENT",
+      "name": "World Scout Movement",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Scout_Movement_Flag.png/500px-Scout_Movement_Flag.png",
+      "aliases": [
+        "Scouts",
+        "WOSM"
+      ]
     },
     {
       "id": "EURASIAN-ECONOMIC-UNION",

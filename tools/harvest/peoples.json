@@ -88,15 +88,6 @@
    "file": "Tino Rangatiratanga Maori sovereignty movement flag.svg"
   },
   {
-   "name": "Inuit",
-   "wiki": "Inuit",
-   "difficulty": 3,
-   "note": "The flag of the Inuit Circumpolar Council.",
-   "aliases": [
-    "Inuit Circumpolar Council"
-   ]
-  },
-  {
    "name": "Métis",
    "wiki": "Métis",
    "difficulty": 2,
@@ -107,12 +98,14 @@
   },
   {
    "name": "Acadians",
-   "wiki": "Acadians",
    "difficulty": 2,
    "note": "French-speaking people of the Canadian Maritimes, flag since 1884.",
    "aliases": [
     "Acadian",
     "Acadia"
+   ],
+   "files": [
+    "Flag of Acadia.svg"
    ]
   },
   {
@@ -165,14 +158,15 @@
   },
   {
    "name": "Occitans",
-   "wiki": "Occitans",
    "difficulty": 2,
    "note": "The Occitan cross.",
    "aliases": [
     "Occitan",
     "Occitania"
    ],
-   "file": "Occitania flag.svg"
+   "files": [
+    "Flag of Occitania.svg"
+   ]
   },
   {
    "name": "Galicians",
@@ -186,14 +180,15 @@
   },
   {
    "name": "Frisians",
-   "wiki": "Frisians",
    "difficulty": 2,
    "note": "The Interfrisian flag.",
    "aliases": [
     "Frisian",
     "Friesland"
    ],
-   "file": "Interfrisian flag.svg"
+   "files": [
+    "Frisian flag.svg"
+   ]
   },
   {
    "name": "Sorbs",
@@ -307,12 +302,14 @@
   },
   {
    "name": "Chechens",
-   "wiki": "Chechens",
    "difficulty": 3,
    "aliases": [
     "Chechen"
    ],
-   "pick": "Ichkeria"
+   "pick": "Ichkeria",
+   "files": [
+    "Flag of Chechen Republic of Ichkeria.svg"
+   ]
   },
   {
    "name": "Ossetians",
@@ -324,11 +321,13 @@
   },
   {
    "name": "Tatars",
-   "wiki": "Volga Tatars",
    "difficulty": 3,
    "aliases": [
     "Tatar",
     "Volga Tatars"
+   ],
+   "files": [
+    "Flag of Tatarstan.svg"
    ]
   },
   {
@@ -389,20 +388,12 @@
   },
   {
    "name": "Hmong",
-   "wiki": "Hmong people",
    "difficulty": 3,
    "aliases": [
     "Hmong people"
-   ]
-  },
-  {
-   "name": "Karen",
-   "wiki": "Karen people",
-   "difficulty": 3,
-   "note": "Of Myanmar and Thailand.",
-   "aliases": [
-    "Karen people",
-    "Kayin"
+   ],
+   "files": [
+    "Hmong flag.svg"
    ]
   },
   {
@@ -423,16 +414,6 @@
    ]
   },
   {
-   "name": "Baloch",
-   "wiki": "Baloch people",
-   "difficulty": 3,
-   "aliases": [
-    "Baloch",
-    "Balochi",
-    "Baluch"
-   ]
-  },
-  {
    "name": "Pashtuns",
    "wiki": "Pashtuns",
    "difficulty": 3,
@@ -442,31 +423,12 @@
    ]
   },
   {
-   "name": "Tamils",
-   "wiki": "Tamils",
-   "difficulty": 3,
-   "aliases": [
-    "Tamil"
-   ]
-  },
-  {
    "name": "Mapuche",
    "wiki": "Mapuche",
    "difficulty": 2,
    "note": "The Wenufoye, adopted in 1992.",
    "aliases": [
     "Wenufoye"
-   ]
-  },
-  {
-   "name": "Andean peoples (Wiphala)",
-   "wiki": "Wiphala",
-   "difficulty": 2,
-   "note": "The Wiphala, an emblem of Andean peoples; a national symbol of Bolivia.",
-   "aliases": [
-    "Wiphala",
-    "Aymara",
-    "Quechua"
    ]
   },
   {
@@ -509,15 +471,6 @@
    "pick": "Kanaka"
   },
   {
-   "name": "Igbo",
-   "wiki": "Igbo people",
-   "difficulty": 3,
-   "aliases": [
-    "Igbo people",
-    "Ibo"
-   ]
-  },
-  {
    "name": "Yoruba",
    "wiki": "Yoruba people",
    "difficulty": 3,
@@ -549,45 +502,6 @@
    "difficulty": 3,
    "aliases": [
     "Tuareg people"
-   ]
-  },
-  {
-   "name": "Copts",
-   "wiki": "Copts",
-   "difficulty": 3,
-   "aliases": [
-    "Coptic"
-   ]
-  },
-  {
-   "name": "Pan-African",
-   "wiki": "Pan-African flag",
-   "difficulty": 1,
-   "note": "Red, black and green, adopted by the UNIA in 1920.",
-   "aliases": [
-    "UNIA",
-    "Pan-African flag",
-    "Black liberation flag"
-   ]
-  },
-  {
-   "name": "Pan-Slavic",
-   "wiki": "Pan-Slavic colors",
-   "difficulty": 3,
-   "note": "Blue, white and red, adopted at the 1848 Prague Slavic Congress.",
-   "aliases": [
-    "Pan-Slavic colors",
-    "Slavic"
-   ]
-  },
-  {
-   "name": "Arab Revolt",
-   "wiki": "Flag of the Arab Revolt",
-   "difficulty": 2,
-   "note": "The 1916 flag behind most pan-Arab flags.",
-   "aliases": [
-    "Pan-Arab",
-    "Arab Revolt flag"
    ]
   }
  ]
