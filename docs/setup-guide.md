@@ -38,8 +38,14 @@ Run, for the iPhone Simulator or your own iPhone. No Expo Go needed.
 
 ## 2. Get the code and generate the Xcode project
 
+Keep the project **out of iCloud Drive**. If *Desktop & Documents* sync is on (System Settings →
+your name → iCloud → Drive), iCloud copies folders inside `~/Documents` as "Pods 2", "ios 2" and
+so on and keeps half-downloaded files, which breaks `prebuild --clean` with errors like
+`ENOTEMPTY: directory not empty`. A `Developer` folder in your home folder isn't synced:
+
 ```sh
-cd ~/Documents
+mkdir -p ~/Developer
+cd ~/Developer
 git clone https://github.com/JulesHerve/FlagApp.git
 cd FlagApp
 git checkout claude/youthful-feynman-80ds96     # until this branch is merged
@@ -218,7 +224,7 @@ Automated checks, in `flaggapp/`: `npm test` (69 tests), `npm run typecheck`, `n
 ## 10. Getting new versions of the code
 
 ```sh
-cd ~/Documents/FlagApp/flaggapp
+cd ~/Developer/FlagApp/flaggapp
 git pull
 npm install
 npx expo prebuild --platform ios --clean
@@ -250,7 +256,7 @@ shared cloud networks hard, so some packs may still show as "coming soon" in the
 minutes:
 
 ```sh
-cd ~/Documents/FlagApp/tools
+cd ~/Developer/FlagApp/tools
 git pull
 npm install
 npm run everything          # download any missing flags, build the packs, render the images
