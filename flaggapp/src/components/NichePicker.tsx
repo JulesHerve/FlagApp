@@ -1,22 +1,27 @@
 import { StyleSheet, View } from 'react-native';
 
-import { NICHES } from '@/lib/niches';
+import { catalog } from '@/data/catalog';
+import { nichePacks, NICHES } from '@/lib/niches';
 
 import { Chip } from './Specimen';
 
-/** The niche chips: tap to follow or unfollow. Coming-soon niches are shown but disabled. */
+/** Niches with at least one pack in this build. */
+const READY = new Set(Object.entries(nichePacks(catalog)).filter(([, packs]) => packs.length > 0).map(([id]) => id));
+
+/** The niche chips: tap to follow or unfollow. Niches without packs yet are shown but disabled. */
 export function NichePicker({ selected, onChange }: { selected: readonly string[]; onChange: (ids: string[]) => void }) {
   return (
     <View style={styles.wrap}>
       {NICHES.map((niche) => {
         const isOn = selected.includes(niche.id);
+        const soon = niche.comingSoon || !READY.has(niche.id);
         return (
           <Chip
             key={niche.id}
-            label={niche.comingSoon ? `${niche.title} · soon` : niche.title}
+            label={soon ? `${niche.title} · soon` : niche.title}
             selected={isOn}
             check
-            disabled={niche.comingSoon}
+            disabled={soon}
             onPress={() => onChange(isOn ? selected.filter((id) => id !== niche.id) : [...selected, niche.id])}
           />
         );

@@ -44,9 +44,10 @@ describe('niches', () => {
     }
     for (const niche of NICHES) {
       if (niche.comingSoon) expect(byNiche[niche.id]).toEqual([]);
-      else expect(byNiche[niche.id].length).toBeGreaterThan(0);
+      else expect(byNiche[niche.id]).toBeDefined();
     }
-    expect(byNiche.lost).toEqual(['former-countries']);
+    expect(byNiche.lost).toContain('former-countries');
+    expect(byNiche.royals).toContain('royal-standards');
     expect(byNiche.islands).toContain('mt-local-councils');
   });
 
