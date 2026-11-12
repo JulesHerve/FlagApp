@@ -4,7 +4,6 @@ import { Pressable, ScrollView, StyleSheet, Text, TextInput, useColorScheme, use
 
 import { FlagImage } from '@/components/FlagImage';
 import { Icon } from '@/components/Icon';
-import { NicheBadge } from '@/components/NicheViews';
 import { ProfileButton } from '@/components/ProfileButton';
 import { Chip, DepthBar, DepthTag, Mono } from '@/components/Specimen';
 import { TabTitle } from '@/components/TabTitle';
@@ -22,8 +21,15 @@ import { Fonts, Tinctures, usePalette } from '@/theme';
 const NEW_FOR_MS = 2 * 24 * 60 * 60 * 1000;
 const COLUMNS = 3;
 const GAP = 10;
-/** Rows of the collection shown before "Show all". */
-const COLLAPSED_ROWS = 2;
+/** Favourites fanned out before "Unfold", and how each one leans. */
+const FAN = 6;
+const FAN_ANGLES = [-4, 3, -2, 4, -3, 2];
+
+/** "Sonsorol, Gudja, Chuuk and 20 more" */
+function favouritesSummary(names: string[]): string {
+  if (names.length <= 3) return names.join(', ');
+  return `${names.slice(0, 3).join(', ')} and ${names.length - 3} more`;
+}
 
 /** The Shelf: the flags you've collected, and how deep your collection goes. */
 export default function ShelfScreen() {
@@ -37,17 +43,20 @@ export default function ShelfScreen() {
   const assets = new Set(collected.map(({ flag }) => flag.a));
   const summary = shelfSummary(assets, flagDirectory);
   const { depth, level, next, toNext } = shelfDepth(assets, flagDirectory);
-  const tileWidth = (Math.min(width, 700) - 32 - GAP * (COLUMNS - 1)) / COLUMNS;
+  const tileWidth = (Math.min(width, 700) - 32 - 32 - GAP * (COLUMNS - 1)) / COLUMNS;
+  const fanWidth = Math.min(92, (Math.min(width, 700) - 64) / 3.4);
+  const fanOverlap = fanWidth * 0.42;
   const [expanded, setExpanded] = useState(false);
   const [filter, setFilter] = useState<NicheLevel | null>(null);
   const [query, setQuery] = useState('');
   const needle = fold(query.trim());
-  const filtered = expanded
-    ? collected.filter(({ flag }) => (filter == null || levelOf(flag) === filter) && (!needle || fold(flag.n).includes(needle)))
-    : collected.slice(0, COLUMNS * COLLAPSED_ROWS);
-  const filtering = expanded && (filter != null || needle !== '');
-  // Empty slots finish the last row, or add a row when it's full: room for the next find.
-  const placeholders = filtering ? 0 : expanded || collected.length < COLUMNS * COLLAPSED_ROWS ? COLUMNS - (filtered.length % COLUMNS) : 0;
+  const filtered = collected.filter(({ flag }) => (filter == null || levelOf(flag) === filter) && (!needle || fold(flag.n).includes(needle)));
+  const filtering = filter != null || needle !== '';
+  const toggle = () => {
+    setExpanded(!expanded);
+    setFilter(null);
+    setQuery('');
+  };
   const browse = () => router.navigate('/learn');
   const share = () => router.push('/share-shelf');
 
@@ -88,82 +97,121 @@ export default function ShelfScreen() {
       </View>
 
       <View style={styles.collectedHeader}>
-        <Text style={[styles.heading, { color: palette.text }]} accessibilityRole="header">Collected</Text>
+        <Text style={[styles.heading, { color: palette.text }]} accessibilityRole="header">Favourites</Text>
         <Mono>{`${formatCount(collected.length)} FLAG${collected.length === 1 ? '' : 'S'}`}</Mono>
       </View>
-      {expanded && (
-        <View style={{ gap: 10, marginBottom: 12 }}>
-          <View style={[styles.search, { backgroundColor: palette.card }]}>
-            <Icon name="magnifier" size={16} color={palette.secondaryText} />
-            <TextInput
-              value={query}
-              onChangeText={setQuery}
-              placeholder="Search your shelf"
-              placeholderTextColor={palette.secondaryText}
-              style={[styles.searchInput, { color: palette.text }]}
-              clearButtonMode="while-editing"
-              autoCorrect={false}
-              accessibilityLabel="Search your shelf"
-            />
+      <View style={[styles.favourites, { backgroundColor: palette.card }]}>
+        {collected.length === 0 ? (
+          <View style={{ gap: 12 }}>
+            <Text style={{ fontFamily: Fonts.body, color: palette.secondaryText }}>
+              No favourites yet. Tap Add to shelf on any flag to keep it here.
+            </Text>
+            <Button title="Find flags to collect" icon="learn" kind="bordered" onPress={browse} />
           </View>
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingHorizontal: 16 }} style={{ marginHorizontal: -16 }}>
-            <Chip label="All" selected={filter == null} onPress={() => setFilter(null)} />
-            {NICHE_LEVELS.map((lvl) => (
-              <Chip key={lvl} label={`${NICHE_INFO[lvl].title} · ${summary.byLevel[lvl].caught}`} selected={filter === lvl} onPress={() => setFilter(lvl)} />
-            ))}
-          </ScrollView>
-        </View>
-      )}
-      <View style={styles.grid}>
-        {filtered.map(({ flag, record }) => {
-          const isNew = now.getTime() - record.createdAt < NEW_FOR_MS;
-          return (
-            <Pressable
-              key={flag.a}
-              onPress={() => router.push({ pathname: '/region', params: { packId: record.packID, regionId: record.regionID } })}
-              accessibilityRole="button"
-              accessibilityLabel={`${flag.n}${isNew ? ', new' : ''}`}
-              style={({ pressed }) => [{ width: tileWidth, opacity: pressed ? 0.7 : 1 }]}>
-              <View style={[styles.tile, { height: tileWidth * 0.8, backgroundColor: palette.card }]}>
-                <FlagImage flag={{ asset: flag.a }} width={tileWidth - 24} height={tileWidth * 0.8 - 24} cornerRadius={2} />
-                {isNew && <DepthTag label="New" background={Tinctures.gules} color="#FFFFFF" size="small" style={styles.newTag} />}
+        ) : !expanded ? (
+          <>
+            <Pressable onPress={toggle} accessibilityRole="button" accessibilityLabel={`Unfold all ${collected.length} favourites`}>
+              <View style={styles.fan}>
+                {collected.slice(0, FAN).map(({ flag }, i) => (
+                  <View
+                    key={flag.a}
+                    style={[styles.fanFlag, { marginLeft: i === 0 ? 0 : -fanOverlap, zIndex: FAN - i, transform: [{ rotate: `${FAN_ANGLES[i]}deg` }] }]}>
+                    <FlagImage flag={{ asset: flag.a }} width={fanWidth} height={fanWidth * 0.66} cornerRadius={0} />
+                  </View>
+                ))}
+                {collected.length > FAN && (
+                  <View style={[styles.more, { backgroundColor: palette.ink }]}>
+                    <Text style={{ fontFamily: Fonts.monoBold, fontSize: 13, color: palette.onInk }}>+{collected.length - FAN}</Text>
+                  </View>
+                )}
               </View>
-              <Text style={[styles.tileName, { color: palette.text }]} numberOfLines={1}>{flag.n}</Text>
             </Pressable>
-          );
-        })}
-        {Array.from({ length: placeholders }, (_, i) => (
-          <Pressable
-            key={`empty-${i}`}
-            onPress={browse}
-            accessibilityRole="button"
-            accessibilityLabel="Find flags to add"
-            style={({ pressed }) => [styles.tile, styles.empty, { width: tileWidth, height: tileWidth * 0.8, borderColor: palette.tertiaryText, opacity: pressed ? 0.6 : 1 }]}>
-            <Icon name="plus" size={20} color={palette.secondaryText} />
-          </Pressable>
-        ))}
+            <View style={styles.fanFooter}>
+              <Text style={{ flex: 1, fontFamily: Fonts.body, fontSize: 13, color: palette.secondaryText }} numberOfLines={2}>
+                {favouritesSummary(collected.map(({ flag }) => flag.n))}
+              </Text>
+              {collected.length > 0 && (
+                <Pressable
+                  onPress={toggle}
+                  accessibilityRole="button"
+                  style={({ pressed }) => [styles.foldButton, { borderColor: palette.text, opacity: pressed ? 0.6 : 1 }]}>
+                  <Text style={{ fontFamily: Fonts.semibold, fontSize: 15, color: palette.text }}>Unfold</Text>
+                  <Icon name="chevronDown" size={13} color={palette.text} />
+                </Pressable>
+              )}
+            </View>
+          </>
+        ) : (
+          <>
+            <View style={{ gap: 10, marginBottom: 14 }}>
+              <View style={[styles.search, { backgroundColor: palette.background }]}>
+                <Icon name="magnifier" size={16} color={palette.secondaryText} />
+                <TextInput
+                  value={query}
+                  onChangeText={setQuery}
+                  placeholder="Search your favourites"
+                  placeholderTextColor={palette.secondaryText}
+                  style={[styles.searchInput, { color: palette.text }]}
+                  clearButtonMode="while-editing"
+                  autoCorrect={false}
+                  accessibilityLabel="Search your favourites"
+                />
+              </View>
+              <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingHorizontal: 16 }} style={{ marginHorizontal: -16 }}>
+                <Chip label="All" selected={filter == null} onPress={() => setFilter(null)} />
+                {NICHE_LEVELS.map((lvl) => (
+                  <Chip key={lvl} label={`${NICHE_INFO[lvl].title} · ${summary.byLevel[lvl].caught}`} selected={filter === lvl} onPress={() => setFilter(lvl)} />
+                ))}
+              </ScrollView>
+            </View>
+            <View style={styles.grid}>
+              {filtered.map(({ flag, record }) => {
+                const isNew = now.getTime() - record.createdAt < NEW_FOR_MS;
+                return (
+                  <Pressable
+                    key={flag.a}
+                    onPress={() => router.push({ pathname: '/region', params: { packId: record.packID, regionId: record.regionID } })}
+                    accessibilityRole="button"
+                    accessibilityLabel={`${flag.n}${isNew ? ', new' : ''}`}
+                    style={({ pressed }) => [{ width: tileWidth, opacity: pressed ? 0.7 : 1 }]}>
+                    <View style={[styles.tile, { height: tileWidth * 0.72 }]}>
+                      <View style={styles.tileFrame}>
+                        <FlagImage flag={{ asset: flag.a }} width={tileWidth - 10} height={tileWidth * 0.72 - 10} cornerRadius={0} />
+                      </View>
+                      {isNew && <DepthTag label="New" background={Tinctures.gules} color="#FFFFFF" size="small" style={styles.newTag} />}
+                    </View>
+                    <Text style={[styles.tileName, { color: palette.text }]} numberOfLines={1}>{flag.n}</Text>
+                  </Pressable>
+                );
+              })}
+              {!filtering && (
+                <Pressable
+                  onPress={browse}
+                  accessibilityRole="button"
+                  accessibilityLabel="Find flags to add"
+                  style={({ pressed }) => [{ width: tileWidth, opacity: pressed ? 0.6 : 1 }]}>
+                  <View style={[styles.tile, styles.empty, { height: tileWidth * 0.72, borderColor: palette.tertiaryText }]}>
+                    <Icon name="plus" size={22} color={palette.secondaryText} />
+                  </View>
+                  <Text style={[styles.tileName, { color: palette.secondaryText }]}>Add</Text>
+                </Pressable>
+              )}
+            </View>
+            {filtering && filtered.length === 0 && (
+              <Text style={{ fontFamily: Fonts.body, color: palette.secondaryText, marginBottom: 12 }}>No favourites match.</Text>
+            )}
+            <Pressable
+              onPress={toggle}
+              accessibilityRole="button"
+              style={({ pressed }) => [styles.foldWide, { borderColor: palette.text, opacity: pressed ? 0.6 : 1 }]}>
+              <Text style={{ fontFamily: Fonts.semibold, fontSize: 15, color: palette.text }}>Fold away</Text>
+              <Icon name="chevronUp" size={13} color={palette.text} />
+            </Pressable>
+          </>
+        )}
       </View>
-      {filtering && filtered.length === 0 && (
-        <Text style={{ fontFamily: Fonts.body, color: palette.secondaryText, marginBottom: 16 }}>No flags on your shelf match.</Text>
-      )}
-      {collected.length === 0 ? (
-        <Button title="Find flags to collect" icon="learn" kind="bordered" onPress={browse} style={{ marginBottom: 20 }} />
-      ) : collected.length > COLUMNS * COLLAPSED_ROWS || expanded ? (
-        <Button
-          title={expanded ? 'Show less' : `Show all ${formatCount(collected.length)} flags`}
-          icon={expanded ? undefined : 'shelf'}
-          kind="bordered"
-          color={palette.ink}
-          onPress={() => {
-            setExpanded(!expanded);
-            setFilter(null);
-            setQuery('');
-          }}
-          style={{ marginBottom: 20 }}
-        />
-      ) : null}
 
-      <Section header="By depth" footer="Tap Add to shelf on any flag's page to collect it.">
+      <Section header="By depth" footer="Tap Add to shelf on any flag's page to add it to your favourites.">
         {NICHE_LEVELS.map((lvl, i) => {
           const { caught, total } = summary.byLevel[lvl];
           return (
@@ -171,9 +219,9 @@ export default function ShelfScreen() {
               {i > 0 && <Separator />}
               <View style={styles.levelRow} accessible accessibilityLabel={`${NICHE_INFO[lvl].title}: ${caught} of ${total} collected`}>
                 <View style={{ width: 96 }}>
-                  <NicheBadge level={lvl} compact />
+                  <DepthTag label={NICHE_INFO[lvl].title} level={lvl} size="small" />
                 </View>
-                <ProgressBar value={total ? caught / total : 0} color={NICHE_INFO[lvl].color} style={{ flex: 1 }} />
+                <ProgressBar value={total ? caught / total : 0} color={Tinctures.gules} style={{ flex: 1 }} />
                 <Mono style={styles.fraction}>{caught} / {formatCount(total)}</Mono>
               </View>
             </View>
@@ -194,10 +242,24 @@ const styles = StyleSheet.create({
   depthNote: { fontFamily: Fonts.body, fontSize: 13, color: '#F2A493' },
   collectedHeader: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', marginBottom: 10 },
   heading: { fontFamily: Fonts.displayBold, fontSize: 20 },
-  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: GAP, marginBottom: 16 },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: GAP, marginBottom: 14 },
+  favourites: { borderRadius: 22, padding: 16, marginBottom: 24 },
+  fan: { flexDirection: 'row', alignItems: 'center', paddingVertical: 10, paddingLeft: 4 },
+  fanFlag: {
+    backgroundColor: '#FFFFFF', padding: 3, borderRadius: 3,
+    shadowColor: '#000000', shadowOpacity: 0.22, shadowRadius: 6, shadowOffset: { width: 0, height: 3 }, elevation: 4,
+  },
+  more: { marginLeft: -22, zIndex: 10, paddingHorizontal: 10, paddingVertical: 6, borderRadius: 8, alignSelf: 'flex-end' },
+  fanFooter: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 8 },
+  foldButton: { flexDirection: 'row', alignItems: 'center', gap: 6, borderWidth: 1.5, borderRadius: 999, paddingHorizontal: 16, paddingVertical: 9 },
+  foldWide: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, borderWidth: 1.5, borderRadius: 999, paddingVertical: 12 },
+  tileFrame: {
+    backgroundColor: '#FFFFFF', padding: 3, borderRadius: 4,
+    shadowColor: '#000000', shadowOpacity: 0.15, shadowRadius: 4, shadowOffset: { width: 0, height: 2 }, elevation: 2,
+  },
   search: { flexDirection: 'row', alignItems: 'center', gap: 8, borderRadius: 999, paddingHorizontal: 14 },
   searchInput: { flex: 1, fontFamily: Fonts.body, fontSize: 16, paddingVertical: 11 },
-  tile: { borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
+  tile: { borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   newTag: { position: 'absolute', top: 6, left: 6 },
   tileName: { fontFamily: Fonts.semibold, fontSize: 12, marginTop: 6, marginLeft: 2 },
   empty: { borderWidth: 1.5, borderStyle: 'dashed' },

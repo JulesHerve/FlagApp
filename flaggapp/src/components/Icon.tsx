@@ -65,6 +65,8 @@ const ICONS: Record<string, Names> = {
   checkmark: { ios: 'checkmark', material: 'check' },
   shelf: { ios: 'square.grid.2x2.fill', material: 'grid_view' },
   back: { ios: 'chevron.left', material: 'arrow_back' },
+  chevronDown: { ios: 'chevron.down', material: 'expand_more' },
+  chevronUp: { ios: 'chevron.up', material: 'expand_less' },
   learn: { ios: 'book.fill', material: 'school' },
   // Catalog section symbols (SF Symbol names from tools/catalog.json).
   'globe.europe.africa.fill': { ios: 'globe.europe.africa.fill', material: 'public' },

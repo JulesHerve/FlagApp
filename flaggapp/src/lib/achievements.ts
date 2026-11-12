@@ -154,3 +154,35 @@ export function computeStats(input: {
   if (input.shelf) Object.assign(stats, input.shelf);
   return stats;
 }
+
+/** The groups on the Achievements page, each with its own colour. */
+export interface AchievementGroup {
+  id: string;
+  title: string;
+  /** Pennant colour when earned. */
+  color: string;
+  /** A lighter tint, for the part-filled pennants of achievements in progress. */
+  tint: string;
+  ids: string[];
+}
+
+export const ACHIEVEMENT_GROUPS: AchievementGroup[] = [
+  { id: 'quiz', title: 'Quiz skills', color: '#FFD21E', tint: '#FFE98A', ids: ['first-quiz', 'perfect-round', 'perfect-10', 'sprint-20', 'typing-10', 'map-10'] },
+  { id: 'streaks', title: 'Streaks & daily', color: '#FF5A3C', tint: '#FFB3A3', ids: ['streak-3', 'streak-7', 'streak-30', 'streak-100', 'daily-1', 'daily-30'] },
+  { id: 'learning', title: 'Learning', color: '#2BB5F7', tint: '#A6DDF9', ids: ['studied-50', 'studied-500', 'studied-2000', 'mastered-25', 'mastered-195', 'mastered-1000', 'study-10'] },
+  { id: 'packs', title: 'Packs', color: '#8BE33A', tint: '#C9F09F', ids: ['pack-complete', 'packs-complete-10', 'packs-10'] },
+  { id: 'niche', title: 'Niche', color: '#A685F0', tint: '#D7C8F8', ids: ['niche-2', 'niche-3', 'niche-4', 'niche-5', 'niche-50', 'deep-cut'] },
+  { id: 'shelf', title: 'Shelf', color: '#FF6FAE', tint: '#FFC1DC', ids: ['shelf-1', 'favourites-10', 'shelf-100', 'shelf-singular', 'shelf-pack'] },
+];
+
+/** The group an achievement belongs to. */
+export const groupOf = (id: string): AchievementGroup =>
+  ACHIEVEMENT_GROUPS.find((group) => group.ids.includes(id)) ?? ACHIEVEMENT_GROUPS[0];
+
+/** The next unearned achievement in the same group, for "Next up: On Fire". */
+export function nextInGroup(id: string, earned: ReadonlySet<string>): Achievement | undefined {
+  const group = groupOf(id);
+  const after = group.ids.slice(group.ids.indexOf(id) + 1).concat(group.ids.slice(0, group.ids.indexOf(id)));
+  const nextID = after.find((other) => !earned.has(other));
+  return ACHIEVEMENTS.find((achievement) => achievement.id === nextID);
+}

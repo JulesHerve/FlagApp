@@ -45,7 +45,9 @@ export default function TodayScreen() {
   return (
     <ScrollView
       style={{ flex: 1, backgroundColor: palette.background }}
-      contentContainerStyle={[styles.page, { paddingTop: insets.top + 2 }]}>
+      // The page adds the safe area itself; "never" stops iOS adding it a second time.
+      contentInsetAdjustmentBehavior="never"
+      contentContainerStyle={[styles.page, { paddingTop: insets.top }]}>
       <View style={styles.header}>
         <View style={{ flex: 1 }}>
           <Mono>{date.toUpperCase()}</Mono>

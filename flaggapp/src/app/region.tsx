@@ -1,13 +1,14 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { ColourFieldCard } from '@/components/ColourField';
 import { FlagCard } from '@/components/FlagCard';
 import { Icon } from '@/components/Icon';
 import { NicheSummary } from '@/components/NicheViews';
 import { PackMap } from '@/components/PackMap';
 import { AddToShelfButton } from '@/components/ShelfButton';
-import { Display, LevelTag, Mono, SpecimenCard } from '@/components/Specimen';
+import { Mono } from '@/components/Specimen';
 import { EmptyState, Section, Separator, ValueRow } from '@/components/ui';
 import { catalog, findRegion, loadPack, regionKey, showsMap } from '@/data/catalog';
 import { directoryFlag, flagDirectory, flagShape, flagSignatures } from '@/data/directory';
@@ -18,10 +19,11 @@ import { MASTERY_TITLES, masteryOf } from '@/lib/srs';
 import { useAppStore } from '@/state/store';
 import { Fonts, MapPalette, usePalette } from '@/theme';
 
-/** A flag's catalogue page: the specimen, its depth, proportions, tinctures, lookalikes and your progress. */
+/** A flag's catalogue page: the flag on its colour field, its depth, proportions, tinctures, lookalikes and your progress. */
 export default function RegionScreen() {
   const palette = usePalette();
   const insets = useSafeAreaInsets();
+  const { width: windowWidth } = useWindowDimensions();
   const { packId, regionId } = useLocalSearchParams<{ packId: string; regionId: string }>();
   const pack = loadPack(packId);
   const region = findRegion(packId, regionId);
@@ -61,14 +63,17 @@ export default function RegionScreen() {
         }}
       />
       <ScrollView contentContainerStyle={styles.page} contentInsetAdjustmentBehavior="automatic">
-        <SpecimenCard asset={region.flag} height={230} tag={region.niche != null ? <LevelTag score={region.niche} /> : undefined} />
-
-        <View style={{ gap: 2 }}>
-          <Display style={{ fontSize: 34 }}>{region.name}</Display>
-          <Text style={[styles.subtitle, { color: palette.secondaryText }]}>
-            {[place.kind, place.country, region.localName].filter(Boolean).join(' · ')}
-          </Text>
-        </View>
+        <ColourFieldCard
+          flag={region.flag}
+          name={region.name}
+          place={[place.kind, place.country, region.localName].filter(Boolean).join(' · ')}
+          number={number ?? undefined}
+          score={region.niche}
+          percentile={region.nicheRank && catalog.rankedFlags
+            ? Math.min(99, Math.max(1, Math.round((region.nicheRank / catalog.rankedFlags) * 100)))
+            : null}
+          width={Math.min(windowWidth, 700) - 32}
+        />
 
         <View style={[styles.stats, { borderColor: palette.separator }]}>
           <Stat label="DEPTH" value={region.niche != null ? String(Math.round(region.niche)) : '–'} />
@@ -160,7 +165,6 @@ function Stat({ label, value, border }: { label: string; value: string; border?:
 const styles = StyleSheet.create({
   page: { padding: 16, paddingBottom: 32, gap: 16 },
   headerButton: { width: 34, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center' },
-  subtitle: { fontFamily: Fonts.body, fontSize: 15 },
   stats: { flexDirection: 'row', borderTopWidth: StyleSheet.hairlineWidth, borderBottomWidth: StyleSheet.hairlineWidth, paddingVertical: 12 },
   stat: { flex: 1, gap: 4, paddingHorizontal: 12 },
   body: { fontFamily: Fonts.body, fontSize: 16, lineHeight: 23 },
