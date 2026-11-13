@@ -6,10 +6,10 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ShelfButton } from '@/components/ShelfButton';
 import { FlagImage } from '@/components/FlagImage';
 import { Icon } from '@/components/Icon';
-import { NicheSummary } from '@/components/NicheViews';
+import { NicheBadge, NicheSummary } from '@/components/NicheViews';
 import { PackMap } from '@/components/PackMap';
 import { Button, EmptyState, ProgressBar, StatTile } from '@/components/ui';
-import { catalog, type Region } from '@/data/catalog';
+import { catalog, catalogEntry, entryLevel, type Region } from '@/data/catalog';
 import { haptics } from '@/lib/haptics';
 import {
   advance, answerChoice, answeredCount, answerTapped, answerTyped, correctCount, createQuiz, currentQuestion,
@@ -19,8 +19,15 @@ import {
 import { Mastery, MASTERY_COLORS } from '@/lib/srs';
 import { recordResult, recordReview } from '@/services/activity';
 import { useLaunch, type QuizLaunch } from '@/state/launch';
+import { useIsLocked } from '@/state/hooks';
 import { statesForPack, useAppStore } from '@/state/store';
 import { MapPalette, usePalette, type Palette } from '@/theme';
+
+/** Where a flag really lives: its own pack and ID, even in the daily challenge's mixed round. */
+const sourceOf = (packID: string, region: Region) => ({
+  packID: region.sourcePackID ?? packID,
+  regionID: region.sourceRegionID ?? region.id,
+});
 
 function startQuiz(launch: QuizLaunch): QuizState {
   const states = statesForPack(useAppStore.getState().reviews, launch.pack.id);
@@ -78,7 +85,10 @@ export default function QuizScreen() {
 
   const apply = ([next, review]: [QuizState, Review | null]) => {
     setState(next);
-    if (review) recordReview(next.pack.id, review.region.id, review.grade);
+    if (review) {
+      const source = sourceOf(next.pack.id, review.region);
+      recordReview(source.packID, source.regionID, review.grade);
+    }
     if (next.outcome) {
       if (isCorrectOutcome(next.outcome)) haptics.success();
       else haptics.error();
@@ -323,6 +333,7 @@ function FeedbackBar({ outcome, question, packID, onNext }: { outcome: Outcome; 
   const palette = usePalette();
   const insets = useSafeAreaInsets();
   const answer = question.answer;
+  const source = sourceOf(packID, answer);
   const name = answer.localName ? `${answer.name} (${answer.localName})` : answer.name;
   const correct = isCorrectOutcome(outcome);
   const title = outcome.kind === 'correct' ? 'Correct!' : outcome.kind === 'close' ? 'Close enough!' : 'Not quite';
@@ -342,7 +353,7 @@ function FeedbackBar({ outcome, question, packID, onNext }: { outcome: Outcome; 
         <Text style={{ color: palette.text, fontSize: 17, fontWeight: '700' }}>{title}</Text>
         <Text style={{ color: palette.secondaryText, fontSize: 14 }}>{detail}</Text>
       </View>
-      <ShelfButton packID={packID} regionID={answer.id} />
+      <ShelfButton packID={source.packID} regionID={source.regionID} />
       <Button title="Next" size="small" onPress={onNext} />
     </View>
   );
@@ -379,6 +390,8 @@ function QuizResults({ state, onPlayAgain, onDone }: { state: QuizState; onPlayA
         </View>
       )}
 
+      {state.config.isDaily && <DailyPacks state={state} />}
+
       {mistakes(state).length > 0 && (
         <View style={{ gap: 10, alignSelf: 'stretch' }}>
           <Text style={{ color: palette.text, fontSize: 18, fontWeight: '700' }}>Review these</Text>
@@ -389,7 +402,7 @@ function QuizResults({ state, onPlayAgain, onDone }: { state: QuizState; onPlayA
                 <Text style={{ color: palette.text, fontSize: 16, fontWeight: '600' }}>{region.name}</Text>
                 {region.localName ? <Text style={{ color: palette.secondaryText }}>{region.localName}</Text> : null}
               </View>
-              <ShelfButton packID={state.pack.id} regionID={region.id} />
+              <ShelfButton {...sourceOf(state.pack.id, region)} />
             </View>
           ))}
         </View>
@@ -400,6 +413,81 @@ function QuizResults({ state, onPlayAgain, onDone }: { state: QuizState; onPlayA
         <Button title="Done" kind="bordered" onPress={onDone} />
       </View>
     </ScrollView>
+  );
+}
+
+/**
+ * After the daily challenge: today's flags grouped by the pack each comes from, with how
+ * you did, and a way into each pack (Practise if you own it, Unlock if not).
+ */
+function DailyPacks({ state }: { state: QuizState }) {
+  const palette = usePalette();
+  const groups = new Map<string, { region: Region; correct: boolean }[]>();
+  for (const entry of state.log) {
+    if (entry.isRetry) continue;
+    const { packID } = sourceOf(state.pack.id, entry.region);
+    groups.set(packID, [...(groups.get(packID) ?? []), { region: entry.region, correct: isCorrectOutcome(entry.outcome) }]);
+  }
+  if (groups.size === 0) return null;
+  return (
+    <View style={{ gap: 10, alignSelf: 'stretch' }}>
+      <Text style={{ color: palette.text, fontSize: 18, fontWeight: '700' }}>Today&apos;s flags by pack</Text>
+      <Text style={{ color: palette.secondaryText, fontSize: 14, marginTop: -4 }}>
+        Every flag came from a different corner of the catalogue. Practise the packs you liked.
+      </Text>
+      {[...groups].map(([packID, flags]) => <DailyPackRow key={packID} packID={packID} flags={flags} />)}
+    </View>
+  );
+}
+
+function DailyPackRow({ packID, flags }: { packID: string; flags: { region: Region; correct: boolean }[] }) {
+  const palette = usePalette();
+  const entry = catalogEntry(packID);
+  const locked = useIsLocked(entry);
+  if (!entry) return null;
+  const level = entryLevel(entry);
+  const open = () => {
+    if (locked) {
+      router.push({ pathname: '/paywall', params: { level: String(level) } });
+    } else {
+      router.back();
+      router.push({ pathname: '/learn/pack/[id]', params: { id: packID } });
+    }
+  };
+  return (
+    <View style={[styles.card, { backgroundColor: palette.card, gap: 10 }]}>
+      <View style={styles.inline}>
+        <View style={{ flex: 1, gap: 4 }}>
+          <Text style={{ color: palette.text, fontSize: 16, fontWeight: '700' }} numberOfLines={2}>{entry.title}</Text>
+          <View style={styles.inline}>
+            <NicheBadge level={level} compact />
+            <Text style={{ color: palette.secondaryText, fontSize: 12 }}>
+              {flags.filter((f) => f.correct).length} of {flags.length} right
+            </Text>
+          </View>
+        </View>
+        <Button
+          title={locked ? 'Unlock' : 'Practise'}
+          icon={locked ? 'lock' : 'learn'}
+          size="small"
+          kind={locked ? 'bordered' : 'prominent'}
+          onPress={open}
+        />
+      </View>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
+        {flags.map(({ region, correct }) => (
+          <View key={region.id} style={{ alignItems: 'center', gap: 4, width: 72 }} accessible accessibilityLabel={`${region.name}, ${correct ? 'right' : 'missed'}`}>
+            <View>
+              <FlagImage flag={region.flag} width={60} height={40} />
+              <View style={{ position: 'absolute', right: -6, top: -6, backgroundColor: palette.card, borderRadius: 9 }}>
+                <Icon name={correct ? 'checkmarkCircle' : 'xmarkCircle'} size={18} color={correct ? palette.success : palette.danger} />
+              </View>
+            </View>
+            <Text style={{ color: palette.secondaryText, fontSize: 11, textAlign: 'center' }} numberOfLines={2}>{region.name}</Text>
+          </View>
+        ))}
+      </View>
+    </View>
   );
 }
 

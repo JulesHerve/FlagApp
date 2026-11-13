@@ -32,6 +32,9 @@ export interface RegionData {
   niche?: number;
   /** Position among all flags in the app, from 1 = most mainstream. */
   nicheRank?: number;
+  /** In a mixed round (the daily challenge), the pack and region this flag really belongs to. */
+  sourcePackID?: string;
+  sourceRegionID?: string;
 }
 
 export interface PackData {

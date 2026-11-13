@@ -2,12 +2,13 @@ import { router } from 'expo-router';
 import { useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { catalogEntries, loadPack, packLevel } from '@/data/catalog';
-import { DailyChallenge, recentDays, streakSummary } from '@/lib/daily';
-import { NICHE_INFO } from '@/lib/niche';
+import { loadPack } from '@/data/catalog';
+import { flagDirectory } from '@/data/directory';
+import { AdaptiveDaily, recentDays, streakSummary } from '@/lib/daily';
+import { levelForScore, NICHE_INFO } from '@/lib/niche';
 import { GAME_MODE_INFO } from '@/lib/quiz';
 import { dayNumber } from '@/lib/random';
-import { useIsLevelUnlocked, useNow } from '@/state/hooks';
+import { useNow } from '@/state/hooks';
 import { useLaunch } from '@/state/launch';
 import { useAppStore } from '@/state/store';
 import { Fonts, Tinctures, usePalette } from '@/theme';
@@ -84,16 +85,20 @@ export function DailyChallengeCard() {
   const results = useAppStore((s) => s.results);
   const today = dayNumber(now);
   const done = results.findLast((r) => r.isDaily && dayNumber(new Date(r.date)) === today);
-  const pack = loadPack(DailyChallenge.packID(now, catalogEntries));
-  const level = pack ? packLevel(pack) : DailyChallenge.level(now);
-  const levelUnlocked = useIsLevelUnlocked(level);
-  const mode = pack ? DailyChallenge.config(now, pack, []).mode : DailyChallenge.mode(now);
+  const depth = AdaptiveDaily.depth(results, now);
+  const level = levelForScore(depth);
+  const mode = AdaptiveDaily.mode(now);
   const info = NICHE_INFO[level];
+  // Which packs today's flags come from, without loading them until you play.
+  const packCount = useMemo(
+    () => new Set(AdaptiveDaily.pick(flagDirectory.flags, depth, now).asked.map((f) => f.p)).size,
+    [depth, today], // eslint-disable-line react-hooks/exhaustive-deps
+  );
 
   const start = () => {
-    if (!pack) return;
-    const regions = DailyChallenge.regions(pack, now);
-    useLaunch.setState({ quiz: { pack, config: DailyChallenge.config(now, pack, regions), regions } });
+    const round = AdaptiveDaily.build(flagDirectory.flags, depth, now, loadPack);
+    if (round.config.questionCount === 0) return;
+    useLaunch.setState({ quiz: { pack: round.pack, config: round.config, regions: round.regions } });
     router.push('/quiz');
   };
 
@@ -106,14 +111,14 @@ export function DailyChallengeCard() {
           <Text style={[styles.title, { color: palette.text }]}>Daily challenge</Text>
           <View style={styles.inline}>
             <Icon name={GAME_MODE_INFO[mode].icon} size={14} color={palette.secondaryText} />
-            <Text style={{ color: palette.secondaryText, fontFamily: Fonts.body }}>10 flags · {GAME_MODE_INFO[mode].title}</Text>
+            <Text style={{ color: palette.secondaryText, fontFamily: Fonts.body }}>10 flags from {packCount} packs · {GAME_MODE_INFO[mode].title}</Text>
           </View>
-          {pack && (
-            <View style={styles.inline}>
-              <NicheBadge level={level} compact />
-              <Text style={{ color: palette.secondaryText, fontFamily: Fonts.body, fontSize: 12, flexShrink: 1 }} numberOfLines={1}>{pack.title}</Text>
-            </View>
-          )}
+          <View style={styles.inline}>
+            <NicheBadge level={level} compact />
+            <Text style={{ color: palette.secondaryText, fontFamily: Fonts.body, fontSize: 12, flexShrink: 1 }} numberOfLines={1}>
+              Your level · depth {depth}
+            </Text>
+          </View>
         </View>
       </View>
 
@@ -124,10 +129,10 @@ export function DailyChallengeCard() {
         </View>
       ) : (
         <View style={{ gap: 6 }}>
-          <Button title="Play today's challenge" onPress={start} color={palette.ink} disabled={!pack} />
-          {!levelUnlocked && (
-            <Text style={{ color: palette.secondaryText, fontFamily: Fonts.body, fontSize: 12 }}>Free today: a taste of the {info.title} level.</Text>
-          )}
+          <Button title="Play today's challenge" onPress={start} color={palette.ink} />
+          <Text style={{ color: palette.secondaryText, fontFamily: Fonts.body, fontSize: 12 }}>
+            Picked at your level ({info.title}). Score well and tomorrow&apos;s goes deeper.
+          </Text>
         </View>
       )}
     </View>

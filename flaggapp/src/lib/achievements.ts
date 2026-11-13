@@ -147,7 +147,7 @@ export function computeStats(input: {
   stats.bestSprint = best(quizzes.filter((r) => r.isSprint).map((r) => r.correct));
   stats.bestTypingStreak = best(quizzes.filter((r) => r.mode === 'typeName').map((r) => r.bestStreak));
   stats.bestMapStreak = best(quizzes.filter((r) => r.mode === 'findOnMap').map((r) => r.bestStreak));
-  stats.packsPlayed = new Set(input.results.map((r) => r.packID)).size;
+  stats.packsPlayed = new Set(input.results.filter((r) => r.packID !== 'daily').map((r) => r.packID)).size;
   stats.studySessions = input.results.length - quizzes.length;
   stats.longestStreak = streakSummary(input.results.map((r) => r.date), input.now).longest;
   stats.favourites = input.favourites;

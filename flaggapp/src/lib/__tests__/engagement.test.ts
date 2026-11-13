@@ -1,9 +1,10 @@
 import { ACHIEVEMENTS, computeStats, emptyStats, newlyEarned } from '../achievements';
-import { DailyChallenge, flagOfTheDay, recentDays, streakSummary } from '../daily';
+import { AdaptiveDaily, flagOfTheDay, recentDays, streakSummary } from '../daily';
 import { makeNicheProfile, NicheIndex, NicheLevel, profileTitle, reachedLevel } from '../niche';
 import { createQuiz, currentQuestion, giveUp, advance } from '../quiz';
 import type { QuizResult } from '../records';
-import { catalogEntries, catalogEntry, dailyFlags, loadPack, entryLevel } from '@/data/catalog';
+import { dailyFlags, loadPack } from '@/data/catalog';
+import { flagDirectory } from '@/data/directory';
 import { addDays } from '../random';
 
 const at = (y: number, m: number, d: number, h = 12) => new Date(y, m - 1, d, h);
@@ -33,51 +34,65 @@ describe('streaks', () => {
 });
 
 describe('daily challenge', () => {
-  const pack = loadPack(DailyChallenge.fallbackPackID)!;
   const monday = at(2026, 10, 19);
+  const daily = (offset: number, correct: number, total = 10): QuizResult => ({
+    syncID: String(offset), packID: 'daily', mode: 'flagToName', correct, total, bestStreak: 0,
+    date: addDays(monday, offset).getTime(), isDaily: true, isSprint: false,
+  });
+  const build = (depth: number, date = monday) => AdaptiveDaily.build(flagDirectory.flags, depth, date, loadPack);
 
-  test('same day, same flags; different day, different flags', () => {
-    const first = DailyChallenge.regions(pack, monday).map((r) => r.id);
-    expect(first).toHaveLength(DailyChallenge.questionCount);
-    expect(new Set(first).size).toBe(first.length);
-    expect(DailyChallenge.regions(pack, at(2026, 10, 19, 18)).map((r) => r.id)).toEqual(first);
-    expect(DailyChallenge.regions(pack, at(2026, 10, 20)).map((r) => r.id)).not.toEqual(first);
+  test('your depth starts shallow, goes deeper with good rounds and shallower with bad ones', () => {
+    expect(AdaptiveDaily.depth([], monday)).toBe(AdaptiveDaily.startDepth);
+    const good = [daily(-3, 10), daily(-2, 10), daily(-1, 9)];
+    expect(AdaptiveDaily.depth(good, monday)).toBeGreaterThan(AdaptiveDaily.startDepth + 15);
+    expect(AdaptiveDaily.depth([daily(-2, 2), daily(-1, 3)], monday)).toBeLessThan(AdaptiveDaily.startDepth);
+    // Today's own round doesn't move today's challenge.
+    expect(AdaptiveDaily.depth([...good, daily(0, 0)], monday)).toBe(AdaptiveDaily.depth(good, monday));
+    // Clamped, however many perfect rounds.
+    expect(AdaptiveDaily.depth(Array.from({ length: 60 }, (_, i) => daily(-60 + i, 10)), monday)).toBe(95);
+  });
+
+  test('same day and depth, same flags; another day, other flags', () => {
+    const first = build(15).regions.slice(0, 10).map((r) => r.id);
+    expect(first).toHaveLength(10);
+    expect(new Set(first).size).toBe(10);
+    expect(build(15, at(2026, 10, 19, 20)).regions.slice(0, 10).map((r) => r.id)).toEqual(first);
+    expect(build(15, at(2026, 10, 20)).regions.slice(0, 10).map((r) => r.id)).not.toEqual(first);
+  });
+
+  test('deeper levels ask nichier flags, from many packs', () => {
+    const average = (depth: number) => {
+      const { asked } = AdaptiveDaily.pick(flagDirectory.flags, depth, monday);
+      expect(asked).toHaveLength(10);
+      const perPack = new Map<string, number>();
+      asked.forEach((f) => perPack.set(f.p, (perPack.get(f.p) ?? 0) + 1));
+      expect(Math.max(...perPack.values())).toBeLessThanOrEqual(2);
+      return asked.reduce((sum, f) => sum + f.s, 0) / asked.length;
+    };
+    expect(average(70)).toBeGreaterThan(average(15) + 30);
+  });
+
+  test('every flag remembers its real pack', () => {
+    const round = build(40);
+    for (const region of round.regions) {
+      expect(region.id).toBe(`${region.sourcePackID}~${region.sourceRegionID}`);
+      expect(loadPack(region.sourcePackID!)!.regions.some((r) => r.id === region.sourceRegionID)).toBe(true);
+    }
+    expect(round.packIDs.length).toBeGreaterThanOrEqual(5);
   });
 
   test('modes rotate', () => {
-    const modes = [0, 1, 2, 3].map((offset) => DailyChallenge.mode(addDays(monday, offset)));
-    expect(new Set(modes)).toEqual(new Set(DailyChallenge.modes));
-  });
-
-  test('the week climbs the nicheness ladder', () => {
-    const week = [0, 1, 2, 3, 4, 5, 6].map((offset) => DailyChallenge.level(addDays(monday, offset)));
-    expect(week).toEqual([NicheLevel.Mainstream, NicheLevel.OffTheBeatenTrack, NicheLevel.Niche, NicheLevel.VeryNiche,
-      NicheLevel.UltraNiche, NicheLevel.Niche, NicheLevel.OffTheBeatenTrack]);
-    week.forEach((level, offset) => {
-      const date = addDays(monday, offset);
-      const id = DailyChallenge.packID(date, catalogEntries);
-      expect(DailyChallenge.packID(addDays(date, 0), catalogEntries)).toBe(id);
-      const entry = catalogEntry(id)!;
-      expect(entryLevel(entry)).toBe(level);
-      expect(entry.regionCount ?? 0).toBeGreaterThanOrEqual(DailyChallenge.minimumFlags);
-      const dayPack = loadPack(id)!;
-      const regions = DailyChallenge.regions(dayPack, date);
-      expect(regions).toHaveLength(DailyChallenge.questionCount);
-      expect(['flagToName', 'nameToFlag', 'typeName', 'findOnMap']).toContain(DailyChallenge.config(date, dayPack, regions).mode);
-    });
-  });
-
-  test('falls back without packs', () => {
-    expect(DailyChallenge.packID(monday, [])).toBe(DailyChallenge.fallbackPackID);
+    const modes = [0, 1, 2].map((offset) => AdaptiveDaily.mode(addDays(monday, offset)));
+    expect(new Set(modes)).toEqual(new Set(AdaptiveDaily.modes));
   });
 
   test('a session asks exactly the chosen flags, in order, without retries', () => {
-    const regions = DailyChallenge.regions(pack, monday);
-    let state = createQuiz(pack, pack.regions, DailyChallenge.config(monday, pack, regions), {});
-    expect(state.questions.map((q) => q.answer.id)).toEqual(regions.map((r) => r.id));
+    const round = build(30);
+    let state = createQuiz(round.pack, round.regions, round.config, {});
+    expect(state.questions.map((q) => q.answer.id)).toEqual(round.config.fixedRegionIDs);
     [state] = giveUp(state);
     state = advance(state);
-    expect(state.questions).toHaveLength(regions.length);
+    expect(state.questions).toHaveLength(10);
     expect(currentQuestion(state)).not.toBeNull();
   });
 });

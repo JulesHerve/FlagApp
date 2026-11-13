@@ -1,84 +1,114 @@
 import { isQuizzable, type Pack, type Region } from '@/data/regions';
-import type { CatalogEntry, DailyFlag } from '@/data/types';
+import type { DailyFlag } from '@/data/types';
 
-import { levelFromNumber, NicheLevel } from './niche';
-import { defaultQuizConfig, gameModesFor, type GameMode, type QuizConfig } from './quiz';
+import type { DirectoryFlag } from './directory';
+import { levelForScore, NicheLevel } from './niche';
+import type { QuizResult } from './records';
+import { defaultQuizConfig, type GameMode, type QuizConfig } from './quiz';
 import { compareTuples, dayNumber, daySeed, seededRandom, shuffled } from './random';
 
 /**
- * Ten flags a day, the same for everyone. The week climbs the nicheness ladder, from a
- * Mainstream pack on Monday to an Ultra Niche one on "Niche Friday", then eases off over
- * the weekend. It's free whatever the pack's level: a daily taste of the deeper levels.
- * The game mode rotates daily too.
+ * The daily challenge at your level. Your daily depth starts at 15 (Known flags) and moves
+ * after every daily challenge: up to 9 points deeper for a perfect round, shallower when a
+ * round goes badly (70% keeps it where it is). Each day's ten flags come from every pack:
+ * three a little below your depth, four at it and three a little beyond, so it gets harder
+ * as you get better. Only past days count, so the challenge doesn't change during the day.
  */
-export const DailyChallenge = {
-  /** Used if no pack fits the day's level. */
-  fallbackPackID: 'world-countries',
-  questionCount: 10,
-  /** Packs with fewer flags than this are left out, so a challenge never repeats a flag. */
-  minimumFlags: 15,
-  modes: ['flagToName', 'nameToFlag', 'typeName', 'findOnMap'] as GameMode[],
+export const AdaptiveDaily = {
+  startDepth: 15,
+  /** Depth points per point of accuracy away from 70%. */
+  sensitivity: 30,
+  /** Flags in the pool that aren't asked, as wrong options for multiple choice. */
+  distractors: 30,
+  modes: ['flagToName', 'nameToFlag', 'typeName'] as GameMode[],
+
+  /** Your daily depth on a given day, from the daily challenges you played before it. */
+  depth(results: readonly QuizResult[], date: Date): number {
+    const today = dayNumber(date);
+    const byDay = new Map<number, QuizResult>();
+    for (const result of results) {
+      const day = dayNumber(new Date(result.date));
+      if (result.isDaily && result.total > 0 && day < today && !byDay.has(day)) byDay.set(day, result);
+    }
+    let depth = AdaptiveDaily.startDepth;
+    for (const day of [...byDay.keys()].sort((a, b) => a - b)) {
+      const result = byDay.get(day)!;
+      depth += (result.correct / result.total - 0.7) * AdaptiveDaily.sensitivity;
+      depth = Math.max(5, Math.min(95, depth));
+    }
+    return Math.round(depth);
+  },
 
   mode(date: Date): GameMode {
-    const count = DailyChallenge.modes.length;
-    return DailyChallenge.modes[((dayNumber(date) % count) + count) % count];
+    const count = AdaptiveDaily.modes.length;
+    return AdaptiveDaily.modes[((dayNumber(date) % count) + count) % count];
   },
 
-  level(date: Date): NicheLevel {
-    switch (date.getDay()) {
-      case 1: // Monday
-        return NicheLevel.Mainstream;
-      case 2:
-        return NicheLevel.OffTheBeatenTrack;
-      case 3:
-        return NicheLevel.Niche;
-      case 4:
-        return NicheLevel.VeryNiche;
-      case 5: // Friday
-        return NicheLevel.UltraNiche;
-      case 6: // Saturday
-        return NicheLevel.Niche;
-      default: // Sunday
-        return NicheLevel.OffTheBeatenTrack;
-    }
-  },
-
-  /** The day's pack: one at the day's level, picked the same way on every device. */
-  packID(date: Date, entries: readonly CatalogEntry[]): string {
-    const level = DailyChallenge.level(date);
-    const candidates = entries
-      .filter((entry) => entry.available && levelFromNumber(entry.level) === level && (entry.regionCount ?? 0) >= DailyChallenge.minimumFlags)
-      .map((entry) => entry.id)
-      .sort();
-    if (candidates.length === 0) return DailyChallenge.fallbackPackID;
-    const random = seededRandom(daySeed(dayNumber(date), 0x9e3779b97f4a7c15n));
-    return candidates[Math.floor(random() * candidates.length)];
-  },
-
-  /** A mix from the pack's best-known, middle and most niche thirds: 3, 4 and 3 flags. */
-  regions(pack: Pack, date: Date): Region[] {
-    const random = seededRandom(daySeed(dayNumber(date), 0x2545f4914f6cdd1dn));
-    const pool = pack.regions
-      .filter(isQuizzable)
-      .sort((a, b) => compareTuples([a.niche ?? a.difficulty, a.id], [b.niche ?? b.difficulty, b.id]));
-    const third = Math.floor(pool.length / 3);
-    const bands = [pool.slice(0, third), pool.slice(third, pool.length - third), pool.slice(pool.length - third)];
-    const picked: Region[] = [];
-    bands.forEach((band, i) => picked.push(...shuffled(band, random).slice(0, [3, 4, 3][i])));
-    const rest = shuffled(pool.filter((region) => !picked.includes(region)), random);
-    picked.push(...rest.slice(0, Math.max(0, DailyChallenge.questionCount - picked.length)));
-    return shuffled(picked.slice(0, DailyChallenge.questionCount), random);
-  },
-
-  config(date: Date, pack: Pack, regions: readonly Region[]): QuizConfig {
-    const mode = DailyChallenge.mode(date);
-    return defaultQuizConfig({
-      mode: gameModesFor(pack).includes(mode) ? mode : 'flagToName',
-      questionCount: regions.length,
-      retryMistakes: false,
-      isDaily: true,
-      fixedRegionIDs: regions.map((region) => region.id),
+  /**
+   * Today's ten flags at a depth, as directory entries: three just below it, four at it,
+   * three just beyond, at most two from any one pack. The same for everyone at that depth.
+   */
+  pick(flags: readonly DirectoryFlag[], depth: number, date: Date): { asked: DirectoryFlag[]; pool: DirectoryFlag[] } {
+    const random = seededRandom(daySeed(dayNumber(date), 0x2545f4914f6cdd1dn + BigInt(depth)));
+    // One flag per name, so two "Georgia"s can't both turn up in one round.
+    const names = new Set<string>();
+    const sorted = [...flags].sort((a, b) => compareTuples([a.s, a.a], [b.s, b.a])).filter((f) => {
+      const name = f.n.toLowerCase();
+      if (names.has(name)) return false;
+      names.add(name);
+      return true;
     });
+    const band = (low: number, high: number, widen = 0) => sorted.filter((f) => f.s >= low - widen && f.s < high + widen);
+    const asked: DirectoryFlag[] = [];
+    const perPack = new Map<string, number>();
+    const take = (candidates: DirectoryFlag[], count: number) => {
+      for (const flag of shuffled(candidates, random)) {
+        if (count === 0) break;
+        if (asked.includes(flag) || (perPack.get(flag.p) ?? 0) >= 2) continue;
+        asked.push(flag);
+        perPack.set(flag.p, (perPack.get(flag.p) ?? 0) + 1);
+        count -= 1;
+      }
+      return count;
+    };
+    const plan: [number, number, number][] = [[depth - 14, depth - 4, 3], [depth - 4, depth + 4, 4], [depth + 4, depth + 14, 3]];
+    for (const [low, high, count] of plan) {
+      let left = count;
+      for (let widen = 0; left > 0 && widen <= 40; widen += 5) left = take(band(low, high, widen), left);
+    }
+    const pool = shuffled(band(depth - 15, depth + 15).filter((f) => !asked.includes(f)), random).slice(0, AdaptiveDaily.distractors);
+    return { asked: shuffled(asked, random), pool };
+  },
+
+  /**
+   * The round as a pack the quiz can play: the asked flags (and the wrong options) taken
+   * from their own packs, each remembering where it came from so progress, favourites and
+   * the review at the end go to the real pack.
+   */
+  build(flags: readonly DirectoryFlag[], depth: number, date: Date, load: (packID: string) => Pack | null): {
+    pack: Pack; regions: Region[]; config: QuizConfig; level: NicheLevel; packIDs: string[];
+  } {
+    const { asked, pool } = AdaptiveDaily.pick(flags, depth, date);
+    const ignored = new Set<string>();
+    const toRegion = (flag: DirectoryFlag): Region | null => {
+      const source = load(flag.p);
+      const region = source?.regions.find((r) => r.id === flag.r);
+      if (!source || !region || !isQuizzable(region)) return null;
+      source.ignoredWords.forEach((word) => ignored.add(word));
+      return { ...region, id: `${flag.p}~${flag.r}`, sourcePackID: flag.p, sourceRegionID: flag.r, polygons: [], label: null };
+    };
+    const regions = asked.map(toRegion).filter((r): r is Region => r != null);
+    const distractors = pool.map(toRegion).filter((r): r is Region => r != null);
+    const pack: Pack = {
+      id: 'daily', version: 1, title: 'Daily challenge', category: 'daily',
+      camera: { center: [20, 0], span: [140, 360] }, ignoredWords: [...ignored], hasMap: false, attribution: [],
+      regions: [...regions, ...distractors],
+    };
+    const mode = AdaptiveDaily.mode(date);
+    const config = defaultQuizConfig({
+      mode, questionCount: regions.length, retryMistakes: false, isDaily: true, fixedRegionIDs: regions.map((r) => r.id),
+    });
+    return { pack, regions: pack.regions, config, level: levelForScore(depth), packIDs: [...new Set(asked.map((f) => f.p))] };
   },
 };
 
