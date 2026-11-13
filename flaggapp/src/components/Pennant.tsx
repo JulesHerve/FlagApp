@@ -52,15 +52,44 @@ export function Pennant({ icon, color, tint, earned, progress, width = 60 }: {
   );
 }
 
-/** A row of pennants hanging from a rope between two posts. */
-export function PennantLine({ children, width }: { children: React.ReactNode; width: number }) {
+/**
+ * Bunting: pennants hanging from a rope that sags a little between two posts. Each item is
+ * placed where the rope is, and tilted to follow it.
+ */
+export function Bunting({ width, itemWidth, count, sag = 14, children }: {
+  width: number;
+  itemWidth: number;
+  count: number;
+  sag?: number;
+  /** Renders slot `index`; `tilt` is a rotation to give the pennant so it follows the rope. */
+  children: (index: number, tilt: string) => React.ReactNode;
+}) {
   const palette = usePalette();
+  const post = 8;
+  const span = width - post;
+  // Rope height at x (0 at the posts, `sag` in the middle).
+  const ropeY = (x: number) => 4 + sag * 4 * (x / span) * (1 - x / span);
+  const slope = (x: number) => (sag * 4 * (1 - (2 * x) / span)) / span;
+  const slots = 4;
+  const gap = (span - slots * itemWidth) / (slots + 1);
   return (
     <View style={{ width }}>
-      <View style={{ height: 2, backgroundColor: palette.text, marginHorizontal: 4, borderRadius: 1 }} />
-      <View style={{ position: 'absolute', left: 0, top: -3, width: 8, height: 8, borderRadius: 4, backgroundColor: palette.text }} />
-      <View style={{ position: 'absolute', right: 0, top: -3, width: 8, height: 8, borderRadius: 4, backgroundColor: palette.text }} />
-      <View style={{ flexDirection: 'row', paddingHorizontal: 10 }}>{children}</View>
+      <Svg width={width} height={sag + 10} style={{ position: 'absolute', top: 0, left: 0 }}>
+        <Path d={`M${post / 2} 4Q${width / 2} ${4 + sag * 2} ${width - post / 2} 4`} stroke={palette.text} strokeWidth={2} fill="none" />
+        <Rect x={0} y={0} width={post} height={post} rx={post / 2} fill={palette.text} />
+        <Rect x={width - post} y={0} width={post} height={post} rx={post / 2} fill={palette.text} />
+      </Svg>
+      <View style={{ flexDirection: 'row', paddingLeft: post / 2 + gap, gap }}>
+        {Array.from({ length: count }, (_, index) => {
+          const centre = gap + index * (itemWidth + gap) + itemWidth / 2;
+          const angle = (Math.atan(slope(centre)) * 180) / Math.PI;
+          return (
+            <View key={index} style={{ width: itemWidth, marginTop: ropeY(centre) - 1, alignItems: 'center' }}>
+              {children(index, `${(angle * 0.6).toFixed(1)}deg`)}
+            </View>
+          );
+        })}
+      </View>
     </View>
   );
 }
@@ -69,8 +98,14 @@ export function PennantLine({ children, width }: { children: React.ReactNode; wi
 export function PennantCaption({ title, caption, width }: { title: string; caption: string; width: number }) {
   const palette = usePalette();
   return (
-    <View style={{ width, alignItems: 'center', gap: 2, marginTop: 6 }}>
-      <Text style={{ fontFamily: Fonts.semibold, fontSize: 12, color: palette.text, textAlign: 'center' }} numberOfLines={2}>{title}</Text>
+    <View style={{ width: width + 14, marginHorizontal: -7, alignItems: 'center', gap: 2, marginTop: 6 }}>
+      <Text
+        style={{ fontFamily: Fonts.semibold, fontSize: 11.5, color: palette.text, textAlign: 'center' }}
+        numberOfLines={2}
+        adjustsFontSizeToFit
+        minimumFontScale={0.8}>
+        {title}
+      </Text>
       <Text style={{ fontFamily: Fonts.mono, fontSize: 10, color: palette.secondaryText, textAlign: 'center' }}>{caption}</Text>
     </View>
   );

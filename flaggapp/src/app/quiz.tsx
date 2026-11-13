@@ -476,14 +476,14 @@ function DailyPackRow({ packID, flags }: { packID: string; flags: { region: Regi
       </View>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
         {flags.map(({ region, correct }) => (
-          <View key={region.id} style={{ alignItems: 'center', gap: 4, width: 72 }} accessible accessibilityLabel={`${region.name}, ${correct ? 'right' : 'missed'}`}>
+          <View key={region.id} style={{ alignItems: 'center', gap: 4, width: 80 }} accessible accessibilityLabel={`${region.name}, ${correct ? 'right' : 'missed'}`}>
             <View>
               <FlagImage flag={region.flag} width={60} height={40} />
               <View style={{ position: 'absolute', right: -6, top: -6, backgroundColor: palette.card, borderRadius: 9 }}>
                 <Icon name={correct ? 'checkmarkCircle' : 'xmarkCircle'} size={18} color={correct ? palette.success : palette.danger} />
               </View>
             </View>
-            <Text style={{ color: palette.secondaryText, fontSize: 11, textAlign: 'center' }} numberOfLines={2}>{region.name}</Text>
+            <Text style={{ color: palette.secondaryText, fontSize: 11, textAlign: 'center' }} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.8}>{region.name}</Text>
           </View>
         ))}
       </View>

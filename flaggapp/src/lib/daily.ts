@@ -9,7 +9,7 @@ import { compareTuples, dayNumber, daySeed, seededRandom, shuffled } from './ran
 
 /**
  * The daily challenge at your level. Your daily depth starts at 15 (Known flags) and moves
- * after every daily challenge: up to 9 points deeper for a perfect round, shallower when a
+ * after every daily challenge: 4.5 points deeper for a perfect round, shallower when a
  * round goes badly (70% keeps it where it is). Each day's ten flags come from every pack:
  * three a little below your depth, four at it and three a little beyond, so it gets harder
  * as you get better. Only past days count, so the challenge doesn't change during the day.
@@ -17,7 +17,7 @@ import { compareTuples, dayNumber, daySeed, seededRandom, shuffled } from './ran
 export const AdaptiveDaily = {
   startDepth: 15,
   /** Depth points per point of accuracy away from 70%. */
-  sensitivity: 30,
+  sensitivity: 15,
   /** Flags in the pool that aren't asked, as wrong options for multiple choice. */
   distractors: 30,
   modes: ['flagToName', 'nameToFlag', 'typeName'] as GameMode[],

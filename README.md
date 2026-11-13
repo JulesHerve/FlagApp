@@ -279,9 +279,11 @@ open ios/NicheStandard.xcworkspace     # set your Team for both targets, then pr
   - your depth on the Shelf.
 - **Your depth** (You tab): flags you know at each level, the most niche flag you know,
   and a title from *Flag Curious* to *Singular*.
-- **The daily challenge climbs the ladder**: Known on Monday, then one level deeper each
-  day up to Singular on "Niche Friday", Niche on Saturday and Regional on Sunday. It's free
-  whatever the level, as a daily taste of the deeper packs.
+- **The daily challenge follows your level**: ten flags from across every pack, around your
+  *daily depth* (three just below it, four at it, three just beyond, at most two per pack).
+  Depth starts at 15 (Known) and moves after each daily: up to 4.5 points deeper for a
+  perfect round, shallower below 70%. It's free whatever the packs, and the results group
+  the flags by pack, with *Practise* for packs you own and *Unlock* for the rest.
 - **Achievements** for knowing 10 flags at each level, one of the 100 most niche flags
   (*Rarest of the Rare*), and 50 Singular flags (*Hipster*).
 
@@ -364,13 +366,16 @@ tap a region. Places too small to tap get a dot until you zoom in.
 **Flashcards** (*Study* on any pack): see the flag, flip the card, and grade yourself
 Again / Hard / Good / Easy. Grades feed the same spaced-repetition schedule as quizzes.
 
-**Daily challenge, streaks and reminders**: ten flags a day, the same for everyone,
-from a rotating game mode. Any practice counts towards the daily streak. An optional
+**Daily challenge, streaks and reminders**: ten flags a day at your level (it gets harder
+as you get better), from a rotating game mode. Any practice counts towards the daily streak. An optional
 reminder (You → Account & settings → Reminders) fires at a time you pick, and skips days you've already
 practised.
 
-**Achievements and sharing**: 33 badges (first quiz, streaks, packs completed, sprint
-scores, flags on your shelf, …) under You. *Share* renders your mastery map as an image; any flag can be shared as one of four 4:5
+**Achievements and sharing**: 33 achievements (first quiz, streaks, packs completed, sprint
+scores, flags on your shelf, …), flown as bunting under You → Achievements: one line of
+pennants per group, coloured in when earned and filling up as you get closer. A new one
+opens full screen with confetti, how many you've earned, what's next in its group, and
+*Share this badge*. *Share* renders your mastery map as an image; any flag can be shared as one of four 4:5
 images (Specimen, on the flag's colour field; Poster; Catalogue; Rarity), and the shelf as
 its own set.
 

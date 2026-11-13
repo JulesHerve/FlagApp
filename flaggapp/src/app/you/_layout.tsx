@@ -19,6 +19,7 @@ export default function YouLayout() {
     <Stack screenOptions={useStackOptions()}>
       <Stack.Screen name="index" options={{ title: 'You', headerRight: () => <DoneButton /> }} />
       <Stack.Screen name="account" options={{ title: 'Account & settings' }} />
+      <Stack.Screen name="achievements" options={{ title: 'Achievements' }} />
       <Stack.Screen name="credits" options={{ title: 'Data sources' }} />
     </Stack>
   );

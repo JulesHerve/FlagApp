@@ -13,7 +13,7 @@ import { useEffect } from 'react';
 import { AppState, useColorScheme } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
-import { AchievementToast } from '@/components/AchievementToast';
+import { AchievementUnlocked } from '@/components/AchievementUnlocked';
 import { useStackOptions } from '@/components/navigation';
 import { checkAchievements } from '@/services/activity';
 import { startAuth } from '@/services/auth';
@@ -96,7 +96,7 @@ export default function RootLayout() {
             <Stack.Screen name="welcome" options={{ headerShown: false, animation: 'fade' }} />
           </Stack.Protected>
         </Stack>
-        <AchievementToast />
+        <AchievementUnlocked />
       </ThemeProvider>
     </GestureHandlerRootView>
   );

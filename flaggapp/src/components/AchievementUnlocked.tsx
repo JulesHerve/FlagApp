@@ -1,0 +1,285 @@
+import { useEffect, useMemo, useState } from 'react';
+import {
+  AccessibilityInfo, Animated, Easing, Modal, Pressable, Share, StyleSheet, Text, useWindowDimensions, View,
+} from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import { achievementProgress, ACHIEVEMENTS, groupOf, nextInGroup, type Achievement } from '@/lib/achievements';
+import { haptics } from '@/lib/haptics';
+import { dismissAnnouncement, useAnnouncements } from '@/services/activity';
+import { useAchievementStats } from '@/state/achievementStats';
+import { useAppStore } from '@/state/store';
+import { Fonts, Tinctures } from '@/theme';
+
+import { Icon } from './Icon';
+
+const CONFETTI_COLOURS = ['#FFD21E', '#FF5A3C', '#2BB5F7', '#8BE33A', '#A685F0', '#FF6FAE', '#FFFFFF'];
+const BURST = 70;
+const RAIN = 28;
+const BURST_SECONDS = 3.2;
+/** Points along each piece's flight that the animation passes through. */
+const BURST_STEPS = [0, 0.1, 0.2, 0.35, 0.5, 0.7, 1];
+
+/** Announces newly earned achievements full screen, one at a time, with a burst of confetti. */
+export function AchievementUnlocked() {
+  const achievement = useAnnouncements((s) => s.pending[0]);
+  return (
+    <Modal visible={achievement != null} transparent animationType="fade" onRequestClose={dismissAnnouncement} statusBarTranslucent>
+      {achievement && <Celebration key={achievement.id} achievement={achievement} />}
+    </Modal>
+  );
+}
+
+function Celebration({ achievement }: { achievement: Achievement }) {
+  const insets = useSafeAreaInsets();
+  const { width, height } = useWindowDimensions();
+  const stats = useAchievementStats();
+  const unlocks = useAppStore((s) => s.achievements);
+  const group = groupOf(achievement.id);
+  const earnedIDs = useMemo(() => new Set([...Object.keys(unlocks), achievement.id]), [unlocks, achievement.id]);
+  const next = nextInGroup(achievement.id, earnedIDs);
+  const [reduceMotion, setReduceMotion] = useState(false);
+  const [burst, setBurst] = useState(0);
+  const [pop] = useState(() => new Animated.Value(0));
+
+  useEffect(() => {
+    haptics.success();
+    AccessibilityInfo.isReduceMotionEnabled().then(setReduceMotion).catch(() => {});
+    Animated.spring(pop, { toValue: 1, friction: 5, tension: 70, useNativeDriver: true }).start();
+  }, [pop]);
+
+  const badgeSize = Math.min(176, width * 0.42);
+  const badgeCentre = { x: width / 2, y: insets.top + 64 + badgeSize / 2 };
+  const share = () => {
+    Share.share({ message: `I just earned "${achievement.title}" in Niche Standard: ${achievement.detail}.` }).catch(() => {});
+  };
+  const again = () => {
+    haptics.tap();
+    setBurst((b) => b + 1);
+  };
+
+  return (
+    <View style={[styles.backdrop, { paddingTop: insets.top + 24, paddingBottom: insets.bottom + 16 }]}>
+      {!reduceMotion && <ConfettiRain width={width} height={height} />}
+      {!reduceMotion && <ConfettiBurst key={burst} origin={badgeCentre} />}
+
+      <View style={styles.content} accessibilityViewIsModal>
+        <Text style={[styles.kicker, { color: group.color }]} accessibilityRole="header">ACHIEVEMENT UNLOCKED</Text>
+
+        <Pressable onPress={again} accessibilityRole="button" accessibilityLabel={`${achievement.title} badge. Tap for more confetti.`}>
+          <Animated.View
+            style={{
+              transform: [
+                { scale: pop.interpolate({ inputRange: [0, 1], outputRange: [0.3, 1] }) },
+                { rotate: pop.interpolate({ inputRange: [0, 1], outputRange: ['-30deg', '0deg'] }) },
+              ],
+            }}>
+            <View style={[styles.ring, { width: badgeSize + 24, height: badgeSize + 24, borderRadius: (badgeSize + 24) / 2, borderColor: `${group.color}55` }]}>
+              <View style={[styles.badge, { width: badgeSize, height: badgeSize, borderRadius: badgeSize / 2, backgroundColor: group.color }]}>
+                <Icon name={achievement.icon} size={badgeSize * 0.42} color={Tinctures.sable} />
+              </View>
+            </View>
+          </Animated.View>
+        </Pressable>
+
+        <View style={{ alignItems: 'center', gap: 8 }}>
+          <Text style={styles.title}>{achievement.title}</Text>
+          <Text style={styles.detail}>{achievement.detail}</Text>
+        </View>
+
+        <View style={{ alignSelf: 'stretch', gap: 8 }}>
+          <Text style={styles.count}>{earnedIDs.size} OF {ACHIEVEMENTS.length} EARNED</Text>
+          <View style={styles.segments} accessibilityElementsHidden>
+            {ACHIEVEMENTS.map((a) => (
+              <View
+                key={a.id}
+                style={[styles.segment, {
+                  backgroundColor: a.id === achievement.id ? group.color : earnedIDs.has(a.id) ? '#FFFFFF' : '#FFFFFF26',
+                }]}
+              />
+            ))}
+          </View>
+        </View>
+
+        {next && (
+          <View style={styles.next}>
+            <View style={[styles.nextIcon, { borderColor: group.color }]}>
+              <Icon name={next.icon} size={20} color={group.color} />
+            </View>
+            <View style={{ flex: 1, gap: 2 }}>
+              <Text style={styles.nextKicker}>NEXT UP</Text>
+              <Text style={styles.nextTitle}>{next.title}</Text>
+              <Text style={styles.nextDetail}>{next.detail}</Text>
+              <View style={styles.nextTrack}>
+                <View style={{ width: `${Math.round(achievementProgress(next, stats) * 100)}%`, height: '100%', backgroundColor: group.color }} />
+              </View>
+            </View>
+          </View>
+        )}
+      </View>
+
+      <View style={styles.buttons}>
+        <Pressable onPress={share} style={({ pressed }) => [styles.button, styles.shareButton, pressed && { opacity: 0.7 }]} accessibilityRole="button">
+          <Icon name="share" size={17} color="#FFFFFF" />
+          <Text style={[styles.buttonText, { color: '#FFFFFF' }]}>Share this badge</Text>
+        </Pressable>
+        <Pressable
+          onPress={dismissAnnouncement}
+          style={({ pressed }) => [styles.button, { backgroundColor: '#FFFFFF' }, pressed && { opacity: 0.8 }]}
+          accessibilityRole="button">
+          <Text style={[styles.buttonText, { color: Tinctures.sable }]}>Continue</Text>
+        </Pressable>
+      </View>
+    </View>
+  );
+}
+
+/** Pseudo-random numbers that stay the same across re-renders. */
+function pieces<T>(count: number, make: (random: () => number, index: number) => T): T[] {
+  let seed = 0x9e3779b9;
+  const random = () => {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 2 ** 32;
+  };
+  return Array.from({ length: count }, (_, i) => make(random, i));
+}
+
+interface Piece { colour: string; w: number; h: number; round: boolean }
+
+const piece = (random: () => number, i: number): Piece => {
+  const round = random() < 0.25;
+  const w = round ? 8 : 6 + random() * 6;
+  return { colour: CONFETTI_COLOURS[i % CONFETTI_COLOURS.length], w, h: round ? w : w * (1.4 + random()), round };
+};
+
+/** Confetti thrown out of the badge, then falling under gravity and fading out. */
+function ConfettiBurst({ origin }: { origin: { x: number; y: number } }) {
+  const [t] = useState(() => new Animated.Value(0));
+  const flight = useMemo(() => pieces(BURST, (random, i) => {
+    const angle = -Math.PI / 2 + (random() - 0.5) * Math.PI * 1.5;
+    const speed = 420 + random() * 680;
+    const vx = Math.cos(angle) * speed;
+    const vy = Math.sin(angle) * speed;
+    const drag = 1.6;
+    const gravity = 1200;
+    // Air drag slows the throw; gravity pulls everything down to a gentle terminal speed.
+    const at = (s: number) => {
+      const time = s * BURST_SECONDS;
+      const slow = (1 - Math.exp(-drag * time)) / drag;
+      return {
+        x: vx * slow + Math.sin(time * (3 + random())) * 6,
+        y: vy * slow + (gravity / drag) * (time - slow),
+      };
+    };
+    const path = BURST_STEPS.map(at);
+    return {
+      ...piece(random, i),
+      xs: path.map((p) => p.x),
+      ys: path.map((p) => p.y),
+      spin: (random() < 0.5 ? -1 : 1) * (360 + random() * 900),
+      flip: 2 + Math.floor(random() * 4),
+    };
+  }), []);
+
+  useEffect(() => {
+    Animated.timing(t, { toValue: 1, duration: BURST_SECONDS * 1000, easing: Easing.linear, useNativeDriver: true }).start();
+  }, [t]);
+
+  return (
+    <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+      {flight.map((p, i) => (
+        <Animated.View
+          key={i}
+          style={{
+            position: 'absolute',
+            left: origin.x - p.w / 2,
+            top: origin.y - p.h / 2,
+            width: p.w,
+            height: p.h,
+            borderRadius: p.round ? p.w / 2 : 1.5,
+            backgroundColor: p.colour,
+            opacity: t.interpolate({ inputRange: [0, 0.75, 1], outputRange: [1, 1, 0] }),
+            transform: [
+              { translateX: t.interpolate({ inputRange: BURST_STEPS, outputRange: p.xs }) },
+              { translateY: t.interpolate({ inputRange: BURST_STEPS, outputRange: p.ys }) },
+              { rotate: t.interpolate({ inputRange: [0, 1], outputRange: ['0deg', `${p.spin}deg`] }) },
+              { scaleY: t.interpolate({ inputRange: [0, 0.25, 0.5, 0.75, 1], outputRange: [1, -1, 1, -1, 1].map((v) => (p.flip % 2 ? v : 1)) }) },
+            ],
+          }}
+        />
+      ))}
+    </View>
+  );
+}
+
+/** A light, endless fall of confetti from the top of the screen while the badge is up. */
+function ConfettiRain({ width, height }: { width: number; height: number }) {
+  const drops = useMemo(() => pieces(RAIN, (random, i) => ({
+    ...piece(random, i + 3),
+    x: random() * width,
+    sway: 10 + random() * 24,
+    duration: 3800 + random() * 3200,
+    delay: random() * 3500,
+    spin: (random() < 0.5 ? -1 : 1) * (180 + random() * 540),
+    value: new Animated.Value(0),
+  })), [width]);
+
+  useEffect(() => {
+    const loops = drops.map((drop) => Animated.loop(
+      Animated.sequence([
+        Animated.delay(drop.delay),
+        Animated.timing(drop.value, { toValue: 1, duration: drop.duration, easing: Easing.linear, useNativeDriver: true }),
+      ]),
+    ));
+    loops.forEach((loop) => loop.start());
+    return () => loops.forEach((loop) => loop.stop());
+  }, [drops]);
+
+  return (
+    <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+      {drops.map((drop, i) => (
+        <Animated.View
+          key={i}
+          style={{
+            position: 'absolute',
+            left: drop.x,
+            top: -20,
+            width: drop.w,
+            height: drop.h,
+            borderRadius: drop.round ? drop.w / 2 : 1.5,
+            backgroundColor: drop.colour,
+            opacity: 0.85,
+            transform: [
+              { translateY: drop.value.interpolate({ inputRange: [0, 1], outputRange: [0, height + 40] }) },
+              { translateX: drop.value.interpolate({ inputRange: [0, 0.25, 0.5, 0.75, 1], outputRange: [0, drop.sway, 0, -drop.sway, 0] }) },
+              { rotate: drop.value.interpolate({ inputRange: [0, 1], outputRange: ['0deg', `${drop.spin}deg`] }) },
+            ],
+          }}
+        />
+      ))}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  backdrop: { flex: 1, backgroundColor: 'rgba(18,19,22,0.97)', paddingHorizontal: 24, justifyContent: 'space-between' },
+  content: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 22, maxWidth: 440, alignSelf: 'center', width: '100%' },
+  kicker: { fontFamily: Fonts.monoBold, fontSize: 12, letterSpacing: 2.4 },
+  ring: { borderWidth: 2, borderStyle: 'dashed', alignItems: 'center', justifyContent: 'center' },
+  badge: { borderWidth: 3, borderColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center' },
+  title: { fontFamily: Fonts.display, fontSize: 34, color: '#FFFFFF', textAlign: 'center' },
+  detail: { fontFamily: Fonts.body, fontSize: 16, color: '#FFFFFFB3', textAlign: 'center' },
+  count: { fontFamily: Fonts.mono, fontSize: 11, color: '#FFFFFF99', letterSpacing: 1, textAlign: 'center' },
+  segments: { flexDirection: 'row', gap: 2, height: 8 },
+  segment: { flex: 1, borderRadius: 2 },
+  next: { alignSelf: 'stretch', flexDirection: 'row', gap: 12, padding: 14, borderRadius: 18, backgroundColor: '#FFFFFF14' },
+  nextIcon: { width: 40, height: 40, borderRadius: 20, borderWidth: 1.5, borderStyle: 'dashed', alignItems: 'center', justifyContent: 'center' },
+  nextKicker: { fontFamily: Fonts.mono, fontSize: 10, letterSpacing: 1.2, color: '#FFFFFF80' },
+  nextTitle: { fontFamily: Fonts.displayBold, fontSize: 16, color: '#FFFFFF' },
+  nextDetail: { fontFamily: Fonts.body, fontSize: 13, color: '#FFFFFFB3' },
+  nextTrack: { height: 4, borderRadius: 2, backgroundColor: '#FFFFFF26', overflow: 'hidden', marginTop: 6 },
+  buttons: { gap: 10, maxWidth: 440, alignSelf: 'center', width: '100%' },
+  button: { flexDirection: 'row', gap: 8, alignItems: 'center', justifyContent: 'center', paddingVertical: 15, borderRadius: 16 },
+  shareButton: { borderWidth: 1.5, borderColor: '#FFFFFF66' },
+  buttonText: { fontFamily: Fonts.semibold, fontSize: 17 },
+});

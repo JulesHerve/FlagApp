@@ -44,12 +44,12 @@ describe('daily challenge', () => {
   test('your depth starts shallow, goes deeper with good rounds and shallower with bad ones', () => {
     expect(AdaptiveDaily.depth([], monday)).toBe(AdaptiveDaily.startDepth);
     const good = [daily(-3, 10), daily(-2, 10), daily(-1, 9)];
-    expect(AdaptiveDaily.depth(good, monday)).toBeGreaterThan(AdaptiveDaily.startDepth + 15);
+    expect(AdaptiveDaily.depth(good, monday)).toBeGreaterThan(AdaptiveDaily.startDepth + 8);
     expect(AdaptiveDaily.depth([daily(-2, 2), daily(-1, 3)], monday)).toBeLessThan(AdaptiveDaily.startDepth);
     // Today's own round doesn't move today's challenge.
     expect(AdaptiveDaily.depth([...good, daily(0, 0)], monday)).toBe(AdaptiveDaily.depth(good, monday));
     // Clamped, however many perfect rounds.
-    expect(AdaptiveDaily.depth(Array.from({ length: 60 }, (_, i) => daily(-60 + i, 10)), monday)).toBe(95);
+    expect(AdaptiveDaily.depth(Array.from({ length: 120 }, (_, i) => daily(-120 + i, 10)), monday)).toBe(95);
   });
 
   test('same day and depth, same flags; another day, other flags', () => {

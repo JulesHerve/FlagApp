@@ -106,7 +106,7 @@ from France to Slovenian villages, and find out how deep your flag knowledge rea
 > GO DEEPER
 > • Every flag has a depth: Known, Regional, Niche, Deep cut or Singular
 > • Collect flags on your shelf and find your own depth
-> • A daily challenge that climbs the ladder through the week, up to Niche Friday
+> • A daily challenge at your level that gets harder as you get better
 > • Streaks, achievements, and a flag of the day, on your home screen too
 >
 > EVERY FLAG IS A SPECIMEN
