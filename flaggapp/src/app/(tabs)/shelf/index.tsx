@@ -2,6 +2,8 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, useWindowDimensions, View } from 'react-native';
 
+import { FlagFan, FoldAwayButton } from '@/components/FlagFan';
+import { CountUp } from '@/components/QuizParts';
 import { FlagImage } from '@/components/FlagImage';
 import { Icon } from '@/components/Icon';
 import { ProfileButton } from '@/components/ProfileButton';
@@ -15,21 +17,12 @@ import { formatCount, NICHE_INFO, NICHE_LEVELS, type NicheLevel } from '@/lib/ni
 import { nicheSummary } from '@/lib/niches';
 import { useNow } from '@/state/hooks';
 import { useAppStore } from '@/state/store';
-import { Fonts, Tinctures, usePalette, useScheme } from '@/theme';
+import { Fonts, LEVEL_BRIGHTS, Tinctures, usePalette, useScheme } from '@/theme';
 
 /** Flags added this recently are tagged NEW. */
 const NEW_FOR_MS = 2 * 24 * 60 * 60 * 1000;
 const COLUMNS = 3;
 const GAP = 10;
-/** Favourites fanned out before "Unfold", and how each one leans. */
-const FAN = 6;
-const FAN_ANGLES = [-4, 3, -2, 4, -3, 2];
-
-/** "Sonsorol, Gudja, Chuuk and 20 more" */
-function favouritesSummary(names: string[]): string {
-  if (names.length <= 3) return names.join(', ');
-  return `${names.slice(0, 3).join(', ')} and ${names.length - 3} more`;
-}
 
 /** Favourites: the flags you've saved, and how deep they go. */
 export default function ShelfScreen() {
@@ -44,11 +37,6 @@ export default function ShelfScreen() {
   const summary = shelfSummary(assets, flagDirectory);
   const { depth, level, next, toNext } = shelfDepth(assets, flagDirectory);
   const tileWidth = (Math.min(width, 700) - 32 - 32 - GAP * (COLUMNS - 1)) / COLUMNS;
-  // Six framed flags, overlapping by 42%, that must fit inside the card: the page and card
-  // padding (64), the frames (6 each), room for the tilt and the "+N" badge.
-  const fanRoom = Math.min(width, 700) - 64 - 12 - 30;
-  const fanWidth = Math.min(92, Math.floor((fanRoom - FAN * 6) / (FAN - (FAN - 1) * 0.42)));
-  const fanOverlap = fanWidth * 0.42;
   const [expanded, setExpanded] = useState(false);
   const [filter, setFilter] = useState<NicheLevel | null>(null);
   const [query, setQuery] = useState('');
@@ -83,7 +71,7 @@ export default function ShelfScreen() {
           {collected.length > 0 && <DepthTag label={NICHE_INFO[level].title} background={palette.tintFill} color="#FFFFFF" />}
         </View>
         <View style={styles.depthMiddle}>
-          <Text style={styles.depthNumber} accessibilityLabel={`Your depth: ${depth}`}>{depth}</Text>
+          <CountUp value={depth} style={styles.depthNumber} accessibilityLabel={`Your depth: ${depth}`} />
           <View style={{ alignItems: 'flex-end', flex: 1 }}>
             <Mono style={{ color: '#A0A3AA' }}>YOUR NICHES</Mono>
             <Text style={styles.niches} numberOfLines={2}>{nicheSummary(niches)}</Text>
@@ -112,38 +100,12 @@ export default function ShelfScreen() {
             <Button title="Find flags to favourite" icon="learn" kind="bordered" onPress={browse} />
           </View>
         ) : !expanded ? (
-          <>
-            <Pressable onPress={toggle} accessibilityRole="button" accessibilityLabel={`Unfold all ${collected.length} favourites`}>
-              <View style={styles.fan}>
-                {collected.slice(0, FAN).map(({ flag }, i) => (
-                  <View
-                    key={flag.a}
-                    style={[styles.fanFlag, { marginLeft: i === 0 ? 0 : -fanOverlap, zIndex: FAN - i, transform: [{ rotate: `${FAN_ANGLES[i]}deg` }] }]}>
-                    <FlagImage flag={{ asset: flag.a }} width={fanWidth} height={fanWidth * 0.66} cornerRadius={0} />
-                  </View>
-                ))}
-                {collected.length > FAN && (
-                  <View style={[styles.more, { backgroundColor: palette.ink }]}>
-                    <Text style={{ fontFamily: Fonts.monoBold, fontSize: 13, color: palette.onInk }}>+{collected.length - FAN}</Text>
-                  </View>
-                )}
-              </View>
-            </Pressable>
-            <View style={styles.fanFooter}>
-              <Text style={{ flex: 1, fontFamily: Fonts.body, fontSize: 13, color: palette.secondaryText }} numberOfLines={2}>
-                {favouritesSummary(collected.map(({ flag }) => flag.n))}
-              </Text>
-              {collected.length > 0 && (
-                <Pressable
-                  onPress={toggle}
-                  accessibilityRole="button"
-                  style={({ pressed }) => [styles.foldButton, { borderColor: palette.text, opacity: pressed ? 0.6 : 1 }]}>
-                  <Text style={{ fontFamily: Fonts.semibold, fontSize: 15, color: palette.text }}>Unfold</Text>
-                  <Icon name="chevronDown" size={13} color={palette.text} />
-                </Pressable>
-              )}
-            </View>
-          </>
+          <FlagFan
+            assets={collected.map(({ flag }) => flag.a)}
+            names={collected.map(({ flag }) => flag.n)}
+            noun="favourites"
+            onUnfold={toggle}
+          />
         ) : (
           <>
             <View style={{ gap: 10, marginBottom: 14 }}>
@@ -203,13 +165,7 @@ export default function ShelfScreen() {
             {filtering && filtered.length === 0 && (
               <Text style={{ fontFamily: Fonts.body, color: palette.secondaryText, marginBottom: 12 }}>No favourites match.</Text>
             )}
-            <Pressable
-              onPress={toggle}
-              accessibilityRole="button"
-              style={({ pressed }) => [styles.foldWide, { borderColor: palette.text, opacity: pressed ? 0.6 : 1 }]}>
-              <Text style={{ fontFamily: Fonts.semibold, fontSize: 15, color: palette.text }}>Fold away</Text>
-              <Icon name="chevronUp" size={13} color={palette.text} />
-            </Pressable>
+            <FoldAwayButton onPress={toggle} />
           </>
         )}
       </View>
@@ -224,7 +180,7 @@ export default function ShelfScreen() {
                 <View style={{ width: 96 }}>
                   <DepthTag label={NICHE_INFO[lvl].title} level={lvl} size="small" />
                 </View>
-                <ProgressBar value={total ? caught / total : 0} color={palette.tint} style={{ flex: 1 }} />
+                <ProgressBar value={total ? caught / total : 0} color={LEVEL_BRIGHTS[lvl]} height={6} style={{ flex: 1 }} />
                 <Mono style={styles.fraction}>{caught} / {formatCount(total)}</Mono>
               </View>
             </View>
@@ -247,22 +203,13 @@ const styles = StyleSheet.create({
   heading: { fontFamily: Fonts.displayBold, fontSize: 20 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: GAP, marginBottom: 14 },
   favourites: { borderRadius: 22, padding: 16, marginBottom: 24 },
-  fan: { flexDirection: 'row', alignItems: 'center', paddingVertical: 10, paddingLeft: 4, overflow: 'hidden' },
-  fanFlag: {
-    backgroundColor: '#FFFFFF', padding: 3, borderRadius: 3,
-    shadowColor: '#000000', shadowOpacity: 0.22, shadowRadius: 6, shadowOffset: { width: 0, height: 3 }, elevation: 4,
-  },
-  more: { marginLeft: -22, zIndex: 10, paddingHorizontal: 10, paddingVertical: 6, borderRadius: 8, alignSelf: 'flex-end' },
-  fanFooter: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 8 },
-  foldButton: { flexDirection: 'row', alignItems: 'center', gap: 6, borderWidth: 1.5, borderRadius: 999, paddingHorizontal: 16, paddingVertical: 9 },
-  foldWide: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, borderWidth: 1.5, borderRadius: 999, paddingVertical: 12 },
   tileFrame: {
     backgroundColor: '#FFFFFF', padding: 3, borderRadius: 4,
     shadowColor: '#000000', shadowOpacity: 0.15, shadowRadius: 4, shadowOffset: { width: 0, height: 2 }, elevation: 2,
   },
   search: { flexDirection: 'row', alignItems: 'center', gap: 8, borderRadius: 999, paddingHorizontal: 14 },
   searchInput: { flex: 1, fontFamily: Fonts.body, fontSize: 16, paddingVertical: 11 },
-  tile: { borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
+  tile: { borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
   newTag: { position: 'absolute', top: 6, left: 6 },
   tileName: { fontFamily: Fonts.semibold, fontSize: 12, marginTop: 6, marginLeft: 2 },
   empty: { borderWidth: 1.5, borderStyle: 'dashed' },

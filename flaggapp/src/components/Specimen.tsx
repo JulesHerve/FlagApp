@@ -122,11 +122,13 @@ export function SpecimenCard({ asset, number, tag, height = 200, children, style
 }
 
 /** A pill toggle, as in "Pick your niche" and the Atlas's depth filter. */
-export function Chip({ label, selected, onPress, disabled, check, style }: {
+export function Chip({ label, selected, onPress, disabled, check, color, style }: {
   label: string;
   selected: boolean;
   onPress: () => void;
   disabled?: boolean;
+  /** A bright: a dot when off, the fill (with ink text) when selected. */
+  color?: string;
   /** Show a check circle, for multiple choice. */
   check?: boolean;
   style?: StyleProp<ViewStyle>;
@@ -145,8 +147,8 @@ export function Chip({ label, selected, onPress, disabled, check, style }: {
       style={({ pressed }) => [
         styles.chip,
         {
-          backgroundColor: selected ? palette.ink : palette.card,
-          borderColor: selected ? palette.ink : palette.separator,
+          backgroundColor: selected ? color ?? palette.ink : palette.card,
+          borderColor: selected ? color ?? palette.ink : palette.separator,
           opacity: disabled ? 0.45 : pressed ? 0.75 : 1,
         },
         style,
@@ -156,7 +158,8 @@ export function Chip({ label, selected, onPress, disabled, check, style }: {
           {selected && <Icon name="checkmark" size={10} color="#FFFFFF" />}
         </View>
       )}
-      <Text style={[styles.chipText, { color: selected ? palette.onInk : palette.text }]}>{label}</Text>
+      {color && !selected && <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: color }} />}
+      <Text style={[styles.chipText, { color: selected ? (color ? '#121316' : palette.onInk) : palette.text }]}>{label}</Text>
     </Pressable>
   );
 }

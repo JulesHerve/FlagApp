@@ -67,7 +67,10 @@ export default function RootLayout() {
 
   // Native views (tab bar, sheets, keyboards) follow the appearance setting too.
   useEffect(() => {
-    Appearance.setColorScheme(appearance === 'system' ? 'unspecified' : appearance);
+    // Not available on the web, where the palette follows the setting on its own.
+    if (typeof Appearance.setColorScheme === 'function') {
+      Appearance.setColorScheme(appearance === 'system' ? 'unspecified' : appearance);
+    }
   }, [appearance]);
 
   useEffect(() => {

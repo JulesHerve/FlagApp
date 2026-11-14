@@ -10,7 +10,7 @@ import { NICHE_INFO } from '@/lib/niche';
 import { useIsLevelUnlocked, usePackProgress } from '@/state/hooks';
 import { useAppStore } from '@/state/store';
 import { usePurchases, productIDForLevel } from '@/services/purchases';
-import { Fonts, usePalette } from '@/theme';
+import { brightFor, Fonts, LEVEL_BRIGHTS, usePalette } from '@/theme';
 
 /** Packs shown per group before "See all". */
 const PREVIEW_COUNT = 6;
@@ -66,18 +66,20 @@ export function PackBrowser({ search }: { search: string }) {
   );
 }
 
-function Label({ icon, title, color }: { icon: string; title: string; color?: string }) {
+function Label({ icon, title, bright }: { icon: string; title: string; bright: string }) {
   const palette = usePalette();
   return (
     <View style={styles.label}>
-      <Icon name={icon} size={14} color={color ?? palette.secondaryText} />
-      <Text style={{ color: color ?? palette.secondaryText, fontFamily: Fonts.mono, fontSize: 11, letterSpacing: 0.8 }}>{title.toUpperCase()}</Text>
+      <View style={[styles.labelIcon, { backgroundColor: bright }]}>
+        <Icon name={icon} size={12} color="#121316" />
+      </View>
+      <Text style={{ color: palette.secondaryText, fontFamily: Fonts.mono, fontSize: 11, letterSpacing: 0.8 }}>{title.toUpperCase()}</Text>
     </View>
   );
 }
 
 function GroupHeader({ group }: { group: PackGroup }) {
-  if (!group.level) return <Label icon={group.icon} title={group.title} />;
+  if (!group.level) return <Label icon={group.icon} title={group.title} bright={brightFor(group.id)} />;
   return <LevelHeader group={group} level={group.level} />;
 }
 
@@ -88,21 +90,22 @@ function LevelHeader({ group, level }: { group: PackGroup; level: NonNullable<Pa
   const price = usePurchases((s) => (id ? s.products[id]?.displayPrice : undefined));
   return (
     <View style={styles.levelHeader}>
-      <Label icon={group.icon} title={group.title} />
+      <Label icon={group.icon} title={group.title} bright={LEVEL_BRIGHTS[level]} />
       <View style={{ flex: 1 }} />
       {id == null ? (
-        <Text style={{ color: palette.secondaryText, fontSize: 13 }}>Free</Text>
+        <Text style={{ color: palette.secondaryText, fontFamily: Fonts.semibold, fontSize: 13 }}>Free</Text>
       ) : unlocked ? (
         <Icon name="seal" size={16} color={palette.success} />
       ) : price ? (
-        <Text style={{ color: palette.secondaryText, fontSize: 13 }}>{price}</Text>
+        <Text style={{ color: palette.secondaryText, fontFamily: Fonts.semibold, fontSize: 13 }}>{price}</Text>
       ) : null}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  label: { flexDirection: 'row', alignItems: 'center', gap: 6, marginLeft: 12 },
+  label: { flexDirection: 'row', alignItems: 'center', gap: 8, marginLeft: 12 },
+  labelIcon: { width: 22, height: 22, borderRadius: 7, alignItems: 'center', justifyContent: 'center' },
   levelHeader: { flexDirection: 'row', alignItems: 'center', paddingRight: 12 },
   seeAll: { paddingHorizontal: 16, paddingVertical: 13 },
 });

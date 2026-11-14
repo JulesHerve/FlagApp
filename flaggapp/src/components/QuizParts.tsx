@@ -1,8 +1,9 @@
-import { useEffect, type ReactNode } from 'react';
-import { StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
+import { useEffect, useState, type ReactNode } from 'react';
+import { StyleSheet, Text, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import Animated, {
-  useAnimatedStyle, useReducedMotion, useSharedValue, withSequence, withSpring, withTiming,
+  Easing, useAnimatedReaction, useAnimatedStyle, useReducedMotion, useSharedValue, withSequence, withSpring, withTiming,
 } from 'react-native-reanimated';
+import { scheduleOnRN } from 'react-native-worklets';
 
 import type { FlagSource } from '@/data/types';
 import { flagShape, flagSignatures, flagTone } from '@/data/directory';
@@ -161,3 +162,24 @@ const styles = StyleSheet.create({
   tincture: { flexDirection: 'row', alignItems: 'center', gap: 6, borderWidth: 1, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 5 },
   points: { borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4 },
 });
+
+/**
+ * A number that counts up (or down) to its value: the depth on Favourites. Runs the tween
+ * on the UI thread and hands whole numbers back to React. Jumps straight there with Reduce
+ * Motion on.
+ */
+export function CountUp({ value, style, accessibilityLabel }: { value: number; style?: StyleProp<TextStyle>; accessibilityLabel?: string }) {
+  const reduceMotion = useReducedMotion();
+  const progress = useSharedValue(0);
+  const [shown, setShown] = useState(0);
+  useEffect(() => {
+    progress.value = reduceMotion ? value : withTiming(value, { duration: 900, easing: Easing.out(Easing.cubic) });
+  }, [value, reduceMotion, progress]);
+  useAnimatedReaction(
+    () => Math.round(progress.value),
+    (now, previous) => {
+      if (now !== previous) scheduleOnRN(setShown, now);
+    },
+  );
+  return <Text style={style} accessibilityLabel={accessibilityLabel}>{shown}</Text>;
+}

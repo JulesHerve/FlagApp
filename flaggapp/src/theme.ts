@@ -118,6 +118,22 @@ export const Brights = {
 
 export const BRIGHT_LIST: string[] = Object.values(Brights);
 
+/** A bright for each depth level (1 Known … 5 Singular), from sky to violet. */
+export const LEVEL_BRIGHTS: Record<number, string> = {
+  1: Brights.sky,
+  2: Brights.lime,
+  3: Brights.sun,
+  4: Brights.coral,
+  5: Brights.violet,
+};
+
+/** A stable bright for any id (a pack, a group): the same colour every time. */
+export function brightFor(id: string): string {
+  let hash = 0;
+  for (const character of id) hash = (hash * 31 + character.charCodeAt(0)) >>> 0;
+  return BRIGHT_LIST[hash % BRIGHT_LIST.length];
+}
+
 /**
  * Font families, loaded in the root layout: Bricolage Grotesque for display, Instrument Sans
  * for the interface and Azeret Mono for catalogue numbers and tags. Custom fonts ignore

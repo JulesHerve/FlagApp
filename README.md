@@ -3,7 +3,7 @@
 A flag app for people who've moved past the famous ones: learn over 4,000 flags, from
 countries of the world down to Japanese prefectures and Slovenian municipalities, plus
 pirate flags, royal and presidential standards, empires, micronations, signal flags, flags of
-peoples and flags grouped by design. Collect them on your shelf and keep a daily streak.
+peoples and flags grouped by design. Keep your favourites and a daily streak.
 Every flag is ranked by its depth: how niche it is.
 
 **Design**: the *Niche Standard* identity. A flag under a magnifying glass for the mark,
@@ -276,7 +276,7 @@ open ios/NicheStandard.xcworkspace     # set your Team for both targets, then pr
   - each flag's page (depth, rank, a five-step depth bar);
   - flashcards, and a sort-by-nicheness option on pack pages;
   - "your nichest answer" after each quiz;
-  - your depth on the Shelf.
+  - your depth on Favourites.
 - **Your depth** (You tab): flags you know at each level, the most niche flag you know,
   and a title from *Flag Curious* to *Singular*.
 - **The daily challenge follows your level**: ten flags from across every pack, around your
@@ -291,19 +291,21 @@ open ios/NicheStandard.xcworkspace     # set your Team for both targets, then pr
 
 - **Today**: your streak (a flame and day count by the person button), the flag of the day
   on its colour field (the same for everyone) with its depth, ladder and "more niche than
-  X%", *Add to shelf* and share, then the daily challenge with the streak panel (current and
+  X%", *Add to favourites* and share, then the daily challenge with the streak panel (current and
   best streak, the last seven days, the next streak goal), then *From your niches* (eight
-  flags a day from the kinds of flag you follow). The person button opens **You**.
+  flags a day from the kinds of flag you follow). The gear opens Account & settings; the
+  person button opens **You**.
 - **Learn**: every pack, filtered by kind (Countries, States & provinces, Counties & shires,
   Cities & towns, Islands, Historical, Peoples & disputed lands, Organisations &
   international, Heads of state, Bonus, Flags by design) or grouped by category or depth;
-  search across flags and packs; *Continue learning*. Each pack has flashcards, a map where
+  colourful category tiles; search across flags and packs; *Continue learning*. Each pack has flashcards, a map where
   it has one, and its game modes.
 - **Atlas**: maps coloured by the flags you've learned, at three zoom levels: **Countries**
   (the world), **Regions** (a country's states, provinces or counties) and **Cities & towns**,
-  with the flags you know below each map.
-- **Shelf**: the flags you've collected with *Add to shelf* (new ones tagged), your depth,
-  and progress by depth.
+  with the flags you know below each map, fanned out and unfolding like Favourites.
+- **Favourites**: the flags you've added with *Add to favourites*: the first six fanned out,
+  *Unfold* for all of them (new ones tagged, search, filter by depth), your depth (counting
+  up), and progress by depth.
 - **You** (from the person button): the streak panel first, then your niches, Account &
   settings, your depth as a learner, stats and achievements.
 
@@ -330,7 +332,17 @@ biggest colour, skipping white and grey; darkened until white text reads clearly
 text on light colours) into `flag-tones.json` (`src/lib/flagTone.ts`).
 
 **Haptics** (`src/lib/haptics.ts`): a light tap on buttons, a tick on chips and toggles,
-success and error buzzes on right and wrong answers, and a success buzz on *Add to shelf*.
+success and error buzzes on right and wrong answers, and a success buzz on *Add to favourites*.
+
+**Motion** (Reanimated, all off with Reduce Motion): right answers pulse and wrong ones
+shake, a flag's page grows into place, and your depth counts up.
+
+**Design system** (`src/theme.ts`): Bricolage Grotesque for display, Instrument Sans for the
+interface, Azeret Mono for numbers and tags; 18–22px corners; colours named for heraldic
+tinctures, with contrast-checked fills (`tintFill`, `hard`, `link`, `warning`) and bright
+accents for categories, game modes and depth levels. Right and wrong never rely on colour
+alone (check and cross badges). Tags grow with Dynamic Type. **Appearance**: System, Light or
+Dark, under Account & settings.
 
 **Flag pages** show the flag as a specimen with its catalogue number, kind and place
 ("State flag · United States"), depth, proportions ("8:13", from the bundled image), rank,
@@ -346,14 +358,20 @@ the map.
   typos (but naming a *different* region, e.g. "Austria" for "Australia", is wrong)
 - **Find on Map**: see a flag, tap its region. Tiny countries get tappable markers. (Not
   in packs without a map, such as signal flags or royal standards.)
+- **Mystery Specimen**: clues one at a time (the colour field, the proportions, the
+  tinctures, the place, then the flag itself), from 100 points down to 20 for each clue used.
+- **Lookalike Duel**: the named flag against its nearest twin in the pack (closest colours
+  and layout): pick the right one.
+- The whole name, typed out, is accepted at once; shorter forms count when you press Check,
+  so a keyboard suggestion can never answer for you.
 - Options: 10 / 20 / all questions, 60-second sprint, repeat mistakes, favourites only
 
 **Learning**: SM-2 spaced repetition. Each answer updates that flag's review schedule;
 quizzes ask due flags first, then new ones (easiest first). Pack maps are coloured by
 mastery (New → Learning → Familiar → Mastered) using a colour-blind-safe scale.
 
-**The Shelf**: *Add to shelf* on any flag (Today, its page, quizzes and flashcards) collects
-it; *Shelf only* in quiz options practises just those. (Stored and synced as favourites.)
+**Favourites**: *Add to favourites* on any flag (Today, its page, quizzes and flashcards);
+*Favourites only* in quiz options practises just those.
 
 **Accounts**: Sign in with Apple, Google, or email/password (with password reset and
 account deletion). Signing in is optional; the whole app works as a guest.
@@ -372,14 +390,14 @@ reminder (You → Account & settings → Reminders) fires at a time you pick, an
 practised.
 
 **Achievements and sharing**: 33 achievements (first quiz, streaks, packs completed, sprint
-scores, flags on your shelf, …), flown as bunting under You → Achievements: one line of
+scores, favourites, …), flown as bunting under You → Achievements: one line of
 pennants per group, coloured in when earned and filling up as you get closer. A new one
-opens full screen with confetti, how many you've earned, what's next in its group, and
-*Share this badge*. *Share* renders your mastery map as an image; any flag can be shared as one of four 4:5
-images (Specimen, on the flag's colour field; Poster; Catalogue; Rarity), and the shelf as
-its own set.
+opens as its own full-screen page with confetti, how many you've earned, what's next in its
+group, and *Share this badge* (three 4:5 images: Pennant, Bunting and Medal). *Share* renders your mastery map as an image; any flag can be shared as one of four 4:5
+images (Specimen, on the flag's colour field; Poster; Catalogue; Rarity), and your favourites as
+their own set.
 
-**Sync**: when signed in, the shelf, review progress, quiz history and achievements sync
+**Sync**: when signed in, favourites, review progress, quiz history and achievements sync
 through Firestore and merge with what's already on the device. Rules are in
 `firestore.rules`.
 
@@ -390,7 +408,7 @@ and Singular packs, and everything in Uncommon). People who own Uncommon see Nic
 upgrade, `com.julesherve.flagapp.niche.upgrade` at $2.99 (the difference; Apple has no $3.00
 price point), so nobody pays twice. Purchases come back by themselves at every launch;
 Account & settings keeps a small *Restore purchases* row because App Review asks for one.
-The daily challenge, the flag of the day and the shelf are free. In Xcode, `flaggapp/store/NicheStandard.storekit` tests purchases with no charge and
+The daily challenge, the flag of the day and favourites are free. In Xcode, `flaggapp/store/NicheStandard.storekit` tests purchases with no charge and
 no developer account; on the web, a clearly labelled test store unlocks tiers for free.
 
 **App Store paperwork**: `docs/app-store.md` (setup checklist, in-app purchase, privacy
@@ -572,14 +590,14 @@ flaggapp/                 the Expo app
   store/                  StoreKit test file for trying purchases in Xcode
   assets/packs/           pack JSON, catalog, nicheness index (generated by tools/)
   assets/flags/           2,197 bundled flag PNGs, one folder per pack (generated by tools/)
-  src/app/                screens (Expo Router): tabs (Today, Learn, Atlas, Shelf), You,
+  src/app/                screens (Expo Router): tabs (Today, Learn, Atlas, Favourites), You,
                           onboarding, pack and section pages, quiz, flashcards, paywall,
                           flag pages, share
   src/components/         map (SVG with pinch/pan/tap), flag images, specimens and depth
                           tags, brand mark, UI kit
   src/lib/                app logic with no UI: answer matching, spaced repetition, quizzes,
                           daily challenge, streaks, achievements, nicheness, map geometry,
-                          the shelf and depth, the Atlas's zoom levels, specimens
+                          favourites and depth, the Atlas's zoom levels, specimens
                           (tinctures, proportions, lookalikes, places), niches
   src/services/           Firebase sign-in and sync, purchases, reminders, remote flags
   src/state/              saved progress (zustand + AsyncStorage) and shared hooks

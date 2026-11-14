@@ -66,7 +66,7 @@ export default function TodayScreen() {
             onPress={() => openFlag(specimen.packID, specimen.regionID)}
             accessibilityRole="button"
             accessibilityLabel={`Today's specimen: ${specimen.name}. Open details`}
-            style={({ pressed }) => ({ opacity: pressed ? 0.92 : 1 })}>
+            style={({ pressed }) => ({ transform: [{ scale: pressed ? 0.98 : 1 }] })}>
             <ColourFieldCard
               flag={{ asset: specimen.asset }}
               name={specimen.name}

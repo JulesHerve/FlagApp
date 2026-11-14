@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { ScrollView, StyleSheet, Text, TextInput, useWindowDimensions, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, TextInput, useWindowDimensions, View } from 'react-native';
 
 import { FlagCard } from '@/components/FlagCard';
 import { Icon } from '@/components/Icon';
@@ -16,22 +16,22 @@ import { fold } from '@/lib/answerMatcher';
 import { matchesSearch } from '@/lib/browse';
 import { nichePacks } from '@/lib/niches';
 import { usePackProgress } from '@/state/hooks';
-import { Fonts, usePalette } from '@/theme';
+import { Brights, Fonts, usePalette } from '@/theme';
 
 /** Learn by kind of flag. Each filter shows the packs of one or more niches (src/lib/niches.ts). */
 const CATEGORIES = [
-  { id: 'all', title: 'All', niches: [] },
-  { id: 'countries', title: 'Countries', niches: ['countries'] },
-  { id: 'states', title: 'States & provinces', niches: ['states'] },
-  { id: 'counties', title: 'Counties & shires', niches: ['counties'] },
-  { id: 'towns', title: 'Cities & towns', niches: ['towns'] },
-  { id: 'islands', title: 'Islands', niches: ['islands'] },
-  { id: 'lost', title: 'Historical', niches: ['lost'] },
-  { id: 'peoples', title: 'Peoples & disputed lands', niches: ['peoples'] },
-  { id: 'organisations', title: 'Organisations & international', niches: ['organisations', 'signals'] },
-  { id: 'heads', title: 'Heads of state', niches: ['royals'] },
-  { id: 'bonus', title: 'Bonus', niches: ['micronations', 'pirates'] },
-  { id: 'design', title: 'Flags by design', niches: ['design'] },
+  { id: 'all', title: 'All', niches: [], icon: 'grid', color: undefined },
+  { id: 'countries', title: 'Countries', niches: ['countries'], icon: 'globe', color: Brights.sky },
+  { id: 'states', title: 'States & provinces', niches: ['states'], icon: 'map', color: Brights.lime },
+  { id: 'counties', title: 'Counties & shires', niches: ['counties'], icon: 'pin', color: Brights.teal },
+  { id: 'towns', title: 'Cities & towns', niches: ['towns'], icon: 'building.columns.fill', color: Brights.sun },
+  { id: 'islands', title: 'Islands', niches: ['islands'], icon: 'sun', color: Brights.tangerine },
+  { id: 'lost', title: 'Historical', niches: ['lost'], icon: 'history', color: Brights.violet },
+  { id: 'peoples', title: 'Peoples & disputed lands', niches: ['peoples'], icon: 'people', color: Brights.coral },
+  { id: 'organisations', title: 'Organisations & international', niches: ['organisations', 'signals'], icon: 'flag.2.crossed.fill', color: Brights.sky },
+  { id: 'heads', title: 'Heads of state', niches: ['royals'], icon: 'crown', color: Brights.sun },
+  { id: 'bonus', title: 'Bonus', niches: ['micronations', 'pirates'], icon: 'sparkles', color: Brights.rose },
+  { id: 'design', title: 'Flags by design', niches: ['design'], icon: 'diamond', color: Brights.lime },
 ] as const;
 
 type CategoryID = (typeof CATEGORIES)[number]['id'];
@@ -49,6 +49,7 @@ export default function LearnScreen() {
   const [category, setCategory] = useState<CategoryID>('all');
   const progress = usePackProgress();
   const cardWidth = (Math.min(width, 700) - 32 - 10) / 2;
+  const tileWidth = (Math.min(width, 700) - 32 - 10) / 2;
 
   const needle = fold(query.trim());
   const flagResults = needle ? flagDirectory.flags.filter((flag) => searchText.get(flag.a)?.includes(needle)).slice(0, FLAG_RESULTS) : [];
@@ -112,9 +113,33 @@ export default function LearnScreen() {
         <>
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips} style={styles.chipScroll}>
             {CATEGORIES.map((item) => (
-              <Chip key={item.id} label={item.title} selected={item.id === category} onPress={() => setCategory(item.id)} />
+              <Chip key={item.id} label={item.title} color={item.color} selected={item.id === category} onPress={() => setCategory(item.id)} />
             ))}
           </ScrollView>
+
+          {category === 'all' && (
+            <View style={styles.tiles}>
+              {CATEGORIES.filter((item) => item.id !== 'all').map((item) => {
+                const count = new Set(item.niches.flatMap((niche) => packsByCategory[niche] ?? [])).size;
+                return (
+                  <Pressable
+                    key={item.id}
+                    onPress={() => setCategory(item.id)}
+                    accessibilityRole="button"
+                    accessibilityLabel={`${item.title}, ${count} packs`}
+                    style={({ pressed }) => [styles.tile, { width: tileWidth, backgroundColor: item.color, opacity: pressed ? 0.8 : 1 }]}>
+                    <View style={styles.tileIcon}>
+                      <Icon name={item.icon} size={18} color="#121316" />
+                    </View>
+                    <View style={{ gap: 2, flex: 1 }}>
+                      <Text style={styles.tileTitle} numberOfLines={2}>{item.title}</Text>
+                      <Text style={styles.tileCount}>{count} PACKS</Text>
+                    </View>
+                  </Pressable>
+                );
+              })}
+            </View>
+          )}
 
           {inProgress.length > 0 && category === 'all' && (
             <Section header="Continue learning">
@@ -153,4 +178,9 @@ const styles = StyleSheet.create({
   chips: { gap: 8, paddingHorizontal: 16 },
   heading: { fontFamily: Fonts.displayBold, fontSize: 20 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
+  tiles: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
+  tile: { borderRadius: 18, padding: 12, minHeight: 72, flexDirection: 'row', alignItems: 'center', gap: 10 },
+  tileIcon: { width: 34, height: 34, borderRadius: 11, backgroundColor: '#FFFFFF80', alignItems: 'center', justifyContent: 'center' },
+  tileTitle: { fontFamily: Fonts.displayBold, fontSize: 15, lineHeight: 18, color: '#121316' },
+  tileCount: { fontFamily: Fonts.mono, fontSize: 11, color: '#121316B3' },
 });

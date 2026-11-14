@@ -1,6 +1,7 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import Animated, { FadeInDown, useReducedMotion, ZoomIn } from 'react-native-reanimated';
 
 import { ColourFieldCard } from '@/components/ColourField';
 import { FlagCard } from '@/components/FlagCard';
@@ -22,6 +23,7 @@ import { Fonts, MapPalette, usePalette } from '@/theme';
 /** A flag's catalogue page: the flag on its colour field, its depth, proportions, tinctures, lookalikes and your progress. */
 export default function RegionScreen() {
   const palette = usePalette();
+  const reduceMotion = useReducedMotion();
   const insets = useSafeAreaInsets();
   const { width: windowWidth } = useWindowDimensions();
   const { packId, regionId } = useLocalSearchParams<{ packId: string; regionId: string }>();
@@ -63,6 +65,8 @@ export default function RegionScreen() {
         }}
       />
       <ScrollView contentContainerStyle={styles.page} contentInsetAdjustmentBehavior="automatic">
+        {/* The card grows into place, as if lifted from the list or Today. */}
+        <Animated.View entering={reduceMotion ? undefined : ZoomIn.springify().damping(16).stiffness(180)}>
         <ColourFieldCard
           flag={region.flag}
           name={region.name}
@@ -74,12 +78,13 @@ export default function RegionScreen() {
             : null}
           width={Math.min(windowWidth, 700) - 32}
         />
+        </Animated.View>
 
-        <View style={[styles.stats, { borderColor: palette.separator }]}>
+        <Animated.View entering={reduceMotion ? undefined : FadeInDown.delay(120).duration(320)} style={[styles.stats, { borderColor: palette.separator }]}>
           <Stat label="DEPTH" value={region.niche != null ? String(Math.round(region.niche)) : '–'} />
           <Stat label="RATIO" value={shape ? flagRatio(shape[0], shape[1]) : '–'} border />
           <Stat label="RANK" value={region.nicheRank ? `#${formatCount(region.nicheRank)}` : '–'} border />
-        </View>
+        </Animated.View>
 
         {region.note ? <Text style={[styles.body, { color: palette.text }]}>{region.note}</Text> : null}
         {region.aliases?.length ? (

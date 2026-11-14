@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, useWindowDimensions, View } from 'react-native';
 
+import { FlagFan, FoldAwayButton } from '@/components/FlagFan';
 import { FlagImage } from '@/components/FlagImage';
 import { Icon } from '@/components/Icon';
 import { MasteryLegend } from '@/components/MasteryLegend';
@@ -10,7 +11,7 @@ import { ProfileButton } from '@/components/ProfileButton';
 import { Chip, Mono } from '@/components/Specimen';
 import { TabTitle } from '@/components/TabTitle';
 import { Button, Caption, ProgressBar, Separator } from '@/components/ui';
-import { catalog, catalogEntry, loadPack, showsMap } from '@/data/catalog';
+import { catalog, catalogEntry, loadPack, packLevel, showsMap } from '@/data/catalog';
 import { directoryFlag, flagDirectory } from '@/data/directory';
 import { fold } from '@/lib/answerMatcher';
 import { ATLAS_TIERS, atlasPacks, learnedByPack, packsByLearned, type AtlasTier } from '@/lib/atlas';
@@ -19,7 +20,7 @@ import { placeOf } from '@/lib/specimen';
 import { Mastery, MASTERY_COLORS } from '@/lib/srs';
 import { usePackMastery } from '@/state/hooks';
 import { useAppStore } from '@/state/store';
-import { Fonts, usePalette } from '@/theme';
+import { Fonts, LEVEL_BRIGHTS, usePalette } from '@/theme';
 
 const tiers = atlasPacks(catalog);
 const COLUMNS = 3;
@@ -167,12 +168,13 @@ function PackAtlas({ packID }: { packID: string }) {
   const { width } = useWindowDimensions();
   const pack = loadPack(packID);
   const mastery = usePackMastery(packID);
+  const [expanded, setExpanded] = useState(false);
   if (!pack) return null;
 
   const counts = { [Mastery.New]: 0, [Mastery.Learning]: 0, [Mastery.Familiar]: 0, [Mastery.Mastered]: 0 } as Record<Mastery, number>;
   for (const region of pack.regions) counts[mastery[region.id] ?? Mastery.New] += 1;
   const learnedRegions = pack.regions.filter((region) => (mastery[region.id] ?? Mastery.New) >= Mastery.Familiar);
-  const tileWidth = (Math.min(width, 700) - 32 - GAP * (COLUMNS - 1)) / COLUMNS;
+  const tileWidth = (Math.min(width, 700) - 64 - GAP * (COLUMNS - 1)) / COLUMNS;
   const openRegion = (regionId: string) => router.push({ pathname: '/region', params: { packId: pack.id, regionId } });
 
   return (
@@ -184,7 +186,7 @@ function PackAtlas({ packID }: { packID: string }) {
             <Mono>{`${learnedRegions.length} / ${pack.regions.length} LEARNED`}</Mono>
           </View>
         </View>
-        <ProgressBar value={pack.regions.length ? learnedRegions.length / pack.regions.length : 0} color={palette.tint} style={{ marginHorizontal: 14 }} />
+        <ProgressBar value={pack.regions.length ? learnedRegions.length / pack.regions.length : 0} color={LEVEL_BRIGHTS[packLevel(pack)]} height={6} style={{ marginHorizontal: 14 }} />
         {showsMap(pack) && (
           <PackMap
             pack={pack}
@@ -202,7 +204,17 @@ function PackAtlas({ packID }: { packID: string }) {
       </View>
       {learnedRegions.length === 0 ? (
         <Caption>None yet. Flags show up here once you know them (after a few right answers).</Caption>
+      ) : !expanded ? (
+        <View style={[styles.known, { backgroundColor: palette.card }]}>
+          <FlagFan
+            assets={learnedRegions.flatMap((region) => (region.flag.asset ? [region.flag.asset] : []))}
+            names={learnedRegions.map((region) => region.name)}
+            noun="flags you know"
+            onUnfold={() => setExpanded(true)}
+          />
+        </View>
       ) : (
+        <View style={[styles.known, { backgroundColor: palette.card, gap: 14 }]}>
         <View style={styles.grid}>
           {learnedRegions.map((region) => (
             <Pressable
@@ -211,12 +223,14 @@ function PackAtlas({ packID }: { packID: string }) {
               accessibilityRole="button"
               accessibilityLabel={region.name}
               style={({ pressed }) => [{ width: tileWidth, opacity: pressed ? 0.7 : 1 }]}>
-              <View style={[styles.tile, { height: tileWidth * 0.75, backgroundColor: palette.card }]}>
+              <View style={[styles.tile, { height: tileWidth * 0.75, backgroundColor: palette.background }]}>
                 <FlagImage flag={region.flag} width={tileWidth - 22} height={tileWidth * 0.75 - 22} cornerRadius={2} />
               </View>
               <Text style={[styles.tileName, { color: palette.text }]} numberOfLines={1}>{region.name}</Text>
             </Pressable>
           ))}
+        </View>
+        <FoldAwayButton onPress={() => setExpanded(false)} />
         </View>
       )}
       <Button title={`Learn ${pack.title}`} icon="learn" kind="bordered" onPress={() => router.push({ pathname: '/learn/pack/[id]', params: { id: pack.id } })} />
@@ -242,6 +256,7 @@ const styles = StyleSheet.create({
   learnedHeader: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between' },
   heading: { fontFamily: Fonts.displayBold, fontSize: 20 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: GAP },
+  known: { borderRadius: 22, padding: 16 },
   tile: { borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
   tileName: { fontFamily: Fonts.semibold, fontSize: 12, marginTop: 6, marginLeft: 2 },
 });
