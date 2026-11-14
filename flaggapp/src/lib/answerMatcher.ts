@@ -101,6 +101,11 @@ export class AnswerMatcher {
     return (filtered.length > 0 ? filtered : all).join(' ');
   }
 
+  /** The whole name, folded, with nothing left out: for accepting an answer as it's typed. */
+  full(text: string): string {
+    return words(fold(text).replace(/&/g, ' and ')).map(canonical).join(' ');
+  }
+
   /**
    * @param names The accepted names, canonical spelling first.
    * @param otherNames Names of other regions. A guess that exactly names a different region

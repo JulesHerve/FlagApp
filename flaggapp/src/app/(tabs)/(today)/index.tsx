@@ -45,9 +45,11 @@ export default function TodayScreen() {
   return (
     <ScrollView
       style={{ flex: 1, backgroundColor: palette.background }}
-      // The page adds the safe area itself; "never" stops iOS adding it a second time.
+      // The page adds the safe area itself (the Today tab has automatic insets turned off), so
+      // the date sits right under the status bar.
       contentInsetAdjustmentBehavior="never"
-      contentContainerStyle={[styles.page, { paddingTop: insets.top }]}>
+      scrollIndicatorInsets={{ top: insets.top, bottom: insets.bottom + 56 }}
+      contentContainerStyle={[styles.page, { paddingTop: insets.top + 2, paddingBottom: insets.bottom + 96 }]}>
       <View style={styles.header}>
         <View style={{ flex: 1 }}>
           <Mono>{date.toUpperCase()}</Mono>

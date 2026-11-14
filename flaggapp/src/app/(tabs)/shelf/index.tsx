@@ -44,7 +44,10 @@ export default function ShelfScreen() {
   const summary = shelfSummary(assets, flagDirectory);
   const { depth, level, next, toNext } = shelfDepth(assets, flagDirectory);
   const tileWidth = (Math.min(width, 700) - 32 - 32 - GAP * (COLUMNS - 1)) / COLUMNS;
-  const fanWidth = Math.min(92, (Math.min(width, 700) - 64) / 3.4);
+  // Six framed flags, overlapping by 42%, that must fit inside the card: the page and card
+  // padding (64), the frames (6 each), room for the tilt and the "+N" badge.
+  const fanRoom = Math.min(width, 700) - 64 - 12 - 30;
+  const fanWidth = Math.min(92, Math.floor((fanRoom - FAN * 6) / (FAN - (FAN - 1) * 0.42)));
   const fanOverlap = fanWidth * 0.42;
   const [expanded, setExpanded] = useState(false);
   const [filter, setFilter] = useState<NicheLevel | null>(null);
@@ -244,7 +247,7 @@ const styles = StyleSheet.create({
   heading: { fontFamily: Fonts.displayBold, fontSize: 20 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: GAP, marginBottom: 14 },
   favourites: { borderRadius: 22, padding: 16, marginBottom: 24 },
-  fan: { flexDirection: 'row', alignItems: 'center', paddingVertical: 10, paddingLeft: 4 },
+  fan: { flexDirection: 'row', alignItems: 'center', paddingVertical: 10, paddingLeft: 4, overflow: 'hidden' },
   fanFlag: {
     backgroundColor: '#FFFFFF', padding: 3, borderRadius: 3,
     shadowColor: '#000000', shadowOpacity: 0.22, shadowRadius: 6, shadowOffset: { width: 0, height: 3 }, elevation: 4,

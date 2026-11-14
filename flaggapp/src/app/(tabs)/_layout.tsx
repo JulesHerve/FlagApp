@@ -6,7 +6,8 @@ export default function TabsLayout() {
   const palette = usePalette();
   return (
     <NativeTabs tintColor={palette.text} labelStyle={{ fontFamily: Fonts.semibold }}>
-      <NativeTabs.Trigger name="(today)">
+      {/* Today lays out its own safe area (see its page): left on, iOS would add the top inset a second time. */}
+      <NativeTabs.Trigger name="(today)" disableAutomaticContentInsets>
         <NativeTabs.Trigger.Label>Today</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon sf={{ default: 'flag', selected: 'flag.fill' }} md="flag" />
       </NativeTabs.Trigger>

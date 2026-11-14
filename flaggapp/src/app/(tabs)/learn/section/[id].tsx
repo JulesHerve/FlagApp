@@ -25,6 +25,9 @@ export default function SectionScreen() {
       <TextInput
         value={search}
         onChangeText={setSearch}
+        autoCorrect={false}
+        spellCheck={false}
+        autoCapitalize="none"
         placeholder="Search"
         placeholderTextColor={palette.secondaryText}
         style={[styles.search, { backgroundColor: palette.fill, color: palette.text }]}

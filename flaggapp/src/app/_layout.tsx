@@ -13,7 +13,7 @@ import { useEffect } from 'react';
 import { AppState, useColorScheme } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
-import { AchievementUnlocked } from '@/components/AchievementUnlocked';
+import { AchievementAnnouncer } from '@/components/AchievementUnlocked';
 import { useStackOptions } from '@/components/navigation';
 import { checkAchievements } from '@/services/activity';
 import { startAuth } from '@/services/auth';
@@ -91,12 +91,14 @@ export default function RootLayout() {
             <Stack.Screen name="share-flag" options={{ presentation: 'modal', title: 'Share' }} />
             <Stack.Screen name="share-shelf" options={{ presentation: 'modal', title: 'Share your shelf' }} />
             <Stack.Screen name="niches" options={{ presentation: 'modal', title: 'Your niches' }} />
+            <Stack.Screen name="achievement" options={{ presentation: 'fullScreenModal', animation: 'fade', headerShown: false, gestureEnabled: false }} />
+            <Stack.Screen name="share-badge" options={{ presentation: 'modal', title: 'Share your badge' }} />
           </Stack.Protected>
           <Stack.Protected guard={!onboarded}>
             <Stack.Screen name="welcome" options={{ headerShown: false, animation: 'fade' }} />
           </Stack.Protected>
         </Stack>
-        <AchievementUnlocked />
+        <AchievementAnnouncer />
       </ThemeProvider>
     </GestureHandlerRootView>
   );

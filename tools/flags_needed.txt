@@ -3584,7 +3584,7 @@ https://raw.githubusercontent.com/hampusborgos/country-flags/main/svg/je.svg	Ter
 https://raw.githubusercontent.com/hampusborgos/country-flags/main/svg/mo.svg	Territories/Macau
 https://raw.githubusercontent.com/hampusborgos/country-flags/main/svg/ms.svg	Territories/Montserrat
 https://raw.githubusercontent.com/fonttools/region-flags/gh-pages/svg/NC.svg	Territories/NewCaledonia
-https://raw.githubusercontent.com/hampusborgos/country-flags/main/svg/nu.svg	Territories/Niue
+flags/Niue.svg	Territories/Niue
 https://raw.githubusercontent.com/hampusborgos/country-flags/main/svg/nf.svg	Territories/NorfolkIsland
 https://raw.githubusercontent.com/hampusborgos/country-flags/main/svg/mp.svg	Territories/NorthernMarianaIslands
 https://raw.githubusercontent.com/hampusborgos/country-flags/main/svg/pn.svg	Territories/PitcairnIslands

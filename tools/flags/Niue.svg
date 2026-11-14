@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 120 60">
+<!-- Flag of Niue. Drawn by hand: the usual source scales its central star by 0.0000019, which renderers lose. -->
+<clipPath id="c"><path d="M0 0H60V30H0z"/></clipPath>
+<clipPath id="d"><path d="M0 0v15h70v15H60zm0 30v10h30V0h30z"/></clipPath>
+<path fill="#fedd00" d="M0 0h120v60H0z"/>
+<g clip-path="url(#c)">
+<path fill="#012169" d="M0 0h60v30H0z"/>
+<g stroke="#c8102e" stroke-width="6">
+<path d="M0 0l60 30m0-30L0 30" stroke="#fff"/>
+<path d="M0 0l60 30m0-30L0 30" clip-path="url(#d)" stroke-width="4"/>
+<path d="M30 0v40M0 15h70" stroke="#fff" stroke-width="10"/>
+<path d="M30 0v40M0 15h70"/>
+</g>
+</g>
+<circle cx="30" cy="15" r="5.1" fill="#012169"/>
+<g fill="#fedd00">
+<path d="M30.000,10.400L31.033,13.578L34.375,13.579L31.671,15.543L32.704,18.721L30.000,16.757L27.296,18.721L28.329,15.543L25.625,13.579L28.967,13.578Z"/>
+<path d="M12.500,12.400L13.151,14.404L15.258,14.404L13.554,15.642L14.205,17.646L12.500,16.408L10.795,17.646L11.446,15.642L9.742,14.404L11.849,14.404Z"/>
+<path d="M47.500,12.400L48.151,14.404L50.258,14.404L48.554,15.642L49.205,17.646L47.500,16.408L45.795,17.646L46.446,15.642L44.742,14.404L46.849,14.404Z"/>
+<path d="M30.000,22.400L30.651,24.404L32.758,24.404L31.054,25.642L31.705,27.646L30.000,26.408L28.295,27.646L28.946,25.642L27.242,24.404L29.349,24.404Z"/>
+<path d="M30.000,2.400L30.651,4.404L32.758,4.404L31.054,5.642L31.705,7.646L30.000,6.408L28.295,7.646L28.946,5.642L27.242,4.404L29.349,4.404Z"/>
+</g>
+</svg>
