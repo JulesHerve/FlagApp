@@ -156,7 +156,7 @@ function Stat({ label, value, border }: { label: string; value: string; border?:
   const palette = usePalette();
   return (
     <View style={[styles.stat, border && { borderLeftWidth: StyleSheet.hairlineWidth, borderColor: palette.separator }]} accessible accessibilityLabel={`${label}: ${value}`}>
-      <Mono style={{ fontSize: 10 }}>{label}</Mono>
+      <Mono style={{ fontSize: 11 }}>{label}</Mono>
       <Text style={{ fontFamily: Fonts.display, fontSize: 22, color: palette.text }}>{value}</Text>
     </View>
   );

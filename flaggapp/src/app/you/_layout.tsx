@@ -14,6 +14,9 @@ function DoneButton() {
   );
 }
 
+// Opening /you/account straight from Today still puts You underneath it, for Back.
+export const unstable_settings = { initialRouteName: 'index' };
+
 export default function YouLayout() {
   return (
     <Stack screenOptions={useStackOptions()}>

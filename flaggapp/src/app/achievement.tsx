@@ -291,7 +291,7 @@ const styles = StyleSheet.create({
   segment: { flex: 1, borderRadius: 2 },
   next: { alignSelf: 'stretch', flexDirection: 'row', gap: 12, padding: 14, borderRadius: 18, backgroundColor: '#FFFFFF14' },
   nextIcon: { width: 40, height: 40, borderRadius: 20, borderWidth: 1.5, borderStyle: 'dashed', alignItems: 'center', justifyContent: 'center' },
-  nextKicker: { fontFamily: Fonts.mono, fontSize: 10, letterSpacing: 1.2, color: '#FFFFFF80' },
+  nextKicker: { fontFamily: Fonts.mono, fontSize: 11, letterSpacing: 1.2, color: '#FFFFFF80' },
   nextTitle: { fontFamily: Fonts.displayBold, fontSize: 16, color: '#FFFFFF' },
   nextDetail: { fontFamily: Fonts.body, fontSize: 13, color: '#FFFFFFB3' },
   nextTrack: { height: 4, borderRadius: 2, backgroundColor: '#FFFFFF26', overflow: 'hidden', marginTop: 6 },

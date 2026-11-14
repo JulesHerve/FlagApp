@@ -6,7 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ColourFieldCard } from '@/components/ColourField';
 import { FlagCard } from '@/components/FlagCard';
 import { Icon } from '@/components/Icon';
-import { ProfileButton } from '@/components/ProfileButton';
+import { ProfileButton, SettingsButton } from '@/components/ProfileButton';
 import { AddToShelfButton } from '@/components/ShelfButton';
 import { Display, Mono } from '@/components/Specimen';
 import { DailyChallengeCard } from '@/components/TodayCards';
@@ -56,6 +56,7 @@ export default function TodayScreen() {
           <Display style={{ fontSize: 28 }}>Today</Display>
         </View>
         <StreakPill />
+        <SettingsButton />
         <ProfileButton />
       </View>
 
@@ -138,7 +139,7 @@ function StreakPill() {
         { backgroundColor: lit ? `${palette.tint}1A` : palette.card, borderColor: !streak.practisedToday && lit ? palette.tint : 'transparent', opacity: pressed ? 0.7 : 1 },
       ]}>
       <Icon name="flame" size={18} color={lit ? palette.tint : palette.tertiaryText} />
-      <Text style={{ fontFamily: Fonts.display, fontSize: 18, color: palette.text, fontVariant: ['tabular-nums'] }}>{streak.current}</Text>
+      <Text maxFontSizeMultiplier={1.6} style={{ fontFamily: Fonts.display, fontSize: 18, color: palette.text, fontVariant: ['tabular-nums'] }}>{streak.current}</Text>
     </Pressable>
   );
 }
@@ -149,7 +150,7 @@ const styles = StyleSheet.create({
   card: { borderRadius: 24, overflow: 'hidden' },
   note: { fontFamily: Fonts.body, fontSize: 14, lineHeight: 19, paddingHorizontal: 4 },
   actions: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  streakPill: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingHorizontal: 12, height: 40, borderRadius: 20, borderWidth: 1.5 },
+  streakPill: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingHorizontal: 12, minHeight: 40, borderRadius: 20, borderWidth: 1.5 },
   round: { width: 50, height: 50, borderRadius: 25, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   rowHeader: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', marginTop: 4 },
   rowTitle: { fontFamily: Fonts.displayBold, fontSize: 20 },

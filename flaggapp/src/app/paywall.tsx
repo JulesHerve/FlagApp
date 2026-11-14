@@ -1,6 +1,6 @@
 import * as WebBrowser from 'expo-web-browser';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { BrandMark } from '@/components/Brand';
@@ -12,7 +12,7 @@ import { availableEntries } from '@/data/catalog';
 import { AppLinks } from '@/lib/links';
 import { formatCount, levelFromNumber } from '@/lib/niche';
 import { showMessage } from '@/services/dialogs';
-import { clearPurchaseError, isLevelUnlocked, NICHE_UPGRADE_PRODUCT_ID, productForTier, purchase, TIERS, tierForLevel, usePurchases, type Tier } from '@/services/purchases';
+import { clearPurchaseError, isLevelUnlocked, NICHE_UPGRADE_PRODUCT_ID, productForTier, purchase, restorePurchases, TIERS, tierForLevel, usePurchases, type Tier } from '@/services/purchases';
 import { useAppStore } from '@/state/store';
 import { Fonts, usePalette } from '@/theme';
 
@@ -24,6 +24,15 @@ export default function PaywallScreen() {
   const owned = useAppStore((s) => s.ownedProducts);
   const mode = usePurchases((s) => s.mode);
   const errorMessage = usePurchases((s) => s.errorMessage);
+  const [restoring, setRestoring] = useState(false);
+  const restore = async () => {
+    setRestoring(true);
+    try {
+      await restorePurchases();
+    } finally {
+      setRestoring(false);
+    }
+  };
 
   // Close once the tier the user wanted is unlocked.
   const unlockedWanted = wanted != null && wanted.productID != null && isLevelUnlocked(wanted.levels[0], owned);
@@ -44,7 +53,7 @@ export default function PaywallScreen() {
         options={{
           headerLeft: () => (
             <Pressable onPress={() => router.back()} accessibilityRole="button" hitSlop={10}>
-              <Text style={{ color: palette.tint, fontFamily: Fonts.semibold, fontSize: 17 }}>Close</Text>
+              <Text style={{ color: palette.link, fontFamily: Fonts.semibold, fontSize: 17 }}>Close</Text>
             </Pressable>
           ),
         }}
@@ -73,12 +82,13 @@ export default function PaywallScreen() {
       <Text style={{ color: palette.secondaryText, fontFamily: Fonts.body, fontSize: 12, textAlign: 'center' }}>
         Payment is charged to your Apple Account. The daily challenge and the flag of the day are always free.
       </Text>
+      <Button title="Restore purchases" icon="reset" kind="plain" busy={restoring} onPress={() => void restore()} />
       <View style={[styles.inline, { justifyContent: 'center', gap: 20 }]}>
-        <Pressable onPress={() => void WebBrowser.openBrowserAsync(AppLinks.privacyPolicy)} accessibilityRole="link">
-          <Text style={{ color: palette.tint, fontSize: 13 }}>Privacy Policy</Text>
+        <Pressable onPress={() => void WebBrowser.openBrowserAsync(AppLinks.privacyPolicy)} accessibilityRole="link" hitSlop={8}>
+          <Text style={{ color: palette.link, fontFamily: Fonts.semibold, fontSize: 13 }}>Privacy Policy</Text>
         </Pressable>
-        <Pressable onPress={() => void WebBrowser.openBrowserAsync(AppLinks.termsOfUse)} accessibilityRole="link">
-          <Text style={{ color: palette.tint, fontSize: 13 }}>Terms of Use</Text>
+        <Pressable onPress={() => void WebBrowser.openBrowserAsync(AppLinks.termsOfUse)} accessibilityRole="link" hitSlop={8}>
+          <Text style={{ color: palette.link, fontFamily: Fonts.semibold, fontSize: 13 }}>Terms of Use</Text>
         </Pressable>
       </View>
     </ScrollView>
@@ -144,5 +154,5 @@ const styles = StyleSheet.create({
   page: { padding: 16, gap: 14, paddingBottom: 48 },
   card: { borderRadius: 20, padding: 16, gap: 10, borderWidth: 2 },
   inline: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  testBanner: { flexDirection: 'row', alignItems: 'center', gap: 8, padding: 12, borderRadius: 12 },
+  testBanner: { flexDirection: 'row', alignItems: 'center', gap: 8, padding: 12, borderRadius: 18 },
 });

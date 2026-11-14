@@ -52,7 +52,7 @@ export function FlagCard({ flag, onPress, width, footer = 'place', badge, style 
       <View style={styles.text}>
         <Text style={[styles.name, { color: palette.text }]} numberOfLines={1}>{flag.n}</Text>
         {footer === 'tag' ? (
-          <Mono style={{ fontSize: 10 }} numberOfLines={1}>{`${place.tag} · ${depth}`}</Mono>
+          <Mono style={{ fontSize: 11 }} numberOfLines={1}>{`${place.tag} · ${depth}`}</Mono>
         ) : (
           <Text style={[styles.place, { color: palette.secondaryText }]} numberOfLines={1}>{placeLine(flag)}</Text>
         )}

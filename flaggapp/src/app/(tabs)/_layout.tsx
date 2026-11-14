@@ -20,8 +20,8 @@ export default function TabsLayout() {
         <NativeTabs.Trigger.Icon sf={{ default: 'globe', selected: 'globe' }} md="public" />
       </NativeTabs.Trigger>
       <NativeTabs.Trigger name="shelf">
-        <NativeTabs.Trigger.Label>Shelf</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon sf={{ default: 'square.grid.2x2', selected: 'square.grid.2x2.fill' }} md="grid_view" />
+        <NativeTabs.Trigger.Label>Favourites</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon sf={{ default: 'heart', selected: 'heart.fill' }} md="favorite" />
       </NativeTabs.Trigger>
     </NativeTabs>
   );

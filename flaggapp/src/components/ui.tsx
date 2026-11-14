@@ -225,7 +225,7 @@ export function StatTile({ title, value, style }: { title: string; value: string
   return (
     <View style={[styles.statTile, { backgroundColor: palette.card }, style]} accessible accessibilityLabel={`${title}: ${value}`}>
       <Text style={[styles.statValue, { color: palette.text }]} numberOfLines={1} adjustsFontSizeToFit>{value}</Text>
-      <Text style={{ color: palette.secondaryText, fontFamily: Fonts.mono, fontSize: 10, letterSpacing: 0.6 }}>{title.toUpperCase()}</Text>
+      <Text style={{ color: palette.secondaryText, fontFamily: Fonts.mono, fontSize: 11, letterSpacing: 0.6 }}>{title.toUpperCase()}</Text>
     </View>
   );
 }

@@ -106,7 +106,7 @@ export function PennantCaption({ title, caption, width }: { title: string; capti
         minimumFontScale={0.8}>
         {title}
       </Text>
-      <Text style={{ fontFamily: Fonts.mono, fontSize: 10, color: palette.secondaryText, textAlign: 'center' }}>{caption}</Text>
+      <Text style={{ fontFamily: Fonts.mono, fontSize: 11, color: palette.secondaryText, textAlign: 'center' }}>{caption}</Text>
     </View>
   );
 }

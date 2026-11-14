@@ -85,17 +85,17 @@ export const ACHIEVEMENTS: Achievement[] = [
   { id: 'sprint-20', title: 'Speed Demon', detail: 'Get 20 right in one 60-second sprint', icon: 'bolt', goal: 20, value: (s) => s.bestSprint },
   { id: 'typing-10', title: 'Speller', detail: 'Type 10 names right in a row', icon: 'keyboard', goal: 10, value: (s) => s.bestTypingStreak },
   { id: 'map-10', title: 'Cartographer', detail: 'Find 10 flags on the map in a row', icon: 'pin', goal: 10, value: (s) => s.bestMapStreak },
-  { id: 'favourites-10', title: 'Collector', detail: 'Put 10 flags on your shelf', icon: 'shelf', goal: 10, value: (s) => s.shelfCount },
+  { id: 'favourites-10', title: 'Collector', detail: 'Add 10 flags to your favourites', icon: 'shelf', goal: 10, value: (s) => s.shelfCount },
   { id: 'study-10', title: 'Bookworm', detail: 'Finish 10 flashcard sessions', icon: 'cards', goal: 10, value: (s) => s.studySessions },
   { id: 'niche-2', title: 'Off the Map', detail: 'Know 10 Regional flags', icon: NICHE_INFO[NicheLevel.OffTheBeatenTrack].icon, goal: NICHE_THRESHOLD, value: known(NicheLevel.OffTheBeatenTrack) },
   { id: 'niche-3', title: 'Niche Explorer', detail: 'Know 10 Niche flags', icon: NICHE_INFO[NicheLevel.Niche].icon, goal: NICHE_THRESHOLD, value: known(NicheLevel.Niche) },
   { id: 'niche-4', title: 'Deep Diver', detail: 'Know 10 Deep cut flags', icon: NICHE_INFO[NicheLevel.VeryNiche].icon, goal: NICHE_THRESHOLD, value: known(NicheLevel.VeryNiche) },
   { id: 'niche-5', title: 'Singular Mind', detail: 'Know 10 Singular flags', icon: NICHE_INFO[NicheLevel.UltraNiche].icon, goal: NICHE_THRESHOLD, value: known(NicheLevel.UltraNiche) },
   { id: 'deep-cut', title: 'Rarest of the Rare', detail: 'Know one of the 100 most niche flags in the app', icon: 'diamond', goal: 1, value: (s) => s.deepCuts },
-  { id: 'shelf-1', title: 'First Find', detail: 'Put your first flag on your shelf', icon: 'plus', goal: 1, value: (s) => s.shelfCount },
-  { id: 'shelf-100', title: 'Flag Hoarder', detail: 'Put 100 flags on your shelf', icon: 'trophy', goal: 100, value: (s) => s.shelfCount },
-  { id: 'shelf-singular', title: 'Singular Find', detail: 'Put a Singular flag on your shelf', icon: 'sparkles', goal: 1, value: (s) => s.singularOnShelf },
-  { id: 'shelf-pack', title: 'Gotta Flag ’Em All', detail: 'Put every flag in a pack on your shelf', icon: 'shelf', goal: 1, value: (s) => s.packsOnShelf },
+  { id: 'shelf-1', title: 'First Find', detail: 'Add your first favourite flag', icon: 'plus', goal: 1, value: (s) => s.shelfCount },
+  { id: 'shelf-100', title: 'Flag Hoarder', detail: 'Add 100 flags to your favourites', icon: 'trophy', goal: 100, value: (s) => s.shelfCount },
+  { id: 'shelf-singular', title: 'Singular Find', detail: 'Add a Singular flag to your favourites', icon: 'sparkles', goal: 1, value: (s) => s.singularOnShelf },
+  { id: 'shelf-pack', title: 'Gotta Flag ’Em All', detail: 'Add every flag in a pack to your favourites', icon: 'shelf', goal: 1, value: (s) => s.packsOnShelf },
   { id: 'niche-50', title: 'Hipster', detail: 'Know 50 Singular flags', icon: 'glasses', goal: 50, value: known(NicheLevel.UltraNiche) },
 ];
 
@@ -172,7 +172,7 @@ export const ACHIEVEMENT_GROUPS: AchievementGroup[] = [
   { id: 'learning', title: 'Learning', color: '#2BB5F7', tint: '#A6DDF9', ids: ['studied-50', 'studied-500', 'studied-2000', 'mastered-25', 'mastered-195', 'mastered-1000', 'study-10'] },
   { id: 'packs', title: 'Packs', color: '#8BE33A', tint: '#C9F09F', ids: ['pack-complete', 'packs-complete-10', 'packs-10'] },
   { id: 'niche', title: 'Niche', color: '#A685F0', tint: '#D7C8F8', ids: ['niche-2', 'niche-3', 'niche-4', 'niche-5', 'niche-50', 'deep-cut'] },
-  { id: 'shelf', title: 'Shelf', color: '#FF6FAE', tint: '#FFC1DC', ids: ['shelf-1', 'favourites-10', 'shelf-100', 'shelf-singular', 'shelf-pack'] },
+  { id: 'shelf', title: 'Favourites', color: '#FF6FAE', tint: '#FFC1DC', ids: ['shelf-1', 'favourites-10', 'shelf-100', 'shelf-singular', 'shelf-pack'] },
 ];
 
 /** The group an achievement belongs to. */

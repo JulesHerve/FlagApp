@@ -6,7 +6,7 @@ import { Text, View } from 'react-native';
 import { confirmAction, showMessage } from '@/services/dialogs';
 import { Icon } from '@/components/Icon';
 import { SignInSection } from '@/components/SignInSection';
-import { Button, Row, Screen, Section, Separator, ToggleRow } from '@/components/ui';
+import { Button, Row, Screen, Section, SegmentedControl, Separator, ToggleRow } from '@/components/ui';
 import { AppLinks } from '@/lib/links';
 import { clearAuthError, deleteAccount, signOut, useAuth } from '@/services/auth';
 import { isLevelUnlocked, resetTestPurchases, restorePurchases, TIERS, usePurchases, type Tier } from '@/services/purchases';
@@ -55,6 +55,7 @@ export default function AccountScreen() {
         <SignInSection />
       )}
 
+      <AppearanceSection />
       <ReminderSection />
       <PurchasesSection />
 
@@ -89,6 +90,27 @@ function SyncRow() {
       iconColor={status.kind === 'failed' ? palette.danger : undefined}
       onPress={() => void syncNow()}
     />
+  );
+}
+
+/** System, Light or Dark. */
+function AppearanceSection() {
+  const appearance = useAppStore((s) => s.appearance) ?? 'system';
+  const setAppearance = useAppStore((s) => s.setAppearance);
+  return (
+    <Section header="Appearance">
+      <View style={{ padding: 12 }}>
+        <SegmentedControl
+          options={[
+            { value: 'system', label: 'System' },
+            { value: 'light', label: 'Light' },
+            { value: 'dark', label: 'Dark' },
+          ]}
+          value={appearance}
+          onChange={setAppearance}
+        />
+      </View>
+    </Section>
   );
 }
 

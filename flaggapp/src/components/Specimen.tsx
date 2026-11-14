@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Pressable, StyleSheet, Text, View, type StyleProp, type TextProps, type TextStyle, type ViewStyle } from 'react-native';
+import { Pressable, StyleSheet, Text, useWindowDimensions, View, type StyleProp, type TextProps, type TextStyle, type ViewStyle } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
 import type { FlagSource } from '@/data/types';
@@ -22,6 +22,9 @@ export function Display({ style, ...props }: TextProps) {
   return <Text accessibilityRole="header" {...props} style={[{ fontFamily: Fonts.display, fontSize: 30, letterSpacing: -0.6, color: palette.text }, style]} />;
 }
 
+/** How far tags and other fixed-shape labels scale with Dynamic Type. */
+export const TAG_MAX_SCALE = 1.4;
+
 /** Deep cut and Singular flags get a gules tag; the rest are sable (argent in dark mode). */
 export function tagColours(level: NicheLevel, palette: ReturnType<typeof usePalette>) {
   return level >= NicheLevel.VeryNiche ? { background: palette.tintFill, text: '#FFFFFF' } : { background: palette.ink, text: palette.onInk };
@@ -42,12 +45,14 @@ export function DepthTag({ label, level, background, color, size = 'regular', st
   const palette = usePalette();
   const colours = level ? tagColours(level, palette) : { background: palette.ink, text: palette.onInk };
   const fill = background ?? colours.background;
-  const height = size === 'small' ? 18 : 22;
+  // Tags grow with Dynamic Type, up to a point, so their text never clips.
+  const scale = Math.min(useWindowDimensions().fontScale, TAG_MAX_SCALE);
+  const height = (size === 'small' ? 19 : 22) * Math.max(1, scale);
   const notch = height * 0.35;
   return (
     <View style={[styles.tag, { height }, style]} accessible accessibilityLabel={label}>
       <View style={[styles.tagBody, { backgroundColor: fill, paddingLeft: size === 'small' ? 6 : 8 }]}>
-        <Text style={{ fontFamily: Fonts.monoBold, fontSize: size === 'small' ? 9 : 10.5, letterSpacing: 0.8, color: color ?? colours.text }}>
+        <Text maxFontSizeMultiplier={TAG_MAX_SCALE} numberOfLines={1} style={{ fontFamily: Fonts.monoBold, fontSize: size === 'small' ? 10 : 11, letterSpacing: 0.8, color: color ?? colours.text }}>
           {label.toUpperCase()}
         </Text>
       </View>

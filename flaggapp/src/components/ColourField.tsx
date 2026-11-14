@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
+import { StyleSheet, Text, useWindowDimensions, View, type StyleProp, type ViewStyle } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
 import { flagShape, flagTone } from '@/data/directory';
@@ -9,6 +9,7 @@ import { levelForScore, NICHE_INFO, NICHE_LEVELS } from '@/lib/niche';
 import { Fonts } from '@/theme';
 
 import { FlagImage } from './FlagImage';
+import { TAG_MAX_SCALE } from './Specimen';
 
 /** A flag in a thin white frame, lifted off a colour field, in its own proportions. */
 export function FramedFlag({ flag, maxWidth, maxHeight }: { flag: FlagSource; maxWidth: number; maxHeight: number }) {
@@ -37,12 +38,12 @@ export function DepthLadder({ score, color, style }: { score: number; color: str
 
 /** A level tag in the field's colours: text-coloured, with the field colour as its text. */
 export function FieldTag({ label, color, background }: { label: string; color: string; background: string }) {
-  const height = 22;
+  const height = 22 * Math.max(1, Math.min(useWindowDimensions().fontScale, TAG_MAX_SCALE));
   const notch = height * 0.35;
   return (
     <View style={{ flexDirection: 'row', height }}>
       <View style={{ justifyContent: 'center', paddingLeft: 8, paddingRight: 2, backgroundColor: color, borderTopLeftRadius: 2, borderBottomLeftRadius: 2 }}>
-        <Text style={{ fontFamily: Fonts.monoBold, fontSize: 10.5, letterSpacing: 0.8, color: background }}>{label.toUpperCase()}</Text>
+        <Text maxFontSizeMultiplier={TAG_MAX_SCALE} numberOfLines={1} style={{ fontFamily: Fonts.monoBold, fontSize: 11, letterSpacing: 0.8, color: background }}>{label.toUpperCase()}</Text>
       </View>
       <Svg width={notch + 2} height={height}>
         <Path d={`M0 0H${notch + 2}L2 ${height / 2}L${notch + 2} ${height}H0Z`} fill={color} />

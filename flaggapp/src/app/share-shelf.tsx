@@ -17,7 +17,7 @@ export default function ShareShelfScreen() {
   const niches = useAppStore((s) => s.niches) ?? [];
   const collected = shelfFlags(shelf).map(({ flag }) => flag);
   if (collected.length === 0) {
-    return <EmptyState icon="shelf" title="Your shelf is empty" message="Add some flags to your shelf first, then share it." />;
+    return <EmptyState icon="shelf" title="No favourites yet" message="Add some flags to your favourites first, then share them." />;
   }
   const { depth, level } = shelfDepth(new Set(collected.map((flag) => flag.a)), flagDirectory);
   const deepest = [...collected].sort((a, b) => b.s - a.s).slice(0, 3);
@@ -36,7 +36,7 @@ export default function ShareShelfScreen() {
           <Text style={{ fontFamily: Fonts.display, fontSize: w * 0.42, lineHeight: w * 0.44, color: '#FFFFFF', letterSpacing: -6 }}>{depth}</Text>
           <View style={{ gap: w * 0.03 }}>
             <DepthBar level={level} color={Tinctures.argent} />
-            <Text style={{ fontFamily: Fonts.semibold, fontSize: w * 0.045, color: '#FFFFFF' }}>{count} on my shelf</Text>
+            <Text style={{ fontFamily: Fonts.semibold, fontSize: w * 0.045, color: '#FFFFFF' }}>{count} in my favourites</Text>
             <Text style={{ fontFamily: Fonts.body, fontSize: w * 0.038, color: '#A0A3AA' }}>Niches: {nicheSummary(niches)}</Text>
             <View style={[cardStyles.row, { gap: w * 0.02 }]}>
               {deepest.map((flag) => (
@@ -49,13 +49,13 @@ export default function ShareShelfScreen() {
       ),
     },
     {
-      name: 'Collection',
+      name: 'Favourites',
       render: (w) => {
         const tile = (w * 0.86 - w * 0.03 * 3) / 4;
         return (
           <CardBase width={w} background={Tinctures.field} style={{ justifyContent: 'space-between' }}>
             <View>
-              <Text style={{ fontFamily: Fonts.display, fontSize: w * 0.1, color: Tinctures.sable, letterSpacing: -1 }}>My shelf</Text>
+              <Text style={{ fontFamily: Fonts.display, fontSize: w * 0.1, color: Tinctures.sable, letterSpacing: -1 }}>My favourites</Text>
               <Text style={{ fontFamily: Fonts.mono, fontSize: w * 0.03, color: '#5F626A', letterSpacing: 1 }}>{`${count.toUpperCase()} · DEPTH ${depth}`}</Text>
             </View>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: w * 0.03 }}>
@@ -98,5 +98,5 @@ export default function ShareShelfScreen() {
     },
   ];
 
-  return <ShareCardPicker cards={cards} title="My Niche Standard shelf" />;
+  return <ShareCardPicker cards={cards} title="My Niche Standard favourites" />;
 }

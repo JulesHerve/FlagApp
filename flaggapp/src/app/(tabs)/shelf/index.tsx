@@ -31,7 +31,7 @@ function favouritesSummary(names: string[]): string {
   return `${names.slice(0, 3).join(', ')} and ${names.length - 3} more`;
 }
 
-/** The Shelf: the flags you've collected, and how deep your collection goes. */
+/** Favourites: the flags you've saved, and how deep they go. */
 export default function ShelfScreen() {
   const palette = usePalette();
   const dark = useScheme() === 'dark';
@@ -66,10 +66,10 @@ export default function ShelfScreen() {
   return (
     <Screen>
       <TabTitle
-        title="Shelf"
+        title="Favourites"
         right={
           <>
-            <Pressable onPress={share} accessibilityRole="button" accessibilityLabel="Share your shelf" hitSlop={10} style={[styles.round, { backgroundColor: palette.card }]}>
+            <Pressable onPress={share} accessibilityRole="button" accessibilityLabel="Share your favourites" hitSlop={10} style={[styles.round, { backgroundColor: palette.card }]}>
               <Icon name="share" size={18} color={palette.text} />
             </Pressable>
             <ProfileButton />
@@ -92,9 +92,9 @@ export default function ShelfScreen() {
         <DepthBar level={collected.length > 0 ? level : 0} color={Tinctures.argent} />
         <Text style={styles.depthNote}>
           {collected.length === 0
-            ? 'Add flags to your shelf to find your depth.'
+            ? 'Add favourites to find your depth.'
             : next
-              ? `${toNext} more to reach ${NICHE_INFO[next].title}: collect deeper flags.`
+              ? `${toNext} more to reach ${NICHE_INFO[next].title}: favourite deeper flags.`
               : 'As deep as it goes.'}
         </Text>
       </View>
@@ -107,9 +107,9 @@ export default function ShelfScreen() {
         {collected.length === 0 ? (
           <View style={{ gap: 12 }}>
             <Text style={{ fontFamily: Fonts.body, color: palette.secondaryText }}>
-              No favourites yet. Tap Add to shelf on any flag to keep it here.
+              No favourites yet. Tap Add to favourites on any flag to keep it here.
             </Text>
-            <Button title="Find flags to collect" icon="learn" kind="bordered" onPress={browse} />
+            <Button title="Find flags to favourite" icon="learn" kind="bordered" onPress={browse} />
           </View>
         ) : !expanded ? (
           <>
@@ -214,13 +214,13 @@ export default function ShelfScreen() {
         )}
       </View>
 
-      <Section header="By depth" footer="Tap Add to shelf on any flag's page to add it to your favourites.">
+      <Section header="By depth" footer="Tap Add to favourites on any flag's page to keep it here.">
         {NICHE_LEVELS.map((lvl, i) => {
           const { caught, total } = summary.byLevel[lvl];
           return (
             <View key={lvl}>
               {i > 0 && <Separator />}
-              <View style={styles.levelRow} accessible accessibilityLabel={`${NICHE_INFO[lvl].title}: ${caught} of ${total} collected`}>
+              <View style={styles.levelRow} accessible accessibilityLabel={`${NICHE_INFO[lvl].title}: ${caught} of ${total} in favourites`}>
                 <View style={{ width: 96 }}>
                   <DepthTag label={NICHE_INFO[lvl].title} level={lvl} size="small" />
                 </View>

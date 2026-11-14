@@ -49,7 +49,7 @@ export function StreakHero({ compact = false }: { compact?: boolean }) {
           </Text>
         </View>
         <View style={{ alignItems: 'flex-end' }}>
-          <Text style={{ fontFamily: Fonts.mono, fontSize: 10, letterSpacing: 1, color: palette.secondaryText }}>BEST</Text>
+          <Text style={{ fontFamily: Fonts.mono, fontSize: 11, letterSpacing: 1, color: palette.secondaryText }}>BEST</Text>
           <Text style={{ fontFamily: Fonts.display, fontSize: 22, color: palette.text }}>{streak.longest}</Text>
         </View>
       </View>
