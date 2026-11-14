@@ -1,27 +1,30 @@
 import { router, Stack } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { FramedFlag } from '@/components/ColourField';
+import { AnswerMotion, MysteryClues, PointsChip, QuizFlag, ResultBadge } from '@/components/QuizParts';
 import { ShelfButton } from '@/components/ShelfButton';
-import { FlagImage } from '@/components/FlagImage';
+import { Display, Mono } from '@/components/Specimen';
 import { Icon } from '@/components/Icon';
 import { NicheBadge, NicheSummary } from '@/components/NicheViews';
 import { PackMap } from '@/components/PackMap';
 import { Button, EmptyState, ProgressBar, StatTile } from '@/components/ui';
 import { catalog, catalogEntry, entryLevel, type Region } from '@/data/catalog';
+import { flagSignatures } from '@/data/directory';
 import { haptics } from '@/lib/haptics';
 import {
   advance, answerChoice, answeredCount, answerTapped, answerTyped, correctCount, createQuiz, currentQuestion,
-  finish, GAME_MODE_INFO, giveUp, hint, isCorrectOutcome, isTypedAnswerExact, mistakes, nichestCorrect, quizProgress, tick, timeRemaining,
+  finish, GAME_MODE_INFO, giveUp, hint, isCorrectOutcome, isTypedAnswerExact, mistakes, MYSTERY_CLUES, mysteryMaximum,
+  nichestCorrect, quizProgress, revealClue, tick, timeRemaining,
   type Outcome, type Question, type QuizState, type Review,
 } from '@/lib/quiz';
-import { Mastery, MASTERY_COLORS } from '@/lib/srs';
 import { recordResult, recordReview } from '@/services/activity';
 import { useLaunch, type QuizLaunch } from '@/state/launch';
 import { useIsLocked } from '@/state/hooks';
 import { statesForPack, useAppStore } from '@/state/store';
-import { MapPalette, usePalette, type Palette } from '@/theme';
+import { Fonts, MapPalette, usePalette, type Palette } from '@/theme';
 
 /** Where a flag really lives: its own pack and ID, even in the daily challenge's mixed round. */
 const sourceOf = (packID: string, region: Region) => ({
@@ -31,11 +34,12 @@ const sourceOf = (packID: string, region: Region) => ({
 
 function startQuiz(launch: QuizLaunch): QuizState {
   const states = statesForPack(useAppStore.getState().reviews, launch.pack.id);
-  return createQuiz(launch.pack, launch.regions, launch.config, states);
+  return createQuiz(launch.pack, launch.regions, launch.config, states, Date.now(), Math.random, flagSignatures);
 }
 
 /** A quiz round and its results. */
 export default function QuizScreen() {
+  const palette = usePalette();
   const launch = useLaunch((s) => s.quiz);
   const [state, setState] = useState<QuizState | null>(() => (launch ? startQuiz(launch) : null));
   const [savedRound, setSavedRound] = useState<QuizState | null>(null);
@@ -110,7 +114,7 @@ export default function QuizScreen() {
           title,
           headerLeft: () => (
             <Pressable onPress={close} accessibilityRole="button" accessibilityLabel="End quiz" hitSlop={12}>
-              <Icon name="xmark" size={20} color="#888" />
+              <Icon name="xmark" size={20} color={palette.secondaryText} />
             </Pressable>
           ),
         }}
@@ -142,7 +146,12 @@ export default function QuizScreen() {
                   }}
                 />
               ) : (
-                <ChoiceQuestion state={state} question={question} onChoose={(region) => apply(answerChoice(state, region))} />
+                <ChoiceQuestion
+                  state={state}
+                  question={question}
+                  onChoose={(region) => apply(answerChoice(state, region))}
+                  onClue={() => setState(revealClue(state))}
+                />
               )}
               {state.outcome && (
                 <FeedbackBar
@@ -160,14 +169,16 @@ export default function QuizScreen() {
   );
 }
 
+
 function QuizHeader({ state, now }: { state: QuizState; now: number }) {
   const palette = usePalette();
   const remaining = Math.ceil((timeRemaining(state, now) ?? 0) / 1000);
+  const hot = state.streak >= 3;
   return (
     <View style={styles.header}>
       <View style={styles.headerRow}>
-        <View style={styles.inline} accessible accessibilityLabel={`${correctCount(state)} correct`}>
-          <Icon name="checkmarkCircle" size={18} color={palette.success} />
+        <View style={[styles.counter, { backgroundColor: `${palette.success}1F` }]} accessible accessibilityLabel={`${correctCount(state)} correct`}>
+          <Icon name="checkmarkCircle" size={16} color={palette.success} />
           <Text style={[styles.headerText, { color: palette.success }]}>{correctCount(state)}</Text>
         </View>
         {state.config.isSprint ? (
@@ -176,16 +187,16 @@ function QuizHeader({ state, now }: { state: QuizState; now: number }) {
             <Text style={[styles.headerText, { color: remaining <= 10 ? palette.danger : palette.text }]}>{remaining}s</Text>
           </View>
         ) : (
-          <Text style={[styles.headerText, { color: palette.secondaryText }]}>
+          <Mono style={{ fontSize: 13 }}>
             {Math.min(state.index + 1, state.questions.length)} / {state.questions.length}
-          </Text>
+          </Mono>
         )}
-        <View style={styles.inline} accessible accessibilityLabel={`Streak ${state.streak}`}>
-          <Icon name="flame" size={18} color={state.streak >= 3 ? '#F97316' : palette.secondaryText} />
-          <Text style={[styles.headerText, { color: palette.text }]}>{state.streak}</Text>
+        <View style={[styles.counter, { backgroundColor: hot ? `${palette.tint}1F` : palette.fill }]} accessible accessibilityLabel={`Streak ${state.streak}`}>
+          <Icon name="flame" size={16} color={hot ? palette.tint : palette.secondaryText} />
+          <Text style={[styles.headerText, { color: hot ? palette.tint : palette.text }]}>{state.streak}</Text>
         </View>
       </View>
-      {!state.config.isSprint && <ProgressBar value={quizProgress(state)} color={MASTERY_COLORS[Mastery.Familiar]} />}
+      {!state.config.isSprint && <ProgressBar value={quizProgress(state)} color={palette.tint} height={6} />}
     </View>
   );
 }
@@ -201,50 +212,83 @@ function optionLook(option: Region, question: Question, outcome: Outcome | null)
 
 function optionStyle(look: OptionLook, palette: Palette) {
   return {
-    backgroundColor: look === 'correct' ? `${palette.success}40` : look === 'wrong' ? `${palette.danger}40` : palette.card,
-    borderColor: look === 'correct' ? palette.success : look === 'wrong' ? palette.danger : 'transparent',
-    opacity: look === 'dimmed' ? 0.55 : 1,
+    backgroundColor: look === 'correct' ? `${palette.success}26` : look === 'wrong' ? `${palette.danger}26` : palette.card,
+    borderColor: look === 'correct' ? palette.success : look === 'wrong' ? palette.danger : palette.card,
+    opacity: look === 'dimmed' ? 0.5 : 1,
   };
 }
 
-/** Name the Flag (flag → name) and Pick the Flag (name → flag). */
-function ChoiceQuestion({ state, question, onChoose }: { state: QuizState; question: Question; onChoose: (region: Region) => void }) {
+/**
+ * The multiple-choice modes: Name the Flag (flag → name), Pick the Flag (name → flag),
+ * Lookalike Duel (name → one of two near-identical flags) and Mystery Specimen (clues → name).
+ */
+function ChoiceQuestion({ state, question, onChoose, onClue }: {
+  state: QuizState;
+  question: Question;
+  onChoose: (region: Region) => void;
+  onClue: () => void;
+}) {
   const palette = usePalette();
-  const pickFlag = state.config.mode === 'nameToFlag';
+  const { width: windowWidth } = useWindowDimensions();
+  const width = Math.min(windowWidth, 560) - 32;
+  const mode = state.config.mode;
+  const pickFlag = mode === 'nameToFlag' || mode === 'duel';
+  const mystery = mode === 'mystery';
+  const tileWidth = (width - 12) / 2;
+  const packTitle = question.answer.sourcePackID ? catalogEntry(question.answer.sourcePackID)?.title ?? state.pack.title : state.pack.title;
+  // Once answered, a mystery shows every clue, flag included.
+  const clues = mystery && state.outcome ? MYSTERY_CLUES.length : state.clues;
+
   return (
     <ScrollView contentContainerStyle={styles.question}>
       {pickFlag ? (
-        <View style={{ alignItems: 'center', gap: 4 }}>
-          <Text style={[styles.prompt, { color: palette.secondaryText }]}>Which flag belongs to</Text>
-          <Text style={[styles.bigName, { color: palette.text }]} adjustsFontSizeToFit numberOfLines={2}>{question.answer.name}</Text>
-          {question.answer.localName ? <Text style={{ color: palette.secondaryText, fontSize: 18 }}>{question.answer.localName}</Text> : null}
+        <View style={{ alignItems: 'center', gap: 6 }}>
+          <Mono>{mode === 'duel' ? 'LOOKALIKE DUEL · WHICH ONE IS' : 'WHICH FLAG BELONGS TO'}</Mono>
+          <Display style={styles.bigName} adjustsFontSizeToFit numberOfLines={2}>{question.answer.name}</Display>
+          {question.answer.localName ? <Text style={[styles.subName, { color: palette.secondaryText }]}>{question.answer.localName}</Text> : null}
+        </View>
+      ) : mystery ? (
+        <View style={{ gap: 10, alignSelf: 'stretch', alignItems: 'center' }}>
+          <View style={[styles.inline, { alignSelf: 'stretch', justifyContent: 'space-between' }]}>
+            <Mono>MYSTERY SPECIMEN</Mono>
+            <PointsChip clues={clues} />
+          </View>
+          <MysteryClues flag={question.answer.flag} packTitle={packTitle} shown={clues} width={width} />
+          {!state.outcome && state.clues < MYSTERY_CLUES.length && (
+            <Button title="Next clue" icon="magnifier" kind="bordered" size="small" onPress={onClue} style={{ alignSelf: 'stretch' }} />
+          )}
         </View>
       ) : (
         <>
-          <FlagImage flag={question.answer.flag} width={320} height={210} cornerRadius={6} />
-          <Text style={[styles.prompt, { color: palette.secondaryText }]}>Which flag is this?</Text>
+          <QuizFlag flag={question.answer.flag} width={width} />
+          <Mono>WHICH FLAG IS THIS?</Mono>
         </>
       )}
       <View style={pickFlag ? styles.flagGrid : styles.nameList}>
         {question.options.map((option, i) => {
           const look = optionLook(option, question, state.outcome);
+          const marked = look === 'correct' || look === 'wrong';
           return (
-            <Pressable
-              key={option.id}
-              onPress={() => onChoose(option)}
-              disabled={state.outcome != null}
-              accessibilityRole="button"
-              accessibilityLabel={pickFlag ? `Option ${i + 1}${state.outcome ? `, ${option.name}` : ''}` : option.name}
-              style={({ pressed }) => [styles.option, pickFlag && styles.flagOption, optionStyle(look, palette), pressed && { transform: [{ scale: 0.97 }] }]}>
-              {pickFlag ? (
-                <>
-                  <FlagImage flag={option.flag} width={140} height={90} />
-                  {state.outcome && <Text style={{ color: palette.text, fontSize: 12 }} numberOfLines={1}>{option.name}</Text>}
-                </>
-              ) : (
-                <Text style={{ color: palette.text, fontSize: 17, fontWeight: '500', textAlign: 'center' }}>{option.name}</Text>
-              )}
-            </Pressable>
+            <AnswerMotion key={option.id} look={look} style={pickFlag ? { width: tileWidth } : undefined}>
+              <Pressable
+                onPress={() => onChoose(option)}
+                disabled={state.outcome != null}
+                accessibilityRole="button"
+                accessibilityLabel={pickFlag
+                  ? `Option ${i + 1}${state.outcome ? `, ${option.name}${look === 'correct' ? ', right answer' : look === 'wrong' ? ', your answer, wrong' : ''}` : ''}`
+                  : `${option.name}${look === 'correct' ? ', right answer' : look === 'wrong' ? ', your answer, wrong' : ''}`}
+                style={({ pressed }) => [styles.option, pickFlag && styles.flagOption, optionStyle(look, palette), pressed && { transform: [{ scale: 0.97 }] }]}>
+                {pickFlag ? (
+                  <>
+                    <FramedFlag flag={option.flag} maxWidth={tileWidth - 28} maxHeight={mode === 'duel' ? tileWidth * 0.75 : tileWidth * 0.6} />
+                    {state.outcome && <Text style={[styles.optionCaption, { color: palette.text }]} numberOfLines={2}>{option.name}</Text>}
+                  </>
+                ) : (
+                  <Text style={[styles.optionText, { color: palette.text }]}>{option.name}</Text>
+                )}
+                {marked && <ResultBadge correct={look === 'correct'} size={24} style={styles.badge} />}
+              </Pressable>
+            </AnswerMotion>
           );
         })}
       </View>
@@ -260,40 +304,49 @@ function TypeNameQuestion({ state, question, onSubmit, onGiveUp, onHint }: {
   onHint: () => string | null;
 }) {
   const palette = usePalette();
+  const { width: windowWidth } = useWindowDimensions();
+  const width = Math.min(windowWidth, 560) - 32;
   const [text, setText] = useState('');
   const [hintText, setHintText] = useState<string | null>(null);
   const submit = () => {
     if (text.trim()) onSubmit(text);
   };
-  // Accept the answer the moment it's typed correctly; no Check button needed.
+  // The whole name, typed out, is accepted at once; anything shorter waits for Check.
   const change = (value: string) => {
     setText(value);
     if (isTypedAnswerExact(state, value)) onSubmit(value);
   };
+  const look: OptionLook = !state.outcome ? 'idle' : isCorrectOutcome(state.outcome) ? 'correct' : 'wrong';
   return (
     <ScrollView contentContainerStyle={styles.question} keyboardShouldPersistTaps="handled">
-      <FlagImage flag={question.answer.flag} width={320} height={190} cornerRadius={6} />
-      <Text style={[styles.prompt, { color: palette.secondaryText }]}>Name this flag</Text>
-      <TextInput
-        value={text}
-        onChangeText={change}
-        onSubmitEditing={submit}
-        placeholder="Type the name…"
-        placeholderTextColor={palette.secondaryText}
-        autoFocus
-        autoCorrect={false}
-        autoCapitalize="words"
-        returnKeyType="done"
-        editable={state.outcome == null}
-        accessibilityLabel="Your answer"
-        style={[styles.input, { backgroundColor: palette.card, color: palette.text }]}
-      />
-      {hintText ? <Text style={{ color: palette.secondaryText, fontFamily: Platform.select({ ios: 'Menlo', default: 'monospace' }) }}>{hintText}</Text> : null}
+      <QuizFlag flag={question.answer.flag} width={width} height={width * 0.56} />
+      <Mono>NAME THIS FLAG</Mono>
+      <AnswerMotion look={look} style={{ alignSelf: 'stretch' }}>
+        <TextInput
+          value={text}
+          onChangeText={change}
+          onSubmitEditing={submit}
+          placeholder="Type the name…"
+          placeholderTextColor={palette.secondaryText}
+          autoFocus
+          autoCorrect={false}
+          spellCheck={false}
+          autoComplete="off"
+          textContentType="none"
+          autoCapitalize="words"
+          returnKeyType="done"
+          editable={state.outcome == null}
+          accessibilityLabel="Your answer"
+          style={[styles.input, { backgroundColor: palette.card, color: palette.text, borderColor: look === 'correct' ? palette.success : look === 'wrong' ? palette.danger : palette.card }]}
+        />
+      </AnswerMotion>
+      {hintText ? <Text style={[styles.hint, { color: palette.secondaryText }]}>{hintText}</Text> : null}
       {state.outcome == null && (
         <View style={styles.typeButtons}>
           <Button title="Hint" icon="lightbulb" kind="plain" size="small" onPress={() => setHintText(onHint())} />
           <View style={{ flex: 1 }} />
           <Button title="Give up" kind="bordered" size="small" onPress={onGiveUp} />
+          <Button title="Check" size="small" onPress={submit} disabled={!text.trim()} />
         </View>
       )}
     </ScrollView>
@@ -307,9 +360,9 @@ function FindOnMapQuestion({ state, question, onTap }: { state: QuizState; quest
   const focus = outcome && !isCorrectOutcome(outcome) ? question.answer : null;
   return (
     <View style={{ flex: 1 }}>
-      <View style={styles.mapPrompt}>
-        <FlagImage flag={question.answer.flag} width={84} height={56} />
-        <Text style={{ color: palette.text, fontSize: 17, fontWeight: '600', flex: 1 }}>Where does this flag belong?</Text>
+      <View style={[styles.mapPrompt, { backgroundColor: palette.card }]}>
+        <FramedFlag flag={question.answer.flag} maxWidth={84} maxHeight={56} />
+        <Text style={{ color: palette.text, fontFamily: Fonts.displayBold, fontSize: 18, flex: 1 }}>Where does this flag belong?</Text>
       </View>
       <PackMap
         pack={state.pack}
@@ -346,12 +399,12 @@ function FeedbackBar({ outcome, question, packID, onNext }: { outcome: Outcome; 
         : `The answer was ${name}.`;
   return (
     <View
-      style={[styles.feedback, { backgroundColor: palette.card, paddingBottom: 14 + insets.bottom, borderTopColor: palette.separator }]}
+      style={[styles.feedback, { backgroundColor: palette.card, paddingBottom: 14 + insets.bottom, borderTopColor: correct ? palette.success : palette.danger }]}
       accessibilityLiveRegion="polite">
-      <Icon name={correct ? 'checkmarkCircle' : 'xmarkCircle'} size={30} color={correct ? palette.success : palette.danger} />
+      <ResultBadge correct={correct} size={32} />
       <View style={{ flex: 1 }}>
-        <Text style={{ color: palette.text, fontSize: 17, fontWeight: '700' }}>{title}</Text>
-        <Text style={{ color: palette.secondaryText, fontSize: 14 }}>{detail}</Text>
+        <Text style={{ color: palette.text, fontFamily: Fonts.displayBold, fontSize: 19 }}>{title}</Text>
+        <Text style={{ color: palette.secondaryText, fontFamily: Fonts.body, fontSize: 14 }}>{detail}</Text>
       </View>
       <ShelfButton packID={source.packID} regionID={source.regionID} />
       <Button title="Next" size="small" onPress={onNext} />
@@ -365,6 +418,7 @@ function QuizResults({ state, onPlayAgain, onDone }: { state: QuizState; onPlayA
   const correct = correctCount(state);
   const accuracy = answered > 0 ? Math.round((correct / answered) * 100) : 0;
   const nichest = nichestCorrect(state);
+  const mystery = state.config.mode === 'mystery';
   const headline = state.config.isSprint
     ? "Time's up!"
     : state.config.isDaily && accuracy === 100
@@ -372,19 +426,26 @@ function QuizResults({ state, onPlayAgain, onDone }: { state: QuizState; onPlayA
       : accuracy === 100 ? 'Perfect round!' : accuracy >= 80 ? 'Great work!' : accuracy >= 50 ? 'Getting there' : 'Keep practising';
   return (
     <ScrollView contentContainerStyle={styles.results}>
-      <Text style={[styles.headline, { color: palette.text }]}>{headline}</Text>
+      <View style={{ alignItems: 'center', gap: 4 }}>
+        <Mono>{(state.config.isDaily ? 'Daily challenge' : GAME_MODE_INFO[state.config.mode].title).toUpperCase()}</Mono>
+        <Display style={styles.headline}>{headline}</Display>
+      </View>
       <View style={styles.tiles}>
-        <StatTile title="Score" value={`${correct}/${answered}`} />
+        {mystery ? (
+          <StatTile title="Points" value={`${state.points}/${mysteryMaximum(state)}`} />
+        ) : (
+          <StatTile title="Score" value={`${correct}/${answered}`} />
+        )}
         <StatTile title="Accuracy" value={`${accuracy}%`} />
         <StatTile title="Best streak" value={String(state.bestStreak)} />
       </View>
 
       {nichest?.niche != null && (
         <View style={[styles.card, { backgroundColor: palette.card }]}>
-          <Text style={{ color: palette.text, fontSize: 18, fontWeight: '700' }}>Your nichest answer</Text>
+          <Text style={[styles.sectionTitle, { color: palette.text }]}>Your nichest answer</Text>
           <View style={styles.inline}>
-            <FlagImage flag={nichest.flag} width={60} height={40} />
-            <Text style={{ color: palette.text, fontSize: 17, fontWeight: '600', flex: 1 }}>{nichest.name}</Text>
+            <FramedFlag flag={nichest.flag} maxWidth={60} maxHeight={40} />
+            <Text style={{ color: palette.text, fontFamily: Fonts.semibold, fontSize: 17, flex: 1 }}>{nichest.name}</Text>
           </View>
           <NicheSummary score={nichest.niche} rank={nichest.nicheRank} total={catalog.rankedFlags} />
         </View>
@@ -394,13 +455,13 @@ function QuizResults({ state, onPlayAgain, onDone }: { state: QuizState; onPlayA
 
       {mistakes(state).length > 0 && (
         <View style={{ gap: 10, alignSelf: 'stretch' }}>
-          <Text style={{ color: palette.text, fontSize: 18, fontWeight: '700' }}>Review these</Text>
+          <Text style={[styles.sectionTitle, { color: palette.text }]}>Review these</Text>
           {mistakes(state).map((region) => (
             <View key={region.id} style={[styles.mistake, { backgroundColor: palette.card }]}>
-              <FlagImage flag={region.flag} width={60} height={40} />
+              <FramedFlag flag={region.flag} maxWidth={60} maxHeight={40} />
               <View style={{ flex: 1 }}>
-                <Text style={{ color: palette.text, fontSize: 16, fontWeight: '600' }}>{region.name}</Text>
-                {region.localName ? <Text style={{ color: palette.secondaryText }}>{region.localName}</Text> : null}
+                <Text style={{ color: palette.text, fontFamily: Fonts.semibold, fontSize: 16 }}>{region.name}</Text>
+                {region.localName ? <Text style={{ color: palette.secondaryText, fontFamily: Fonts.body }}>{region.localName}</Text> : null}
               </View>
               <ShelfButton {...sourceOf(state.pack.id, region)} />
             </View>
@@ -431,8 +492,8 @@ function DailyPacks({ state }: { state: QuizState }) {
   if (groups.size === 0) return null;
   return (
     <View style={{ gap: 10, alignSelf: 'stretch' }}>
-      <Text style={{ color: palette.text, fontSize: 18, fontWeight: '700' }}>Today&apos;s flags by pack</Text>
-      <Text style={{ color: palette.secondaryText, fontSize: 14, marginTop: -4 }}>
+      <Text style={[styles.sectionTitle, { color: palette.text }]}>Today&apos;s flags by pack</Text>
+      <Text style={{ color: palette.secondaryText, fontFamily: Fonts.body, fontSize: 14, marginTop: -4 }}>
         Every flag came from a different corner of the catalogue. Practise the packs you liked.
       </Text>
       {[...groups].map(([packID, flags]) => <DailyPackRow key={packID} packID={packID} flags={flags} />)}
@@ -458,10 +519,10 @@ function DailyPackRow({ packID, flags }: { packID: string; flags: { region: Regi
     <View style={[styles.card, { backgroundColor: palette.card, gap: 10 }]}>
       <View style={styles.inline}>
         <View style={{ flex: 1, gap: 4 }}>
-          <Text style={{ color: palette.text, fontSize: 16, fontWeight: '700' }} numberOfLines={2}>{entry.title}</Text>
+          <Text style={{ color: palette.text, fontFamily: Fonts.displayBold, fontSize: 17 }} numberOfLines={2}>{entry.title}</Text>
           <View style={styles.inline}>
             <NicheBadge level={level} compact />
-            <Text style={{ color: palette.secondaryText, fontSize: 12 }}>
+            <Text style={{ color: palette.secondaryText, fontFamily: Fonts.mono, fontSize: 11 }}>
               {flags.filter((f) => f.correct).length} of {flags.length} right
             </Text>
           </View>
@@ -478,12 +539,10 @@ function DailyPackRow({ packID, flags }: { packID: string; flags: { region: Regi
         {flags.map(({ region, correct }) => (
           <View key={region.id} style={{ alignItems: 'center', gap: 4, width: 80 }} accessible accessibilityLabel={`${region.name}, ${correct ? 'right' : 'missed'}`}>
             <View>
-              <FlagImage flag={region.flag} width={60} height={40} />
-              <View style={{ position: 'absolute', right: -6, top: -6, backgroundColor: palette.card, borderRadius: 9 }}>
-                <Icon name={correct ? 'checkmarkCircle' : 'xmarkCircle'} size={18} color={correct ? palette.success : palette.danger} />
-              </View>
+              <FramedFlag flag={region.flag} maxWidth={60} maxHeight={40} />
+              <ResultBadge correct={correct} size={18} style={{ position: 'absolute', right: -6, top: -6 }} />
             </View>
-            <Text style={{ color: palette.secondaryText, fontSize: 11, textAlign: 'center' }} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.8}>{region.name}</Text>
+            <Text style={{ color: palette.secondaryText, fontFamily: Fonts.medium, fontSize: 11, textAlign: 'center' }} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.8}>{region.name}</Text>
           </View>
         ))}
       </View>
@@ -491,25 +550,32 @@ function DailyPackRow({ packID, flags }: { packID: string; flags: { region: Regi
   );
 }
 
+
 const styles = StyleSheet.create({
-  header: { paddingHorizontal: 16, paddingVertical: 8, gap: 8 },
+  header: { paddingHorizontal: 16, paddingVertical: 8, gap: 10 },
   headerRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  headerText: { fontSize: 17, fontWeight: '600', fontVariant: ['tabular-nums'] },
-  inline: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  question: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', gap: 20, padding: 16 },
-  prompt: { fontSize: 17, fontWeight: '600' },
-  bigName: { fontSize: 32, fontWeight: '800', textAlign: 'center' },
+  headerText: { fontFamily: Fonts.monoBold, fontSize: 15, fontVariant: ['tabular-nums'] },
+  counter: { flexDirection: 'row', alignItems: 'center', gap: 6, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 5 },
+  inline: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  question: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', gap: 18, padding: 16 },
+  bigName: { fontSize: 34, lineHeight: 38, textAlign: 'center' },
+  subName: { fontFamily: Fonts.body, fontSize: 18 },
   nameList: { alignSelf: 'stretch', gap: 10 },
-  flagGrid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 12 },
-  option: { borderRadius: 12, borderWidth: 2, paddingVertical: 14, paddingHorizontal: 12, alignItems: 'center' },
-  flagOption: { width: 160, gap: 6, paddingVertical: 10 },
-  input: { alignSelf: 'stretch', fontSize: 20, borderRadius: 12, padding: 14 },
+  flagGrid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 12, alignSelf: 'stretch' },
+  option: { borderRadius: 18, borderWidth: 2, paddingVertical: 16, paddingHorizontal: 14, alignItems: 'center', justifyContent: 'center' },
+  optionText: { fontFamily: Fonts.semibold, fontSize: 17, textAlign: 'center' },
+  optionCaption: { fontFamily: Fonts.medium, fontSize: 12, textAlign: 'center' },
+  flagOption: { gap: 8, paddingVertical: 14, minHeight: 110 },
+  badge: { position: 'absolute', top: -8, right: -8 },
+  input: { alignSelf: 'stretch', fontFamily: Fonts.semibold, fontSize: 20, borderRadius: 18, borderWidth: 2, padding: 16 },
+  hint: { fontFamily: Fonts.mono, fontSize: 15, letterSpacing: 1 },
   typeButtons: { flexDirection: 'row', alignItems: 'center', alignSelf: 'stretch', gap: 8 },
-  mapPrompt: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, paddingBottom: 8 },
-  feedback: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, paddingTop: 14, borderTopWidth: StyleSheet.hairlineWidth },
+  mapPrompt: { flexDirection: 'row', alignItems: 'center', gap: 12, marginHorizontal: 16, marginBottom: 10, padding: 12, borderRadius: 18 },
+  feedback: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, paddingTop: 14, borderTopWidth: 3 },
   results: { alignItems: 'center', gap: 24, padding: 16, paddingBottom: 48 },
-  headline: { fontSize: 32, fontWeight: '800', marginTop: 16 },
+  headline: { fontSize: 36, lineHeight: 40, textAlign: 'center' },
+  sectionTitle: { fontFamily: Fonts.displayBold, fontSize: 20 },
   tiles: { flexDirection: 'row', gap: 12, alignSelf: 'stretch' },
-  card: { alignSelf: 'stretch', gap: 12, padding: 14, borderRadius: 12 },
-  mistake: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 10, borderRadius: 12 },
+  card: { alignSelf: 'stretch', gap: 12, padding: 16, borderRadius: 22 },
+  mistake: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12, borderRadius: 18 },
 });

@@ -10,6 +10,7 @@ import { Button, Caption, EmptyState, Screen } from '@/components/ui';
 import { loadPack, packLevel } from '@/data/catalog';
 import { Mastery, MASTERY_COLORS, MASTERY_LEVELS, MASTERY_TITLES } from '@/lib/srs';
 import { usePackMastery } from '@/state/hooks';
+import { Fonts } from '@/theme';
 
 /** The pack's mastery map as an image to share. */
 export default function ShareScreen() {
@@ -82,7 +83,7 @@ export default function ShareScreen() {
 const styles = StyleSheet.create({
   card: { backgroundColor: '#FFFFFF', borderRadius: 18, overflow: 'hidden' },
   cardHeader: { flexDirection: 'row', alignItems: 'center', padding: 16, gap: 12 },
-  cardTitle: { fontSize: 22, fontWeight: '800', color: '#111' },
+  cardTitle: { fontSize: 22, fontFamily: Fonts.display, color: '#111' },
   cardSubtitle: { fontSize: 14, color: '#555' },
   legend: { flexDirection: 'row', flexWrap: 'wrap', gap: 12, padding: 14 },
   legendItem: { flexDirection: 'row', alignItems: 'center', gap: 6 },

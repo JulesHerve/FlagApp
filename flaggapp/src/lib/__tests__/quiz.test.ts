@@ -1,6 +1,6 @@
 import {
   advance, answerChoice, answerTapped, answerTyped, answeredCount, correctCount, createQuiz, currentQuestion, isTypedAnswerExact,
-  defaultQuizConfig, giveUp, mistakes, pickOptions, pickRegions, SPRINT_DURATION_MS, tick,
+  defaultQuizConfig, giveUp, mistakes, MYSTERY_POINTS, pickOptions, pickRegions, pickRival, revealClue, SPRINT_DURATION_MS, tick,
 } from '../quiz';
 import { seededRandom } from '../random';
 import { initialReviewState, ReviewGrade } from '../srs';
@@ -137,5 +137,45 @@ describe('quiz session', () => {
     expect(asked).not.toContain('Blank');
     expect(asked).not.toContain('Shared');
     expect(state.questions.flatMap((q) => q.options).map((o) => o.id)).not.toContain('Blank');
+  });
+});
+
+describe('mystery specimen and lookalike duel', () => {
+  const regions = ['A', 'B', 'C', 'D', 'E'].map((id) => makeRegion(id, { flag: { asset: `X/${id}` } }));
+  const pack = makePack(regions);
+
+  test('each clue costs points', () => {
+    let state = createQuiz(pack, regions, defaultQuizConfig({ mode: 'mystery', questionCount: 2 }), {}, now, seededRandom(3n));
+    expect(currentQuestion(state)!.options).toHaveLength(4);
+    state = revealClue(revealClue(state));
+    expect(state.clues).toBe(3);
+    const [answered, review] = answerChoice(state, currentQuestion(state)!.answer);
+    expect(answered.points).toBe(MYSTERY_POINTS[2]);
+    expect(review!.grade).toBe(ReviewGrade.Hard);
+    expect(advance(answered).clues).toBe(1);
+  });
+
+  test('the duel puts the answer against its closest lookalike', () => {
+    const signatures: Record<string, number[]> = {
+      'X/A': [1, 0, 0], 'X/B': [0.9, 0.1, 0], 'X/C': [0, 1, 0], 'X/D': [0, 0, 1], 'X/E': [0, 0.5, 0.5],
+    };
+    const signatureOf = (asset: string) => {
+      const h = signatures[asset];
+      return h ? { histogram: [...h, 0, 0, 0, 0, 0, 0], grid: Array(9).fill(h.indexOf(Math.max(...h))) } as never : null;
+    };
+    const options = pickRival(regions[0], regions, signatureOf, seededRandom(1n)).map((r) => r.id).sort();
+    expect(options).toEqual(['A', 'B']);
+    const state = createQuiz(pack, regions, defaultQuizConfig({ mode: 'duel', questionCount: 3 }), {}, now, seededRandom(2n), signatureOf);
+    expect(currentQuestion(state)!.options).toHaveLength(2);
+  });
+
+  test('typing part of a name never answers by itself', () => {
+    const islands = makeRegion('FK', { name: 'Falkland Islands' });
+    const state = createQuiz(makePack([islands, regions[1]], ['islands']), [islands],
+      defaultQuizConfig({ mode: 'typeName', questionCount: 1 }), {}, now, seededRandom(1n));
+    expect(isTypedAnswerExact(state, 'Is')).toBe(false);
+    expect(isTypedAnswerExact(state, 'Falkland')).toBe(false);
+    expect(isTypedAnswerExact(state, 'falkland islands')).toBe(true);
+    expect(answerTyped(state, 'Falkland')[0].outcome?.kind).toBe('correct');
   });
 });

@@ -5,6 +5,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { confirmAction } from '@/services/dialogs';
 import { FlagTile } from '@/components/FlagTile';
 import { Icon } from '@/components/Icon';
+import { ModeIcon } from '@/components/QuizParts';
 import { MasteryLegend } from '@/components/MasteryLegend';
 import { NicheBadge, NicheMeter } from '@/components/NicheViews';
 import { PackMap } from '@/components/PackMap';
@@ -108,7 +109,7 @@ function PackDetail({ pack }: { pack: Pack }) {
           <View key={mode}>
             {i > 0 && <Separator />}
             <Row
-              icon={GAME_MODE_INFO[mode].icon}
+              leading={<ModeIcon mode={mode} icon={GAME_MODE_INFO[mode].icon} size={32} />}
               title={GAME_MODE_INFO[mode].title}
               subtitle={GAME_MODE_INFO[mode].subtitle}
               chevron

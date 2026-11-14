@@ -55,7 +55,7 @@ export function PackBrowser({ search }: { search: string }) {
                   onPress={() => router.push({ pathname: '/learn/section/[id]', params: { id: group.id, mode: browseMode } })}
                   accessibilityRole="button"
                   style={styles.seeAll}>
-                  <Text style={{ color: palette.tint, fontFamily: Fonts.semibold, fontSize: 16 }}>See all {entries.length} packs</Text>
+                  <Text style={{ color: palette.link, fontFamily: Fonts.semibold, fontSize: 16 }}>See all {entries.length} packs</Text>
                 </Pressable>
               </>
             )}

@@ -10,7 +10,7 @@ import { useFonts } from 'expo-font';
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
-import { AppState, useColorScheme } from 'react-native';
+import { Appearance, AppState } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { AchievementAnnouncer } from '@/components/AchievementUnlocked';
@@ -22,13 +22,14 @@ import { shareStreak, startWidgetSync } from '@/services/widgets';
 import { configureNotifications, rescheduleReminders } from '@/services/reminders';
 import { syncNow } from '@/services/sync';
 import { useAppStore } from '@/state/store';
-import { Fonts, usePalette } from '@/theme';
+import { Fonts, usePalette, useScheme } from '@/theme';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 configureNotifications();
 
 export default function RootLayout() {
-  const scheme = useColorScheme();
+  const scheme = useScheme();
+  const appearance = useAppStore((s) => s.appearance) ?? 'system';
   const palette = usePalette();
   const stackOptions = useStackOptions();
   const hasHydrated = useAppStore((s) => s.hasHydrated);
@@ -63,6 +64,11 @@ export default function RootLayout() {
       subscription.remove();
     };
   }, []);
+
+  // Native views (tab bar, sheets, keyboards) follow the appearance setting too.
+  useEffect(() => {
+    Appearance.setColorScheme(appearance === 'system' ? 'unspecified' : appearance);
+  }, [appearance]);
 
   useEffect(() => {
     if (!ready) return;

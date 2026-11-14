@@ -3,12 +3,13 @@ import { useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 
 import { Icon } from '@/components/Icon';
+import { ModeIcon } from '@/components/QuizParts';
 import { Button, EmptyState, Screen, Section, SegmentedControl, Separator, ToggleRow } from '@/components/ui';
 import { loadPack } from '@/data/catalog';
 import { defaultQuizConfig, GAME_MODE_INFO, gameModesFor, type GameMode, type QuizConfig } from '@/lib/quiz';
 import { useFavouriteIDs } from '@/state/hooks';
 import { useLaunch } from '@/state/launch';
-import { usePalette } from '@/theme';
+import { Fonts, usePalette } from '@/theme';
 
 /** Choose the game mode and length before a quiz. */
 export default function QuizSetupScreen() {
@@ -38,7 +39,7 @@ export default function QuizSetupScreen() {
           title: pack.title,
           headerLeft: () => (
             <Pressable onPress={() => router.back()} accessibilityRole="button" hitSlop={10}>
-              <Text style={{ color: palette.tint, fontSize: 17 }}>Cancel</Text>
+              <Text style={{ color: palette.link, fontFamily: Fonts.semibold, fontSize: 17 }}>Cancel</Text>
             </Pressable>
           ),
         }}
@@ -54,10 +55,10 @@ export default function QuizSetupScreen() {
                 accessibilityRole="radio"
                 accessibilityState={{ selected }}
                 style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, backgroundColor: pressed ? palette.fill : 'transparent' })}>
-                <Icon name={GAME_MODE_INFO[mode].icon} size={20} color={palette.tint} />
+                <ModeIcon mode={mode} icon={GAME_MODE_INFO[mode].icon} />
                 <View style={{ flex: 1 }}>
-                  <Text style={{ color: palette.text, fontSize: 17 }}>{GAME_MODE_INFO[mode].title}</Text>
-                  <Text style={{ color: palette.secondaryText, fontSize: 13 }}>{GAME_MODE_INFO[mode].subtitle}</Text>
+                  <Text style={{ color: palette.text, fontFamily: Fonts.semibold, fontSize: 17 }}>{GAME_MODE_INFO[mode].title}</Text>
+                  <Text style={{ color: palette.secondaryText, fontFamily: Fonts.body, fontSize: 13 }}>{GAME_MODE_INFO[mode].subtitle}</Text>
                 </View>
                 {selected && <Icon name="checkmarkCircle" size={20} color={palette.tint} />}
               </Pressable>

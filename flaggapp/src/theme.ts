@@ -1,5 +1,7 @@
 import { useColorScheme } from 'react-native';
 
+import { useAppStore } from '@/state/store';
+
 /**
  * Niche Standard's colours, named for heraldic tinctures: Gules (the red accent), Sable (ink),
  * Argent and Field (the greys pages and specimens sit on) and Blush.
@@ -20,8 +22,15 @@ export interface Palette {
   tertiaryText: string;
   separator: string;
   fill: string;
+  /** Accent text and icons. */
   tint: string;
+  /** Behind white text: filled buttons. Darker than tint where tint is too light for white. */
+  tintFill: string;
   onTint: string;
+  /** Accent text links on the page background (needs more contrast than on cards). */
+  link: string;
+  /** The "Hard" grade and other orange fills behind white text. */
+  hard: string;
   success: string;
   danger: string;
   warning: string;
@@ -43,10 +52,13 @@ const light: Palette = {
   separator: '#E3E5E9',
   fill: Tinctures.argent,
   tint: Tinctures.gules,
+  tintFill: Tinctures.gules,
   onTint: '#FFFFFF',
+  link: '#B82E14',
+  hard: '#C2410C',
   success: '#2B8A57',
   danger: '#B42318',
-  warning: '#C8901E',
+  warning: '#8F6410',
   specimen: Tinctures.argent,
   ink: Tinctures.sable,
   onInk: '#FFFFFF',
@@ -62,7 +74,10 @@ const dark: Palette = {
   separator: '#2E3035',
   fill: '#2A2C31',
   tint: '#E5502F',
+  tintFill: '#C8402A',
   onTint: '#FFFFFF',
+  link: '#F0684A',
+  hard: '#C2410C',
   success: '#3DB273',
   danger: '#FF6B5E',
   warning: '#E3AE45',
@@ -72,9 +87,36 @@ const dark: Palette = {
   blush: '#3A2420',
 };
 
-export function usePalette(): Palette {
-  return useColorScheme() === 'dark' ? dark : light;
+export type Appearance = 'system' | 'light' | 'dark';
+
+/** Light or dark: the setting in Account, or the system's when it's left on System. */
+export function useScheme(): 'light' | 'dark' {
+  const system = useColorScheme();
+  const appearance = useAppStore((s) => s.appearance) ?? 'system';
+  if (appearance !== 'system') return appearance;
+  return system === 'dark' ? 'dark' : 'light';
 }
+
+export function usePalette(): Palette {
+  return useScheme() === 'dark' ? dark : light;
+}
+
+/**
+ * Bright accents, from the achievement groups: for category tiles, game modes and other
+ * places that want colour. All read with ink (Tinctures.sable) text on top.
+ */
+export const Brights = {
+  sun: '#FFD21E',
+  coral: '#FF5A3C',
+  sky: '#2BB5F7',
+  lime: '#8BE33A',
+  violet: '#A685F0',
+  rose: '#FF6FAE',
+  teal: '#2ED3B7',
+  tangerine: '#FF9F1C',
+} as const;
+
+export const BRIGHT_LIST: string[] = Object.values(Brights);
 
 /**
  * Font families, loaded in the root layout: Bricolage Grotesque for display, Instrument Sans

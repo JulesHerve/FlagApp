@@ -1,27 +1,31 @@
 import { router, Stack } from 'expo-router';
 import { useState } from 'react';
-import { Animated, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Animated, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 
-import { ShelfButton } from '@/components/ShelfButton';
-import { FlagImage } from '@/components/FlagImage';
+import { FramedFlag } from '@/components/ColourField';
 import { Icon } from '@/components/Icon';
 import { NicheBadge } from '@/components/NicheViews';
+import { QuizFlag } from '@/components/QuizParts';
+import { ShelfButton } from '@/components/ShelfButton';
+import { Display, Mono } from '@/components/Specimen';
 import { Button, EmptyState, ProgressBar, StatTile } from '@/components/ui';
 import { isQuizzable, type Region } from '@/data/catalog';
 import { levelForScore } from '@/lib/niche';
 import { pickRegions } from '@/lib/quiz';
 import { STUDY_MODE } from '@/lib/records';
-import { Mastery, MASTERY_COLORS, ReviewGrade } from '@/lib/srs';
+import { ReviewGrade } from '@/lib/srs';
 import { recordResult, recordReview } from '@/services/activity';
 import { useLaunch } from '@/state/launch';
 import { statesForPack, useAppStore } from '@/state/store';
-import { usePalette } from '@/theme';
+import { Fonts, usePalette } from '@/theme';
 
 const DECK_SIZE = 20;
 
 /** Flashcards: see the flag, think of the name, flip, then say how well you knew it. */
 export default function StudyScreen() {
   const palette = usePalette();
+  const { width: windowWidth } = useWindowDimensions();
+  const cardWidth = Math.min(windowWidth, 560) - 32;
   const launch = useLaunch((s) => s.study);
   // Due cards first, then new ones (easiest first), then upcoming reviews.
   const [cards] = useState<Region[]>(() =>
@@ -74,7 +78,7 @@ export default function StudyScreen() {
         title: launch.pack.title,
         headerLeft: () => (
           <Pressable onPress={close} accessibilityRole="button" accessibilityLabel="End study session" hitSlop={12}>
-            <Icon name="xmark" size={20} color="#888" />
+            <Icon name="xmark" size={20} color={palette.secondaryText} />
           </Pressable>
         ),
       }}
@@ -95,13 +99,13 @@ export default function StudyScreen() {
       <ScrollView contentContainerStyle={styles.summary}>
         {header}
         <Icon name="checkmarkCircle" size={64} color={palette.success} />
-        <Text style={[styles.summaryTitle, { color: palette.text }]}>Session complete</Text>
+        <Display style={styles.summaryTitle}>Session complete</Display>
         <View style={styles.tiles}>
           <StatTile title="Knew it" value={String(counts[ReviewGrade.Good] + counts[ReviewGrade.Easy])} />
           <StatTile title="Hard" value={String(counts[ReviewGrade.Hard])} />
           <StatTile title="Again" value={String(counts[ReviewGrade.Again])} />
         </View>
-        <Text style={{ color: palette.secondaryText, textAlign: 'center' }}>
+        <Text style={{ color: palette.secondaryText, fontFamily: Fonts.body, fontSize: 15, textAlign: 'center' }}>
           Cards you missed will come back soon; the ones you knew are scheduled further out.
         </Text>
         <Button title="Done" onPress={() => router.back()} style={{ alignSelf: 'stretch' }} />
@@ -116,8 +120,8 @@ export default function StudyScreen() {
   return (
     <ScrollView contentContainerStyle={styles.page}>
       {header}
-      <ProgressBar value={index / cards.length} color={MASTERY_COLORS[Mastery.Familiar]} />
-      <Text style={{ color: palette.secondaryText, textAlign: 'center' }}>Card {index + 1} of {cards.length}</Text>
+      <ProgressBar value={index / cards.length} color={palette.tint} height={6} />
+      <Mono style={{ textAlign: 'center' }}>CARD {index + 1} OF {cards.length}</Mono>
 
       <Pressable
         onPress={() => flip(!isFlipped)}
@@ -126,18 +130,19 @@ export default function StudyScreen() {
         accessibilityLabel={isFlipped ? region.name : 'Which flag is this?'}
         style={styles.cardArea}>
         <Animated.View style={[styles.card, { backgroundColor: palette.card, transform: [{ perspective: 1000 }, { rotateY: frontRotate }] }]}>
-          <FlagImage flag={region.flag} width={280} height={180} cornerRadius={6} />
-          <Text style={{ color: palette.secondaryText, fontSize: 17, fontWeight: '600' }}>Which flag is this?</Text>
+          <QuizFlag flag={region.flag} width={cardWidth - 32} />
+          <Mono>WHICH FLAG IS THIS?</Mono>
+          <Text style={{ color: palette.secondaryText, fontFamily: Fonts.body, fontSize: 14 }}>Tap to flip</Text>
         </Animated.View>
         <Animated.View style={[styles.card, styles.back, { backgroundColor: palette.card, transform: [{ perspective: 1000 }, { rotateY: backRotate }] }]}>
-          <FlagImage flag={region.flag} width={140} height={90} />
-          <Text style={[styles.answer, { color: palette.text }]} adjustsFontSizeToFit numberOfLines={2}>{region.name}</Text>
-          {region.localName ? <Text style={{ color: palette.secondaryText, fontSize: 18 }}>{region.localName}</Text> : null}
+          <FramedFlag flag={region.flag} maxWidth={150} maxHeight={96} />
+          <Display style={styles.answer} adjustsFontSizeToFit numberOfLines={2}>{region.name}</Display>
+          {region.localName ? <Text style={{ color: palette.secondaryText, fontFamily: Fonts.body, fontSize: 18 }}>{region.localName}</Text> : null}
           {region.niche != null && <NicheBadge level={levelForScore(region.niche)} />}
           {region.aliases?.length ? (
-            <Text style={{ color: palette.secondaryText, fontSize: 13, textAlign: 'center' }}>Also: {region.aliases.slice(0, 3).join(', ')}</Text>
+            <Text style={{ color: palette.secondaryText, fontFamily: Fonts.body, fontSize: 14, textAlign: 'center' }}>Also: {region.aliases.slice(0, 3).join(', ')}</Text>
           ) : null}
-          {region.note ? <Text style={{ color: palette.secondaryText, fontSize: 13, textAlign: 'center' }}>{region.note}</Text> : null}
+          {region.note ? <Text style={{ color: palette.secondaryText, fontFamily: Fonts.body, fontSize: 14, textAlign: 'center' }}>{region.note}</Text> : null}
           <ShelfButton packID={launch.pack.id} regionID={region.id} />
         </Animated.View>
       </Pressable>
@@ -145,16 +150,16 @@ export default function StudyScreen() {
       {isFlipped ? (
         <View style={styles.grades}>
           {([
-            ['Again', ReviewGrade.Again, palette.danger],
-            ['Hard', ReviewGrade.Hard, '#F97316'],
-            ['Good', ReviewGrade.Good, palette.success],
-            ['Easy', ReviewGrade.Easy, MASTERY_COLORS[Mastery.Familiar]],
+            ['Again', ReviewGrade.Again, '#B42318'],
+            ['Hard', ReviewGrade.Hard, palette.hard],
+            ['Good', ReviewGrade.Good, '#2B8A57'],
+            ['Easy', ReviewGrade.Easy, '#1A62B8'],
           ] as const).map(([title, value, color]) => (
             <Button key={title} title={title} color={color} size="small" style={{ flex: 1 }} onPress={() => grade(region, value)} />
           ))}
         </View>
       ) : (
-        <Button title="Show answer" onPress={() => flip(true)} />
+        <Button title="Show answer" color={palette.ink} onPress={() => flip(true)} />
       )}
     </ScrollView>
   );
@@ -164,13 +169,13 @@ const styles = StyleSheet.create({
   page: { padding: 16, gap: 16, flexGrow: 1 },
   cardArea: { minHeight: 340 },
   card: {
-    minHeight: 340, borderRadius: 20, padding: 24, alignItems: 'center', justifyContent: 'center', gap: 12,
+    minHeight: 340, borderRadius: 22, padding: 16, alignItems: 'center', justifyContent: 'center', gap: 12,
     backfaceVisibility: 'hidden', shadowColor: '#000', shadowOpacity: 0.08, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 3,
   },
   back: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 },
-  answer: { fontSize: 30, fontWeight: '800', textAlign: 'center' },
+  answer: { fontSize: 32, lineHeight: 36, textAlign: 'center' },
   grades: { flexDirection: 'row', gap: 8 },
   summary: { alignItems: 'center', gap: 20, padding: 24, flexGrow: 1, justifyContent: 'center' },
-  summaryTitle: { fontSize: 30, fontWeight: '800' },
+  summaryTitle: { fontSize: 32, textAlign: 'center' },
   tiles: { flexDirection: 'row', gap: 12, alignSelf: 'stretch' },
 });

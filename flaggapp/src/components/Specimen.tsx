@@ -5,7 +5,7 @@ import Svg, { Path } from 'react-native-svg';
 import type { FlagSource } from '@/data/types';
 import { haptics } from '@/lib/haptics';
 import { levelForScore, NICHE_INFO, NicheLevel } from '@/lib/niche';
-import { Fonts, Tinctures, usePalette } from '@/theme';
+import { Fonts, usePalette } from '@/theme';
 
 import { FlagImage } from './FlagImage';
 import { Icon } from './Icon';
@@ -24,7 +24,7 @@ export function Display({ style, ...props }: TextProps) {
 
 /** Deep cut and Singular flags get a gules tag; the rest are sable (argent in dark mode). */
 export function tagColours(level: NicheLevel, palette: ReturnType<typeof usePalette>) {
-  return level >= NicheLevel.VeryNiche ? { background: Tinctures.gules, text: '#FFFFFF' } : { background: palette.ink, text: palette.onInk };
+  return level >= NicheLevel.VeryNiche ? { background: palette.tintFill, text: '#FFFFFF' } : { background: palette.ink, text: palette.onInk };
 }
 
 /**
@@ -164,7 +164,7 @@ export function DepthBar({ level, style, segments = 5, color }: { level: number;
       {Array.from({ length: segments }, (_, i) => (
         <View
           key={i}
-          style={{ flex: 1, height: 4, borderRadius: 2, backgroundColor: i < level ? (i === level - 1 ? Tinctures.gules : color ?? palette.ink) : palette.fill }}
+          style={{ flex: 1, height: 4, borderRadius: 2, backgroundColor: i < level ? (i === level - 1 ? palette.tint : color ?? palette.ink) : palette.fill }}
         />
       ))}
     </View>

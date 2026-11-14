@@ -1,12 +1,12 @@
 import * as AppleAuthentication from 'expo-apple-authentication';
 import { useEffect, useState } from 'react';
-import { StyleSheet, Text, TextInput, useColorScheme, View } from 'react-native';
+import { StyleSheet, Text, TextInput, View } from 'react-native';
 
 import {
   createAccount, isAppleSignInAvailable, isExpoGo, isGoogleSignInAvailable, resetPassword, signInWithApple,
   signInWithEmail, signInWithGoogle, useAuth,
 } from '@/services/auth';
-import { usePalette } from '@/theme';
+import { usePalette, useScheme } from '@/theme';
 
 import { showMessage } from '@/services/dialogs';
 import { Button, Caption, Section, SegmentedControl } from './ui';
@@ -14,7 +14,7 @@ import { Button, Caption, Section, SegmentedControl } from './ui';
 /** Sign in with Apple, Google or email. Optional: the whole app works without an account. */
 export function SignInSection() {
   const palette = usePalette();
-  const scheme = useColorScheme();
+  const scheme = useScheme();
   const { isConfigured, isBusy } = useAuth();
   const [appleAvailable, setAppleAvailable] = useState(false);
   const [mode, setMode] = useState<'signIn' | 'create'>('signIn');

@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, TextInput, useColorScheme, useWindowDimensions, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, TextInput, useWindowDimensions, View } from 'react-native';
 
 import { FlagImage } from '@/components/FlagImage';
 import { Icon } from '@/components/Icon';
@@ -15,7 +15,7 @@ import { formatCount, NICHE_INFO, NICHE_LEVELS, type NicheLevel } from '@/lib/ni
 import { nicheSummary } from '@/lib/niches';
 import { useNow } from '@/state/hooks';
 import { useAppStore } from '@/state/store';
-import { Fonts, Tinctures, usePalette } from '@/theme';
+import { Fonts, Tinctures, usePalette, useScheme } from '@/theme';
 
 /** Flags added this recently are tagged NEW. */
 const NEW_FOR_MS = 2 * 24 * 60 * 60 * 1000;
@@ -34,7 +34,7 @@ function favouritesSummary(names: string[]): string {
 /** The Shelf: the flags you've collected, and how deep your collection goes. */
 export default function ShelfScreen() {
   const palette = usePalette();
-  const dark = useColorScheme() === 'dark';
+  const dark = useScheme() === 'dark';
   const { width } = useWindowDimensions();
   const now = useNow();
   const shelf = useAppStore((s) => s.favourites);
@@ -80,7 +80,7 @@ export default function ShelfScreen() {
       <View style={[styles.depthCard, { backgroundColor: Tinctures.sable, borderWidth: dark ? StyleSheet.hairlineWidth : 0, borderColor: palette.separator }]}>
         <View style={styles.depthTop}>
           <Mono style={{ color: '#A0A3AA' }}>YOUR DEPTH</Mono>
-          {collected.length > 0 && <DepthTag label={NICHE_INFO[level].title} background={Tinctures.gules} color="#FFFFFF" />}
+          {collected.length > 0 && <DepthTag label={NICHE_INFO[level].title} background={palette.tintFill} color="#FFFFFF" />}
         </View>
         <View style={styles.depthMiddle}>
           <Text style={styles.depthNumber} accessibilityLabel={`Your depth: ${depth}`}>{depth}</Text>
@@ -181,7 +181,7 @@ export default function ShelfScreen() {
                       <View style={styles.tileFrame}>
                         <FlagImage flag={{ asset: flag.a }} width={tileWidth - 10} height={tileWidth * 0.72 - 10} cornerRadius={0} />
                       </View>
-                      {isNew && <DepthTag label="New" background={Tinctures.gules} color="#FFFFFF" size="small" style={styles.newTag} />}
+                      {isNew && <DepthTag label="New" background={palette.tintFill} color="#FFFFFF" size="small" style={styles.newTag} />}
                     </View>
                     <Text style={[styles.tileName, { color: palette.text }]} numberOfLines={1}>{flag.n}</Text>
                   </Pressable>
@@ -224,7 +224,7 @@ export default function ShelfScreen() {
                 <View style={{ width: 96 }}>
                   <DepthTag label={NICHE_INFO[lvl].title} level={lvl} size="small" />
                 </View>
-                <ProgressBar value={total ? caught / total : 0} color={Tinctures.gules} style={{ flex: 1 }} />
+                <ProgressBar value={total ? caught / total : 0} color={palette.tint} style={{ flex: 1 }} />
                 <Mono style={styles.fraction}>{caught} / {formatCount(total)}</Mono>
               </View>
             </View>

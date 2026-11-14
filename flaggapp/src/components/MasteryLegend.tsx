@@ -1,7 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 
 import { MASTERY_COLORS, MASTERY_LEVELS, MASTERY_TITLES, type Mastery } from '@/lib/srs';
-import { MapPalette, usePalette } from '@/theme';
+import { Fonts, MapPalette, usePalette } from '@/theme';
 
 export function MasteryLegend({ counts }: { counts: Record<Mastery, number> }) {
   const palette = usePalette();
@@ -11,7 +11,7 @@ export function MasteryLegend({ counts }: { counts: Record<Mastery, number> }) {
         <View key={level} style={styles.item} accessible accessibilityLabel={`${counts[level]} ${MASTERY_TITLES[level]}`}>
           <View style={[styles.swatch, { backgroundColor: MASTERY_COLORS[level] }]} />
           <View>
-            <Text style={{ color: palette.text, fontWeight: '700', fontVariant: ['tabular-nums'] }}>{counts[level]}</Text>
+            <Text style={{ color: palette.text, fontFamily: Fonts.bold, fontVariant: ['tabular-nums'] }}>{counts[level]}</Text>
             <Text style={{ color: palette.secondaryText, fontSize: 11 }}>{MASTERY_TITLES[level]}</Text>
           </View>
         </View>

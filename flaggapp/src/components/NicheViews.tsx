@@ -1,7 +1,7 @@
 import { Text, View } from 'react-native';
 
 import { levelForScore, NICHE_INFO, NICHE_LEVELS, NicheLevel, rankDescription } from '@/lib/niche';
-import { Fonts, Tinctures, usePalette } from '@/theme';
+import { Fonts, usePalette } from '@/theme';
 
 import { DepthBar, DepthTag, Mono } from './Specimen';
 
@@ -21,7 +21,7 @@ export function NicheMeter({ level, pipSize = 6 }: { level: NicheLevel; pipSize?
             width: pipSize * 1.6,
             height: pipSize,
             borderRadius: pipSize / 2,
-            backgroundColor: step < level ? palette.ink : step === level ? Tinctures.gules : palette.fill,
+            backgroundColor: step < level ? palette.ink : step === level ? palette.tint : palette.fill,
           }}
         />
       ))}

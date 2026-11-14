@@ -27,7 +27,7 @@ export default function NichesScreen() {
               disabled={selected.length === 0}
               accessibilityRole="button"
               hitSlop={10}>
-              <Text style={{ fontFamily: Fonts.semibold, fontSize: 17, color: selected.length === 0 ? palette.tertiaryText : palette.tint }}>Done</Text>
+              <Text style={{ fontFamily: Fonts.semibold, fontSize: 17, color: selected.length === 0 ? palette.secondaryText : palette.link }}>Done</Text>
             </Pressable>
           ),
         }}

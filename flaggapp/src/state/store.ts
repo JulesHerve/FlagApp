@@ -30,6 +30,8 @@ interface StoredState {
   favouritesBase: Record<string, string[]>;
   /** The niches picked on first launch (see lib/niches); null until the player has chosen or skipped. */
   niches: string[] | null;
+  /** Light, dark, or follow the system. */
+  appearance: 'system' | 'light' | 'dark';
 }
 
 interface Actions {
@@ -43,6 +45,7 @@ interface Actions {
   setReminder(settings: Partial<ReminderSettings>): void;
   setOwnedProducts(ids: string[]): void;
   setNiches(ids: string[]): void;
+  setAppearance(appearance: 'system' | 'light' | 'dark'): void;
   /** Bulk updates from a sync. */
   merge(changes: Partial<Pick<StoredState, 'reviews' | 'favourites' | 'results' | 'achievements' | 'favouritesBase'>>): void;
 }
@@ -63,6 +66,7 @@ export const useAppStore = create<AppState>()(
       reminder: { enabled: false, hour: DEFAULT_REMINDER_HOUR, minute: 0 },
       favouritesBase: {},
       niches: null,
+      appearance: 'system',
       hasHydrated: false,
 
       recordReview(packID, regionID, grade, now = Date.now()) {
@@ -115,6 +119,10 @@ export const useAppStore = create<AppState>()(
         set({ ownedProducts });
       },
 
+      setAppearance(appearance) {
+        set({ appearance });
+      },
+
       setNiches(niches) {
         set({ niches });
       },
@@ -137,6 +145,7 @@ export const useAppStore = create<AppState>()(
         reminder: state.reminder,
         favouritesBase: state.favouritesBase,
         niches: state.niches,
+        appearance: state.appearance,
       }),
       onRehydrateStorage: () => () => useAppStore.setState({ hasHydrated: true }),
     },

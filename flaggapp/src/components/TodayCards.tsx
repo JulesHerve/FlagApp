@@ -11,7 +11,7 @@ import { dayNumber } from '@/lib/random';
 import { useNow } from '@/state/hooks';
 import { useLaunch } from '@/state/launch';
 import { useAppStore } from '@/state/store';
-import { Fonts, Tinctures, usePalette } from '@/theme';
+import { Fonts, usePalette } from '@/theme';
 
 import { Icon } from './Icon';
 import { NicheBadge } from './NicheViews';
@@ -36,15 +36,15 @@ export function StreakHero({ compact = false }: { compact?: boolean }) {
   return (
     <View style={[styles.hero, compact && { paddingVertical: 14 }]}>
       <View style={styles.heroTop}>
-        <View style={[styles.flame, { backgroundColor: lit ? `${Tinctures.gules}1F` : palette.fill }]}>
-          <Icon name="flame" size={compact ? 28 : 34} color={lit ? Tinctures.gules : palette.tertiaryText} />
+        <View style={[styles.flame, { backgroundColor: lit ? `${palette.tint}1F` : palette.fill }]}>
+          <Icon name="flame" size={compact ? 28 : 34} color={lit ? palette.tint : palette.tertiaryText} />
         </View>
         <View style={{ flex: 1 }} accessible accessibilityLabel={`${streak.current}-day streak. Best ${streak.longest}.`}>
           <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 6 }}>
             <Text style={[styles.heroNumber, { color: palette.text, fontSize: compact ? 40 : 52 }]}>{streak.current}</Text>
             <Text style={[styles.heroUnit, { color: palette.text }]}>day streak</Text>
           </View>
-          <Text style={{ color: streak.practisedToday ? palette.success : lit ? Tinctures.gules : palette.secondaryText, fontFamily: Fonts.semibold, fontSize: 13 }}>
+          <Text style={{ color: streak.practisedToday ? palette.success : lit ? palette.tint : palette.secondaryText, fontFamily: Fonts.semibold, fontSize: 13 }}>
             {status}
           </Text>
         </View>
@@ -62,8 +62,8 @@ export function StreakHero({ compact = false }: { compact?: boolean }) {
               <View
                 style={[
                   styles.dayDot,
-                  { backgroundColor: practised ? Tinctures.gules : palette.fill },
-                  isToday && !practised && { borderWidth: 2, borderColor: Tinctures.gules, backgroundColor: 'transparent' },
+                  { backgroundColor: practised ? palette.tintFill : palette.fill },
+                  isToday && !practised && { borderWidth: 2, borderColor: palette.tint, backgroundColor: 'transparent' },
                 ]}>
                 {practised && <Icon name="flame" size={13} color="#FFFFFF" />}
               </View>

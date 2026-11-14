@@ -20,7 +20,7 @@ import { placeOf } from '@/lib/specimen';
 import { dayNumber } from '@/lib/random';
 import { useNow } from '@/state/hooks';
 import { useAppStore } from '@/state/store';
-import { Fonts, Tinctures, usePalette } from '@/theme';
+import { Fonts, usePalette } from '@/theme';
 
 const packsByNiche = nichePacks(catalog);
 
@@ -103,7 +103,7 @@ export default function TodayScreen() {
             <Text style={{ fontFamily: Fonts.semibold, color: palette.secondaryText, fontSize: 14 }}>Edit</Text>
           </Pressable>
           <Pressable onPress={() => router.navigate('/learn')} accessibilityRole="button" hitSlop={10}>
-            <Text style={{ fontFamily: Fonts.semibold, color: palette.tint, fontSize: 14 }}>See all</Text>
+            <Text style={{ fontFamily: Fonts.semibold, color: palette.link, fontSize: 14 }}>See all</Text>
           </Pressable>
         </View>
       </View>
@@ -135,9 +135,9 @@ function StreakPill() {
       hitSlop={6}
       style={({ pressed }) => [
         styles.streakPill,
-        { backgroundColor: lit ? `${Tinctures.gules}1A` : palette.card, borderColor: !streak.practisedToday && lit ? Tinctures.gules : 'transparent', opacity: pressed ? 0.7 : 1 },
+        { backgroundColor: lit ? `${palette.tint}1A` : palette.card, borderColor: !streak.practisedToday && lit ? palette.tint : 'transparent', opacity: pressed ? 0.7 : 1 },
       ]}>
-      <Icon name="flame" size={18} color={lit ? Tinctures.gules : palette.tertiaryText} />
+      <Icon name="flame" size={18} color={lit ? palette.tint : palette.tertiaryText} />
       <Text style={{ fontFamily: Fonts.display, fontSize: 18, color: palette.text, fontVariant: ['tabular-nums'] }}>{streak.current}</Text>
     </Pressable>
   );

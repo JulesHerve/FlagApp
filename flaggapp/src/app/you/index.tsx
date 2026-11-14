@@ -91,11 +91,11 @@ export default function YouScreen() {
           <>
             <Separator />
             <View style={{ padding: 16, gap: 10 }}>
-              <Text style={{ color: palette.secondaryText, fontSize: 12, fontWeight: '600' }}>Most niche flag you know</Text>
+              <Text style={{ color: palette.secondaryText, fontSize: 12, fontFamily: Fonts.semibold }}>Most niche flag you know</Text>
               <View style={styles.inline}>
                 <FlagImage flag={nichest.flag} width={60} height={40} />
                 <Text
-                  style={{ color: palette.text, fontSize: 17, fontWeight: '600', flex: 1 }}
+                  style={{ color: palette.text, fontSize: 17, fontFamily: Fonts.semibold, flex: 1 }}
                   onPress={() => router.push({ pathname: '/region', params: { packId: nichestRef.packID, regionId: nichest.id } })}>
                   {nichest.name}
                 </Text>

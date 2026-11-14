@@ -5,7 +5,7 @@ import { entryLevel } from '@/data/catalog';
 import type { CatalogEntry } from '@/data/types';
 import { Mastery, MASTERY_COLORS } from '@/lib/srs';
 import { useIsLocked } from '@/state/hooks';
-import { usePalette } from '@/theme';
+import { Fonts, usePalette } from '@/theme';
 
 import { FlagImage } from './FlagImage';
 import { Icon } from './Icon';
@@ -32,7 +32,7 @@ export function PackRow({ entry, progress }: { entry: CatalogEntry; progress?: n
           <ProgressBar value={progress ?? 0} color={MASTERY_COLORS[Mastery.Familiar]} style={{ marginTop: 2 }} />
         ) : (
           <View style={[styles.soon, { backgroundColor: palette.fill }]}>
-            <Text style={{ color: palette.secondaryText, fontSize: 12, fontWeight: '600' }}>Coming soon</Text>
+            <Text style={{ color: palette.secondaryText, fontSize: 12, fontFamily: Fonts.semibold }}>Coming soon</Text>
           </View>
         )}
       </View>
@@ -63,7 +63,7 @@ export function PackRow({ entry, progress }: { entry: CatalogEntry; progress?: n
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, paddingVertical: 10 },
   icon: { width: 44, height: 32, borderRadius: 4, alignItems: 'center', justifyContent: 'center' },
-  title: { fontSize: 17, fontWeight: '600' },
+  title: { fontSize: 17, fontFamily: Fonts.semibold },
   soon: { alignSelf: 'flex-start', paddingHorizontal: 8, paddingVertical: 2, borderRadius: 999 },
   trailing: { alignItems: 'flex-end', gap: 6, minWidth: 40 },
 });

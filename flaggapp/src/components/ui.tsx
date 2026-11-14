@@ -57,10 +57,12 @@ export function Separator() {
 }
 
 /** A tappable (or static) list row: icon, title and subtitle, then a trailing accessory. */
-export function Row({ title, subtitle, icon, iconColor, trailing, onPress, chevron, destructive, disabled, accessibilityLabel, children }: {
+export function Row({ title, subtitle, icon, iconColor, leading, trailing, onPress, chevron, destructive, disabled, accessibilityLabel, children }: {
   title?: string;
   subtitle?: string;
   icon?: string;
+  /** Shown in place of the icon, e.g. a coloured icon tile. */
+  leading?: ReactNode;
   iconColor?: string;
   trailing?: ReactNode;
   onPress?: () => void;
@@ -73,7 +75,8 @@ export function Row({ title, subtitle, icon, iconColor, trailing, onPress, chevr
   const palette = usePalette();
   const content = (
     <View style={styles.row}>
-      {icon && <Icon name={icon} size={20} color={iconColor ?? (destructive ? palette.danger : palette.tint)} style={styles.rowIcon} />}
+      {leading ? <View style={styles.rowIcon}>{leading}</View> : null}
+      {!leading && icon && <Icon name={icon} size={20} color={iconColor ?? (destructive ? palette.danger : palette.tint)} style={styles.rowIcon} />}
       <View style={{ flex: 1 }}>
         {children ?? (
           <>
@@ -146,7 +149,9 @@ export function Button({ title, onPress, kind = 'prominent', color, disabled, bu
 }) {
   const palette = usePalette();
   const tint = color ?? palette.tint;
-  const background = kind === 'prominent' ? tint : kind === 'bordered' ? `${tint}22` : 'transparent';
+  // Filled buttons use the darker accent where the light one is too pale behind white text.
+  const fill = color == null || color === palette.tint ? palette.tintFill : color;
+  const background = kind === 'prominent' ? fill : kind === 'bordered' ? `${tint}22` : 'transparent';
   const foreground = kind === 'prominent' ? (tint === palette.ink ? palette.onInk : palette.onTint) : tint;
   return (
     <Pressable

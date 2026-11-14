@@ -9,7 +9,7 @@ function DoneButton() {
   const palette = usePalette();
   return (
     <Pressable onPress={() => router.back()} accessibilityRole="button" hitSlop={10}>
-      <Text style={{ color: palette.tint, fontFamily: Fonts.semibold, fontSize: 17 }}>Done</Text>
+      <Text style={{ color: palette.link, fontFamily: Fonts.semibold, fontSize: 17 }}>Done</Text>
     </Pressable>
   );
 }

@@ -142,7 +142,7 @@ export default function RegionScreen() {
             />
           </Section>
         )}
-        <Text style={[styles.source, { color: palette.tertiaryText }]}>{pack.title}</Text>
+        <Text style={[styles.source, { color: palette.secondaryText }]}>{pack.title}</Text>
       </ScrollView>
 
       <View style={[styles.footer, { paddingBottom: Math.max(insets.bottom, 12), backgroundColor: palette.background }]}>
