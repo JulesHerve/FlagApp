@@ -1,0 +1,659 @@
+{
+ "id": "princely-states",
+ "title": "Indian Princely States",
+ "subtitle": "Flags of the princely states of British India",
+ "category": "historical",
+ "group": "Former Countries",
+ "folder": "PrincelyStates",
+ "flagNote": "States ruled by their own princes under the British Crown until 1947–49.",
+ "ignoredWords": [
+  "state",
+  "kingdom",
+  "of",
+  "the",
+  "princely"
+ ],
+ "items": [
+  {
+   "name": "Hyderabad",
+   "wiki": "Hyderabad State",
+   "difficulty": 2,
+   "aliases": [
+    "Hyderabad State",
+    "Hyderabad Deccan"
+   ],
+   "files": [
+    "Flag of Hyderabad State.png",
+    "Flag of Hyderabad State.svg",
+    "Asafia flag of Hyderabad State.png"
+   ]
+  },
+  {
+   "name": "Mysore",
+   "qid": "Q266923",
+   "difficulty": 2,
+   "aliases": [
+    "Kingdom of Mysore"
+   ]
+  },
+  {
+   "name": "Travancore",
+   "qid": "Q150058",
+   "difficulty": 2,
+   "aliases": [
+    "Kingdom of Thiruvithamkoor"
+   ]
+  },
+  {
+   "name": "Jammu and Kashmir",
+   "qid": "Q2571484",
+   "difficulty": 2
+  },
+  {
+   "name": "Junagadh",
+   "qid": "Q14491604",
+   "difficulty": 2,
+   "aliases": [
+    "Junagadh State"
+   ]
+  },
+  {
+   "name": "Kalat",
+   "qid": "Q139948",
+   "difficulty": 2,
+   "aliases": [
+    "Khanate of Kalat"
+   ]
+  },
+  {
+   "name": "Cochin",
+   "qid": "Q150056",
+   "difficulty": 2,
+   "aliases": [
+    "Kingdom of Cochin"
+   ]
+  },
+  {
+   "name": "Bahawalpur",
+   "qid": "Q800236",
+   "difficulty": 2,
+   "aliases": [
+    "Bahawalpur State"
+   ]
+  },
+  {
+   "name": "Carnatic",
+   "qid": "Q3277580",
+   "difficulty": 2,
+   "aliases": [
+    "Carnatic state"
+   ]
+  },
+  {
+   "name": "Baroda",
+   "qid": "Q808575",
+   "difficulty": 2,
+   "aliases": [
+    "Baroda State"
+   ]
+  },
+  {
+   "name": "Hunza",
+   "qid": "Q14957246",
+   "difficulty": 2,
+   "aliases": [
+    "Hunza State"
+   ]
+  },
+  {
+   "name": "Indore",
+   "qid": "Q716890",
+   "difficulty": 2,
+   "aliases": [
+    "Indore State"
+   ]
+  },
+  {
+   "name": "Cooch Behar",
+   "qid": "Q509572",
+   "difficulty": 2
+  },
+  {
+   "name": "Cutch",
+   "qid": "Q1720882",
+   "difficulty": 2,
+   "aliases": [
+    "Cutch State"
+   ]
+  },
+  {
+   "name": "Awadh",
+   "qid": "Q18129046",
+   "difficulty": 3,
+   "aliases": [
+    "Oudh State"
+   ]
+  },
+  {
+   "name": "Khairpur",
+   "qid": "Q3249587",
+   "difficulty": 3,
+   "aliases": [
+    "Khairpur State"
+   ]
+  },
+  {
+   "name": "Bharatpur",
+   "qid": "Q854850",
+   "difficulty": 3,
+   "aliases": [
+    "Bharatpur State"
+   ]
+  },
+  {
+   "name": "Bhopal",
+   "qid": "Q855044",
+   "difficulty": 3,
+   "aliases": [
+    "Bhopal State"
+   ]
+  },
+  {
+   "name": "Gwalior",
+   "qid": "Q1557792",
+   "difficulty": 3,
+   "aliases": [
+    "Gwalior State"
+   ]
+  },
+  {
+   "name": "Chitral",
+   "qid": "Q11317232",
+   "difficulty": 3,
+   "aliases": [
+    "Chitral State"
+   ]
+  },
+  {
+   "name": "Benares",
+   "qid": "Q1375154",
+   "difficulty": 3,
+   "aliases": [
+    "Benares State"
+   ]
+  },
+  {
+   "name": "Kharan",
+   "qid": "Q2989491",
+   "difficulty": 3,
+   "aliases": [
+    "Kharan State"
+   ]
+  },
+  {
+   "name": "Bikaner",
+   "qid": "Q859966",
+   "difficulty": 3,
+   "aliases": [
+    "Bikaner State"
+   ]
+  },
+  {
+   "name": "Kapurthala",
+   "qid": "Q1728782",
+   "difficulty": 3,
+   "aliases": [
+    "Kapurthala State"
+   ]
+  },
+  {
+   "name": "Las Bela",
+   "qid": "Q1806438",
+   "difficulty": 3,
+   "aliases": [
+    "Las Bela State"
+   ]
+  },
+  {
+   "name": "Pataudi",
+   "qid": "Q17991935",
+   "difficulty": 3
+  },
+  {
+   "name": "Janjira",
+   "qid": "Q18126222",
+   "difficulty": 3,
+   "aliases": [
+    "Janjira State"
+   ]
+  },
+  {
+   "name": "Bundi",
+   "qid": "Q4997536",
+   "difficulty": 3,
+   "aliases": [
+    "Bundi State"
+   ]
+  },
+  {
+   "name": "Ajaigarh",
+   "qid": "Q5301066",
+   "difficulty": 3,
+   "aliases": [
+    "Ajaigarh State"
+   ]
+  },
+  {
+   "name": "Cambay",
+   "qid": "Q1028095",
+   "difficulty": 3,
+   "aliases": [
+    "Cambay State"
+   ]
+  },
+  {
+   "name": "Nawanagar",
+   "qid": "Q1545942",
+   "difficulty": 3,
+   "aliases": [
+    "Nawanagar State"
+   ]
+  },
+  {
+   "name": "Banganapalle",
+   "qid": "Q13389050",
+   "difficulty": 3,
+   "aliases": [
+    "Banganapalle State"
+   ]
+  },
+  {
+   "name": "Amb",
+   "qid": "Q2841472",
+   "difficulty": 3,
+   "aliases": [
+    "Amb State"
+   ]
+  },
+  {
+   "name": "Makran",
+   "qid": "Q2989469",
+   "difficulty": 3
+  },
+  {
+   "name": "Swat",
+   "qid": "Q3246260",
+   "difficulty": 3,
+   "aliases": [
+    "Swat State"
+   ]
+  },
+  {
+   "name": "Rampur",
+   "qid": "Q3454186",
+   "difficulty": 3,
+   "aliases": [
+    "Rampur State"
+   ]
+  },
+  {
+   "name": "Kolhapur",
+   "qid": "Q657946",
+   "difficulty": 3,
+   "aliases": [
+    "Kolhapur State"
+   ]
+  },
+  {
+   "name": "Sachin",
+   "qid": "Q1476723",
+   "difficulty": 3,
+   "aliases": [
+    "Sachin State"
+   ]
+  },
+  {
+   "name": "Kota",
+   "qid": "Q1785349",
+   "difficulty": 3,
+   "aliases": [
+    "Kota State"
+   ]
+  },
+  {
+   "name": "Sirohi",
+   "qid": "Q7530545",
+   "difficulty": 3,
+   "aliases": [
+    "Sirohi State"
+   ]
+  },
+  {
+   "name": "Dungarpur",
+   "qid": "Q973433",
+   "difficulty": 3,
+   "aliases": [
+    "Dungarpur State"
+   ]
+  },
+  {
+   "name": "Alwar",
+   "qid": "Q1553143",
+   "difficulty": 3,
+   "aliases": [
+    "Alwar State"
+   ]
+  },
+  {
+   "name": "Loharu",
+   "qid": "Q3258086",
+   "difficulty": 3,
+   "aliases": [
+    "Loharu State"
+   ]
+  },
+  {
+   "name": "Idar",
+   "qid": "Q649310",
+   "difficulty": 3,
+   "aliases": [
+    "Idar State"
+   ]
+  },
+  {
+   "name": "Tonk",
+   "qid": "Q914031",
+   "difficulty": 3,
+   "aliases": [
+    "Tonk State"
+   ]
+  },
+  {
+   "name": "Akkalkot",
+   "qid": "Q3963975",
+   "difficulty": 3,
+   "aliases": [
+    "Akkalkot State"
+   ]
+  },
+  {
+   "name": "Dholpur",
+   "qid": "Q657861",
+   "difficulty": 3,
+   "aliases": [
+    "Dholpur State"
+   ]
+  },
+  {
+   "name": "Rajpipla",
+   "qid": "Q918204",
+   "difficulty": 3,
+   "aliases": [
+    "Rajpipla State"
+   ]
+  },
+  {
+   "name": "Bantva Manavadar",
+   "qid": "Q918500",
+   "difficulty": 3,
+   "aliases": [
+    "Bantva Manavadar State"
+   ]
+  },
+  {
+   "name": "Jaora",
+   "qid": "Q1683106",
+   "difficulty": 3,
+   "aliases": [
+    "Jaora State"
+   ]
+  },
+  {
+   "name": "Tripura",
+   "qid": "Q17342164",
+   "difficulty": 3
+  },
+  {
+   "name": "Balasinor",
+   "qid": "Q17514653",
+   "difficulty": 3,
+   "aliases": [
+    "Balasinor State"
+   ]
+  },
+  {
+   "name": "Palanpur",
+   "qid": "Q7126720",
+   "difficulty": 3,
+   "aliases": [
+    "Palanpur State"
+   ]
+  },
+  {
+   "name": "Pratapgarh",
+   "qid": "Q175934",
+   "difficulty": 3,
+   "aliases": [
+    "Pratapgarh State"
+   ]
+  },
+  {
+   "name": "Bhor",
+   "qid": "Q855058",
+   "difficulty": 3,
+   "aliases": [
+    "Bhor State"
+   ]
+  },
+  {
+   "name": "Bilaspur (Kahlur)",
+   "qid": "Q860407",
+   "difficulty": 3,
+   "aliases": [
+    "Kahlur State"
+   ]
+  },
+  {
+   "name": "Jawhar",
+   "qid": "Q11927430",
+   "difficulty": 3,
+   "aliases": [
+    "Jawhar State"
+   ]
+  },
+  {
+   "name": "Dhrangadhra",
+   "qid": "Q16829581",
+   "difficulty": 3,
+   "aliases": [
+    "Kingdom of Jhalavad"
+   ]
+  },
+  {
+   "name": "Sangli",
+   "qid": "Q2221701",
+   "difficulty": 3,
+   "aliases": [
+    "Sangli State"
+   ]
+  },
+  {
+   "name": "Kishangarh",
+   "qid": "Q6416549",
+   "difficulty": 3,
+   "aliases": [
+    "Kishangarh State"
+   ]
+  },
+  {
+   "name": "Banswara",
+   "qid": "Q806963",
+   "difficulty": 3,
+   "aliases": [
+    "Banswara State"
+   ]
+  },
+  {
+   "name": "Barwani",
+   "qid": "Q809652",
+   "difficulty": 3,
+   "aliases": [
+    "Barwani State"
+   ]
+  },
+  {
+   "name": "Dhenkanal",
+   "qid": "Q1207641",
+   "difficulty": 3,
+   "aliases": [
+    "Dhenkanal State"
+   ]
+  },
+  {
+   "name": "Ratlam",
+   "qid": "Q1604981",
+   "difficulty": 3,
+   "aliases": [
+    "Ratlam State"
+   ]
+  },
+  {
+   "name": "Porbandar",
+   "qid": "Q14552167",
+   "difficulty": 3,
+   "aliases": [
+    "Porbandar State"
+   ]
+  },
+  {
+   "name": "Talcher",
+   "qid": "Q17244162",
+   "difficulty": 3,
+   "aliases": [
+    "Talcher State"
+   ]
+  },
+  {
+   "name": "Lunavada",
+   "qid": "Q18127558",
+   "difficulty": 3,
+   "aliases": [
+    "Lunavada State"
+   ]
+  },
+  {
+   "name": "Shahpura",
+   "qid": "Q2276431",
+   "difficulty": 3,
+   "aliases": [
+    "Shahpura State"
+   ]
+  },
+  {
+   "name": "Kangra-Lambagraon",
+   "qid": "Q3192661",
+   "difficulty": 3
+  },
+  {
+   "name": "Dharampur",
+   "qid": "Q5269129",
+   "difficulty": 3,
+   "aliases": [
+    "Dharampur State"
+   ]
+  },
+  {
+   "name": "Mandi",
+   "qid": "Q6748050",
+   "difficulty": 3,
+   "aliases": [
+    "Mandi State"
+   ]
+  },
+  {
+   "name": "Sandur",
+   "qid": "Q532048",
+   "difficulty": 3,
+   "aliases": [
+    "Sandur State"
+   ]
+  },
+  {
+   "name": "Jhalawar",
+   "qid": "Q1261339",
+   "difficulty": 3,
+   "aliases": [
+    "Jhalawar State"
+   ]
+  },
+  {
+   "name": "Samthar",
+   "qid": "Q1261743",
+   "difficulty": 3,
+   "aliases": [
+    "Samthar State"
+   ]
+  },
+  {
+   "name": "Pudukkottai",
+   "qid": "Q3535371",
+   "difficulty": 3,
+   "aliases": [
+    "Pudukkottai State"
+   ]
+  },
+  {
+   "name": "Raigarh",
+   "qid": "Q932393",
+   "difficulty": 3,
+   "aliases": [
+    "Raigarh State"
+   ]
+  },
+  {
+   "name": "Dhami",
+   "qid": "Q3025690",
+   "difficulty": 3,
+   "aliases": [
+    "Dhami (state)"
+   ]
+  },
+  {
+   "name": "Dewas",
+   "qid": "Q1207105",
+   "difficulty": 3,
+   "aliases": [
+    "Dewas State"
+   ]
+  },
+  {
+   "name": "Surgana",
+   "qid": "Q17298275",
+   "difficulty": 3,
+   "aliases": [
+    "Surgana State"
+   ]
+  },
+  {
+   "name": "Bhaisunda",
+   "qid": "Q11909259",
+   "difficulty": 3
+  },
+  {
+   "name": "Khairagarh",
+   "qid": "Q11929746",
+   "difficulty": 3,
+   "aliases": [
+    "Khairagarh State"
+   ]
+  },
+  {
+   "name": "Kutlehar",
+   "qid": "Q6448442",
+   "difficulty": 3,
+   "aliases": [
+    "Kutlehar State"
+   ]
+  }
+ ]
+}
