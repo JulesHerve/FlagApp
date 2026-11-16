@@ -1,0 +1,244 @@
+{
+ "id": "soviet-republics",
+ "title": "Soviet & Yugoslav Republics",
+ "subtitle": "Republics of the USSR, Yugoslavia and Czechoslovakia",
+ "category": "historical",
+ "group": "Former Countries",
+ "folder": "SovietRepublics",
+ "flagNote": "The flags each republic flew in its last decades as part of the federation.",
+ "ignoredWords": [
+  "ssr",
+  "sfsr",
+  "sr",
+  "sap",
+  "soviet",
+  "socialist",
+  "republic",
+  "of",
+  "the",
+  "federative",
+  "autonomous",
+  "province"
+ ],
+ "items": [
+  {
+   "name": "Russian SFSR",
+   "wiki": "Russian Soviet Federative Socialist Republic",
+   "difficulty": 1,
+   "aliases": [
+    "RSFSR",
+    "Soviet Russia"
+   ]
+  },
+  {
+   "name": "Ukrainian SSR",
+   "wiki": "Ukrainian Soviet Socialist Republic",
+   "difficulty": 2,
+   "aliases": [
+    "Soviet Ukraine"
+   ]
+  },
+  {
+   "name": "Byelorussian SSR",
+   "wiki": "Byelorussian Soviet Socialist Republic",
+   "difficulty": 2,
+   "aliases": [
+    "Belorussian SSR",
+    "Soviet Belarus"
+   ]
+  },
+  {
+   "name": "Uzbek SSR",
+   "wiki": "Uzbek Soviet Socialist Republic",
+   "difficulty": 3,
+   "aliases": [
+    "Soviet Uzbekistan"
+   ]
+  },
+  {
+   "name": "Kazakh SSR",
+   "wiki": "Kazakh Soviet Socialist Republic",
+   "difficulty": 3,
+   "aliases": [
+    "Soviet Kazakhstan"
+   ]
+  },
+  {
+   "name": "Georgian SSR",
+   "wiki": "Georgian Soviet Socialist Republic",
+   "difficulty": 3,
+   "aliases": [
+    "Soviet Georgia"
+   ]
+  },
+  {
+   "name": "Azerbaijan SSR",
+   "wiki": "Azerbaijan Soviet Socialist Republic",
+   "difficulty": 3,
+   "aliases": [
+    "Soviet Azerbaijan"
+   ]
+  },
+  {
+   "name": "Lithuanian SSR",
+   "wiki": "Lithuanian Soviet Socialist Republic",
+   "difficulty": 3,
+   "aliases": [
+    "Soviet Lithuania"
+   ]
+  },
+  {
+   "name": "Moldavian SSR",
+   "wiki": "Moldavian Soviet Socialist Republic",
+   "difficulty": 3,
+   "aliases": [
+    "Soviet Moldavia"
+   ]
+  },
+  {
+   "name": "Latvian SSR",
+   "wiki": "Latvian Soviet Socialist Republic",
+   "difficulty": 3,
+   "aliases": [
+    "Soviet Latvia"
+   ]
+  },
+  {
+   "name": "Kirghiz SSR",
+   "wiki": "Kirghiz Soviet Socialist Republic",
+   "difficulty": 3,
+   "aliases": [
+    "Kyrgyz SSR",
+    "Soviet Kyrgyzstan"
+   ]
+  },
+  {
+   "name": "Tajik SSR",
+   "wiki": "Tajik Soviet Socialist Republic",
+   "difficulty": 3,
+   "aliases": [
+    "Soviet Tajikistan"
+   ]
+  },
+  {
+   "name": "Armenian SSR",
+   "wiki": "Armenian Soviet Socialist Republic",
+   "difficulty": 3,
+   "aliases": [
+    "Soviet Armenia"
+   ]
+  },
+  {
+   "name": "Turkmen SSR",
+   "wiki": "Turkmen Soviet Socialist Republic",
+   "difficulty": 3,
+   "aliases": [
+    "Soviet Turkmenistan"
+   ]
+  },
+  {
+   "name": "Estonian SSR",
+   "wiki": "Estonian Soviet Socialist Republic",
+   "difficulty": 3,
+   "aliases": [
+    "Soviet Estonia"
+   ]
+  },
+  {
+   "name": "Karelo-Finnish SSR",
+   "wiki": "Karelo-Finnish Soviet Socialist Republic",
+   "difficulty": 3,
+   "aliases": [
+    "Karelian SSR"
+   ]
+  },
+  {
+   "name": "Transcaucasian SFSR",
+   "wiki": "Transcaucasian Socialist Federative Soviet Republic",
+   "difficulty": 3,
+   "aliases": [
+    "ZSFSR"
+   ]
+  },
+  {
+   "name": "SR Serbia",
+   "wiki": "Socialist Republic of Serbia",
+   "difficulty": 2,
+   "aliases": [
+    "Socialist Republic of Serbia"
+   ]
+  },
+  {
+   "name": "SR Croatia",
+   "wiki": "Socialist Republic of Croatia",
+   "difficulty": 2,
+   "aliases": [
+    "Socialist Republic of Croatia"
+   ]
+  },
+  {
+   "name": "SR Slovenia",
+   "wiki": "Socialist Republic of Slovenia",
+   "difficulty": 3,
+   "aliases": [
+    "Socialist Republic of Slovenia"
+   ]
+  },
+  {
+   "name": "SR Bosnia and Herzegovina",
+   "wiki": "Socialist Republic of Bosnia and Herzegovina",
+   "difficulty": 3,
+   "aliases": [
+    "Socialist Republic of Bosnia and Herzegovina"
+   ]
+  },
+  {
+   "name": "SR Macedonia",
+   "wiki": "Socialist Republic of Macedonia",
+   "difficulty": 3,
+   "aliases": [
+    "Socialist Republic of Macedonia"
+   ]
+  },
+  {
+   "name": "SR Montenegro",
+   "wiki": "Socialist Republic of Montenegro",
+   "difficulty": 3,
+   "aliases": [
+    "Socialist Republic of Montenegro"
+   ]
+  },
+  {
+   "name": "SAP Kosovo",
+   "wiki": "Socialist Autonomous Province of Kosovo",
+   "difficulty": 3,
+   "aliases": [
+    "Socialist Autonomous Province of Kosovo"
+   ]
+  },
+  {
+   "name": "SAP Vojvodina",
+   "wiki": "Socialist Autonomous Province of Vojvodina",
+   "difficulty": 3,
+   "aliases": [
+    "Socialist Autonomous Province of Vojvodina"
+   ]
+  },
+  {
+   "name": "Czech Socialist Republic",
+   "wiki": "Czech Socialist Republic",
+   "difficulty": 3,
+   "aliases": [
+    "ČSR"
+   ]
+  },
+  {
+   "name": "Slovak Socialist Republic",
+   "wiki": "Slovak Socialist Republic",
+   "difficulty": 3,
+   "aliases": [
+    "SSR (Slovakia)"
+   ]
+  }
+ ]
+}

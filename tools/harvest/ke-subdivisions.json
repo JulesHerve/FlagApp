@@ -1,0 +1,307 @@
+{
+ "id": "ke-subdivisions",
+ "title": "Kenya — Counties",
+ "subtitle": "47 counties",
+ "category": "subnational",
+ "country": "KE",
+ "group": "Counties",
+ "folder": "KenyaCounties",
+ "ignoredWords": [
+  "county",
+  "of",
+  "the"
+ ],
+ "items": [
+  {
+   "name": "Baringo",
+   "id": "KE-01",
+   "url": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-01.png",
+   "difficulty": 3
+  },
+  {
+   "name": "Bomet",
+   "id": "KE-02",
+   "url": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-02.png",
+   "difficulty": 3
+  },
+  {
+   "name": "Bungoma",
+   "id": "KE-03",
+   "url": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-03.png",
+   "difficulty": 3
+  },
+  {
+   "name": "Busia",
+   "id": "KE-04",
+   "url": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-04.svg",
+   "difficulty": 3
+  },
+  {
+   "name": "Elgeyo-Marakwet",
+   "id": "KE-05",
+   "url": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-05.png",
+   "difficulty": 3,
+   "aliases": [
+    "Elgeyo Marakwet"
+   ]
+  },
+  {
+   "name": "Embu",
+   "id": "KE-06",
+   "url": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-06.png",
+   "difficulty": 3
+  },
+  {
+   "name": "Garissa",
+   "id": "KE-07",
+   "url": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-07.png",
+   "difficulty": 3
+  },
+  {
+   "name": "Homa Bay",
+   "id": "KE-08",
+   "url": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-08.png",
+   "difficulty": 3
+  },
+  {
+   "name": "Isiolo",
+   "id": "KE-09",
+   "url": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-09.png",
+   "difficulty": 3
+  },
+  {
+   "name": "Kajiado",
+   "id": "KE-10",
+   "url": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-10.png",
+   "difficulty": 3
+  },
+  {
+   "name": "Kakamega",
+   "id": "KE-11",
+   "url": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-11.png",
+   "difficulty": 3
+  },
+  {
+   "name": "Kericho",
+   "id": "KE-12",
+   "url": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-12.png",
+   "difficulty": 3
+  },
+  {
+   "name": "Kiambu",
+   "id": "KE-13",
+   "url": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-13.svg",
+   "difficulty": 3
+  },
+  {
+   "name": "Kilifi",
+   "id": "KE-14",
+   "url": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-14.png",
+   "difficulty": 3
+  },
+  {
+   "name": "Kirinyaga",
+   "id": "KE-15",
+   "url": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-15.png",
+   "difficulty": 3
+  },
+  {
+   "name": "Kisii",
+   "id": "KE-16",
+   "url": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-16.png",
+   "difficulty": 3
+  },
+  {
+   "name": "Kisumu",
+   "id": "KE-17",
+   "url": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-17.png",
+   "difficulty": 2
+  },
+  {
+   "name": "Kitui",
+   "id": "KE-18",
+   "url": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-18.png",
+   "difficulty": 3
+  },
+  {
+   "name": "Kwale",
+   "id": "KE-19",
+   "url": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-19.svg",
+   "difficulty": 3
+  },
+  {
+   "name": "Laikipia",
+   "id": "KE-20",
+   "url": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-20.png",
+   "difficulty": 3
+  },
+  {
+   "name": "Lamu",
+   "id": "KE-21",
+   "url": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-21.png",
+   "difficulty": 3
+  },
+  {
+   "name": "Machakos",
+   "id": "KE-22",
+   "url": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-22.png",
+   "difficulty": 3
+  },
+  {
+   "name": "Makueni",
+   "id": "KE-23",
+   "url": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-23.png",
+   "difficulty": 3
+  },
+  {
+   "name": "Mandera",
+   "id": "KE-24",
+   "url": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-24.svg",
+   "difficulty": 3
+  },
+  {
+   "name": "Marsabit",
+   "id": "KE-25",
+   "url": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-25.png",
+   "difficulty": 3
+  },
+  {
+   "name": "Meru",
+   "id": "KE-26",
+   "url": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-26.png",
+   "difficulty": 3
+  },
+  {
+   "name": "Migori",
+   "id": "KE-27",
+   "url": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-27.png",
+   "difficulty": 3
+  },
+  {
+   "name": "Mombasa",
+   "id": "KE-28",
+   "url": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-28.svg",
+   "difficulty": 2
+  },
+  {
+   "name": "Murang'a",
+   "id": "KE-29",
+   "url": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-29.png",
+   "difficulty": 3
+  },
+  {
+   "name": "Nairobi",
+   "id": "KE-30",
+   "url": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-30.svg",
+   "difficulty": 2,
+   "aliases": [
+    "Nairobi City"
+   ]
+  },
+  {
+   "name": "Nakuru",
+   "id": "KE-31",
+   "url": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-31.png",
+   "difficulty": 2
+  },
+  {
+   "name": "Nandi",
+   "id": "KE-32",
+   "url": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-32.png",
+   "difficulty": 3
+  },
+  {
+   "name": "Narok",
+   "id": "KE-33",
+   "url": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-33.png",
+   "difficulty": 3
+  },
+  {
+   "name": "Nyamira",
+   "id": "KE-34",
+   "url": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-34.png",
+   "difficulty": 3
+  },
+  {
+   "name": "Nyandarua",
+   "id": "KE-35",
+   "url": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-35.png",
+   "difficulty": 3
+  },
+  {
+   "name": "Nyeri",
+   "id": "KE-36",
+   "url": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-36.png",
+   "difficulty": 3
+  },
+  {
+   "name": "Samburu",
+   "id": "KE-37",
+   "url": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-37.png",
+   "difficulty": 3
+  },
+  {
+   "name": "Siaya",
+   "id": "KE-38",
+   "url": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-38.png",
+   "difficulty": 3
+  },
+  {
+   "name": "Taita-Taveta",
+   "id": "KE-39",
+   "url": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-39.png",
+   "difficulty": 3,
+   "aliases": [
+    "Taita Taveta"
+   ]
+  },
+  {
+   "name": "Tana River",
+   "id": "KE-40",
+   "url": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-40.png",
+   "difficulty": 3
+  },
+  {
+   "name": "Tharaka-Nithi",
+   "id": "KE-41",
+   "url": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-41.png",
+   "difficulty": 3
+  },
+  {
+   "name": "Trans Nzoia",
+   "id": "KE-42",
+   "url": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-42.png",
+   "difficulty": 3
+  },
+  {
+   "name": "Turkana",
+   "id": "KE-43",
+   "url": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-43.png",
+   "difficulty": 3
+  },
+  {
+   "name": "Uasin Gishu",
+   "id": "KE-44",
+   "url": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-44.png",
+   "difficulty": 3
+  },
+  {
+   "name": "Vihiga",
+   "id": "KE-45",
+   "url": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-45.svg",
+   "difficulty": 3
+  },
+  {
+   "name": "Wajir",
+   "id": "KE-46",
+   "url": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-46.svg",
+   "difficulty": 3
+  },
+  {
+   "name": "West Pokot",
+   "id": "KE-47",
+   "url": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-47.png",
+   "difficulty": 3
+  }
+ ]
+}

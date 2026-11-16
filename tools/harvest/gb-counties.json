@@ -1,0 +1,756 @@
+{
+ "id": "gb-counties",
+ "title": "United Kingdom — Counties",
+ "subtitle": "Historic counties of England, Scotland, Wales and Northern Ireland",
+ "category": "subnational",
+ "country": "GB",
+ "group": "Counties",
+ "folder": "UKCounties",
+ "flagNote": "County flags registered with the Flag Institute.",
+ "ignoredWords": [
+  "county",
+  "shire",
+  "of",
+  "the"
+ ],
+ "items": [
+  {
+   "name": "Yorkshire",
+   "qid": "Q163",
+   "difficulty": 2,
+   "note": "Historic county of England"
+  },
+  {
+   "name": "Middlesex",
+   "qid": "Q19186",
+   "difficulty": 3,
+   "note": "Historic county of England"
+  },
+  {
+   "name": "Cornwall",
+   "qid": "Q23148",
+   "difficulty": 2,
+   "note": "Historic county of England"
+  },
+  {
+   "name": "Westmorland",
+   "qid": "Q23326",
+   "difficulty": 3,
+   "note": "Historic county of England"
+  },
+  {
+   "name": "Sussex",
+   "qid": "Q23346",
+   "difficulty": 2,
+   "note": "Historic county of England"
+  },
+  {
+   "name": "Cumberland",
+   "qid": "Q23360",
+   "difficulty": 3,
+   "note": "Historic county of England"
+  },
+  {
+   "name": "Cambridgeshire",
+   "qid": "Q30612390",
+   "difficulty": 3,
+   "note": "Historic county of England"
+  },
+  {
+   "name": "Huntingdonshire",
+   "qid": "Q67266168",
+   "difficulty": 3,
+   "note": "Historic county of England"
+  },
+  {
+   "name": "Berkshire",
+   "qid": "Q67284726",
+   "difficulty": 3,
+   "note": "Historic county of England"
+  },
+  {
+   "name": "Buckinghamshire",
+   "qid": "Q67285329",
+   "difficulty": 3,
+   "note": "Historic county of England"
+  },
+  {
+   "name": "Cheshire",
+   "qid": "Q67287495",
+   "difficulty": 3,
+   "note": "Historic county of England"
+  },
+  {
+   "name": "County Durham",
+   "qid": "Q67300436",
+   "difficulty": 3,
+   "note": "Historic county of England"
+  },
+  {
+   "name": "Northamptonshire",
+   "qid": "Q67311402",
+   "difficulty": 3,
+   "note": "Historic county of England"
+  },
+  {
+   "name": "Oxfordshire",
+   "qid": "Q67311417",
+   "difficulty": 3,
+   "note": "Historic county of England"
+  },
+  {
+   "name": "Lancashire",
+   "qid": "Q67311452",
+   "difficulty": 2,
+   "note": "Historic county of England"
+  },
+  {
+   "name": "Bedfordshire",
+   "qid": "Q67387552",
+   "difficulty": 3,
+   "note": "Historic county of England"
+  },
+  {
+   "name": "Derbyshire",
+   "qid": "Q67393503",
+   "difficulty": 3,
+   "note": "Historic county of England"
+  },
+  {
+   "name": "Devon",
+   "qid": "Q67393660",
+   "difficulty": 2,
+   "note": "Historic county of England"
+  },
+  {
+   "name": "Essex",
+   "qid": "Q67442940",
+   "difficulty": 2,
+   "note": "Historic county of England"
+  },
+  {
+   "name": "Surrey",
+   "qid": "Q67443130",
+   "difficulty": 2,
+   "note": "Historic county of England"
+  },
+  {
+   "name": "Somerset",
+   "qid": "Q67461071",
+   "difficulty": 3,
+   "note": "Historic county of England"
+  },
+  {
+   "name": "Kent",
+   "qid": "Q67479626",
+   "difficulty": 2,
+   "note": "Historic county of England"
+  },
+  {
+   "name": "Dorset",
+   "qid": "Q67479793",
+   "difficulty": 3,
+   "note": "Historic county of England"
+  },
+  {
+   "name": "Gloucestershire",
+   "qid": "Q67508687",
+   "difficulty": 3,
+   "note": "Historic county of England"
+  },
+  {
+   "name": "Hampshire",
+   "qid": "Q67531563",
+   "difficulty": 3,
+   "note": "Historic county of England"
+  },
+  {
+   "name": "Herefordshire",
+   "qid": "Q67531905",
+   "difficulty": 3,
+   "note": "Historic county of England"
+  },
+  {
+   "name": "Hertfordshire",
+   "qid": "Q67532100",
+   "difficulty": 3,
+   "note": "Historic county of England"
+  },
+  {
+   "name": "Lincolnshire",
+   "qid": "Q67533486",
+   "difficulty": 3,
+   "note": "Historic county of England"
+  },
+  {
+   "name": "Norfolk",
+   "qid": "Q67535211",
+   "difficulty": 3,
+   "note": "Historic county of England"
+  },
+  {
+   "name": "Northumberland",
+   "qid": "Q67535553",
+   "difficulty": 3,
+   "note": "Historic county of England"
+  },
+  {
+   "name": "Nottinghamshire",
+   "qid": "Q67535681",
+   "difficulty": 3,
+   "note": "Historic county of England"
+  },
+  {
+   "name": "Shropshire",
+   "qid": "Q67574371",
+   "difficulty": 3,
+   "note": "Historic county of England"
+  },
+  {
+   "name": "Staffordshire",
+   "qid": "Q67574558",
+   "difficulty": 3,
+   "note": "Historic county of England"
+  },
+  {
+   "name": "Suffolk",
+   "qid": "Q67574715",
+   "difficulty": 3,
+   "note": "Historic county of England"
+  },
+  {
+   "name": "Warwickshire",
+   "qid": "Q67575123",
+   "difficulty": 3,
+   "note": "Historic county of England"
+  },
+  {
+   "name": "Wiltshire",
+   "qid": "Q67575300",
+   "difficulty": 3,
+   "note": "Historic county of England"
+  },
+  {
+   "name": "Worcestershire",
+   "qid": "Q67575442",
+   "difficulty": 3,
+   "note": "Historic county of England"
+  },
+  {
+   "name": "Rutland",
+   "qid": "Q85631961",
+   "difficulty": 3,
+   "note": "Historic county of England"
+  },
+  {
+   "name": "Leicestershire",
+   "wiki": "Leicestershire",
+   "files": [
+    "Flag of Leicestershire.svg"
+   ],
+   "difficulty": 3,
+   "note": "Historic county of England"
+  },
+  {
+   "name": "Anglesey",
+   "wiki": "Anglesey (historic county)",
+   "files": [
+    "Flag of Anglesey.svg"
+   ],
+   "difficulty": 3,
+   "note": "Historic county of Wales"
+  },
+  {
+   "name": "Brecknockshire",
+   "wiki": "Brecknockshire",
+   "files": [
+    "Flag of Brecknockshire.svg"
+   ],
+   "difficulty": 3,
+   "note": "Historic county of Wales"
+  },
+  {
+   "name": "Caernarfonshire",
+   "wiki": "Caernarfonshire",
+   "files": [
+    "Flag of Caernarfonshire.svg"
+   ],
+   "difficulty": 3,
+   "note": "Historic county of Wales"
+  },
+  {
+   "name": "Cardiganshire",
+   "wiki": "Cardiganshire",
+   "files": [
+    "Flag of Cardiganshire.svg"
+   ],
+   "difficulty": 3,
+   "note": "Historic county of Wales"
+  },
+  {
+   "name": "Carmarthenshire",
+   "wiki": "Carmarthenshire",
+   "files": [
+    "Flag of Carmarthenshire.svg"
+   ],
+   "difficulty": 3,
+   "note": "Historic county of Wales"
+  },
+  {
+   "name": "Denbighshire",
+   "wiki": "Denbighshire (historic)",
+   "files": [
+    "Flag of Denbighshire.svg"
+   ],
+   "difficulty": 3,
+   "note": "Historic county of Wales"
+  },
+  {
+   "name": "Flintshire",
+   "wiki": "Flintshire (historic)",
+   "files": [
+    "Flag of Flintshire.svg"
+   ],
+   "difficulty": 3,
+   "note": "Historic county of Wales"
+  },
+  {
+   "name": "Glamorgan",
+   "wiki": "Glamorgan",
+   "files": [
+    "Flag of Glamorgan.svg"
+   ],
+   "difficulty": 3,
+   "note": "Historic county of Wales"
+  },
+  {
+   "name": "Merionethshire",
+   "wiki": "Merionethshire",
+   "files": [
+    "Flag of Merionethshire.svg"
+   ],
+   "difficulty": 3,
+   "note": "Historic county of Wales"
+  },
+  {
+   "name": "Monmouthshire",
+   "wiki": "Monmouthshire (historic)",
+   "files": [
+    "Flag of Monmouthshire.svg"
+   ],
+   "difficulty": 3,
+   "note": "Historic county of Wales"
+  },
+  {
+   "name": "Montgomeryshire",
+   "wiki": "Montgomeryshire",
+   "files": [
+    "Flag of Montgomeryshire.svg"
+   ],
+   "difficulty": 3,
+   "note": "Historic county of Wales"
+  },
+  {
+   "name": "Pembrokeshire",
+   "wiki": "Pembrokeshire",
+   "files": [
+    "Flag of Pembrokeshire.svg"
+   ],
+   "difficulty": 3,
+   "note": "Historic county of Wales"
+  },
+  {
+   "name": "Radnorshire",
+   "wiki": "Radnorshire",
+   "files": [
+    "Flag of Radnorshire.svg"
+   ],
+   "difficulty": 3,
+   "note": "Historic county of Wales"
+  },
+  {
+   "name": "Aberdeenshire",
+   "wiki": "Aberdeenshire (historic)",
+   "files": [
+    "Flag of Aberdeenshire.svg"
+   ],
+   "difficulty": 3,
+   "note": "Historic county of Scotland"
+  },
+  {
+   "name": "Angus",
+   "wiki": "Angus, Scotland",
+   "files": [
+    "Flag of Angus.svg"
+   ],
+   "difficulty": 3,
+   "note": "Historic county of Scotland"
+  },
+  {
+   "name": "Argyll",
+   "wiki": "Argyll",
+   "files": [
+    "Flag of Argyll.svg"
+   ],
+   "difficulty": 3,
+   "note": "Historic county of Scotland"
+  },
+  {
+   "name": "Ayrshire",
+   "wiki": "Ayrshire",
+   "files": [
+    "Flag of Ayrshire.svg"
+   ],
+   "difficulty": 3,
+   "note": "Historic county of Scotland"
+  },
+  {
+   "name": "Banffshire",
+   "wiki": "Banffshire",
+   "files": [
+    "Flag of Banffshire.svg"
+   ],
+   "difficulty": 3,
+   "note": "Historic county of Scotland"
+  },
+  {
+   "name": "Berwickshire",
+   "wiki": "Berwickshire",
+   "files": [
+    "Flag of Berwickshire.svg"
+   ],
+   "difficulty": 3,
+   "note": "Historic county of Scotland"
+  },
+  {
+   "name": "Bute",
+   "wiki": "Buteshire",
+   "files": [
+    "Flag of Bute.svg"
+   ],
+   "difficulty": 3,
+   "note": "Historic county of Scotland"
+  },
+  {
+   "name": "Caithness",
+   "wiki": "Caithness",
+   "files": [
+    "Flag of Caithness.svg"
+   ],
+   "difficulty": 3,
+   "note": "Historic county of Scotland"
+  },
+  {
+   "name": "Clackmannanshire",
+   "wiki": "Clackmannanshire",
+   "files": [
+    "Flag of Clackmannanshire.svg"
+   ],
+   "difficulty": 3,
+   "note": "Historic county of Scotland"
+  },
+  {
+   "name": "Dumfriesshire",
+   "wiki": "Dumfriesshire",
+   "files": [
+    "Flag of Dumfriesshire.svg"
+   ],
+   "difficulty": 3,
+   "note": "Historic county of Scotland"
+  },
+  {
+   "name": "Dunbartonshire",
+   "wiki": "Dunbartonshire",
+   "files": [
+    "Flag of Dunbartonshire.svg"
+   ],
+   "difficulty": 3,
+   "note": "Historic county of Scotland"
+  },
+  {
+   "name": "East Lothian",
+   "wiki": "East Lothian",
+   "files": [
+    "Flag of East Lothian.svg"
+   ],
+   "difficulty": 3,
+   "note": "Historic county of Scotland"
+  },
+  {
+   "name": "Fife",
+   "wiki": "Fife",
+   "files": [
+    "Flag of Fife.svg"
+   ],
+   "difficulty": 3,
+   "note": "Historic county of Scotland"
+  },
+  {
+   "name": "Inverness-shire",
+   "wiki": "Inverness-shire",
+   "files": [
+    "Flag of Inverness-shire.svg"
+   ],
+   "difficulty": 3,
+   "note": "Historic county of Scotland"
+  },
+  {
+   "name": "Kincardineshire",
+   "wiki": "Kincardineshire",
+   "files": [
+    "Flag of Kincardineshire.svg"
+   ],
+   "difficulty": 3,
+   "note": "Historic county of Scotland"
+  },
+  {
+   "name": "Kinross-shire",
+   "wiki": "Kinross-shire",
+   "files": [
+    "Flag of Kinross-shire.svg"
+   ],
+   "difficulty": 3,
+   "note": "Historic county of Scotland"
+  },
+  {
+   "name": "Kirkcudbrightshire",
+   "wiki": "Kirkcudbrightshire",
+   "files": [
+    "Flag of Kirkcudbrightshire.svg"
+   ],
+   "difficulty": 3,
+   "note": "Historic county of Scotland"
+  },
+  {
+   "name": "Lanarkshire",
+   "wiki": "Lanarkshire",
+   "files": [
+    "Flag of Lanarkshire.svg"
+   ],
+   "difficulty": 3,
+   "note": "Historic county of Scotland"
+  },
+  {
+   "name": "Midlothian",
+   "wiki": "Midlothian",
+   "files": [
+    "Flag of Midlothian.svg"
+   ],
+   "difficulty": 3,
+   "note": "Historic county of Scotland"
+  },
+  {
+   "name": "Moray",
+   "wiki": "Moray",
+   "files": [
+    "Flag of Moray.svg"
+   ],
+   "difficulty": 3,
+   "note": "Historic county of Scotland"
+  },
+  {
+   "name": "Nairnshire",
+   "wiki": "Nairnshire",
+   "files": [
+    "Flag of Nairnshire.svg"
+   ],
+   "difficulty": 3,
+   "note": "Historic county of Scotland"
+  },
+  {
+   "name": "Orkney",
+   "wiki": "Orkney",
+   "files": [
+    "Flag of Orkney.svg"
+   ],
+   "difficulty": 3,
+   "note": "Historic county of Scotland"
+  },
+  {
+   "name": "Peeblesshire",
+   "wiki": "Peeblesshire",
+   "files": [
+    "Flag of Peeblesshire.svg"
+   ],
+   "difficulty": 3,
+   "note": "Historic county of Scotland"
+  },
+  {
+   "name": "Perthshire",
+   "wiki": "Perthshire",
+   "files": [
+    "Flag of Perthshire.svg"
+   ],
+   "difficulty": 3,
+   "note": "Historic county of Scotland"
+  },
+  {
+   "name": "Renfrewshire",
+   "wiki": "Renfrewshire (historic)",
+   "files": [
+    "Flag of Renfrewshire.svg"
+   ],
+   "difficulty": 3,
+   "note": "Historic county of Scotland"
+  },
+  {
+   "name": "Ross-shire",
+   "wiki": "Ross-shire",
+   "files": [
+    "Flag of Ross-shire.svg"
+   ],
+   "difficulty": 3,
+   "note": "Historic county of Scotland"
+  },
+  {
+   "name": "Roxburghshire",
+   "wiki": "Roxburghshire",
+   "files": [
+    "Flag of Roxburghshire.svg"
+   ],
+   "difficulty": 3,
+   "note": "Historic county of Scotland"
+  },
+  {
+   "name": "Selkirkshire",
+   "wiki": "Selkirkshire",
+   "files": [
+    "Flag of Selkirkshire.svg"
+   ],
+   "difficulty": 3,
+   "note": "Historic county of Scotland"
+  },
+  {
+   "name": "Shetland",
+   "wiki": "Shetland",
+   "files": [
+    "Flag of Shetland.svg"
+   ],
+   "difficulty": 3,
+   "note": "Historic county of Scotland"
+  },
+  {
+   "name": "Stirlingshire",
+   "wiki": "Stirlingshire",
+   "files": [
+    "Flag of Stirlingshire.svg"
+   ],
+   "difficulty": 3,
+   "note": "Historic county of Scotland"
+  },
+  {
+   "name": "Sutherland",
+   "wiki": "Sutherland",
+   "files": [
+    "Flag of Sutherland.svg"
+   ],
+   "difficulty": 3,
+   "note": "Historic county of Scotland"
+  },
+  {
+   "name": "West Lothian",
+   "wiki": "West Lothian",
+   "files": [
+    "Flag of West Lothian.svg"
+   ],
+   "difficulty": 3,
+   "note": "Historic county of Scotland"
+  },
+  {
+   "name": "Wigtownshire",
+   "wiki": "Wigtownshire",
+   "files": [
+    "Flag of Wigtownshire.svg"
+   ],
+   "difficulty": 3,
+   "note": "Historic county of Scotland"
+  },
+  {
+   "name": "Cromartyshire",
+   "wiki": "Cromartyshire",
+   "files": [
+    "Flag of Cromartyshire.svg"
+   ],
+   "difficulty": 3,
+   "note": "Historic county of Scotland"
+  },
+  {
+   "name": "County Antrim",
+   "wiki": "County Antrim",
+   "files": [
+    "Flag of County Antrim.svg",
+    "Flag of Antrim.svg"
+   ],
+   "difficulty": 3,
+   "note": "County of Northern Ireland",
+   "aliases": [
+    "Antrim"
+   ]
+  },
+  {
+   "name": "County Armagh",
+   "wiki": "County Armagh",
+   "files": [
+    "Flag of County Armagh.svg",
+    "Flag of Armagh.svg"
+   ],
+   "difficulty": 3,
+   "note": "County of Northern Ireland",
+   "aliases": [
+    "Armagh"
+   ]
+  },
+  {
+   "name": "County Down",
+   "wiki": "County Down",
+   "files": [
+    "Flag of County Down.svg",
+    "Flag of Down.svg"
+   ],
+   "difficulty": 3,
+   "note": "County of Northern Ireland",
+   "aliases": [
+    "Down"
+   ]
+  },
+  {
+   "name": "County Fermanagh",
+   "wiki": "County Fermanagh",
+   "files": [
+    "Flag of County Fermanagh.svg",
+    "Flag of Fermanagh.svg"
+   ],
+   "difficulty": 3,
+   "note": "County of Northern Ireland",
+   "aliases": [
+    "Fermanagh"
+   ]
+  },
+  {
+   "name": "County Londonderry",
+   "wiki": "County Londonderry",
+   "files": [
+    "Flag of County Londonderry.svg",
+    "Flag of Londonderry.svg"
+   ],
+   "difficulty": 3,
+   "note": "County of Northern Ireland",
+   "aliases": [
+    "Londonderry"
+   ]
+  },
+  {
+   "name": "County Tyrone",
+   "wiki": "County Tyrone",
+   "files": [
+    "Flag of County Tyrone.svg",
+    "Flag of Tyrone.svg"
+   ],
+   "difficulty": 3,
+   "note": "County of Northern Ireland",
+   "aliases": [
+    "Tyrone"
+   ]
+  }
+ ]
+}

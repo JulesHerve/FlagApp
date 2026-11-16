@@ -1,0 +1,128 @@
+{
+ "id": "ba-cantons",
+ "title": "Bosnia and Herzegovina — Entities & Cantons",
+ "subtitle": "2 entities, Brčko and 10 cantons",
+ "category": "subnational",
+ "country": "BA",
+ "group": "Cantons",
+ "folder": "BosniaCantons",
+ "ignoredWords": [
+  "canton",
+  "of",
+  "the",
+  "district"
+ ],
+ "items": [
+  {
+   "name": "Herzegovina-Neretva Canton",
+   "qid": "Q18273",
+   "difficulty": 3,
+   "aliases": [
+    "Herzegovina-Neretva"
+   ]
+  },
+  {
+   "name": "Una-Sana Canton",
+   "qid": "Q18248",
+   "difficulty": 3,
+   "aliases": [
+    "Una-Sana"
+   ]
+  },
+  {
+   "name": "Posavina Canton",
+   "qid": "Q18249",
+   "difficulty": 3,
+   "aliases": [
+    "Posavina"
+   ]
+  },
+  {
+   "name": "Canton 10",
+   "difficulty": 3,
+   "wiki": "Canton 10",
+   "aliases": [
+    "West Bosnia Canton",
+    "Herzeg-Bosnia Canton",
+    "Livno Canton"
+   ]
+  },
+  {
+   "name": "West Herzegovina Canton",
+   "qid": "Q18275",
+   "difficulty": 3,
+   "aliases": [
+    "West Herzegovina"
+   ]
+  },
+  {
+   "name": "Central Bosnia Canton",
+   "qid": "Q18262",
+   "difficulty": 3,
+   "aliases": [
+    "Central Bosnia"
+   ]
+  },
+  {
+   "name": "Zenica-Doboj Canton",
+   "qid": "Q18253",
+   "difficulty": 3,
+   "aliases": [
+    "Zenica-Doboj"
+   ]
+  },
+  {
+   "name": "Tuzla Canton",
+   "qid": "Q18250",
+   "difficulty": 3,
+   "aliases": [
+    "Tuzla"
+   ]
+  },
+  {
+   "name": "Sarajevo Canton",
+   "qid": "Q18276",
+   "difficulty": 3,
+   "aliases": [
+    "Sarajevo"
+   ]
+  },
+  {
+   "name": "Bosnian-Podrinje Canton",
+   "qid": "Q18256",
+   "difficulty": 3,
+   "aliases": [
+    "Bosnian Podrinje"
+   ]
+  },
+  {
+   "name": "Federation of Bosnia and Herzegovina",
+   "wiki": "Federation of Bosnia and Herzegovina",
+   "difficulty": 2,
+   "aliases": [
+    "FBiH",
+    "Federation"
+   ]
+  },
+  {
+   "name": "Republika Srpska",
+   "id": "BA-SRP",
+   "url": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/BA/BA-SRP.svg",
+   "difficulty": 2,
+   "aliases": [
+    "RS",
+    "Serb Republic"
+   ]
+  },
+  {
+   "name": "Brčko District",
+   "id": "BA-BRC",
+   "url": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/BA/BA-BRC.svg",
+   "difficulty": 3,
+   "aliases": [
+    "Brcko",
+    "Brčko"
+   ]
+  }
+ ]
+}

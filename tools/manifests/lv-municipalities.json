@@ -1,0 +1,444 @@
+{
+  "id": "lv-municipalities",
+  "title": "Latvia — Municipalities",
+  "subtitle": "36 municipalities and 7 state cities",
+  "category": "subnational",
+  "country": "LV",
+  "group": "Municipalities",
+  "folder": "LatviaMunicipalities",
+  "ignoredWords": [
+    "novads"
+  ],
+  "source": "none",
+  "flags": "custom",
+  "regions": [
+    {
+      "id": "LV-002",
+      "name": "Aizkraukle",
+      "difficulty": 3,
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/LV/LV-002.png",
+      "aliases": [
+        "Aizkraukles novads",
+        "Aizkraukle Municipality"
+      ]
+    },
+    {
+      "id": "LV-007",
+      "name": "Alūksne",
+      "difficulty": 3,
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/LV/LV-007.png",
+      "aliases": [
+        "Alūksnes novads",
+        "Alūksne Municipality"
+      ]
+    },
+    {
+      "id": "LV-011",
+      "name": "Ādaži",
+      "difficulty": 3,
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/LV/LV-011.svg",
+      "aliases": [
+        "Ādažu novads",
+        "Ādaži Municipality"
+      ]
+    },
+    {
+      "id": "LV-015",
+      "name": "Balvi",
+      "difficulty": 3,
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/LV/LV-015.png",
+      "aliases": [
+        "Balvu novads",
+        "Balvi Municipality"
+      ]
+    },
+    {
+      "id": "LV-016",
+      "name": "Bauska",
+      "difficulty": 3,
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/LV/LV-016.png",
+      "aliases": [
+        "Bauskas novads",
+        "Bauska Municipality"
+      ]
+    },
+    {
+      "id": "LV-022",
+      "name": "Cēsis",
+      "difficulty": 3,
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/LV/LV-022.svg",
+      "aliases": [
+        "Cēsu novads",
+        "Cēsis Municipality"
+      ]
+    },
+    {
+      "id": "LV-026",
+      "name": "Dobele",
+      "difficulty": 3,
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/LV/LV-026.png",
+      "aliases": [
+        "Dobeles novads",
+        "Dobele Municipality"
+      ]
+    },
+    {
+      "id": "LV-033",
+      "name": "Gulbene",
+      "difficulty": 3,
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/LV/LV-033.png",
+      "aliases": [
+        "Gulbenes novads",
+        "Gulbene Municipality"
+      ]
+    },
+    {
+      "id": "LV-041",
+      "name": "Jelgava Municipality",
+      "difficulty": 3,
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/LV/LV-041.svg",
+      "aliases": [
+        "Jelgavas novads"
+      ]
+    },
+    {
+      "id": "LV-042",
+      "name": "Jēkabpils",
+      "difficulty": 3,
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/LV/LV-042.svg",
+      "aliases": [
+        "Jēkabpils novads",
+        "Jēkabpils Municipality"
+      ]
+    },
+    {
+      "id": "LV-047",
+      "name": "Krāslava",
+      "difficulty": 3,
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/LV/LV-047.png",
+      "aliases": [
+        "Krāslavas novads",
+        "Krāslava Municipality"
+      ]
+    },
+    {
+      "id": "LV-050",
+      "name": "Kuldīga",
+      "difficulty": 3,
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/LV/LV-050.svg",
+      "aliases": [
+        "Kuldīgas novads",
+        "Kuldīga Municipality"
+      ]
+    },
+    {
+      "id": "LV-052",
+      "name": "Ķekava",
+      "difficulty": 3,
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/LV/LV-052.svg",
+      "aliases": [
+        "Ķekavas novads",
+        "Ķekava Municipality"
+      ]
+    },
+    {
+      "id": "LV-054",
+      "name": "Limbaži",
+      "difficulty": 3,
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/LV/LV-054.png",
+      "aliases": [
+        "Limbažu novads",
+        "Limbaži Municipality"
+      ]
+    },
+    {
+      "id": "LV-056",
+      "name": "Līvāni",
+      "difficulty": 3,
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/LV/LV-056.png",
+      "aliases": [
+        "Līvānu novads",
+        "Līvāni Municipality"
+      ]
+    },
+    {
+      "id": "LV-058",
+      "name": "Ludza",
+      "difficulty": 3,
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/LV/LV-058.png",
+      "aliases": [
+        "Ludzas novads",
+        "Ludza Municipality"
+      ]
+    },
+    {
+      "id": "LV-059",
+      "name": "Madona",
+      "difficulty": 3,
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/LV/LV-059.png",
+      "aliases": [
+        "Madonas novads",
+        "Madona Municipality"
+      ]
+    },
+    {
+      "id": "LV-062",
+      "name": "Mārupe",
+      "difficulty": 3,
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/LV/LV-062.svg",
+      "aliases": [
+        "Mārupes novads",
+        "Mārupe Municipality"
+      ]
+    },
+    {
+      "id": "LV-067",
+      "name": "Ogre",
+      "difficulty": 3,
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/LV/LV-067.png",
+      "aliases": [
+        "Ogres novads",
+        "Ogre Municipality"
+      ]
+    },
+    {
+      "id": "LV-068",
+      "name": "Olaine",
+      "difficulty": 3,
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/LV/LV-068.png",
+      "aliases": [
+        "Olaines novads",
+        "Olaine Municipality"
+      ]
+    },
+    {
+      "id": "LV-073",
+      "name": "Preiļi",
+      "difficulty": 3,
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/LV/LV-073.png",
+      "aliases": [
+        "Preiļu novads",
+        "Preiļi Municipality"
+      ]
+    },
+    {
+      "id": "LV-077",
+      "name": "Rēzekne Municipality",
+      "difficulty": 3,
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/LV/LV-077.svg",
+      "aliases": [
+        "Rēzeknes novads"
+      ]
+    },
+    {
+      "id": "LV-080",
+      "name": "Ropaži",
+      "difficulty": 3,
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/LV/LV-080.svg",
+      "aliases": [
+        "Ropažu novads",
+        "Ropaži Municipality"
+      ]
+    },
+    {
+      "id": "LV-087",
+      "name": "Salaspils",
+      "difficulty": 3,
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/LV/LV-087.jpg",
+      "aliases": [
+        "Salaspils novads",
+        "Salaspils Municipality"
+      ]
+    },
+    {
+      "id": "LV-088",
+      "name": "Saldus",
+      "difficulty": 3,
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/LV/LV-088.png",
+      "aliases": [
+        "Saldus novads",
+        "Saldus Municipality"
+      ]
+    },
+    {
+      "id": "LV-089",
+      "name": "Saulkrasti",
+      "difficulty": 3,
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/LV/LV-089.png",
+      "aliases": [
+        "Saulkrastu novads",
+        "Saulkrasti Municipality"
+      ]
+    },
+    {
+      "id": "LV-091",
+      "name": "Sigulda",
+      "difficulty": 3,
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/LV/LV-091.png",
+      "aliases": [
+        "Siguldas novads",
+        "Sigulda Municipality"
+      ]
+    },
+    {
+      "id": "LV-094",
+      "name": "Smiltene",
+      "difficulty": 3,
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/LV/LV-094.png",
+      "aliases": [
+        "Smiltenes novads",
+        "Smiltene Municipality"
+      ]
+    },
+    {
+      "id": "LV-097",
+      "name": "Talsi",
+      "difficulty": 3,
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/LV/LV-097.svg",
+      "aliases": [
+        "Talsu novads",
+        "Talsi Municipality"
+      ]
+    },
+    {
+      "id": "LV-099",
+      "name": "Tukums",
+      "difficulty": 3,
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/LV/LV-099.png",
+      "aliases": [
+        "Tukuma novads",
+        "Tukums Municipality"
+      ]
+    },
+    {
+      "id": "LV-101",
+      "name": "Valka",
+      "difficulty": 3,
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/LV/LV-101.png",
+      "aliases": [
+        "Valkas novads",
+        "Valka Municipality"
+      ]
+    },
+    {
+      "id": "LV-102",
+      "name": "Varakļāni",
+      "difficulty": 3,
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/LV/LV-102.png",
+      "aliases": [
+        "Varakļānu novads",
+        "Varakļāni Municipality"
+      ]
+    },
+    {
+      "id": "LV-106",
+      "name": "Ventspils Municipality",
+      "difficulty": 3,
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/LV/LV-106.svg",
+      "aliases": [
+        "Ventspils novads"
+      ]
+    },
+    {
+      "id": "LV-111",
+      "name": "Augšdaugava",
+      "difficulty": 3,
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/LV/LV-111.svg",
+      "aliases": [
+        "Augšdaugavas novads",
+        "Augšdaugava Municipality"
+      ]
+    },
+    {
+      "id": "LV-112",
+      "name": "Dienvidkurzeme",
+      "difficulty": 3,
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/LV/LV-112.jpeg",
+      "aliases": [
+        "Dienvidkurzemes Novads",
+        "Dienvidkurzeme Municipality",
+        "South Kurzeme"
+      ]
+    },
+    {
+      "id": "LV-113",
+      "name": "Valmiera",
+      "difficulty": 3,
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/LV/LV-113.svg",
+      "aliases": [
+        "Valmieras Novads",
+        "Valmiera Municipality"
+      ]
+    },
+    {
+      "id": "LV-DGV",
+      "name": "Daugavpils",
+      "difficulty": 3,
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/LV/LV-DGV.png",
+      "aliases": [
+        "Daugavpils city"
+      ],
+      "note": "State city"
+    },
+    {
+      "id": "LV-JEL",
+      "name": "Jelgava",
+      "difficulty": 3,
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/LV/LV-JEL.svg",
+      "aliases": [
+        "Jelgava city"
+      ],
+      "note": "State city"
+    },
+    {
+      "id": "LV-JUR",
+      "name": "Jūrmala",
+      "difficulty": 3,
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/LV/LV-JUR.svg",
+      "aliases": [
+        "Jūrmala city"
+      ],
+      "note": "State city"
+    },
+    {
+      "id": "LV-LPX",
+      "name": "Liepāja",
+      "difficulty": 3,
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/LV/LV-LPX.svg",
+      "aliases": [
+        "Liepāja city"
+      ],
+      "note": "State city"
+    },
+    {
+      "id": "LV-REZ",
+      "name": "Rēzekne",
+      "difficulty": 3,
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/LV/LV-REZ.svg",
+      "aliases": [
+        "Rēzekne city"
+      ],
+      "note": "State city"
+    },
+    {
+      "id": "LV-RIX",
+      "name": "Rīga",
+      "difficulty": 2,
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/LV/LV-RIX.svg",
+      "aliases": [
+        "Rīga city"
+      ],
+      "note": "State city"
+    },
+    {
+      "id": "LV-VEN",
+      "name": "Ventspils",
+      "difficulty": 3,
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/LV/LV-VEN.svg",
+      "aliases": [
+        "Ventspils city"
+      ],
+      "note": "State city"
+    }
+  ]
+}
