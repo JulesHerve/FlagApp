@@ -156,25 +156,25 @@
         {
           "id": "bg-provinces",
           "title": "Bulgaria — Provinces",
-          "subtitle": "Flags or boundaries not available yet",
+          "subtitle": "Bulgaria's provinces have no flag source yet",
           "country": "BG"
         },
         {
           "id": "cy-districts",
           "title": "Cyprus — Districts",
-          "subtitle": "Flags or boundaries not available yet",
+          "subtitle": "Cypriot districts have no official flags",
           "country": "CY"
         },
         {
           "id": "gr-regions",
           "title": "Greece — Regions",
-          "subtitle": "Flags or boundaries not available yet",
+          "subtitle": "Greek regions have no official flags",
           "country": "GR"
         },
         {
           "id": "is-regions",
           "title": "Iceland — Regions",
-          "subtitle": "Flags or boundaries not available yet",
+          "subtitle": "Icelandic regions have no flags; town flags carry their names",
           "country": "IS"
         },
         {
@@ -186,7 +186,7 @@
         {
           "id": "lu-cantons",
           "title": "Luxembourg — Cantons",
-          "subtitle": "Flags or boundaries not available yet",
+          "subtitle": "Luxembourg's cantons have no official flags",
           "country": "LU"
         },
         {
@@ -344,7 +344,7 @@
         {
           "id": "in-subdivisions",
           "title": "India — Subdivisions",
-          "subtitle": "No flag source for Indian states yet",
+          "subtitle": "Indian states have no official flags",
           "country": "IN"
         },
         {
@@ -362,13 +362,13 @@
         {
           "id": "iq-subdivisions",
           "title": "Iraq — Subdivisions",
-          "subtitle": "Most Iraqi governorates have no flags",
+          "subtitle": "Iraqi governorates use logos with writing, not flags",
           "country": "IQ"
         },
         {
           "id": "vn-subdivisions",
           "title": "Vietnam — Subdivisions",
-          "subtitle": "No flag source for Vietnamese provinces yet",
+          "subtitle": "Vietnamese provinces have no official flags",
           "country": "VN"
         },
         {
@@ -429,7 +429,7 @@
         {
           "id": "gh-subdivisions",
           "title": "Ghana — Subdivisions",
-          "subtitle": "Natural Earth boundaries predate the 2019 regions",
+          "subtitle": "Ghana's regions have no official flags",
           "country": "GH"
         }
       ]

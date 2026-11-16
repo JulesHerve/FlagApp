@@ -1,0 +1,286 @@
+{
+ "id": "jp-han",
+ "title": "Japan — Han Domains",
+ "subtitle": "Banners of the feudal domains of Edo Japan",
+ "category": "historical",
+ "group": "Former Countries",
+ "folder": "HanDomains",
+ "flagNote": "Feudal domains ruled by daimyō until they were abolished in 1871.",
+ "ignoredWords": [
+  "domain",
+  "han",
+  "of",
+  "the"
+ ],
+ "items": [
+  {
+   "name": "Chōshū",
+   "qid": "Q876267",
+   "difficulty": 2,
+   "aliases": [
+    "Chōshū Domain",
+    "Choshu",
+    "Choshu Domain"
+   ],
+   "pick": "domain"
+  },
+  {
+   "name": "Tosa",
+   "qid": "Q1189704",
+   "difficulty": 2,
+   "aliases": [
+    "Tosa Domain"
+   ],
+   "pick": "domain"
+  },
+  {
+   "name": "Saga",
+   "qid": "Q2975995",
+   "difficulty": 2,
+   "aliases": [
+    "Saga Domain"
+   ],
+   "pick": "domain"
+  },
+  {
+   "name": "Hiroshima",
+   "qid": "Q1141203",
+   "difficulty": 2,
+   "aliases": [
+    "Hiroshima Domain"
+   ],
+   "pick": "domain"
+  },
+  {
+   "name": "Kumamoto",
+   "qid": "Q1194248",
+   "difficulty": 2,
+   "aliases": [
+    "Kumamoto Domain"
+   ],
+   "pick": "(A)"
+  },
+  {
+   "name": "Mito",
+   "qid": "Q1146904",
+   "difficulty": 2,
+   "aliases": [
+    "Mito Domain"
+   ],
+   "pick": "(A)"
+  },
+  {
+   "name": "Fukuoka",
+   "qid": "Q208766",
+   "difficulty": 2,
+   "aliases": [
+    "Fukuoka Domain"
+   ],
+   "pick": "(A)"
+  },
+  {
+   "name": "Morioka",
+   "qid": "Q908854",
+   "difficulty": 2,
+   "aliases": [
+    "Morioka Domain"
+   ],
+   "pick": "(A)"
+  },
+  {
+   "name": "Sendai",
+   "qid": "Q1062182",
+   "difficulty": 2,
+   "aliases": [
+    "Sendai Domain"
+   ],
+   "pick": "(A)"
+  },
+  {
+   "name": "Hikone",
+   "qid": "Q1062225",
+   "difficulty": 2,
+   "aliases": [
+    "Hikone Domain"
+   ],
+   "pick": "(A)"
+  },
+  {
+   "name": "Kishū",
+   "qid": "Q1069187",
+   "difficulty": 2,
+   "aliases": [
+    "Kishū Domain",
+    "Kishu",
+    "Kishu Domain"
+   ],
+   "pick": "(A)"
+  },
+  {
+   "name": "Kuwana",
+   "qid": "Q2887780",
+   "difficulty": 3,
+   "aliases": [
+    "Kuwana Domain"
+   ],
+   "pick": "(A)"
+  },
+  {
+   "name": "Tokushima",
+   "qid": "Q3034557",
+   "difficulty": 3,
+   "aliases": [
+    "Tokushima Domain"
+   ],
+   "pick": "(A)"
+  },
+  {
+   "name": "Kurume",
+   "qid": "Q426826",
+   "difficulty": 3,
+   "aliases": [
+    "Kurume Domain"
+   ],
+   "pick": "(A)"
+  },
+  {
+   "name": "Kaga",
+   "qid": "Q903448",
+   "difficulty": 3,
+   "aliases": [
+    "Kaga Domain"
+   ],
+   "pick": "(A)"
+  },
+  {
+   "name": "Fukui",
+   "qid": "Q903537",
+   "difficulty": 3,
+   "aliases": [
+    "Fukui Domain"
+   ],
+   "pick": "(A)"
+  },
+  {
+   "name": "Tsu",
+   "qid": "Q1060551",
+   "difficulty": 3,
+   "aliases": [
+    "Tsu Domain"
+   ],
+   "pick": "domain"
+  },
+  {
+   "name": "Kubota",
+   "qid": "Q1067720",
+   "difficulty": 3,
+   "aliases": [
+    "Kubota Domain"
+   ],
+   "pick": "(A)"
+  },
+  {
+   "name": "Kokura",
+   "qid": "Q1140943",
+   "difficulty": 3,
+   "aliases": [
+    "Kokura Domain"
+   ],
+   "pick": "(A)"
+  },
+  {
+   "name": "Shōnai",
+   "qid": "Q847303",
+   "difficulty": 3,
+   "aliases": [
+    "Shōnai Domain",
+    "Shonai",
+    "Shonai Domain"
+   ],
+   "pick": "domain"
+  },
+  {
+   "name": "Uwajima",
+   "qid": "Q994102",
+   "difficulty": 3,
+   "aliases": [
+    "Uwajima Domain"
+   ],
+   "pick": "(A)"
+  },
+  {
+   "name": "Yonezawa",
+   "qid": "Q1037948",
+   "difficulty": 3,
+   "aliases": [
+    "Yonezawa Domain"
+   ],
+   "pick": "(A)"
+  },
+  {
+   "name": "Nagaoka",
+   "qid": "Q1041310",
+   "difficulty": 3,
+   "aliases": [
+    "Nagaoka Domain"
+   ],
+   "pick": "(A)"
+  },
+  {
+   "name": "Owari",
+   "qid": "Q1062072",
+   "difficulty": 3,
+   "aliases": [
+    "Owari Domain"
+   ],
+   "pick": "(A)"
+  },
+  {
+   "name": "Aizu",
+   "qid": "Q4389944",
+   "difficulty": 3,
+   "aliases": [
+    "Aizu Domain"
+   ],
+   "pick": "domain"
+  },
+  {
+   "name": "Okayama",
+   "qid": "Q903497",
+   "difficulty": 3,
+   "aliases": [
+    "Okayama Domain"
+   ],
+   "pick": "(A)"
+  },
+  {
+   "name": "Tottori",
+   "qid": "Q905521",
+   "difficulty": 3,
+   "aliases": [
+    "Tottori Domain"
+   ],
+   "pick": "(A)"
+  },
+  {
+   "name": "Fukushima",
+   "qid": "Q909294",
+   "difficulty": 3,
+   "aliases": [
+    "Fukushima Domain"
+   ],
+   "pick": "domain"
+  },
+  {
+   "name": "Ōmura",
+   "qid": "Q1067713",
+   "difficulty": 3,
+   "aliases": [
+    "Ōmura Domain",
+    "Omura",
+    "Omura Domain"
+   ],
+   "pick": "(A)"
+  }
+ ]
+}

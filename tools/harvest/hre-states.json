@@ -1,0 +1,399 @@
+{
+ "id": "hre-states",
+ "title": "Holy Roman Empire States",
+ "subtitle": "Flags and banners of the empire's states, cities and principalities",
+ "category": "historical",
+ "group": "Former Countries",
+ "folder": "HreStates",
+ "flagNote": "States of the Holy Roman Empire, which lasted until 1806. Many flags are later reconstructions from their arms.",
+ "ignoredWords": [
+  "duchy",
+  "of",
+  "the",
+  "electorate",
+  "margraviate",
+  "principality",
+  "county",
+  "free",
+  "city",
+  "prince-bishopric",
+  "prince-archbishopric",
+  "landgraviate",
+  "grand",
+  "archduchy",
+  "kingdom",
+  "republic"
+ ],
+ "items": [
+  {
+   "name": "Archduchy of Austria",
+   "wiki": "Archduchy of Austria",
+   "difficulty": 1,
+   "aliases": []
+  },
+  {
+   "name": "Kingdom of Bohemia",
+   "wiki": "Kingdom of Bohemia",
+   "difficulty": 1,
+   "aliases": [
+    "Bohemia"
+   ]
+  },
+  {
+   "name": "Electorate of Saxony",
+   "wiki": "Electorate of Saxony",
+   "difficulty": 2,
+   "aliases": [
+    "Saxony"
+   ]
+  },
+  {
+   "name": "Margraviate of Brandenburg",
+   "wiki": "Margraviate of Brandenburg",
+   "difficulty": 2,
+   "aliases": [
+    "Brandenburg"
+   ]
+  },
+  {
+   "name": "Electoral Palatinate",
+   "wiki": "Electoral Palatinate",
+   "difficulty": 2,
+   "aliases": [
+    "Palatinate",
+    "Pfalz"
+   ]
+  },
+  {
+   "name": "Electorate of Mainz",
+   "wiki": "Electorate of Mainz",
+   "difficulty": 3,
+   "aliases": [
+    "Mainz"
+   ]
+  },
+  {
+   "name": "Electorate of Trier",
+   "wiki": "Electorate of Trier",
+   "difficulty": 3,
+   "aliases": [
+    "Trier"
+   ]
+  },
+  {
+   "name": "Electorate of Cologne",
+   "wiki": "Electorate of Cologne",
+   "difficulty": 3,
+   "aliases": [
+    "Cologne"
+   ]
+  },
+  {
+   "name": "Electorate of Bavaria",
+   "wiki": "Electorate of Bavaria",
+   "difficulty": 2,
+   "aliases": [
+    "Bavaria"
+   ]
+  },
+  {
+   "name": "Electorate of Hanover",
+   "wiki": "Electorate of Hanover",
+   "difficulty": 2,
+   "aliases": [
+    "Hanover",
+    "Brunswick-Lüneburg"
+   ]
+  },
+  {
+   "name": "Duchy of Württemberg",
+   "wiki": "Duchy of Württemberg",
+   "difficulty": 2,
+   "aliases": [
+    "Württemberg",
+    "Wurttemberg"
+   ]
+  },
+  {
+   "name": "Margraviate of Baden",
+   "wiki": "Margraviate of Baden",
+   "difficulty": 2,
+   "aliases": [
+    "Baden"
+   ]
+  },
+  {
+   "name": "Hesse-Kassel",
+   "wiki": "Landgraviate of Hesse-Kassel",
+   "difficulty": 3,
+   "aliases": [
+    "Hesse-Cassel",
+    "Landgraviate of Hesse-Kassel"
+   ]
+  },
+  {
+   "name": "Hesse-Darmstadt",
+   "wiki": "Landgraviate of Hesse-Darmstadt",
+   "difficulty": 3,
+   "aliases": [
+    "Landgraviate of Hesse-Darmstadt"
+   ]
+  },
+  {
+   "name": "Duchy of Mecklenburg-Schwerin",
+   "wiki": "Duchy of Mecklenburg-Schwerin",
+   "difficulty": 3,
+   "aliases": [
+    "Mecklenburg-Schwerin",
+    "Mecklenburg"
+   ]
+  },
+  {
+   "name": "Duchy of Holstein",
+   "wiki": "Duchy of Holstein",
+   "difficulty": 3,
+   "aliases": [
+    "Holstein"
+   ]
+  },
+  {
+   "name": "Duchy of Pomerania",
+   "wiki": "Duchy of Pomerania",
+   "difficulty": 3,
+   "aliases": [
+    "Pomerania"
+   ]
+  },
+  {
+   "name": "Duchy of Savoy",
+   "wiki": "Duchy of Savoy",
+   "difficulty": 2,
+   "aliases": [
+    "Savoy"
+   ]
+  },
+  {
+   "name": "Duchy of Milan",
+   "wiki": "Duchy of Milan",
+   "difficulty": 2,
+   "aliases": [
+    "Milan"
+   ]
+  },
+  {
+   "name": "Duchy of Lorraine",
+   "wiki": "Duchy of Lorraine",
+   "difficulty": 2,
+   "aliases": [
+    "Lorraine"
+   ]
+  },
+  {
+   "name": "Duchy of Modena and Reggio",
+   "wiki": "Duchy of Modena and Reggio",
+   "difficulty": 3,
+   "aliases": [
+    "Modena"
+   ]
+  },
+  {
+   "name": "Duchy of Mantua",
+   "wiki": "Duchy of Mantua",
+   "difficulty": 3,
+   "aliases": [
+    "Mantua"
+   ]
+  },
+  {
+   "name": "Grand Duchy of Tuscany",
+   "wiki": "Grand Duchy of Tuscany",
+   "difficulty": 2,
+   "aliases": [
+    "Tuscany"
+   ]
+  },
+  {
+   "name": "Prince-Archbishopric of Salzburg",
+   "wiki": "Prince-Archbishopric of Salzburg",
+   "difficulty": 3,
+   "aliases": [
+    "Salzburg"
+   ]
+  },
+  {
+   "name": "County of Tyrol",
+   "wiki": "County of Tyrol",
+   "difficulty": 3,
+   "aliases": [
+    "Tyrol"
+   ]
+  },
+  {
+   "name": "Duchy of Styria",
+   "wiki": "Duchy of Styria",
+   "difficulty": 3,
+   "aliases": [
+    "Styria"
+   ]
+  },
+  {
+   "name": "Duchy of Carinthia",
+   "wiki": "Duchy of Carinthia",
+   "difficulty": 3,
+   "aliases": [
+    "Carinthia"
+   ]
+  },
+  {
+   "name": "Duchy of Carniola",
+   "wiki": "Duchy of Carniola",
+   "difficulty": 3,
+   "aliases": [
+    "Carniola"
+   ]
+  },
+  {
+   "name": "Margraviate of Moravia",
+   "wiki": "Margraviate of Moravia",
+   "difficulty": 3,
+   "aliases": [
+    "Moravia"
+   ]
+  },
+  {
+   "name": "Prince-Bishopric of Liège",
+   "wiki": "Prince-Bishopric of Liège",
+   "difficulty": 3,
+   "aliases": [
+    "Liège",
+    "Liege"
+   ]
+  },
+  {
+   "name": "Prince-Bishopric of Münster",
+   "wiki": "Prince-Bishopric of Münster",
+   "difficulty": 3,
+   "aliases": [
+    "Münster",
+    "Munster"
+   ]
+  },
+  {
+   "name": "Duchy of Brabant",
+   "wiki": "Duchy of Brabant",
+   "difficulty": 3,
+   "aliases": [
+    "Brabant"
+   ]
+  },
+  {
+   "name": "Duchy of Oldenburg",
+   "wiki": "Duchy of Oldenburg",
+   "difficulty": 3,
+   "aliases": [
+    "Oldenburg",
+    "County of Oldenburg"
+   ]
+  },
+  {
+   "name": "Principality of Anhalt",
+   "wiki": "Principality of Anhalt",
+   "difficulty": 3,
+   "aliases": [
+    "Anhalt"
+   ]
+  },
+  {
+   "name": "Principality of Liechtenstein",
+   "wiki": "Liechtenstein",
+   "difficulty": 1,
+   "aliases": [
+    "Liechtenstein"
+   ]
+  },
+  {
+   "name": "Free City of Hamburg",
+   "wiki": "Free and Hanseatic City of Hamburg",
+   "difficulty": 2,
+   "aliases": [
+    "Hamburg"
+   ]
+  },
+  {
+   "name": "Free City of Lübeck",
+   "wiki": "Free City of Lübeck",
+   "difficulty": 2,
+   "aliases": [
+    "Lübeck",
+    "Lubeck"
+   ]
+  },
+  {
+   "name": "Free City of Bremen",
+   "wiki": "Free Hanseatic City of Bremen",
+   "difficulty": 2,
+   "aliases": [
+    "Bremen"
+   ]
+  },
+  {
+   "name": "Free City of Frankfurt",
+   "wiki": "Free City of Frankfurt",
+   "difficulty": 3,
+   "aliases": [
+    "Frankfurt"
+   ]
+  },
+  {
+   "name": "Free City of Nuremberg",
+   "wiki": "Free Imperial City of Nuremberg",
+   "difficulty": 3,
+   "aliases": [
+    "Nuremberg",
+    "Nürnberg"
+   ]
+  },
+  {
+   "name": "Republic of Genoa",
+   "wiki": "Republic of Genoa",
+   "difficulty": 2,
+   "aliases": [
+    "Genoa"
+   ]
+  },
+  {
+   "name": "Old Swiss Confederacy",
+   "wiki": "Old Swiss Confederacy",
+   "difficulty": 2,
+   "aliases": [
+    "Swiss Confederacy"
+   ]
+  },
+  {
+   "name": "Duchy of Brunswick-Wolfenbüttel",
+   "wiki": "Principality of Brunswick-Wolfenbüttel",
+   "difficulty": 3,
+   "aliases": [
+    "Brunswick",
+    "Brunswick-Wolfenbüttel"
+   ]
+  },
+  {
+   "name": "Duchy of Saxe-Weimar",
+   "wiki": "Saxe-Weimar",
+   "difficulty": 3,
+   "aliases": [
+    "Saxe-Weimar",
+    "Weimar"
+   ]
+  },
+  {
+   "name": "County of Nassau",
+   "wiki": "County of Nassau",
+   "difficulty": 3,
+   "aliases": [
+    "Nassau"
+   ]
+  }
+ ]
+}

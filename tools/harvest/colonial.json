@@ -1,0 +1,519 @@
+{
+ "id": "colonial",
+ "title": "Colonial & Imperial Flags",
+ "subtitle": "Flags of former colonies and protectorates",
+ "category": "historical",
+ "group": "Former Countries",
+ "folder": "Colonial",
+ "flagNote": "Colonies, protectorates and mandates of the European and Japanese empires, before independence.",
+ "ignoredWords": [
+  "colony",
+  "of",
+  "the",
+  "british",
+  "french",
+  "protectorate",
+  "crown",
+  "territory"
+ ],
+ "items": [
+  {
+   "name": "British Raj",
+   "qid": "Q129286",
+   "difficulty": 2,
+   "aliases": [
+    "British India"
+   ]
+  },
+  {
+   "name": "Belgian Congo",
+   "qid": "Q213510",
+   "difficulty": 2,
+   "aliases": [
+    "Congo Free State"
+   ]
+  },
+  {
+   "name": "German East Africa",
+   "qid": "Q153963",
+   "difficulty": 2,
+   "aliases": [
+    "Deutsch-Ostafrika"
+   ]
+  },
+  {
+   "name": "German New Guinea",
+   "qid": "Q165008",
+   "difficulty": 3
+  },
+  {
+   "name": "Kamerun",
+   "qid": "Q668294",
+   "difficulty": 3,
+   "aliases": [
+    "German Cameroon"
+   ]
+  },
+  {
+   "name": "French Equatorial Africa",
+   "qid": "Q271894",
+   "difficulty": 3
+  },
+  {
+   "name": "Southern Rhodesia",
+   "qid": "Q750583",
+   "difficulty": 2,
+   "pick": "1924"
+  },
+  {
+   "name": "Northern Rhodesia",
+   "qid": "Q953903",
+   "difficulty": 2
+  },
+  {
+   "name": "Cape Colony",
+   "qid": "Q370736",
+   "difficulty": 2
+  },
+  {
+   "name": "Colony of Natal",
+   "qid": "Q1301901",
+   "difficulty": 3,
+   "aliases": [
+    "Natal"
+   ]
+  },
+  {
+   "name": "Orange River Colony",
+   "qid": "Q1142179",
+   "difficulty": 3
+  },
+  {
+   "name": "Transvaal Colony",
+   "qid": "Q1187978",
+   "difficulty": 3
+  },
+  {
+   "name": "Gold Coast",
+   "qid": "Q503623",
+   "difficulty": 2,
+   "aliases": [
+    "Gold Coast Colony"
+   ]
+  },
+  {
+   "name": "French Morocco",
+   "qid": "Q907234",
+   "difficulty": 2,
+   "aliases": [
+    "French protectorate in Morocco"
+   ]
+  },
+  {
+   "name": "Spanish Morocco",
+   "qid": "Q457242",
+   "difficulty": 3,
+   "aliases": [
+    "Spanish protectorate in Morocco"
+   ]
+  },
+  {
+   "name": "Tangier International Zone",
+   "qid": "Q3497642",
+   "difficulty": 3,
+   "aliases": [
+    "Tangier"
+   ]
+  },
+  {
+   "name": "French Sudan",
+   "qid": "Q508014",
+   "difficulty": 3
+  },
+  {
+   "name": "French Togoland",
+   "qid": "Q797214",
+   "difficulty": 3
+  },
+  {
+   "name": "British Somaliland",
+   "qid": "Q662653",
+   "difficulty": 2
+  },
+  {
+   "name": "Kenya Colony",
+   "qid": "Q2538511",
+   "difficulty": 2,
+   "aliases": [
+    "East Africa Protectorate",
+    "British Kenya"
+   ]
+  },
+  {
+   "name": "Tanganyika Territory",
+   "qid": "Q158725",
+   "difficulty": 2,
+   "aliases": [
+    "Tanganyika"
+   ]
+  },
+  {
+   "name": "Colonial Nigeria",
+   "qid": "Q2046345",
+   "difficulty": 2,
+   "aliases": [
+    "British Nigeria"
+   ]
+  },
+  {
+   "name": "Southern Nigeria Protectorate",
+   "qid": "Q2062030",
+   "difficulty": 3,
+   "aliases": [
+    "Southern Nigeria"
+   ]
+  },
+  {
+   "name": "Lagos Colony",
+   "qid": "Q472146",
+   "difficulty": 3,
+   "aliases": [
+    "Lagos"
+   ]
+  },
+  {
+   "name": "Gambia Colony and Protectorate",
+   "qid": "Q3557236",
+   "difficulty": 3,
+   "aliases": [
+    "British Gambia"
+   ]
+  },
+  {
+   "name": "Sierra Leone Colony",
+   "qid": "Q30059027",
+   "difficulty": 3,
+   "aliases": [
+    "British Sierra Leone"
+   ],
+   "pick": "1916"
+  },
+  {
+   "name": "Colony of Aden",
+   "qid": "Q49910",
+   "difficulty": 3,
+   "aliases": [
+    "Aden"
+   ]
+  },
+  {
+   "name": "British Mauritius",
+   "qid": "Q12053604",
+   "difficulty": 3
+  },
+  {
+   "name": "Malagasy Protectorate",
+   "qid": "Q3951019",
+   "difficulty": 3,
+   "aliases": [
+    "Madagascar Protectorate"
+   ]
+  },
+  {
+   "name": "Witu Protectorate",
+   "qid": "Q2442280",
+   "difficulty": 3,
+   "aliases": [
+    "Wituland"
+   ]
+  },
+  {
+   "name": "Russian America",
+   "qid": "Q910495",
+   "difficulty": 2,
+   "aliases": [
+    "Russian-American Company"
+   ]
+  },
+  {
+   "name": "New Netherland",
+   "qid": "Q382593",
+   "difficulty": 3
+  },
+  {
+   "name": "Colony of Virginia",
+   "qid": "Q1070529",
+   "difficulty": 3,
+   "aliases": [
+    "Virginia Colony"
+   ],
+   "pick": "after 1714"
+  },
+  {
+   "name": "Newfoundland Colony",
+   "qid": "Q2984260",
+   "difficulty": 3,
+   "aliases": [
+    "Newfoundland"
+   ]
+  },
+  {
+   "name": "Colony of British Columbia",
+   "qid": "Q918861",
+   "difficulty": 3,
+   "aliases": [
+    "British Columbia Colony"
+   ]
+  },
+  {
+   "name": "Colony of Vancouver Island",
+   "qid": "Q2510000",
+   "difficulty": 3,
+   "aliases": [
+    "Vancouver Island"
+   ]
+  },
+  {
+   "name": "British Honduras",
+   "qid": "Q1643555",
+   "difficulty": 2,
+   "pick": "1919–1981"
+  },
+  {
+   "name": "British Guiana",
+   "qid": "Q918126",
+   "difficulty": 2,
+   "pick": "1906–1919"
+  },
+  {
+   "name": "Colony of Jamaica",
+   "qid": "Q2526023",
+   "difficulty": 3,
+   "aliases": [
+    "British Jamaica"
+   ],
+   "pick": "1957–1962"
+  },
+  {
+   "name": "Bahama Islands",
+   "qid": "Q21815946",
+   "difficulty": 3
+  },
+  {
+   "name": "Colony of Saint Lucia",
+   "qid": "Q15238409",
+   "difficulty": 3,
+   "aliases": [
+    "British Saint Lucia"
+   ]
+  },
+  {
+   "name": "British Leeward Islands",
+   "qid": "Q1796551",
+   "difficulty": 3,
+   "aliases": [
+    "Leeward Islands"
+   ]
+  },
+  {
+   "name": "British Windward Islands",
+   "qid": "Q2660774",
+   "difficulty": 3,
+   "aliases": [
+    "Windward Islands"
+   ],
+   "pick": "1886"
+  },
+  {
+   "name": "Saint Christopher-Nevis-Anguilla",
+   "qid": "Q1637975",
+   "difficulty": 3,
+   "aliases": [
+    "St Kitts-Nevis-Anguilla"
+   ]
+  },
+  {
+   "name": "Dutch Brazil",
+   "qid": "Q221357",
+   "difficulty": 3,
+   "aliases": [
+    "New Holland"
+   ]
+  },
+  {
+   "name": "Darien Scheme",
+   "qid": "Q1166080",
+   "difficulty": 3,
+   "aliases": [
+    "Company of Scotland"
+   ]
+  },
+  {
+   "name": "Dutch Gold Coast",
+   "qid": "Q770776",
+   "difficulty": 3,
+   "aliases": [
+    "Dutch West India Company"
+   ]
+  },
+  {
+   "name": "Dutch Formosa",
+   "qid": "Q699446",
+   "difficulty": 3,
+   "aliases": [
+    "Dutch East India Company"
+   ]
+  },
+  {
+   "name": "Company rule in India",
+   "qid": "Q2001966",
+   "difficulty": 2,
+   "aliases": [
+    "East India Company"
+   ]
+  },
+  {
+   "name": "British Ceylon",
+   "qid": "Q918153",
+   "difficulty": 2,
+   "aliases": [
+    "Ceylon"
+   ]
+  },
+  {
+   "name": "British Burma",
+   "qid": "Q2376315",
+   "difficulty": 2,
+   "aliases": [
+    "British rule in Myanmar"
+   ]
+  },
+  {
+   "name": "Straits Settlements",
+   "qid": "Q376178",
+   "difficulty": 2
+  },
+  {
+   "name": "Colony of Singapore",
+   "qid": "Q4373718",
+   "difficulty": 2,
+   "aliases": [
+    "British Singapore"
+   ]
+  },
+  {
+   "name": "British North Borneo",
+   "qid": "Q1147441",
+   "difficulty": 2,
+   "aliases": [
+    "North Borneo"
+   ]
+  },
+  {
+   "name": "Crown Colony of Sarawak",
+   "qid": "Q5589708",
+   "difficulty": 3,
+   "aliases": [
+    "Sarawak"
+   ]
+  },
+  {
+   "name": "British Hong Kong",
+   "qid": "Q1054923",
+   "difficulty": 1,
+   "aliases": [
+    "Hong Kong"
+   ]
+  },
+  {
+   "name": "Portuguese Macau",
+   "qid": "Q3916279",
+   "difficulty": 2,
+   "aliases": [
+    "Macau"
+   ]
+  },
+  {
+   "name": "Japanese Taiwan",
+   "qid": "Q137816",
+   "difficulty": 2,
+   "aliases": [
+    "Taiwan under Japanese rule"
+   ]
+  },
+  {
+   "name": "French Cambodia",
+   "qid": "Q3173090",
+   "difficulty": 3,
+   "aliases": [
+    "French Protectorate of Cambodia"
+   ]
+  },
+  {
+   "name": "Guangzhouwan",
+   "qid": "Q1506615",
+   "difficulty": 3,
+   "aliases": [
+    "Kwangchowan"
+   ]
+  },
+  {
+   "name": "Crown Colony of Malta",
+   "qid": "Q6744657",
+   "difficulty": 2,
+   "aliases": [
+    "British Malta"
+   ]
+  },
+  {
+   "name": "British Cyprus",
+   "qid": "Q15240466",
+   "difficulty": 2,
+   "pick": "1922–1960"
+  },
+  {
+   "name": "Ionian Islands",
+   "qid": "Q1063498",
+   "difficulty": 3,
+   "aliases": [
+    "United States of the Ionian Islands"
+   ]
+  },
+  {
+   "name": "Saar Protectorate",
+   "qid": "Q310293",
+   "difficulty": 2,
+   "aliases": [
+    "Saar"
+   ]
+  },
+  {
+   "name": "Colony of Fiji",
+   "qid": "Q5148320",
+   "difficulty": 2,
+   "aliases": [
+    "British Fiji"
+   ]
+  },
+  {
+   "name": "Gilbert and Ellice Islands",
+   "qid": "Q1050859",
+   "difficulty": 3
+  },
+  {
+   "name": "British Solomon Islands",
+   "qid": "Q13410267",
+   "difficulty": 3
+  },
+  {
+   "name": "Van Diemen's Land",
+   "qid": "Q1780114",
+   "difficulty": 3
+  },
+  {
+   "name": "Colony of Victoria",
+   "qid": "Q56850459",
+   "difficulty": 3
+  }
+ ]
+}

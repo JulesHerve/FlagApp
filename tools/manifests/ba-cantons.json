@@ -1,0 +1,120 @@
+{
+  "id": "ba-cantons",
+  "title": "Bosnia and Herzegovina — Entities & Cantons",
+  "subtitle": "2 entities, Brčko and 10 cantons",
+  "category": "subnational",
+  "country": "BA",
+  "group": "Cantons",
+  "folder": "BosniaCantons",
+  "ignoredWords": [
+    "canton",
+    "of",
+    "the",
+    "district"
+  ],
+  "source": "none",
+  "flags": "custom",
+  "regions": [
+    {
+      "id": "HERZEGOVINA-NERETVA-CANTON",
+      "name": "Herzegovina-Neretva Canton",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Flag_of_Herzegovina-Neretva.svg/500px-Flag_of_Herzegovina-Neretva.svg.png",
+      "aliases": [
+        "Herzegovina-Neretva"
+      ]
+    },
+    {
+      "id": "UNA-SANA-CANTON",
+      "name": "Una-Sana Canton",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Flag_of_Una-Sana.svg/500px-Flag_of_Una-Sana.svg.png",
+      "aliases": [
+        "Una-Sana"
+      ]
+    },
+    {
+      "id": "POSAVINA-CANTON",
+      "name": "Posavina Canton",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Flag_of_Posavina.svg/500px-Flag_of_Posavina.svg.png",
+      "aliases": [
+        "Posavina"
+      ]
+    },
+    {
+      "id": "WEST-HERZEGOVINA-CANTON",
+      "name": "West Herzegovina Canton",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Flag_of_the_Croatian_Republic_of_Herzeg-Bosnia.svg/500px-Flag_of_the_Croatian_Republic_of_Herzeg-Bosnia.svg.png",
+      "aliases": [
+        "West Herzegovina"
+      ]
+    },
+    {
+      "id": "CENTRAL-BOSNIA-CANTON",
+      "name": "Central Bosnia Canton",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Flag_of_Central_Bosnia.svg/500px-Flag_of_Central_Bosnia.svg.png",
+      "aliases": [
+        "Central Bosnia"
+      ]
+    },
+    {
+      "id": "ZENICA-DOBOJ-CANTON",
+      "name": "Zenica-Doboj Canton",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Flag_of_Zenica-Doboj.svg/500px-Flag_of_Zenica-Doboj.svg.png",
+      "aliases": [
+        "Zenica-Doboj"
+      ]
+    },
+    {
+      "id": "TUZLA-CANTON",
+      "name": "Tuzla Canton",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Flag_of_Tuzla_Canton.svg/500px-Flag_of_Tuzla_Canton.svg.png",
+      "aliases": [
+        "Tuzla"
+      ]
+    },
+    {
+      "id": "SARAJEVO-CANTON",
+      "name": "Sarajevo Canton",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Flag_of_Sarajevo_Canton.svg/500px-Flag_of_Sarajevo_Canton.svg.png",
+      "aliases": [
+        "Sarajevo"
+      ]
+    },
+    {
+      "id": "BOSNIAN-PODRINJE-CANTON",
+      "name": "Bosnian-Podrinje Canton",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Flag_of_Bosnian_Podrinje.svg/500px-Flag_of_Bosnian_Podrinje.svg.png",
+      "aliases": [
+        "Bosnian Podrinje"
+      ]
+    },
+    {
+      "id": "BA-SRP",
+      "name": "Republika Srpska",
+      "difficulty": 2,
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/BA/BA-SRP.svg",
+      "aliases": [
+        "RS",
+        "Serb Republic"
+      ]
+    },
+    {
+      "id": "BA-BRC",
+      "name": "Brčko District",
+      "difficulty": 3,
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/BA/BA-BRC.svg",
+      "aliases": [
+        "Brcko",
+        "Brčko"
+      ]
+    }
+  ]
+}
