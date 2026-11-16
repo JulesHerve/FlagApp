@@ -222,6 +222,10 @@
    "difficulty": 3,
    "aliases": [
     "Socialist Autonomous Province of Vojvodina"
+   ],
+   "files": [
+    "Flag of SAP Vojvodina.svg",
+    "Flag of the Socialist Autonomous Province of Vojvodina.svg"
    ]
   },
   {
@@ -238,6 +242,9 @@
    "difficulty": 3,
    "aliases": [
     "SSR (Slovakia)"
+   ],
+   "files": [
+    "Flag of the Slovak Socialist Republic.svg"
    ]
   }
  ]

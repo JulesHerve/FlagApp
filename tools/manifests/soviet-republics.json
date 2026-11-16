@@ -1,0 +1,255 @@
+{
+  "id": "soviet-republics",
+  "title": "Soviet & Yugoslav Republics",
+  "subtitle": "Republics of the USSR, Yugoslavia and Czechoslovakia",
+  "category": "historical",
+  "group": "Former Countries",
+  "folder": "SovietRepublics",
+  "flagNote": "The flags each republic flew in its last decades as part of the federation.",
+  "ignoredWords": [
+    "ssr",
+    "sfsr",
+    "sr",
+    "sap",
+    "soviet",
+    "socialist",
+    "republic",
+    "of",
+    "the",
+    "federative",
+    "autonomous",
+    "province"
+  ],
+  "source": "none",
+  "flags": "custom",
+  "regions": [
+    {
+      "id": "RUSSIAN-SFSR",
+      "name": "Russian SFSR",
+      "difficulty": 1,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Flag_of_the_Russian_Soviet_Federative_Socialist_Republic_%281918%E2%80%931925%29.svg/500px-Flag_of_the_Russian_Soviet_Federative_Socialist_Republic_%281918%E2%80%931925%29.svg.png",
+      "aliases": [
+        "RSFSR",
+        "Soviet Russia"
+      ]
+    },
+    {
+      "id": "UKRAINIAN-SSR",
+      "name": "Ukrainian SSR",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Flag_of_the_Ukrainian_Soviet_Socialist_Republic_%281937%E2%80%931949%29.svg/500px-Flag_of_the_Ukrainian_Soviet_Socialist_Republic_%281937%E2%80%931949%29.svg.png",
+      "aliases": [
+        "Soviet Ukraine"
+      ]
+    },
+    {
+      "id": "BYELORUSSIAN-SSR",
+      "name": "Byelorussian SSR",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Flag_of_the_Byelorussian_Soviet_Socialist_Republic_%281951%E2%80%931991%29.svg/500px-Flag_of_the_Byelorussian_Soviet_Socialist_Republic_%281951%E2%80%931991%29.svg.png",
+      "aliases": [
+        "Belorussian SSR",
+        "Soviet Belarus"
+      ]
+    },
+    {
+      "id": "UZBEK-SSR",
+      "name": "Uzbek SSR",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Flag_of_the_Uzbek_Soviet_Socialist_Republic_%281952%E2%80%931991%29.svg/500px-Flag_of_the_Uzbek_Soviet_Socialist_Republic_%281952%E2%80%931991%29.svg.png",
+      "aliases": [
+        "Soviet Uzbekistan"
+      ]
+    },
+    {
+      "id": "KAZAKH-SSR",
+      "name": "Kazakh SSR",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Flag_of_the_Kazakh_Soviet_Socialist_Republic_%281953%E2%80%931991%29%3B_Flag_of_Kazakhstan_%281991%E2%80%931992%29.svg/500px-Flag_of_the_Kazakh_Soviet_Socialist_Republic_%281953%E2%80%931991%29%3B_Flag_of_Kazakhstan_%281991%E2%80%931992%29.svg.png",
+      "aliases": [
+        "Soviet Kazakhstan"
+      ]
+    },
+    {
+      "id": "GEORGIAN-SSR",
+      "name": "Georgian SSR",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Flag_of_the_Georgian_Soviet_Socialist_Republic_%281922%E2%80%931937%29.svg/500px-Flag_of_the_Georgian_Soviet_Socialist_Republic_%281922%E2%80%931937%29.svg.png",
+      "aliases": [
+        "Soviet Georgia"
+      ]
+    },
+    {
+      "id": "AZERBAIJAN-SSR",
+      "name": "Azerbaijan SSR",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Flag_of_the_Azerbaijan_Soviet_Socialist_Republic_%281920%E2%80%931921%29.svg/500px-Flag_of_the_Azerbaijan_Soviet_Socialist_Republic_%281920%E2%80%931921%29.svg.png",
+      "aliases": [
+        "Soviet Azerbaijan"
+      ]
+    },
+    {
+      "id": "LITHUANIAN-SSR",
+      "name": "Lithuanian SSR",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Flag_of_the_Lithuanian_Soviet_Socialist_Republic_%281953%E2%80%931988%29.svg/500px-Flag_of_the_Lithuanian_Soviet_Socialist_Republic_%281953%E2%80%931988%29.svg.png",
+      "aliases": [
+        "Soviet Lithuania"
+      ]
+    },
+    {
+      "id": "MOLDAVIAN-SSR",
+      "name": "Moldavian SSR",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Flag_of_the_Moldavian_Soviet_Socialist_Republic_%281990%29.svg/500px-Flag_of_the_Moldavian_Soviet_Socialist_Republic_%281990%29.svg.png",
+      "aliases": [
+        "Soviet Moldavia"
+      ]
+    },
+    {
+      "id": "LATVIAN-SSR",
+      "name": "Latvian SSR",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Flag_of_the_Latvian_Soviet_Socialist_Republic_%281953%E2%80%931990%29.svg/500px-Flag_of_the_Latvian_Soviet_Socialist_Republic_%281953%E2%80%931990%29.svg.png",
+      "aliases": [
+        "Soviet Latvia"
+      ]
+    },
+    {
+      "id": "KIRGHIZ-SSR",
+      "name": "Kirghiz SSR",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Flag_of_the_Kirghiz_Soviet_Socialist_Republic_%281952%E2%80%931991%29%3B_Flag_of_Kyrgyzstan_%281991%E2%80%931992%29.svg/500px-Flag_of_the_Kirghiz_Soviet_Socialist_Republic_%281952%E2%80%931991%29%3B_Flag_of_Kyrgyzstan_%281991%E2%80%931992%29.svg.png",
+      "aliases": [
+        "Kyrgyz SSR",
+        "Soviet Kyrgyzstan"
+      ]
+    },
+    {
+      "id": "TAJIK-SSR",
+      "name": "Tajik SSR",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Flag_of_the_Tajik_Soviet_Socialist_Republic_%281953%E2%80%931991%29%2C_Flag_of_Tajikistan_%281991%E2%80%931992%29.svg/500px-Flag_of_the_Tajik_Soviet_Socialist_Republic_%281953%E2%80%931991%29%2C_Flag_of_Tajikistan_%281991%E2%80%931992%29.svg.png",
+      "aliases": [
+        "Soviet Tajikistan"
+      ]
+    },
+    {
+      "id": "ARMENIAN-SSR",
+      "name": "Armenian SSR",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Flag_of_the_Armenian_Soviet_Socialist_Republic_%281952%E2%80%931990%29.svg/500px-Flag_of_the_Armenian_Soviet_Socialist_Republic_%281952%E2%80%931990%29.svg.png",
+      "aliases": [
+        "Soviet Armenia"
+      ]
+    },
+    {
+      "id": "TURKMEN-SSR",
+      "name": "Turkmen SSR",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Flag_of_the_Turkmen_Soviet_Socialist_Republic_%281974%E2%80%931991%29%2C_Flag_of_Turkmenistan_%281991%E2%80%931992%29.svg/500px-Flag_of_the_Turkmen_Soviet_Socialist_Republic_%281974%E2%80%931991%29%2C_Flag_of_Turkmenistan_%281991%E2%80%931992%29.svg.png",
+      "aliases": [
+        "Soviet Turkmenistan"
+      ]
+    },
+    {
+      "id": "ESTONIAN-SSR",
+      "name": "Estonian SSR",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Flag_of_the_Estonian_Soviet_Socialist_Republic_%281953%E2%80%931990%29.svg/500px-Flag_of_the_Estonian_Soviet_Socialist_Republic_%281953%E2%80%931990%29.svg.png",
+      "aliases": [
+        "Soviet Estonia"
+      ]
+    },
+    {
+      "id": "KARELO-FINNISH-SSR",
+      "name": "Karelo-Finnish SSR",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Flag_of_the_Karelo-Finnish_Soviet_Socialist_Republic_%281953%E2%80%931956%29.svg/500px-Flag_of_the_Karelo-Finnish_Soviet_Socialist_Republic_%281953%E2%80%931956%29.svg.png",
+      "aliases": [
+        "Karelian SSR"
+      ]
+    },
+    {
+      "id": "TRANSCAUCASIAN-SFSR",
+      "name": "Transcaucasian SFSR",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Flag_of_the_Transcaucasian_SFSR.svg/500px-Flag_of_the_Transcaucasian_SFSR.svg.png",
+      "aliases": [
+        "ZSFSR"
+      ]
+    },
+    {
+      "id": "SR-SERBIA",
+      "name": "SR Serbia",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Flag_of_Montenegro_%281946%E2%80%931993%29%2C_Flag_of_Serbia_%281947%E2%80%931992%29.svg/500px-Flag_of_Montenegro_%281946%E2%80%931993%29%2C_Flag_of_Serbia_%281947%E2%80%931992%29.svg.png",
+      "aliases": [
+        "Socialist Republic of Serbia"
+      ]
+    },
+    {
+      "id": "SR-CROATIA",
+      "name": "SR Croatia",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Flag_of_Croatia_%281947%E2%80%931990%29.svg/500px-Flag_of_Croatia_%281947%E2%80%931990%29.svg.png",
+      "aliases": [
+        "Socialist Republic of Croatia"
+      ]
+    },
+    {
+      "id": "SR-SLOVENIA",
+      "name": "SR Slovenia",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Flag_of_Slovenia_%281945%E2%80%931991%29.svg/500px-Flag_of_Slovenia_%281945%E2%80%931991%29.svg.png",
+      "aliases": [
+        "Socialist Republic of Slovenia"
+      ]
+    },
+    {
+      "id": "SR-BOSNIA-AND-HERZEGOVINA",
+      "name": "SR Bosnia and Herzegovina",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Flag_of_Bosnia_and_Herzegovina_%281946%E2%80%931992%29.svg/500px-Flag_of_Bosnia_and_Herzegovina_%281946%E2%80%931992%29.svg.png",
+      "aliases": [
+        "Socialist Republic of Bosnia and Herzegovina"
+      ]
+    },
+    {
+      "id": "SR-MACEDONIA",
+      "name": "SR Macedonia",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Flag_of_the_Socialist_Republic_of_Macedonia_%281946%E2%80%931991%29%3B_Flag_of_North_Macedonia_%281991-1992%29.svg/500px-Flag_of_the_Socialist_Republic_of_Macedonia_%281946%E2%80%931991%29%3B_Flag_of_North_Macedonia_%281991-1992%29.svg.png",
+      "aliases": [
+        "Socialist Republic of Macedonia"
+      ]
+    },
+    {
+      "id": "SR-MONTENEGRO",
+      "name": "SR Montenegro",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Flag_of_Montenegro_%281946%E2%80%931993%29%2C_Flag_of_Serbia_%281947%E2%80%931992%29.svg/500px-Flag_of_Montenegro_%281946%E2%80%931993%29%2C_Flag_of_Serbia_%281947%E2%80%931992%29.svg.png",
+      "aliases": [
+        "Socialist Republic of Montenegro"
+      ]
+    },
+    {
+      "id": "SAP-KOSOVO",
+      "name": "SAP Kosovo",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Flag_of_Montenegro_%281946%E2%80%931993%29%2C_Flag_of_Serbia_%281947%E2%80%931992%29.svg/500px-Flag_of_Montenegro_%281946%E2%80%931993%29%2C_Flag_of_Serbia_%281947%E2%80%931992%29.svg.png",
+      "aliases": [
+        "Socialist Autonomous Province of Kosovo"
+      ]
+    },
+    {
+      "id": "CZECH-SOCIALIST-REPUBLIC",
+      "name": "Czech Socialist Republic",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Flag_of_Bohemia.svg/500px-Flag_of_Bohemia.svg.png",
+      "aliases": [
+        "ČSR"
+      ]
+    }
+  ]
+}
