@@ -7,14 +7,16 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { setAchievementScreenShowing } from '@/components/AchievementUnlocked';
 import { Icon } from '@/components/Icon';
-import { achievementProgress, ACHIEVEMENTS, groupOf, nextInGroup, type Achievement } from '@/lib/achievements';
+import { achievementProgress, ACHIEVEMENTS, nextInGroup, type Achievement } from '@/lib/achievements';
 import { haptics } from '@/lib/haptics';
 import { dismissAnnouncement, useAnnouncements } from '@/services/activity';
 import { useAchievementStats } from '@/state/achievementStats';
 import { useAppStore } from '@/state/store';
 import { Fonts, Tinctures } from '@/theme';
 
-const CONFETTI_COLOURS = ['#FFD21E', '#FF5A3C', '#2BB5F7', '#8BE33A', '#A685F0', '#FF6FAE', '#FFFFFF'];
+/** Every unlock is in Or, whatever its group. */
+const OR = '#FFD21E';
+const CONFETTI_COLOURS = ['#FFD21E', '#D6D2CC', '#FFFFFF', '#A39E98', '#FFD21E', '#615D59', '#F2BF00'];
 const BURST = 70;
 const RAIN = 28;
 const BURST_SECONDS = 3.2;
@@ -54,7 +56,6 @@ function Celebration({ achievement, onContinue }: { achievement: Achievement; on
   const { width, height } = useWindowDimensions();
   const stats = useAchievementStats();
   const unlocks = useAppStore((s) => s.achievements);
-  const group = groupOf(achievement.id);
   const earnedIDs = useMemo(() => new Set([...Object.keys(unlocks), achievement.id]), [unlocks, achievement.id]);
   const next = nextInGroup(achievement.id, earnedIDs);
   const [reduceMotion, setReduceMotion] = useState(false);
@@ -81,7 +82,7 @@ function Celebration({ achievement, onContinue }: { achievement: Achievement; on
       {!reduceMotion && <ConfettiBurst key={burst} origin={badgeCentre} />}
 
       <View style={styles.content} accessibilityViewIsModal>
-        <Text style={[styles.kicker, { color: group.color }]} accessibilityRole="header">ACHIEVEMENT UNLOCKED</Text>
+        <Text style={[styles.kicker, { color: OR }]} accessibilityRole="header">Achievement unlocked</Text>
 
         <Pressable onPress={again} accessibilityRole="button" accessibilityLabel={`${achievement.title} badge. Tap for more confetti.`}>
           <Animated.View
@@ -91,8 +92,8 @@ function Celebration({ achievement, onContinue }: { achievement: Achievement; on
                 { rotate: pop.interpolate({ inputRange: [0, 1], outputRange: ['-30deg', '0deg'] }) },
               ],
             }}>
-            <View style={[styles.ring, { width: badgeSize + 24, height: badgeSize + 24, borderRadius: (badgeSize + 24) / 2, borderColor: `${group.color}55` }]}>
-              <View style={[styles.badge, { width: badgeSize, height: badgeSize, borderRadius: badgeSize / 2, backgroundColor: group.color }]}>
+            <View style={[styles.ring, { width: badgeSize + 24, height: badgeSize + 24, borderRadius: (badgeSize + 24) / 2, borderColor: `${OR}55` }]}>
+              <View style={[styles.badge, { width: badgeSize, height: badgeSize, borderRadius: badgeSize / 2, backgroundColor: OR }]}>
                 <Icon name={achievement.icon} size={badgeSize * 0.42} color={Tinctures.sable} />
               </View>
             </View>
@@ -105,13 +106,13 @@ function Celebration({ achievement, onContinue }: { achievement: Achievement; on
         </View>
 
         <View style={{ alignSelf: 'stretch', gap: 8 }}>
-          <Text style={styles.count}>{earnedIDs.size} OF {ACHIEVEMENTS.length} EARNED</Text>
+          <Text style={styles.count}>{earnedIDs.size} of {ACHIEVEMENTS.length} earned</Text>
           <View style={styles.segments} accessibilityElementsHidden>
             {ACHIEVEMENTS.map((a) => (
               <View
                 key={a.id}
                 style={[styles.segment, {
-                  backgroundColor: a.id === achievement.id ? group.color : earnedIDs.has(a.id) ? '#FFFFFF' : '#FFFFFF26',
+                  backgroundColor: a.id === achievement.id ? OR : earnedIDs.has(a.id) ? '#FFFFFF' : '#FFFFFF26',
                 }]}
               />
             ))}
@@ -120,15 +121,15 @@ function Celebration({ achievement, onContinue }: { achievement: Achievement; on
 
         {next && (
           <View style={styles.next}>
-            <View style={[styles.nextIcon, { borderColor: group.color }]}>
-              <Icon name={next.icon} size={20} color={group.color} />
+            <View style={[styles.nextIcon, { borderColor: OR }]}>
+              <Icon name={next.icon} size={20} color={OR} />
             </View>
             <View style={{ flex: 1, gap: 2 }}>
-              <Text style={styles.nextKicker}>NEXT UP</Text>
+              <Text style={styles.nextKicker}>Next up</Text>
               <Text style={styles.nextTitle}>{next.title}</Text>
               <Text style={styles.nextDetail}>{next.detail}</Text>
               <View style={styles.nextTrack}>
-                <View style={{ width: `${Math.round(achievementProgress(next, stats) * 100)}%`, height: '100%', backgroundColor: group.color }} />
+                <View style={{ width: `${Math.round(achievementProgress(next, stats) * 100)}%`, height: '100%', backgroundColor: OR }} />
               </View>
             </View>
           </View>
@@ -142,7 +143,7 @@ function Celebration({ achievement, onContinue }: { achievement: Achievement; on
         </Pressable>
         <Pressable
           onPress={onContinue}
-          style={({ pressed }) => [styles.button, { backgroundColor: '#FFFFFF' }, pressed && { opacity: 0.8 }]}
+          style={({ pressed }) => [styles.button, { backgroundColor: OR }, pressed && { opacity: 0.8 }]}
           accessibilityRole="button">
           <Text style={[styles.buttonText, { color: Tinctures.sable }]}>Continue</Text>
         </Pressable>
@@ -279,24 +280,24 @@ function ConfettiRain({ width, height }: { width: number; height: number }) {
 }
 
 const styles = StyleSheet.create({
-  backdrop: { flex: 1, backgroundColor: 'rgba(18,19,22,0.97)', paddingHorizontal: 24, justifyContent: 'space-between' },
+  backdrop: { flex: 1, backgroundColor: '#141312', paddingHorizontal: 24, justifyContent: 'space-between' },
   content: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 22, maxWidth: 440, alignSelf: 'center', width: '100%' },
-  kicker: { fontFamily: Fonts.monoBold, fontSize: 12, letterSpacing: 2.4 },
+  kicker: { fontFamily: Fonts.bold, fontSize: 15 },
   ring: { borderWidth: 2, borderStyle: 'dashed', alignItems: 'center', justifyContent: 'center' },
-  badge: { borderWidth: 3, borderColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center' },
-  title: { fontFamily: Fonts.display, fontSize: 34, color: '#FFFFFF', textAlign: 'center' },
+  badge: { alignItems: 'center', justifyContent: 'center', shadowColor: '#FFD21E', shadowOpacity: 0.35, shadowRadius: 24, shadowOffset: { width: 0, height: 0 } },
+  title: { fontFamily: Fonts.display, fontSize: 36, letterSpacing: -1, color: '#FFFFFF', textAlign: 'center' },
   detail: { fontFamily: Fonts.body, fontSize: 16, color: '#FFFFFFB3', textAlign: 'center' },
-  count: { fontFamily: Fonts.mono, fontSize: 11, color: '#FFFFFF99', letterSpacing: 1, textAlign: 'center' },
-  segments: { flexDirection: 'row', gap: 2, height: 8 },
+  count: { fontFamily: Fonts.semibold, fontSize: 13, color: '#FFFFFFB3' },
+  segments: { flexDirection: 'row', gap: 3, height: 5 },
   segment: { flex: 1, borderRadius: 2 },
-  next: { alignSelf: 'stretch', flexDirection: 'row', gap: 12, padding: 14, borderRadius: 18, backgroundColor: '#FFFFFF14' },
+  next: { alignSelf: 'stretch', flexDirection: 'row', gap: 12, padding: 16, borderRadius: 18, backgroundColor: '#262422' },
   nextIcon: { width: 40, height: 40, borderRadius: 20, borderWidth: 1.5, borderStyle: 'dashed', alignItems: 'center', justifyContent: 'center' },
-  nextKicker: { fontFamily: Fonts.mono, fontSize: 11, letterSpacing: 1.2, color: '#FFFFFF80' },
-  nextTitle: { fontFamily: Fonts.displayBold, fontSize: 16, color: '#FFFFFF' },
+  nextKicker: { fontFamily: Fonts.semibold, fontSize: 12, color: '#FFFFFF80' },
+  nextTitle: { fontFamily: Fonts.bold, fontSize: 18, color: '#FFFFFF' },
   nextDetail: { fontFamily: Fonts.body, fontSize: 13, color: '#FFFFFFB3' },
   nextTrack: { height: 4, borderRadius: 2, backgroundColor: '#FFFFFF26', overflow: 'hidden', marginTop: 6 },
   buttons: { gap: 10, maxWidth: 440, alignSelf: 'center', width: '100%' },
   button: { flexDirection: 'row', gap: 8, alignItems: 'center', justifyContent: 'center', paddingVertical: 15, borderRadius: 16 },
-  shareButton: { borderWidth: 1.5, borderColor: '#FFFFFF66' },
+  shareButton: { borderWidth: 1, borderColor: '#615D59', backgroundColor: '#1F1E1C' },
   buttonText: { fontFamily: Fonts.semibold, fontSize: 17 },
 });

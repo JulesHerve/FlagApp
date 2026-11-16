@@ -9,7 +9,7 @@ import type { FlagSource } from '@/data/types';
 import { flagShape, flagSignatures, flagTone } from '@/data/directory';
 import { flagRatio, placeOf, tincturesOf } from '@/lib/specimen';
 import { MYSTERY_CLUES, MYSTERY_POINTS, type GameMode } from '@/lib/quiz';
-import { Brights, Fonts, usePalette } from '@/theme';
+import { Fonts, SWATCHES, usePalette, type Swatch } from '@/theme';
 
 import { FramedFlag } from './ColourField';
 import { Icon } from './Icon';
@@ -17,20 +17,20 @@ import { Icon } from './Icon';
 const ink = '#121316';
 
 /** Each game mode's colour, for its icon tile. */
-export const MODE_COLOURS: Record<GameMode, string> = {
-  flagToName: Brights.sun,
-  nameToFlag: Brights.sky,
-  typeName: Brights.lime,
-  findOnMap: Brights.teal,
-  mystery: Brights.violet,
-  duel: Brights.rose,
+export const MODE_COLOURS: Record<GameMode, Swatch> = {
+  flagToName: SWATCHES[0],
+  nameToFlag: SWATCHES[1],
+  typeName: SWATCHES[2],
+  mystery: SWATCHES[0],
+  duel: SWATCHES[1],
+  findOnMap: SWATCHES[2],
 };
 
 /** A game mode's icon on its colour, in a rounded square. */
 export function ModeIcon({ mode, icon, size = 36 }: { mode: GameMode; icon: string; size?: number }) {
   return (
-    <View style={{ width: size, height: size, borderRadius: size * 0.3, backgroundColor: MODE_COLOURS[mode], alignItems: 'center', justifyContent: 'center' }}>
-      <Icon name={icon} size={size * 0.52} color={ink} />
+    <View style={{ width: size, height: size, borderRadius: size * 0.3, backgroundColor: MODE_COLOURS[mode].background, alignItems: 'center', justifyContent: 'center' }}>
+      <Icon name={icon} size={size * 0.52} color={MODE_COLOURS[mode].foreground} />
     </View>
   );
 }
@@ -51,13 +51,22 @@ export function QuizFlag({ flag, width, height = width * 0.64, style }: {
 }
 
 /** A ✓ or ✗ in a circle, so right and wrong never rely on colour alone. */
-export function ResultBadge({ correct, size = 24, style }: { correct: boolean; size?: number; style?: StyleProp<ViewStyle> }) {
-  const palette = usePalette();
+export function ResultBadge({ correct, size = 24, onOption, style }: {
+  correct: boolean;
+  size?: number;
+  /** Sitting on an answered option (Or or Sable): the inverse colours, so it stands out. */
+  onOption?: boolean;
+  style?: StyleProp<ViewStyle>;
+}) {
+  // Right: Or with a Sable tick (Sable with an Or tick on an Or option). Wrong: Sable with a
+  // white cross (white with a Sable cross on a Sable option).
+  const background = correct ? (onOption ? '#141312' : '#FFD21E') : onOption ? '#FFFFFF' : '#141312';
+  const foreground = correct ? (onOption ? '#FFD21E' : '#141312') : onOption ? '#141312' : '#FFFFFF';
   return (
     <View
-      style={[{ width: size, height: size, borderRadius: size / 2, backgroundColor: palette.card, alignItems: 'center', justifyContent: 'center' }, style]}
+      style={[{ width: size, height: size, borderRadius: size / 2, backgroundColor: background, alignItems: 'center', justifyContent: 'center' }, style]}
       accessibilityLabel={correct ? 'Right' : 'Wrong'}>
-      <Icon name={correct ? 'checkmarkCircle' : 'xmarkCircle'} size={size} color={correct ? palette.success : palette.danger} />
+      <Icon name={correct ? 'checkmark' : 'xmark'} size={size * 0.5} color={foreground} />
     </View>
   );
 }
@@ -97,7 +106,7 @@ export function MysteryClues({ flag, packTitle, shown, width }: { flag: FlagSour
   const signature = asset ? flagSignatures(asset) : null;
   const tinctures = signature ? tincturesOf(signature) : [];
   const place = placeOf(packTitle);
-  const label = (i: number) => `CLUE ${i + 1} · ${['COLOUR FIELD', 'PROPORTIONS', 'TINCTURES', 'PLACE', 'THE FLAG'][i]}`;
+  const label = (i: number) => `Clue ${i + 1} · ${['Colour field', 'Proportions', 'Tinctures', 'Place', 'The flag'][i]}`;
 
   return (
     <View style={{ gap: 10, width }}>
@@ -148,16 +157,16 @@ export function PointsChip({ clues }: { clues: number }) {
   return (
     <View style={[styles.points, { backgroundColor: palette.ink }]}>
       <Text style={{ fontFamily: Fonts.monoBold, fontSize: 12, color: palette.onInk, letterSpacing: 0.6 }}>
-        {MYSTERY_POINTS[clues - 1]} PTS
+        {MYSTERY_POINTS[clues - 1]} pts
       </Text>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  field: { borderRadius: 22, alignItems: 'center', justifyContent: 'center', alignSelf: 'center' },
+  field: { borderRadius: 18, alignItems: 'center', justifyContent: 'center', alignSelf: 'center' },
   clue: { borderRadius: 18, padding: 14, gap: 8 },
-  clueLabel: { fontFamily: Fonts.mono, fontSize: 11, letterSpacing: 1 },
+  clueLabel: { fontFamily: Fonts.semibold, fontSize: 13 },
   clueValue: { fontFamily: Fonts.displayBold, fontSize: 20 },
   tincture: { flexDirection: 'row', alignItems: 'center', gap: 6, borderWidth: 1, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 5 },
   points: { borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4 },

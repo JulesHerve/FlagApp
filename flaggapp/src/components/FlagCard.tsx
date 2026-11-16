@@ -7,7 +7,7 @@ import { placeOf } from '@/lib/specimen';
 import { Fonts, usePalette } from '@/theme';
 
 import { FlagImage } from './FlagImage';
-import { DepthTag, Mono } from './Specimen';
+import { DepthTag } from './Specimen';
 
 /** Where a flag is from: "Brittany, France" for a region, the pack's kind otherwise. */
 export function placeLine(flag: DirectoryFlag): string {
@@ -39,11 +39,11 @@ export function FlagCard({ flag, onPress, width, footer = 'place', badge, style 
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={`${flag.n}, ${placeLine(flag)}, ${NICHE_INFO[level].title}, depth ${depth}`}
-      style={({ pressed }) => [styles.card, { width, backgroundColor: palette.card, opacity: pressed ? 0.7 : 1 }, style]}>
+      style={({ pressed }) => [styles.card, { width, backgroundColor: palette.card, borderColor: palette.separator, opacity: pressed ? 0.7 : 1 }, style]}>
       <View style={[styles.image, { height: imageHeight, backgroundColor: palette.specimen }]}>
         <FlagImage flag={{ asset: flag.a }} width={width - 36} height={imageHeight - 30} cornerRadius={2} style={{ marginTop: 14 }} />
         <DepthTag
-          label={badge ?? `${depth} · ${NICHE_INFO[level].title}`}
+          label={badge ?? NICHE_INFO[level].title}
           level={badge ? undefined : level}
           size="small"
           style={styles.tag}
@@ -52,7 +52,7 @@ export function FlagCard({ flag, onPress, width, footer = 'place', badge, style 
       <View style={styles.text}>
         <Text style={[styles.name, { color: palette.text }]} numberOfLines={1}>{flag.n}</Text>
         {footer === 'tag' ? (
-          <Mono style={{ fontSize: 11 }} numberOfLines={1}>{`${place.tag} · ${depth}`}</Mono>
+          <Text style={[styles.place, { color: palette.secondaryText }]} numberOfLines={1}>{place.kind} · depth {depth}</Text>
         ) : (
           <Text style={[styles.place, { color: palette.secondaryText }]} numberOfLines={1}>{placeLine(flag)}</Text>
         )}
@@ -62,10 +62,10 @@ export function FlagCard({ flag, onPress, width, footer = 'place', badge, style 
 }
 
 const styles = StyleSheet.create({
-  card: { borderRadius: 16, overflow: 'hidden', padding: 6 },
+  card: { borderRadius: 16, borderWidth: 1, overflow: 'hidden', padding: 6 },
   image: { borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   tag: { position: 'absolute', top: 6, left: 6 },
   text: { paddingHorizontal: 6, paddingTop: 8, paddingBottom: 6, gap: 2 },
   name: { fontFamily: Fonts.bold, fontSize: 15 },
-  place: { fontFamily: Fonts.body, fontSize: 12 },
+  place: { fontFamily: Fonts.body, fontSize: 13 },
 });

@@ -14,8 +14,8 @@ export function ProfileButton() {
       accessibilityRole="button"
       accessibilityLabel="You: progress, achievements and settings"
       hitSlop={10}
-      style={({ pressed }) => ({ width: 40, height: 40, borderRadius: 20, backgroundColor: palette.card, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}>
-      <Icon name="person" size={20} color={palette.text} />
+      style={({ pressed }) => ({ width: 44, height: 44, borderRadius: 22, borderWidth: 1, borderColor: palette.separator, backgroundColor: palette.card, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}>
+      <Icon name="personOutline" size={20} color={palette.text} />
     </Pressable>
   );
 }
@@ -29,8 +29,8 @@ export function SettingsButton() {
       accessibilityRole="button"
       accessibilityLabel="Settings"
       hitSlop={10}
-      style={({ pressed }) => ({ width: 40, height: 40, borderRadius: 20, backgroundColor: palette.card, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}>
-      <Icon name="gear" size={20} color={palette.text} />
+      style={({ pressed }) => ({ width: 44, height: 44, borderRadius: 22, borderWidth: 1, borderColor: palette.separator, backgroundColor: palette.card, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}>
+      <Icon name="sliders" size={19} color={palette.text} />
     </Pressable>
   );
 }

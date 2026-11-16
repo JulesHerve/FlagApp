@@ -5,6 +5,14 @@ import { Fonts, Tinctures, usePalette } from '@/theme';
 
 import { Icon } from './Icon';
 
+/** The icon colour on an earned pennant: Sable on Or, Or on Sable, white on grey. */
+export function iconOn(color: string): string {
+  const c = color.toUpperCase();
+  if (c === '#FFD21E' || c === '#FFFFFF' || c === '#D6D2CC') return Tinctures.sable;
+  if (c === '#141312') return Tinctures.or;
+  return '#FFFFFF';
+}
+
 /**
  * An achievement as a swallowtail pennant. Earned: filled with its group's colour and an
  * ink outline. Not yet: white with a dashed edge, and its colour rising from the bottom
@@ -34,10 +42,10 @@ export function Pennant({ icon, color, tint, earned, progress, width = 60 }: {
           </ClipPath>
         </Defs>
         {earned ? (
-          <Path d={shape} fill={color} stroke={Tinctures.sable} strokeWidth={2} />
+          <Path d={shape} fill={color} stroke={Tinctures.sable} strokeWidth={1.5} />
         ) : (
           <G>
-            <Path d={shape} fill="#FFFFFF" />
+            <Path d={shape} fill={palette.card} />
             <G clipPath={`url(#${id})`}>
               <Rect x={0} y={height - fillHeight} width={width} height={fillHeight} fill={tint} />
             </G>
@@ -46,7 +54,7 @@ export function Pennant({ icon, color, tint, earned, progress, width = 60 }: {
         )}
       </Svg>
       <View style={{ position: 'absolute', top: height * 0.22, left: 0, right: 0, alignItems: 'center' }}>
-        <Icon name={icon} size={width * 0.38} color={earned ? Tinctures.sable : palette.secondaryText} />
+        <Icon name={icon} size={width * 0.38} color={earned ? iconOn(color) : palette.secondaryText} />
       </View>
     </View>
   );

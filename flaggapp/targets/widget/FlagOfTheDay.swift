@@ -86,7 +86,7 @@ struct FlagProvider: TimelineProvider {
 
 // MARK: - Views
 
-private let ink = Color(red: 0x12 / 255, green: 0x13 / 255, blue: 0x16 / 255)
+private let ink = Color(red: 0x14 / 255, green: 0x13 / 255, blue: 0x12 / 255)
 private let levels = ["Known", "Regional", "Niche", "Deep cut", "Singular"]
 
 extension Color {
@@ -125,8 +125,8 @@ struct LevelTag: View {
 
   var body: some View {
     Text(flag.level.uppercased())
-      .font(.system(size: 9, weight: .bold, design: .monospaced))
-      .tracking(0.6)
+      .font(.system(size: 9, weight: .heavy))
+      .tracking(0.8)
       .foregroundStyle(flag.inkText ? Color.white : ink)
       .padding(.leading, 6)
       .padding(.trailing, 10)
@@ -205,9 +205,8 @@ struct FlagOfTheDayView: View {
         }
         VStack(alignment: .leading, spacing: 4) {
           HStack {
-            Text("DEPTH")
-              .font(.system(size: 9, weight: .semibold, design: .monospaced))
-              .tracking(1)
+            Text("Depth")
+              .font(.system(size: 12, weight: .semibold))
               .foregroundStyle(flag.textColour.opacity(0.85))
             Spacer(minLength: 4)
             LevelTag(flag: flag)

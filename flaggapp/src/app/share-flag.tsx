@@ -1,7 +1,7 @@
 import { useLocalSearchParams } from 'expo-router';
 import { Text, View } from 'react-native';
 
-import { ColourFieldCard } from '@/components/ColourField';
+import { ColourFieldPoster } from '@/components/ColourField';
 import { FlagImage } from '@/components/FlagImage';
 import { CardBase, CardBrand, cardStyles, ShareCardPicker, type ShareCard } from '@/components/ShareCards';
 import { DepthBar, LevelTag } from '@/components/Specimen';
@@ -41,7 +41,7 @@ export default function ShareFlagScreen() {
     {
       name: 'Specimen',
       render: (w) => (
-        <ColourFieldCard
+        <ColourFieldPoster
           flag={region.flag}
           name={region.name}
           place={placeLine}
@@ -52,7 +52,7 @@ export default function ShareFlagScreen() {
           style={{ flex: 1, borderRadius: 0, justifyContent: 'space-between' }}
           footer={
             <View style={{ marginTop: w * 0.05 }}>
-              <CardBrand width={w} color={tone.text === 'white' ? '#FFFFFF' : Tinctures.sable} ring={tone.text === 'white' ? '#FFFFFF' : Tinctures.gules} />
+              <CardBrand width={w} color={tone.text === 'white' ? '#FFFFFF' : Tinctures.sable} />
             </View>
           }
         />
@@ -62,19 +62,19 @@ export default function ShareFlagScreen() {
       name: 'Poster',
       render: (w) => (
         <CardBase width={w} background={Tinctures.gules} style={{ justifyContent: 'space-between' }}>
-          <Text style={{ fontFamily: Fonts.display, fontSize: w * 0.105, lineHeight: w * 0.11, color: '#FFFFFF', letterSpacing: -1.5 }}>
-            Can you name{'\n'}<Text style={{ color: Tinctures.sable }}>this flag?</Text>
+          <Text style={{ fontFamily: Fonts.display, fontSize: w * 0.105, lineHeight: w * 0.115, color: Tinctures.sable, letterSpacing: -1.5 }}>
+            Can you name{'\n'}<Text style={{ backgroundColor: Tinctures.white }}> this flag? </Text>
           </Text>
           <View style={{ alignItems: 'center' }}>
             <FlagImage flag={region.flag} width={w * 0.78} height={w * 0.5} cornerRadius={3} />
           </View>
           <View style={{ gap: w * 0.015 }}>
-            <Text style={{ fontFamily: Fonts.mono, fontSize: w * 0.03, color: Tinctures.blush, letterSpacing: 1 }}>{`IT'S ${region.name.toUpperCase()}`}</Text>
-            <Text style={{ fontFamily: Fonts.semibold, fontSize: w * 0.045, color: '#FFFFFF' }}>
+            <Text style={{ fontFamily: Fonts.semibold, fontSize: w * 0.034, color: Tinctures.grey700 }}>{`It's ${region.name}`}</Text>
+            <Text style={{ fontFamily: Fonts.semibold, fontSize: w * 0.045, color: Tinctures.sable }}>
               {levelTitle} · depth {depth}{rank ? ` · #${formatCount(rank)} of ${formatCount(total)}` : ''}
             </Text>
           </View>
-          <CardBrand width={w} color="#FFFFFF" ring="#FFFFFF" />
+          <CardBrand width={w} color={Tinctures.sable} />
         </CardBase>
       ),
     },
@@ -105,7 +105,7 @@ export default function ShareFlagScreen() {
               </View>
             ))}
             <View style={[cardStyles.row, { gap: w * 0.02 }]}>
-              <Text style={{ flex: 1, fontFamily: Fonts.mono, fontSize: w * 0.03, color: '#A0A3AA', letterSpacing: 1 }}>TINCTURES</Text>
+              <Text style={{ flex: 1, fontFamily: Fonts.mono, fontSize: w * 0.03, color: '#A0A3AA', }}>Tinctures</Text>
               {tinctures.slice(0, 4).map((t) => (
                 <View key={t.name} style={[cardStyles.row, { gap: w * 0.01 }]}>
                   <View style={{ width: w * 0.032, height: w * 0.032, borderRadius: w * 0.016, backgroundColor: t.swatch, borderWidth: 1, borderColor: '#5F626A' }} />
@@ -121,9 +121,9 @@ export default function ShareFlagScreen() {
     {
       name: 'Rarity',
       render: (w) => (
-        <CardBase width={w} background={Tinctures.blush} style={{ justifyContent: 'space-between' }}>
+        <CardBase width={w} background={Tinctures.paper} style={{ justifyContent: 'space-between' }}>
           <View style={{ gap: w * 0.02 }}>
-            <Text style={{ fontFamily: Fonts.mono, fontSize: w * 0.03, color: Tinctures.gules, letterSpacing: 1 }}>HOW NICHE IS IT?</Text>
+            <Text style={{ fontFamily: Fonts.semibold, fontSize: w * 0.036, color: Tinctures.grey700 }}>How niche is it?</Text>
             <Text style={{ fontFamily: Fonts.display, fontSize: w * 0.15, color: Tinctures.sable, letterSpacing: -2, lineHeight: w * 0.15 }}>
               {percentile != null ? `${percentile}%` : `${depth}`}
             </Text>

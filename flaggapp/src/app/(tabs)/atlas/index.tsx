@@ -10,8 +10,8 @@ import { PackMap } from '@/components/PackMap';
 import { ProfileButton } from '@/components/ProfileButton';
 import { Chip, Mono } from '@/components/Specimen';
 import { TabTitle } from '@/components/TabTitle';
-import { Button, Caption, ProgressBar, Separator } from '@/components/ui';
-import { catalog, catalogEntry, loadPack, packLevel, showsMap } from '@/data/catalog';
+import { Button, Caption, Separator } from '@/components/ui';
+import { catalog, catalogEntry, loadPack, showsMap } from '@/data/catalog';
 import { directoryFlag, flagDirectory } from '@/data/directory';
 import { fold } from '@/lib/answerMatcher';
 import { ATLAS_TIERS, atlasPacks, learnedByPack, packsByLearned, type AtlasTier } from '@/lib/atlas';
@@ -20,7 +20,7 @@ import { placeOf } from '@/lib/specimen';
 import { Mastery, MASTERY_COLORS } from '@/lib/srs';
 import { usePackMastery } from '@/state/hooks';
 import { useAppStore } from '@/state/store';
-import { Fonts, LEVEL_BRIGHTS, usePalette } from '@/theme';
+import { Fonts, usePalette } from '@/theme';
 
 const tiers = atlasPacks(catalog);
 const COLUMNS = 3;
@@ -72,8 +72,8 @@ export default function AtlasScreen() {
       keyboardShouldPersistTaps="handled">
       <TabTitle title="Atlas" right={<ProfileButton />} />
       <View style={styles.depthHeader}>
-        <Mono>ZOOM LEVEL</Mono>
-        <Text style={{ fontFamily: Fonts.body, fontSize: 12, color: palette.secondaryText }}>
+        <Mono style={{ fontSize: 13 }}>Zoom level</Mono>
+        <Text style={{ fontFamily: Fonts.semibold, fontSize: 13, color: palette.secondaryText }}>
           {totalLearned} of {totalFlags} learned
         </Text>
       </View>
@@ -93,7 +93,7 @@ export default function AtlasScreen() {
       </View>
 
       {tier !== 'countries' && (
-        <View style={[styles.search, { backgroundColor: palette.card }]}>
+        <View style={[styles.search, { backgroundColor: palette.card, borderColor: palette.separator }]}>
           <Icon name="magnifier" size={16} color={palette.secondaryText} />
           <TextInput
             value={query}
@@ -179,33 +179,36 @@ function PackAtlas({ packID }: { packID: string }) {
 
   return (
     <View style={{ gap: 14 }}>
-      <View style={[styles.mapCard, { backgroundColor: palette.card }]}>
+      <View style={[styles.mapCard, { backgroundColor: '#141312' }]}>
         <View style={styles.mapHeader}>
-          <View style={{ flex: 1 }}>
-            <Text style={[styles.packTitle, { color: palette.text }]} numberOfLines={1}>{pack.title}</Text>
-            <Mono>{`${learnedRegions.length} / ${pack.regions.length} LEARNED`}</Mono>
+          <Text style={[styles.packTitle, { color: '#FFFFFF' }]} numberOfLines={1}>{pack.title}</Text>
+          <View style={styles.learnedRow}>
+            <Text style={{ fontFamily: Fonts.semibold, fontSize: 13, color: '#D6D2CC' }}>{`${learnedRegions.length} / ${pack.regions.length} learned`}</Text>
+            <View style={styles.darkTrack}>
+              <View style={{ width: `${pack.regions.length ? (learnedRegions.length / pack.regions.length) * 100 : 0}%`, height: '100%', backgroundColor: '#FFD21E', borderRadius: 3 }} />
+            </View>
           </View>
         </View>
-        <ProgressBar value={pack.regions.length ? learnedRegions.length / pack.regions.length : 0} color={LEVEL_BRIGHTS[packLevel(pack)]} height={6} style={{ marginHorizontal: 14 }} />
         {showsMap(pack) && (
           <PackMap
             pack={pack}
+            dark
             style={{ height: 300, marginTop: 10 }}
             fill={(region) => MASTERY_COLORS[mastery[region.id] ?? Mastery.New]}
             onTapRegion={(region) => region && openRegion(region.id)}
           />
         )}
-        <MasteryLegend counts={counts} />
+        <MasteryLegend counts={counts} dark />
       </View>
 
       <View style={styles.learnedHeader}>
         <Text style={[styles.heading, { color: palette.text }]}>Flags you know</Text>
-        <Mono>{`${learnedRegions.length} FLAG${learnedRegions.length === 1 ? '' : 'S'}`}</Mono>
+        <Mono style={{ fontSize: 13 }}>{`${learnedRegions.length} flag${learnedRegions.length === 1 ? '' : 's'}`}</Mono>
       </View>
       {learnedRegions.length === 0 ? (
         <Caption>None yet. Flags show up here once you know them (after a few right answers).</Caption>
       ) : !expanded ? (
-        <View style={[styles.known, { backgroundColor: palette.card }]}>
+        <View style={[styles.known, { backgroundColor: palette.card, borderColor: palette.separator }]}>
           <FlagFan
             assets={learnedRegions.flatMap((region) => (region.flag.asset ? [region.flag.asset] : []))}
             names={learnedRegions.map((region) => region.name)}
@@ -214,7 +217,7 @@ function PackAtlas({ packID }: { packID: string }) {
           />
         </View>
       ) : (
-        <View style={[styles.known, { backgroundColor: palette.card, gap: 14 }]}>
+        <View style={[styles.known, { backgroundColor: palette.card, borderColor: palette.separator, gap: 14 }]}>
         <View style={styles.grid}>
           {learnedRegions.map((region) => (
             <Pressable
@@ -242,7 +245,7 @@ const styles = StyleSheet.create({
   page: { padding: 16, paddingBottom: 48, gap: 12 },
   depthHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   tierRow: { flexDirection: 'row', gap: 8 },
-  search: { flexDirection: 'row', alignItems: 'center', gap: 8, borderRadius: 999, paddingHorizontal: 14 },
+  search: { flexDirection: 'row', alignItems: 'center', gap: 8, borderRadius: 14, borderWidth: 1, paddingHorizontal: 14 },
   searchInput: { flex: 1, fontFamily: Fonts.body, fontSize: 16, paddingVertical: 11 },
   results: { borderRadius: 18, overflow: 'hidden' },
   result: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 14, paddingVertical: 11 },
@@ -250,13 +253,15 @@ const styles = StyleSheet.create({
   resultSub: { fontFamily: Fonts.body, fontSize: 12 },
   packScroll: { marginHorizontal: -16 },
   packChips: { gap: 8, paddingHorizontal: 16 },
-  mapCard: { borderRadius: 22, overflow: 'hidden', paddingTop: 14, gap: 8 },
-  mapHeader: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 14 },
-  packTitle: { fontFamily: Fonts.displayBold, fontSize: 20 },
+  mapCard: { borderRadius: 20, overflow: 'hidden', paddingTop: 16 },
+  mapHeader: { paddingHorizontal: 16, gap: 6 },
+  learnedRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  darkTrack: { flex: 1, height: 5, borderRadius: 3, backgroundColor: '#3A3835', overflow: 'hidden' },
+  packTitle: { fontFamily: Fonts.bold, fontSize: 20, letterSpacing: -0.3 },
   learnedHeader: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between' },
-  heading: { fontFamily: Fonts.displayBold, fontSize: 20 },
+  heading: { fontFamily: Fonts.bold, fontSize: 24, letterSpacing: -0.5 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: GAP },
-  known: { borderRadius: 22, padding: 16 },
+  known: { borderRadius: 20, padding: 16, borderWidth: 1 },
   tile: { borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
   tileName: { fontFamily: Fonts.semibold, fontSize: 12, marginTop: 6, marginLeft: 2 },
 });

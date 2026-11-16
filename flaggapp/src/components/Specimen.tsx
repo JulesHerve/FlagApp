@@ -10,24 +10,36 @@ import { Fonts, usePalette } from '@/theme';
 import { FlagImage } from './FlagImage';
 import { Icon } from './Icon';
 
-/** Catalogue text: numbers, dates and tags, in Azeret Mono. */
+/** An eyebrow label: Bricolage 600 at 12, in sentence case ("Zoom level", "Depth"). */
 export function Mono({ style, bold, ...props }: TextProps & { bold?: boolean }) {
   const palette = usePalette();
-  return <Text {...props} style={[{ fontFamily: bold ? Fonts.monoBold : Fonts.mono, fontSize: 11, letterSpacing: 0.6, color: palette.secondaryText }, style]} />;
+  return <Text {...props} style={[{ fontFamily: bold ? Fonts.bold : Fonts.semibold, fontSize: 12, color: palette.secondaryText }, style]} />;
 }
+export const Eyebrow = Mono;
 
-/** Big headings, in Bricolage Grotesque. */
+/** Big headings: Display 700, tight. */
 export function Display({ style, ...props }: TextProps) {
   const palette = usePalette();
-  return <Text accessibilityRole="header" {...props} style={[{ fontFamily: Fonts.display, fontSize: 30, letterSpacing: -0.6, color: palette.text }, style]} />;
+  return <Text accessibilityRole="header" {...props} style={[{ fontFamily: Fonts.display, fontSize: 32, letterSpacing: -0.8, color: palette.text }, style]} />;
 }
 
 /** How far tags and other fixed-shape labels scale with Dynamic Type. */
 export const TAG_MAX_SCALE = 1.4;
 
-/** Deep cut and Singular flags get a gules tag; the rest are sable (argent in dark mode). */
-export function tagColours(level: NicheLevel, palette: ReturnType<typeof usePalette>) {
-  return level >= NicheLevel.VeryNiche ? { background: palette.tintFill, text: '#FFFFFF' } : { background: palette.ink, text: palette.onInk };
+/**
+ * The depth scale's tag colours: Known on Grey 300, Regional on Grey 500, Niche on Or,
+ * Deep cut on Grey 700 and Singular on Sable with Or text.
+ */
+export const LEVEL_TAGS: Record<NicheLevel, { background: string; text: string }> = {
+  [NicheLevel.Mainstream]: { background: '#D6D2CC', text: '#141312' },
+  [NicheLevel.OffTheBeatenTrack]: { background: '#A39E98', text: '#FFFFFF' },
+  [NicheLevel.Niche]: { background: '#FFD21E', text: '#141312' },
+  [NicheLevel.VeryNiche]: { background: '#615D59', text: '#FFFFFF' },
+  [NicheLevel.UltraNiche]: { background: '#141312', text: '#FFD21E' },
+};
+
+export function tagColours(level: NicheLevel, _palette?: ReturnType<typeof usePalette>) {
+  return LEVEL_TAGS[level];
 }
 
 /**
@@ -52,7 +64,7 @@ export function DepthTag({ label, level, background, color, size = 'regular', st
   return (
     <View style={[styles.tag, { height }, style]} accessible accessibilityLabel={label}>
       <View style={[styles.tagBody, { backgroundColor: fill, paddingLeft: size === 'small' ? 6 : 8 }]}>
-        <Text maxFontSizeMultiplier={TAG_MAX_SCALE} numberOfLines={1} style={{ fontFamily: Fonts.monoBold, fontSize: size === 'small' ? 10 : 11, letterSpacing: 0.8, color: color ?? colours.text }}>
+        <Text maxFontSizeMultiplier={TAG_MAX_SCALE} numberOfLines={1} style={{ fontFamily: Fonts.heavy, fontSize: size === 'small' ? 10 : 11, letterSpacing: 0.9, color: color ?? colours.text }}>
           {label.toUpperCase()}
         </Text>
       </View>
@@ -83,7 +95,7 @@ export function PoleFlag({ asset, width, height, style }: {
   return (
     <View style={[{ width, height, flexDirection: 'row' }, style]} accessibilityIgnoresInvertColors>
       <View style={{ alignItems: 'center' }}>
-        <View style={{ width: poleWidth * 2, height: poleWidth * 2, borderRadius: poleWidth, backgroundColor: palette.ink }} />
+        <View style={{ width: poleWidth * 2, height: poleWidth * 2, borderRadius: poleWidth, backgroundColor: palette.tintFill, borderWidth: 1.5, borderColor: palette.ink }} />
         <View style={{ width: poleWidth, flex: 1, backgroundColor: palette.ink, borderBottomLeftRadius: poleWidth, borderBottomRightRadius: poleWidth }} />
       </View>
       <FlagImage
@@ -147,32 +159,35 @@ export function Chip({ label, selected, onPress, disabled, check, color, style }
       style={({ pressed }) => [
         styles.chip,
         {
-          backgroundColor: selected ? color ?? palette.ink : palette.card,
-          borderColor: selected ? color ?? palette.ink : palette.separator,
+          backgroundColor: selected ? color ?? palette.tintFill : palette.card,
+          borderColor: selected ? color ?? palette.tintFill : palette.separator,
           opacity: disabled ? 0.45 : pressed ? 0.75 : 1,
         },
         style,
       ]}>
-      {check && (
-        <View style={[styles.check, { borderColor: selected ? palette.tint : palette.tertiaryText, backgroundColor: selected ? palette.tint : 'transparent' }]}>
-          {selected && <Icon name="checkmark" size={10} color="#FFFFFF" />}
-        </View>
-      )}
-      {color && !selected && <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: color }} />}
-      <Text style={[styles.chipText, { color: selected ? (color ? '#121316' : palette.onInk) : palette.text }]}>{label}</Text>
+      {check && selected && <Icon name="checkmark" size={13} color={palette.onTint} />}
+      <Text style={[styles.chipText, { color: selected ? palette.onTint : palette.text }]}>{label}</Text>
     </Pressable>
   );
 }
 
 /** Five segments filled up to a depth level, as on the Shelf and the Spot sheet. */
-export function DepthBar({ level, style, segments = 5, color }: { level: number; style?: StyleProp<ViewStyle>; segments?: number; color?: string }) {
+export function DepthBar({ level, style, segments = 5, color, highlight, thickness = 4 }: {
+  level: number;
+  style?: StyleProp<ViewStyle>;
+  segments?: number;
+  color?: string;
+  /** Picks out the current level in Or (the Favourites hero card). */
+  highlight?: boolean;
+  thickness?: number;
+}) {
   const palette = usePalette();
   return (
     <View style={[{ flexDirection: 'row', gap: 4 }, style]} accessible accessibilityLabel={`Depth level ${level} of ${segments}`}>
       {Array.from({ length: segments }, (_, i) => (
         <View
           key={i}
-          style={{ flex: 1, height: 4, borderRadius: 2, backgroundColor: i < level ? (i === level - 1 ? palette.tint : color ?? palette.ink) : palette.fill }}
+          style={{ flex: 1, height: thickness, borderRadius: thickness / 2, backgroundColor: i < level ? (highlight && i === level - 1 ? palette.tintFill : color ?? palette.ink) : palette.fill }}
         />
       ))}
     </View>
@@ -191,7 +206,7 @@ const styles = StyleSheet.create({
   specimen: { borderRadius: 20, alignItems: 'center', overflow: 'hidden' },
   number: { position: 'absolute', top: 12, left: 14 },
   tagSlot: { position: 'absolute', left: 14, bottom: 14 },
-  chip: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 14, paddingVertical: 9, borderRadius: 999, borderWidth: 1 },
-  chipText: { fontFamily: Fonts.semibold, fontSize: 14 },
+  chip: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 16, paddingVertical: 10, borderRadius: 999, borderWidth: 1 },
+  chipText: { fontFamily: Fonts.semibold, fontSize: 15 },
   check: { width: 18, height: 18, borderRadius: 9, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
 });

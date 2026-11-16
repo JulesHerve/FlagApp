@@ -38,10 +38,10 @@ export function Section({ header, footer, children, style, plain }: {
     <View style={styles.section}>
       {header != null && (
         typeof header === 'string'
-          ? <Text style={[styles.sectionHeader, { color: palette.secondaryText }]}>{header.toUpperCase()}</Text>
+          ? <Text style={[styles.sectionHeader, { color: palette.secondaryText }]}>{header}</Text>
           : <View style={styles.sectionHeaderView}>{header}</View>
       )}
-      <View style={[!plain && { backgroundColor: palette.card, borderRadius: 18, overflow: 'hidden' }, style]}>{children}</View>
+      <View style={[!plain && { backgroundColor: palette.card, borderRadius: 18, borderWidth: 1, borderColor: palette.separator, overflow: 'hidden' }, style]}>{children}</View>
       {footer != null && (
         typeof footer === 'string'
           ? <Text style={[styles.sectionFooter, { color: palette.secondaryText }]}>{footer}</Text>
@@ -148,11 +148,12 @@ export function Button({ title, onPress, kind = 'prominent', color, disabled, bu
   size?: 'large' | 'small';
 }) {
   const palette = usePalette();
-  const tint = color ?? palette.tint;
-  // Filled buttons use the darker accent where the light one is too pale behind white text.
-  const fill = color == null || color === palette.tint ? palette.tintFill : color;
-  const background = kind === 'prominent' ? fill : kind === 'bordered' ? `${tint}22` : 'transparent';
-  const foreground = kind === 'prominent' ? (tint === palette.ink ? palette.onInk : palette.onTint) : tint;
+  // Prominent: Or with Sable text (or a given fill). Bordered: white with a hairline. Plain: text only.
+  const fill = color == null || color === palette.tint || color === palette.tintFill ? palette.tintFill : color;
+  const background = kind === 'prominent' ? fill : kind === 'bordered' ? palette.card : 'transparent';
+  const foreground = kind === 'prominent'
+    ? (fill === palette.tintFill ? palette.onTint : fill === palette.ink ? palette.onInk : '#FFFFFF')
+    : color ?? palette.text;
   return (
     <Pressable
       onPress={() => {
@@ -167,6 +168,7 @@ export function Button({ title, onPress, kind = 'prominent', color, disabled, bu
         styles.button,
         size === 'small' && styles.buttonSmall,
         { backgroundColor: background, opacity: disabled ? 0.4 : pressed ? 0.75 : 1 },
+        kind === 'bordered' && { borderWidth: 1, borderColor: palette.separator },
         style,
       ]}>
       {busy ? (
@@ -223,9 +225,9 @@ export function SegmentedControl<T extends string | number>({ options, value, on
 export function StatTile({ title, value, style }: { title: string; value: string; style?: StyleProp<ViewStyle> }) {
   const palette = usePalette();
   return (
-    <View style={[styles.statTile, { backgroundColor: palette.card }, style]} accessible accessibilityLabel={`${title}: ${value}`}>
+    <View style={[styles.statTile, { backgroundColor: palette.card, borderColor: palette.separator }, style]} accessible accessibilityLabel={`${title}: ${value}`}>
       <Text style={[styles.statValue, { color: palette.text }]} numberOfLines={1} adjustsFontSizeToFit>{value}</Text>
-      <Text style={{ color: palette.secondaryText, fontFamily: Fonts.mono, fontSize: 11, letterSpacing: 0.6 }}>{title.toUpperCase()}</Text>
+      <Text style={{ color: palette.secondaryText, fontFamily: Fonts.semibold, fontSize: 12 }}>{title}</Text>
     </View>
   );
 }
@@ -249,7 +251,7 @@ export function EmptyState({ icon, title, message }: { icon: string; title: stri
 const styles = StyleSheet.create({
   screen: { padding: 16, paddingBottom: 48, gap: 4 },
   section: { marginBottom: 20 },
-  sectionHeader: { fontFamily: Fonts.mono, fontSize: 11, letterSpacing: 0.8, marginLeft: 16, marginBottom: 8 },
+  sectionHeader: { fontFamily: Fonts.semibold, fontSize: 13, marginLeft: 4, marginBottom: 8 },
   sectionHeaderView: { marginHorizontal: 4, marginBottom: 6 },
   sectionFooter: { fontFamily: Fonts.body, fontSize: 13, marginHorizontal: 16, marginTop: 6 },
   sectionFooterView: { marginHorizontal: 16, marginTop: 6 },
@@ -260,11 +262,11 @@ const styles = StyleSheet.create({
   button: { borderRadius: 999, paddingVertical: 15, paddingHorizontal: 20, alignItems: 'center', justifyContent: 'center' },
   buttonSmall: { paddingVertical: 8, paddingHorizontal: 14 },
   buttonContent: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  buttonText: { fontFamily: Fonts.semibold, fontSize: 16 },
+  buttonText: { fontFamily: Fonts.semibold, fontSize: 17 },
   segmented: { flexDirection: 'row', borderRadius: 999, padding: 3 },
   segment: { flex: 1, alignItems: 'center', paddingVertical: 7, borderRadius: 999, shadowColor: '#000', shadowOpacity: 0, shadowRadius: 2, shadowOffset: { width: 0, height: 1 } },
-  statTile: { flex: 1, alignItems: 'center', paddingVertical: 14, borderRadius: 18, gap: 4 },
+  statTile: { flex: 1, alignItems: 'center', paddingVertical: 14, borderRadius: 18, gap: 4, borderWidth: 1 },
   statValue: { fontFamily: Fonts.display, fontSize: 24, fontVariant: ['tabular-nums'] },
   empty: { alignItems: 'center', gap: 10, paddingVertical: 60, paddingHorizontal: 24 },
-  emptyTitle: { fontFamily: Fonts.displayBold, fontSize: 20 },
+  emptyTitle: { fontFamily: Fonts.bold, fontSize: 22, letterSpacing: -0.4 },
 });

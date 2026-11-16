@@ -97,9 +97,9 @@ struct StreakProvider: TimelineProvider {
 
 // MARK: - Views
 
-/// The "Flame" colourway: a bright red-orange with ink text.
-private let flame = Color(red: 0xFF / 255, green: 0x5A / 255, blue: 0x3C / 255)
-private let streakInk = Color(red: 0x12 / 255, green: 0x13 / 255, blue: 0x16 / 255)
+/// The Or colourway: the app's yellow, with Sable text.
+private let flame = Color(red: 0xFF / 255, green: 0xD2 / 255, blue: 0x1E / 255)
+private let streakInk = Color(red: 0x14 / 255, green: 0x13 / 255, blue: 0x12 / 255)
 
 struct FlameBadge: View {
   var size: CGFloat = 30
@@ -120,8 +120,8 @@ struct StreakTag: View {
 
   var body: some View {
     Text(text)
-      .font(.system(size: 10, weight: .bold, design: .monospaced))
-      .tracking(0.8)
+      .font(.system(size: 10, weight: .heavy))
+      .tracking(0.9)
       .foregroundStyle(filled ? Color.white : streakInk)
       .padding(.leading, 7)
       .padding(.trailing, 11)
@@ -137,7 +137,7 @@ struct FlameWatermark: View {
       Image(systemName: "flame.fill")
         .resizable()
         .aspectRatio(contentMode: .fit)
-        .foregroundStyle(Color.white.opacity(0.28))
+        .foregroundStyle(Color.white.opacity(0.35))
         .frame(width: geo.size.height * 0.95)
         .position(x: geo.size.width - geo.size.height * 0.3, y: geo.size.height * 0.62)
     }
@@ -171,7 +171,7 @@ struct WeekDots: View {
               Circle().fill(streakInk)
               Image(systemName: "checkmark")
                 .font(.system(size: 8, weight: .black))
-                .foregroundStyle(flame)
+                .foregroundStyle(Color.white)
             } else {
               Circle().stroke(streakInk.opacity(0.6), lineWidth: 1.5)
             }
@@ -181,7 +181,7 @@ struct WeekDots: View {
           }
           .frame(width: 15, height: 15)
           Text(streak.weekLetters[i])
-            .font(.system(size: 9, weight: today ? .black : .semibold, design: .monospaced))
+            .font(.system(size: 9, weight: today ? .black : .semibold))
             .foregroundStyle(streakInk)
         }
       }
@@ -218,9 +218,8 @@ struct DailyStreakView: View {
         VStack(alignment: .leading, spacing: 0) {
           HStack(spacing: 8) {
             FlameBadge()
-            Text("DAY STREAK")
-              .font(.system(size: 10, weight: .semibold, design: .monospaced))
-              .tracking(1)
+            Text("Day streak")
+              .font(.system(size: 13, weight: .semibold))
               .foregroundStyle(streakInk)
           }
           Spacer(minLength: 0)
@@ -229,12 +228,11 @@ struct DailyStreakView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         VStack(alignment: .leading, spacing: 7) {
           HStack {
-            Text("LAST 7 DAYS")
-              .font(.system(size: 9, weight: .semibold, design: .monospaced))
-              .tracking(1)
+            Text("Last 7 days")
+              .font(.system(size: 12, weight: .semibold))
             Spacer()
             Text("\(streak.week.filter { $0 }.count)/7")
-              .font(.system(size: 9, weight: .semibold, design: .monospaced))
+              .font(.system(size: 12, weight: .bold))
           }
           .foregroundStyle(streakInk)
           WeekDots(streak: streak)
@@ -259,9 +257,8 @@ struct DailyStreakView: View {
         }
         Spacer(minLength: 0)
         StreakNumber(streak: streak, size: 58)
-        Text("DAY STREAK")
-          .font(.system(size: 10, weight: .semibold, design: .monospaced))
-          .tracking(1)
+        Text("Day streak")
+          .font(.system(size: 13, weight: .semibold))
           .foregroundStyle(streakInk)
       }
     }

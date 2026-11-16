@@ -15,6 +15,6 @@ export function TabTitle({ title, right }: { title: string; right?: ReactNode })
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', marginBottom: 6 },
-  title: { flex: 1, fontSize: 36 },
-  right: { flexDirection: 'row', gap: 10 },
+  title: { flex: 1, fontSize: 36, lineHeight: 40, letterSpacing: -1 },
+  right: { flexDirection: 'row', gap: 8 },
 });

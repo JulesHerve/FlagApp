@@ -46,9 +46,9 @@ export default function RegionScreen() {
     <View style={{ flex: 1, backgroundColor: palette.background }}>
       <Stack.Screen
         options={{
-          headerTitle: () => <Mono>{number?.toUpperCase() ?? ''}</Mono>,
+          headerTitle: () => <Mono>{number ?? ''}</Mono>,
           headerLeft: () => (
-            <Pressable onPress={() => router.back()} accessibilityRole="button" accessibilityLabel="Close" hitSlop={10} style={[styles.headerButton, { backgroundColor: palette.card }]}>
+            <Pressable onPress={() => router.back()} accessibilityRole="button" accessibilityLabel="Close" hitSlop={10} style={[styles.headerButton, { backgroundColor: palette.card, borderColor: palette.separator }]}>
               <Icon name="xmark" size={14} color={palette.text} />
             </Pressable>
           ),
@@ -58,7 +58,7 @@ export default function RegionScreen() {
               accessibilityRole="button"
               accessibilityLabel="Share this flag"
               hitSlop={10}
-              style={[styles.headerButton, { backgroundColor: palette.card }]}>
+              style={[styles.headerButton, { backgroundColor: palette.card, borderColor: palette.separator }]}>
               <Icon name="share" size={16} color={palette.text} />
             </Pressable>
           ),
@@ -77,13 +77,14 @@ export default function RegionScreen() {
             ? Math.min(99, Math.max(1, Math.round((region.nicheRank / catalog.rankedFlags) * 100)))
             : null}
           width={Math.min(windowWidth, 700) - 32}
+          fieldHeight={Math.round((Math.min(windowWidth, 700) - 32) * 0.7)}
         />
         </Animated.View>
 
         <Animated.View entering={reduceMotion ? undefined : FadeInDown.delay(120).duration(320)} style={[styles.stats, { borderColor: palette.separator }]}>
-          <Stat label="DEPTH" value={region.niche != null ? String(Math.round(region.niche)) : '–'} />
-          <Stat label="RATIO" value={shape ? flagRatio(shape[0], shape[1]) : '–'} border />
-          <Stat label="RANK" value={region.nicheRank ? `#${formatCount(region.nicheRank)}` : '–'} border />
+          <Stat label="Depth" value={region.niche != null ? String(Math.round(region.niche)) : '–'} />
+          <Stat label="Ratio" value={shape ? flagRatio(shape[0], shape[1]) : '–'} border />
+          <Stat label="Rank" value={region.nicheRank ? `#${formatCount(region.nicheRank)}` : '–'} border />
         </Animated.View>
 
         {region.note ? <Text style={[styles.body, { color: palette.text }]}>{region.note}</Text> : null}
@@ -92,13 +93,13 @@ export default function RegionScreen() {
         ) : null}
 
         {tinctures.length > 0 && (
-          <View style={{ gap: 8 }}>
-            <Mono>TINCTURES</Mono>
+          <View style={styles.tinctureRow}>
+            <Mono>Tinctures</Mono>
             <View style={styles.tinctures}>
               {tinctures.map((tincture) => (
                 <View key={tincture.name} style={[styles.tincture, { backgroundColor: palette.card, borderColor: palette.separator }]}>
                   <View style={[styles.swatch, { backgroundColor: tincture.swatch, borderColor: palette.separator }]} />
-                  <Text style={{ fontFamily: Fonts.semibold, fontSize: 13, color: palette.text }}>{tincture.name}</Text>
+                  <Text style={{ fontFamily: Fonts.semibold, fontSize: 14, color: palette.text }}>{tincture.name}</Text>
                 </View>
               ))}
             </View>
@@ -106,7 +107,7 @@ export default function RegionScreen() {
         )}
 
         {region.niche != null && (
-          <Section header="Depth">
+          <Section>
             <View style={{ padding: 16 }}>
               <NicheSummary score={region.niche} rank={region.nicheRank} total={catalog.rankedFlags} />
             </View>
@@ -151,7 +152,7 @@ export default function RegionScreen() {
       </ScrollView>
 
       <View style={[styles.footer, { paddingBottom: Math.max(insets.bottom, 12), backgroundColor: palette.background }]}>
-        <AddToShelfButton packID={pack.id} regionID={region.id} />
+        <AddToShelfButton packID={pack.id} regionID={region.id} prominent />
       </View>
     </View>
   );
@@ -161,15 +162,16 @@ function Stat({ label, value, border }: { label: string; value: string; border?:
   const palette = usePalette();
   return (
     <View style={[styles.stat, border && { borderLeftWidth: StyleSheet.hairlineWidth, borderColor: palette.separator }]} accessible accessibilityLabel={`${label}: ${value}`}>
-      <Mono style={{ fontSize: 11 }}>{label}</Mono>
-      <Text style={{ fontFamily: Fonts.display, fontSize: 22, color: palette.text }}>{value}</Text>
+      <Mono>{label}</Mono>
+      <Text style={{ fontFamily: Fonts.bold, fontSize: 22, color: palette.text }}>{value}</Text>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   page: { padding: 16, paddingBottom: 32, gap: 16 },
-  headerButton: { width: 34, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center' },
+  headerButton: { width: 38, height: 38, borderRadius: 19, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  tinctureRow: { flexDirection: 'row', alignItems: 'center', gap: 10, flexWrap: 'wrap' },
   stats: { flexDirection: 'row', borderTopWidth: StyleSheet.hairlineWidth, borderBottomWidth: StyleSheet.hairlineWidth, paddingVertical: 12 },
   stat: { flex: 1, gap: 4, paddingHorizontal: 12 },
   body: { fontFamily: Fonts.body, fontSize: 16, lineHeight: 23 },

@@ -10,7 +10,7 @@ import { NICHE_INFO } from '@/lib/niche';
 import { useIsLevelUnlocked, usePackProgress } from '@/state/hooks';
 import { useAppStore } from '@/state/store';
 import { usePurchases, productIDForLevel } from '@/services/purchases';
-import { brightFor, Fonts, LEVEL_BRIGHTS, usePalette } from '@/theme';
+import { Fonts, swatchFor, usePalette, type Swatch } from '@/theme';
 
 /** Packs shown per group before "See all". */
 const PREVIEW_COUNT = 6;
@@ -66,20 +66,20 @@ export function PackBrowser({ search }: { search: string }) {
   );
 }
 
-function Label({ icon, title, bright }: { icon: string; title: string; bright: string }) {
+function Label({ icon, title, swatch }: { icon: string; title: string; swatch: Swatch }) {
   const palette = usePalette();
   return (
     <View style={styles.label}>
-      <View style={[styles.labelIcon, { backgroundColor: bright }]}>
-        <Icon name={icon} size={12} color="#121316" />
+      <View style={[styles.labelIcon, { backgroundColor: swatch.background }]}>
+        <Icon name={icon} size={12} color={swatch.foreground} />
       </View>
-      <Text style={{ color: palette.secondaryText, fontFamily: Fonts.mono, fontSize: 11, letterSpacing: 0.8 }}>{title.toUpperCase()}</Text>
+      <Text style={{ color: palette.secondaryText, fontFamily: Fonts.semibold, fontSize: 13 }}>{title}</Text>
     </View>
   );
 }
 
 function GroupHeader({ group }: { group: PackGroup }) {
-  if (!group.level) return <Label icon={group.icon} title={group.title} bright={brightFor(group.id)} />;
+  if (!group.level) return <Label icon={group.icon} title={group.title} swatch={swatchFor(group.id)} />;
   return <LevelHeader group={group} level={group.level} />;
 }
 
@@ -90,7 +90,7 @@ function LevelHeader({ group, level }: { group: PackGroup; level: NonNullable<Pa
   const price = usePurchases((s) => (id ? s.products[id]?.displayPrice : undefined));
   return (
     <View style={styles.levelHeader}>
-      <Label icon={group.icon} title={group.title} bright={LEVEL_BRIGHTS[level]} />
+      <Label icon={group.icon} title={group.title} swatch={swatchFor(String(level))} />
       <View style={{ flex: 1 }} />
       {id == null ? (
         <Text style={{ color: palette.secondaryText, fontFamily: Fonts.semibold, fontSize: 13 }}>Free</Text>

@@ -17,7 +17,7 @@ export interface FlagTone {
 }
 
 /** The app's ink (Tinctures.sable): the fallback background and the dark text colour. */
-export const INK = '#121316';
+export const INK = '#141312';
 
 function luminance(r: number, g: number, b: number): number {
   const channel = (c: number) => {

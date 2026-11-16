@@ -30,14 +30,14 @@ export default function ShareShelfScreen() {
       render: (w) => (
         <CardBase width={w} background={Tinctures.sable} style={{ justifyContent: 'space-between' }}>
           <View style={[cardStyles.row, { justifyContent: 'space-between' }]}>
-            <Text style={{ fontFamily: Fonts.mono, fontSize: w * 0.032, color: '#A0A3AA', letterSpacing: 1 }}>MY DEPTH</Text>
-            <DepthTag label={NICHE_INFO[level].title} background={Tinctures.gules} color="#FFFFFF" />
+            <Text style={{ fontFamily: Fonts.semibold, fontSize: w * 0.036, color: Tinctures.grey500 }}>My depth</Text>
+            <DepthTag label={NICHE_INFO[level].title} background={Tinctures.or} color={Tinctures.sable} />
           </View>
           <Text style={{ fontFamily: Fonts.display, fontSize: w * 0.42, lineHeight: w * 0.44, color: '#FFFFFF', letterSpacing: -6 }}>{depth}</Text>
           <View style={{ gap: w * 0.03 }}>
-            <DepthBar level={level} color={Tinctures.argent} />
+            <DepthBar level={level} color={Tinctures.white} highlight />
             <Text style={{ fontFamily: Fonts.semibold, fontSize: w * 0.045, color: '#FFFFFF' }}>{count} in my favourites</Text>
-            <Text style={{ fontFamily: Fonts.body, fontSize: w * 0.038, color: '#A0A3AA' }}>Niches: {nicheSummary(niches)}</Text>
+            <Text style={{ fontFamily: Fonts.body, fontSize: w * 0.038, color: Tinctures.grey300 }}>Niches: {nicheSummary(niches)}</Text>
             <View style={[cardStyles.row, { gap: w * 0.02 }]}>
               {deepest.map((flag) => (
                 <FlagImage key={flag.a} flag={{ asset: flag.a }} width={w * 0.2} height={w * 0.13} cornerRadius={2} />
@@ -56,7 +56,7 @@ export default function ShareShelfScreen() {
           <CardBase width={w} background={Tinctures.field} style={{ justifyContent: 'space-between' }}>
             <View>
               <Text style={{ fontFamily: Fonts.display, fontSize: w * 0.1, color: Tinctures.sable, letterSpacing: -1 }}>My favourites</Text>
-              <Text style={{ fontFamily: Fonts.mono, fontSize: w * 0.03, color: '#5F626A', letterSpacing: 1 }}>{`${count.toUpperCase()} · DEPTH ${depth}`}</Text>
+              <Text style={{ fontFamily: Fonts.semibold, fontSize: w * 0.036, color: Tinctures.grey700 }}>{`${count} · depth ${depth}`}</Text>
             </View>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: w * 0.03 }}>
               {grid.map((flag) => (
@@ -77,13 +77,13 @@ export default function ShareShelfScreen() {
       name: 'Deepest finds',
       render: (w) => (
         <CardBase width={w} background={Tinctures.gules} style={{ justifyContent: 'space-between' }}>
-          <Text style={{ fontFamily: Fonts.display, fontSize: w * 0.1, lineHeight: w * 0.105, color: '#FFFFFF', letterSpacing: -1 }}>
-            My deepest{'\n'}<Text style={{ color: Tinctures.sable }}>finds.</Text>
+          <Text style={{ fontFamily: Fonts.display, fontSize: w * 0.1, lineHeight: w * 0.115, color: Tinctures.sable, letterSpacing: -1 }}>
+            My deepest{'\n'}<Text style={{ backgroundColor: Tinctures.white }}> finds. </Text>
           </Text>
           <View style={{ gap: w * 0.035 }}>
             {deepest.map((flag, i) => (
               <View key={flag.a} style={[cardStyles.row, { gap: w * 0.04, backgroundColor: '#FFFFFF', borderRadius: w * 0.03, padding: w * 0.025 }]}>
-                <Text style={{ fontFamily: Fonts.display, fontSize: w * 0.06, color: Tinctures.gules, width: w * 0.06 }}>{i + 1}</Text>
+                <Text style={{ fontFamily: Fonts.display, fontSize: w * 0.06, color: Tinctures.sable, width: w * 0.06 }}>{i + 1}</Text>
                 <FlagImage flag={{ asset: flag.a }} width={w * 0.2} height={w * 0.13} cornerRadius={2} />
                 <View style={{ flex: 1, gap: w * 0.01 }}>
                   <Text style={{ fontFamily: Fonts.bold, fontSize: w * 0.045, color: Tinctures.sable }} numberOfLines={1}>{flag.n}</Text>
@@ -92,7 +92,7 @@ export default function ShareShelfScreen() {
               </View>
             ))}
           </View>
-          <CardBrand width={w} color="#FFFFFF" ring="#FFFFFF" />
+          <CardBrand width={w} color={Tinctures.sable} />
         </CardBase>
       ),
     },

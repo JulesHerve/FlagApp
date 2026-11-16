@@ -40,6 +40,7 @@ function startQuiz(launch: QuizLaunch): QuizState {
 /** A quiz round and its results. */
 export default function QuizScreen() {
   const palette = usePalette();
+  const insets = useSafeAreaInsets();
   const launch = useLaunch((s) => s.quiz);
   const [state, setState] = useState<QuizState | null>(() => (launch ? startQuiz(launch) : null));
   const [savedRound, setSavedRound] = useState<QuizState | null>(null);
@@ -109,16 +110,8 @@ export default function QuizScreen() {
 
   return (
     <>
-      <Stack.Screen
-        options={{
-          title,
-          headerLeft: () => (
-            <Pressable onPress={close} accessibilityRole="button" accessibilityLabel="End quiz" hitSlop={12}>
-              <Icon name="xmark" size={20} color={palette.secondaryText} />
-            </Pressable>
-          ),
-        }}
-      />
+      <Stack.Screen options={{ title, headerShown: false }} />
+      <View style={{ height: insets.top, backgroundColor: palette.background }} />
       {state.isFinished ? (
         <QuizResults
           state={state}
@@ -126,8 +119,8 @@ export default function QuizScreen() {
           onDone={() => router.back()}
         />
       ) : (
-        <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-          <QuizHeader state={state} now={now} />
+        <KeyboardAvoidingView style={{ flex: 1, backgroundColor: palette.background }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+          <QuizHeader state={state} now={now} onClose={close} />
           {question && (
             <View style={{ flex: 1 }}>
               {state.config.mode === 'findOnMap' ? (
@@ -170,33 +163,40 @@ export default function QuizScreen() {
 }
 
 
-function QuizHeader({ state, now }: { state: QuizState; now: number }) {
+function QuizHeader({ state, now, onClose }: { state: QuizState; now: number; onClose: () => void }) {
   const palette = usePalette();
   const remaining = Math.ceil((timeRemaining(state, now) ?? 0) / 1000);
-  const hot = state.streak >= 3;
+  const hot = state.streak > 0;
+  const packTitle = state.pack.id === 'daily' ? 'Daily challenge' : state.pack.title;
   return (
     <View style={styles.header}>
       <View style={styles.headerRow}>
-        <View style={[styles.counter, { backgroundColor: `${palette.success}1F` }]} accessible accessibilityLabel={`${correctCount(state)} correct`}>
-          <Icon name="checkmarkCircle" size={16} color={palette.success} />
-          <Text style={[styles.headerText, { color: palette.success }]}>{correctCount(state)}</Text>
+        <Pressable onPress={onClose} accessibilityRole="button" accessibilityLabel="End quiz" hitSlop={8}
+          style={[styles.roundButton, { backgroundColor: palette.card, borderColor: palette.separator }]}>
+          <Icon name="xmark" size={15} color={palette.text} />
+        </Pressable>
+        <View style={[styles.counter, { backgroundColor: palette.card, borderColor: palette.separator }]} accessible accessibilityLabel={`${correctCount(state)} correct`}>
+          <Icon name="checkmark" size={14} color={palette.text} />
+          <Text style={[styles.headerText, { color: palette.text }]}>{correctCount(state)}</Text>
         </View>
-        {state.config.isSprint ? (
-          <View style={styles.inline}>
-            <Icon name="timer" size={18} color={remaining <= 10 ? palette.danger : palette.text} />
+        <View style={{ flex: 1, alignItems: 'center' }}>
+          {state.config.isSprint ? (
             <Text style={[styles.headerText, { color: remaining <= 10 ? palette.danger : palette.text }]}>{remaining}s</Text>
-          </View>
-        ) : (
-          <Mono style={{ fontSize: 13 }}>
-            {Math.min(state.index + 1, state.questions.length)} / {state.questions.length}
-          </Mono>
-        )}
-        <View style={[styles.counter, { backgroundColor: hot ? `${palette.tint}1F` : palette.fill }]} accessible accessibilityLabel={`Streak ${state.streak}`}>
-          <Icon name="flame" size={16} color={hot ? palette.tint : palette.secondaryText} />
-          <Text style={[styles.headerText, { color: hot ? palette.tint : palette.text }]}>{state.streak}</Text>
+          ) : (
+            <Text style={[styles.headerText, { color: palette.text }]}>
+              {Math.min(state.index + 1, state.questions.length)} / {state.questions.length}
+            </Text>
+          )}
+        </View>
+        <View style={[styles.counter, { backgroundColor: hot ? palette.tintFill : palette.card, borderColor: hot ? palette.tintFill : palette.separator }]} accessible accessibilityLabel={`Streak ${state.streak}`}>
+          <Icon name="flame" size={14} color={hot ? palette.onTint : palette.secondaryText} />
+          <Text style={[styles.headerText, { color: hot ? palette.onTint : palette.text }]}>{state.streak}</Text>
         </View>
       </View>
-      {!state.config.isSprint && <ProgressBar value={quizProgress(state)} color={palette.tint} height={6} />}
+      {!state.config.isSprint && <ProgressBar value={quizProgress(state)} color={palette.ink} height={6} />}
+      <Text style={[styles.eyebrow, { color: palette.secondaryText }]} numberOfLines={1}>
+        {GAME_MODE_INFO[state.config.mode].title} · {packTitle}
+      </Text>
     </View>
   );
 }
@@ -210,12 +210,16 @@ function optionLook(option: Region, question: Question, outcome: Outcome | null)
   return 'dimmed';
 }
 
+/** Idle: white with a hairline. Right: Or with a Sable edge. Wrong: Sable. The rest fade to paper. */
 function optionStyle(look: OptionLook, palette: Palette) {
   return {
-    backgroundColor: look === 'correct' ? `${palette.success}26` : look === 'wrong' ? `${palette.danger}26` : palette.card,
-    borderColor: look === 'correct' ? palette.success : look === 'wrong' ? palette.danger : palette.card,
-    opacity: look === 'dimmed' ? 0.5 : 1,
+    backgroundColor: look === 'correct' ? '#FFD21E' : look === 'wrong' ? '#141312' : look === 'dimmed' ? palette.background : palette.card,
+    borderColor: look === 'correct' ? '#141312' : look === 'wrong' ? '#141312' : palette.separator,
   };
+}
+
+function optionTextColour(look: OptionLook, palette: Palette) {
+  return look === 'correct' ? '#141312' : look === 'wrong' ? '#FFFFFF' : look === 'dimmed' ? palette.tertiaryText : palette.text;
 }
 
 /**
@@ -243,14 +247,14 @@ function ChoiceQuestion({ state, question, onChoose, onClue }: {
     <ScrollView contentContainerStyle={styles.question}>
       {pickFlag ? (
         <View style={{ alignItems: 'center', gap: 6 }}>
-          <Mono>{mode === 'duel' ? 'LOOKALIKE DUEL · WHICH ONE IS' : 'WHICH FLAG BELONGS TO'}</Mono>
+          <Mono style={{ fontSize: 14 }}>{mode === 'duel' ? 'Two lookalikes. Which one is' : 'Which flag belongs to'}</Mono>
           <Display style={styles.bigName} adjustsFontSizeToFit numberOfLines={2}>{question.answer.name}</Display>
           {question.answer.localName ? <Text style={[styles.subName, { color: palette.secondaryText }]}>{question.answer.localName}</Text> : null}
         </View>
       ) : mystery ? (
         <View style={{ gap: 10, alignSelf: 'stretch', alignItems: 'center' }}>
           <View style={[styles.inline, { alignSelf: 'stretch', justifyContent: 'space-between' }]}>
-            <Mono>MYSTERY SPECIMEN</Mono>
+            <Mono style={{ fontSize: 14 }}>Clues so far</Mono>
             <PointsChip clues={clues} />
           </View>
           <MysteryClues flag={question.answer.flag} packTitle={packTitle} shown={clues} width={width} />
@@ -261,7 +265,7 @@ function ChoiceQuestion({ state, question, onChoose, onClue }: {
       ) : (
         <>
           <QuizFlag flag={question.answer.flag} width={width} />
-          <Mono>WHICH FLAG IS THIS?</Mono>
+          <Text style={[styles.prompt, { color: palette.text }]}>What is this flag called?</Text>
         </>
       )}
       <View style={pickFlag ? styles.flagGrid : styles.nameList}>
@@ -281,12 +285,15 @@ function ChoiceQuestion({ state, question, onChoose, onClue }: {
                 {pickFlag ? (
                   <>
                     <FramedFlag flag={option.flag} maxWidth={tileWidth - 28} maxHeight={mode === 'duel' ? tileWidth * 0.75 : tileWidth * 0.6} />
-                    {state.outcome && <Text style={[styles.optionCaption, { color: palette.text }]} numberOfLines={2}>{option.name}</Text>}
+                    {state.outcome && <Text style={[styles.optionCaption, { color: optionTextColour(look, palette) }]} numberOfLines={2}>{option.name}</Text>}
                   </>
                 ) : (
-                  <Text style={[styles.optionText, { color: palette.text }]}>{option.name}</Text>
+                  <View style={styles.optionRow}>
+                    <Text style={[styles.optionText, { color: optionTextColour(look, palette) }]}>{option.name}</Text>
+                    {marked && <ResultBadge correct={look === 'correct'} size={26} onOption />}
+                  </View>
                 )}
-                {marked && <ResultBadge correct={look === 'correct'} size={24} style={styles.badge} />}
+                {marked && pickFlag && <ResultBadge correct={look === 'correct'} size={26} onOption style={styles.badge} />}
               </Pressable>
             </AnswerMotion>
           );
@@ -320,7 +327,7 @@ function TypeNameQuestion({ state, question, onSubmit, onGiveUp, onHint }: {
   return (
     <ScrollView contentContainerStyle={styles.question} keyboardShouldPersistTaps="handled">
       <QuizFlag flag={question.answer.flag} width={width} height={width * 0.56} />
-      <Mono>NAME THIS FLAG</Mono>
+      <Text style={[styles.prompt, { color: palette.text }]}>What is this flag called?</Text>
       <AnswerMotion look={look} style={{ alignSelf: 'stretch' }}>
         <TextInput
           value={text}
@@ -399,15 +406,17 @@ function FeedbackBar({ outcome, question, packID, onNext }: { outcome: Outcome; 
         : `The answer was ${name}.`;
   return (
     <View
-      style={[styles.feedback, { backgroundColor: palette.card, paddingBottom: 14 + insets.bottom, borderTopColor: correct ? palette.success : palette.danger }]}
+      style={[styles.feedback, { backgroundColor: palette.card, paddingBottom: 14 + insets.bottom, borderColor: correct ? palette.tintFill : palette.ink }]}
       accessibilityLiveRegion="polite">
-      <ResultBadge correct={correct} size={32} />
+      <ResultBadge correct={correct} size={30} />
       <View style={{ flex: 1 }}>
-        <Text style={{ color: palette.text, fontFamily: Fonts.displayBold, fontSize: 19 }}>{title}</Text>
+        <Text style={{ color: palette.text, fontFamily: Fonts.bold, fontSize: 22, letterSpacing: -0.4 }}>{title}</Text>
         <Text style={{ color: palette.secondaryText, fontFamily: Fonts.body, fontSize: 14 }}>{detail}</Text>
       </View>
-      <ShelfButton packID={source.packID} regionID={source.regionID} />
-      <Button title="Next" size="small" onPress={onNext} />
+      <View style={[styles.heartButton, { backgroundColor: palette.fill }]}>
+        <ShelfButton packID={source.packID} regionID={source.regionID} size={20} />
+      </View>
+      <Button title="Next" size="small" onPress={onNext} style={{ paddingHorizontal: 22 }} />
     </View>
   );
 }
@@ -427,7 +436,7 @@ function QuizResults({ state, onPlayAgain, onDone }: { state: QuizState; onPlayA
   return (
     <ScrollView contentContainerStyle={styles.results}>
       <View style={{ alignItems: 'center', gap: 4 }}>
-        <Mono>{(state.config.isDaily ? 'Daily challenge' : GAME_MODE_INFO[state.config.mode].title).toUpperCase()}</Mono>
+        <Mono style={{ fontSize: 14 }}>{state.config.isDaily ? 'Daily challenge' : GAME_MODE_INFO[state.config.mode].title}</Mono>
         <Display style={styles.headline}>{headline}</Display>
       </View>
       <View style={styles.tiles}>
@@ -552,26 +561,34 @@ function DailyPackRow({ packID, flags }: { packID: string; flags: { region: Regi
 
 
 const styles = StyleSheet.create({
-  header: { paddingHorizontal: 16, paddingVertical: 8, gap: 10 },
-  headerRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  headerText: { fontFamily: Fonts.monoBold, fontSize: 15, fontVariant: ['tabular-nums'] },
-  counter: { flexDirection: 'row', alignItems: 'center', gap: 6, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 5 },
+  header: { paddingHorizontal: 16, paddingTop: 8, paddingBottom: 4, gap: 12 },
+  headerRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  headerText: { fontFamily: Fonts.bold, fontSize: 16, fontVariant: ['tabular-nums'] },
+  roundButton: { width: 40, height: 40, borderRadius: 20, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  counter: { flexDirection: 'row', alignItems: 'center', gap: 5, borderRadius: 999, borderWidth: 1, paddingHorizontal: 12, height: 40 },
+  eyebrow: { fontFamily: Fonts.semibold, fontSize: 13, textAlign: 'center' },
+  prompt: { fontFamily: Fonts.bold, fontSize: 24, letterSpacing: -0.5, textAlign: 'center' },
+  optionRow: { flexDirection: 'row', alignItems: 'center', alignSelf: 'stretch', gap: 10 },
+  heartButton: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
   inline: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  question: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', gap: 18, padding: 16 },
+  question: { flexGrow: 1, alignItems: 'center', gap: 16, padding: 16, paddingTop: 8 },
   bigName: { fontSize: 34, lineHeight: 38, textAlign: 'center' },
   subName: { fontFamily: Fonts.body, fontSize: 18 },
   nameList: { alignSelf: 'stretch', gap: 10 },
   flagGrid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 12, alignSelf: 'stretch' },
-  option: { borderRadius: 18, borderWidth: 2, paddingVertical: 16, paddingHorizontal: 14, alignItems: 'center', justifyContent: 'center' },
-  optionText: { fontFamily: Fonts.semibold, fontSize: 17, textAlign: 'center' },
-  optionCaption: { fontFamily: Fonts.medium, fontSize: 12, textAlign: 'center' },
-  flagOption: { gap: 8, paddingVertical: 14, minHeight: 110 },
+  option: { borderRadius: 14, borderWidth: 1.5, paddingVertical: 15, paddingHorizontal: 18, alignItems: 'flex-start', justifyContent: 'center', minHeight: 56 },
+  optionText: { flex: 1, fontFamily: Fonts.semibold, fontSize: 18 },
+  optionCaption: { fontFamily: Fonts.semibold, fontSize: 13, textAlign: 'center' },
+  flagOption: { gap: 8, paddingVertical: 14, minHeight: 110, alignItems: 'center' },
   badge: { position: 'absolute', top: -8, right: -8 },
-  input: { alignSelf: 'stretch', fontFamily: Fonts.semibold, fontSize: 20, borderRadius: 18, borderWidth: 2, padding: 16 },
+  input: { alignSelf: 'stretch', fontFamily: Fonts.semibold, fontSize: 20, borderRadius: 14, borderWidth: 1.5, padding: 16 },
   hint: { fontFamily: Fonts.mono, fontSize: 15, letterSpacing: 1 },
   typeButtons: { flexDirection: 'row', alignItems: 'center', alignSelf: 'stretch', gap: 8 },
   mapPrompt: { flexDirection: 'row', alignItems: 'center', gap: 12, marginHorizontal: 16, marginBottom: 10, padding: 12, borderRadius: 18 },
-  feedback: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, paddingTop: 14, borderTopWidth: 3 },
+  feedback: {
+    flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 18, paddingTop: 16,
+    borderTopWidth: 3, borderLeftWidth: 1, borderRightWidth: 1, borderTopLeftRadius: 24, borderTopRightRadius: 24,
+  },
   results: { alignItems: 'center', gap: 24, padding: 16, paddingBottom: 48 },
   headline: { fontSize: 36, lineHeight: 40, textAlign: 'center' },
   sectionTitle: { fontFamily: Fonts.displayBold, fontSize: 20 },

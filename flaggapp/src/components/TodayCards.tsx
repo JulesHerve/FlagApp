@@ -34,23 +34,18 @@ export function StreakHero({ compact = false }: { compact?: boolean }) {
     ? next ? `Safe for today. ${next - streak.current} more day${next - streak.current === 1 ? '' : 's'} to a ${next}-day streak.` : 'Safe for today. Legendary.'
     : lit ? 'Play today to keep your streak alive.' : 'Play today to start a streak.';
   return (
-    <View style={[styles.hero, compact && { paddingVertical: 14 }]}>
+    <View style={[styles.hero, compact && { paddingVertical: 4 }]}>
       <View style={styles.heroTop}>
-        <View style={[styles.flame, { backgroundColor: lit ? `${palette.tint}1F` : palette.fill }]}>
-          <Icon name="flame" size={compact ? 28 : 34} color={lit ? palette.tint : palette.tertiaryText} />
+        <View style={[styles.flame, { backgroundColor: lit ? palette.tintFill : palette.fill }]}>
+          <Icon name="flame" size={compact ? 24 : 28} color={lit ? palette.onTint : palette.tertiaryText} />
         </View>
-        <View style={{ flex: 1 }} accessible accessibilityLabel={`${streak.current}-day streak. Best ${streak.longest}.`}>
-          <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 6 }}>
-            <Text style={[styles.heroNumber, { color: palette.text, fontSize: compact ? 40 : 52 }]}>{streak.current}</Text>
-            <Text style={[styles.heroUnit, { color: palette.text }]}>day streak</Text>
-          </View>
-          <Text style={{ color: streak.practisedToday ? palette.success : lit ? palette.tint : palette.secondaryText, fontFamily: Fonts.semibold, fontSize: 13 }}>
-            {status}
-          </Text>
+        <View style={{ flex: 1, flexDirection: 'row', alignItems: 'baseline', gap: 6 }} accessible accessibilityLabel={`${streak.current}-day streak. Best ${streak.longest}.`}>
+          <Text style={[styles.heroNumber, { color: palette.text, fontSize: compact ? 40 : 46, lineHeight: compact ? 44 : 50 }]}>{streak.current}</Text>
+          <Text style={[styles.heroUnit, { color: palette.text }]}>day streak</Text>
         </View>
         <View style={{ alignItems: 'flex-end' }}>
-          <Text style={{ fontFamily: Fonts.mono, fontSize: 11, letterSpacing: 1, color: palette.secondaryText }}>BEST</Text>
-          <Text style={{ fontFamily: Fonts.display, fontSize: 22, color: palette.text }}>{streak.longest}</Text>
+          <Text style={{ fontFamily: Fonts.semibold, fontSize: 13, color: palette.secondaryText }}>Best</Text>
+          <Text style={{ fontFamily: Fonts.bold, fontSize: 24, color: palette.text }}>{streak.longest}</Text>
         </View>
       </View>
       <View style={styles.weekRow} accessible accessibilityLabel={`Practised on ${week.filter(Boolean).length} of the last 7 days`}>
@@ -63,16 +58,22 @@ export function StreakHero({ compact = false }: { compact?: boolean }) {
                 style={[
                   styles.dayDot,
                   { backgroundColor: practised ? palette.tintFill : palette.fill },
-                  isToday && !practised && { borderWidth: 2, borderColor: palette.tint, backgroundColor: 'transparent' },
+                  isToday && !practised && { borderWidth: 2, borderColor: palette.tintFill, backgroundColor: 'transparent' },
                 ]}>
-                {practised && <Icon name="flame" size={13} color="#FFFFFF" />}
+                {practised && <Icon name="flame" size={13} color={palette.onTint} />}
               </View>
-              <Text style={{ color: isToday ? palette.text : palette.secondaryText, fontSize: 11, fontFamily: isToday ? Fonts.semibold : Fonts.body }}>
+              <Text style={{ color: isToday ? palette.text : palette.secondaryText, fontSize: 12, fontFamily: isToday ? Fonts.bold : Fonts.medium }}>
                 {isToday ? 'Today' : 'SMTWTFS'[day.getDay()]}
               </Text>
             </View>
           );
         })}
+      </View>
+      <View style={styles.inline}>
+        <View style={[styles.statusDot, { backgroundColor: streak.practisedToday ? palette.tintFill : palette.fill }]}>
+          <Icon name={streak.practisedToday ? 'checkmark' : 'flame'} size={10} color={streak.practisedToday ? palette.onTint : palette.secondaryText} />
+        </View>
+        <Text style={{ color: palette.secondaryText, fontFamily: Fonts.medium, fontSize: 14, flexShrink: 1 }}>{status}</Text>
       </View>
     </View>
   );
@@ -106,32 +107,29 @@ export function DailyChallengeCard() {
     <View style={styles.card}>
       <StreakHero />
       <View style={[styles.divider, { backgroundColor: palette.separator }]} />
-      <View style={styles.header}>
-        <View style={{ flex: 1, gap: 4 }}>
-          <Text style={[styles.title, { color: palette.text }]}>Daily challenge</Text>
-          <View style={styles.inline}>
-            <Icon name={GAME_MODE_INFO[mode].icon} size={14} color={palette.secondaryText} />
-            <Text style={{ color: palette.secondaryText, fontFamily: Fonts.body }}>10 flags from {packCount} packs · {GAME_MODE_INFO[mode].title}</Text>
-          </View>
-          <View style={styles.inline}>
-            <NicheBadge level={level} compact />
-            <Text style={{ color: palette.secondaryText, fontFamily: Fonts.body, fontSize: 12, flexShrink: 1 }} numberOfLines={1}>
-              Your level · depth {depth}
-            </Text>
-          </View>
+      <View style={{ gap: 4 }}>
+        <View style={styles.header}>
+          <Text style={[styles.title, { color: palette.text, flex: 1 }]}>Daily challenge</Text>
+          <NicheBadge level={level} compact />
+        </View>
+        <View style={styles.inline}>
+          <Icon name={GAME_MODE_INFO[mode].icon} size={14} color={palette.secondaryText} />
+          <Text style={{ color: palette.secondaryText, fontFamily: Fonts.body, fontSize: 14 }}>
+            10 flags from {packCount} packs · {GAME_MODE_INFO[mode].title}
+          </Text>
         </View>
       </View>
 
       {done ? (
-        <View style={styles.inline}>
-          <Icon name="checkmarkCircle" size={18} color={palette.success} />
-          <Text style={{ color: palette.success, fontFamily: Fonts.semibold }}>Done: {done.correct} / {done.total}. Come back tomorrow!</Text>
+        <View style={[styles.done, { backgroundColor: palette.fill }]}>
+          <Icon name="checkmarkCircle" size={18} color={palette.text} />
+          <Text style={{ color: palette.text, fontFamily: Fonts.semibold, fontSize: 15 }}>Done: {done.correct} / {done.total}. Come back tomorrow!</Text>
         </View>
       ) : (
         <View style={{ gap: 6 }}>
-          <Button title="Play today's challenge" onPress={start} color={palette.ink} />
-          <Text style={{ color: palette.secondaryText, fontFamily: Fonts.body, fontSize: 12 }}>
-            Picked at your level ({info.title}). Score well and tomorrow&apos;s goes deeper.
+          <Button title="Play today's challenge" onPress={start} />
+          <Text style={{ color: palette.secondaryText, fontFamily: Fonts.body, fontSize: 12, textAlign: 'center' }}>
+            Your level: {info.title} · depth {depth}. Score well and tomorrow&apos;s goes deeper.
           </Text>
         </View>
       )}
@@ -142,14 +140,16 @@ export function DailyChallengeCard() {
 const styles = StyleSheet.create({
   card: { padding: 16, gap: 12 },
   divider: { height: StyleSheet.hairlineWidth },
-  hero: { gap: 14, paddingVertical: 4 },
-  heroTop: { flexDirection: 'row', alignItems: 'center', gap: 14 },
-  flame: { width: 60, height: 60, borderRadius: 30, alignItems: 'center', justifyContent: 'center' },
+  hero: { gap: 14, paddingVertical: 2 },
+  heroTop: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  flame: { width: 56, height: 56, borderRadius: 28, alignItems: 'center', justifyContent: 'center' },
   heroNumber: { fontFamily: Fonts.display, letterSpacing: -1.5 },
-  heroUnit: { fontFamily: Fonts.displayBold, fontSize: 17 },
+  heroUnit: { fontFamily: Fonts.bold, fontSize: 20, letterSpacing: -0.3 },
+  statusDot: { width: 18, height: 18, borderRadius: 9, alignItems: 'center', justifyContent: 'center' },
+  done: { flexDirection: 'row', alignItems: 'center', gap: 8, padding: 12, borderRadius: 14 },
   weekRow: { flexDirection: 'row' },
-  header: { flexDirection: 'row', alignItems: 'flex-start' },
-  title: { fontFamily: Fonts.displayBold, fontSize: 20 },
+  header: { flexDirection: 'row', alignItems: 'center' },
+  title: { fontFamily: Fonts.bold, fontSize: 22, letterSpacing: -0.4 },
   inline: { flexDirection: 'row', alignItems: 'center', gap: 6, flexWrap: 'wrap' },
   dayDot: { width: 26, height: 26, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
 });

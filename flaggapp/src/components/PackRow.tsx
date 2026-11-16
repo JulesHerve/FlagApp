@@ -4,7 +4,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { entryLevel } from '@/data/catalog';
 import type { CatalogEntry } from '@/data/types';
 import { useIsLocked } from '@/state/hooks';
-import { brightFor, Fonts, LEVEL_BRIGHTS, usePalette } from '@/theme';
+import { Fonts, swatchFor, usePalette } from '@/theme';
 
 import { FlagImage } from './FlagImage';
 import { Icon } from './Icon';
@@ -17,18 +17,18 @@ export function PackRow({ entry, progress }: { entry: CatalogEntry; progress?: n
   const isLocked = useIsLocked(entry);
   const content = (
     <View style={[styles.row, { opacity: entry.available ? 1 : 0.55 }]}>
-      <View style={[styles.icon, { backgroundColor: entry.countryFlag ? 'transparent' : brightFor(entry.id) }]}>
+      <View style={[styles.icon, { backgroundColor: entry.countryFlag ? 'transparent' : swatchFor(entry.id).background }]}>
         {entry.countryFlag ? (
           <FlagImage flag={{ asset: entry.countryFlag }} width={44} height={32} cornerRadius={3} />
         ) : (
-          <Icon name="globe" size={20} color="#121316" />
+          <Icon name="globe" size={20} color={swatchFor(entry.id).foreground} />
         )}
       </View>
       <View style={{ flex: 1, gap: 4 }}>
         <Text style={[styles.title, { color: entry.available ? palette.text : palette.secondaryText }]}>{entry.title}</Text>
         {entry.subtitle ? <Text style={{ color: palette.secondaryText, fontFamily: Fonts.body, fontSize: 14 }} numberOfLines={2}>{entry.subtitle}</Text> : null}
         {entry.available ? (
-          <ProgressBar value={progress ?? 0} color={LEVEL_BRIGHTS[entryLevel(entry)]} height={5} style={{ marginTop: 2 }} />
+          <ProgressBar value={progress ?? 0} color={palette.ink} height={4} style={{ marginTop: 2 }} />
         ) : (
           <View style={[styles.soon, { backgroundColor: palette.fill }]}>
             <Text style={{ color: palette.secondaryText, fontSize: 12, fontFamily: Fonts.semibold }}>Coming soon</Text>

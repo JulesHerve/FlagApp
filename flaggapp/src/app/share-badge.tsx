@@ -24,7 +24,7 @@ export default function ShareBadgeScreen() {
   const group = groupOf(achievement.id);
   const earned = Object.keys(unlocks).length;
   const date = new Date(unlocks[achievement.id] ?? now.getTime())
-    .toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }).toUpperCase();
+    .toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
   const groupAchievements = group.ids.map((other) => byID.get(other)!).filter(Boolean);
 
   const cards: ShareCard[] = [
@@ -33,7 +33,7 @@ export default function ShareBadgeScreen() {
       render: (w) => (
         <CardBase width={w} background={group.color} style={{ justifyContent: 'space-between' }}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-            <Text style={{ fontFamily: Fonts.monoBold, fontSize: w * 0.03, letterSpacing: 2, color: Tinctures.sable }}>ACHIEVEMENT UNLOCKED</Text>
+            <Text style={{ fontFamily: Fonts.monoBold, fontSize: w * 0.03, color: Tinctures.sable }}>Achievement unlocked</Text>
             <Text style={{ fontFamily: Fonts.mono, fontSize: w * 0.03, color: Tinctures.sable }}>{date}</Text>
           </View>
           <View style={{ alignItems: 'center' }}>
@@ -49,7 +49,7 @@ export default function ShareBadgeScreen() {
             </Text>
             <Text style={{ fontFamily: Fonts.semibold, fontSize: w * 0.045, color: Tinctures.sable }}>{achievement.detail}</Text>
             <Text style={{ fontFamily: Fonts.mono, fontSize: w * 0.03, color: Tinctures.sable, marginTop: w * 0.01 }}>
-              {`${earned} OF ${ACHIEVEMENTS.length} FLYING · ${group.title.toUpperCase()}`}
+              {`${earned} of ${ACHIEVEMENTS.length} flying · ${group.title}`}
             </Text>
           </View>
           <CardBrand width={w} color={Tinctures.sable} ring="#FFFFFF" />
@@ -72,7 +72,7 @@ export default function ShareBadgeScreen() {
             </View>
           </View>
           <View style={{ gap: w * 0.02 }}>
-            <Text style={{ fontFamily: Fonts.monoBold, fontSize: w * 0.03, letterSpacing: 2, color: group.color }}>NEW PENNANT</Text>
+            <Text style={{ fontFamily: Fonts.monoBold, fontSize: w * 0.03, color: Tinctures.or }}>New pennant</Text>
             <Text style={{ fontFamily: Fonts.display, fontSize: w * 0.12, lineHeight: w * 0.125, color: '#FFFFFF', letterSpacing: -1.5 }}>
               {achievement.title}
             </Text>
@@ -99,7 +99,7 @@ export default function ShareBadgeScreen() {
       name: 'Medal',
       render: (w) => (
         <CardBase width={w} background={Tinctures.argent} style={{ alignItems: 'center', justifyContent: 'space-between' }}>
-          <Text style={{ fontFamily: Fonts.monoBold, fontSize: w * 0.03, letterSpacing: 2, color: Tinctures.gules, alignSelf: 'flex-start' }}>
+          <Text style={{ fontFamily: Fonts.monoBold, fontSize: w * 0.03, letterSpacing: 2, color: Tinctures.sable, alignSelf: 'flex-start' }}>
             {date}
           </Text>
           <View style={{ width: w * 0.56, height: w * 0.56, alignItems: 'center', justifyContent: 'center' }}>

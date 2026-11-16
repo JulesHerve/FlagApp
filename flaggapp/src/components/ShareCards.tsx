@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, type ComponentRef, type ReactNode } from '
 import { Platform, ScrollView, StyleSheet, Text, useWindowDimensions, View, type StyleProp, type ViewStyle } from 'react-native';
 import { captureRef } from 'react-native-view-shot';
 
-import { Fonts, Tinctures } from '@/theme';
+import { Fonts } from '@/theme';
 
 import { BrandMark } from './Brand';
 import { Chip } from './Specimen';
@@ -98,11 +98,11 @@ export function CardBase({ width, background, children, style }: { width: number
 }
 
 /** "niche standard" in the corner of a card. */
-export function CardBrand({ width, color, ring = Tinctures.gules }: { width: number; color: string; ring?: string }) {
+export function CardBrand({ width, color }: { width: number; color: string; ring?: string }) {
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: width * 0.02 }}>
-      <BrandMark size={width * 0.07} ink={color} ring={ring} />
-      <Text style={{ fontFamily: Fonts.displayBold, fontSize: width * 0.04, color, letterSpacing: -0.3 }}>niche standard</Text>
+      <BrandMark size={width * 0.07} ink={color} />
+      <Text style={{ fontFamily: Fonts.displayBold, fontSize: width * 0.04, color, letterSpacing: -0.3 }}>Niche Standard</Text>
     </View>
   );
 }

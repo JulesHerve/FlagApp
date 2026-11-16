@@ -3,15 +3,29 @@ import { useColorScheme } from 'react-native';
 import { useAppStore } from '@/state/store';
 
 /**
- * Niche Standard's colours, named for heraldic tinctures: Gules (the red accent), Sable (ink),
- * Argent and Field (the greys pages and specimens sit on) and Blush.
+ * Niche Standard's colours: Or (the one accent, for the main action, selection and the active
+ * tab), Sable (text, the dark hero card, depth), Paper and White, a hairline and three greys.
+ * Flag colour fields are the only other colour: everything else stays yellow, grey, white
+ * and black.
  */
 export const Tinctures = {
-  gules: '#D4371C',
-  sable: '#121316',
-  argent: '#ECEDEF',
-  field: '#E3E5E9',
-  blush: '#FBE4DE',
+  or: '#FFD21E',
+  /** A deeper yellow, for pixels and fills on top of Or. */
+  orDeep: '#F2BF00',
+  /** A pale yellow, for fills that grow towards Or (pennants in progress). */
+  orPale: '#FFEC9E',
+  sable: '#141312',
+  paper: '#F6F5F4',
+  white: '#FFFFFF',
+  hairline: '#E6E4E1',
+  grey300: '#D6D2CC',
+  grey500: '#A39E98',
+  grey700: '#615D59',
+  // Older names, kept so share images and widgets read the same.
+  argent: '#F6F5F4',
+  field: '#F6F5F4',
+  blush: '#FFF4C2',
+  gules: '#FFD21E',
 } as const;
 
 export interface Palette {
@@ -19,24 +33,25 @@ export interface Palette {
   card: string;
   text: string;
   secondaryText: string;
+  /** For icons and decoration only: too light for text. */
   tertiaryText: string;
   separator: string;
   fill: string;
-  /** Accent text and icons. */
+  /** Accent text and icons: Sable in light mode, Or in dark. */
   tint: string;
-  /** Behind white text: filled buttons. Darker than tint where tint is too light for white. */
+  /** The accent fill: Or, behind Sable text (buttons, selection, the active tab). */
   tintFill: string;
   onTint: string;
-  /** Accent text links on the page background (needs more contrast than on cards). */
+  /** Text links. */
   link: string;
-  /** The "Hard" grade and other orange fills behind white text. */
+  /** The "Hard" grade. */
   hard: string;
   success: string;
   danger: string;
   warning: string;
   /** Behind a flag specimen. */
   specimen: string;
-  /** Tags, poles and selected chips: sable in light mode, argent in dark. */
+  /** Tags, the dark hero card and selected states: Sable in light mode, Paper in dark. */
   ink: string;
   onInk: string;
   /** A soft accent background. */
@@ -44,47 +59,47 @@ export interface Palette {
 }
 
 const light: Palette = {
-  background: Tinctures.field,
-  card: '#FFFFFF',
+  background: Tinctures.paper,
+  card: Tinctures.white,
   text: Tinctures.sable,
-  secondaryText: '#5F626A',
-  tertiaryText: '#9EA2A9',
-  separator: '#E3E5E9',
-  fill: Tinctures.argent,
-  tint: Tinctures.gules,
-  tintFill: Tinctures.gules,
-  onTint: '#FFFFFF',
-  link: '#B82E14',
-  hard: '#C2410C',
-  success: '#2B8A57',
+  secondaryText: Tinctures.grey700,
+  tertiaryText: Tinctures.grey500,
+  separator: Tinctures.hairline,
+  fill: '#EFEDEA',
+  tint: Tinctures.sable,
+  tintFill: Tinctures.or,
+  onTint: Tinctures.sable,
+  link: Tinctures.sable,
+  hard: Tinctures.grey700,
+  success: Tinctures.sable,
   danger: '#B42318',
-  warning: '#8F6410',
-  specimen: Tinctures.argent,
+  warning: Tinctures.grey700,
+  specimen: Tinctures.paper,
   ink: Tinctures.sable,
-  onInk: '#FFFFFF',
+  onInk: Tinctures.white,
   blush: Tinctures.blush,
 };
 
 const dark: Palette = {
   background: Tinctures.sable,
-  card: '#1E1F23',
-  text: Tinctures.argent,
-  secondaryText: '#A0A3AA',
-  tertiaryText: '#62656D',
-  separator: '#2E3035',
-  fill: '#2A2C31',
-  tint: '#E5502F',
-  tintFill: '#C8402A',
-  onTint: '#FFFFFF',
-  link: '#F0684A',
-  hard: '#C2410C',
-  success: '#3DB273',
+  card: '#1F1E1C',
+  text: Tinctures.paper,
+  secondaryText: Tinctures.grey500,
+  tertiaryText: Tinctures.grey700,
+  separator: '#2E2C2A',
+  fill: '#2A2826',
+  tint: Tinctures.or,
+  tintFill: Tinctures.or,
+  onTint: Tinctures.sable,
+  link: Tinctures.or,
+  hard: Tinctures.grey700,
+  success: Tinctures.or,
   danger: '#FF6B5E',
-  warning: '#E3AE45',
-  specimen: '#2A2C31',
-  ink: Tinctures.argent,
+  warning: Tinctures.grey300,
+  specimen: '#2A2826',
+  ink: Tinctures.paper,
   onInk: Tinctures.sable,
-  blush: '#3A2420',
+  blush: '#3A3320',
 };
 
 export type Appearance = 'system' | 'light' | 'dark';
@@ -101,62 +116,58 @@ export function usePalette(): Palette {
   return useScheme() === 'dark' ? dark : light;
 }
 
-/**
- * Bright accents, from the achievement groups: for category tiles, game modes and other
- * places that want colour. All read with ink (Tinctures.sable) text on top.
- */
-export const Brights = {
-  sun: '#FFD21E',
-  coral: '#FF5A3C',
-  sky: '#2BB5F7',
-  lime: '#8BE33A',
-  violet: '#A685F0',
-  rose: '#FF6FAE',
-  teal: '#2ED3B7',
-  tangerine: '#FF9F1C',
-} as const;
+/** A swatch: a background and the colour that reads on it. */
+export interface Swatch {
+  background: string;
+  foreground: string;
+}
 
-export const BRIGHT_LIST: string[] = Object.values(Brights);
+/** The three swatches icon tiles cycle through: Or, Sable and Grey 300. */
+export const SWATCHES: Swatch[] = [
+  { background: Tinctures.or, foreground: Tinctures.sable },
+  { background: Tinctures.sable, foreground: Tinctures.or },
+  { background: Tinctures.grey300, foreground: Tinctures.sable },
+];
 
-/** A bright for each depth level (1 Known … 5 Singular), from sky to violet. */
-export const LEVEL_BRIGHTS: Record<number, string> = {
-  1: Brights.sky,
-  2: Brights.lime,
-  3: Brights.sun,
-  4: Brights.coral,
-  5: Brights.violet,
-};
-
-/** A stable bright for any id (a pack, a group): the same colour every time. */
-export function brightFor(id: string): string {
+/** A stable swatch for any id (a pack, a group): the same one every time. */
+export function swatchFor(id: string): Swatch {
   let hash = 0;
   for (const character of id) hash = (hash * 31 + character.charCodeAt(0)) >>> 0;
-  return BRIGHT_LIST[hash % BRIGHT_LIST.length];
+  return SWATCHES[hash % SWATCHES.length];
 }
 
 /**
- * Font families, loaded in the root layout: Bricolage Grotesque for display, Instrument Sans
- * for the interface and Azeret Mono for catalogue numbers and tags. Custom fonts ignore
- * fontWeight, so each weight is its own family.
+ * Bricolage Grotesque throughout: Display 700 (40/-1, headlines and numbers), Heading 700
+ * (26/-0.6, card and section titles), Body 400 (16/24) and Eyebrow 600 (12, small labels in
+ * sentence case). Custom fonts ignore fontWeight, so each weight is its own family. The
+ * "mono" names are kept for the catalogue labels, now set in Bricolage too.
  */
 export const Fonts = {
-  display: 'BricolageGrotesque_800ExtraBold',
+  display: 'BricolageGrotesque_700Bold',
   displayBold: 'BricolageGrotesque_700Bold',
-  body: 'InstrumentSans_400Regular',
-  medium: 'InstrumentSans_500Medium',
-  semibold: 'InstrumentSans_600SemiBold',
-  bold: 'InstrumentSans_700Bold',
-  mono: 'AzeretMono_500Medium',
-  monoBold: 'AzeretMono_700Bold',
+  heavy: 'BricolageGrotesque_800ExtraBold',
+  body: 'BricolageGrotesque_400Regular',
+  medium: 'BricolageGrotesque_500Medium',
+  semibold: 'BricolageGrotesque_600SemiBold',
+  bold: 'BricolageGrotesque_700Bold',
+  mono: 'BricolageGrotesque_600SemiBold',
+  monoBold: 'BricolageGrotesque_700Bold',
 } as const;
 
 /** The "atlas" map style: no base-map labels to give answers away. */
 export const MapPalette = {
-  ocean: '#CCE0F2',
-  context: '#EDEBE3',
-  region: '#F8F5ED',
-  border: '#73737A',
-  correct: '#29A05C',
-  wrong: '#D9453A',
-  selected: '#FF9500',
+  ocean: '#E9E6E1',
+  context: '#F6F5F4',
+  region: '#FFFFFF',
+  border: '#A39E98',
+  correct: '#FFD21E',
+  wrong: '#141312',
+  selected: '#FFD21E',
+};
+
+/** The Atlas's dark map card. */
+export const DarkMapPalette = {
+  ocean: '#141312',
+  context: '#1F1E1C',
+  border: '#141312',
 };

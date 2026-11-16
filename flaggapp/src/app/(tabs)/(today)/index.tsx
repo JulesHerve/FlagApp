@@ -45,15 +45,14 @@ export default function TodayScreen() {
   return (
     <ScrollView
       style={{ flex: 1, backgroundColor: palette.background }}
-      // The page adds the safe area itself (the Today tab has automatic insets turned off), so
-      // the date sits right under the status bar.
+      // The page adds the safe area itself, so the date sits right under the status bar.
       contentInsetAdjustmentBehavior="never"
-      scrollIndicatorInsets={{ top: insets.top, bottom: insets.bottom + 56 }}
-      contentContainerStyle={[styles.page, { paddingTop: insets.top + 2, paddingBottom: insets.bottom + 96 }]}>
+      scrollIndicatorInsets={{ top: insets.top }}
+      contentContainerStyle={[styles.page, { paddingTop: insets.top + 4 }]}>
       <View style={styles.header}>
         <View style={{ flex: 1 }}>
-          <Mono>{date.toUpperCase()}</Mono>
-          <Display style={{ fontSize: 28 }}>Today</Display>
+          <Mono>{date}</Mono>
+          <Display style={{ fontSize: 34, lineHeight: 38 }}>Today</Display>
         </View>
         <StreakPill />
         <SettingsButton />
@@ -86,14 +85,14 @@ export default function TodayScreen() {
               onPress={() => router.push({ pathname: '/share-flag', params: { packId: specimen.packID, regionId: specimen.regionID } })}
               accessibilityRole="button"
               accessibilityLabel="Share today's flag"
-              style={({ pressed }) => [styles.round, { borderColor: palette.separator, opacity: pressed ? 0.6 : 1 }]}>
+              style={({ pressed }) => [styles.round, { backgroundColor: palette.card, borderColor: palette.separator, opacity: pressed ? 0.6 : 1 }]}>
               <Icon name="share" size={20} color={palette.text} />
             </Pressable>
           </View>
         </View>
       )}
 
-      <View style={[styles.card, { backgroundColor: palette.card }]}>
+      <View style={[styles.card, { backgroundColor: palette.card, borderColor: palette.separator }]}>
         <DailyChallengeCard />
       </View>
 
@@ -104,7 +103,7 @@ export default function TodayScreen() {
             <Text style={{ fontFamily: Fonts.semibold, color: palette.secondaryText, fontSize: 14 }}>Edit</Text>
           </Pressable>
           <Pressable onPress={() => router.navigate('/learn')} accessibilityRole="button" hitSlop={10}>
-            <Text style={{ fontFamily: Fonts.semibold, color: palette.link, fontSize: 14 }}>See all</Text>
+            <Text style={{ fontFamily: Fonts.bold, color: palette.link, fontSize: 14, textDecorationLine: 'underline' }}>See all</Text>
           </Pressable>
         </View>
       </View>
@@ -136,24 +135,24 @@ function StreakPill() {
       hitSlop={6}
       style={({ pressed }) => [
         styles.streakPill,
-        { backgroundColor: lit ? `${palette.tint}1A` : palette.card, borderColor: !streak.practisedToday && lit ? palette.tint : 'transparent', opacity: pressed ? 0.7 : 1 },
+        { backgroundColor: lit ? palette.tintFill : palette.card, borderColor: lit ? palette.tintFill : palette.separator, opacity: pressed ? 0.7 : 1 },
       ]}>
-      <Icon name="flame" size={18} color={lit ? palette.tint : palette.tertiaryText} />
-      <Text maxFontSizeMultiplier={1.6} style={{ fontFamily: Fonts.display, fontSize: 18, color: palette.text, fontVariant: ['tabular-nums'] }}>{streak.current}</Text>
+      <Icon name="flame" size={17} color={lit ? palette.onTint : palette.secondaryText} />
+      <Text maxFontSizeMultiplier={1.6} style={{ fontFamily: Fonts.bold, fontSize: 18, color: lit ? palette.onTint : palette.text, fontVariant: ['tabular-nums'] }}>{streak.current}</Text>
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  page: { paddingHorizontal: 16, paddingBottom: 48, gap: 16 },
-  header: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  card: { borderRadius: 24, overflow: 'hidden' },
+  page: { paddingHorizontal: 16, paddingBottom: 32, gap: 12 },
+  header: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 2 },
+  card: { borderRadius: 20, borderWidth: 1, overflow: 'hidden' },
   note: { fontFamily: Fonts.body, fontSize: 14, lineHeight: 19, paddingHorizontal: 4 },
   actions: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  streakPill: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingHorizontal: 12, minHeight: 40, borderRadius: 20, borderWidth: 1.5 },
+  streakPill: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingHorizontal: 14, minHeight: 44, borderRadius: 22, borderWidth: 1 },
   round: { width: 50, height: 50, borderRadius: 25, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   rowHeader: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', marginTop: 4 },
-  rowTitle: { fontFamily: Fonts.displayBold, fontSize: 20 },
+  rowTitle: { fontFamily: Fonts.bold, fontSize: 22, letterSpacing: -0.4 },
   feedScroll: { marginHorizontal: -16 },
   feed: { gap: 10, paddingHorizontal: 16 },
 });

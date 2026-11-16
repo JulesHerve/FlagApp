@@ -16,7 +16,7 @@ import { nicheSummary } from '@/lib/niches';
 import { Mastery, masteryOf } from '@/lib/srs';
 import { useNow } from '@/state/hooks';
 import { useAppStore } from '@/state/store';
-import { Fonts, LEVEL_BRIGHTS, usePalette } from '@/theme';
+import { Fonts, usePalette } from '@/theme';
 
 /** You: your streak first, then your depth, stats and achievements, and links to your niches and settings. */
 export default function YouScreen() {
@@ -82,7 +82,7 @@ export default function YouScreen() {
                   <Text style={{ color: palette.text, flex: 1, fontSize: 15, fontFamily: Fonts.medium }}>{NICHE_INFO[level].title}</Text>
                   <Text style={{ color: palette.secondaryText, fontVariant: ['tabular-nums'] }}>{formatCount(known)} / {formatCount(total)}</Text>
                 </View>
-                <ProgressBar value={total > 0 ? known / total : 0} color={LEVEL_BRIGHTS[level]} height={6} />
+                <ProgressBar value={total > 0 ? known / total : 0} color={palette.ink} height={6} />
               </View>
             </View>
           );

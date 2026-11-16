@@ -1,11 +1,8 @@
-import { AzeretMono_500Medium } from '@expo-google-fonts/azeret-mono/500Medium';
-import { AzeretMono_700Bold } from '@expo-google-fonts/azeret-mono/700Bold';
+import { BricolageGrotesque_400Regular } from '@expo-google-fonts/bricolage-grotesque/400Regular';
+import { BricolageGrotesque_500Medium } from '@expo-google-fonts/bricolage-grotesque/500Medium';
+import { BricolageGrotesque_600SemiBold } from '@expo-google-fonts/bricolage-grotesque/600SemiBold';
 import { BricolageGrotesque_700Bold } from '@expo-google-fonts/bricolage-grotesque/700Bold';
 import { BricolageGrotesque_800ExtraBold } from '@expo-google-fonts/bricolage-grotesque/800ExtraBold';
-import { InstrumentSans_400Regular } from '@expo-google-fonts/instrument-sans/400Regular';
-import { InstrumentSans_500Medium } from '@expo-google-fonts/instrument-sans/500Medium';
-import { InstrumentSans_600SemiBold } from '@expo-google-fonts/instrument-sans/600SemiBold';
-import { InstrumentSans_700Bold } from '@expo-google-fonts/instrument-sans/700Bold';
 import { useFonts } from 'expo-font';
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
@@ -22,7 +19,7 @@ import { shareStreak, startWidgetSync } from '@/services/widgets';
 import { configureNotifications, rescheduleReminders } from '@/services/reminders';
 import { syncNow } from '@/services/sync';
 import { useAppStore } from '@/state/store';
-import { Fonts, usePalette, useScheme } from '@/theme';
+import { usePalette, useScheme } from '@/theme';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 configureNotifications();
@@ -35,14 +32,11 @@ export default function RootLayout() {
   const hasHydrated = useAppStore((s) => s.hasHydrated);
   const onboarded = useAppStore((s) => s.niches !== null);
   const [fontsLoaded, fontError] = useFonts({
-    [Fonts.display]: BricolageGrotesque_800ExtraBold,
-    [Fonts.displayBold]: BricolageGrotesque_700Bold,
-    [Fonts.body]: InstrumentSans_400Regular,
-    [Fonts.medium]: InstrumentSans_500Medium,
-    [Fonts.semibold]: InstrumentSans_600SemiBold,
-    [Fonts.bold]: InstrumentSans_700Bold,
-    [Fonts.mono]: AzeretMono_500Medium,
-    [Fonts.monoBold]: AzeretMono_700Bold,
+    BricolageGrotesque_400Regular,
+    BricolageGrotesque_500Medium,
+    BricolageGrotesque_600SemiBold,
+    BricolageGrotesque_700Bold,
+    BricolageGrotesque_800ExtraBold,
   });
   // Without the fonts the app still works in system type.
   const ready = hasHydrated && (fontsLoaded || fontError != null);

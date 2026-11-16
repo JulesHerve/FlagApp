@@ -46,21 +46,21 @@ export function FlagFan({ assets, names, noun, onUnfold }: {
             </View>
           ))}
           {assets.length > FAN && (
-            <View style={[styles.more, { backgroundColor: palette.ink }]}>
-              <Text style={{ fontFamily: Fonts.monoBold, fontSize: 13, color: palette.onInk }}>+{assets.length - FAN}</Text>
+            <View style={[styles.more, { backgroundColor: '#141312' }]}>
+              <Text style={{ fontFamily: Fonts.bold, fontSize: 14, color: '#FFD21E' }}>+{assets.length - FAN}</Text>
             </View>
           )}
         </View>
       </Pressable>
       <View style={styles.footer}>
-        <Text style={{ flex: 1, fontFamily: Fonts.body, fontSize: 13, color: palette.secondaryText }} numberOfLines={2}>
+        <Text style={{ flex: 1, fontFamily: Fonts.body, fontSize: 14, color: palette.secondaryText }} numberOfLines={2}>
           {namesSummary(names)}
         </Text>
         <Pressable
           onPress={onUnfold}
           accessibilityRole="button"
-          style={({ pressed }) => [styles.foldButton, { borderColor: palette.text, opacity: pressed ? 0.6 : 1 }]}>
-          <Text style={{ fontFamily: Fonts.semibold, fontSize: 15, color: palette.text }}>Unfold</Text>
+          style={({ pressed }) => [styles.foldButton, { borderColor: palette.separator, backgroundColor: palette.card, opacity: pressed ? 0.6 : 1 }]}>
+          <Text style={{ fontFamily: Fonts.bold, fontSize: 16, color: palette.text }}>Unfold</Text>
           <Icon name="chevronDown" size={13} color={palette.text} />
         </Pressable>
       </View>
@@ -75,8 +75,8 @@ export function FoldAwayButton({ onPress }: { onPress: () => void }) {
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
-      style={({ pressed }) => [styles.foldWide, { borderColor: palette.text, opacity: pressed ? 0.6 : 1 }]}>
-      <Text style={{ fontFamily: Fonts.semibold, fontSize: 15, color: palette.text }}>Fold away</Text>
+      style={({ pressed }) => [styles.foldWide, { borderColor: palette.separator, backgroundColor: palette.card, opacity: pressed ? 0.6 : 1 }]}>
+      <Text style={{ fontFamily: Fonts.bold, fontSize: 16, color: palette.text }}>Fold away</Text>
       <Icon name="chevronUp" size={13} color={palette.text} />
     </Pressable>
   );
@@ -88,8 +88,8 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFFFFF', padding: 3, borderRadius: 3,
     shadowColor: '#000000', shadowOpacity: 0.22, shadowRadius: 6, shadowOffset: { width: 0, height: 3 }, elevation: 4,
   },
-  more: { marginLeft: -22, zIndex: 10, paddingHorizontal: 10, paddingVertical: 6, borderRadius: 8, alignSelf: 'flex-end' },
+  more: { marginLeft: -22, zIndex: 10, paddingHorizontal: 10, paddingVertical: 6, borderRadius: 10, alignSelf: 'center' },
   footer: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 8 },
-  foldButton: { flexDirection: 'row', alignItems: 'center', gap: 6, borderWidth: 1.5, borderRadius: 999, paddingHorizontal: 16, paddingVertical: 9 },
-  foldWide: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, borderWidth: 1.5, borderRadius: 999, paddingVertical: 12 },
+  foldButton: { flexDirection: 'row', alignItems: 'center', gap: 6, borderWidth: 1, borderRadius: 999, paddingHorizontal: 16, paddingVertical: 9 },
+  foldWide: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, borderWidth: 1, borderRadius: 999, paddingVertical: 12 },
 });

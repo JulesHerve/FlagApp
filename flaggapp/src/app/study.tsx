@@ -121,7 +121,7 @@ export default function StudyScreen() {
     <ScrollView contentContainerStyle={styles.page}>
       {header}
       <ProgressBar value={index / cards.length} color={palette.tint} height={6} />
-      <Mono style={{ textAlign: 'center' }}>CARD {index + 1} OF {cards.length}</Mono>
+      <Mono style={{ textAlign: 'center', fontSize: 13 }}>Card {index + 1} of {cards.length}</Mono>
 
       <Pressable
         onPress={() => flip(!isFlipped)}
@@ -131,7 +131,7 @@ export default function StudyScreen() {
         style={styles.cardArea}>
         <Animated.View style={[styles.card, { backgroundColor: palette.card, transform: [{ perspective: 1000 }, { rotateY: frontRotate }] }]}>
           <QuizFlag flag={region.flag} width={cardWidth - 32} />
-          <Mono>WHICH FLAG IS THIS?</Mono>
+          <Text style={{ color: palette.text, fontFamily: Fonts.bold, fontSize: 22, letterSpacing: -0.4 }}>What is this flag called?</Text>
           <Text style={{ color: palette.secondaryText, fontFamily: Fonts.body, fontSize: 14 }}>Tap to flip</Text>
         </Animated.View>
         <Animated.View style={[styles.card, styles.back, { backgroundColor: palette.card, transform: [{ perspective: 1000 }, { rotateY: backRotate }] }]}>
@@ -150,16 +150,16 @@ export default function StudyScreen() {
       {isFlipped ? (
         <View style={styles.grades}>
           {([
-            ['Again', ReviewGrade.Again, '#B42318'],
+            ['Again', ReviewGrade.Again, palette.ink],
             ['Hard', ReviewGrade.Hard, palette.hard],
-            ['Good', ReviewGrade.Good, '#2B8A57'],
-            ['Easy', ReviewGrade.Easy, '#1A62B8'],
+            ['Good', ReviewGrade.Good, palette.tintFill],
+            ['Easy', ReviewGrade.Easy, '#A39E98'],
           ] as const).map(([title, value, color]) => (
             <Button key={title} title={title} color={color} size="small" style={{ flex: 1 }} onPress={() => grade(region, value)} />
           ))}
         </View>
       ) : (
-        <Button title="Show answer" color={palette.ink} onPress={() => flip(true)} />
+        <Button title="Show answer" onPress={() => flip(true)} />
       )}
     </ScrollView>
   );

@@ -17,7 +17,7 @@ import { formatCount, NICHE_INFO, NICHE_LEVELS, type NicheLevel } from '@/lib/ni
 import { nicheSummary } from '@/lib/niches';
 import { useNow } from '@/state/hooks';
 import { useAppStore } from '@/state/store';
-import { Fonts, LEVEL_BRIGHTS, Tinctures, usePalette, useScheme } from '@/theme';
+import { Fonts, Tinctures, usePalette, useScheme } from '@/theme';
 
 /** Flags added this recently are tagged NEW. */
 const NEW_FOR_MS = 2 * 24 * 60 * 60 * 1000;
@@ -57,7 +57,7 @@ export default function ShelfScreen() {
         title="Favourites"
         right={
           <>
-            <Pressable onPress={share} accessibilityRole="button" accessibilityLabel="Share your favourites" hitSlop={10} style={[styles.round, { backgroundColor: palette.card }]}>
+            <Pressable onPress={share} accessibilityRole="button" accessibilityLabel="Share your favourites" hitSlop={10} style={[styles.round, { backgroundColor: palette.card, borderColor: palette.separator }]}>
               <Icon name="share" size={18} color={palette.text} />
             </Pressable>
             <ProfileButton />
@@ -67,17 +67,17 @@ export default function ShelfScreen() {
 
       <View style={[styles.depthCard, { backgroundColor: Tinctures.sable, borderWidth: dark ? StyleSheet.hairlineWidth : 0, borderColor: palette.separator }]}>
         <View style={styles.depthTop}>
-          <Mono style={{ color: '#A0A3AA' }}>YOUR DEPTH</Mono>
-          {collected.length > 0 && <DepthTag label={NICHE_INFO[level].title} background={palette.tintFill} color="#FFFFFF" />}
+          <Mono style={{ color: Tinctures.grey500, fontSize: 13 }}>Your depth</Mono>
+          {collected.length > 0 && <DepthTag label={NICHE_INFO[level].title} background={Tinctures.or} color={Tinctures.sable} />}
         </View>
         <View style={styles.depthMiddle}>
           <CountUp value={depth} style={styles.depthNumber} accessibilityLabel={`Your depth: ${depth}`} />
           <View style={{ alignItems: 'flex-end', flex: 1 }}>
-            <Mono style={{ color: '#A0A3AA' }}>YOUR NICHES</Mono>
+            <Mono style={{ color: Tinctures.grey500, fontSize: 13 }}>Your niches</Mono>
             <Text style={styles.niches} numberOfLines={2}>{nicheSummary(niches)}</Text>
           </View>
         </View>
-        <DepthBar level={collected.length > 0 ? level : 0} color={Tinctures.argent} />
+        <DepthBar level={collected.length > 0 ? level : 0} color={Tinctures.white} highlight thickness={5} />
         <Text style={styles.depthNote}>
           {collected.length === 0
             ? 'Add favourites to find your depth.'
@@ -89,9 +89,9 @@ export default function ShelfScreen() {
 
       <View style={styles.collectedHeader}>
         <Text style={[styles.heading, { color: palette.text }]} accessibilityRole="header">Favourites</Text>
-        <Mono>{`${formatCount(collected.length)} FLAG${collected.length === 1 ? '' : 'S'}`}</Mono>
+        <Mono style={{ fontSize: 13 }}>{`${formatCount(collected.length)} flag${collected.length === 1 ? '' : 's'}`}</Mono>
       </View>
-      <View style={[styles.favourites, { backgroundColor: palette.card }]}>
+      <View style={[styles.favourites, { backgroundColor: palette.card, borderColor: palette.separator }]}>
         {collected.length === 0 ? (
           <View style={{ gap: 12 }}>
             <Text style={{ fontFamily: Fonts.body, color: palette.secondaryText }}>
@@ -109,7 +109,7 @@ export default function ShelfScreen() {
         ) : (
           <>
             <View style={{ gap: 10, marginBottom: 14 }}>
-              <View style={[styles.search, { backgroundColor: palette.background }]}>
+              <View style={[styles.search, { backgroundColor: palette.background, borderColor: palette.separator }]}>
                 <Icon name="magnifier" size={16} color={palette.secondaryText} />
                 <TextInput
                   value={query}
@@ -180,8 +180,8 @@ export default function ShelfScreen() {
                 <View style={{ width: 96 }}>
                   <DepthTag label={NICHE_INFO[lvl].title} level={lvl} size="small" />
                 </View>
-                <ProgressBar value={total ? caught / total : 0} color={LEVEL_BRIGHTS[lvl]} height={6} style={{ flex: 1 }} />
-                <Mono style={styles.fraction}>{caught} / {formatCount(total)}</Mono>
+                <ProgressBar value={total ? caught / total : 0} color={palette.ink} height={4} style={{ flex: 1 }} />
+                <Text style={[styles.fraction, { color: palette.text }]}>{caught} / {formatCount(total)}</Text>
               </View>
             </View>
           );
@@ -192,27 +192,27 @@ export default function ShelfScreen() {
 }
 
 const styles = StyleSheet.create({
-  round: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
-  depthCard: { borderRadius: 22, padding: 18, gap: 12, marginBottom: 20 },
+  round: { width: 44, height: 44, borderRadius: 22, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  depthCard: { borderRadius: 20, padding: 18, gap: 14, marginBottom: 20 },
   depthTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   depthMiddle: { flexDirection: 'row', alignItems: 'flex-end', gap: 12 },
   depthNumber: { fontFamily: Fonts.display, fontSize: 64, lineHeight: 68, color: '#FFFFFF', letterSpacing: -2 },
-  niches: { fontFamily: Fonts.semibold, fontSize: 14, color: '#FFFFFF', textAlign: 'right' },
-  depthNote: { fontFamily: Fonts.body, fontSize: 13, color: '#F2A493' },
+  niches: { fontFamily: Fonts.bold, fontSize: 16, color: '#FFFFFF', textAlign: 'right' },
+  depthNote: { fontFamily: Fonts.medium, fontSize: 14, color: Tinctures.grey300 },
   collectedHeader: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', marginBottom: 10 },
-  heading: { fontFamily: Fonts.displayBold, fontSize: 20 },
+  heading: { fontFamily: Fonts.bold, fontSize: 24, letterSpacing: -0.5 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: GAP, marginBottom: 14 },
-  favourites: { borderRadius: 22, padding: 16, marginBottom: 24 },
+  favourites: { borderRadius: 20, borderWidth: 1, padding: 16, marginBottom: 24 },
   tileFrame: {
     backgroundColor: '#FFFFFF', padding: 3, borderRadius: 4,
     shadowColor: '#000000', shadowOpacity: 0.15, shadowRadius: 4, shadowOffset: { width: 0, height: 2 }, elevation: 2,
   },
-  search: { flexDirection: 'row', alignItems: 'center', gap: 8, borderRadius: 999, paddingHorizontal: 14 },
+  search: { flexDirection: 'row', alignItems: 'center', gap: 8, borderRadius: 14, borderWidth: 1, paddingHorizontal: 14 },
   searchInput: { flex: 1, fontFamily: Fonts.body, fontSize: 16, paddingVertical: 11 },
   tile: { borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
   newTag: { position: 'absolute', top: 6, left: 6 },
   tileName: { fontFamily: Fonts.semibold, fontSize: 12, marginTop: 6, marginLeft: 2 },
   empty: { borderWidth: 1.5, borderStyle: 'dashed' },
   levelRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 16, paddingVertical: 12 },
-  fraction: { minWidth: 56, textAlign: 'right' },
+  fraction: { minWidth: 64, textAlign: 'right', fontFamily: Fonts.bold, fontSize: 14 },
 });

@@ -337,12 +337,23 @@ success and error buzzes on right and wrong answers, and a success buzz on *Add 
 **Motion** (Reanimated, all off with Reduce Motion): right answers pulse and wrong ones
 shake, a flag's page grows into place, and your depth counts up.
 
-**Design system** (`src/theme.ts`): Bricolage Grotesque for display, Instrument Sans for the
-interface, Azeret Mono for numbers and tags; 18–22px corners; colours named for heraldic
-tinctures, with contrast-checked fills (`tintFill`, `hard`, `link`, `warning`) and bright
-accents for categories, game modes and depth levels. Right and wrong never rely on colour
-alone (check and cross badges). Tags grow with Dynamic Type. **Appearance**: System, Light or
-Dark, under Account & settings.
+**Design system** (`src/theme.ts`): one accent, **Or** (#FFD21E: the main action, selection
+and the active tab), with **Sable** (#141312: text, the dark hero card, depth), Paper, White, a
+hairline and three greys. Flag colour fields are the only other colour. Bricolage Grotesque
+throughout: Display 700, Heading 700, Body 400 and sentence-case Eyebrow labels 600. The depth
+tags run Known (Grey 300), Regional (Grey 500), Niche (Or), Deep cut (Grey 700) and Singular
+(Sable with Or). Mastery is New (dark), Learning (grey), Familiar (Or) and Mastered (white) on
+the Atlas's dark map. Answers: right is Or with a Sable edge and a tick, wrong is Sable with a
+cross, so they never rely on colour alone. A custom tab bar puts an Or pill behind the active
+tab. Tags grow with Dynamic Type. **Appearance**: System, Light or Dark, under Account &
+settings.
+
+**Brand**: the mark is the seven rings of the International Flag of Planet Earth, drawn in
+pixels (`src/lib/mark.ts`, shared by `BrandMark` and `tools/make_icons.mjs`); the app icon puts
+them in black over a pixel world map in deeper yellow, on Or. *Licence check still to do*: the
+flag's IFOPE licence (Feb 2021, sections 1 to 3) allows the emblem only to represent planet
+Earth, not as a logo or trademark, so this needs sorting, or written permission, before
+launch.
 
 **Flag pages** show the flag as a specimen with its catalogue number, kind and place
 ("State flag · United States"), depth, proportions ("8:13", from the bundled image), rank,

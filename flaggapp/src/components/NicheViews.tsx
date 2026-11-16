@@ -3,7 +3,7 @@ import { Text, View } from 'react-native';
 import { levelForScore, NICHE_INFO, NICHE_LEVELS, NicheLevel, rankDescription } from '@/lib/niche';
 import { Fonts, usePalette } from '@/theme';
 
-import { DepthBar, DepthTag, Mono } from './Specimen';
+import { DepthBar, DepthTag } from './Specimen';
 
 /** Five pips, filled up to a depth level; the last filled pip is gules. */
 export function NicheMeter({ level, pipSize = 6 }: { level: NicheLevel; pipSize?: number }) {
@@ -43,11 +43,11 @@ export function NicheSummary({ score, rank, total }: { score: number; rank?: num
       <View style={{ flexDirection: 'row', alignItems: 'center' }}>
         <NicheBadge level={level} />
         <View style={{ flex: 1 }} />
-        <Mono style={{ color: palette.text, fontSize: 13 }} bold>DEPTH {Math.round(score)} / 100</Mono>
+        <Text style={{ color: palette.text, fontFamily: Fonts.bold, fontSize: 15 }}>Depth {Math.round(score)} / 100</Text>
       </View>
-      <DepthBar level={level} />
+      <DepthBar level={level} thickness={5} />
       {rank != null && total != null && total > 0 && (
-        <Text style={{ color: palette.secondaryText, fontFamily: Fonts.body, fontSize: 13 }}>{rankDescription(rank, total)}</Text>
+        <Text style={{ color: palette.secondaryText, fontFamily: Fonts.body, fontSize: 14, lineHeight: 20 }}>{rankDescription(rank, total)}</Text>
       )}
     </View>
   );

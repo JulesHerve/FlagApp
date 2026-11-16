@@ -27,21 +27,25 @@ export function ShelfButton({ packID, regionID, size = 22 }: { packID: string; r
       accessibilityRole="button"
       accessibilityLabel={onShelf ? 'Remove from favourites' : 'Add to favourites'}
       accessibilityState={{ selected: onShelf }}>
-      <Icon name={onShelf ? 'checkmarkCircle' : 'plusCircle'} size={size} color={onShelf ? palette.tint : palette.secondaryText} />
+      <Icon name={onShelf ? 'heartFill' : 'heart'} size={size} color={onShelf ? palette.text : palette.secondaryText} />
     </Pressable>
   );
 }
 
 /** The big "Add to favourites" button, as on Today and a flag's page. */
-export function AddToShelfButton({ packID, regionID, style }: { packID: string; regionID: string; style?: Parameters<typeof Button>[0]['style'] }) {
-  const palette = usePalette();
+export function AddToShelfButton({ packID, regionID, style, prominent }: {
+  packID: string;
+  regionID: string;
+  style?: Parameters<typeof Button>[0]['style'];
+  /** Or, as the main action (a flag's page); otherwise white with a hairline (Today). */
+  prominent?: boolean;
+}) {
   const onShelf = useOnShelf(packID, regionID);
   return (
     <Button
       title={onShelf ? 'In your favourites' : 'Add to favourites'}
-      icon={onShelf ? 'checkmark' : 'plus'}
-      kind={onShelf ? 'bordered' : 'prominent'}
-      color={onShelf ? palette.ink : undefined}
+      icon={onShelf ? 'heartFill' : 'heart'}
+      kind={prominent && !onShelf ? 'prominent' : 'bordered'}
       onPress={() => toggle(packID, regionID)}
       style={style}
     />

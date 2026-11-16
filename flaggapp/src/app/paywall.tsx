@@ -59,7 +59,7 @@ export default function PaywallScreen() {
         }}
       />
       <View style={{ alignItems: 'center', gap: 10 }}>
-        <BrandMark size={56} />
+        <BrandMark size={64} tile="#FFD21E" />
         <Display style={{ textAlign: 'center' }}>How deep can you go?</Display>
         <Text style={{ color: palette.secondaryText, textAlign: 'center', fontFamily: Fonts.body, fontSize: 16 }}>
           Pay once, keep it forever. No subscription.

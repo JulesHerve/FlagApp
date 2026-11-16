@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 
 import { Icon } from '@/components/Icon';
-import { Bunting, Pennant, PennantCaption } from '@/components/Pennant';
+import { Bunting, iconOn, Pennant, PennantCaption } from '@/components/Pennant';
 import { Screen } from '@/components/ui';
 import {
   achievementProgress, ACHIEVEMENT_GROUPS, ACHIEVEMENTS, type Achievement, type AchievementGroup, type AchievementStats,
@@ -16,7 +16,7 @@ const PER_LINE = 4;
 const byID = new Map(ACHIEVEMENTS.map((a) => [a.id, a]));
 
 const shortDate = (time: number) =>
-  new Date(time).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }).toUpperCase();
+  new Date(time).toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
 
 /** Achievements as bunting: one line of pennants per group, coloured in as you earn them. */
 export default function AchievementsScreen() {
@@ -27,12 +27,12 @@ export default function AchievementsScreen() {
   return (
     <Screen>
       <View style={styles.header} accessible accessibilityLabel={`${earned} of ${ACHIEVEMENTS.length} achievements earned`}>
-        <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 8 }}>
+        <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 8, flex: 1 }}>
           <Text style={[styles.count, { color: palette.text }]}>{earned}</Text>
           <Text style={[styles.countOf, { color: palette.secondaryText }]}>of {ACHIEVEMENTS.length} flying</Text>
         </View>
-        <Text style={{ color: palette.secondaryText, fontFamily: Fonts.body, fontSize: 15 }}>
-          Colour fills up as you get closer. Tap a pennant to see what it takes.
+        <Text style={{ color: palette.secondaryText, fontFamily: Fonts.body, fontSize: 14, textAlign: 'right', maxWidth: 150 }}>
+          Colour fills up as you get closer.
         </Text>
       </View>
       {ACHIEVEMENT_GROUPS.map((group) => (
@@ -55,7 +55,7 @@ function GroupLine({ group, stats, unlocks }: { group: AchievementGroup; stats: 
   const chosen = selected ? byID.get(selected) : undefined;
 
   return (
-    <View style={[styles.group, { backgroundColor: palette.card }]}>
+    <View style={[styles.group, { backgroundColor: palette.card, borderColor: palette.separator }]}>
       <View style={styles.groupHeader}>
         <View style={[styles.swatch, { backgroundColor: group.color }]} />
         <Text style={[styles.groupTitle, { color: palette.text }]}>{group.title}</Text>
@@ -101,13 +101,13 @@ function Detail({ achievement, group, stats, unlockedAt }: {
   return (
     <View style={[styles.detail, { backgroundColor: palette.fill }]}>
       <View style={[styles.detailIcon, { backgroundColor: unlockedAt != null ? group.color : palette.card }]}>
-        <Icon name={achievement.icon} size={22} color={unlockedAt != null ? '#121316' : palette.secondaryText} />
+        <Icon name={achievement.icon} size={22} color={unlockedAt != null ? iconOn(group.color) : palette.secondaryText} />
       </View>
       <View style={{ flex: 1, gap: 4 }}>
         <Text style={{ color: palette.text, fontFamily: Fonts.displayBold, fontSize: 17 }}>{achievement.title}</Text>
         <Text style={{ color: palette.secondaryText, fontFamily: Fonts.body, fontSize: 14 }}>{achievement.detail}</Text>
         {unlockedAt != null ? (
-          <Text style={{ color: palette.text, fontFamily: Fonts.mono, fontSize: 11 }}>EARNED {shortDate(unlockedAt)}</Text>
+          <Text style={{ color: palette.text, fontFamily: Fonts.semibold, fontSize: 13 }}>Earned {shortDate(unlockedAt)}</Text>
         ) : (
           <View style={{ gap: 4 }}>
             <View style={[styles.track, { backgroundColor: palette.card }]}>
@@ -124,13 +124,13 @@ function Detail({ achievement, group, stats, unlockedAt }: {
 }
 
 const styles = StyleSheet.create({
-  header: { gap: 6, marginBottom: 20, paddingHorizontal: 4 },
-  count: { fontFamily: Fonts.display, fontSize: 56, lineHeight: 60 },
-  countOf: { fontFamily: Fonts.displayBold, fontSize: 22 },
-  group: { borderRadius: 22, padding: 12, paddingBottom: 16, gap: 14, marginBottom: 16 },
+  header: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 20, paddingHorizontal: 4 },
+  count: { fontFamily: Fonts.display, fontSize: 52, lineHeight: 56, letterSpacing: -2 },
+  countOf: { fontFamily: Fonts.bold, fontSize: 22, letterSpacing: -0.4 },
+  group: { borderRadius: 20, borderWidth: 1, padding: 12, paddingBottom: 16, gap: 14, marginBottom: 16 },
   groupHeader: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 4 },
-  swatch: { width: 12, height: 12, borderRadius: 3, borderWidth: 1.5, borderColor: '#121316' },
-  groupTitle: { fontFamily: Fonts.displayBold, fontSize: 18, flex: 1 },
+  swatch: { width: 14, height: 14, borderRadius: 7, borderWidth: 1.5, borderColor: '#141312' },
+  groupTitle: { fontFamily: Fonts.bold, fontSize: 19, letterSpacing: -0.3, flex: 1 },
   detail: { flexDirection: 'row', gap: 12, padding: 12, borderRadius: 14 },
   detailIcon: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
   track: { height: 6, borderRadius: 3, overflow: 'hidden' },

@@ -16,22 +16,22 @@ import { fold } from '@/lib/answerMatcher';
 import { matchesSearch } from '@/lib/browse';
 import { nichePacks } from '@/lib/niches';
 import { usePackProgress } from '@/state/hooks';
-import { Brights, Fonts, usePalette } from '@/theme';
+import { Fonts, SWATCHES, usePalette } from '@/theme';
 
 /** Learn by kind of flag. Each filter shows the packs of one or more niches (src/lib/niches.ts). */
 const CATEGORIES = [
-  { id: 'all', title: 'All', niches: [], icon: 'grid', color: undefined },
-  { id: 'countries', title: 'Countries', niches: ['countries'], icon: 'globe', color: Brights.sky },
-  { id: 'states', title: 'States & provinces', niches: ['states'], icon: 'map', color: Brights.lime },
-  { id: 'counties', title: 'Counties & shires', niches: ['counties'], icon: 'pin', color: Brights.teal },
-  { id: 'towns', title: 'Cities & towns', niches: ['towns'], icon: 'building.columns.fill', color: Brights.sun },
-  { id: 'islands', title: 'Islands', niches: ['islands'], icon: 'sun', color: Brights.tangerine },
-  { id: 'lost', title: 'Historical', niches: ['lost'], icon: 'history', color: Brights.violet },
-  { id: 'peoples', title: 'Peoples & disputed lands', niches: ['peoples'], icon: 'people', color: Brights.coral },
-  { id: 'organisations', title: 'Organisations & international', niches: ['organisations', 'signals'], icon: 'flag.2.crossed.fill', color: Brights.sky },
-  { id: 'heads', title: 'Heads of state', niches: ['royals'], icon: 'crown', color: Brights.sun },
-  { id: 'bonus', title: 'Bonus', niches: ['micronations', 'pirates'], icon: 'sparkles', color: Brights.rose },
-  { id: 'design', title: 'Flags by design', niches: ['design'], icon: 'diamond', color: Brights.lime },
+  { id: 'all', title: 'All', niches: [], icon: 'grid' },
+  { id: 'countries', title: 'Countries', niches: ['countries'], icon: 'globeOutline' },
+  { id: 'states', title: 'States & provinces', niches: ['states'], icon: 'map' },
+  { id: 'counties', title: 'Counties & shires', niches: ['counties'], icon: 'columns' },
+  { id: 'towns', title: 'Cities & towns', niches: ['towns'], icon: 'buildings' },
+  { id: 'islands', title: 'Islands', niches: ['islands'], icon: 'waves' },
+  { id: 'lost', title: 'Historical', niches: ['lost'], icon: 'hourglass' },
+  { id: 'peoples', title: 'Peoples & disputed lands', niches: ['peoples'], icon: 'peopleOutline' },
+  { id: 'organisations', title: 'Organisations & international', niches: ['organisations', 'signals'], icon: 'office' },
+  { id: 'heads', title: 'Heads of state', niches: ['royals'], icon: 'crownOutline' },
+  { id: 'bonus', title: 'Bonus', niches: ['micronations', 'pirates'], icon: 'sparkles' },
+  { id: 'design', title: 'Flags by design', niches: ['design'], icon: 'palette' },
 ] as const;
 
 type CategoryID = (typeof CATEGORIES)[number]['id'];
@@ -72,7 +72,7 @@ export default function LearnScreen() {
       contentInsetAdjustmentBehavior="automatic"
       keyboardShouldPersistTaps="handled">
       <TabTitle title="Learn" right={<ProfileButton />} />
-      <View style={[styles.search, { backgroundColor: palette.card }]}>
+      <View style={[styles.search, { backgroundColor: palette.card, borderColor: palette.separator }]}>
         <Icon name="magnifier" size={16} color={palette.secondaryText} />
         <TextInput
           value={query}
@@ -113,27 +113,29 @@ export default function LearnScreen() {
         <>
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips} style={styles.chipScroll}>
             {CATEGORIES.map((item) => (
-              <Chip key={item.id} label={item.title} color={item.color} selected={item.id === category} onPress={() => setCategory(item.id)} />
+              <Chip key={item.id} label={item.title} selected={item.id === category} onPress={() => setCategory(item.id)} />
             ))}
           </ScrollView>
 
           {category === 'all' && (
             <View style={styles.tiles}>
-              {CATEGORIES.filter((item) => item.id !== 'all').map((item) => {
+              {CATEGORIES.filter((item) => item.id !== 'all').map((item, i) => {
                 const count = new Set(item.niches.flatMap((niche) => packsByCategory[niche] ?? [])).size;
+                // Icon tiles cycle Or, Sable and Grey, two to a row so neighbours differ.
+                const swatch = SWATCHES[[0, 1, 2, 0, 1, 2][i % 6]];
                 return (
                   <Pressable
                     key={item.id}
                     onPress={() => setCategory(item.id)}
                     accessibilityRole="button"
                     accessibilityLabel={`${item.title}, ${count} packs`}
-                    style={({ pressed }) => [styles.tile, { width: tileWidth, backgroundColor: item.color, opacity: pressed ? 0.8 : 1 }]}>
-                    <View style={styles.tileIcon}>
-                      <Icon name={item.icon} size={18} color="#121316" />
+                    style={({ pressed }) => [styles.tile, { width: tileWidth, backgroundColor: palette.card, borderColor: palette.separator, opacity: pressed ? 0.8 : 1 }]}>
+                    <View style={[styles.tileIcon, { backgroundColor: swatch.background }]}>
+                      <Icon name={item.icon} size={18} color={swatch.foreground} />
                     </View>
-                    <View style={{ gap: 2, flex: 1 }}>
-                      <Text style={styles.tileTitle} numberOfLines={2}>{item.title}</Text>
-                      <Text style={styles.tileCount}>{count} PACKS</Text>
+                    <View style={{ gap: 1, flex: 1 }}>
+                      <Text style={[styles.tileTitle, { color: palette.text }]} numberOfLines={2}>{item.title}</Text>
+                      <Text style={[styles.tileCount, { color: palette.secondaryText }]}>{count} packs</Text>
                     </View>
                   </Pressable>
                 );
@@ -172,15 +174,15 @@ export default function LearnScreen() {
 
 const styles = StyleSheet.create({
   page: { padding: 16, paddingBottom: 48, gap: 14 },
-  search: { flexDirection: 'row', alignItems: 'center', gap: 8, borderRadius: 999, paddingHorizontal: 14 },
+  search: { flexDirection: 'row', alignItems: 'center', gap: 8, borderRadius: 14, borderWidth: 1, paddingHorizontal: 14 },
   searchInput: { flex: 1, fontFamily: Fonts.body, fontSize: 16, paddingVertical: 11 },
   chipScroll: { marginHorizontal: -16 },
   chips: { gap: 8, paddingHorizontal: 16 },
   heading: { fontFamily: Fonts.displayBold, fontSize: 20 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
   tiles: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
-  tile: { borderRadius: 18, padding: 12, minHeight: 72, flexDirection: 'row', alignItems: 'center', gap: 10 },
-  tileIcon: { width: 34, height: 34, borderRadius: 11, backgroundColor: '#FFFFFF80', alignItems: 'center', justifyContent: 'center' },
-  tileTitle: { fontFamily: Fonts.displayBold, fontSize: 15, lineHeight: 18, color: '#121316' },
-  tileCount: { fontFamily: Fonts.mono, fontSize: 11, color: '#121316B3' },
+  tile: { borderRadius: 16, borderWidth: 1, padding: 10, minHeight: 64, flexDirection: 'row', alignItems: 'center', gap: 10 },
+  tileIcon: { width: 36, height: 36, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
+  tileTitle: { fontFamily: Fonts.bold, fontSize: 15, lineHeight: 18 },
+  tileCount: { fontFamily: Fonts.body, fontSize: 13 },
 });

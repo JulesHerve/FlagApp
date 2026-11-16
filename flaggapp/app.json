@@ -72,7 +72,7 @@
       "package": "com.julesherve.flagapp",
       "versionCode": 1,
       "adaptiveIcon": {
-        "backgroundColor": "#ECEDEF",
+        "backgroundColor": "#FFD21E",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
@@ -87,11 +87,11 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#ECEDEF",
+          "backgroundColor": "#FFD21E",
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 160,
           "dark": {
-            "backgroundColor": "#121316",
+            "backgroundColor": "#141312",
             "image": "./assets/images/splash-icon-dark.png"
           }
         }

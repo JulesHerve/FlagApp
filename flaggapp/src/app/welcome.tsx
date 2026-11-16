@@ -18,12 +18,12 @@ export default function WelcomeScreen() {
   const setNiches = useAppStore((s) => s.setNiches);
 
   return (
-    <View style={{ flex: 1, backgroundColor: palette.card, paddingTop: insets.top, paddingBottom: insets.bottom }}>
+    <View style={{ flex: 1, backgroundColor: palette.background, paddingTop: insets.top, paddingBottom: insets.bottom }}>
       <ScrollView contentContainerStyle={styles.page}>
         <View style={styles.top}>
           <BrandLockup size={26} />
           <Pressable onPress={() => setNiches(DEFAULT_NICHES)} accessibilityRole="button" hitSlop={10}>
-            <Text style={{ fontFamily: Fonts.semibold, color: palette.secondaryText, fontSize: 15 }}>Skip</Text>
+            <Text style={{ fontFamily: Fonts.bold, color: palette.secondaryText, fontSize: 16 }}>Skip</Text>
           </Pressable>
         </View>
 
@@ -35,7 +35,7 @@ export default function WelcomeScreen() {
         <View style={[styles.ground, { backgroundColor: palette.ink }]} />
 
         <Text style={[styles.headline, { color: palette.text }]} accessibilityRole="header">
-          Pick your <Text style={{ color: palette.tint }}>niche.</Text>
+          Pick your{'\n'}<Text style={{ backgroundColor: palette.tintFill, color: palette.onTint }}> niche. </Text>
         </Text>
         <Text style={[styles.body, { color: palette.secondaryText }]}>
           Cities, islands, lost countries and more. We’ll skip the famous ones.
@@ -60,8 +60,8 @@ const styles = StyleSheet.create({
   top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   art: { flexDirection: 'row', justifyContent: 'space-around', alignItems: 'flex-start', marginTop: 24, height: 130 },
   ground: { height: 2, borderRadius: 1, marginBottom: 12 },
-  headline: { fontFamily: Fonts.display, fontSize: 38, letterSpacing: -1 },
+  headline: { fontFamily: Fonts.display, fontSize: 44, lineHeight: 50, letterSpacing: -1.4 },
   body: { fontFamily: Fonts.body, fontSize: 16, lineHeight: 22, marginBottom: 6 },
   footer: { paddingHorizontal: 20, paddingTop: 8, paddingBottom: 12, gap: 8 },
-  note: { fontFamily: Fonts.body, fontSize: 13, textAlign: 'center' },
+  note: { fontFamily: Fonts.semibold, fontSize: 13, textAlign: 'center' },
 });

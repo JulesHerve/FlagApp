@@ -10,7 +10,7 @@ import { showsMarker, type Pack, type Region } from '@/data/regions';
 import {
   clampView, fitView, focusRect, projectPack, regionAt, showsMarkerAt, zoomView, type PackGeometry, type View as MapView,
 } from '@/lib/geometry';
-import { MapPalette, usePalette } from '@/theme';
+import { DarkMapPalette, MapPalette, usePalette } from '@/theme';
 
 import { Icon } from './Icon';
 
@@ -39,6 +39,8 @@ interface Props {
   focus?: Region | null;
   /** False for a still picture (e.g. the share card): no gestures or buttons. */
   interactive?: boolean;
+  /** Draw on Sable, for the Atlas's dark map card. */
+  dark?: boolean;
   style?: StyleProp<ViewStyle>;
 }
 
@@ -46,8 +48,9 @@ interface Props {
  * A pack's regions drawn as an "atlas" map: no base-map labels to give answers away, and a
  * coarse land layer underneath for context. Pinch to zoom, drag to pan, tap a region.
  */
-export function PackMap({ pack, fill, onTapRegion, focus, interactive = true, style }: Props) {
+export function PackMap({ pack, fill, onTapRegion, focus, interactive = true, dark = false, style }: Props) {
   const palette = usePalette();
+  const colours = dark ? { ...MapPalette, ...DarkMapPalette } : MapPalette;
   const geometry = geometryFor(pack);
   const [size, setSize] = useState<{ width: number; height: number } | null>(null);
   const [view, setView] = useState<MapView | null>(null);
@@ -159,7 +162,7 @@ export function PackMap({ pack, fill, onTapRegion, focus, interactive = true, st
       width={size.width}
       height={size.height}
       viewBox={`${current.x} ${current.y} ${size.width / current.scale} ${size.height / current.scale}`}>
-      <Path d={geometry.basemapPath} fill={MapPalette.context} fillRule="evenodd" />
+      <Path d={geometry.basemapPath} fill={colours.context} fillRule="evenodd" />
       {geometry.regions.map((projected) =>
         projected.path ? (
           <Path
@@ -167,7 +170,7 @@ export function PackMap({ pack, fill, onTapRegion, focus, interactive = true, st
             d={projected.path}
             fill={fill(projected.region)}
             fillRule="evenodd"
-            stroke={MapPalette.border}
+            stroke={colours.border}
             strokeWidth={0.6 / current.scale}
             strokeLinejoin="round"
           />
@@ -181,7 +184,7 @@ export function PackMap({ pack, fill, onTapRegion, focus, interactive = true, st
             cy={projected.marker[1]}
             r={MARKER_RADIUS / current.scale}
             fill={fill(projected.region)}
-            stroke={MapPalette.border}
+            stroke={colours.border}
             strokeWidth={1 / current.scale}
           />
         ) : null,
@@ -191,7 +194,7 @@ export function PackMap({ pack, fill, onTapRegion, focus, interactive = true, st
 
   return (
     <View
-      style={[styles.container, style]}
+      style={[styles.container, { backgroundColor: colours.ocean }, style]}
       onLayout={(event) => {
         const { width, height } = event.nativeEvent.layout;
         if (width > 0 && height > 0 && (width !== size?.width || height !== size?.height)) {
