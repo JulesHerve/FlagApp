@@ -1,0 +1,377 @@
+{
+  "id": "hre-states",
+  "title": "Holy Roman Empire States",
+  "subtitle": "Flags and banners of the empire's states, cities and principalities",
+  "category": "historical",
+  "group": "Former Countries",
+  "folder": "HreStates",
+  "flagNote": "States of the Holy Roman Empire, which lasted until 1806. Many flags are later reconstructions from their arms.",
+  "ignoredWords": [
+    "duchy",
+    "of",
+    "the",
+    "electorate",
+    "margraviate",
+    "principality",
+    "county",
+    "free",
+    "city",
+    "prince-bishopric",
+    "prince-archbishopric",
+    "landgraviate",
+    "grand",
+    "archduchy",
+    "kingdom",
+    "republic"
+  ],
+  "source": "none",
+  "flags": "custom",
+  "regions": [
+    {
+      "id": "ARCHDUCHY-OF-AUSTRIA",
+      "name": "Archduchy of Austria",
+      "difficulty": 1,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Flag_of_Austria_%281230%E2%80%931934%2C_1945%E2%80%932000%29.svg/500px-Flag_of_Austria_%281230%E2%80%931934%2C_1945%E2%80%932000%29.svg.png",
+      "aliases": []
+    },
+    {
+      "id": "KINGDOM-OF-BOHEMIA",
+      "name": "Kingdom of Bohemia",
+      "difficulty": 1,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Flag_of_Bohemia.svg/500px-Flag_of_Bohemia.svg.png",
+      "aliases": [
+        "Bohemia"
+      ]
+    },
+    {
+      "id": "ELECTORATE-OF-SAXONY",
+      "name": "Electorate of Saxony",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Flag_of_Electoral_Saxony.svg/500px-Flag_of_Electoral_Saxony.svg.png",
+      "aliases": [
+        "Saxony"
+      ]
+    },
+    {
+      "id": "MARGRAVIATE-OF-BRANDENBURG",
+      "name": "Margraviate of Brandenburg",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Flag_of_Brandenburg_%281657-1701%29.svg/500px-Flag_of_Brandenburg_%281657-1701%29.svg.png",
+      "aliases": [
+        "Brandenburg"
+      ]
+    },
+    {
+      "id": "ELECTORAL-PALATINATE",
+      "name": "Electoral Palatinate",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Flag_of_The_Electoral_Palatinate_%281604%29.svg/500px-Flag_of_The_Electoral_Palatinate_%281604%29.svg.png",
+      "aliases": [
+        "Palatinate",
+        "Pfalz"
+      ]
+    },
+    {
+      "id": "ELECTORATE-OF-MAINZ",
+      "name": "Electorate of Mainz",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Banner_of_the_Electorate_of_Mainz.svg/500px-Banner_of_the_Electorate_of_Mainz.svg.png",
+      "aliases": [
+        "Mainz"
+      ]
+    },
+    {
+      "id": "ELECTORATE-OF-TRIER",
+      "name": "Electorate of Trier",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Red_St_George%27s_Cross.svg/500px-Red_St_George%27s_Cross.svg.png",
+      "aliases": [
+        "Trier"
+      ]
+    },
+    {
+      "id": "ELECTORATE-OF-COLOGNE",
+      "name": "Electorate of Cologne",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Black_St_George%27s_Cross.svg/500px-Black_St_George%27s_Cross.svg.png",
+      "aliases": [
+        "Cologne"
+      ]
+    },
+    {
+      "id": "ELECTORATE-OF-BAVARIA",
+      "name": "Electorate of Bavaria",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Electoral_Standard_of_Bavaria_%281623-1806%29.svg/500px-Electoral_Standard_of_Bavaria_%281623-1806%29.svg.png",
+      "aliases": [
+        "Bavaria"
+      ]
+    },
+    {
+      "id": "ELECTORATE-OF-HANOVER",
+      "name": "Electorate of Hanover",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Flag_of_Hanover_%281692%29.svg/500px-Flag_of_Hanover_%281692%29.svg.png",
+      "aliases": [
+        "Hanover",
+        "Brunswick-Lüneburg"
+      ]
+    },
+    {
+      "id": "DUCHY-OF-WURTTEMBERG",
+      "name": "Duchy of Württemberg",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Wappenbanner_W%C3%BCrttemberg.svg/500px-Wappenbanner_W%C3%BCrttemberg.svg.png",
+      "aliases": [
+        "Württemberg",
+        "Wurttemberg"
+      ]
+    },
+    {
+      "id": "MARGRAVIATE-OF-BADEN",
+      "name": "Margraviate of Baden",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Banner_of_Baden_%283%5E2%29.svg/500px-Banner_of_Baden_%283%5E2%29.svg.png",
+      "aliases": [
+        "Baden"
+      ]
+    },
+    {
+      "id": "HESSE-KASSEL",
+      "name": "Hesse-Kassel",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Flag_of_Hesse.svg/500px-Flag_of_Hesse.svg.png",
+      "aliases": [
+        "Hesse-Cassel",
+        "Landgraviate of Hesse-Kassel"
+      ]
+    },
+    {
+      "id": "HESSE-DARMSTADT",
+      "name": "Hesse-Darmstadt",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Flag_of_Hesse-Darmstadt_Regiment_during_the_Seven_Years_War_%281756-1763%29.svg/500px-Flag_of_Hesse-Darmstadt_Regiment_during_the_Seven_Years_War_%281756-1763%29.svg.png",
+      "aliases": [
+        "Landgraviate of Hesse-Darmstadt"
+      ]
+    },
+    {
+      "id": "DUCHY-OF-MECKLENBURG-SCHWERIN",
+      "name": "Duchy of Mecklenburg-Schwerin",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Flagge_Gro%C3%9Fherzogt%C3%BCmer_Mecklenburg.svg/500px-Flagge_Gro%C3%9Fherzogt%C3%BCmer_Mecklenburg.svg.png",
+      "aliases": [
+        "Mecklenburg-Schwerin",
+        "Mecklenburg"
+      ]
+    },
+    {
+      "id": "DUCHY-OF-HOLSTEIN",
+      "name": "Duchy of Holstein",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Merchant_Ensign_of_Holstein-Gottorp_%28Lions_sinister%29.svg/500px-Merchant_Ensign_of_Holstein-Gottorp_%28Lions_sinister%29.svg.png",
+      "aliases": [
+        "Holstein"
+      ]
+    },
+    {
+      "id": "DUCHY-OF-POMERANIA",
+      "name": "Duchy of Pomerania",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Grunwald_S%C5%82upsk_i_Szczecin.svg/500px-Grunwald_S%C5%82upsk_i_Szczecin.svg.png",
+      "aliases": [
+        "Pomerania"
+      ]
+    },
+    {
+      "id": "DUCHY-OF-SAVOY",
+      "name": "Duchy of Savoy",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Flag_of_Savoie.svg/500px-Flag_of_Savoie.svg.png",
+      "aliases": [
+        "Savoy"
+      ]
+    },
+    {
+      "id": "DUCHY-OF-MILAN",
+      "name": "Duchy of Milan",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Flag_of_the_Duchy_of_Milan_%281450%29.svg/500px-Flag_of_the_Duchy_of_Milan_%281450%29.svg.png",
+      "aliases": [
+        "Milan"
+      ]
+    },
+    {
+      "id": "DUCHY-OF-LORRAINE",
+      "name": "Duchy of Lorraine",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Flag_of_Lorraine.svg/500px-Flag_of_Lorraine.svg.png",
+      "aliases": [
+        "Lorraine"
+      ]
+    },
+    {
+      "id": "DUCHY-OF-MODENA-AND-REGGIO",
+      "name": "Duchy of Modena and Reggio",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/State_Flag_of_the_Duchy_of_Modena_and_Reggio_%281830-1859%29.svg/500px-State_Flag_of_the_Duchy_of_Modena_and_Reggio_%281830-1859%29.svg.png",
+      "aliases": [
+        "Modena"
+      ]
+    },
+    {
+      "id": "DUCHY-OF-MANTUA",
+      "name": "Duchy of Mantua",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Flag_of_the_Duchy_of_Mantua_%281575%E2%80%931707%29.svg/500px-Flag_of_the_Duchy_of_Mantua_%281575%E2%80%931707%29.svg.png",
+      "aliases": [
+        "Mantua"
+      ]
+    },
+    {
+      "id": "GRAND-DUCHY-OF-TUSCANY",
+      "name": "Grand Duchy of Tuscany",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Flag_of_the_Grand_Duchy_of_Tuscany_with_Great_Coat_of_arms.svg/500px-Flag_of_the_Grand_Duchy_of_Tuscany_with_Great_Coat_of_arms.svg.png",
+      "aliases": [
+        "Tuscany"
+      ]
+    },
+    {
+      "id": "DUCHY-OF-CARINTHIA",
+      "name": "Duchy of Carinthia",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Flag_of_Carinthia.svg/500px-Flag_of_Carinthia.svg.png",
+      "aliases": [
+        "Carinthia"
+      ]
+    },
+    {
+      "id": "DUCHY-OF-CARNIOLA",
+      "name": "Duchy of Carniola",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Flag_of_Krain.svg/500px-Flag_of_Krain.svg.png",
+      "aliases": [
+        "Carniola"
+      ]
+    },
+    {
+      "id": "MARGRAVIATE-OF-MORAVIA",
+      "name": "Margraviate of Moravia",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Historick%C3%A1_moravsk%C3%A1_vlajka.png/500px-Historick%C3%A1_moravsk%C3%A1_vlajka.png",
+      "aliases": [
+        "Moravia"
+      ]
+    },
+    {
+      "id": "PRINCE-BISHOPRIC-OF-LIEGE",
+      "name": "Prince-Bishopric of Liège",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/LuikVlag.svg/500px-LuikVlag.svg.png",
+      "aliases": [
+        "Liège",
+        "Liege"
+      ]
+    },
+    {
+      "id": "PRINCE-BISHOPRIC-OF-MUNSTER",
+      "name": "Prince-Bishopric of Münster",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Flag_of_the_Prince-Bishopric_of_M%C3%BCnster.svg/500px-Flag_of_the_Prince-Bishopric_of_M%C3%BCnster.svg.png",
+      "aliases": [
+        "Münster",
+        "Munster"
+      ]
+    },
+    {
+      "id": "DUCHY-OF-BRABANT",
+      "name": "Duchy of Brabant",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Banner_of_the_Duchy_of_Brabant.svg/500px-Banner_of_the_Duchy_of_Brabant.svg.png",
+      "aliases": [
+        "Brabant"
+      ]
+    },
+    {
+      "id": "PRINCIPALITY-OF-LIECHTENSTEIN",
+      "name": "Principality of Liechtenstein",
+      "difficulty": 1,
+      "flag": {
+        "asset": "Countries/Liechtenstein"
+      },
+      "aliases": [
+        "Liechtenstein"
+      ]
+    },
+    {
+      "id": "FREE-CITY-OF-HAMBURG",
+      "name": "Free City of Hamburg",
+      "difficulty": 2,
+      "flag": {
+        "asset": "GermanStates/Hamburg"
+      },
+      "aliases": [
+        "Hamburg"
+      ]
+    },
+    {
+      "id": "FREE-CITY-OF-LUBECK",
+      "name": "Free City of Lübeck",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Flag_of_the_Free_City_of_L%C3%BCbeck.svg/500px-Flag_of_the_Free_City_of_L%C3%BCbeck.svg.png",
+      "aliases": [
+        "Lübeck",
+        "Lubeck"
+      ]
+    },
+    {
+      "id": "FREE-CITY-OF-BREMEN",
+      "name": "Free City of Bremen",
+      "difficulty": 2,
+      "flag": {
+        "asset": "GermanStates/Bremen"
+      },
+      "aliases": [
+        "Bremen"
+      ]
+    },
+    {
+      "id": "FREE-CITY-OF-FRANKFURT",
+      "name": "Free City of Frankfurt",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Flag_of_the_Free_City_of_Frankfurt.svg/500px-Flag_of_the_Free_City_of_Frankfurt.svg.png",
+      "aliases": [
+        "Frankfurt"
+      ]
+    },
+    {
+      "id": "REPUBLIC-OF-GENOA",
+      "name": "Republic of Genoa",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Flag_of_Genoa.svg/500px-Flag_of_Genoa.svg.png",
+      "aliases": [
+        "Genoa"
+      ]
+    },
+    {
+      "id": "OLD-SWISS-CONFEDERACY",
+      "name": "Old Swiss Confederacy",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Early_Swiss_cross.svg/500px-Early_Swiss_cross.svg.png",
+      "aliases": [
+        "Swiss Confederacy"
+      ]
+    },
+    {
+      "id": "DUCHY-OF-SAXE-WEIMAR",
+      "name": "Duchy of Saxe-Weimar",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Gro%C3%9Fherzogin_Sachsen-Weimar.svg/500px-Gro%C3%9Fherzogin_Sachsen-Weimar.svg.png",
+      "aliases": [
+        "Saxe-Weimar",
+        "Weimar"
+      ]
+    }
+  ]
+}
