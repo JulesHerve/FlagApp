@@ -1,0 +1,738 @@
+{
+  "id": "princely-states",
+  "title": "Indian Princely States",
+  "subtitle": "Flags of the princely states of British India",
+  "category": "historical",
+  "group": "Former Countries",
+  "folder": "PrincelyStates",
+  "flagNote": "States ruled by their own princes under the British Crown until 1947–49.",
+  "ignoredWords": [
+    "state",
+    "kingdom",
+    "of",
+    "the",
+    "princely"
+  ],
+  "source": "none",
+  "flags": "custom",
+  "regions": [
+    {
+      "id": "HYDERABAD",
+      "name": "Hyderabad",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Asafia_flag_of_Hyderabad_State.svg/500px-Asafia_flag_of_Hyderabad_State.svg.png",
+      "aliases": [
+        "Hyderabad State",
+        "Hyderabad Deccan"
+      ]
+    },
+    {
+      "id": "MYSORE",
+      "name": "Mysore",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Flag_of_Kingdom_of_Mysore.svg/500px-Flag_of_Kingdom_of_Mysore.svg.png",
+      "aliases": [
+        "Kingdom of Mysore"
+      ]
+    },
+    {
+      "id": "TRAVANCORE",
+      "name": "Travancore",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Flag_of_Kingdom_of_Travancore.svg/500px-Flag_of_Kingdom_of_Travancore.svg.png",
+      "aliases": [
+        "Kingdom of Thiruvithamkoor"
+      ]
+    },
+    {
+      "id": "JAMMU-AND-KASHMIR",
+      "name": "Jammu and Kashmir",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Flag_of_Jammu_and_Kashmir_%281936-1953%29.svg/500px-Flag_of_Jammu_and_Kashmir_%281936-1953%29.svg.png"
+    },
+    {
+      "id": "JUNAGADH",
+      "name": "Junagadh",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Drapeau_Junagadh_vector.svg/500px-Drapeau_Junagadh_vector.svg.png",
+      "aliases": [
+        "Junagadh State"
+      ]
+    },
+    {
+      "id": "KALAT",
+      "name": "Kalat",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/FlagofKalat.svg/500px-FlagofKalat.svg.png",
+      "aliases": [
+        "Khanate of Kalat"
+      ]
+    },
+    {
+      "id": "COCHIN",
+      "name": "Cochin",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Flag_of_the_Kingdom_of_Cochin.svg/500px-Flag_of_the_Kingdom_of_Cochin.svg.png",
+      "aliases": [
+        "Kingdom of Cochin"
+      ]
+    },
+    {
+      "id": "BAHAWALPUR",
+      "name": "Bahawalpur",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Flag_of_Bahawalpur.svg/500px-Flag_of_Bahawalpur.svg.png",
+      "aliases": [
+        "Bahawalpur State"
+      ]
+    },
+    {
+      "id": "CARNATIC",
+      "name": "Carnatic",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Flag_of_Nawab.svg/500px-Flag_of_Nawab.svg.png",
+      "aliases": [
+        "Carnatic state"
+      ]
+    },
+    {
+      "id": "BARODA",
+      "name": "Baroda",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Baroda_flag.svg/500px-Baroda_flag.svg.png",
+      "aliases": [
+        "Baroda State"
+      ]
+    },
+    {
+      "id": "HUNZA",
+      "name": "Hunza",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Flag_of_Hunza.svg/500px-Flag_of_Hunza.svg.png",
+      "aliases": [
+        "Hunza State"
+      ]
+    },
+    {
+      "id": "INDORE",
+      "name": "Indore",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Indore_Flag.svg/500px-Indore_Flag.svg.png",
+      "aliases": [
+        "Indore State"
+      ]
+    },
+    {
+      "id": "COOCH-BEHAR",
+      "name": "Cooch Behar",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Flag_of_the_Cooch_Bihar_State.svg/500px-Flag_of_the_Cooch_Bihar_State.svg.png"
+    },
+    {
+      "id": "CUTCH",
+      "name": "Cutch",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Cutch_flag.svg/500px-Cutch_flag.svg.png",
+      "aliases": [
+        "Cutch State"
+      ]
+    },
+    {
+      "id": "AWADH",
+      "name": "Awadh",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Flag_of_Awadh.svg/500px-Flag_of_Awadh.svg.png",
+      "aliases": [
+        "Oudh State"
+      ]
+    },
+    {
+      "id": "KHAIRPUR",
+      "name": "Khairpur",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Khairpurflag.png/500px-Khairpurflag.png",
+      "aliases": [
+        "Khairpur State"
+      ]
+    },
+    {
+      "id": "BHARATPUR",
+      "name": "Bharatpur",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Flag_of_Bharatpur1.png/500px-Flag_of_Bharatpur1.png",
+      "aliases": [
+        "Bharatpur State"
+      ]
+    },
+    {
+      "id": "BHOPAL",
+      "name": "Bhopal",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Drapeau_Bhopal.svg/500px-Drapeau_Bhopal.svg.png",
+      "aliases": [
+        "Bhopal State"
+      ]
+    },
+    {
+      "id": "GWALIOR",
+      "name": "Gwalior",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Flag_of_Gwalior_%28State%29.svg/500px-Flag_of_Gwalior_%28State%29.svg.png",
+      "aliases": [
+        "Gwalior State"
+      ]
+    },
+    {
+      "id": "CHITRAL",
+      "name": "Chitral",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Flag_of_State_of_Chitral.svg/500px-Flag_of_State_of_Chitral.svg.png",
+      "aliases": [
+        "Chitral State"
+      ]
+    },
+    {
+      "id": "BENARES",
+      "name": "Benares",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Flag_of_the_Royal_House_of_Benares.svg/500px-Flag_of_the_Royal_House_of_Benares.svg.png",
+      "aliases": [
+        "Benares State"
+      ]
+    },
+    {
+      "id": "KHARAN",
+      "name": "Kharan",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Flag_of_the_State_of_Kharan.svg/500px-Flag_of_the_State_of_Kharan.svg.png",
+      "aliases": [
+        "Kharan State"
+      ]
+    },
+    {
+      "id": "BIKANER",
+      "name": "Bikaner",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Flag_of_Bikaner.svg/500px-Flag_of_Bikaner.svg.png",
+      "aliases": [
+        "Bikaner State"
+      ]
+    },
+    {
+      "id": "KAPURTHALA",
+      "name": "Kapurthala",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Kapurthala_flag.svg/500px-Kapurthala_flag.svg.png",
+      "aliases": [
+        "Kapurthala State"
+      ]
+    },
+    {
+      "id": "LAS-BELA",
+      "name": "Las Bela",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Flag_of_the_State_of_Las_Bela.svg/500px-Flag_of_the_State_of_Las_Bela.svg.png",
+      "aliases": [
+        "Las Bela State"
+      ]
+    },
+    {
+      "id": "PATAUDI",
+      "name": "Pataudi",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Flag_of_Pataudi.png/500px-Flag_of_Pataudi.png"
+    },
+    {
+      "id": "JANJIRA",
+      "name": "Janjira",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Flag_of_Janjira.svg/500px-Flag_of_Janjira.svg.png",
+      "aliases": [
+        "Janjira State"
+      ]
+    },
+    {
+      "id": "BUNDI",
+      "name": "Bundi",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Flag_of_Bundi.svg/500px-Flag_of_Bundi.svg.png",
+      "aliases": [
+        "Bundi State"
+      ]
+    },
+    {
+      "id": "AJAIGARH",
+      "name": "Ajaigarh",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Drapeau_Ajaigarh.png/500px-Drapeau_Ajaigarh.png",
+      "aliases": [
+        "Ajaigarh State"
+      ]
+    },
+    {
+      "id": "CAMBAY",
+      "name": "Cambay",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Cambayflag.png/500px-Cambayflag.png",
+      "aliases": [
+        "Cambay State"
+      ]
+    },
+    {
+      "id": "NAWANAGAR",
+      "name": "Nawanagar",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Flag_of_Nawanagar.png/500px-Flag_of_Nawanagar.png",
+      "aliases": [
+        "Nawanagar State"
+      ]
+    },
+    {
+      "id": "BANGANAPALLE",
+      "name": "Banganapalle",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Drapeau_Banganapalle.png/500px-Drapeau_Banganapalle.png",
+      "aliases": [
+        "Banganapalle State"
+      ]
+    },
+    {
+      "id": "AMB",
+      "name": "Amb",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Flag_of_the_State_of_Amb.svg/500px-Flag_of_the_State_of_Amb.svg.png",
+      "aliases": [
+        "Amb State"
+      ]
+    },
+    {
+      "id": "MAKRAN",
+      "name": "Makran",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Flag_of_Makran_%28Princely_State%29.svg/500px-Flag_of_Makran_%28Princely_State%29.svg.png"
+    },
+    {
+      "id": "SWAT",
+      "name": "Swat",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Flag_of_Swat.svg/500px-Flag_of_Swat.svg.png",
+      "aliases": [
+        "Swat State"
+      ]
+    },
+    {
+      "id": "RAMPUR",
+      "name": "Rampur",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Flag_of_the_Rampur_State.svg/500px-Flag_of_the_Rampur_State.svg.png",
+      "aliases": [
+        "Rampur State"
+      ]
+    },
+    {
+      "id": "KOLHAPUR",
+      "name": "Kolhapur",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Kolhapur_flag.svg/500px-Kolhapur_flag.svg.png",
+      "aliases": [
+        "Kolhapur State"
+      ]
+    },
+    {
+      "id": "SACHIN",
+      "name": "Sachin",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Flag_of_the_Sachin_State.svg/500px-Flag_of_the_Sachin_State.svg.png",
+      "aliases": [
+        "Sachin State"
+      ]
+    },
+    {
+      "id": "KOTA",
+      "name": "Kota",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Kota_Garuda_Flag.jpg/500px-Kota_Garuda_Flag.jpg",
+      "aliases": [
+        "Kota State"
+      ]
+    },
+    {
+      "id": "SIROHI",
+      "name": "Sirohi",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Flag_of_Sirohi.svg/500px-Flag_of_Sirohi.svg.png",
+      "aliases": [
+        "Sirohi State"
+      ]
+    },
+    {
+      "id": "DUNGARPUR",
+      "name": "Dungarpur",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Flag_of_Dungarp.svg/500px-Flag_of_Dungarp.svg.png",
+      "aliases": [
+        "Dungarpur State"
+      ]
+    },
+    {
+      "id": "ALWAR",
+      "name": "Alwar",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Alwar_flag.svg/500px-Alwar_flag.svg.png",
+      "aliases": [
+        "Alwar State"
+      ]
+    },
+    {
+      "id": "LOHARU",
+      "name": "Loharu",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Loharu_state_flag.png/500px-Loharu_state_flag.png",
+      "aliases": [
+        "Loharu State"
+      ]
+    },
+    {
+      "id": "IDAR",
+      "name": "Idar",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Idar_Flag.svg/500px-Idar_Flag.svg.png",
+      "aliases": [
+        "Idar State"
+      ]
+    },
+    {
+      "id": "TONK",
+      "name": "Tonk",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Flag_of_Tonk.svg/500px-Flag_of_Tonk.svg.png",
+      "aliases": [
+        "Tonk State"
+      ]
+    },
+    {
+      "id": "AKKALKOT",
+      "name": "Akkalkot",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Akalkotflag.png/500px-Akalkotflag.png",
+      "aliases": [
+        "Akkalkot State"
+      ]
+    },
+    {
+      "id": "DHOLPUR",
+      "name": "Dholpur",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Dholpur_flag.svg/500px-Dholpur_flag.svg.png",
+      "aliases": [
+        "Dholpur State"
+      ]
+    },
+    {
+      "id": "RAJPIPLA",
+      "name": "Rajpipla",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Flag_of_Rajpipla.svg/500px-Flag_of_Rajpipla.svg.png",
+      "aliases": [
+        "Rajpipla State"
+      ]
+    },
+    {
+      "id": "BANTVA-MANAVADAR",
+      "name": "Bantva Manavadar",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Manavadarflag.png/500px-Manavadarflag.png",
+      "aliases": [
+        "Bantva Manavadar State"
+      ]
+    },
+    {
+      "id": "JAORA",
+      "name": "Jaora",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Jaoraflag.png/500px-Jaoraflag.png",
+      "aliases": [
+        "Jaora State"
+      ]
+    },
+    {
+      "id": "TRIPURA",
+      "name": "Tripura",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Flag_of_Tripura_State.png/500px-Flag_of_Tripura_State.png"
+    },
+    {
+      "id": "BALASINOR",
+      "name": "Balasinor",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Balasinor_princely_state_flag.svg/500px-Balasinor_princely_state_flag.svg.png",
+      "aliases": [
+        "Balasinor State"
+      ]
+    },
+    {
+      "id": "PALANPUR",
+      "name": "Palanpur",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Flag_of_Palanpur.svg/500px-Flag_of_Palanpur.svg.png",
+      "aliases": [
+        "Palanpur State"
+      ]
+    },
+    {
+      "id": "PRATAPGARH",
+      "name": "Pratapgarh",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Flag_of_Partabgarh.svg/500px-Flag_of_Partabgarh.svg.png",
+      "aliases": [
+        "Pratapgarh State"
+      ]
+    },
+    {
+      "id": "BHOR",
+      "name": "Bhor",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Bhor_historical_flag.png/500px-Bhor_historical_flag.png",
+      "aliases": [
+        "Bhor State"
+      ]
+    },
+    {
+      "id": "BILASPUR-KAHLUR",
+      "name": "Bilaspur (Kahlur)",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Bilaspur_flag.svg/500px-Bilaspur_flag.svg.png",
+      "aliases": [
+        "Kahlur State"
+      ]
+    },
+    {
+      "id": "JAWHAR",
+      "name": "Jawhar",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Jawhar_flag.svg/500px-Jawhar_flag.svg.png",
+      "aliases": [
+        "Jawhar State"
+      ]
+    },
+    {
+      "id": "DHRANGADHRA",
+      "name": "Dhrangadhra",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Drapeau_Dhrangadhra.png/500px-Drapeau_Dhrangadhra.png",
+      "aliases": [
+        "Kingdom of Jhalavad"
+      ]
+    },
+    {
+      "id": "SANGLI",
+      "name": "Sangli",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Sangli_flag.svg/500px-Sangli_flag.svg.png",
+      "aliases": [
+        "Sangli State"
+      ]
+    },
+    {
+      "id": "KISHANGARH",
+      "name": "Kishangarh",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Drapeau_Kishangarh.png/500px-Drapeau_Kishangarh.png",
+      "aliases": [
+        "Kishangarh State"
+      ]
+    },
+    {
+      "id": "BANSWARA",
+      "name": "Banswara",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Banswara_flag.svg/500px-Banswara_flag.svg.png",
+      "aliases": [
+        "Banswara State"
+      ]
+    },
+    {
+      "id": "BARWANI",
+      "name": "Barwani",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Drapeau_Barwani.png/500px-Drapeau_Barwani.png",
+      "aliases": [
+        "Barwani State"
+      ]
+    },
+    {
+      "id": "DHENKANAL",
+      "name": "Dhenkanal",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Dhenkanalflag.png/500px-Dhenkanalflag.png",
+      "aliases": [
+        "Dhenkanal State"
+      ]
+    },
+    {
+      "id": "RATLAM",
+      "name": "Ratlam",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Flag_of_Ratlam.png/500px-Flag_of_Ratlam.png",
+      "aliases": [
+        "Ratlam State"
+      ]
+    },
+    {
+      "id": "PORBANDAR",
+      "name": "Porbandar",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Flag_of_the_Porbandar_State.svg/500px-Flag_of_the_Porbandar_State.svg.png",
+      "aliases": [
+        "Porbandar State"
+      ]
+    },
+    {
+      "id": "TALCHER",
+      "name": "Talcher",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Talcher_state_flag.png/500px-Talcher_state_flag.png",
+      "aliases": [
+        "Talcher State"
+      ]
+    },
+    {
+      "id": "LUNAVADA",
+      "name": "Lunavada",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Lunavada_State_flag.jpg/500px-Lunavada_State_flag.jpg",
+      "aliases": [
+        "Lunavada State"
+      ]
+    },
+    {
+      "id": "SHAHPURA",
+      "name": "Shahpura",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Flag_of_Shahpura.svg/500px-Flag_of_Shahpura.svg.png",
+      "aliases": [
+        "Shahpura State"
+      ]
+    },
+    {
+      "id": "KANGRA-LAMBAGRAON",
+      "name": "Kangra-Lambagraon",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Flag_of_Kangra_state.png/500px-Flag_of_Kangra_state.png"
+    },
+    {
+      "id": "DHARAMPUR",
+      "name": "Dharampur",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Drapeau_Dharampur.png/500px-Drapeau_Dharampur.png",
+      "aliases": [
+        "Dharampur State"
+      ]
+    },
+    {
+      "id": "MANDI",
+      "name": "Mandi",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Flag_of_Mandi_State.png/500px-Flag_of_Mandi_State.png",
+      "aliases": [
+        "Mandi State"
+      ]
+    },
+    {
+      "id": "SANDUR",
+      "name": "Sandur",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Sandur_flag.svg/500px-Sandur_flag.svg.png",
+      "aliases": [
+        "Sandur State"
+      ]
+    },
+    {
+      "id": "JHALAWAR",
+      "name": "Jhalawar",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Flag_of_Jhalawar.svg/500px-Flag_of_Jhalawar.svg.png",
+      "aliases": [
+        "Jhalawar State"
+      ]
+    },
+    {
+      "id": "SAMTHAR",
+      "name": "Samthar",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Flag_of_Samthar_state.jpg/500px-Flag_of_Samthar_state.jpg",
+      "aliases": [
+        "Samthar State"
+      ]
+    },
+    {
+      "id": "PUDUKKOTTAI",
+      "name": "Pudukkottai",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Pudukkottai_flag.svg/500px-Pudukkottai_flag.svg.png",
+      "aliases": [
+        "Pudukkottai State"
+      ]
+    },
+    {
+      "id": "RAIGARH",
+      "name": "Raigarh",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Flag_of_the_Raigarh_State.svg/500px-Flag_of_the_Raigarh_State.svg.png",
+      "aliases": [
+        "Raigarh State"
+      ]
+    },
+    {
+      "id": "DHAMI",
+      "name": "Dhami",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Drapeau_Dhami.png/500px-Drapeau_Dhami.png",
+      "aliases": [
+        "Dhami (state)"
+      ]
+    },
+    {
+      "id": "DEWAS",
+      "name": "Dewas",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Flag_of_Dewas_Senior_State.png/500px-Flag_of_Dewas_Senior_State.png",
+      "aliases": [
+        "Dewas State"
+      ]
+    },
+    {
+      "id": "SURGANA",
+      "name": "Surgana",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Surgana_State_flag.png/500px-Surgana_State_flag.png",
+      "aliases": [
+        "Surgana State"
+      ]
+    },
+    {
+      "id": "BHAISUNDA",
+      "name": "Bhaisunda",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Bhaisunda_flag.PNG/500px-Bhaisunda_flag.PNG"
+    },
+    {
+      "id": "KHAIRAGARH",
+      "name": "Khairagarh",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Flag_of_the_Khairagarh_Princely_State_%28No_Coat_of_Arms%29.svg/500px-Flag_of_the_Khairagarh_Princely_State_%28No_Coat_of_Arms%29.svg.png",
+      "aliases": [
+        "Khairagarh State"
+      ]
+    },
+    {
+      "id": "KUTLEHAR",
+      "name": "Kutlehar",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Kutlehar_state_flag.png/500px-Kutlehar_state_flag.png",
+      "aliases": [
+        "Kutlehar State"
+      ]
+    }
+  ]
+}
