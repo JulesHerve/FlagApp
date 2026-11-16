@@ -1,0 +1,241 @@
+{
+  "id": "rs-districts",
+  "title": "Serbia — Cities & Municipalities",
+  "subtitle": "Vojvodina, cities and Belgrade's city municipalities",
+  "category": "subnational",
+  "country": "RS",
+  "group": "Cities",
+  "folder": "SerbiaCities",
+  "flagNote": "Serbia's districts have no flags; these are its cities' and municipalities' own.",
+  "ignoredWords": [
+    "city",
+    "municipality",
+    "of",
+    "the",
+    "grad",
+    "opština"
+  ],
+  "source": "none",
+  "flags": "custom",
+  "regions": [
+    {
+      "id": "BELGRADE",
+      "name": "Belgrade",
+      "difficulty": 1,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Flag_of_Belgrade%2C_Serbia.svg/500px-Flag_of_Belgrade%2C_Serbia.svg.png",
+      "aliases": [
+        "Beograd"
+      ]
+    },
+    {
+      "id": "NOVI-SAD",
+      "name": "Novi Sad",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Flag_of_Novi_Sad%2C_Serbia.svg/500px-Flag_of_Novi_Sad%2C_Serbia.svg.png"
+    },
+    {
+      "id": "KRAGUJEVAC",
+      "name": "Kragujevac",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Zastava_Grada_Kragujevca.svg/500px-Zastava_Grada_Kragujevca.svg.png"
+    },
+    {
+      "id": "SUBOTICA",
+      "name": "Subotica",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Flag_of_Subotica.svg/500px-Flag_of_Subotica.svg.png"
+    },
+    {
+      "id": "ZRENJANIN",
+      "name": "Zrenjanin",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Zastava_Zrenjanina.svg/500px-Zastava_Zrenjanina.svg.png"
+    },
+    {
+      "id": "PANCEVO",
+      "name": "Pančevo",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Flag_of_Pan%C4%8Devo.svg/500px-Flag_of_Pan%C4%8Devo.svg.png",
+      "aliases": [
+        "Pancevo"
+      ]
+    },
+    {
+      "id": "KRUSEVAC",
+      "name": "Kruševac",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Zastava_Grada_Kru%C5%A1evca.svg/500px-Zastava_Grada_Kru%C5%A1evca.svg.png",
+      "aliases": [
+        "Krusevac"
+      ]
+    },
+    {
+      "id": "VRANJE",
+      "name": "Vranje",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Zastava-Vranja.png/500px-Zastava-Vranja.png"
+    },
+    {
+      "id": "POZAREVAC",
+      "name": "Požarevac",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Zastava_Po%C5%BEarevca.png/500px-Zastava_Po%C5%BEarevca.png",
+      "aliases": [
+        "Pozarevac"
+      ]
+    },
+    {
+      "id": "UZICE",
+      "name": "Užice",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Flag_of_U%C5%BEice.png/500px-Flag_of_U%C5%BEice.png",
+      "aliases": [
+        "Uzice"
+      ]
+    },
+    {
+      "id": "ZAJECAR",
+      "name": "Zaječar",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Zastava_Zaje%C4%8Dara.png/500px-Zastava_Zaje%C4%8Dara.png",
+      "aliases": [
+        "Zajecar"
+      ]
+    },
+    {
+      "id": "JAGODINA",
+      "name": "Jagodina",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/FLAG_Jagodina.png/500px-FLAG_Jagodina.png"
+    },
+    {
+      "id": "BOR",
+      "name": "Bor",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Zastava_Grada_Bora.svg/500px-Zastava_Grada_Bora.svg.png"
+    },
+    {
+      "id": "LOZNICA",
+      "name": "Loznica",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Flag_of_Loznica%2C_Serbia.png/500px-Flag_of_Loznica%2C_Serbia.png"
+    },
+    {
+      "id": "SMEDEREVSKA-PALANKA",
+      "name": "Smederevska Palanka",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Zastava_Smederevske_Palanke.png/500px-Zastava_Smederevske_Palanke.png"
+    },
+    {
+      "id": "VLASOTINCE",
+      "name": "Vlasotince",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Zastava_Vlasotinca.png/500px-Zastava_Vlasotinca.png"
+    },
+    {
+      "id": "BAJINA-BASTA",
+      "name": "Bajina Bašta",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Flag_of_Bajina_Ba%C5%A1ta%2C_Serbia.png/500px-Flag_of_Bajina_Ba%C5%A1ta%2C_Serbia.png"
+    },
+    {
+      "id": "VRNJACKA-BANJA",
+      "name": "Vrnjačka Banja",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Flag_of_Vrnja%C4%8Dka_Banja.jpg/500px-Flag_of_Vrnja%C4%8Dka_Banja.jpg"
+    },
+    {
+      "id": "VELIKA-PLANA",
+      "name": "Velika Plana",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Velika_Plana_zastava.jpg/500px-Velika_Plana_zastava.jpg"
+    },
+    {
+      "id": "SURDULICA",
+      "name": "Surdulica",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Zastava_Surdulice.png/500px-Zastava_Surdulice.png"
+    },
+    {
+      "id": "LJIG",
+      "name": "Ljig",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Zastava_Ljiga.png/500px-Zastava_Ljiga.png"
+    },
+    {
+      "id": "BOSILEGRAD",
+      "name": "Bosilegrad",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Bosilegradzastava.png/500px-Bosilegradzastava.png"
+    },
+    {
+      "id": "ZAGUBICA",
+      "name": "Žagubica",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Zastava_%C5%BDagubice.png/500px-Zastava_%C5%BDagubice.png"
+    },
+    {
+      "id": "ZITORAA",
+      "name": "Žitorađa",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Flag_of_Zitoradja.jpg/500px-Flag_of_Zitoradja.jpg"
+    },
+    {
+      "id": "LAZAREVAC",
+      "name": "Lazarevac",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Flag_of_Lazarevac.svg/500px-Flag_of_Lazarevac.svg.png",
+      "note": "City municipality of Belgrade"
+    },
+    {
+      "id": "NEW-BELGRADE",
+      "name": "New Belgrade",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Flag_of_Novi_Beograd.svg/500px-Flag_of_Novi_Beograd.svg.png",
+      "aliases": [
+        "Novi Beograd"
+      ],
+      "note": "City municipality of Belgrade"
+    },
+    {
+      "id": "ZEMUN",
+      "name": "Zemun",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Flag_of_Zemun%2C_Serbia_%282005-%29.svg/500px-Flag_of_Zemun%2C_Serbia_%282005-%29.svg.png",
+      "note": "City municipality of Belgrade"
+    },
+    {
+      "id": "STARI-GRAD",
+      "name": "Stari Grad",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Flag_of_Stari_Grad%2C_Belgrade.svg/500px-Flag_of_Stari_Grad%2C_Belgrade.svg.png",
+      "note": "City municipality of Belgrade"
+    },
+    {
+      "id": "VRACAR",
+      "name": "Vračar",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Flag_of_Vracar.svg/500px-Flag_of_Vracar.svg.png",
+      "aliases": [
+        "Vracar"
+      ],
+      "note": "City municipality of Belgrade"
+    },
+    {
+      "id": "PRESEVO",
+      "name": "Preševo",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Flamuri_i_Preshev%C3%ABs.png/500px-Flamuri_i_Preshev%C3%ABs.png",
+      "aliases": [
+        "Presevo"
+      ]
+    },
+    {
+      "id": "RS-VO",
+      "name": "Vojvodina",
+      "difficulty": 2,
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/RS/RS-VO.svg",
+      "note": "Autonomous province"
+    }
+  ]
+}
