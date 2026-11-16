@@ -3,7 +3,7 @@ import { useColorScheme } from 'react-native';
 import { useAppStore } from '@/state/store';
 
 /**
- * Niche Standard's colours: Or (the one accent, for the main action, selection and the active
+ * Flag Hunter's colours: Or (the one accent, for the main action, selection and the active
  * tab), Sable (text, the dark hero card, depth), Paper and White, a hairline and three greys.
  * Flag colour fields are the only other colour: everything else stays yellow, grey, white
  * and black.

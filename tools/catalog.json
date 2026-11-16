@@ -587,53 +587,6 @@
           "icon": "Pirates/JollyRoger"
         }
       ]
-    },
-    {
-      "id": "design",
-      "title": "Flags by Design",
-      "symbol": "square.grid.3x3.fill",
-      "packs": [
-        {
-          "id": "design-tricolours",
-          "icon": "Countries/France"
-        },
-        {
-          "id": "design-crosses",
-          "icon": "Countries/Denmark"
-        },
-        {
-          "id": "design-stars-suns-moons",
-          "icon": "Countries/Turkey"
-        },
-        {
-          "id": "design-solid-bicolour",
-          "icon": "Countries/Poland"
-        },
-        {
-          "id": "design-stripes",
-          "icon": "Countries/Greece"
-        },
-        {
-          "id": "design-cantons-borders",
-          "icon": "Countries/Australia"
-        },
-        {
-          "id": "design-shapes",
-          "icon": "Countries/Nepal"
-        },
-        {
-          "id": "design-living-things",
-          "icon": "Countries/Bhutan"
-        },
-        {
-          "id": "design-objects",
-          "icon": "Countries/Mozambique"
-        },
-        {
-          "id": "design-inscriptions",
-          "icon": "Countries/SaudiArabia"
-        }
-      ]
     }
   ]
 }

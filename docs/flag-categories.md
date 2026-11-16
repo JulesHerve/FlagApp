@@ -1,7 +1,7 @@
 # Flag categories
 
-Every category of flag in Niche Standard, by catalogue section. Counts are flags in each pack.
-**4,088 flags** in available packs.
+Every category of flag in Flag Hunter, by catalogue section. Counts are flags in each pack.
+**3,195 flags** in available packs.
 
 
 ## Current National
@@ -175,16 +175,3 @@ Every category of flag in Niche Standard, by catalogue section. Counts are flags
 
 - **Micronations** — 24 flags · Sealand, Seborga, Liberland and friends
 - **Pirate Flags** — 36 flags · Jolly Rogers of the Golden Age of Piracy
-
-## Flags by Design
-
-- **Tricolours & Tribands** — 142 flags · Three-stripe flags from around the world
-- **Crosses & Divisions** — 83 flags · Crosses, saltires, palls, piles, chevrons and quarters
-- **Stars, Suns & Moons** — 145 flags · Celestial flags
-- **Solid & Bicolour Flags** — 111 flags · Plain fields, charged fields and two-colour flags
-- **Stripes & Rays** — 48 flags · Four or more stripes, lines and rays
-- **Cantons & Borders** — 48 flags · Flags with a canton or a border
-- **Shapes** — 90 flags · Circles, diamonds, spirals, squares and triangles
-- **Animals, People & Plants** — 89 flags · Flags with living things
-- **Objects** — 127 flags · Ships, books, buildings, tools, weapons and more
-- **Inscriptions** — 10 flags · Flags with writing on them

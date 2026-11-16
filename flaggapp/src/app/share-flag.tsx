@@ -52,7 +52,7 @@ export default function ShareFlagScreen() {
           style={{ flex: 1, borderRadius: 0, justifyContent: 'space-between' }}
           footer={
             <View style={{ marginTop: w * 0.05 }}>
-              <CardBrand width={w} color={tone.text === 'white' ? '#FFFFFF' : Tinctures.sable} />
+              <CardBrand width={w} color={tone.text === 'white' ? '#FFFFFF' : Tinctures.sable} onLight={tone.text !== 'white'} />
             </View>
           }
         />
@@ -74,7 +74,7 @@ export default function ShareFlagScreen() {
               {levelTitle} · depth {depth}{rank ? ` · #${formatCount(rank)} of ${formatCount(total)}` : ''}
             </Text>
           </View>
-          <CardBrand width={w} color={Tinctures.sable} />
+          <CardBrand width={w} color={Tinctures.sable} onLight />
         </CardBase>
       ),
     },
@@ -83,7 +83,7 @@ export default function ShareFlagScreen() {
       render: (w) => (
         <CardBase width={w} background={Tinctures.sable} style={{ justifyContent: 'space-between' }}>
           <View style={[cardStyles.row, { justifyContent: 'space-between' }]}>
-            <Text style={{ fontFamily: Fonts.mono, fontSize: w * 0.03, color: '#A0A3AA', letterSpacing: 1 }}>NICHE STANDARD · CATALOGUE</Text>
+            <Text style={{ fontFamily: Fonts.mono, fontSize: w * 0.03, color: '#A0A3AA', letterSpacing: 1 }}>FLAG HUNTER · CATALOGUE</Text>
             <Text style={{ fontFamily: Fonts.mono, fontSize: w * 0.03, color: '#FFFFFF', letterSpacing: 1 }}>{number}</Text>
           </View>
           <View style={{ alignItems: 'center', padding: w * 0.03, borderWidth: 1, borderColor: '#3A3C42', borderRadius: w * 0.03 }}>
@@ -145,5 +145,5 @@ export default function ShareFlagScreen() {
     },
   ];
 
-  return <ShareCardPicker cards={cards} title={`${region.name} on Niche Standard`} />;
+  return <ShareCardPicker cards={cards} title={`${region.name} on Flag Hunter`} />;
 }

@@ -6,24 +6,21 @@ import Animated, {
 import { scheduleOnRN } from 'react-native-worklets';
 
 import type { FlagSource } from '@/data/types';
-import { flagShape, flagSignatures, flagTone } from '@/data/directory';
-import { flagRatio, placeOf, tincturesOf } from '@/lib/specimen';
-import { MYSTERY_CLUES, MYSTERY_POINTS, type GameMode } from '@/lib/quiz';
+import { flagShape, flagTone } from '@/data/directory';
+import { HUNT_TILES, type GameMode } from '@/lib/quiz';
 import { Fonts, SWATCHES, usePalette, type Swatch } from '@/theme';
 
 import { FramedFlag } from './ColourField';
+import { FlagImage } from './FlagImage';
 import { Icon } from './Icon';
-
-const ink = '#121316';
 
 /** Each game mode's colour, for its icon tile. */
 export const MODE_COLOURS: Record<GameMode, Swatch> = {
   flagToName: SWATCHES[0],
   nameToFlag: SWATCHES[1],
   typeName: SWATCHES[2],
-  mystery: SWATCHES[0],
-  duel: SWATCHES[1],
-  findOnMap: SWATCHES[2],
+  hunt: SWATCHES[0],
+  findOnMap: SWATCHES[1],
 };
 
 /** A game mode's icon on its colour, in a rounded square. */
@@ -95,81 +92,45 @@ export function AnswerMotion({ look, children, style }: { look: 'idle' | 'correc
 }
 
 /**
- * Mystery Specimen: the clues so far, each on its own card. The first is the flag's colour
- * field; the last is the flag itself.
+ * Flag Hunt: the flag on its colour field, under a 3 × 2 grid of covers. The first `shown`
+ * tiles in `order` are turned over; the rest stay covered, numbered in the order they'll go.
  */
-export function MysteryClues({ flag, packTitle, shown, width }: { flag: FlagSource; packTitle: string; shown: number; width: number }) {
+export function HuntBoard({ flag, order, shown, width }: { flag: FlagSource; order: number[]; shown: number; width: number }) {
   const palette = usePalette();
-  const asset = flag.asset;
-  const tone = flagTone(asset);
-  const shape = asset ? flagShape(asset) : undefined;
-  const signature = asset ? flagSignatures(asset) : null;
-  const tinctures = signature ? tincturesOf(signature) : [];
-  const place = placeOf(packTitle);
-  const label = (i: number) => `Clue ${i + 1} · ${['Colour field', 'Proportions', 'Tinctures', 'Place', 'The flag'][i]}`;
-
+  const tone = flagTone(flag.asset);
+  const shape = flag.asset ? flagShape(flag.asset) : undefined;
+  const aspect = shape ? shape[1] / shape[0] : 2 / 3;
+  const imageWidth = Math.min(width - 48, (width * 0.62) / aspect);
+  const imageHeight = imageWidth * aspect;
+  const tileW = imageWidth / 3;
+  const tileH = imageHeight / 2;
+  const open = new Set(order.slice(0, shown));
   return (
-    <View style={{ gap: 10, width }}>
-      {MYSTERY_CLUES.slice(0, shown).map((clue, i) => {
-        if (clue === 'flag') return <QuizFlag key={clue} flag={flag} width={width} />;
-        return (
-          <View key={clue} style={[styles.clue, { backgroundColor: clue === 'field' ? tone.background : palette.card }]}>
-            <Text style={[styles.clueLabel, { color: clue === 'field' ? (tone.text === 'white' ? '#FFFFFFCC' : `${ink}B3`) : palette.secondaryText }]}>
-              {label(i)}
-            </Text>
-            {clue === 'field' && (
-              <Text style={[styles.clueValue, { color: tone.text === 'white' ? '#FFFFFF' : ink }]}>Its main colour</Text>
-            )}
-            {clue === 'ratio' && (
-              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-                {shape && (
-                  <View style={{ width: 56, height: (56 * shape[1]) / shape[0], borderWidth: 2, borderColor: palette.text, borderRadius: 2 }} />
-                )}
-                <Text style={[styles.clueValue, { color: palette.text }]}>{shape ? flagRatio(shape[0], shape[1]) : 'Unknown'}</Text>
-              </View>
-            )}
-            {clue === 'tinctures' && (
-              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-                {tinctures.length === 0 && <Text style={[styles.clueValue, { color: palette.text }]}>No clear colours</Text>}
-                {tinctures.map((t) => (
-                  <View key={t.name} style={[styles.tincture, { borderColor: palette.separator }]}>
-                    <View style={{ width: 16, height: 16, borderRadius: 8, backgroundColor: t.swatch, borderWidth: 1, borderColor: '#00000033' }} />
-                    <Text style={{ fontFamily: Fonts.semibold, fontSize: 14, color: palette.text }}>{t.name}</Text>
-                  </View>
-                ))}
-              </View>
-            )}
-            {clue === 'place' && (
-              <Text style={[styles.clueValue, { color: palette.text }]}>
-                {[place.kind, place.country].filter(Boolean).join(' · ') || packTitle}
-              </Text>
-            )}
+    <View style={[styles.field, { width, height: imageHeight + 48, backgroundColor: tone.background }]}>
+      <View style={styles.huntFrame} accessible accessibilityLabel={`${shown} of ${HUNT_TILES} tiles showing`}>
+        <FlagImage flag={flag} width={imageWidth} height={imageHeight} cornerRadius={0} />
+        {Array.from({ length: HUNT_TILES }, (_, tile) => (open.has(tile) ? null : (
+          <View
+            key={tile}
+            style={[styles.cover, {
+              left: (tile % 3) * tileW, top: Math.floor(tile / 3) * tileH, width: tileW, height: tileH,
+              backgroundColor: palette.fill, borderColor: palette.card,
+            }]}>
+            <Text style={{ fontFamily: Fonts.bold, fontSize: 18, color: palette.tertiaryText }}>{order.indexOf(tile) + 1}</Text>
           </View>
-        );
-      })}
-    </View>
-  );
-}
-
-/** "80 points left" chip for Mystery Specimen. */
-export function PointsChip({ clues }: { clues: number }) {
-  const palette = usePalette();
-  return (
-    <View style={[styles.points, { backgroundColor: palette.ink }]}>
-      <Text style={{ fontFamily: Fonts.monoBold, fontSize: 12, color: palette.onInk, letterSpacing: 0.6 }}>
-        {MYSTERY_POINTS[clues - 1]} pts
-      </Text>
+        )))}
+      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   field: { borderRadius: 18, alignItems: 'center', justifyContent: 'center', alignSelf: 'center' },
-  clue: { borderRadius: 18, padding: 14, gap: 8 },
-  clueLabel: { fontFamily: Fonts.semibold, fontSize: 13 },
-  clueValue: { fontFamily: Fonts.displayBold, fontSize: 20 },
-  tincture: { flexDirection: 'row', alignItems: 'center', gap: 6, borderWidth: 1, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 5 },
-  points: { borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4 },
+  huntFrame: {
+    backgroundColor: '#FFFFFF', padding: 2,
+    shadowColor: '#000000', shadowOpacity: 0.28, shadowRadius: 10, shadowOffset: { width: 0, height: 5 }, elevation: 6,
+  },
+  cover: { position: 'absolute', marginLeft: 2, marginTop: 2, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
 });
 
 /**

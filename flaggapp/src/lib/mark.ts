@@ -1,5 +1,5 @@
 /**
- * The Niche Standard mark: the seven rings of the International Flag of Planet Earth, drawn
+ * The Flag Hunter mark: the seven rings of the International Flag of Planet Earth, drawn
  * in pixels. One ring in the middle and six around it (one straight up), each passing near
  * the centre so they make a small six-petal flower there. Shared by the app (Brand.tsx) and
  * the icon maker (tools/make_icons.mjs), so keep it free of imports and of TypeScript-only
@@ -53,4 +53,31 @@ export function pixelPath(pixels: [number, number][]): string {
     }
   }
   return path;
+}
+
+/** The pixel flag's size: 60 × 40, like the flag of Planet Earth's 3:2. */
+export const FLAG_W = 60;
+export const FLAG_H = 40;
+
+/** How far each column of the flag is lifted or dropped, so it reads as flying. */
+export function flagWave(x: number): number {
+  return Math.round(1.6 * Math.sin((x / FLAG_W) * Math.PI * 2 + 0.6));
+}
+
+/**
+ * The Flag Hunter mark (8.6, "Pixel flag"): the flag of Planet Earth rebuilt in pixels,
+ * 60 × 40, with a gentle wave in its top and bottom edges and the seven rings in the middle.
+ * Returns the flag's own pixels and the ring pixels (drawn over it), each [x, y].
+ */
+export function flagMarkPixels(): { flag: [number, number][]; rings: [number, number][] } {
+  const flag: [number, number][] = [];
+  for (let x = 0; x < FLAG_W; x++) {
+    const dy = flagWave(x);
+    for (let y = 3 + dy; y <= FLAG_H - 4 + dy; y++) flag.push([x, y]);
+  }
+  const ringGrid = 28;
+  const offsetX = (FLAG_W - ringGrid) / 2;
+  const offsetY = (FLAG_H - ringGrid) / 2;
+  const rings = markPixels(ringGrid, 0.92, 0.58).map(([x, y]): [number, number] => [x + offsetX, y + offsetY + flagWave(x + offsetX)]);
+  return { flag, rings };
 }

@@ -2,7 +2,7 @@ import SwiftUI
 import WidgetKit
 
 @main
-struct NicheStandardWidgets: WidgetBundle {
+struct FlagHunterWidgets: WidgetBundle {
   var body: some Widget {
     FlagOfTheDayWidget()
     DailyStreakWidget()

@@ -28,7 +28,6 @@ export const NICHES: Niche[] = [
   { id: 'organisations', title: 'Organisations & militaries' },
   { id: 'pirates', title: 'Pirate flags' },
   { id: 'peoples', title: 'Peoples & disputed lands' },
-  { id: 'design', title: 'Flags by design' },
 ];
 
 /** Packs that aren't places, by niche. */
@@ -61,7 +60,6 @@ export function packNiches(packID: string, packTitle: string, sectionID: string)
   const niches: string[] = [];
   if (ISLAND_PACKS.has(packID)) niches.push('islands');
   if (SPECIAL_PACKS[packID]) return [SPECIAL_PACKS[packID]];
-  if (sectionID === 'design') return ['design'];
   if (sectionID === 'historical') return [...niches, 'lost'];
   switch (placeOf(packTitle).tag) {
     case 'COUNTRY':

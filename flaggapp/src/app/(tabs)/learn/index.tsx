@@ -33,7 +33,6 @@ const CATEGORIES = [
   { id: 'organisations', title: 'Organisations & militaries', niches: ['organisations', 'signals'] },
   { id: 'heads', title: 'Heads of state', niches: ['royals'] },
   { id: 'bonus', title: 'Bonus', niches: ['micronations', 'pirates'] },
-  { id: 'design', title: 'Flags by design', niches: ['design'] },
 ] as const;
 
 type CategoryID = (typeof CATEGORIES)[number]['id'];

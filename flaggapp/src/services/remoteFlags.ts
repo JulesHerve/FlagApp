@@ -48,7 +48,7 @@ async function wikidataFileName(qid: string): Promise<string | null> {
   const cache = await cachedFileNames();
   if (cache[qid]) return cache[qid];
   const url = `https://www.wikidata.org/w/api.php?action=wbgetclaims&entity=${encodeURIComponent(qid)}&property=P41&format=json&origin=*`;
-  const response = await fetch(url, { headers: { 'Api-User-Agent': 'NicheStandard/1.0 (flag-learning app; https://github.com/julesherve/flagapp)' } });
+  const response = await fetch(url, { headers: { 'Api-User-Agent': 'FlagHunter/1.0 (flag-learning app; https://github.com/julesherve/flagapp)' } });
   if (!response.ok) return null;
   const fileName = currentFlagFileName(await response.json());
   if (fileName) {

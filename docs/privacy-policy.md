@@ -1,12 +1,12 @@
-# Niche Standard Privacy Policy
+# Flag Hunter Privacy Policy
 
 _Last updated: 8 November 2026_
 
-Niche Standard is a flag-learning app. This policy explains what data it handles and why.
+Flag Hunter is a flag-learning app. This policy explains what data it handles and why.
 
 ## Without an account
 
-You can use Niche Standard without signing in. Your progress, favourites, quiz history and
+You can use Flag Hunter without signing in. Your progress, favourites, quiz history and
 achievements are stored only on your device. Nothing is sent to us.
 
 ## With an account
@@ -20,7 +20,7 @@ If you choose to sign in with Apple, Google or email, we use Google Firebase to:
   on your other devices.
 
 This data is used only to provide these features. We do not sell it, use it for
-advertising, or track you across other apps or websites. Niche Standard contains no ads and no
+advertising, or track you across other apps or websites. Flag Hunter contains no ads and no
 third-party analytics.
 
 Data is stored by Google Firebase (Google LLC) on our behalf. See
@@ -47,7 +47,7 @@ all data synced to it. Data stored only on your device is removed when you delet
 
 ## Children
 
-Niche Standard is suitable for all ages. Signing in is optional, and we do not knowingly collect
+Flag Hunter is suitable for all ages. Signing in is optional, and we do not knowingly collect
 personal data from children under 13 without parental consent.
 
 ## Contact

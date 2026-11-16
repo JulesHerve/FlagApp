@@ -4,7 +4,7 @@ import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { FramedFlag } from '@/components/ColourField';
-import { AnswerMotion, MysteryClues, PointsChip, QuizFlag, ResultBadge } from '@/components/QuizParts';
+import { AnswerMotion, HuntBoard, QuizFlag, ResultBadge } from '@/components/QuizParts';
 import { ShelfButton } from '@/components/ShelfButton';
 import { Display, Mono } from '@/components/Specimen';
 import { Icon } from '@/components/Icon';
@@ -12,12 +12,11 @@ import { NicheBadge, NicheSummary } from '@/components/NicheViews';
 import { PackMap } from '@/components/PackMap';
 import { Button, EmptyState, ProgressBar, StatTile } from '@/components/ui';
 import { catalog, catalogEntry, entryLevel, type Region } from '@/data/catalog';
-import { flagSignatures } from '@/data/directory';
 import { haptics } from '@/lib/haptics';
 import {
   advance, answerChoice, answeredCount, answerTapped, answerTyped, correctCount, createQuiz, currentQuestion,
-  finish, GAME_MODE_INFO, giveUp, hint, isCorrectOutcome, isTypedAnswerExact, mistakes, MYSTERY_CLUES, mysteryMaximum,
-  nichestCorrect, quizProgress, revealClue, tick, timeRemaining,
+  answerHunt, finish, GAME_MODE_INFO, giveUp, hint, HUNT_TILES, huntSuggestions, huntTilesShown, isCorrectOutcome, isTypedAnswerExact,
+  mistakes, nichestCorrect, quizProgress, tick, timeRemaining,
   type Outcome, type Question, type QuizState, type Review,
 } from '@/lib/quiz';
 import { recordResult, recordReview } from '@/services/activity';
@@ -34,7 +33,7 @@ const sourceOf = (packID: string, region: Region) => ({
 
 function startQuiz(launch: QuizLaunch): QuizState {
   const states = statesForPack(useAppStore.getState().reviews, launch.pack.id);
-  return createQuiz(launch.pack, launch.regions, launch.config, states, Date.now(), Math.random, flagSignatures);
+  return createQuiz(launch.pack, launch.regions, launch.config, states);
 }
 
 /** A quiz round and its results. */
@@ -139,12 +138,11 @@ export default function QuizScreen() {
                   }}
                 />
               ) : (
-                <ChoiceQuestion
-                  state={state}
-                  question={question}
-                  onChoose={(region) => apply(answerChoice(state, region))}
-                  onClue={() => setState(revealClue(state))}
-                />
+                state.config.mode === 'hunt' ? (
+                  <HuntQuestion key={question.id} state={state} question={question} onGuess={(text) => apply(answerHunt(state, text))} />
+                ) : (
+                  <ChoiceQuestion state={state} question={question} onChoose={(region) => apply(answerChoice(state, region))} />
+                )
               )}
               {state.outcome && (
                 <FeedbackBar
@@ -222,45 +220,26 @@ function optionTextColour(look: OptionLook, palette: Palette) {
   return look === 'correct' ? '#141312' : look === 'wrong' ? '#FFFFFF' : look === 'dimmed' ? palette.tertiaryText : palette.text;
 }
 
-/**
- * The multiple-choice modes: Name the Flag (flag → name), Pick the Flag (name → flag),
- * Lookalike Duel (name → one of two near-identical flags) and Mystery Specimen (clues → name).
- */
-function ChoiceQuestion({ state, question, onChoose, onClue }: {
+/** The multiple-choice modes: Name the Flag (flag → name) and Pick the Flag (name → flag). */
+function ChoiceQuestion({ state, question, onChoose }: {
   state: QuizState;
   question: Question;
   onChoose: (region: Region) => void;
-  onClue: () => void;
 }) {
   const palette = usePalette();
   const { width: windowWidth } = useWindowDimensions();
   const width = Math.min(windowWidth, 560) - 32;
   const mode = state.config.mode;
-  const pickFlag = mode === 'nameToFlag' || mode === 'duel';
-  const mystery = mode === 'mystery';
+  const pickFlag = mode === 'nameToFlag';
   const tileWidth = (width - 12) / 2;
-  const packTitle = question.answer.sourcePackID ? catalogEntry(question.answer.sourcePackID)?.title ?? state.pack.title : state.pack.title;
-  // Once answered, a mystery shows every clue, flag included.
-  const clues = mystery && state.outcome ? MYSTERY_CLUES.length : state.clues;
 
   return (
     <ScrollView contentContainerStyle={styles.question}>
       {pickFlag ? (
         <View style={{ alignItems: 'center', gap: 6 }}>
-          <Mono style={{ fontSize: 14 }}>{mode === 'duel' ? 'Two lookalikes. Which one is' : 'Which flag belongs to'}</Mono>
+          <Mono style={{ fontSize: 14 }}>Which flag belongs to</Mono>
           <Display style={styles.bigName} adjustsFontSizeToFit numberOfLines={2}>{question.answer.name}</Display>
           {question.answer.localName ? <Text style={[styles.subName, { color: palette.secondaryText }]}>{question.answer.localName}</Text> : null}
-        </View>
-      ) : mystery ? (
-        <View style={{ gap: 10, alignSelf: 'stretch', alignItems: 'center' }}>
-          <View style={[styles.inline, { alignSelf: 'stretch', justifyContent: 'space-between' }]}>
-            <Mono style={{ fontSize: 14 }}>Clues so far</Mono>
-            <PointsChip clues={clues} />
-          </View>
-          <MysteryClues flag={question.answer.flag} packTitle={packTitle} shown={clues} width={width} />
-          {!state.outcome && state.clues < MYSTERY_CLUES.length && (
-            <Button title="Next clue" icon="magnifier" kind="bordered" size="small" onPress={onClue} style={{ alignSelf: 'stretch' }} />
-          )}
         </View>
       ) : (
         <>
@@ -284,7 +263,7 @@ function ChoiceQuestion({ state, question, onChoose, onClue }: {
                 style={({ pressed }) => [styles.option, pickFlag && styles.flagOption, optionStyle(look, palette), pressed && { transform: [{ scale: 0.97 }] }]}>
                 {pickFlag ? (
                   <>
-                    <FramedFlag flag={option.flag} maxWidth={tileWidth - 28} maxHeight={mode === 'duel' ? tileWidth * 0.75 : tileWidth * 0.6} />
+                    <FramedFlag flag={option.flag} maxWidth={tileWidth - 28} maxHeight={tileWidth * 0.6} />
                     {state.outcome && <Text style={[styles.optionCaption, { color: optionTextColour(look, palette) }]} numberOfLines={2}>{option.name}</Text>}
                   </>
                 ) : (
@@ -299,6 +278,81 @@ function ChoiceQuestion({ state, question, onChoose, onClue }: {
           );
         })}
       </View>
+    </ScrollView>
+  );
+}
+
+/**
+ * Flag Hunt: the flag under six tiles. Type a guess (or tap a suggestion); each wrong guess
+ * turns over another tile, until you name it or the whole flag is showing.
+ */
+function HuntQuestion({ state, question, onGuess }: { state: QuizState; question: Question; onGuess: (text: string) => void }) {
+  const palette = usePalette();
+  const { width: windowWidth } = useWindowDimensions();
+  const width = Math.min(windowWidth, 560) - 32;
+  const [text, setText] = useState('');
+  const shown = huntTilesShown(state);
+  const suggestions = state.outcome ? [] : huntSuggestions(state, text);
+  const guess = (value: string) => {
+    if (!value.trim()) return;
+    onGuess(value);
+    setText('');
+  };
+  return (
+    <ScrollView contentContainerStyle={styles.question} keyboardShouldPersistTaps="handled">
+      <HuntBoard flag={question.answer.flag} order={question.tileOrder} shown={shown} width={width} />
+      <View style={styles.huntStatus}>
+        <Text style={[styles.prompt, { color: palette.text, textAlign: 'left', flex: 1 }]}>Whose flag is this?</Text>
+        <View style={[styles.counter, { backgroundColor: palette.card, borderColor: palette.separator }]}>
+          <Icon name="grid" size={13} color={palette.text} />
+          <Text style={[styles.headerText, { color: palette.text }]}>{shown}/{HUNT_TILES}</Text>
+        </View>
+      </View>
+      {state.guesses.length > 0 && (
+        <View style={styles.guesses} accessibilityLabel={`Wrong guesses: ${state.guesses.join(', ')}`}>
+          {state.guesses.map((g, i) => (
+            <View key={`${g}-${i}`} style={[styles.guess, { backgroundColor: palette.ink }]}>
+              <Icon name="xmark" size={10} color={palette.onInk} />
+              <Text style={{ fontFamily: Fonts.semibold, fontSize: 14, color: palette.onInk }}>{g}</Text>
+            </View>
+          ))}
+        </View>
+      )}
+      {state.outcome == null && (
+        <>
+          <View style={styles.huntInputRow}>
+            <TextInput
+              value={text}
+              onChangeText={setText}
+              onSubmitEditing={() => guess(text)}
+              placeholder={`Guess ${state.guesses.length + 1} of ${HUNT_TILES}…`}
+              placeholderTextColor={palette.secondaryText}
+              autoCorrect={false}
+              spellCheck={false}
+              autoComplete="off"
+              textContentType="none"
+              autoCapitalize="words"
+              returnKeyType="go"
+              accessibilityLabel="Your guess"
+              style={[styles.input, { flex: 1, backgroundColor: palette.card, color: palette.text, borderColor: palette.separator }]}
+            />
+            <Button title="Guess" size="small" onPress={() => guess(text)} disabled={!text.trim()} style={{ alignSelf: 'stretch', justifyContent: 'center' }} />
+          </View>
+          {suggestions.length > 0 && (
+            <View style={[styles.suggestions, { backgroundColor: palette.card, borderColor: palette.separator }]}>
+              {suggestions.map((name, i) => (
+                <Pressable
+                  key={name}
+                  onPress={() => guess(name)}
+                  accessibilityRole="button"
+                  style={({ pressed }) => [styles.suggestion, i > 0 && { borderTopWidth: StyleSheet.hairlineWidth, borderColor: palette.separator }, pressed && { backgroundColor: palette.fill }]}>
+                  <Text style={{ fontFamily: Fonts.semibold, fontSize: 16, color: palette.text }}>{name}</Text>
+                </Pressable>
+              ))}
+            </View>
+          )}
+        </>
+      )}
     </ScrollView>
   );
 }
@@ -427,7 +481,6 @@ function QuizResults({ state, onPlayAgain, onDone }: { state: QuizState; onPlayA
   const correct = correctCount(state);
   const accuracy = answered > 0 ? Math.round((correct / answered) * 100) : 0;
   const nichest = nichestCorrect(state);
-  const mystery = state.config.mode === 'mystery';
   const headline = state.config.isSprint
     ? "Time's up!"
     : state.config.isDaily && accuracy === 100
@@ -440,11 +493,7 @@ function QuizResults({ state, onPlayAgain, onDone }: { state: QuizState; onPlayA
         <Display style={styles.headline}>{headline}</Display>
       </View>
       <View style={styles.tiles}>
-        {mystery ? (
-          <StatTile title="Points" value={`${state.points}/${mysteryMaximum(state)}`} />
-        ) : (
-          <StatTile title="Score" value={`${correct}/${answered}`} />
-        )}
+        <StatTile title="Score" value={`${correct}/${answered}`} />
         <StatTile title="Accuracy" value={`${accuracy}%`} />
         <StatTile title="Best streak" value={String(state.bestStreak)} />
       </View>
@@ -570,6 +619,12 @@ const styles = StyleSheet.create({
   prompt: { fontFamily: Fonts.bold, fontSize: 24, letterSpacing: -0.5, textAlign: 'center' },
   optionRow: { flexDirection: 'row', alignItems: 'center', alignSelf: 'stretch', gap: 10 },
   heartButton: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
+  huntStatus: { flexDirection: 'row', alignItems: 'center', alignSelf: 'stretch', gap: 10 },
+  guesses: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, alignSelf: 'stretch' },
+  guess: { flexDirection: 'row', alignItems: 'center', gap: 6, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 6 },
+  huntInputRow: { flexDirection: 'row', gap: 8, alignSelf: 'stretch' },
+  suggestions: { alignSelf: 'stretch', borderRadius: 14, borderWidth: 1, overflow: 'hidden', marginTop: -6 },
+  suggestion: { paddingHorizontal: 16, paddingVertical: 13 },
   inline: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   question: { flexGrow: 1, alignItems: 'center', gap: 16, padding: 16, paddingTop: 8 },
   bigName: { fontSize: 34, lineHeight: 38, textAlign: 'center' },

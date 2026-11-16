@@ -1,33 +1,28 @@
 import { allNames, isQuizzable, showsMap, type Pack, type Region } from '@/data/regions';
 
 import { AnswerMatcher } from './answerMatcher';
-import { similarity, type ColourSignature } from './flagColours';
 import { compareTuples, shuffled, type Random } from './random';
 import { ReviewGrade, type ReviewState } from './srs';
 
-export type GameMode = 'flagToName' | 'nameToFlag' | 'typeName' | 'findOnMap' | 'mystery' | 'duel';
+export type GameMode = 'flagToName' | 'nameToFlag' | 'typeName' | 'hunt' | 'findOnMap';
 
-export const GAME_MODES: GameMode[] = ['flagToName', 'nameToFlag', 'typeName', 'mystery', 'duel', 'findOnMap'];
+export const GAME_MODES: GameMode[] = ['flagToName', 'nameToFlag', 'typeName', 'hunt', 'findOnMap'];
 
 export const GAME_MODE_INFO: Record<GameMode, { title: string; subtitle: string; icon: string }> = {
   flagToName: { title: 'Name the Flag', subtitle: 'Multiple choice: flag → name', icon: 'flag' },
   nameToFlag: { title: 'Pick the Flag', subtitle: 'Multiple choice: name → flag', icon: 'grid' },
   typeName: { title: 'Type the Name', subtitle: 'Spell it out, typos forgiven', icon: 'keyboard' },
   findOnMap: { title: 'Find on Map', subtitle: 'Tap where the flag belongs', icon: 'map' },
-  mystery: { title: 'Mystery Specimen', subtitle: 'Clues one at a time: fewer points for each', icon: 'magnifier' },
-  duel: { title: 'Lookalike Duel', subtitle: 'Two near-twins: pick the right one', icon: 'cards' },
+  hunt: { title: 'Flag Hunt', subtitle: 'Six tiles: one more shows with every wrong guess', icon: 'puzzle' },
 };
 
-export const usesOptions = (mode: GameMode) =>
-  mode === 'flagToName' || mode === 'nameToFlag' || mode === 'mystery' || mode === 'duel';
+export const usesOptions = (mode: GameMode) => mode === 'flagToName' || mode === 'nameToFlag';
 
 /**
- * Mystery Specimen: the clues, in the order they're revealed (the colour field, the shape,
- * the tinctures, the place, then the flag itself), and the points left after each.
+ * Flag Hunt: the flag is cut into six tiles (three across, two down). One shows at the start;
+ * each wrong guess turns over another, until you name it or the whole flag is showing.
  */
-export const MYSTERY_CLUES = ['field', 'ratio', 'tinctures', 'place', 'flag'] as const;
-export type MysteryClue = (typeof MYSTERY_CLUES)[number];
-export const MYSTERY_POINTS = [100, 80, 60, 40, 20];
+export const HUNT_TILES = 6;
 
 export const gameModesFor = (pack: Pack): GameMode[] =>
   showsMap(pack) ? GAME_MODES : GAME_MODES.filter((mode) => mode !== 'findOnMap');
@@ -129,6 +124,8 @@ export interface Question {
   options: Region[];
   /** A repeat of a question the player got wrong earlier in the round. */
   isRetry: boolean;
+  /** Flag Hunt: the order the six tiles turn over in (tile indexes, row by row). */
+  tileOrder: number[];
 }
 
 export interface LogEntry {
@@ -155,12 +152,8 @@ export interface QuizState {
   /** Sprint end time, ms since 1970. */
   deadline: number | null;
   nextQuestionID: number;
-  /** Mystery Specimen: clues showing for the current question (1 to MYSTERY_CLUES.length). */
-  clues: number;
-  /** Mystery Specimen: points scored so far. */
-  points: number;
-  /** For Lookalike Duel: a flag's colour signature, to find its nearest twin. */
-  signatureOf?: (asset: string) => ColourSignature | null;
+  /** Flag Hunt: the wrong guesses so far for the current question (one tile shows per guess, plus one). */
+  guesses: string[];
 }
 
 /** A spaced-repetition review to store after an answer. */
@@ -182,45 +175,13 @@ function makeQuestions(state: QuizState, count: number | null, now: number, rand
   return next;
 }
 
-/**
- * Lookalike Duel: the answer and the flag in the pack that looks most like it (by colours
- * and layout), in random order. Falls back to a random other flag without signatures.
- */
-export function pickRival(
-  answer: Region,
-  pool: readonly Region[],
-  signatureOf: ((asset: string) => ColourSignature | null) | undefined,
-  random: Random = Math.random,
-): Region[] {
-  const others = pool.filter((region) => region.id !== answer.id && region.name !== answer.name && region.flag.asset !== answer.flag.asset);
-  const own = answer.flag.asset && signatureOf ? signatureOf(answer.flag.asset) : null;
-  let rival: Region | undefined;
-  if (own && signatureOf) {
-    let best = -Infinity;
-    for (const other of others) {
-      const signature = other.flag.asset ? signatureOf(other.flag.asset) : null;
-      if (!signature) continue;
-      const score = similarity(own, signature);
-      if (score > best) {
-        best = score;
-        rival = other;
-      }
-    }
-  }
-  rival ??= shuffled(others, random)[0];
-  return rival ? shuffled([answer, rival], random) : [answer];
-}
-
 function withQuestion(state: QuizState, answer: Region, isRetry: boolean, random: Random): QuizState {
   const pool = state.pack.regions.filter(isQuizzable);
-  const options = state.config.mode === 'duel'
-    ? pickRival(answer, pool, state.signatureOf, random)
-    : usesOptions(state.config.mode)
-      ? pickOptions(answer, pool, OPTION_COUNT, random)
-      : [];
+  const options = usesOptions(state.config.mode) ? pickOptions(answer, pool, OPTION_COUNT, random) : [];
+  const tileOrder = shuffled(Array.from({ length: HUNT_TILES }, (_, i) => i), random);
   return {
     ...state,
-    questions: [...state.questions, { id: state.nextQuestionID, answer, options, isRetry }],
+    questions: [...state.questions, { id: state.nextQuestionID, answer, options, isRetry, tileOrder }],
     nextQuestionID: state.nextQuestionID + 1,
   };
 }
@@ -232,7 +193,6 @@ export function createQuiz(
   states: Readonly<Record<string, ReviewState>>,
   now = Date.now(),
   random: Random = Math.random,
-  signatureOf?: (asset: string) => ColourSignature | null,
 ): QuizState {
   const empty: QuizState = {
     pack,
@@ -250,9 +210,7 @@ export function createQuiz(
     isFinished: false,
     deadline: config.isSprint ? now + SPRINT_DURATION_MS : null,
     nextQuestionID: 1,
-    clues: 1,
-    points: 0,
-    signatureOf,
+    guesses: [],
   };
   const state = makeQuestions(empty, config.isSprint ? null : config.questionCount, now, random);
   return { ...state, isFinished: state.questions.length === 0 };
@@ -312,24 +270,46 @@ export function answerChoice(state: QuizState, choice: Region, random: Random = 
   const question = currentQuestion(state);
   if (!question || state.outcome) return [state, null];
   const correct = choice.id === question.answer.id;
-  if (state.config.mode === 'mystery') {
-    // Fewer points, and a weaker review, for each clue it took.
-    const scored = correct ? { ...state, points: state.points + MYSTERY_POINTS[state.clues - 1] } : state;
-    return record(scored, question, correct ? { kind: 'correct' } : { kind: 'wrong', given: choice },
-      !correct ? ReviewGrade.Again : state.clues <= 2 ? ReviewGrade.Good : ReviewGrade.Hard, random);
-  }
   return record(state, question, correct ? { kind: 'correct' } : { kind: 'wrong', given: choice },
     correct ? ReviewGrade.Good : ReviewGrade.Again, random);
 }
 
-/** Mystery Specimen: show the next clue, for fewer points. */
-export function revealClue(state: QuizState): QuizState {
-  if (state.outcome || state.clues >= MYSTERY_CLUES.length) return state;
-  return { ...state, clues: state.clues + 1 };
+/** Flag Hunt: how many tiles show for the current question (all of them once it's answered). */
+export const huntTilesShown = (state: QuizState) =>
+  state.outcome ? HUNT_TILES : Math.min(HUNT_TILES, state.guesses.length + 1);
+
+/**
+ * Flag Hunt: a guess, typed or picked from the suggestions. Right (or a close spelling) ends
+ * the question; wrong turns over another tile, and is wrong for good once all six show.
+ * The fewer tiles it took, the better the review.
+ */
+export function answerHunt(state: QuizState, text: string, random: Random = Math.random): [QuizState, Review | null] {
+  const question = currentQuestion(state);
+  if (!question || state.outcome || !text.trim()) return [state, null];
+  const matcher = new AnswerMatcher(state.pack.ignoredWords);
+  const otherNames = state.pack.regions.filter((region) => region.id !== question.answer.id).flatMap(allNames);
+  const verdict = matcher.check(text, allNames(question.answer), otherNames);
+  const shown = huntTilesShown(state);
+  if (verdict.kind !== 'wrong') {
+    const outcome: Outcome = verdict.kind === 'exact' ? { kind: 'correct' } : { kind: 'close', spelling: verdict.spelling };
+    return record(state, question, outcome, shown <= 2 ? ReviewGrade.Good : ReviewGrade.Hard, random);
+  }
+  const guesses = [...state.guesses, text.trim()];
+  if (guesses.length < HUNT_TILES) return [{ ...state, guesses }, null];
+  const given = state.pack.regions.find((region) => allNames(region).some((name) => matcher.normalize(name) === matcher.normalize(text))) ?? null;
+  return record({ ...state, guesses }, question, { kind: 'wrong', given }, ReviewGrade.Again, random);
 }
 
-/** The most a Mystery Specimen round could have scored so far. */
-export const mysteryMaximum = (state: QuizState) => answeredCount(state) * MYSTERY_POINTS[0];
+/** Flag Hunt: names from the pack that start with (or contain) what's typed, for quick picking. */
+export function huntSuggestions(state: QuizState, text: string, limit = 5): string[] {
+  const needle = new AnswerMatcher([]).full(text);
+  if (needle.length < 1) return [];
+  const names = [...new Set(state.pack.regions.filter(isQuizzable).map((region) => region.name))];
+  const matcher = new AnswerMatcher([]);
+  const starts = names.filter((name) => matcher.full(name).startsWith(needle));
+  const contains = names.filter((name) => !starts.includes(name) && matcher.full(name).includes(needle));
+  return [...starts, ...contains].filter((name) => !state.guesses.includes(name)).slice(0, limit);
+}
 
 export function answerTyped(state: QuizState, text: string, random: Random = Math.random): [QuizState, Review | null] {
   const question = currentQuestion(state);
@@ -387,7 +367,7 @@ export function hint(state: QuizState): [QuizState, string | null] {
 
 export function advance(state: QuizState, now = Date.now(), random: Random = Math.random): QuizState {
   if (!state.outcome) return state;
-  let next: QuizState = { ...state, outcome: null, hintLevel: 0, clues: 1, index: state.index + 1 };
+  let next: QuizState = { ...state, outcome: null, hintLevel: 0, guesses: [], index: state.index + 1 };
   if (state.config.isSprint) {
     if (state.deadline != null && now >= state.deadline) next = { ...next, isFinished: true };
     else if (next.index >= next.questions.length) next = makeQuestions(next, null, now, random);

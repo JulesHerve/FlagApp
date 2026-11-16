@@ -26,7 +26,7 @@ export default ({ config }: ConfigContext): ExpoConfig => {
   }
   return {
     ...config,
-    name: config.name ?? 'Niche Standard',
+    name: config.name ?? 'Flag Hunter',
     slug: config.slug ?? 'flaggapp',
     ios: {
       ...config.ios,

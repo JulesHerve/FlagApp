@@ -1,6 +1,6 @@
 # App Store submission guide
 
-Everything needed to put Niche Standard on the App Store (Google Play works the same way with
+Everything needed to put Flag Hunter on the App Store (Google Play works the same way with
 `--platform android`). The app is built in the cloud with EAS, so no Mac is needed. Items
 marked **(you)** need your Apple Developer account or a decision from you. Run the commands
 in the `flaggapp/` folder.
@@ -12,7 +12,7 @@ in the `flaggapp/` folder.
 - [ ] **(you)** Pick a final bundle ID if `com.julesherve.flagapp` isn't yours: change
       `ios.bundleIdentifier` and `android.package` in `flaggapp/app.json`, and the product IDs
       (`com.julesherve.flagapp.uncommon`, `com.julesherve.flagapp.niche` and `com.julesherve.flagapp.niche.upgrade`) in `src/services/purchases.ts`
-      and `store/NicheStandard.storekit`.
+      and `store/FlagHunter.storekit`.
 - [ ] **(you)** Firebase: set up sign-in as described in `docs/setup-guide.md`, then
       **Firestore Database → Create database** (production mode) and paste `firestore.rules` into **Rules**.
 - [ ] **(you)** Give EAS the same keys as your `.env`: `npx eas-cli@latest env:create` for each
@@ -77,7 +77,7 @@ Matches `ios.privacyManifests` in `flaggapp/app.json`. In App Store Connect → 
 
 ## 5. Listing copy
 
-**Name** (30 characters max): Niche Standard: Flag Atlas
+**Name** (30 characters max): Flag Hunter: Flag Atlas
 
 **Subtitle** (30 max): Flags past the famous ones
 
@@ -88,7 +88,7 @@ from France to Slovenian villages, and find out how deep your flag knowledge rea
 
 > Want to absolutely flag-mog your friends?
 >
-> Anyone can name France. Niche Standard takes you past the famous flags, through more than
+> Anyone can name France. Flag Hunter takes you past the famous flags, through more than
 > 2,000 of them ranked from "everyone knows it" to "almost nobody has seen it": US states and
 > Japanese prefectures, Swiss cantons and Brazilian states, all the way down to Slovenian
 > municipalities and Maltese local councils.
@@ -96,7 +96,7 @@ from France to Slovenian villages, and find out how deep your flag knowledge rea
 > LEARN ANY FLAG
 > • Countries, states and provinces, counties, cities and towns, islands and lost countries
 > • Flashcards with spaced repetition that bring back the flags you're about to forget
-> • Four ways to play: name the flag, pick the flag, type the name, or find it on the map
+> • Five ways to play: name the flag, pick the flag, type the name, hunt it tile by tile, or find it on the map
 > • 60-second sprints, and answers that forgive accents and typos
 >
 > WATCH THE MAP FILL IN

@@ -11,12 +11,12 @@ module.exports = (config) => ({
   deploymentTarget: '17.0',
   frameworks: ['SwiftUI', 'WidgetKit'],
   colors: {
-    $accent: { color: '#D4371C', darkColor: '#E5502F' },
-    $widgetBackground: { color: '#ECEDEF', darkColor: '#121316' },
-    Ink: { color: '#121316', darkColor: '#ECEDEF' },
-    InkText: { color: '#FFFFFF', darkColor: '#121316' },
-    Secondary: { color: '#5F626A', darkColor: '#A0A3AA' },
-    Specimen: { color: '#FFFFFF', darkColor: '#1E1F23' },
+    $accent: { color: '#FFD21E', darkColor: '#FFD21E' },
+    $widgetBackground: { color: '#F6F5F4', darkColor: '#141312' },
+    Ink: { color: '#141312', darkColor: '#F6F5F4' },
+    InkText: { color: '#FFFFFF', darkColor: '#141312' },
+    Secondary: { color: '#615D59', darkColor: '#A39E98' },
+    Specimen: { color: '#FFFFFF', darkColor: '#1F1E1C' },
   },
   images: require('./images.json'),
   // Same app group as the app, so the Daily Streak widget can read your streak.

@@ -34,7 +34,7 @@ LISTS = os.path.join(HERE, "harvest")
 MANIFESTS = os.path.join(HERE, "manifests")
 CACHE = os.path.join(HERE, ".cache", "harvest")
 FLAG_FILES = os.path.join(HERE, ".cache", "flag-files")
-USER_AGENT = "NicheStandardFlagBuilder/1.0 (https://github.com/julesherve/flagapp)"
+USER_AGENT = "FlagHunterFlagBuilder/1.0 (https://github.com/julesherve/flagapp)"
 # Seconds between requests to each host.
 PACE = {"www.wikidata.org": 1.0, "en.wikipedia.org": 3.0, "commons.wikimedia.org": 3.0, "upload.wikimedia.org": 1.5}
 # Files on an item that are never the flag we want.

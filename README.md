@@ -1,16 +1,14 @@
-# Niche Standard
+# Flag Hunter
 
-A flag app for people who've moved past the famous ones: learn over 4,000 flags, from
+A flag app for people who've moved past the famous ones: learn over 3,000 flags, from
 countries of the world down to Japanese prefectures and Slovenian municipalities, plus
-pirate flags, royal and presidential standards, empires, micronations, signal flags, flags of
-peoples and flags grouped by design. Keep your favourites and a daily streak.
+pirate flags, royal and presidential standards, empires, micronations, signal flags and
+flags of peoples. Keep your favourites and a daily streak.
 Every flag is ranked by its depth: how niche it is.
 
-**Design**: the *Niche Standard* identity. A flag under a magnifying glass for the mark,
-colours named for heraldic tinctures (Gules `#D4371C`, Sable `#121316`, Argent `#ECEDEF`,
-Field `#E3E5E9`, Blush `#FBE4DE`), and three typefaces: Bricolage Grotesque for display,
-Instrument Sans for the interface and Azeret Mono for catalogue numbers and tags. Flags are
-shown as catalogue specimens with a notched depth tag. Today's specimen, the share image and
+**Design**: the *Flag Hunter* identity: a pixel flag for the mark, one accent (Or
+`#FFD21E`) with Sable `#141312`, Paper, White and three greys, and Bricolage Grotesque
+throughout (see *Design system* below). Flags are shown as catalogue specimens with a notched depth tag. Today's specimen, the share image and
 the widget put the flag on a *colour field*: its own main colour, with white or ink text.
 
 It's a React Native app built with [Expo](https://expo.dev) in [`flaggapp/`](flaggapp), with
@@ -26,13 +24,13 @@ cd flaggapp
 npm install
 cp .env.example .env
 npx expo prebuild --platform ios --clean
-open ios/NicheStandard.xcworkspace     # set your Team for both targets, then press Run
+open ios/FlagHunter.xcworkspace     # set your Team for both targets, then press Run
 ```
 
 ## What's in the app
 
 <!-- packs:start -->
-**121 packs and 4,088 flags** (3,830 distinct ranked flags), built from open data by the pipeline in `tools/`. Flag images live in one folder per pack under `flaggapp/assets/flags/`. Packs marked *no map* are quizzed without the Find on Map mode.
+**111 packs and 3,195 flags** (3,151 distinct ranked flags), built from open data by the pipeline in `tools/`. Flag images live in one folder per pack under `flaggapp/assets/flags/`. Packs marked *no map* are quizzed without the Find on Map mode. Packs planned but not built yet are listed in [docs/planned-packs.md](docs/planned-packs.md).
 
 <details><summary><b>Current National: 4 packs, 257 flags</b></summary>
 
@@ -240,23 +238,6 @@ open ios/NicheStandard.xcworkspace     # set your Team for both targets, then pr
 | Pirate Flags *(no map)* | 36 | Niche | `Pirates` |
 
 </details>
-
-<details><summary><b>Flags by Design: 10 packs, 893 flags</b></summary>
-
-| Pack | Flags | Level | Flag folder |
-| --- | --- | --- | --- |
-| Tricolours & Tribands *(no map)* | 142 | Niche | `Countries`, `Design` |
-| Crosses & Divisions *(no map)* | 83 | Niche | `Countries`, `Design` … |
-| Stars, Suns & Moons *(no map)* | 145 | Niche | `Countries`, `Design` … |
-| Solid & Bicolour Flags *(no map)* | 111 | Niche | `Countries`, `Design` |
-| Stripes & Rays *(no map)* | 48 | Niche | `Countries`, `Design` … |
-| Cantons & Borders *(no map)* | 48 | Niche | `Countries`, `Design` … |
-| Shapes *(no map)* | 90 | Niche | `Countries`, `Design` |
-| Animals, People & Plants *(no map)* | 89 | Niche | `Design` |
-| Objects *(no map)* | 127 | Niche | `Countries`, `Design` … |
-| Inscriptions *(no map)* | 10 | Niche | `Design` |
-
-</details>
 <!-- packs:end -->
 
 **Depth** (nicheness) is the app's theme: every flag is ranked from the most famous to the most obscure.
@@ -298,7 +279,7 @@ open ios/NicheStandard.xcworkspace     # set your Team for both targets, then pr
 - **Learn**: a dark *Continue* card for the pack you're furthest into (with a play button
   straight into a quiz), then *Browse*: every kind of flag (Countries, States & provinces,
   Counties & shires, Cities & towns, Islands, Historical, Peoples & disputed lands,
-  Organisations & militaries, Heads of state, Bonus, Flags by design) with three of its flags,
+  Organisations & militaries, Heads of state, Bonus) with three of its flags,
   its pack count, and a line along the divider showing how much of it you've learned. Tap one
   for its packs; the search button searches flags and packs. Each pack has flashcards, a map
   where it has one, and its game modes.
@@ -313,7 +294,7 @@ open ios/NicheStandard.xcworkspace     # set your Team for both targets, then pr
 
 **Home-screen widgets** (SwiftUI/WidgetKit, `flaggapp/targets/widget`), small and wide:
 
-- *Daily Streak*: your streak on red with *Done* / *Not yet* for today; the wide one adds the
+- *Daily Streak*: your streak on Or with *Done* / *Not yet* for today; the wide one adds the
   last seven days, the next streak goal ("2 days to On Fire") and *Practise today*. The app
   shares the days you practised through an app group (`src/services/widgets.ts`, via
   `ExtensionStorage` from @bacons/apple-targets) and the widget works out the streak itself,
@@ -327,7 +308,7 @@ open ios/NicheStandard.xcworkspace     # set your Team for both targets, then pr
 **Onboarding**: *Pick your niche* on first launch: cities & towns, counties & shires,
 islands, states & provinces, countries, lost countries, micronations, signal flags, royal &
 presidential standards, organisations & militaries, pirate flags, peoples & disputed lands,
-and flags by design. Change them any time from Today or You.
+and more. Change them any time from Today or You.
 
 **Colour fields**: `tools/flag_signatures.mjs` works out every flag's main colour (its
 biggest colour, skipping white and grey; darkened until white text reads clearly, or ink
@@ -350,12 +331,19 @@ cross, so they never rely on colour alone. A custom tab bar puts an Or pill behi
 tab. Tags grow with Dynamic Type. **Appearance**: System, Light or Dark, under Account &
 settings.
 
-**Brand**: the mark is the seven rings of the International Flag of Planet Earth, drawn in
-pixels (`src/lib/mark.ts`, shared by `BrandMark` and `tools/make_icons.mjs`); the app icon puts
-them in black over a pixel world map in deeper yellow, on Or. *Licence check still to do*: the
-flag's IFOPE licence (Feb 2021, sections 1 to 3) allows the emblem only to represent planet
-Earth, not as a logo or trademark, so this needs sorting, or written permission, before
-launch.
+**Brand**: the mark (option 8.6, "Pixel flag") is the International Flag of Planet Earth
+rebuilt in pixels, 60 × 40 with a gentle wave, flown in Or with its seven rings in Sable
+(`src/lib/mark.ts`, shared by `BrandMark` and `tools/make_icons.mjs`). The app icon puts it on
+a Sable tile; the tinted icon is a light grey flag with dark rings on black, so it reads in
+Tinted and Clear home screens. *Licence check still to do*: the flag's IFOPE licence (Feb
+2021, sections 1 to 3) allows it only to represent planet Earth, not as a logo or trademark,
+and says the emblem and its colours may not be changed, so this needs sorting, or written
+permission, before launch.
+
+**Tinted and Clear home screens**: there iOS draws widgets without their background, in one
+tint. The widgets keep each flag in its real colours (`widgetAccentedRenderingMode`), and
+switch filled tags, the flame badge and the week's ticks to outlines so they stay readable
+(`targets/widget/Rendering.swift`).
 
 **Flag pages** show the flag as a specimen with its catalogue number, kind and place
 ("State flag · United States"), depth, proportions ("8:13", from the bundled image), rank,
@@ -371,10 +359,9 @@ the map.
   typos (but naming a *different* region, e.g. "Austria" for "Australia", is wrong)
 - **Find on Map**: see a flag, tap its region. Tiny countries get tappable markers. (Not
   in packs without a map, such as signal flags or royal standards.)
-- **Mystery Specimen**: clues one at a time (the colour field, the proportions, the
-  tinctures, the place, then the flag itself), from 100 points down to 20 for each clue used.
-- **Lookalike Duel**: the named flag against its nearest twin in the pack (closest colours
-  and layout): pick the right one.
+- **Flag Hunt**: the flag is cut into six tiles and one shows to start. Type a guess (or tap
+  a suggestion from the pack); each wrong guess turns over another tile, until you name it
+  or the whole flag is showing. Naming it within two tiles counts as knowing it well.
 - The whole name, typed out, is accepted at once; shorter forms count when you press Check,
   so a keyboard suggestion can never answer for you.
 - Options: 10 / 20 / all questions, 60-second sprint, repeat mistakes, favourites only
@@ -421,7 +408,7 @@ and Singular packs, and everything in Uncommon). People who own Uncommon see Nic
 upgrade, `com.julesherve.flagapp.niche.upgrade` at $2.99 (the difference; Apple has no $3.00
 price point), so nobody pays twice. Purchases come back by themselves at every launch;
 Account & settings keeps a small *Restore purchases* row because App Review asks for one.
-The daily challenge, the flag of the day and favourites are free. In Xcode, `flaggapp/store/NicheStandard.storekit` tests purchases with no charge and
+The daily challenge, the flag of the day and favourites are free. In Xcode, `flaggapp/store/FlagHunter.storekit` tests purchases with no charge and
 no developer account; on the web, a clearly labelled test store unlocks tiers for free.
 
 **App Store paperwork**: `docs/app-store.md` (setup checklist, in-app purchase, privacy
@@ -434,8 +421,8 @@ Full steps, a testing checklist and troubleshooting are in
 
 | What | How |
 | --- | --- |
-| Run in the Simulator or on your iPhone | `npx expo prebuild --platform ios --clean`, open `ios/NicheStandard.xcworkspace` in Xcode, set the Team, press Run |
-| Test purchases | Add `store/NicheStandard.storekit` to the Xcode scheme (setup guide, part 6) |
+| Run in the Simulator or on your iPhone | `npx expo prebuild --platform ios --clean`, open `ios/FlagHunter.xcworkspace` in Xcode, set the Team, press Run |
+| Test purchases | Add `store/FlagHunter.storekit` to the Xcode scheme (setup guide, part 6) |
 | Turn on sign-in and sync | Fill in the Firebase keys in `flaggapp/.env` |
 | Sign in with Apple | Apple Developer Program; remove `EXPO_PUBLIC_APPLE_SIGN_IN=off` from `.env` and prebuild again |
 | Checks | `npm test` (69 tests), `npm run typecheck`, `npm run lint` |
@@ -499,7 +486,7 @@ amckenna41/iso3166-flags.
 ### Packs without a map (`tools/harvest/`)
 
 Packs of flags that don't belong on a map (pirate flags, signal flags, royal and
-presidential standards, peoples, empires, flags by design…) are curated lists in
+presidential standards, peoples, empires…) are curated lists in
 `tools/harvest/*.json`. `harvest_flags.py` turns each list into a manifest with
 `"source": "none"` (no map; the "find on map" quiz is skipped) and downloads the flags:
 

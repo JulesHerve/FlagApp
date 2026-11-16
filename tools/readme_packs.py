@@ -20,7 +20,8 @@ def main():
     total = sum(e.get("regionCount", 0) for e in available)
     out = [f"**{len(available)} packs and {total:,} flags** ({catalog.get('rankedFlags', 0):,} distinct ranked flags), "
            "built from open data by the pipeline in `tools/`. Flag images live in one folder per pack under "
-           "`flaggapp/assets/flags/`. Packs marked *no map* are quizzed without the Find on Map mode.", ""]
+           "`flaggapp/assets/flags/`. Packs marked *no map* are quizzed without the Find on Map mode. "
+           "Packs planned but not built yet are listed in [docs/planned-packs.md](docs/planned-packs.md).", ""]
     for section in catalog["sections"]:
         built = [e for e in section["packs"] if e.get("available")]
         soon = [e.get("title", e["id"]) for e in section["packs"] if not e.get("available")]

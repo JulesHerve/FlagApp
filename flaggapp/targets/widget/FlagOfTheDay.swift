@@ -121,17 +121,24 @@ struct DepthLadder: View {
 
 /// A catalogue tag with a swallowtail notch, like the app's depth tags.
 struct LevelTag: View {
+  @Environment(\.widgetRenderingMode) private var renderingMode
   let flag: DailyFlag
 
   var body: some View {
-    Text(flag.level.uppercased())
+    let label = Text(flag.level.uppercased())
       .font(.system(size: 9, weight: .heavy))
       .tracking(0.8)
-      .foregroundStyle(flag.inkText ? Color.white : ink)
       .padding(.leading, 6)
       .padding(.trailing, 10)
       .padding(.vertical, 3)
-      .background(NotchedTag().fill(flag.textColour))
+    if renderingMode.isTinted {
+      // One tint: an outlined tag, so the word stays readable.
+      label.background(NotchedTag().stroke(lineWidth: 1))
+    } else {
+      label
+        .foregroundStyle(flag.inkText ? Color.white : ink)
+        .background(NotchedTag().fill(flag.textColour))
+    }
   }
 }
 
@@ -149,13 +156,15 @@ struct NotchedTag: Shape {
   }
 }
 
-/// The flag with a thin white frame, lifted off the colour field.
+/// The flag with a thin white frame, lifted off the colour field. Always in its real colours,
+/// even on a Tinted or Clear home screen.
 struct FlagPicture: View {
   let flag: DailyFlag
 
   var body: some View {
     Image(flag.image)
       .resizable()
+      .keepingFullColour()
       .aspectRatio(contentMode: .fit)
       .overlay(Rectangle().stroke(Color.white, lineWidth: 1.5))
       .shadow(color: .black.opacity(0.25), radius: 6, y: 3)
@@ -185,7 +194,7 @@ struct FlagOfTheDayView: View {
       content(flag)
         .widgetURL(URL(string: "flagapp://region?packId=\(flag.packID)&regionId=\(flag.regionID)"))
     } else {
-      Text("Open Niche Standard to load today's flag.")
+      Text("Open Flag Hunter to load today's flag.")
         .font(.caption)
         .foregroundStyle(.white)
     }
@@ -248,7 +257,7 @@ struct FlagOfTheDayWidget: Widget {
         .containerBackground(for: .widget) { entry.flag.map { $0.fieldColour } ?? ink }
     }
     .configurationDisplayName("Flag of the Day")
-    .description("Today's specimen from Niche Standard: the same flag as in the app.")
+    .description("Today's specimen from Flag Hunter: the same flag as in the app.")
     .supportedFamilies([.systemSmall, .systemMedium])
   }
 }

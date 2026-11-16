@@ -52,7 +52,7 @@ export default function ShareBadgeScreen() {
               {`${earned} of ${ACHIEVEMENTS.length} flying · ${group.title}`}
             </Text>
           </View>
-          <CardBrand width={w} color={Tinctures.sable} ring="#FFFFFF" />
+          <CardBrand width={w} color={Tinctures.sable} onLight={group.color === Tinctures.or} />
         </CardBase>
       ),
     },
@@ -88,7 +88,7 @@ export default function ShareBadgeScreen() {
               ))}
             </View>
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-              <CardBrand width={w} color="#FFFFFF" ring={group.color} />
+              <CardBrand width={w} color="#FFFFFF" />
               <Text style={{ fontFamily: Fonts.mono, fontSize: w * 0.03, color: '#FFFFFF99' }}>{`${earned}/${ACHIEVEMENTS.length}`}</Text>
             </View>
           </View>
@@ -124,5 +124,5 @@ export default function ShareBadgeScreen() {
     },
   ];
 
-  return <ShareCardPicker cards={cards} title={`${achievement.title} on Niche Standard`} />;
+  return <ShareCardPicker cards={cards} title={`${achievement.title} on Flag Hunter`} />;
 }

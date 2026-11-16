@@ -1,6 +1,6 @@
-# Setup guide: run Niche Standard from Xcode
+# Setup guide: run Flag Hunter from Xcode
 
-Niche Standard is a React Native (Expo) app in the `flaggapp/` folder. You don't edit an Xcode
+Flag Hunter is a React Native (Expo) app in the `flaggapp/` folder. You don't edit an Xcode
 project by hand: one command (`npx expo prebuild`) generates a normal Xcode project from the
 code, including the **Flag of the Day** home-screen widget. You then open it in Xcode and press
 Run, for the iPhone Simulator or your own iPhone. No Expo Go needed.
@@ -53,7 +53,7 @@ cd flaggapp
 npm install
 cp .env.example .env                            # settings; see the comments inside
 npx expo prebuild --platform ios --clean        # creates ios/ and installs the pods
-open ios/NicheStandard.xcworkspace
+open ios/FlagHunter.xcworkspace
 ```
 
 - Always open the **`.xcworkspace`**, never the `.xcodeproj`.
@@ -64,8 +64,8 @@ open ios/NicheStandard.xcworkspace
 
 ## 3. Signing (once per generated project)
 
-In Xcode's left sidebar, click the blue **NicheStandard** project at the top. Then, for each
-of the two targets in the list (**NicheStandard**, the app, and **FlagOfTheDay**, the widget):
+In Xcode's left sidebar, click the blue **FlagHunter** project at the top. Then, for each
+of the two targets in the list (**FlagHunter**, the app, and **FlagOfTheDay**, the widget):
 
 1. Open the **Signing & Capabilities** tab.
 2. Tick **Automatically manage signing**.
@@ -90,7 +90,7 @@ settings. They're normal and need nothing from you.
 
 If Xcode says the bundle identifier isn't available (someone else registered
 `com.julesherve.flagapp`), change `ios.bundleIdentifier` in `flaggapp/app.json` to something
-unique, like `com.yourname.nichestandard`, and run `npx expo prebuild --platform ios --clean`
+unique, like `com.yourname.flaghunter`, and run `npx expo prebuild --platform ios --clean`
 again. The widget's identifier follows automatically.
 
 ## 4. Run it in the iPhone Simulator
@@ -99,13 +99,13 @@ again. The widget's identifier follows automatically.
    **Close**. (A Release build has the app's code inside it, so it runs on its own. For a
    Debug build, start the dev server first with `npx expo start` in Terminal; it gives you
    instant reloads while editing.)
-2. In the toolbar at the top, make sure the scheme says **NicheStandard**, and choose a
+2. In the toolbar at the top, make sure the scheme says **FlagHunter**, and choose a
    simulator next to it, e.g. **iPhone 17**.
 3. Press **▶** (⌘R). The first build takes several minutes; later ones are faster.
 
 **The widget**: run the app once (so iOS knows about it), then go to the home screen
 (⌘⇧H in the Simulator). Press and hold an empty spot → **Edit** (top left) → **Add Widget** →
-search **Niche Standard** → **Flag of the Day** → pick small or medium → **Add Widget**. It
+search **Flag Hunter** → **Flag of the Day** → pick small or medium → **Add Widget**. It
 shows the same flag as Today in the app; tapping it opens that flag's page.
 
 **Daily Streak** is the second widget (swipe across in the widget gallery): your streak on
@@ -134,14 +134,14 @@ A free account can have 3 such apps on a phone at once.
 
 The repo has a StoreKit test file with the three purchases, Uncommon, Niche and the Niche
 upgrade for Uncommon owners
-(`flaggapp/store/NicheStandard.storekit`).
+(`flaggapp/store/FlagHunter.storekit`).
 Xcode uses it instead of the App Store, so nothing is charged:
 
-1. In Xcode: **File → Add Files to "NicheStandard"…**, choose
-   `flaggapp/store/NicheStandard.storekit`. Untick **Copy items if needed**, untick every
+1. In Xcode: **File → Add Files to "FlagHunter"…**, choose
+   `flaggapp/store/FlagHunter.storekit`. Untick **Copy items if needed**, untick every
    target, and click **Add**.
 2. **Product → Scheme → Edit Scheme… → Run → Options → StoreKit Configuration**: choose
-   **NicheStandard.storekit**.
+   **FlagHunter.storekit**.
 3. Run the app. Open a locked pack (e.g. Japan — Prefectures) → **Unlock**: the paywall shows
    Free, Uncommon and Niche; buy one and a test payment sheet appears; confirm it and the
    tier unlocks. Buy Uncommon first and Niche then shows *Upgrade for $2.99* instead of $5.99.
@@ -208,7 +208,7 @@ then sign in on another device or the Simulator: the shelf and progress appear t
       (*See all* opens Learn) and the daily challenge. The person button opens **You**.
 - [ ] **Learn**: search ("ohio", "brittany"), category chips (Countries, States & provinces,
       Counties, Cities & towns, Islands, Historical), *Continue learning*, and every pack.
-      A pack has its map, flashcards and four game modes.
+      A pack has its map, flashcards and five game modes.
 - [ ] **Atlas**: **Countries / Regions / Cities & towns**; under Regions and Cities pick a
       country. The map colours what you know (learned = Familiar or Mastered), with the
       flags you know below it.
@@ -228,7 +228,7 @@ cd ~/Developer/FlagApp/flaggapp
 git pull
 npm install
 npx expo prebuild --platform ios --clean
-open ios/NicheStandard.xcworkspace
+open ios/FlagHunter.xcworkspace
 ```
 
 Then redo signing (part 3) and the StoreKit file (part 6), and press ▶.
@@ -249,7 +249,7 @@ npm run icons               # redraw the app icons from the brand mark
 
 ### Downloading the rest of the new flags
 
-The packs without a map (pirate flags, empires, peoples, flags by design and so on) are
+The packs without a map (pirate flags, empires, peoples and so on) are
 lists in `tools/harvest/`; their images come from Wikimedia Commons. Wikimedia throttles
 shared cloud networks hard, so some packs may still show as "coming soon" in the app and
 `docs/flag-categories.md` says which. A home connection fetches them all in about 30–40
@@ -281,7 +281,7 @@ App**) or in the cloud with EAS (`npx eas-cli@latest build --platform ios --prof
 | Problem | Fix |
 | --- | --- |
 | `pod: command not found` during prebuild | `brew install cocoapods`, then run the prebuild command again. |
-| "Signing for NicheStandard requires a development team" | Part 3, for **both** targets. |
+| "Signing for FlagHunter requires a development team" | Part 3, for **both** targets. |
 | "Personal development teams do not support the Sign in with Apple capability" | `.env` must have `EXPO_PUBLIC_APPLE_SIGN_IN=off`; then prebuild with `--clean` again. |
 | "Failed to register bundle identifier" | Change `ios.bundleIdentifier` in `app.json` (part 3) and prebuild again. |
 | Red screen "No script URL provided" / "Could not connect to development server" | You ran a Debug build without the dev server: set Build Configuration to **Release** (part 4), or run `npx expo start` first. |
@@ -291,4 +291,4 @@ App**) or in the cloud with EAS (`npx eas-cli@latest build --platform ios --prof
 | Paywall shows no prices | The StoreKit file isn't selected in the scheme (part 6). |
 | Account screen says sign-in isn't set up | `.env` Firebase values missing; fill them in and build again. |
 | Sync says "permission denied" | Firestore not created, or `firestore.rules` not published. |
-| Widget missing from the widget gallery | Run the app once first; then look under **Niche Standard**. |
+| Widget missing from the widget gallery | Run the app once first; then look under **Flag Hunter**. |

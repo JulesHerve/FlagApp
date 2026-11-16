@@ -92,11 +92,11 @@ export default function ShareShelfScreen() {
               </View>
             ))}
           </View>
-          <CardBrand width={w} color={Tinctures.sable} />
+          <CardBrand width={w} color={Tinctures.sable} onLight />
         </CardBase>
       ),
     },
   ];
 
-  return <ShareCardPicker cards={cards} title="My Niche Standard favourites" />;
+  return <ShareCardPicker cards={cards} title="My Flag Hunter favourites" />;
 }

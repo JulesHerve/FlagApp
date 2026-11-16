@@ -102,37 +102,59 @@ private let flame = Color(red: 0xFF / 255, green: 0xD2 / 255, blue: 0x1E / 255)
 private let streakInk = Color(red: 0x14 / 255, green: 0x13 / 255, blue: 0x12 / 255)
 
 struct FlameBadge: View {
+  @Environment(\.widgetRenderingMode) private var renderingMode
   var size: CGFloat = 30
 
   var body: some View {
-    Image(systemName: "flame.fill")
-      .font(.system(size: size * 0.5, weight: .bold))
-      .foregroundStyle(flame)
-      .frame(width: size, height: size)
-      .background(Circle().fill(streakInk))
+    if renderingMode.isTinted {
+      // One tint: the flame in an outlined circle, so it doesn't vanish into a filled one.
+      Image(systemName: "flame.fill")
+        .font(.system(size: size * 0.5, weight: .bold))
+        .frame(width: size, height: size)
+        .overlay(Circle().stroke(lineWidth: 1.5))
+        .widgetAccentable()
+    } else {
+      Image(systemName: "flame.fill")
+        .font(.system(size: size * 0.5, weight: .bold))
+        .foregroundStyle(flame)
+        .frame(width: size, height: size)
+        .background(Circle().fill(streakInk))
+    }
   }
 }
 
 /// "DONE" (ink tag) once you've practised today, "NOT YET" (white tag) until then.
 struct StreakTag: View {
+  @Environment(\.widgetRenderingMode) private var renderingMode
   let text: String
   let filled: Bool
 
   var body: some View {
-    Text(text)
+    let label = Text(text)
       .font(.system(size: 10, weight: .heavy))
       .tracking(0.9)
-      .foregroundStyle(filled ? Color.white : streakInk)
       .padding(.leading, 7)
       .padding(.trailing, 11)
       .padding(.vertical, 4)
-      .background(NotchedTag().fill(filled ? streakInk : Color.white))
+    if renderingMode.isTinted {
+      label.background(NotchedTag().stroke(lineWidth: 1)).widgetAccentable(filled)
+    } else {
+      label
+        .foregroundStyle(filled ? Color.white : streakInk)
+        .background(NotchedTag().fill(filled ? streakInk : Color.white))
+    }
   }
 }
 
-/// A big faded flame in the corner, behind everything.
+/// A big faded flame in the corner, behind everything (left out when iOS tints the widget).
 struct FlameWatermark: View {
+  @Environment(\.widgetRenderingMode) private var renderingMode
+
   var body: some View {
+    if !renderingMode.isTinted { watermark }
+  }
+
+  private var watermark: some View {
     GeometryReader { geo in
       Image(systemName: "flame.fill")
         .resizable()
@@ -159,15 +181,22 @@ struct StreakNumber: View {
 }
 
 struct WeekDots: View {
+  @Environment(\.widgetRenderingMode) private var renderingMode
   let streak: Streak
 
   var body: some View {
-    HStack(spacing: 5) {
+    let tinted = renderingMode.isTinted
+    return HStack(spacing: 5) {
       ForEach(0..<7, id: \.self) { i in
         let today = i == 6
         VStack(spacing: 3) {
           ZStack {
-            if streak.week[i] {
+            if streak.week[i] && tinted {
+              // One tint: an outlined circle with the tick, so the tick still shows.
+              Circle().stroke(lineWidth: 1.5)
+              Image(systemName: "checkmark")
+                .font(.system(size: 8, weight: .black))
+            } else if streak.week[i] {
               Circle().fill(streakInk)
               Image(systemName: "checkmark")
                 .font(.system(size: 8, weight: .black))
@@ -199,7 +228,7 @@ struct DailyStreakView: View {
       VStack(alignment: .leading, spacing: 8) {
         FlameBadge()
         Spacer(minLength: 0)
-        Text("Open Niche Standard to start your streak.")
+        Text("Open Flag Hunter to start your streak.")
           .font(.system(size: 13, weight: .semibold))
           .foregroundStyle(streakInk)
       }

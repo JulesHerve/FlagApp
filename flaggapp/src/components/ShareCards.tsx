@@ -97,12 +97,18 @@ export function CardBase({ width, background, children, style }: { width: number
   return <View style={[{ flex: 1, backgroundColor: background, padding: width * 0.07 }, style]}>{children}</View>;
 }
 
-/** "niche standard" in the corner of a card. */
-export function CardBrand({ width, color }: { width: number; color: string; ring?: string }) {
+/** "flag hunter" in the corner of a card. */
+export function CardBrand({ width, color, onLight }: {
+  width: number;
+  color: string;
+  /** On Or or another light field: the mark in Sable with Or rings, so it doesn't vanish. */
+  onLight?: boolean;
+  ring?: string;
+}) {
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', gap: width * 0.02 }}>
-      <BrandMark size={width * 0.07} ink={color} />
-      <Text style={{ fontFamily: Fonts.displayBold, fontSize: width * 0.04, color, letterSpacing: -0.3 }}>Niche Standard</Text>
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: width * 0.025 }}>
+      <BrandMark size={width * 0.085} inverse={onLight} />
+      <Text style={{ fontFamily: Fonts.bold, fontSize: width * 0.042, color, letterSpacing: -0.3 }}>Flag Hunter</Text>
     </View>
   );
 }
