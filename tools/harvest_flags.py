@@ -146,7 +146,7 @@ def looks_like_image(body):
     head = body[:600].lstrip()
     return (head.startswith(b"<?xml") and b"<svg" in body[:4000]) or head.startswith(b"<svg") \
         or head.startswith(b"<!--") and b"<svg" in body[:4000] or head.startswith(b"\x89PNG") \
-        or head.startswith(b"\xff\xd8") or head.startswith(b"<!DOCTYPE svg")
+        or head.startswith(b"\xff\xd8") or head.startswith(b"<!DOCTYPE svg") or head.startswith(b"GIF8")
 
 
 def download(url):
