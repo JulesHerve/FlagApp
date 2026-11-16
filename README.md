@@ -295,11 +295,13 @@ open ios/NicheStandard.xcworkspace     # set your Team for both targets, then pr
   best streak, the last seven days, the next streak goal), then *From your niches* (eight
   flags a day from the kinds of flag you follow). The gear opens Account & settings; the
   person button opens **You**.
-- **Learn**: every pack, filtered by kind (Countries, States & provinces, Counties & shires,
-  Cities & towns, Islands, Historical, Peoples & disputed lands, Organisations &
-  international, Heads of state, Bonus, Flags by design) or grouped by category or depth;
-  colourful category tiles; search across flags and packs; *Continue learning*. Each pack has flashcards, a map where
-  it has one, and its game modes.
+- **Learn**: a dark *Continue* card for the pack you're furthest into (with a play button
+  straight into a quiz), then *Browse*: every kind of flag (Countries, States & provinces,
+  Counties & shires, Cities & towns, Islands, Historical, Peoples & disputed lands,
+  Organisations & militaries, Heads of state, Bonus, Flags by design) with three of its flags,
+  its pack count, and a line along the divider showing how much of it you've learned. Tap one
+  for its packs; the search button searches flags and packs. Each pack has flashcards, a map
+  where it has one, and its game modes.
 - **Atlas**: maps coloured by the flags you've learned, at three zoom levels: **Countries**
   (the world), **Regions** (a country's states, provinces or counties) and **Cities & towns**,
   with the flags you know below each map, fanned out and unfolding like Favourites.

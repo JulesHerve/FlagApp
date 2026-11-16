@@ -84,6 +84,7 @@ const ICONS: Record<string, Names> = {
   crownOutline: { ios: 'crown', material: 'workspace_premium' },
   palette: { ios: 'paintpalette', material: 'palette' },
   check: { ios: 'checkmark', material: 'check' },
+  play: { ios: 'play.fill', material: 'play_arrow' },
   personOutline: { ios: 'person', material: 'person_outline' },
   // Catalog section symbols (SF Symbol names from tools/catalog.json).
   'globe.europe.africa.fill': { ios: 'globe.europe.africa.fill', material: 'public' },
