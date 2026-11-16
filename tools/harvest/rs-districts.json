@@ -1,0 +1,270 @@
+{
+ "id": "rs-districts",
+ "title": "Serbia — Cities & Municipalities",
+ "subtitle": "Vojvodina, cities and Belgrade's city municipalities",
+ "category": "subnational",
+ "country": "RS",
+ "group": "Cities",
+ "folder": "SerbiaCities",
+ "flagNote": "Serbia's districts have no flags; these are its cities' and municipalities' own.",
+ "ignoredWords": [
+  "city",
+  "municipality",
+  "of",
+  "the",
+  "grad",
+  "opština"
+ ],
+ "items": [
+  {
+   "name": "Belgrade",
+   "qid": "Q3711",
+   "difficulty": 1,
+   "aliases": [
+    "Beograd"
+   ]
+  },
+  {
+   "name": "Novi Sad",
+   "qid": "Q55630",
+   "difficulty": 2
+  },
+  {
+   "name": "Niš",
+   "qid": "Q129259",
+   "difficulty": 2,
+   "aliases": [
+    "Nis"
+   ]
+  },
+  {
+   "name": "Kragujevac",
+   "qid": "Q167394",
+   "difficulty": 2
+  },
+  {
+   "name": "Subotica",
+   "qid": "Q170287",
+   "difficulty": 2
+  },
+  {
+   "name": "Zrenjanin",
+   "qid": "Q201125",
+   "difficulty": 3
+  },
+  {
+   "name": "Pančevo",
+   "qid": "Q205432",
+   "difficulty": 3,
+   "aliases": [
+    "Pancevo"
+   ]
+  },
+  {
+   "name": "Kruševac",
+   "qid": "Q201442",
+   "difficulty": 3,
+   "aliases": [
+    "Krusevac"
+   ]
+  },
+  {
+   "name": "Kraljevo",
+   "qid": "Q206317",
+   "difficulty": 3
+  },
+  {
+   "name": "Leskovac",
+   "qid": "Q192606",
+   "difficulty": 3
+  },
+  {
+   "name": "Šabac",
+   "qid": "Q204472",
+   "difficulty": 3,
+   "aliases": [
+    "Sabac"
+   ]
+  },
+  {
+   "name": "Valjevo",
+   "qid": "Q208015",
+   "difficulty": 3
+  },
+  {
+   "name": "Vranje",
+   "qid": "Q211645",
+   "difficulty": 3
+  },
+  {
+   "name": "Požarevac",
+   "qid": "Q199942",
+   "difficulty": 3,
+   "aliases": [
+    "Pozarevac"
+   ]
+  },
+  {
+   "name": "Užice",
+   "qid": "Q59473",
+   "difficulty": 3,
+   "aliases": [
+    "Uzice"
+   ]
+  },
+  {
+   "name": "Zaječar",
+   "qid": "Q144495",
+   "difficulty": 3,
+   "aliases": [
+    "Zajecar"
+   ]
+  },
+  {
+   "name": "Jagodina",
+   "qid": "Q390358",
+   "difficulty": 3
+  },
+  {
+   "name": "Bor",
+   "qid": "Q462461",
+   "difficulty": 3
+  },
+  {
+   "name": "Loznica",
+   "qid": "Q648489",
+   "difficulty": 3
+  },
+  {
+   "name": "Smederevska Palanka",
+   "qid": "Q715716",
+   "difficulty": 3
+  },
+  {
+   "name": "Vrbas",
+   "qid": "Q511216",
+   "difficulty": 3
+  },
+  {
+   "name": "Vlasotince",
+   "qid": "Q1649631",
+   "difficulty": 3
+  },
+  {
+   "name": "Trstenik",
+   "qid": "Q4464110",
+   "difficulty": 3
+  },
+  {
+   "name": "Bajina Bašta",
+   "qid": "Q804149",
+   "difficulty": 3
+  },
+  {
+   "name": "Vrnjačka Banja",
+   "qid": "Q832340",
+   "difficulty": 3
+  },
+  {
+   "name": "Velika Plana",
+   "qid": "Q995055",
+   "difficulty": 3
+  },
+  {
+   "name": "Despotovac",
+   "qid": "Q1006545",
+   "difficulty": 3
+  },
+  {
+   "name": "Surdulica",
+   "qid": "Q1264710",
+   "difficulty": 3
+  },
+  {
+   "name": "Ljig",
+   "qid": "Q2360583",
+   "difficulty": 3
+  },
+  {
+   "name": "Bosilegrad",
+   "qid": "Q2986161",
+   "difficulty": 3
+  },
+  {
+   "name": "Žagubica",
+   "qid": "Q393335",
+   "difficulty": 3
+  },
+  {
+   "name": "Žitorađa",
+   "qid": "Q2047474",
+   "difficulty": 3
+  },
+  {
+   "name": "Lazarevac",
+   "qid": "Q714606",
+   "difficulty": 3,
+   "note": "City municipality of Belgrade"
+  },
+  {
+   "name": "New Belgrade",
+   "qid": "Q252098",
+   "difficulty": 3,
+   "aliases": [
+    "Novi Beograd"
+   ],
+   "note": "City municipality of Belgrade"
+  },
+  {
+   "name": "Zemun",
+   "qid": "Q189419",
+   "difficulty": 3,
+   "note": "City municipality of Belgrade"
+  },
+  {
+   "name": "Stari Grad",
+   "qid": "Q971700",
+   "difficulty": 3,
+   "note": "City municipality of Belgrade"
+  },
+  {
+   "name": "Vračar",
+   "qid": "Q1006522",
+   "difficulty": 3,
+   "aliases": [
+    "Vracar"
+   ],
+   "note": "City municipality of Belgrade"
+  },
+  {
+   "name": "Zvezdara",
+   "qid": "Q231352",
+   "difficulty": 3,
+   "note": "City municipality of Belgrade"
+  },
+  {
+   "name": "Surčin",
+   "qid": "Q594610",
+   "difficulty": 3,
+   "aliases": [
+    "Surcin"
+   ],
+   "note": "City municipality of Belgrade"
+  },
+  {
+   "name": "Preševo",
+   "qid": "Q157363",
+   "difficulty": 3,
+   "aliases": [
+    "Presevo"
+   ]
+  },
+  {
+   "name": "Vojvodina",
+   "id": "RS-VO",
+   "url": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/RS/RS-VO.svg",
+   "difficulty": 2,
+   "note": "Autonomous province"
+  }
+ ]
+}
