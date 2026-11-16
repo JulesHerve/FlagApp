@@ -1,0 +1,270 @@
+{
+  "id": "jp-han",
+  "title": "Japan — Han Domains",
+  "subtitle": "Banners of the feudal domains of Edo Japan",
+  "category": "historical",
+  "group": "Former Countries",
+  "folder": "HanDomains",
+  "flagNote": "Feudal domains ruled by daimyō until they were abolished in 1871.",
+  "ignoredWords": [
+    "domain",
+    "han",
+    "of",
+    "the"
+  ],
+  "source": "none",
+  "flags": "custom",
+  "regions": [
+    {
+      "id": "CHOSHU",
+      "name": "Chōshū",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Flag_of_Choshu_domain.svg/500px-Flag_of_Choshu_domain.svg.png",
+      "aliases": [
+        "Chōshū Domain",
+        "Choshu",
+        "Choshu Domain"
+      ]
+    },
+    {
+      "id": "TOSA",
+      "name": "Tosa",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Flag_of_Tosa_domain.svg/500px-Flag_of_Tosa_domain.svg.png",
+      "aliases": [
+        "Tosa Domain"
+      ]
+    },
+    {
+      "id": "HIROSHIMA",
+      "name": "Hiroshima",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Flag_of_Hiroshima_domain.svg/500px-Flag_of_Hiroshima_domain.svg.png",
+      "aliases": [
+        "Hiroshima Domain"
+      ]
+    },
+    {
+      "id": "KUMAMOTO",
+      "name": "Kumamoto",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Flag_of_the_Hosokawa_Lords_of_Kumamoto_in_Higo_Province_%28A%29.svg/500px-Flag_of_the_Hosokawa_Lords_of_Kumamoto_in_Higo_Province_%28A%29.svg.png",
+      "aliases": [
+        "Kumamoto Domain"
+      ]
+    },
+    {
+      "id": "MITO",
+      "name": "Mito",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Flag_of_the_Tokugawa_Lords_of_Mito_in_Hitachi_Province_%28A%29.svg/500px-Flag_of_the_Tokugawa_Lords_of_Mito_in_Hitachi_Province_%28A%29.svg.png",
+      "aliases": [
+        "Mito Domain"
+      ]
+    },
+    {
+      "id": "FUKUOKA",
+      "name": "Fukuoka",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Flag_of_the_Kuroda_Lords_of_Fukuoka_in_Chikuzen_Province_%28A%29.svg/500px-Flag_of_the_Kuroda_Lords_of_Fukuoka_in_Chikuzen_Province_%28A%29.svg.png",
+      "aliases": [
+        "Fukuoka Domain"
+      ]
+    },
+    {
+      "id": "MORIOKA",
+      "name": "Morioka",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Flag_of_the_Nanbu_Lords_of_Morioka_in_Mutsu_Province_%28A%29.svg/500px-Flag_of_the_Nanbu_Lords_of_Morioka_in_Mutsu_Province_%28A%29.svg.png",
+      "aliases": [
+        "Morioka Domain"
+      ]
+    },
+    {
+      "id": "SENDAI",
+      "name": "Sendai",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Flag_of_the_Date_Lords_of_Sendai_in_Mutsu_Province_%28A%29.svg/500px-Flag_of_the_Date_Lords_of_Sendai_in_Mutsu_Province_%28A%29.svg.png",
+      "aliases": [
+        "Sendai Domain"
+      ]
+    },
+    {
+      "id": "HIKONE",
+      "name": "Hikone",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Flag_of_the_Ii_Lords_of_Hikone_in_Omi_Province_%28A%29.svg/500px-Flag_of_the_Ii_Lords_of_Hikone_in_Omi_Province_%28A%29.svg.png",
+      "aliases": [
+        "Hikone Domain"
+      ]
+    },
+    {
+      "id": "KISHU",
+      "name": "Kishū",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Flag_of_the_Tokugawa_Lords_of_Wakayama_in_Kii_Province_%28A%29.svg/500px-Flag_of_the_Tokugawa_Lords_of_Wakayama_in_Kii_Province_%28A%29.svg.png",
+      "aliases": [
+        "Kishū Domain",
+        "Kishu",
+        "Kishu Domain"
+      ]
+    },
+    {
+      "id": "KUWANA",
+      "name": "Kuwana",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Flag_of_the_Matsudaira_Lords_of_Kuwana_in_Ise_Province_%28A%29.svg/500px-Flag_of_the_Matsudaira_Lords_of_Kuwana_in_Ise_Province_%28A%29.svg.png",
+      "aliases": [
+        "Kuwana Domain"
+      ]
+    },
+    {
+      "id": "TOKUSHIMA",
+      "name": "Tokushima",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Flag_of_the_Hachisuka_Lords_of_Tokushima_in_Awa_Province_%28A%29.svg/500px-Flag_of_the_Hachisuka_Lords_of_Tokushima_in_Awa_Province_%28A%29.svg.png",
+      "aliases": [
+        "Tokushima Domain"
+      ]
+    },
+    {
+      "id": "KURUME",
+      "name": "Kurume",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Flag_of_the_Arima_Lords_of_Kurume_in_Chikugo_Province_%28A%29.svg/500px-Flag_of_the_Arima_Lords_of_Kurume_in_Chikugo_Province_%28A%29.svg.png",
+      "aliases": [
+        "Kurume Domain"
+      ]
+    },
+    {
+      "id": "KAGA",
+      "name": "Kaga",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Flag_of_the_Maeda_Lords_of_Kanazawa_in_Kaga_Province_%28A%29.svg/500px-Flag_of_the_Maeda_Lords_of_Kanazawa_in_Kaga_Province_%28A%29.svg.png",
+      "aliases": [
+        "Kaga Domain"
+      ]
+    },
+    {
+      "id": "FUKUI",
+      "name": "Fukui",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Flag_of_the_Matsudaira_Lords_of_Fukui_in_Echizen_Province_%28A%29.svg/500px-Flag_of_the_Matsudaira_Lords_of_Fukui_in_Echizen_Province_%28A%29.svg.png",
+      "aliases": [
+        "Fukui Domain"
+      ]
+    },
+    {
+      "id": "TSU",
+      "name": "Tsu",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Flag_of_Tsu_domain.svg/500px-Flag_of_Tsu_domain.svg.png",
+      "aliases": [
+        "Tsu Domain"
+      ]
+    },
+    {
+      "id": "KUBOTA",
+      "name": "Kubota",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Flag_of_the_Satake_Lords_of_Akita_in_Dewa_Province_%28A%29.svg/500px-Flag_of_the_Satake_Lords_of_Akita_in_Dewa_Province_%28A%29.svg.png",
+      "aliases": [
+        "Kubota Domain"
+      ]
+    },
+    {
+      "id": "KOKURA",
+      "name": "Kokura",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Flag_of_the_Ogasawara_Lords_of_Kokura_in_Buzen_Province_%28A%29.svg/500px-Flag_of_the_Ogasawara_Lords_of_Kokura_in_Buzen_Province_%28A%29.svg.png",
+      "aliases": [
+        "Kokura Domain"
+      ]
+    },
+    {
+      "id": "SHONAI",
+      "name": "Shōnai",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Flag_of_Shonai_Domain.svg/500px-Flag_of_Shonai_Domain.svg.png",
+      "aliases": [
+        "Shōnai Domain",
+        "Shonai",
+        "Shonai Domain"
+      ]
+    },
+    {
+      "id": "UWAJIMA",
+      "name": "Uwajima",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Flag_of_the_Date_Lords_of_Uwajima_in_Iyo_Province_%28A%29.svg/500px-Flag_of_the_Date_Lords_of_Uwajima_in_Iyo_Province_%28A%29.svg.png",
+      "aliases": [
+        "Uwajima Domain"
+      ]
+    },
+    {
+      "id": "YONEZAWA",
+      "name": "Yonezawa",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Flag_of_the_Uesugi_Lords_of_Yonezawa_in_Dewa_Province_%28A%29.svg/500px-Flag_of_the_Uesugi_Lords_of_Yonezawa_in_Dewa_Province_%28A%29.svg.png",
+      "aliases": [
+        "Yonezawa Domain"
+      ]
+    },
+    {
+      "id": "NAGAOKA",
+      "name": "Nagaoka",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Flag_of_the_Makino_Lords_of_Nagaoka_in_Echigo_Province_%28A%29.svg/500px-Flag_of_the_Makino_Lords_of_Nagaoka_in_Echigo_Province_%28A%29.svg.png",
+      "aliases": [
+        "Nagaoka Domain"
+      ]
+    },
+    {
+      "id": "OWARI",
+      "name": "Owari",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Flag_of_the_Tokugawa_Lords_of_Nagoya_in_Owari_Province_%28A%29.svg/500px-Flag_of_the_Tokugawa_Lords_of_Nagoya_in_Owari_Province_%28A%29.svg.png",
+      "aliases": [
+        "Owari Domain"
+      ]
+    },
+    {
+      "id": "AIZU",
+      "name": "Aizu",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Flag_of_Aizu_domain.svg/500px-Flag_of_Aizu_domain.svg.png",
+      "aliases": [
+        "Aizu Domain"
+      ]
+    },
+    {
+      "id": "OKAYAMA",
+      "name": "Okayama",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Flag_of_the_Ikeda_Lords_of_Okayama_in_Bizen_Province_%28A%29.svg/500px-Flag_of_the_Ikeda_Lords_of_Okayama_in_Bizen_Province_%28A%29.svg.png",
+      "aliases": [
+        "Okayama Domain"
+      ]
+    },
+    {
+      "id": "TOTTORI",
+      "name": "Tottori",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Flag_of_the_Ikeda_Lords_of_Tottori_in_Inaba_Province_%28A%29.svg/500px-Flag_of_the_Ikeda_Lords_of_Tottori_in_Inaba_Province_%28A%29.svg.png",
+      "aliases": [
+        "Tottori Domain"
+      ]
+    },
+    {
+      "id": "OMURA",
+      "name": "Ōmura",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Flag_of_the_Omura_Lords_of_Omura_in_Hizen_Province_%28A%29.svg/500px-Flag_of_the_Omura_Lords_of_Omura_in_Hizen_Province_%28A%29.svg.png",
+      "aliases": [
+        "Ōmura Domain",
+        "Omura",
+        "Omura Domain"
+      ]
+    }
+  ]
+}
