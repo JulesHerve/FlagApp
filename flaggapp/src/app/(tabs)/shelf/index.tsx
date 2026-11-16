@@ -7,13 +7,13 @@ import { CountUp } from '@/components/QuizParts';
 import { FlagImage } from '@/components/FlagImage';
 import { Icon } from '@/components/Icon';
 import { ProfileButton } from '@/components/ProfileButton';
-import { Chip, DepthBar, DepthTag, Mono } from '@/components/Specimen';
+import { Chip, DepthBar, DepthTag, LEVEL_TAGS, Mono } from '@/components/Specimen';
 import { TabTitle } from '@/components/TabTitle';
 import { Button, ProgressBar, Screen, Section, Separator } from '@/components/ui';
 import { flagDirectory, shelfFlags } from '@/data/directory';
 import { fold } from '@/lib/answerMatcher';
 import { levelOf, shelfDepth, shelfSummary } from '@/lib/directory';
-import { formatCount, NICHE_INFO, NICHE_LEVELS, type NicheLevel } from '@/lib/niche';
+import { formatCount, NICHE_INFO, NICHE_LEVELS, NicheLevel } from '@/lib/niche';
 import { nicheSummary } from '@/lib/niches';
 import { useNow } from '@/state/hooks';
 import { useAppStore } from '@/state/store';
@@ -36,7 +36,8 @@ export default function ShelfScreen() {
   const assets = new Set(collected.map(({ flag }) => flag.a));
   const summary = shelfSummary(assets, flagDirectory);
   const { depth, level, next, toNext } = shelfDepth(assets, flagDirectory);
-  const tileWidth = (Math.min(width, 700) - 32 - 32 - GAP * (COLUMNS - 1)) / COLUMNS;
+  // Rounded down (and a point spare) so three always fit: an exact fit can wrap to two on iOS.
+  const tileWidth = Math.floor((Math.min(width, 700) - 32 - 32 - GAP * (COLUMNS - 1)) / COLUMNS) - 1;
   const [expanded, setExpanded] = useState(false);
   const [filter, setFilter] = useState<NicheLevel | null>(null);
   const [query, setQuery] = useState('');
@@ -68,7 +69,14 @@ export default function ShelfScreen() {
       <View style={[styles.depthCard, { backgroundColor: Tinctures.sable, borderWidth: dark ? StyleSheet.hairlineWidth : 0, borderColor: palette.separator }]}>
         <View style={styles.depthTop}>
           <Mono style={{ color: Tinctures.grey500, fontSize: 13 }}>Your depth</Mono>
-          {collected.length > 0 && <DepthTag label={NICHE_INFO[level].title} background={Tinctures.or} color={Tinctures.sable} />}
+          {collected.length > 0 && (
+            <DepthTag
+              label={NICHE_INFO[level].title}
+              // On the Sable card, Deep cut's black tag is lifted a shade so it still shows.
+              background={level === NicheLevel.VeryNiche ? '#34312E' : LEVEL_TAGS[level].background}
+              color={LEVEL_TAGS[level].text}
+            />
+          )}
         </View>
         <View style={styles.depthMiddle}>
           <CountUp value={depth} style={styles.depthNumber} accessibilityLabel={`Your depth: ${depth}`} />
@@ -143,7 +151,7 @@ export default function ShelfScreen() {
                       <View style={styles.tileFrame}>
                         <FlagImage flag={{ asset: flag.a }} width={tileWidth - 10} height={tileWidth * 0.72 - 10} cornerRadius={0} />
                       </View>
-                      {isNew && <DepthTag label="New" background={palette.tintFill} color="#FFFFFF" size="small" style={styles.newTag} />}
+                      {isNew && <DepthTag label="New" background={palette.tintFill} color={palette.onTint} size="small" style={styles.newTag} />}
                     </View>
                     <Text style={[styles.tileName, { color: palette.text }]} numberOfLines={1}>{flag.n}</Text>
                   </Pressable>

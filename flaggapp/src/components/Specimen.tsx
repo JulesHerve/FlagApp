@@ -27,15 +27,15 @@ export function Display({ style, ...props }: TextProps) {
 export const TAG_MAX_SCALE = 1.4;
 
 /**
- * The depth scale's tag colours: Known on Grey 300, Regional on Grey 500, Niche on Or,
- * Deep cut on Grey 700 and Singular on Sable with Or text.
+ * The depth scale's tag colours, getting darker as flags get rarer, with Or for the rarest:
+ * Known light grey, Regional grey, Niche dark grey, Deep cut Sable with Or text, Singular Or.
  */
 export const LEVEL_TAGS: Record<NicheLevel, { background: string; text: string }> = {
   [NicheLevel.Mainstream]: { background: '#D6D2CC', text: '#141312' },
-  [NicheLevel.OffTheBeatenTrack]: { background: '#A39E98', text: '#FFFFFF' },
-  [NicheLevel.Niche]: { background: '#FFD21E', text: '#141312' },
-  [NicheLevel.VeryNiche]: { background: '#615D59', text: '#FFFFFF' },
-  [NicheLevel.UltraNiche]: { background: '#141312', text: '#FFD21E' },
+  [NicheLevel.OffTheBeatenTrack]: { background: '#A39E98', text: '#141312' },
+  [NicheLevel.Niche]: { background: '#615D59', text: '#FFFFFF' },
+  [NicheLevel.VeryNiche]: { background: '#141312', text: '#FFD21E' },
+  [NicheLevel.UltraNiche]: { background: '#FFD21E', text: '#141312' },
 };
 
 export function tagColours(level: NicheLevel, _palette?: ReturnType<typeof usePalette>) {

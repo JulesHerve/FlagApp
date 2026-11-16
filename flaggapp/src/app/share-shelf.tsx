@@ -2,11 +2,11 @@ import { Text, View } from 'react-native';
 
 import { FlagImage } from '@/components/FlagImage';
 import { CardBase, CardBrand, cardStyles, ShareCardPicker, type ShareCard } from '@/components/ShareCards';
-import { DepthBar, DepthTag, LevelTag } from '@/components/Specimen';
+import { DepthBar, DepthTag, LevelTag, LEVEL_TAGS } from '@/components/Specimen';
 import { EmptyState } from '@/components/ui';
 import { flagDirectory, shelfFlags } from '@/data/directory';
 import { shelfDepth } from '@/lib/directory';
-import { formatCount, NICHE_INFO } from '@/lib/niche';
+import { formatCount, NICHE_INFO, NicheLevel } from '@/lib/niche';
 import { nicheSummary } from '@/lib/niches';
 import { useAppStore } from '@/state/store';
 import { Fonts, Tinctures } from '@/theme';
@@ -31,7 +31,7 @@ export default function ShareShelfScreen() {
         <CardBase width={w} background={Tinctures.sable} style={{ justifyContent: 'space-between' }}>
           <View style={[cardStyles.row, { justifyContent: 'space-between' }]}>
             <Text style={{ fontFamily: Fonts.semibold, fontSize: w * 0.036, color: Tinctures.grey500 }}>My depth</Text>
-            <DepthTag label={NICHE_INFO[level].title} background={Tinctures.or} color={Tinctures.sable} />
+            <DepthTag label={NICHE_INFO[level].title} background={level === NicheLevel.VeryNiche ? '#34312E' : LEVEL_TAGS[level].background} color={LEVEL_TAGS[level].text} />
           </View>
           <Text style={{ fontFamily: Fonts.display, fontSize: w * 0.42, lineHeight: w * 0.44, color: '#FFFFFF', letterSpacing: -6 }}>{depth}</Text>
           <View style={{ gap: w * 0.03 }}>

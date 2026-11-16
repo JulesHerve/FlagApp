@@ -85,7 +85,7 @@ export default function RootLayout() {
           <Stack.Protected guard={onboarded}>
             <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
             <Stack.Screen name="quiz-setup" options={{ presentation: 'modal', title: 'Play' }} />
-            <Stack.Screen name="quiz" options={{ presentation: 'fullScreenModal', gestureEnabled: false }} />
+            <Stack.Screen name="quiz" options={{ presentation: 'fullScreenModal', gestureEnabled: false, headerShown: false }} />
             <Stack.Screen name="study" options={{ presentation: 'fullScreenModal', gestureEnabled: false }} />
             <Stack.Screen name="paywall" options={{ presentation: 'modal', title: '' }} />
             <Stack.Screen name="region" options={{ presentation: 'modal', title: '' }} />

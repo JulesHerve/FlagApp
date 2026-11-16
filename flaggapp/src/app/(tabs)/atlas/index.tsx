@@ -174,7 +174,8 @@ function PackAtlas({ packID }: { packID: string }) {
   const counts = { [Mastery.New]: 0, [Mastery.Learning]: 0, [Mastery.Familiar]: 0, [Mastery.Mastered]: 0 } as Record<Mastery, number>;
   for (const region of pack.regions) counts[mastery[region.id] ?? Mastery.New] += 1;
   const learnedRegions = pack.regions.filter((region) => (mastery[region.id] ?? Mastery.New) >= Mastery.Familiar);
-  const tileWidth = (Math.min(width, 700) - 64 - GAP * (COLUMNS - 1)) / COLUMNS;
+  // Rounded down (and a point spare) so three always fit: an exact fit can wrap to two on iOS.
+  const tileWidth = Math.floor((Math.min(width, 700) - 64 - GAP * (COLUMNS - 1)) / COLUMNS) - 1;
   const openRegion = (regionId: string) => router.push({ pathname: '/region', params: { packId: pack.id, regionId } });
 
   return (
