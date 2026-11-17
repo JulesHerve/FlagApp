@@ -97,6 +97,16 @@
       ]
     },
     {
+      "id": "FEDERATION-OF-BOSNIA-AND-HERZEGOVINA",
+      "name": "Federation of Bosnia and Herzegovina",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Flag_of_the_Federation_of_Bosnia_and_Herzegovina_%281996%E2%80%932007%29.svg/500px-Flag_of_the_Federation_of_Bosnia_and_Herzegovina_%281996%E2%80%932007%29.svg.png",
+      "aliases": [
+        "FBiH",
+        "Federation"
+      ]
+    },
+    {
       "id": "BA-SRP",
       "name": "Republika Srpska",
       "difficulty": 2,

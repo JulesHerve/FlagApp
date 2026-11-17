@@ -36,6 +36,15 @@
       ]
     },
     {
+      "id": "SAGA",
+      "name": "Saga",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Flag_of_the_Nabeshima_Lords_of_Saga_in_Hizen_Province_%28A%29.svg/500px-Flag_of_the_Nabeshima_Lords_of_Saga_in_Hizen_Province_%28A%29.svg.png",
+      "aliases": [
+        "Saga Domain"
+      ]
+    },
+    {
       "id": "HIROSHIMA",
       "name": "Hiroshima",
       "difficulty": 2,
@@ -253,6 +262,15 @@
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Flag_of_the_Ikeda_Lords_of_Tottori_in_Inaba_Province_%28A%29.svg/500px-Flag_of_the_Ikeda_Lords_of_Tottori_in_Inaba_Province_%28A%29.svg.png",
       "aliases": [
         "Tottori Domain"
+      ]
+    },
+    {
+      "id": "FUKUSHIMA",
+      "name": "Fukushima",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Flag_of_Fukushima_Domain.gif/500px-Flag_of_Fukushima_Domain.gif",
+      "aliases": [
+        "Fukushima Domain"
       ]
     },
     {

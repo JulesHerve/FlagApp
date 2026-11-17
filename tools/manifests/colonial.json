@@ -1,0 +1,582 @@
+{
+  "id": "colonial",
+  "title": "Colonial & Imperial Flags",
+  "subtitle": "Flags of former colonies and protectorates",
+  "category": "historical",
+  "group": "Former Countries",
+  "folder": "Colonial",
+  "flagNote": "Colonies, protectorates and mandates of the European and Japanese empires, before independence.",
+  "ignoredWords": [
+    "colony",
+    "of",
+    "the",
+    "british",
+    "french",
+    "protectorate",
+    "crown",
+    "territory"
+  ],
+  "source": "none",
+  "flags": "custom",
+  "regions": [
+    {
+      "id": "BRITISH-RAJ",
+      "name": "British Raj",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/British_Raj_Red_Ensign.svg/500px-British_Raj_Red_Ensign.svg.png",
+      "aliases": [
+        "British India"
+      ]
+    },
+    {
+      "id": "BELGIAN-CONGO",
+      "name": "Belgian Congo",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Flag_of_the_Congo_Free_State.svg/500px-Flag_of_the_Congo_Free_State.svg.png",
+      "aliases": [
+        "Congo Free State"
+      ]
+    },
+    {
+      "id": "GERMAN-EAST-AFRICA",
+      "name": "German East Africa",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Flag_of_Deutsch-Ostafrika.svg/500px-Flag_of_Deutsch-Ostafrika.svg.png",
+      "aliases": [
+        "Deutsch-Ostafrika"
+      ]
+    },
+    {
+      "id": "GERMAN-NEW-GUINEA",
+      "name": "German New Guinea",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Flag_of_German_New_Guinea.svg/500px-Flag_of_German_New_Guinea.svg.png"
+    },
+    {
+      "id": "KAMERUN",
+      "name": "Kamerun",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Flag_of_Deutsch-Kamerun.svg/500px-Flag_of_Deutsch-Kamerun.svg.png",
+      "aliases": [
+        "German Cameroon"
+      ]
+    },
+    {
+      "id": "FRENCH-EQUATORIAL-AFRICA",
+      "name": "French Equatorial Africa",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Flag_of_French_Equatorial_Africa.svg/500px-Flag_of_French_Equatorial_Africa.svg.png"
+    },
+    {
+      "id": "SOUTHERN-RHODESIA",
+      "name": "Southern Rhodesia",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Flag_of_Southern_Rhodesia_%281924%E2%80%931964%29.svg/500px-Flag_of_Southern_Rhodesia_%281924%E2%80%931964%29.svg.png"
+    },
+    {
+      "id": "NORTHERN-RHODESIA",
+      "name": "Northern Rhodesia",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Flag_of_Northern_Rhodesia_%281939%E2%80%931964%29.svg/500px-Flag_of_Northern_Rhodesia_%281939%E2%80%931964%29.svg.png"
+    },
+    {
+      "id": "CAPE-COLONY",
+      "name": "Cape Colony",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Flag_of_the_Cape_Colony_%281876%E2%80%931910%29.svg/500px-Flag_of_the_Cape_Colony_%281876%E2%80%931910%29.svg.png"
+    },
+    {
+      "id": "COLONY-OF-NATAL",
+      "name": "Colony of Natal",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Flag_of_the_Natal_Colony_%281875%E2%80%931910%29.svg/500px-Flag_of_the_Natal_Colony_%281875%E2%80%931910%29.svg.png",
+      "aliases": [
+        "Natal"
+      ]
+    },
+    {
+      "id": "ORANGE-RIVER-COLONY",
+      "name": "Orange River Colony",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Flag_of_Orange_River_Colony.svg/500px-Flag_of_Orange_River_Colony.svg.png"
+    },
+    {
+      "id": "TRANSVAAL-COLONY",
+      "name": "Transvaal Colony",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Flag_of_the_Transvaal_Colony_%281904%E2%80%931910%29.svg/500px-Flag_of_the_Transvaal_Colony_%281904%E2%80%931910%29.svg.png"
+    },
+    {
+      "id": "GOLD-COAST",
+      "name": "Gold Coast",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Flag_of_the_Gold_Coast_%281877%E2%80%931957%29.svg/500px-Flag_of_the_Gold_Coast_%281877%E2%80%931957%29.svg.png",
+      "aliases": [
+        "Gold Coast Colony"
+      ]
+    },
+    {
+      "id": "FRENCH-MOROCCO",
+      "name": "French Morocco",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Merchant_flag_of_French_Morocco.svg/500px-Merchant_flag_of_French_Morocco.svg.png",
+      "aliases": [
+        "French protectorate in Morocco"
+      ]
+    },
+    {
+      "id": "SPANISH-MOROCCO",
+      "name": "Spanish Morocco",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Merchant_flag_of_Spanish_Morocco.svg/500px-Merchant_flag_of_Spanish_Morocco.svg.png",
+      "aliases": [
+        "Spanish protectorate in Morocco"
+      ]
+    },
+    {
+      "id": "TANGIER-INTERNATIONAL-ZONE",
+      "name": "Tangier International Zone",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Flag_of_the_Tangier_International_Zone.svg/500px-Flag_of_the_Tangier_International_Zone.svg.png",
+      "aliases": [
+        "Tangier"
+      ]
+    },
+    {
+      "id": "FRENCH-SUDAN",
+      "name": "French Sudan",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Flag_of_French_Sudan_%281958%E2%80%931959%29.svg/500px-Flag_of_French_Sudan_%281958%E2%80%931959%29.svg.png"
+    },
+    {
+      "id": "FRENCH-TOGOLAND",
+      "name": "French Togoland",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Flag_of_Togo_%281957%E2%80%931958%29.svg/500px-Flag_of_Togo_%281957%E2%80%931958%29.svg.png"
+    },
+    {
+      "id": "BRITISH-SOMALILAND",
+      "name": "British Somaliland",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Flag_of_British_Somaliland_%281950%E2%80%931952%29.svg/500px-Flag_of_British_Somaliland_%281950%E2%80%931952%29.svg.png"
+    },
+    {
+      "id": "KENYA-COLONY",
+      "name": "Kenya Colony",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Flag_of_Kenya_%281921%E2%80%931963%29.svg/500px-Flag_of_Kenya_%281921%E2%80%931963%29.svg.png",
+      "aliases": [
+        "East Africa Protectorate",
+        "British Kenya"
+      ]
+    },
+    {
+      "id": "TANGANYIKA-TERRITORY",
+      "name": "Tanganyika Territory",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Flag_of_Tanganyika_%281923%E2%80%931961%29.svg/500px-Flag_of_Tanganyika_%281923%E2%80%931961%29.svg.png",
+      "aliases": [
+        "Tanganyika"
+      ]
+    },
+    {
+      "id": "COLONIAL-NIGERIA",
+      "name": "Colonial Nigeria",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Flag_of_Nigeria_%281914%E2%80%931952%29.svg/500px-Flag_of_Nigeria_%281914%E2%80%931952%29.svg.png",
+      "aliases": [
+        "British Nigeria"
+      ]
+    },
+    {
+      "id": "SOUTHERN-NIGERIA-PROTECTORATE",
+      "name": "Southern Nigeria Protectorate",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Flag_of_the_Southern_Nigeria_Protectorate_%281900%E2%80%931914%29.svg/500px-Flag_of_the_Southern_Nigeria_Protectorate_%281900%E2%80%931914%29.svg.png",
+      "aliases": [
+        "Southern Nigeria"
+      ]
+    },
+    {
+      "id": "LAGOS-COLONY",
+      "name": "Lagos Colony",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Flag_of_Lagos_Colony_%281888%E2%80%931906%29.svg/500px-Flag_of_Lagos_Colony_%281888%E2%80%931906%29.svg.png",
+      "aliases": [
+        "Lagos"
+      ]
+    },
+    {
+      "id": "GAMBIA-COLONY-AND-PROTECTORATE",
+      "name": "Gambia Colony and Protectorate",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Flag_of_The_Gambia_%281889%E2%80%931965%29.svg/500px-Flag_of_The_Gambia_%281889%E2%80%931965%29.svg.png",
+      "aliases": [
+        "British Gambia"
+      ]
+    },
+    {
+      "id": "SIERRA-LEONE-COLONY",
+      "name": "Sierra Leone Colony",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Flag_of_Sierra_Leone_%281916%E2%80%931961%29.svg/500px-Flag_of_Sierra_Leone_%281916%E2%80%931961%29.svg.png",
+      "aliases": [
+        "British Sierra Leone"
+      ]
+    },
+    {
+      "id": "COLONY-OF-ADEN",
+      "name": "Colony of Aden",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Flag_of_Aden_%281937%E2%80%931963%29.svg/500px-Flag_of_Aden_%281937%E2%80%931963%29.svg.png",
+      "aliases": [
+        "Aden"
+      ]
+    },
+    {
+      "id": "BRITISH-MAURITIUS",
+      "name": "British Mauritius",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Flag_of_Mauritius_%281923%E2%80%931968%29.svg/500px-Flag_of_Mauritius_%281923%E2%80%931968%29.svg.png"
+    },
+    {
+      "id": "MALAGASY-PROTECTORATE",
+      "name": "Malagasy Protectorate",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Flag_of_the_Madagascar_Protectorate_%281885-1896%29.svg/500px-Flag_of_the_Madagascar_Protectorate_%281885-1896%29.svg.png",
+      "aliases": [
+        "Madagascar Protectorate"
+      ]
+    },
+    {
+      "id": "WITU-PROTECTORATE",
+      "name": "Witu Protectorate",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Flag_of_the_Witu_Protectorate_%281893-1920%29.svg/500px-Flag_of_the_Witu_Protectorate_%281893-1920%29.svg.png",
+      "aliases": [
+        "Wituland"
+      ]
+    },
+    {
+      "id": "RUSSIAN-AMERICA",
+      "name": "Russian America",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Flag_of_the_Russian-American_Company.svg/500px-Flag_of_the_Russian-American_Company.svg.png",
+      "aliases": [
+        "Russian-American Company"
+      ]
+    },
+    {
+      "id": "NEW-NETHERLAND",
+      "name": "New Netherland",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Statenvlag.svg/500px-Statenvlag.svg.png"
+    },
+    {
+      "id": "COLONY-OF-VIRGINIA",
+      "name": "Colony of Virginia",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Banner_of_the_Virginia_Colony_%28after_1714%29.svg/500px-Banner_of_the_Virginia_Colony_%28after_1714%29.svg.png",
+      "aliases": [
+        "Virginia Colony"
+      ]
+    },
+    {
+      "id": "NEWFOUNDLAND-COLONY",
+      "name": "Newfoundland Colony",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Flag_of_Newfoundland_%281862%E2%80%931870%29.svg/500px-Flag_of_Newfoundland_%281862%E2%80%931870%29.svg.png",
+      "aliases": [
+        "Newfoundland"
+      ]
+    },
+    {
+      "id": "COLONY-OF-BRITISH-COLUMBIA",
+      "name": "Colony of British Columbia",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Flag_of_the_Colony_of_British_Columbia.svg/500px-Flag_of_the_Colony_of_British_Columbia.svg.png",
+      "aliases": [
+        "British Columbia Colony"
+      ]
+    },
+    {
+      "id": "COLONY-OF-VANCOUVER-ISLAND",
+      "name": "Colony of Vancouver Island",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Flag_of_Vancouver_Island.svg/500px-Flag_of_Vancouver_Island.svg.png",
+      "aliases": [
+        "Vancouver Island"
+      ]
+    },
+    {
+      "id": "BRITISH-HONDURAS",
+      "name": "British Honduras",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Flag_of_British_Honduras_%281919%E2%80%931981%29.svg/500px-Flag_of_British_Honduras_%281919%E2%80%931981%29.svg.png"
+    },
+    {
+      "id": "BRITISH-GUIANA",
+      "name": "British Guiana",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Flag_of_British_Guiana_%281906%E2%80%931919%29.svg/500px-Flag_of_British_Guiana_%281906%E2%80%931919%29.svg.png"
+    },
+    {
+      "id": "COLONY-OF-JAMAICA",
+      "name": "Colony of Jamaica",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Flag_of_Jamaica_%281957%E2%80%931962%29.svg/500px-Flag_of_Jamaica_%281957%E2%80%931962%29.svg.png",
+      "aliases": [
+        "British Jamaica"
+      ]
+    },
+    {
+      "id": "BAHAMA-ISLANDS",
+      "name": "Bahama Islands",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Flag_of_the_United_Kingdom_%281-2%29.svg/500px-Flag_of_the_United_Kingdom_%281-2%29.svg.png"
+    },
+    {
+      "id": "COLONY-OF-SAINT-LUCIA",
+      "name": "Colony of Saint Lucia",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Flag_of_Saint_Lucia_%281939%E2%80%931967%29.svg/500px-Flag_of_Saint_Lucia_%281939%E2%80%931967%29.svg.png",
+      "aliases": [
+        "British Saint Lucia"
+      ]
+    },
+    {
+      "id": "BRITISH-LEEWARD-ISLANDS",
+      "name": "British Leeward Islands",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Flag_of_Leeward_Islands_%281952%E2%80%931958%29.svg/500px-Flag_of_Leeward_Islands_%281952%E2%80%931958%29.svg.png",
+      "aliases": [
+        "Leeward Islands"
+      ]
+    },
+    {
+      "id": "BRITISH-WINDWARD-ISLANDS",
+      "name": "British Windward Islands",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Flag_of_the_British_Windward_Islands_%281886-1903%29.svg/500px-Flag_of_the_British_Windward_Islands_%281886-1903%29.svg.png",
+      "aliases": [
+        "Windward Islands"
+      ]
+    },
+    {
+      "id": "SAINT-CHRISTOPHER-NEVIS-ANGUILLA",
+      "name": "Saint Christopher-Nevis-Anguilla",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Flag_of_Saint_Christopher-Nevis-Anguilla_%281958-1967%29.svg/500px-Flag_of_Saint_Christopher-Nevis-Anguilla_%281958-1967%29.svg.png",
+      "aliases": [
+        "St Kitts-Nevis-Anguilla"
+      ]
+    },
+    {
+      "id": "DUTCH-BRAZIL",
+      "name": "Dutch Brazil",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Flag_of_New_Holland.svg/500px-Flag_of_New_Holland.svg.png",
+      "aliases": [
+        "New Holland"
+      ]
+    },
+    {
+      "id": "DARIEN-SCHEME",
+      "name": "Darien Scheme",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Flag_of_the_Company_of_Scotland_Trading_to_Africa_and_the_Indies.svg/500px-Flag_of_the_Company_of_Scotland_Trading_to_Africa_and_the_Indies.svg.png",
+      "aliases": [
+        "Company of Scotland"
+      ]
+    },
+    {
+      "id": "DUTCH-GOLD-COAST",
+      "name": "Dutch Gold Coast",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Flag_of_the_Dutch_West_India_Company.svg/500px-Flag_of_the_Dutch_West_India_Company.svg.png",
+      "aliases": [
+        "Dutch West India Company"
+      ]
+    },
+    {
+      "id": "DUTCH-FORMOSA",
+      "name": "Dutch Formosa",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Flag_of_the_Dutch_East_India_Company.svg/500px-Flag_of_the_Dutch_East_India_Company.svg.png",
+      "aliases": [
+        "Dutch East India Company"
+      ]
+    },
+    {
+      "id": "COMPANY-RULE-IN-INDIA",
+      "name": "Company rule in India",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Flag_of_the_British_East_India_Company_%281801%29.svg/500px-Flag_of_the_British_East_India_Company_%281801%29.svg.png",
+      "aliases": [
+        "East India Company"
+      ]
+    },
+    {
+      "id": "BRITISH-CEYLON",
+      "name": "British Ceylon",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Flag_of_Ceylon_%281875%E2%80%931948%29.svg/500px-Flag_of_Ceylon_%281875%E2%80%931948%29.svg.png",
+      "aliases": [
+        "Ceylon"
+      ]
+    },
+    {
+      "id": "BRITISH-BURMA",
+      "name": "British Burma",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Flag_of_Burma_%281939%E2%80%931941%2C_1945%E2%80%931948%29.svg/500px-Flag_of_Burma_%281939%E2%80%931941%2C_1945%E2%80%931948%29.svg.png",
+      "aliases": [
+        "British rule in Myanmar"
+      ]
+    },
+    {
+      "id": "STRAITS-SETTLEMENTS",
+      "name": "Straits Settlements",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Flag_of_the_British_Straits_Settlements_%281904%E2%80%931925%29.svg/500px-Flag_of_the_British_Straits_Settlements_%281904%E2%80%931925%29.svg.png"
+    },
+    {
+      "id": "COLONY-OF-SINGAPORE",
+      "name": "Colony of Singapore",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Flag_of_Singapore_%281946%E2%80%931952%29.svg/500px-Flag_of_Singapore_%281946%E2%80%931952%29.svg.png",
+      "aliases": [
+        "British Singapore"
+      ]
+    },
+    {
+      "id": "BRITISH-NORTH-BORNEO",
+      "name": "British North Borneo",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Flag_of_North_Borneo_%281902%E2%80%931946%29.svg/500px-Flag_of_North_Borneo_%281902%E2%80%931946%29.svg.png",
+      "aliases": [
+        "North Borneo"
+      ]
+    },
+    {
+      "id": "CROWN-COLONY-OF-SARAWAK",
+      "name": "Crown Colony of Sarawak",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Flag_of_Sarawak_%281947%E2%80%931963%29.svg/500px-Flag_of_Sarawak_%281947%E2%80%931963%29.svg.png",
+      "aliases": [
+        "Sarawak"
+      ]
+    },
+    {
+      "id": "BRITISH-HONG-KONG",
+      "name": "British Hong Kong",
+      "difficulty": 1,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Flag_of_Hong_Kong_%281959%E2%80%931997%29.svg/500px-Flag_of_Hong_Kong_%281959%E2%80%931997%29.svg.png",
+      "aliases": [
+        "Hong Kong"
+      ]
+    },
+    {
+      "id": "PORTUGUESE-MACAU",
+      "name": "Portuguese Macau",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Flag_of_the_Government_of_Portuguese_Macau_%281976%E2%80%931999%29.svg/500px-Flag_of_the_Government_of_Portuguese_Macau_%281976%E2%80%931999%29.svg.png",
+      "aliases": [
+        "Macau"
+      ]
+    },
+    {
+      "id": "JAPANESE-TAIWAN",
+      "name": "Japanese Taiwan",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Flag_of_Japanese_Taiwan_%281903%29.svg/500px-Flag_of_Japanese_Taiwan_%281903%29.svg.png",
+      "aliases": [
+        "Taiwan under Japanese rule"
+      ]
+    },
+    {
+      "id": "FRENCH-CAMBODIA",
+      "name": "French Cambodia",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Flag_of_Cambodia_%281863%E2%80%931948%29.svg/500px-Flag_of_Cambodia_%281863%E2%80%931948%29.svg.png",
+      "aliases": [
+        "French Protectorate of Cambodia"
+      ]
+    },
+    {
+      "id": "GUANGZHOUWAN",
+      "name": "Guangzhouwan",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Flag_of_Colonial_Annam.svg/500px-Flag_of_Colonial_Annam.svg.png",
+      "aliases": [
+        "Kwangchowan"
+      ]
+    },
+    {
+      "id": "CROWN-COLONY-OF-MALTA",
+      "name": "Crown Colony of Malta",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Flag_of_Malta_%281943%E2%80%931964%29.svg/500px-Flag_of_Malta_%281943%E2%80%931964%29.svg.png",
+      "aliases": [
+        "British Malta"
+      ]
+    },
+    {
+      "id": "BRITISH-CYPRUS",
+      "name": "British Cyprus",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Flag_of_Cyprus_%281922%E2%80%931960%29.svg/500px-Flag_of_Cyprus_%281922%E2%80%931960%29.svg.png"
+    },
+    {
+      "id": "IONIAN-ISLANDS",
+      "name": "Ionian Islands",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Flag_of_the_United_States_of_the_Ionian_Islands.svg/500px-Flag_of_the_United_States_of_the_Ionian_Islands.svg.png",
+      "aliases": [
+        "United States of the Ionian Islands"
+      ]
+    },
+    {
+      "id": "SAAR-PROTECTORATE",
+      "name": "Saar Protectorate",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Flag_of_Saar_%281947%E2%80%931956%29.svg/500px-Flag_of_Saar_%281947%E2%80%931956%29.svg.png",
+      "aliases": [
+        "Saar"
+      ]
+    },
+    {
+      "id": "COLONY-OF-FIJI",
+      "name": "Colony of Fiji",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Flag_of_Fiji_%281924%E2%80%931970%29.svg/500px-Flag_of_Fiji_%281924%E2%80%931970%29.svg.png",
+      "aliases": [
+        "British Fiji"
+      ]
+    },
+    {
+      "id": "GILBERT-AND-ELLICE-ISLANDS",
+      "name": "Gilbert and Ellice Islands",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Flag_of_the_Gilbert_and_Ellice_Islands_%281937%E2%80%931976%29.svg/500px-Flag_of_the_Gilbert_and_Ellice_Islands_%281937%E2%80%931976%29.svg.png"
+    },
+    {
+      "id": "BRITISH-SOLOMON-ISLANDS",
+      "name": "British Solomon Islands",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Flag_of_the_Solomon_Islands_%281956%E2%80%931966%29.svg/500px-Flag_of_the_Solomon_Islands_%281956%E2%80%931966%29.svg.png"
+    },
+    {
+      "id": "VAN-DIEMEN-S-LAND",
+      "name": "Van Diemen's Land",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Van_Diemen%27s_Land_Unofficial_Merchant_Ensign_before_1875.svg/500px-Van_Diemen%27s_Land_Unofficial_Merchant_Ensign_before_1875.svg.png"
+    },
+    {
+      "id": "COLONY-OF-VICTORIA",
+      "name": "Colony of Victoria",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Flag_of_Victoria_%281877%E2%80%931901%29.svg/500px-Flag_of_Victoria_%281877%E2%80%931901%29.svg.png"
+    }
+  ]
+}

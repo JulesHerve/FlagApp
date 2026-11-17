@@ -34,6 +34,15 @@
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Flag_of_Novi_Sad%2C_Serbia.svg/500px-Flag_of_Novi_Sad%2C_Serbia.svg.png"
     },
     {
+      "id": "NIS",
+      "name": "Niš",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Flag_of_Ni%C5%A1.gif/500px-Flag_of_Ni%C5%A1.gif",
+      "aliases": [
+        "Nis"
+      ]
+    },
+    {
       "id": "KRAGUJEVAC",
       "name": "Kragujevac",
       "difficulty": 2,
@@ -68,6 +77,33 @@
       "aliases": [
         "Krusevac"
       ]
+    },
+    {
+      "id": "KRALJEVO",
+      "name": "Kraljevo",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/FLAG_Kraljevo.gif/500px-FLAG_Kraljevo.gif"
+    },
+    {
+      "id": "LESKOVAC",
+      "name": "Leskovac",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/FLAG_Leskovac.gif/500px-FLAG_Leskovac.gif"
+    },
+    {
+      "id": "SABAC",
+      "name": "Šabac",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/FLAG_%C5%A0abac.gif/500px-FLAG_%C5%A0abac.gif",
+      "aliases": [
+        "Sabac"
+      ]
+    },
+    {
+      "id": "VALJEVO",
+      "name": "Valjevo",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Zastava_Valjeva.gif/500px-Zastava_Valjeva.gif"
     },
     {
       "id": "VRANJE",
@@ -127,10 +163,22 @@
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Zastava_Smederevske_Palanke.png/500px-Zastava_Smederevske_Palanke.png"
     },
     {
+      "id": "VRBAS",
+      "name": "Vrbas",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Rs-vrbas.gif/500px-Rs-vrbas.gif"
+    },
+    {
       "id": "VLASOTINCE",
       "name": "Vlasotince",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Zastava_Vlasotinca.png/500px-Zastava_Vlasotinca.png"
+    },
+    {
+      "id": "TRSTENIK",
+      "name": "Trstenik",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/FLAG_Trstenik.gif/500px-FLAG_Trstenik.gif"
     },
     {
       "id": "BAJINA-BASTA",
@@ -149,6 +197,12 @@
       "name": "Velika Plana",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Velika_Plana_zastava.jpg/500px-Velika_Plana_zastava.jpg"
+    },
+    {
+      "id": "DESPOTOVAC",
+      "name": "Despotovac",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/FLAG_Despotovac.gif/500px-FLAG_Despotovac.gif"
     },
     {
       "id": "SURDULICA",
@@ -218,6 +272,23 @@
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Flag_of_Vracar.svg/500px-Flag_of_Vracar.svg.png",
       "aliases": [
         "Vracar"
+      ],
+      "note": "City municipality of Belgrade"
+    },
+    {
+      "id": "ZVEZDARA",
+      "name": "Zvezdara",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/FLAG_Zvezdara.gif/500px-FLAG_Zvezdara.gif",
+      "note": "City municipality of Belgrade"
+    },
+    {
+      "id": "SURCIN",
+      "name": "Surčin",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/FLAG_Sur%C4%8Din.gif/500px-FLAG_Sur%C4%8Din.gif",
+      "aliases": [
+        "Surcin"
       ],
       "note": "City municipality of Belgrade"
     },
