@@ -6,6 +6,7 @@ import { useAppStore } from '@/state/store';
 
 import { isExpoGo } from './auth';
 import { confirmAction } from './dialogs';
+import { phoneApp } from '@/lib/platform';
 
 /**
  * Three tiers: Free (Known packs), Uncommon (Regional and Niche packs) and Niche (Deep cut
@@ -181,7 +182,7 @@ export async function purchase(productID: string): Promise<void> {
     const product = usePurchases.getState().products[productID];
     const confirmed = await confirmAction(
       'Test purchase',
-      `Purchases need the iPhone app. Here, "${product?.title ?? productID}" unlocks for free so you can try it out.`,
+      `Purchases need ${phoneApp}. Here, "${product?.title ?? productID}" unlocks for free so you can try it out.`,
       'Unlock',
       false,
     );

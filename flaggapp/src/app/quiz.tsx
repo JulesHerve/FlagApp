@@ -1,6 +1,6 @@
 import { router, Stack } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, useWindowDimensions, View } from 'react-native';
+import { BackHandler, KeyboardAvoidingView, Pressable, ScrollView, StyleSheet, Text, TextInput, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { FramedFlag } from '@/components/ColourField';
@@ -83,6 +83,17 @@ export default function QuizScreen() {
     return () => clearInterval(timer);
   }, [isSprintRunning]);
 
+  // Android's back button and gesture do what the close button does: a round with answers
+  // finishes and shows its results instead of being thrown away. Otherwise back closes the quiz.
+  useEffect(() => {
+    const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
+      if (!state || state.isFinished || answeredCount(state) === 0) return false;
+      setState(finish(state));
+      return true;
+    });
+    return () => subscription.remove();
+  }, [state]);
+
   if (!launch || !state) {
     return <EmptyState icon="info" title="Nothing to play" message="Start a quiz from a pack." />;
   }
@@ -118,7 +129,7 @@ export default function QuizScreen() {
           onDone={() => router.back()}
         />
       ) : (
-        <KeyboardAvoidingView style={{ flex: 1, backgroundColor: palette.background }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+        <KeyboardAvoidingView style={{ flex: 1, backgroundColor: palette.background }} behavior="padding">
           <QuizHeader state={state} now={now} onClose={close} />
           {question && (
             <View style={{ flex: 1 }}>

@@ -1,4 +1,5 @@
 import * as Notifications from 'expo-notifications';
+import { AndroidImportance } from 'expo-notifications';
 import { Platform } from 'react-native';
 
 import { streakSummary } from '@/lib/daily';
@@ -14,8 +15,27 @@ const IDENTIFIERS = Array.from({ length: 7 }, (_, i) => `daily-reminder-${i}`);
 
 export const remindersSupported = Platform.OS !== 'web';
 
+/**
+ * Android shows notifications through channels people can tune in system settings; the
+ * reminder gets its own. Android 13+ only asks for notification permission once a channel
+ * exists, so this runs before the permission request too.
+ */
+const ANDROID_CHANNEL_ID = 'daily-reminder';
+let channelReady: Promise<unknown> | null = null;
+
+function ensureAndroidChannel(): Promise<unknown> {
+  if (Platform.OS !== 'android') return Promise.resolve();
+  channelReady ??= Notifications.setNotificationChannelAsync(ANDROID_CHANNEL_ID, {
+    name: 'Daily reminder',
+    description: "A nudge when today's daily challenge is ready.",
+    importance: AndroidImportance.DEFAULT,
+  }).catch(() => null);
+  return channelReady;
+}
+
 export function configureNotifications(): void {
   if (!remindersSupported) return;
+  void ensureAndroidChannel();
   Notifications.setNotificationHandler({
     handleNotification: async () => ({
       shouldShowBanner: true,
@@ -28,6 +48,7 @@ export function configureNotifications(): void {
 
 export async function requestReminderPermission(): Promise<boolean> {
   if (!remindersSupported) return false;
+  await ensureAndroidChannel();
   const current = await Notifications.getPermissionsAsync();
   if (current.granted) return true;
   const requested = await Notifications.requestPermissionsAsync();
@@ -39,6 +60,7 @@ export async function rescheduleReminders(now = new Date()): Promise<void> {
   await Promise.all(IDENTIFIERS.map((id) => Notifications.cancelScheduledNotificationAsync(id).catch(() => {})));
   const { reminder, results } = useAppStore.getState();
   if (!reminder.enabled) return;
+  await ensureAndroidChannel();
   const streak = streakSummary(results.map((result) => result.date), now);
   const today = startOfDay(now);
 
@@ -55,7 +77,7 @@ export async function rescheduleReminders(now = new Date()): Promise<void> {
     await Notifications.scheduleNotificationAsync({
       identifier: IDENTIFIERS[offset],
       content: { ...content, sound: true },
-      trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: fireDate },
+      trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: fireDate, channelId: ANDROID_CHANNEL_ID },
     });
   }
 }

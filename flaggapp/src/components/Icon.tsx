@@ -1,3 +1,4 @@
+import { MaterialSymbols_400Regular_Filled } from '@expo-google-fonts/material-symbols/400Regular_Filled';
 import { SymbolView, type SymbolViewProps } from 'expo-symbols';
 import type { ColorValue, StyleProp, ViewStyle } from 'react-native';
 
@@ -99,6 +100,14 @@ const ICONS: Record<string, Names> = {
   'square.grid.3x3.fill': { ios: 'square.grid.3x3.fill', material: 'grid_on' },
 };
 
+/**
+ * Material Symbols come as one font per style. expo-symbols draws the outlined one, so on
+ * Android and the web an icon that's filled on iOS (heart.fill, star.fill…) uses the filled
+ * font, keeping pairs like ♥/♡ and ★/☆ apart.
+ */
+const FILLED_WEIGHT = { name: 'MaterialSymbols_400Regular_Filled', font: MaterialSymbols_400Regular_Filled };
+const isFilled = (icon: Names) => /(^|\.)fill(\.|$)/.test(icon.ios);
+
 export function Icon({ name, size = 20, color, style }: {
   name: string;
   size?: number;
@@ -109,6 +118,7 @@ export function Icon({ name, size = 20, color, style }: {
   return (
     <SymbolView
       name={{ ios: icon.ios as never, android: icon.material as never, web: icon.material as never } satisfies SymbolViewProps['name']}
+      weight={isFilled(icon) ? ({ android: FILLED_WEIGHT } as SymbolViewProps['weight']) : undefined}
       size={size}
       tintColor={color}
       style={style}

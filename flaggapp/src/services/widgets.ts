@@ -31,7 +31,30 @@ const DAYS_KEPT = 800;
 
 let lastWritten = '';
 
+/**
+ * Android: redraws the home-screen widgets (src/widgets) with the latest streak and today's
+ * flag. They also update themselves every half hour.
+ */
+function refreshAndroidWidgets(): void {
+  if (Platform.OS !== 'android') return;
+  try {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const { requestWidgetUpdate } = require('react-native-android-widget') as typeof import('react-native-android-widget');
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const { renderWidgetFor, WIDGET_NAMES } = require('@/widgets/handler') as typeof import('@/widgets/handler');
+    for (const widgetName of Object.values(WIDGET_NAMES)) {
+      void requestWidgetUpdate({
+        widgetName,
+        renderWidget: (info) => renderWidgetFor(widgetName, info.width, info.height),
+      }).catch(() => {});
+    }
+  } catch {
+    // Missing in Expo Go: there are no widgets to update.
+  }
+}
+
 export function shareStreak(): void {
+  refreshAndroidWidgets();
   const module = storageModule();
   if (!module || !appGroup) return;
   const dates = useAppStore.getState().results.map((result) => result.date);

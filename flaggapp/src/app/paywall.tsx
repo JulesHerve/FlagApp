@@ -10,6 +10,7 @@ import { Display } from '@/components/Specimen';
 import { Button } from '@/components/ui';
 import { availableEntries } from '@/data/catalog';
 import { AppLinks } from '@/lib/links';
+import { phoneApp, storeAccount } from '@/lib/platform';
 import { formatCount, levelFromNumber } from '@/lib/niche';
 import { showMessage } from '@/services/dialogs';
 import { clearPurchaseError, isLevelUnlocked, NICHE_UPGRADE_PRODUCT_ID, productForTier, purchase, restorePurchases, TIERS, tierForLevel, usePurchases, type Tier } from '@/services/purchases';
@@ -70,7 +71,7 @@ export default function PaywallScreen() {
         <View style={[styles.testBanner, { backgroundColor: `${palette.warning}26` }]}>
           <Icon name="info" size={16} color={palette.warning} />
           <Text style={{ color: palette.text, fontFamily: Fonts.body, fontSize: 13, flex: 1 }}>
-            Test store: real purchases need the iPhone app. Here, tiers unlock for free.
+            Test store: real purchases need {phoneApp}. Here, tiers unlock for free.
           </Text>
         </View>
       )}
@@ -80,7 +81,7 @@ export default function PaywallScreen() {
       ))}
 
       <Text style={{ color: palette.secondaryText, fontFamily: Fonts.body, fontSize: 12, textAlign: 'center' }}>
-        Payment is charged to your Apple Account. The daily challenge and the flag of the day are always free.
+        Payment is charged to your {storeAccount}. The daily challenge and the flag of the day are always free.
       </Text>
       <Button title="Restore purchases" icon="reset" kind="plain" busy={restoring} onPress={() => void restore()} />
       <View style={[styles.inline, { justifyContent: 'center', gap: 20 }]}>
