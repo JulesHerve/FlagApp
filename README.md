@@ -30,7 +30,7 @@ open ios/FlagHunter.xcworkspace     # set your Team for both targets, then press
 ## What's in the app
 
 <!-- packs:start -->
-**111 packs and 3,195 flags** (3,151 distinct ranked flags), built from open data by the pipeline in `tools/`. Flag images live in one folder per pack under `flaggapp/assets/flags/`. Packs marked *no map* are quizzed without the Find on Map mode. Packs planned but not built yet are listed in [docs/planned-packs.md](docs/planned-packs.md).
+**121 packs and 3,632 flags** (3,570 distinct ranked flags), built from open data by the pipeline in `tools/`. Flag images live in one folder per pack under `flaggapp/assets/flags/`. Packs marked *no map* are quizzed without the Find on Map mode. Packs planned but not built yet are listed in [docs/planned-packs.md](docs/planned-packs.md).
 
 <details><summary><b>Current National: 4 packs, 257 flags</b></summary>
 
@@ -45,7 +45,7 @@ open ios/FlagHunter.xcworkspace     # set your Team for both targets, then press
 
 </details>
 
-<details><summary><b>Subnational — Europe: 36 packs, 941 flags</b></summary>
+<details><summary><b>Subnational — Europe: 40 packs, 1,096 flags</b></summary>
 
 | Pack | Flags | Level | Flag folder |
 | --- | --- | --- | --- |
@@ -84,9 +84,13 @@ open ios/FlagHunter.xcworkspace     # set your Team for both targets, then press
 | Switzerland — Cantons | 26 | Regional | `SwissCantons` |
 | Ukraine — Oblasts | 27 | Niche | `UkrainianOblasts` |
 | United Kingdom — Countries | 4 | Known | `UKCountries` |
+| Bosnia and Herzegovina — Entities & Cantons *(no map)* | 12 | Deep cut | `BosniaCantons` |
+| Latvia — Municipalities *(no map)* | 43 | Singular | `LatviaMunicipalities` |
+| Serbia — Cities & Municipalities *(no map)* | 41 | Deep cut | `SerbiaCities` |
+| United Kingdom — Counties *(no map)* | 59 | Niche | `UKCounties` |
 | Channel Islands Parishes *(no map)* | 21 | Deep cut | `ChannelIslands`, `Territories` |
 
-*Coming soon:* Bosnia and Herzegovina — Entities & Cantons, Bulgaria — Provinces, Cyprus — Districts, Greece — Regions, Iceland — Regions, Latvia — Municipalities, Luxembourg — Cantons, Serbia — Districts, United Kingdom — Counties.
+*Coming soon:* Bulgaria — Provinces, Cyprus — Districts, Greece — Regions, Iceland — Regions, Luxembourg — Cantons.
 
 </details>
 
@@ -151,7 +155,7 @@ open ios/FlagHunter.xcworkspace     # set your Team for both targets, then press
 
 </details>
 
-<details><summary><b>Subnational — Africa: 12 packs, 173 flags</b></summary>
+<details><summary><b>Subnational — Africa: 13 packs, 220 flags</b></summary>
 
 | Pack | Flags | Level | Flag folder |
 | --- | --- | --- | --- |
@@ -167,8 +171,9 @@ open ios/FlagHunter.xcworkspace     # set your Team for both targets, then press
 | South Africa — Provinces | 9 | Niche | `SouthAfricaProvinces` |
 | South Sudan — States | 10 | Deep cut | `SouthSudanStates` |
 | Sudan — States | 16 | Deep cut | `SudanStates` |
+| Kenya — Counties *(no map)* | 47 | Deep cut | `KenyaCounties` |
 
-*Coming soon:* Kenya — Subdivisions, Ghana — Subdivisions.
+*Coming soon:* Ghana — Subdivisions.
 
 </details>
 
@@ -186,7 +191,7 @@ open ios/FlagHunter.xcworkspace     # set your Team for both targets, then press
 
 </details>
 
-<details><summary><b>Historical: 4 packs, 376 flags</b></summary>
+<details><summary><b>Historical: 9 packs, 611 flags</b></summary>
 
 | Pack | Flags | Level | Flag folder |
 | --- | --- | --- | --- |
@@ -194,8 +199,11 @@ open ios/FlagHunter.xcworkspace     # set your Team for both targets, then press
 | Empires & Kingdoms *(no map)* | 146 | Niche | `Empires` |
 | Historical Flags *(no map)* | 32 | Niche | `HistoricalFlags` |
 | Extinct States *(no map)* | 180 | Deep cut | `ExtinctStates` |
-
-*Coming soon:* Soviet & Yugoslav Republics, Japan — Han Domains, Holy Roman Empire States, Indian Princely States, Colonial & Imperial Flags.
+| Soviet & Yugoslav Republics *(no map)* | 22 | Niche | `SovietRepublics` |
+| Japan — Han Domains *(no map)* | 29 | Singular | `HanDomains` |
+| Holy Roman Empire States *(no map)* | 35 | Deep cut | `Countries`, `GermanStates` … |
+| Indian Princely States *(no map)* | 80 | Singular | `PrincelyStates` |
+| Colonial & Imperial Flags *(no map)* | 69 | Niche | `Colonial` |
 
 </details>
 

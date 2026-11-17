@@ -24,7 +24,9 @@
       "id": "KE-02",
       "name": "Bomet",
       "difficulty": 3,
-      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-02.png"
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-02.png",
+      "note": "Its flag shows the county name, so it is left out of quizzes",
+      "excludeFromQuiz": true
     },
     {
       "id": "KE-03",
@@ -45,7 +47,9 @@
       "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-05.png",
       "aliases": [
         "Elgeyo Marakwet"
-      ]
+      ],
+      "note": "Its flag shows the county name, so it is left out of quizzes",
+      "excludeFromQuiz": true
     },
     {
       "id": "KE-06",
@@ -57,13 +61,17 @@
       "id": "KE-07",
       "name": "Garissa",
       "difficulty": 3,
-      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-07.png"
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-07.png",
+      "note": "Its flag shows the county name, so it is left out of quizzes",
+      "excludeFromQuiz": true
     },
     {
       "id": "KE-08",
       "name": "Homa Bay",
       "difficulty": 3,
-      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-08.png"
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-08.png",
+      "note": "Its flag shows the county name, so it is left out of quizzes",
+      "excludeFromQuiz": true
     },
     {
       "id": "KE-09",
@@ -105,19 +113,25 @@
       "id": "KE-15",
       "name": "Kirinyaga",
       "difficulty": 3,
-      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-15.png"
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-15.png",
+      "note": "Its flag shows the county name, so it is left out of quizzes",
+      "excludeFromQuiz": true
     },
     {
       "id": "KE-16",
       "name": "Kisii",
       "difficulty": 3,
-      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-16.png"
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-16.png",
+      "note": "Its flag shows the county name, so it is left out of quizzes",
+      "excludeFromQuiz": true
     },
     {
       "id": "KE-17",
       "name": "Kisumu",
       "difficulty": 2,
-      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-17.png"
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-17.png",
+      "note": "Its flag shows the county name, so it is left out of quizzes",
+      "excludeFromQuiz": true
     },
     {
       "id": "KE-18",
@@ -129,13 +143,17 @@
       "id": "KE-19",
       "name": "Kwale",
       "difficulty": 3,
-      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-19.svg"
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-19.svg",
+      "note": "Its flag shows the county name, so it is left out of quizzes",
+      "excludeFromQuiz": true
     },
     {
       "id": "KE-20",
       "name": "Laikipia",
       "difficulty": 3,
-      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-20.png"
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-20.png",
+      "note": "Its flag shows the county name, so it is left out of quizzes",
+      "excludeFromQuiz": true
     },
     {
       "id": "KE-21",
@@ -153,7 +171,9 @@
       "id": "KE-23",
       "name": "Makueni",
       "difficulty": 3,
-      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-23.png"
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-23.png",
+      "note": "Its flag shows the county name, so it is left out of quizzes",
+      "excludeFromQuiz": true
     },
     {
       "id": "KE-24",
@@ -165,7 +185,9 @@
       "id": "KE-25",
       "name": "Marsabit",
       "difficulty": 3,
-      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-25.png"
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-25.png",
+      "note": "Its flag shows the county name, so it is left out of quizzes",
+      "excludeFromQuiz": true
     },
     {
       "id": "KE-26",
@@ -189,7 +211,9 @@
       "id": "KE-29",
       "name": "Murang'a",
       "difficulty": 3,
-      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-29.png"
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-29.png",
+      "note": "Its flag shows the county name, so it is left out of quizzes",
+      "excludeFromQuiz": true
     },
     {
       "id": "KE-30",
@@ -210,7 +234,9 @@
       "id": "KE-32",
       "name": "Nandi",
       "difficulty": 3,
-      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-32.png"
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-32.png",
+      "note": "Its flag shows the county name, so it is left out of quizzes",
+      "excludeFromQuiz": true
     },
     {
       "id": "KE-33",
@@ -228,7 +254,9 @@
       "id": "KE-35",
       "name": "Nyandarua",
       "difficulty": 3,
-      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-35.png"
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-35.png",
+      "note": "Its flag shows the county name, so it is left out of quizzes",
+      "excludeFromQuiz": true
     },
     {
       "id": "KE-36",
@@ -273,7 +301,9 @@
       "id": "KE-42",
       "name": "Trans Nzoia",
       "difficulty": 3,
-      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-42.png"
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/KE/KE-42.png",
+      "note": "Its flag shows the county name, so it is left out of quizzes",
+      "excludeFromQuiz": true
     },
     {
       "id": "KE-43",

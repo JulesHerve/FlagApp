@@ -81,15 +81,6 @@
       ]
     },
     {
-      "id": "ELECTORATE-OF-TRIER",
-      "name": "Electorate of Trier",
-      "difficulty": 3,
-      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Red_St_George%27s_Cross.svg/500px-Red_St_George%27s_Cross.svg.png",
-      "aliases": [
-        "Trier"
-      ]
-    },
-    {
       "id": "ELECTORATE-OF-COLOGNE",
       "name": "Electorate of Cologne",
       "difficulty": 3,
@@ -313,16 +304,6 @@
       },
       "aliases": [
         "Hamburg"
-      ]
-    },
-    {
-      "id": "FREE-CITY-OF-LUBECK",
-      "name": "Free City of Lübeck",
-      "difficulty": 2,
-      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Flag_of_the_Free_City_of_L%C3%BCbeck.svg/500px-Flag_of_the_Free_City_of_L%C3%BCbeck.svg.png",
-      "aliases": [
-        "Lübeck",
-        "Lubeck"
       ]
     },
     {

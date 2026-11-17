@@ -1,7 +1,7 @@
 # Flag categories
 
 Every category of flag in Flag Hunter, by catalogue section. Counts are flags in each pack.
-**3,195 flags** in available packs.
+**3,632 flags** in available packs.
 
 
 ## Current National
@@ -50,15 +50,15 @@ Every category of flag in Flag Hunter, by catalogue section. Counts are flags in
 - **Switzerland — Cantons** — 26 flags · 26 cantons
 - **Ukraine — Oblasts** — 27 flags · 24 oblasts, Crimea, Kyiv and Sevastopol
 - **United Kingdom — Countries** — 4 flags · England, Scotland, Wales and Northern Ireland
-- Bosnia and Herzegovina — Entities & Cantons — coming soon
+- **Bosnia and Herzegovina — Entities & Cantons** — 12 flags · 2 entities, Brčko and 10 cantons
 - Bulgaria — Provinces — coming soon
 - Cyprus — Districts — coming soon
 - Greece — Regions — coming soon
 - Iceland — Regions — coming soon
-- Latvia — Municipalities — coming soon
+- **Latvia — Municipalities** — 43 flags · 36 municipalities and 7 state cities
 - Luxembourg — Cantons — coming soon
-- Serbia — Districts — coming soon
-- United Kingdom — Counties — coming soon
+- **Serbia — Cities & Municipalities** — 41 flags · Vojvodina, cities and Belgrade's city municipalities
+- **United Kingdom — Counties** — 59 flags · Historic counties of England, Scotland, Wales and Northern Ireland
 - **Channel Islands Parishes** — 21 flags · Jersey's and Guernsey's parishes and islands
 
 ## Subnational — North America
@@ -127,7 +127,7 @@ Every category of flag in Flag Hunter, by catalogue section. Counts are flags in
 - **South Africa — Provinces** — 9 flags · 9 provinces
 - **South Sudan — States** — 10 flags · 10 states
 - **Sudan — States** — 16 flags · 16 states
-- Kenya — Subdivisions — coming soon
+- **Kenya — Counties** — 47 flags · 47 counties
 - Ghana — Subdivisions — coming soon
 
 ## Subnational — Oceania
@@ -146,11 +146,11 @@ Every category of flag in Flag Hunter, by catalogue section. Counts are flags in
 - **Empires & Kingdoms** — 146 flags · Ottoman, Roman, Mughal, Benin and more
 - **Historical Flags** — 32 flags · Raven banners, revolutions and famous flags of the past
 - **Extinct States** — 180 flags · Flags of countries that no longer exist
-- Soviet & Yugoslav Republics — coming soon
-- Japan — Han Domains — coming soon
-- Holy Roman Empire States — coming soon
-- Indian Princely States — coming soon
-- Colonial & Imperial Flags — coming soon
+- **Soviet & Yugoslav Republics** — 22 flags · Republics of the USSR, Yugoslavia and Czechoslovakia
+- **Japan — Han Domains** — 29 flags · Banners of the feudal domains of Edo Japan
+- **Holy Roman Empire States** — 35 flags · Flags and banners of the empire's states, cities and principalities
+- **Indian Princely States** — 80 flags · Flags of the princely states of British India
+- **Colonial & Imperial Flags** — 69 flags · Flags of former colonies and protectorates
 
 ## Peoples & Disputed Lands
 

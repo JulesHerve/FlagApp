@@ -223,33 +223,6 @@
       "aliases": [
         "Socialist Republic of Macedonia"
       ]
-    },
-    {
-      "id": "SR-MONTENEGRO",
-      "name": "SR Montenegro",
-      "difficulty": 3,
-      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Flag_of_Montenegro_%281946%E2%80%931993%29%2C_Flag_of_Serbia_%281947%E2%80%931992%29.svg/500px-Flag_of_Montenegro_%281946%E2%80%931993%29%2C_Flag_of_Serbia_%281947%E2%80%931992%29.svg.png",
-      "aliases": [
-        "Socialist Republic of Montenegro"
-      ]
-    },
-    {
-      "id": "SAP-KOSOVO",
-      "name": "SAP Kosovo",
-      "difficulty": 3,
-      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Flag_of_Montenegro_%281946%E2%80%931993%29%2C_Flag_of_Serbia_%281947%E2%80%931992%29.svg/500px-Flag_of_Montenegro_%281946%E2%80%931993%29%2C_Flag_of_Serbia_%281947%E2%80%931992%29.svg.png",
-      "aliases": [
-        "Socialist Autonomous Province of Kosovo"
-      ]
-    },
-    {
-      "id": "CZECH-SOCIALIST-REPUBLIC",
-      "name": "Czech Socialist Republic",
-      "difficulty": 3,
-      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Flag_of_Bohemia.svg/500px-Flag_of_Bohemia.svg.png",
-      "aliases": [
-        "ČSR"
-      ]
     }
   ]
 }

@@ -458,17 +458,19 @@
     {
      "id": "ba-cantons",
      "title": "Bosnia and Herzegovina — Entities & Cantons",
-     "subtitle": "Flags or boundaries not available yet",
+     "subtitle": "2 entities, Brčko and 10 cantons",
      "country": "BA",
      "niche": 66,
      "level": 4,
-     "available": false,
+     "regionCount": 12,
+     "available": true,
+     "hasMap": false,
      "countryFlag": "Countries/BosniaAndHerzegovina"
     },
     {
      "id": "bg-provinces",
      "title": "Bulgaria — Provinces",
-     "subtitle": "Flags or boundaries not available yet",
+     "subtitle": "Bulgaria's provinces have no flag source yet",
      "country": "BG",
      "niche": 62,
      "level": 4,
@@ -478,7 +480,7 @@
     {
      "id": "cy-districts",
      "title": "Cyprus — Districts",
-     "subtitle": "Flags or boundaries not available yet",
+     "subtitle": "Cypriot districts have no official flags",
      "country": "CY",
      "niche": 66,
      "level": 4,
@@ -488,7 +490,7 @@
     {
      "id": "gr-regions",
      "title": "Greece — Regions",
-     "subtitle": "Flags or boundaries not available yet",
+     "subtitle": "Greek regions have no official flags",
      "country": "GR",
      "niche": 56,
      "level": 3,
@@ -498,7 +500,7 @@
     {
      "id": "is-regions",
      "title": "Iceland — Regions",
-     "subtitle": "Flags or boundaries not available yet",
+     "subtitle": "Icelandic regions have no flags; town flags carry their names",
      "country": "IS",
      "niche": 66,
      "level": 4,
@@ -508,17 +510,19 @@
     {
      "id": "lv-municipalities",
      "title": "Latvia — Municipalities",
-     "subtitle": "Flags or boundaries not available yet",
+     "subtitle": "36 municipalities and 7 state cities",
      "country": "LV",
      "niche": 80,
      "level": 5,
-     "available": false,
+     "regionCount": 43,
+     "available": true,
+     "hasMap": false,
      "countryFlag": "Countries/Latvia"
     },
     {
      "id": "lu-cantons",
      "title": "Luxembourg — Cantons",
-     "subtitle": "Flags or boundaries not available yet",
+     "subtitle": "Luxembourg's cantons have no official flags",
      "country": "LU",
      "niche": 74,
      "level": 4,
@@ -527,22 +531,26 @@
     },
     {
      "id": "rs-districts",
-     "title": "Serbia — Districts",
-     "subtitle": "Flags or boundaries not available yet",
+     "title": "Serbia — Cities & Municipalities",
+     "subtitle": "Vojvodina, cities and Belgrade's city municipalities",
      "country": "RS",
      "niche": 70,
      "level": 4,
-     "available": false,
+     "regionCount": 41,
+     "available": true,
+     "hasMap": false,
      "countryFlag": "Countries/Serbia"
     },
     {
      "id": "gb-counties",
      "title": "United Kingdom — Counties",
-     "subtitle": "Flags or boundaries not available yet",
+     "subtitle": "Historic counties of England, Scotland, Wales and Northern Ireland",
      "country": "GB",
      "niche": 48,
      "level": 3,
-     "available": false,
+     "regionCount": 59,
+     "available": true,
+     "hasMap": false,
      "countryFlag": "Countries/UnitedKingdom"
     },
     {
@@ -987,7 +995,7 @@
     {
      "id": "in-subdivisions",
      "title": "India — Subdivisions",
-     "subtitle": "No flag source for Indian states yet",
+     "subtitle": "Indian states have no official flags",
      "country": "IN",
      "niche": 44,
      "level": 3,
@@ -1017,7 +1025,7 @@
     {
      "id": "iq-subdivisions",
      "title": "Iraq — Subdivisions",
-     "subtitle": "Most Iraqi governorates have no flags",
+     "subtitle": "Iraqi governorates use logos with writing, not flags",
      "country": "IQ",
      "niche": 66,
      "level": 4,
@@ -1027,7 +1035,7 @@
     {
      "id": "vn-subdivisions",
      "title": "Vietnam — Subdivisions",
-     "subtitle": "No flag source for Vietnamese provinces yet",
+     "subtitle": "Vietnamese provinces have no official flags",
      "country": "VN",
      "niche": 66,
      "level": 4,
@@ -1185,18 +1193,20 @@
     },
     {
      "id": "ke-subdivisions",
-     "title": "Kenya — Subdivisions",
-     "subtitle": "Natural Earth boundaries predate the 47 counties",
+     "title": "Kenya — Counties",
+     "subtitle": "47 counties",
      "country": "KE",
      "niche": 64,
      "level": 4,
-     "available": false,
+     "regionCount": 47,
+     "available": true,
+     "hasMap": false,
      "countryFlag": "Countries/Kenya"
     },
     {
      "id": "gh-subdivisions",
      "title": "Ghana — Subdivisions",
-     "subtitle": "Natural Earth boundaries predate the 2019 regions",
+     "subtitle": "Ghana's regions have no official flags",
      "country": "GH",
      "niche": 66,
      "level": 4,
@@ -1340,45 +1350,53 @@
     {
      "id": "soviet-republics",
      "title": "Soviet & Yugoslav Republics",
-     "subtitle": "Defunct subdivisions",
+     "subtitle": "Republics of the USSR, Yugoslavia and Czechoslovakia",
      "niche": 46,
      "level": 3,
-     "available": false,
+     "regionCount": 22,
+     "available": true,
+     "hasMap": false,
      "countryFlag": "FormerCountries/SovietUnion"
     },
     {
      "id": "jp-han",
      "title": "Japan — Han Domains",
-     "subtitle": "Feudal domain flags",
-     "country": "JP",
+     "subtitle": "Banners of the feudal domains of Edo Japan",
      "niche": 82,
      "level": 5,
-     "available": false,
-     "countryFlag": "Countries/Japan"
+     "regionCount": 29,
+     "available": true,
+     "hasMap": false
     },
     {
      "id": "hre-states",
      "title": "Holy Roman Empire States",
-     "subtitle": "Duchies, electorates and free cities",
+     "subtitle": "Flags and banners of the empire's states, cities and principalities",
      "niche": 76,
      "level": 4,
-     "available": false
+     "regionCount": 35,
+     "available": true,
+     "hasMap": false
     },
     {
      "id": "princely-states",
      "title": "Indian Princely States",
-     "subtitle": "Flags of the princely states",
+     "subtitle": "Flags of the princely states of British India",
      "niche": 80,
      "level": 5,
-     "available": false
+     "regionCount": 80,
+     "available": true,
+     "hasMap": false
     },
     {
      "id": "colonial",
      "title": "Colonial & Imperial Flags",
-     "subtitle": "Flags of former empires and colonies",
+     "subtitle": "Flags of former colonies and protectorates",
      "niche": 58,
      "level": 3,
-     "available": false
+     "regionCount": 69,
+     "available": true,
+     "hasMap": false
     }
    ]
   },
@@ -1543,5 +1561,5 @@
    ]
   }
  ],
- "rankedFlags": 3151
+ "rankedFlags": 3570
 }

@@ -330,30 +330,12 @@
       ]
     },
     {
-      "id": "KOLHAPUR",
-      "name": "Kolhapur",
-      "difficulty": 3,
-      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Kolhapur_flag.svg/500px-Kolhapur_flag.svg.png",
-      "aliases": [
-        "Kolhapur State"
-      ]
-    },
-    {
       "id": "SACHIN",
       "name": "Sachin",
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Flag_of_the_Sachin_State.svg/500px-Flag_of_the_Sachin_State.svg.png",
       "aliases": [
         "Sachin State"
-      ]
-    },
-    {
-      "id": "KOTA",
-      "name": "Kota",
-      "difficulty": 3,
-      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Kota_Garuda_Flag.jpg/500px-Kota_Garuda_Flag.jpg",
-      "aliases": [
-        "Kota State"
       ]
     },
     {
