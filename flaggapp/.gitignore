@@ -51,3 +51,6 @@ example
 # Generated native projects (npx expo prebuild)
 /android
 /ios
+
+# Google Play upload key for eas submit (never commit)
+google-play-service-account.json

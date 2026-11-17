@@ -422,6 +422,23 @@ no developer account; on the web, a clearly labelled test store unlocks tiers fo
 **App Store paperwork**: `docs/app-store.md` (setup checklist, in-app purchase, privacy
 label, review notes, listing copy, screenshots) and `docs/privacy-policy.md`.
 
+## Android version (Google Play)
+
+This branch, `android`, is the Google Play version; the iPhone version stays unchanged on
+the main branch. It's the same app and code, plus Android home-screen widgets (Flag of the
+Day and Daily Streak, in [`flaggapp/src/widgets`](flaggapp/src/widgets)), Google Play
+Billing, an Android notification channel, back-button handling in quizzes and Android
+wording. Store listing, data safety answers, screenshots and release steps:
+[docs/play-store.md](docs/play-store.md).
+
+| What | How |
+| --- | --- |
+| Build an APK to install on a phone | `npx eas-cli@latest build --platform android --profile preview` |
+| Build for Google Play (AAB) | `npx eas-cli@latest build --platform android --profile production` |
+| Upload to Google Play | `npx eas-cli@latest submit --platform android --latest` (after the first manual upload) |
+| Run on a phone or emulator from your computer | Android Studio installed, then `npx expo run:android` |
+| Widget previews | `python3 tools/make_widget_previews.py` |
+
 ## Running the app
 
 Full steps, a testing checklist and troubleshooting are in
@@ -433,7 +450,7 @@ Full steps, a testing checklist and troubleshooting are in
 | Test purchases | Add `store/FlagHunter.storekit` to the Xcode scheme (setup guide, part 6) |
 | Turn on sign-in and sync | Fill in the Firebase keys in `flaggapp/.env` |
 | Sign in with Apple | Apple Developer Program; remove `EXPO_PUBLIC_APPLE_SIGN_IN=off` from `.env` and prebuild again |
-| Checks | `npm test` (69 tests), `npm run typecheck`, `npm run lint` |
+| Checks | `npm test` (88 tests), `npm run typecheck`, `npm run lint` |
 | App Store | Xcode → Product → Archive, or `npx eas-cli@latest build --platform ios --profile production` (see [docs/app-store.md](docs/app-store.md)) |
 
 A free Apple account is enough for the Simulator, your own iPhone (apps last 7 days), the

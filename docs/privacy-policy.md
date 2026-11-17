@@ -1,6 +1,6 @@
 # Flag Hunter Privacy Policy
 
-_Last updated: 8 November 2026_
+_Last updated: 17 November 2026_
 
 Flag Hunter is a flag-learning app. This policy explains what data it handles and why.
 
@@ -28,7 +28,8 @@ Data is stored by Google Firebase (Google LLC) on our behalf. See
 
 ## Purchases
 
-Purchases are handled by Apple. We do not receive your payment details.
+Purchases are handled by Apple (App Store) or Google (Google Play). We do not receive your
+payment details.
 
 ## Flag images
 
@@ -45,6 +46,9 @@ If you turn on daily reminders, they are scheduled on your device. No data leave
 In the app, go to **Account → Delete account**. This permanently deletes your account and
 all data synced to it. Data stored only on your device is removed when you delete the app.
 
+If you can't use the app, you can ask us to delete your account instead: see
+[Delete your Flag Hunter account](delete-account.md).
+
 ## Children
 
 Flag Hunter is suitable for all ages. Signing in is optional, and we do not knowingly collect
@@ -53,4 +57,4 @@ personal data from children under 13 without parental consent.
 ## Contact
 
 Questions about this policy: open an issue at https://github.com/julesherve/flagapp/issues
-or email the address shown on the App Store listing.
+or email the address shown on the App Store or Google Play listing.
