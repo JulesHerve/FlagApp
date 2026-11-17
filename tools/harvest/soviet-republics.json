@@ -201,22 +201,6 @@
    ]
   },
   {
-   "name": "SR Montenegro",
-   "wiki": "Socialist Republic of Montenegro",
-   "difficulty": 3,
-   "aliases": [
-    "Socialist Republic of Montenegro"
-   ]
-  },
-  {
-   "name": "SAP Kosovo",
-   "wiki": "Socialist Autonomous Province of Kosovo",
-   "difficulty": 3,
-   "aliases": [
-    "Socialist Autonomous Province of Kosovo"
-   ]
-  },
-  {
    "name": "SAP Vojvodina",
    "wiki": "Socialist Autonomous Province of Vojvodina",
    "difficulty": 3,
@@ -226,25 +210,6 @@
    "files": [
     "Flag of SAP Vojvodina.svg",
     "Flag of the Socialist Autonomous Province of Vojvodina.svg"
-   ]
-  },
-  {
-   "name": "Czech Socialist Republic",
-   "wiki": "Czech Socialist Republic",
-   "difficulty": 3,
-   "aliases": [
-    "ČSR"
-   ]
-  },
-  {
-   "name": "Slovak Socialist Republic",
-   "wiki": "Slovak Socialist Republic",
-   "difficulty": 3,
-   "aliases": [
-    "SSR (Slovakia)"
-   ],
-   "files": [
-    "Flag of the Slovak Socialist Republic.svg"
    ]
   }
  ]

@@ -73,14 +73,6 @@
    ]
   },
   {
-   "name": "Electorate of Trier",
-   "wiki": "Electorate of Trier",
-   "difficulty": 3,
-   "aliases": [
-    "Trier"
-   ]
-  },
-  {
    "name": "Electorate of Cologne",
    "wiki": "Electorate of Cologne",
    "difficulty": 3,
@@ -317,15 +309,6 @@
    "difficulty": 2,
    "aliases": [
     "Hamburg"
-   ]
-  },
-  {
-   "name": "Free City of Lübeck",
-   "wiki": "Free City of Lübeck",
-   "difficulty": 2,
-   "aliases": [
-    "Lübeck",
-    "Lubeck"
    ]
   },
   {
