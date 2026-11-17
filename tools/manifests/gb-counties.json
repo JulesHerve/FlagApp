@@ -1,0 +1,433 @@
+{
+  "id": "gb-counties",
+  "title": "United Kingdom — Counties",
+  "subtitle": "Historic counties of England, Scotland, Wales and Northern Ireland",
+  "category": "subnational",
+  "country": "GB",
+  "group": "Counties",
+  "folder": "UKCounties",
+  "flagNote": "County flags registered with the Flag Institute.",
+  "ignoredWords": [
+    "county",
+    "shire",
+    "of",
+    "the"
+  ],
+  "source": "none",
+  "flags": "custom",
+  "regions": [
+    {
+      "id": "YORKSHIRE",
+      "name": "Yorkshire",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Flag_of_Yorkshire.svg/500px-Flag_of_Yorkshire.svg.png",
+      "note": "Historic county of England"
+    },
+    {
+      "id": "MIDDLESEX",
+      "name": "Middlesex",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Flag_of_Middlesex.svg/500px-Flag_of_Middlesex.svg.png",
+      "note": "Historic county of England"
+    },
+    {
+      "id": "CORNWALL",
+      "name": "Cornwall",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Flag_of_Cornwall.svg/500px-Flag_of_Cornwall.svg.png",
+      "note": "Historic county of England"
+    },
+    {
+      "id": "WESTMORLAND",
+      "name": "Westmorland",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Flag_of_Westmorland.svg/500px-Flag_of_Westmorland.svg.png",
+      "note": "Historic county of England"
+    },
+    {
+      "id": "SUSSEX",
+      "name": "Sussex",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Flag_of_Sussex.svg/500px-Flag_of_Sussex.svg.png",
+      "note": "Historic county of England"
+    },
+    {
+      "id": "CUMBERLAND",
+      "name": "Cumberland",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Flag_of_Cumberland%2C_United_Kingdom.svg/500px-Flag_of_Cumberland%2C_United_Kingdom.svg.png",
+      "note": "Historic county of England"
+    },
+    {
+      "id": "CAMBRIDGESHIRE",
+      "name": "Cambridgeshire",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Cambridgeshire_Flag.svg/500px-Cambridgeshire_Flag.svg.png",
+      "note": "Historic county of England"
+    },
+    {
+      "id": "HUNTINGDONSHIRE",
+      "name": "Huntingdonshire",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Flag_of_Huntingdonshire.svg/500px-Flag_of_Huntingdonshire.svg.png",
+      "note": "Historic county of England"
+    },
+    {
+      "id": "BERKSHIRE",
+      "name": "Berkshire",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Flag_of_Berkshire.svg/500px-Flag_of_Berkshire.svg.png",
+      "note": "Historic county of England"
+    },
+    {
+      "id": "BUCKINGHAMSHIRE",
+      "name": "Buckinghamshire",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Flag_of_Buckinghamshire.svg/500px-Flag_of_Buckinghamshire.svg.png",
+      "note": "Historic county of England"
+    },
+    {
+      "id": "CHESHIRE",
+      "name": "Cheshire",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Flag_of_Cheshire.svg/500px-Flag_of_Cheshire.svg.png",
+      "note": "Historic county of England"
+    },
+    {
+      "id": "COUNTY-DURHAM",
+      "name": "County Durham",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Flag_of_County_Durham.svg/500px-Flag_of_County_Durham.svg.png",
+      "note": "Historic county of England"
+    },
+    {
+      "id": "NORTHAMPTONSHIRE",
+      "name": "Northamptonshire",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Flag_of_Northamptonshire.svg/500px-Flag_of_Northamptonshire.svg.png",
+      "note": "Historic county of England"
+    },
+    {
+      "id": "OXFORDSHIRE",
+      "name": "Oxfordshire",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Flag_of_Oxfordshire.svg/500px-Flag_of_Oxfordshire.svg.png",
+      "note": "Historic county of England"
+    },
+    {
+      "id": "LANCASHIRE",
+      "name": "Lancashire",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Lancashire_County_Flag.svg/500px-Lancashire_County_Flag.svg.png",
+      "note": "Historic county of England"
+    },
+    {
+      "id": "BEDFORDSHIRE",
+      "name": "Bedfordshire",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Bedfordshire_County_Flag.svg/500px-Bedfordshire_County_Flag.svg.png",
+      "note": "Historic county of England"
+    },
+    {
+      "id": "DERBYSHIRE",
+      "name": "Derbyshire",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Derbyshire_flag.svg/500px-Derbyshire_flag.svg.png",
+      "note": "Historic county of England"
+    },
+    {
+      "id": "DEVON",
+      "name": "Devon",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Flag_of_Devon.svg/500px-Flag_of_Devon.svg.png",
+      "note": "Historic county of England"
+    },
+    {
+      "id": "ESSEX",
+      "name": "Essex",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Flag_of_Essex.svg/500px-Flag_of_Essex.svg.png",
+      "note": "Historic county of England"
+    },
+    {
+      "id": "SURREY",
+      "name": "Surrey",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Flag_of_Surrey.svg/500px-Flag_of_Surrey.svg.png",
+      "note": "Historic county of England"
+    },
+    {
+      "id": "SOMERSET",
+      "name": "Somerset",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Somerset_Flag.svg/500px-Somerset_Flag.svg.png",
+      "note": "Historic county of England"
+    },
+    {
+      "id": "KENT",
+      "name": "Kent",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/FlagOfKent.svg/500px-FlagOfKent.svg.png",
+      "note": "Historic county of England"
+    },
+    {
+      "id": "DORSET",
+      "name": "Dorset",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/Saint_Wite%27s_Cross.svg/500px-Saint_Wite%27s_Cross.svg.png",
+      "note": "Historic county of England"
+    },
+    {
+      "id": "GLOUCESTERSHIRE",
+      "name": "Gloucestershire",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Severn_Cross.svg/500px-Severn_Cross.svg.png",
+      "note": "Historic county of England"
+    },
+    {
+      "id": "HAMPSHIRE",
+      "name": "Hampshire",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/County_Flag_of_Hampshire.svg/500px-County_Flag_of_Hampshire.svg.png",
+      "note": "Historic county of England"
+    },
+    {
+      "id": "HEREFORDSHIRE",
+      "name": "Herefordshire",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/County_Flag_Of_Herefordshire.svg/500px-County_Flag_Of_Herefordshire.svg.png",
+      "note": "Historic county of England"
+    },
+    {
+      "id": "HERTFORDSHIRE",
+      "name": "Hertfordshire",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/County_Flag_of_Hertfordshire.svg/500px-County_Flag_of_Hertfordshire.svg.png",
+      "note": "Historic county of England"
+    },
+    {
+      "id": "LINCOLNSHIRE",
+      "name": "Lincolnshire",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Lincolnshire_flag.svg/500px-Lincolnshire_flag.svg.png",
+      "note": "Historic county of England"
+    },
+    {
+      "id": "NORFOLK",
+      "name": "Norfolk",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Flag_of_Norfolk.svg/500px-Flag_of_Norfolk.svg.png",
+      "note": "Historic county of England"
+    },
+    {
+      "id": "NORTHUMBERLAND",
+      "name": "Northumberland",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Flag_of_Northumberland.svg/500px-Flag_of_Northumberland.svg.png",
+      "note": "Historic county of England"
+    },
+    {
+      "id": "NOTTINGHAMSHIRE",
+      "name": "Nottinghamshire",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/County_Flag_of_Nottinghamshire.svg/500px-County_Flag_of_Nottinghamshire.svg.png",
+      "note": "Historic county of England"
+    },
+    {
+      "id": "SHROPSHIRE",
+      "name": "Shropshire",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Flag_of_Shropshire.svg/500px-Flag_of_Shropshire.svg.png",
+      "note": "Historic county of England"
+    },
+    {
+      "id": "STAFFORDSHIRE",
+      "name": "Staffordshire",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Staffordshire_Flag.svg/500px-Staffordshire_Flag.svg.png",
+      "note": "Historic county of England"
+    },
+    {
+      "id": "SUFFOLK",
+      "name": "Suffolk",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/County_Flag_of_Suffolk.svg/500px-County_Flag_of_Suffolk.svg.png",
+      "note": "Historic county of England"
+    },
+    {
+      "id": "WARWICKSHIRE",
+      "name": "Warwickshire",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Flag_of_Warwickshire.svg/500px-Flag_of_Warwickshire.svg.png",
+      "note": "Historic county of England"
+    },
+    {
+      "id": "WILTSHIRE",
+      "name": "Wiltshire",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/County_Flag_of_Wiltshire.svg/500px-County_Flag_of_Wiltshire.svg.png",
+      "note": "Historic county of England"
+    },
+    {
+      "id": "WORCESTERSHIRE",
+      "name": "Worcestershire",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Flag_of_Worcestershire.svg/500px-Flag_of_Worcestershire.svg.png",
+      "note": "Historic county of England"
+    },
+    {
+      "id": "RUTLAND",
+      "name": "Rutland",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Rutland_County_Flag.svg/500px-Rutland_County_Flag.svg.png",
+      "note": "Historic county of England"
+    },
+    {
+      "id": "LEICESTERSHIRE",
+      "name": "Leicestershire",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Flag_of_Leicestershire.svg/500px-Flag_of_Leicestershire.svg.png",
+      "note": "Historic county of England"
+    },
+    {
+      "id": "ANGLESEY",
+      "name": "Anglesey",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Flag_of_Anglesey.svg/500px-Flag_of_Anglesey.svg.png",
+      "note": "Historic county of Wales"
+    },
+    {
+      "id": "BRECKNOCKSHIRE",
+      "name": "Brecknockshire",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Flag_of_Brecknockshire.svg/500px-Flag_of_Brecknockshire.svg.png",
+      "note": "Historic county of Wales"
+    },
+    {
+      "id": "CAERNARFONSHIRE",
+      "name": "Caernarfonshire",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Flag_of_Caernarfonshire.svg/500px-Flag_of_Caernarfonshire.svg.png",
+      "note": "Historic county of Wales"
+    },
+    {
+      "id": "CARDIGANSHIRE",
+      "name": "Cardiganshire",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Flag_of_Ceredigion.svg/500px-Flag_of_Ceredigion.svg.png",
+      "note": "Historic county of Wales"
+    },
+    {
+      "id": "FLINTSHIRE",
+      "name": "Flintshire",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Flag_of_Flintshire.svg/500px-Flag_of_Flintshire.svg.png",
+      "note": "Historic county of Wales"
+    },
+    {
+      "id": "GLAMORGAN",
+      "name": "Glamorgan",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Glamorgan_Flag.svg/500px-Glamorgan_Flag.svg.png",
+      "note": "Historic county of Wales"
+    },
+    {
+      "id": "MERIONETHSHIRE",
+      "name": "Merionethshire",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Flag_of_Merionethshire.svg/500px-Flag_of_Merionethshire.svg.png",
+      "note": "Historic county of Wales"
+    },
+    {
+      "id": "MONMOUTHSHIRE",
+      "name": "Monmouthshire",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Flag_of_Monmouthshire.svg/500px-Flag_of_Monmouthshire.svg.png",
+      "note": "Historic county of Wales"
+    },
+    {
+      "id": "PEMBROKESHIRE",
+      "name": "Pembrokeshire",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Flag_of_Pembrokeshire.svg/500px-Flag_of_Pembrokeshire.svg.png",
+      "note": "Historic county of Wales"
+    },
+    {
+      "id": "ABERDEENSHIRE",
+      "name": "Aberdeenshire",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Flag_of_Aberdeenshire.svg/500px-Flag_of_Aberdeenshire.svg.png",
+      "note": "Historic county of Scotland"
+    },
+    {
+      "id": "ANGUS",
+      "name": "Angus",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Flag_of_Angus.png/500px-Flag_of_Angus.png",
+      "note": "Historic county of Scotland"
+    },
+    {
+      "id": "BANFFSHIRE",
+      "name": "Banffshire",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Flag_of_Banffshire.svg/500px-Flag_of_Banffshire.svg.png",
+      "note": "Historic county of Scotland"
+    },
+    {
+      "id": "BERWICKSHIRE",
+      "name": "Berwickshire",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Flag_of_Berwickshire.svg/500px-Flag_of_Berwickshire.svg.png",
+      "note": "Historic county of Scotland"
+    },
+    {
+      "id": "CAITHNESS",
+      "name": "Caithness",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Flag_of_Caithness.svg/500px-Flag_of_Caithness.svg.png",
+      "note": "Historic county of Scotland"
+    },
+    {
+      "id": "EAST-LOTHIAN",
+      "name": "East Lothian",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Flag_of_East_Lothian.svg/500px-Flag_of_East_Lothian.svg.png",
+      "note": "Historic county of Scotland"
+    },
+    {
+      "id": "KIRKCUDBRIGHTSHIRE",
+      "name": "Kirkcudbrightshire",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Flag_of_Kirkcudbrightshire.svg/500px-Flag_of_Kirkcudbrightshire.svg.png",
+      "note": "Historic county of Scotland"
+    },
+    {
+      "id": "ORKNEY",
+      "name": "Orkney",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/2007_Flag_of_Orkney.svg/500px-2007_Flag_of_Orkney.svg.png",
+      "note": "Historic county of Scotland"
+    },
+    {
+      "id": "SHETLAND",
+      "name": "Shetland",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Flag_of_Shetland.svg/500px-Flag_of_Shetland.svg.png",
+      "note": "Historic county of Scotland"
+    },
+    {
+      "id": "STIRLINGSHIRE",
+      "name": "Stirlingshire",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Flag_of_Stirling.svg/500px-Flag_of_Stirling.svg.png",
+      "note": "Historic county of Scotland"
+    },
+    {
+      "id": "SUTHERLAND",
+      "name": "Sutherland",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Flag_of_Sutherland.svg/500px-Flag_of_Sutherland.svg.png",
+      "note": "Historic county of Scotland"
+    }
+  ]
+}
