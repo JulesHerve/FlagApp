@@ -1,17 +1,25 @@
 import { Text, View, type StyleProp, type ViewStyle } from 'react-native';
-import Svg, { Path, Rect } from 'react-native-svg';
+import { SvgXml } from 'react-native-svg';
 
-import { FLAG_H, FLAG_W, flagMarkPixels, pixelPath } from '@/lib/mark';
+import { MARK_H, MARK_W, markSvg } from '@/lib/mark';
 import { Fonts, Tinctures, usePalette } from '@/theme';
 
-const PIXELS = flagMarkPixels();
-const FLAG_PATH = pixelPath(PIXELS.flag);
-const RINGS_PATH = pixelPath(PIXELS.rings);
+/** The mark as a whole SVG document, in a box `width` × `height` (mark units) around it. */
+function markDocument(flagColour: string, ringColour: string, width: number, height: number, background?: string) {
+  const tile = background ? `<rect x="${-width / 2}" y="${-height / 2}" width="${width}" height="${height}" rx="${width * 0.23}" fill="${background}"/>` : '';
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${-width / 2} ${-height / 2} ${width} ${height}">${tile}${markSvg(flagColour, ringColour)}</svg>`;
+}
+
+const FLAG = markDocument(Tinctures.or, Tinctures.sable, MARK_W, MARK_H);
+const FLAG_INVERSE = markDocument(Tinctures.sable, Tinctures.or, MARK_W, MARK_H);
+// On the tile the flag is 78% of the tile wide, as on the app icon.
+const TILE = markDocument(Tinctures.or, Tinctures.sable, MARK_W / 0.78, MARK_W / 0.78, Tinctures.sable);
 
 /**
- * The Flag Hunter mark: the pixel flag (src/lib/mark.ts), Or with Sable rings. `inverse`
- * swaps them, for use on Or. `tile` puts it on a rounded Sable square, like the app icon.
- * The app icon (tools/make_icons.mjs) draws the same pixels.
+ * The Flag Hunter mark (src/lib/mark.ts): a flying flag in Or with the woven rings of the
+ * International Flag of Planet Earth in Sable. `inverse` swaps the colours, for use on Or.
+ * `tile` puts it on a rounded Sable square, like the app icon (tools/make_icons.mjs draws the
+ * same shapes).
  */
 export function BrandMark({ size = 32, inverse, tile }: {
   /** Width of the flag (or of the tile). */
@@ -22,24 +30,12 @@ export function BrandMark({ size = 32, inverse, tile }: {
   ink?: string;
   ring?: string;
 }) {
-  const flagColour = inverse ? Tinctures.sable : Tinctures.or;
-  const ringColour = inverse ? Tinctures.or : Tinctures.sable;
-  if (tile) {
-    const pad = 10;
-    const box = FLAG_W + pad * 2;
-    return (
-      <Svg width={size} height={size} viewBox={`${-pad} ${(FLAG_H - box) / 2} ${box} ${box}`} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-        <Rect x={-pad} y={(FLAG_H - box) / 2} width={box} height={box} rx={box * 0.23} fill={Tinctures.sable} />
-        <Path d={FLAG_PATH} fill={Tinctures.or} />
-        <Path d={RINGS_PATH} fill={Tinctures.sable} />
-      </Svg>
-    );
-  }
+  const xml = tile ? TILE : inverse ? FLAG_INVERSE : FLAG;
+  const height = tile ? size : (size * MARK_H) / MARK_W;
   return (
-    <Svg width={size} height={(size * FLAG_H) / FLAG_W} viewBox={`0 0 ${FLAG_W} ${FLAG_H}`} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-      <Path d={FLAG_PATH} fill={flagColour} />
-      <Path d={RINGS_PATH} fill={ringColour} />
-    </Svg>
+    <View style={{ width: size, height }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+      <SvgXml xml={xml} width={size} height={height} />
+    </View>
   );
 }
 

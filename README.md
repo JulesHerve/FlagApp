@@ -6,7 +6,7 @@ pirate flags, royal and presidential standards, empires, micronations, signal fl
 flags of peoples. Keep your favourites and a daily streak.
 Every flag is ranked by its depth: how niche it is.
 
-**Design**: the *Flag Hunter* identity: a pixel flag for the mark, one accent (Or
+**Design**: the *Flag Hunter* identity: a flying flag with woven rings for the mark, one accent (Or
 `#FFD21E`) with Sable `#141312`, Paper, White and three greys, and Bricolage Grotesque
 throughout (see *Design system* below). Flags are shown as catalogue specimens with a notched depth tag. Today's specimen, the share image and
 the widget put the flag on a *colour field*: its own main colour, with white or ink text.
@@ -339,14 +339,17 @@ cross, so they never rely on colour alone. A custom tab bar puts an Or pill behi
 tab. Tags grow with Dynamic Type. **Appearance**: System, Light or Dark, under Account &
 settings.
 
-**Brand**: the mark (option 8.6, "Pixel flag") is the International Flag of Planet Earth
-rebuilt in pixels, 60 × 40 with a gentle wave, flown in Or with its seven rings in Sable
-(`src/lib/mark.ts`, shared by `BrandMark` and `tools/make_icons.mjs`). The app icon puts it on
-a Sable tile; the tinted icon is a light grey flag with dark rings on black, so it reads in
-Tinted and Clear home screens. *Licence check still to do*: the flag's IFOPE licence (Feb
-2021, sections 1 to 3) allows it only to represent planet Earth, not as a logo or trademark,
-and says the emblem and its colours may not be changed, so this needs sorting, or written
-permission, before launch.
+**Brand**: the mark is a flag flying in Or (a 3:2 flag with a gentle wave in its top and
+bottom edges) carrying the emblem of the International Flag of Planet Earth in Sable: seven
+rings woven over and under each other, drawn from the official SVG on Wikimedia Commons
+(`src/lib/mark.ts`, shared by `BrandMark` and `tools/make_icons.mjs`; run `npm run icons` in
+`tools/` after changing it). The app icon puts it on a Sable tile, with the flag 78% of the
+tile wide; the tinted icon is a light grey flag with dark rings on black, so it reads in
+Tinted and Clear home screens, and Android's themed icon cuts the rings out of a one-colour
+flag. *Licence check still to do*: Wikimedia Commons lists the flag as public domain, but
+the flag project's own licence (IFOPE, Feb 2021, sections 1 to 3) allows it only to represent
+planet Earth, not as a logo or trademark, and says the emblem and its colours may not be
+changed, so this needs sorting, or written permission, before launch.
 
 **Tinted and Clear home screens**: there iOS draws widgets without their background, in one
 tint. The widgets keep each flag in its real colours (`widgetAccentedRenderingMode`), and
