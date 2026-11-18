@@ -7,7 +7,7 @@
     "build": "python3 build_packs.py",
     "flags": "node rasterize_flags.mjs && node --experimental-strip-types flag_signatures.mjs",
     "signatures": "node --experimental-strip-types flag_signatures.mjs",
-    "icons": "node --experimental-strip-types make_icons.mjs",
+    "icons": "node make_icons.mjs",
     "widget": "node --experimental-strip-types widget_data.mjs",
     "harvest": "python3 harvest_flags.py",
     "everything": "python3 harvest_flags.py; python3 build_packs.py; npm run flags && python3 build_packs.py; npm run widget && python3 readme_packs.py"
