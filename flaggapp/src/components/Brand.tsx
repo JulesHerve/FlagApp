@@ -1,25 +1,21 @@
-import { Text, View, type StyleProp, type ViewStyle } from 'react-native';
-import { SvgXml } from 'react-native-svg';
+import { Image, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 
-import { MARK_H, MARK_W, markSvg } from '@/lib/mark';
-import { Fonts, Tinctures, usePalette } from '@/theme';
-
-/** The mark as a whole SVG document, in a box `width` × `height` (mark units) around it. */
-function markDocument(flagColour: string, ringColour: string, width: number, height: number, background?: string) {
-  const tile = background ? `<rect x="${-width / 2}" y="${-height / 2}" width="${width}" height="${height}" rx="${width * 0.23}" fill="${background}"/>` : '';
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${-width / 2} ${-height / 2} ${width} ${height}">${tile}${markSvg(flagColour, ringColour)}</svg>`;
-}
-
-const FLAG = markDocument(Tinctures.or, Tinctures.sable, MARK_W, MARK_H);
-const FLAG_INVERSE = markDocument(Tinctures.sable, Tinctures.or, MARK_W, MARK_H);
-// On the tile the flag is 78% of the tile wide, as on the app icon.
-const TILE = markDocument(Tinctures.or, Tinctures.sable, MARK_W / 0.78, MARK_W / 0.78, Tinctures.sable);
+import { Fonts, usePalette } from '@/theme';
 
 /**
- * The Flag Hunter mark (src/lib/mark.ts): a flying flag in Or with the woven rings of the
- * International Flag of Planet Earth in Sable. `inverse` swaps the colours, for use on Or.
- * `tile` puts it on a rounded Sable square, like the app icon (tools/make_icons.mjs draws the
- * same shapes).
+ * The Flag Hunter mark: the brand artwork (assets/brand/flag-hunter-flag.svg), the flag of
+ * Planet Earth on a 480 × 320 pixel grid in Or with Sable rings. tools/make_icons.mjs renders it
+ * to these images, the same as the app icon.
+ */
+const MARK = require('../../assets/images/brand-mark.png');
+const MARK_INVERSE = require('../../assets/images/brand-mark-inverse.png');
+const TILE = require('../../assets/images/icon.png');
+/** The artwork's box (the flag with its wave), width ÷ height. */
+const MARK_RATIO = 840 / 592;
+
+/**
+ * The mark. `inverse` swaps the colours (a Sable flag with Or rings), for use on Or. `tile` puts
+ * it on a rounded Sable square: the app icon.
  */
 export function BrandMark({ size = 32, inverse, tile }: {
   /** Width of the flag (or of the tile). */
@@ -30,12 +26,24 @@ export function BrandMark({ size = 32, inverse, tile }: {
   ink?: string;
   ring?: string;
 }) {
-  const xml = tile ? TILE : inverse ? FLAG_INVERSE : FLAG;
-  const height = tile ? size : (size * MARK_H) / MARK_W;
+  if (tile) {
+    return (
+      <Image
+        source={TILE}
+        style={{ width: size, height: size, borderRadius: size * 0.23 }}
+        accessibilityElementsHidden
+        importantForAccessibility="no-hide-descendants"
+      />
+    );
+  }
   return (
-    <View style={{ width: size, height }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-      <SvgXml xml={xml} width={size} height={height} />
-    </View>
+    <Image
+      source={inverse ? MARK_INVERSE : MARK}
+      style={{ width: size, height: size / MARK_RATIO }}
+      resizeMode="contain"
+      accessibilityElementsHidden
+      importantForAccessibility="no-hide-descendants"
+    />
   );
 }
 
