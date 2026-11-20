@@ -24,9 +24,7 @@ import { Fonts, Tinctures, usePalette } from '@/theme';
 /** Learn by kind of flag. Each one shows the packs of one or more niches (src/lib/niches.ts). */
 const CATEGORIES = [
   { id: 'countries', title: 'Countries', niches: ['countries'] },
-  { id: 'states', title: 'States & provinces', niches: ['states'] },
-  { id: 'counties', title: 'Counties & shires', niches: ['counties'] },
-  { id: 'towns', title: 'Cities & towns', niches: ['towns'] },
+  { id: 'subdivisions', title: 'States, counties & towns', niches: ['states', 'counties', 'towns'] },
   { id: 'islands', title: 'Islands', niches: ['islands'] },
   { id: 'lost', title: 'Historical', niches: ['lost'] },
   { id: 'peoples', title: 'Peoples & disputed lands', niches: ['peoples'] },
