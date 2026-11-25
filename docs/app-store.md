@@ -60,7 +60,7 @@ Matches `ios.privacyManifests` in `flaggapp/app.json`. In App Store Connect → 
   - Contact Info → **Email Address**
   - Contact Info → **Name**
   - Identifiers → **User ID**
-  - Usage Data / User Content → **Gameplay Content** (progress, quiz results, the shelf)
+  - Usage Data / User Content → **Gameplay Content** (progress, quiz results, favourites)
 - Privacy policy URL: host `docs/privacy-policy.md` (e.g. GitHub Pages: Settings → Pages → `docs/`)
   and put the URL in App Store Connect and in `AppLinks.privacyPolicy` (`flaggapp/src/lib/links.ts`).
 
@@ -81,7 +81,7 @@ Matches `ios.privacyManifests` in `flaggapp/app.json`. In App Store Connect → 
 
 **Subtitle** (30 max): Flags past the famous ones
 
-**Promotional text** (170 max): Want to absolutely flag-mog your friends? Learn 2,000+ flags,
+**Promotional text** (170 max): Want to absolutely flag-mog your friends? Learn 3,600+ flags,
 from France to Slovenian villages, and find out how deep your flag knowledge really goes.
 
 **Description:**
@@ -89,7 +89,7 @@ from France to Slovenian villages, and find out how deep your flag knowledge rea
 > Want to absolutely flag-mog your friends?
 >
 > Anyone can name France. Flag Hunter takes you past the famous flags, through more than
-> 2,000 of them ranked from "everyone knows it" to "almost nobody has seen it": US states and
+> 3,600 of them ranked from "everyone knows it" to "almost nobody has seen it": US states and
 > Japanese prefectures, Swiss cantons and Brazilian states, all the way down to Slovenian
 > municipalities and Maltese local councils.
 >
@@ -105,7 +105,7 @@ from France to Slovenian villages, and find out how deep your flag knowledge rea
 >
 > GO DEEPER
 > • Every flag has a depth: Known, Regional, Niche, Deep cut or Singular
-> • Collect flags on your shelf and find your own depth
+> • Collect your favourite flags and find your own depth
 > • A daily challenge at your level that gets harder as you get better
 > • Streaks, achievements, and a flag of the day, on your home screen too
 >
@@ -116,7 +116,7 @@ from France to Slovenian villages, and find out how deep your flag knowledge rea
 > Known packs, the daily challenge and the flag of the day are free. Unlock deeper levels one
 > at a time, or everything at once. No subscription, no ads.
 >
-> Sign in with Apple to keep your shelf and progress in sync across your devices (optional).
+> Sign in with Apple to keep your favourites and progress in sync across your devices (optional).
 
 **Keywords** (100 max, no spaces after commas):
 flags,flag quiz,vexillology,geography,countries,states,map quiz,learn flags,trivia,flag game
@@ -136,8 +136,8 @@ Connect scales down for smaller iPhones):
 2. `02-learn.png`: "Learn any flag. From anywhere." over Learn
 3. `03-atlas.png`: "Watch the map fill in." over the Atlas
 4. `04-specimen.png`: "Every flag is a specimen." over Ohio's page
-5. `05-shelf.png`: "Collect them. Go deeper." over the Shelf
-6. `06-play.png`: "Four ways to play." over a quiz
+5. `05-favourites.png`: "Collect them. Go deeper." over Favourites
+6. `06-play.png`: "Five ways to play." over a quiz
 
 The app is iPhone-only (`ios.supportsTablet: false`), so no iPad screenshots are needed; iPads
 run it in iPhone mode. The screens were rendered from the app's web build with sample
