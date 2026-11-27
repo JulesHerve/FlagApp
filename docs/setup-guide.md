@@ -78,7 +78,7 @@ works without it.) Your Team ID is 10 letters and digits: in Xcode, **Settings â
 select your Apple ID and the team; or in **Keychain Access**, search "Apple Development" and
 read the code in brackets at the end of the certificate's name.
 
-**App Groups**: the app and the widgets share an app group (`group.com.julesherve.flagapp`)
+**App Groups**: the app and the widgets share an app group (`group.com.julesherve.flaghunter`, set in `app.config.ts` and `targets/widget/DailyStreak.swift`)
 so the Daily Streak widget can read your streak. Automatic signing registers it for you. If
 Xcode shows a signing error about App Groups, add `EXPO_PUBLIC_APP_GROUP=off` to
 `flaggapp/.env` and prebuild again: everything else works, and the streak widget asks you to

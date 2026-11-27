@@ -26,11 +26,8 @@ struct Streak {
     return "\(left) day\(left == 1 ? "" : "s") to \(goal.1)"
   }
 
-  /// The app group: "group." + the app's bundle ID (the widget's ID without ".widget").
-  static var appGroup: String {
-    let id = Bundle.main.bundleIdentifier ?? "com.julesherve.flagapp.widget"
-    return "group." + (id.hasSuffix(".widget") ? String(id.dropLast(".widget".count)) : id)
-  }
+  /// The app group shared with the app: the same name as APP_GROUP in app.config.ts.
+  static let appGroup = "group.com.julesherve.flaghunter"
 
   static func load(on date: Date) -> Streak {
     let defaults = UserDefaults(suiteName: appGroup)
