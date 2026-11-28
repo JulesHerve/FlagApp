@@ -55,8 +55,10 @@ export function startAuth(): () => void {
 
 export const clearAuthError = () => useAuth.setState({ errorMessage: null });
 
+type SignInMethod = 'email' | 'apple' | 'google';
+
 /** Runs a sign-in step with a busy flag and a friendly error. */
-async function run(task: () => Promise<void>): Promise<boolean> {
+async function run(task: () => Promise<void>, method: SignInMethod = 'email'): Promise<boolean> {
   if (!firebase()) {
     useAuth.setState({ errorMessage: "Sign-in isn't set up yet. Add your Firebase keys to .env (see .env.example)." });
     return false;
@@ -66,7 +68,7 @@ async function run(task: () => Promise<void>): Promise<boolean> {
     await task();
     return true;
   } catch (error) {
-    const message = friendlyMessage(error);
+    const message = friendlyMessage(error, method);
     if (message) useAuth.setState({ errorMessage: message });
     return false;
   } finally {
@@ -75,8 +77,13 @@ async function run(task: () => Promise<void>): Promise<boolean> {
 }
 
 /** null for cancellations, which need no message. */
-function friendlyMessage(error: unknown): string | null {
+function friendlyMessage(error: unknown, method: SignInMethod): string | null {
   const code = (error as { code?: string })?.code ?? '';
+  // Firebase uses "invalid-credential" for a rejected Apple or Google sign-in too, which isn't
+  // a wrong password: say which sign-in failed, and show the code so it can be traced.
+  if (method !== 'email' && (code === 'auth/invalid-credential' || code === 'auth/invalid-id-token')) {
+    return `Sign in with ${method === 'apple' ? 'Apple' : 'Google'} didn't work (${code}). Try again, or use email instead.`;
+  }
   switch (code) {
     case 'ERR_REQUEST_CANCELED':
     case 'SIGN_IN_CANCELLED':
@@ -154,7 +161,7 @@ export const signInWithApple = () =>
       await updateProfile(user, { displayName: name });
       useAuth.setState({ account: toAccount(user) });
     }
-  });
+  }, 'apple');
 
 // MARK: - Google
 
@@ -191,7 +198,7 @@ export const signInWithGoogle = () =>
     if (response.type !== 'success') return;
     if (!response.data.idToken) throw new Error('Google did not return an ID token. Check the web client ID.');
     await signInWithCredential(firebase()!.auth, GoogleAuthProvider.credential(response.data.idToken));
-  });
+  }, 'google');
 
 // MARK: - Signing out and deleting
 
