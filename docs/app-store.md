@@ -81,12 +81,12 @@ Matches `ios.privacyManifests` in `flaggapp/app.json`. In App Store Connect → 
 
 **Subtitle** (30 max): Flags past the famous ones
 
-**Promotional text** (170 max): Want to absolutely flag-mog your friends? Learn 3,600+ flags,
-from France to Slovenian villages, and find out how deep your flag knowledge really goes.
+**Promotional text** (170 max): How deep does your flag knowledge go? Learn 3,600+ flags,
+from France to Slovenian villages, and find out how deep you can really go.
 
 **Description:**
 
-> Want to absolutely flag-mog your friends?
+> How deep does your flag knowledge go?
 >
 > Anyone can name France. Flag Hunter takes you past the famous flags, through more than
 > 3,600 of them ranked from "everyone knows it" to "almost nobody has seen it": US states and
@@ -132,7 +132,7 @@ flags,flag quiz,vexillology,geography,countries,states,map quiz,learn flags,triv
 Ready to upload, in `docs/app-store/screenshots/` (6.9" iPhone, 1320 × 2868, which App Store
 Connect scales down for smaller iPhones):
 
-1. `01-flag-mog.png`: "Want to absolutely flag-mog your friends?" over Today
+1. `01-today.png`: "How deep does your flag knowledge go?" over Today
 2. `02-learn.png`: "Learn any flag. From anywhere." over Learn
 3. `03-atlas.png`: "Watch the map fill in." over the Atlas
 4. `04-specimen.png`: "Every flag is a specimen." over Ohio's page
