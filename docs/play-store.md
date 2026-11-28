@@ -93,7 +93,7 @@ Google account under **Settings → License testing**: test purchases then cost 
 
 **Full description** (4,000 max):
 
-> Want to absolutely flag-mog your friends?
+> How deep does your flag knowledge go?
 >
 > Anyone can name France. Flag Hunter takes you past the famous flags, through more than
 > 3,600 of them ranked from "everyone knows it" to "almost nobody has seen it": US states and
@@ -131,7 +131,7 @@ Google account under **Settings → License testing**: test purchases then cost 
 - App icon (512 × 512): `icon-512.png`
 - Feature graphic (1024 × 500): `feature-graphic.png`
 - Phone screenshots (1080 × 1920), in this order:
-  1. `01-flag-mog.png`: "Want to absolutely flag-mog your friends?" over Today
+  1. `01-today.png`: "How deep does your flag knowledge go?" over Today
   2. `02-learn.png`: "Learn any flag. From anywhere." over Learn
   3. `03-atlas.png`: "Watch the map fill in." over the Atlas
   4. `04-specimen.png`: "Every flag is a specimen." over Ohio's page
