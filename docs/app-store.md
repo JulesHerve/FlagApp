@@ -146,11 +146,53 @@ progress; to use captures from the Simulator instead, press ⌘S in the Simulato
 
 ## 7. Review notes
 
-> Sign-in is optional; all features can be reviewed without an account. Packs are sold in
-> two non-consumable tiers, Uncommon and Niche (Niche includes Uncommon). To test them, open
-> any locked pack (e.g. "Japan — Prefectures") and tap "Unlock", or use You → Account &
-> settings → Go deeper: unlock more packs. Sign in with Apple is under You (the person button on
-> Today) → Account & settings. The home-screen widget is "Flag of the Day".
+Paste this into **App Review Information → Notes** (fill in the demo account), and upload the
+screen recording with the **Attachment** button below it. Apple's first rejection (Guideline 2.1,
+"Information Needed") asked for exactly these six things.
+
+```text
+PURPOSE AND AUDIENCE
+Flag Hunter helps people learn flags, from the famous ones (countries) to rarely seen ones (US states, Japanese prefectures, Swiss cantons, municipalities, historical flags). Every flag has a "depth", from Known to Singular. It is for anyone curious about geography, flags and trivia (students, travellers, quiz fans). It gives a structured way to learn beyond the flags everyone knows, with flashcards that use spaced repetition, quizzes, and a map that fills in as you learn. No ads, no analytics, no tracking.
+
+HOW TO USE IT (no account needed)
+1. Open the app and pick any interests on the welcome screen.
+2. Today: today's flag, the daily challenge (10 flags) and your streak.
+3. Learn: pick a category, open a pack, tap Start and choose a game mode (name the flag, pick the flag, type the name, hunt it tile by tile, or find it on the map).
+4. Atlas: the map of the flags you know. Favourites: tap "Add to favourites" on any flag.
+5. Widgets: Flag of the Day and Daily Streak can be added from the Home Screen.
+
+PAID FEATURES (three non-consumable in-app purchases)
+Uncommon unlocks the Regional and Niche packs. Niche unlocks the Deep cut and Singular packs and includes Uncommon. Niche Upgrade is only offered to people who already own Uncommon. To see them: open any locked pack (for example "Japan - Prefectures") and tap Unlock, or go to You (person button on Today) > Account & settings > "Go deeper: unlock more packs". Free: the Known packs, the daily challenge and the flag of the day. Restore purchases is in Account & settings.
+
+ACCOUNT (optional)
+Sign in with Apple, Google or email, under You > Account & settings. It only syncs favourites and progress between devices. Account deletion: Account & settings > Delete account (deletes the account and all synced data).
+Demo account: email DEMO_EMAIL / password DEMO_PASSWORD (the app works fully without signing in).
+
+USER-GENERATED CONTENT
+None. There are no social features, so no reporting or blocking.
+
+EXTERNAL SERVICES
+- Firebase Authentication and Cloud Firestore (Google): sign-in and syncing, only when signed in.
+- Sign in with Apple and Google Sign-In.
+- App Store / StoreKit: in-app purchases.
+- Wikimedia Commons and Wikidata: a few flag images that are not bundled are loaded on first view, then cached.
+- Flag images and map boundaries (Natural Earth) are otherwise bundled in the app. Credits: You > Account & settings > Data sources & licences.
+
+REGIONS
+The app works the same in every region: same content and features, in English. Only the purchase prices differ, in local currency through the App Store.
+
+REGULATED INDUSTRY / THIRD-PARTY MATERIAL
+Not a regulated industry. Flags and maps come from public-domain or open-licence sources (Wikimedia Commons, Natural Earth), credited in the app. Disputed territories are shown neutrally, following Natural Earth.
+
+SCREEN RECORDING (attached)
+Recorded on an iPhone: launch the app, welcome screen, Today, a Learn quiz, Atlas, Favourites, creating an account (Sign in with Apple), the paywall and a purchase, then deleting the account.
+```
+
+**The recording** (Control Centre → Screen Recording on the iPhone, with the TestFlight build)
+should begin at launching the app and show, in this order: welcome screen → Today → Learn → open a
+pack → play a quiz → Atlas → Favourites → You → Account & settings → sign in with Apple → open
+a locked pack → buy it (sandbox account) → Restore purchases → Delete account. A few minutes is
+enough.
 
 ## 8. Build and submit
 
