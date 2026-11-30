@@ -387,24 +387,28 @@ the map.
   or the whole flag is showing. Naming it within two tiles counts as knowing it well.
 - The whole name, typed out, is accepted at once; shorter forms count when you press Check,
   so a keyboard suggestion can never answer for you.
-- Options: 10 / 20 / all questions, 60-second sprint, repeat mistakes, favourites only
+- A pack's *Learn* button opens one menu: Flashcards or a game mode, then 10 / 20 / all
+  questions, a 60-second sprint, and repeating mistakes
 
 **Learning**: SM-2 spaced repetition. Each answer updates that flag's review schedule;
-quizzes ask due flags first, then new ones (easiest first). Pack maps are coloured by
-mastery (New → Learning → Familiar → Mastered) using a colour-blind-safe scale.
+quizzes ask due flags first, then new ones (easiest first). The Atlas's maps are coloured by
+mastery (New → Learning → Familiar → Mastered) using a colour-blind-safe scale. A flag is
+only Mastered once its name has been typed correctly (Type the Name) since its last wrong
+answer; known only from multiple choice, it stays Familiar.
 
 **Favourites**: *Add to favourites* on any flag (Today, its page, quizzes and flashcards);
-*Favourites only* in quiz options practises just those.
+the Favourites tab keeps them together.
 
 **Accounts**: Sign in with Apple, Google, or email/password (with password reset and
 account deletion). Signing in is optional; the whole app works as a guest.
 
 **Maps**: drawn by the app as SVG (no map service), in an "atlas" look with no place
 names to give answers away, over Natural Earth's 1:50m land (the same scale as the country
-shapes, so coasts line up), cropped to the area around each pack. Pinch to zoom, drag to pan,
-tap a region. Places too small to tap get a dot until you zoom in.
+shapes, so coasts line up), cropped to the area around each pack. Maps live in the Atlas tab (and the Find on Map
+game). Pinch to zoom, drag to pan (the page holds still while a finger is on the map), tap a
+region; a drag never counts as a tap. Places too small to tap get a dot until you zoom in.
 
-**Flashcards** (*Study* on any pack): see the flag, flip the card, and grade yourself
+**Flashcards** (*Learn* → Flashcards on any pack): see the flag, flip the card, and grade yourself
 Again / Hard / Good / Easy. Grades feed the same spaced-repetition schedule as quizzes.
 
 **Daily challenge, streaks and reminders**: ten flags a day at your level (it gets harder

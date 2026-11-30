@@ -120,7 +120,7 @@ export default function LearnScreen() {
             onCancelButtonPress={() => setQuery('')}
           />
           <Stack.Toolbar placement="right">
-            <Stack.Toolbar.Button icon="person.crop.circle" accessibilityLabel="You: progress, achievements and settings" onPress={() => router.push('/you')} />
+            <Stack.Toolbar.Button icon="person.crop.circle" accessibilityLabel="Account & settings" onPress={() => router.push('/you/account')} />
           </Stack.Toolbar>
         </>
       ) : (

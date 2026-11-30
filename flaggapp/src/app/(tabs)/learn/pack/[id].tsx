@@ -5,19 +5,16 @@ import { StyleSheet, Text, View } from 'react-native';
 import { confirmAction } from '@/services/dialogs';
 import { FlagTile } from '@/components/FlagTile';
 import { Icon } from '@/components/Icon';
-import { ModeIcon } from '@/components/QuizParts';
 import { MasteryLegend } from '@/components/MasteryLegend';
 import { NicheBadge, NicheMeter } from '@/components/NicheViews';
-import { PackMap } from '@/components/PackMap';
-import { EmptyState, Row, Screen, Section, SegmentedControl, Separator } from '@/components/ui';
-import { catalogEntry, loadPack, packLevel, showsMap, type Pack } from '@/data/catalog';
+import { Button, EmptyState, Row, Screen, Section, SegmentedControl, Separator } from '@/components/ui';
+import { catalogEntry, loadPack, packLevel, type Pack } from '@/data/catalog';
 import { NICHE_INFO } from '@/lib/niche';
-import { byNicheness, GAME_MODE_INFO, gameModesFor } from '@/lib/quiz';
+import { byNicheness } from '@/lib/quiz';
 import { compareTuples } from '@/lib/random';
-import { Mastery, MASTERY_COLORS, type ReviewState } from '@/lib/srs';
+import { Mastery, type ReviewState } from '@/lib/srs';
 import { resetPackProgress } from '@/services/activity';
 import { useIsLocked, useNow, usePackMastery, usePackStates } from '@/state/hooks';
-import { useLaunch } from '@/state/launch';
 import { usePalette } from '@/theme';
 
 type Sort = 'name' | 'nicheness' | 'progress';
@@ -78,46 +75,16 @@ function PackDetail({ pack }: { pack: Pack }) {
         )}
       </Section>
 
-      <Section footer={showsMap(pack) ? 'Tap a region to see its flag. Pinch or use the buttons to zoom.' : undefined}>
-        {showsMap(pack) && (
-          <PackMap
-            pack={pack}
-            style={{ height: 320 }}
-            fill={(region) => MASTERY_COLORS[mastery[region.id] ?? Mastery.New]}
-            onTapRegion={(region) => region && openRegion(region.id)}
-          />
-        )}
+      <Section>
         <MasteryLegend counts={counts} />
       </Section>
 
-      <Section header="Study">
-        <Row
-          icon="cards"
-          title="Flashcards"
-          subtitle={studySummary(pack, states, now.getTime())}
-          chevron
-          onPress={() => {
-            if (isLocked) return openPaywall();
-            useLaunch.setState({ study: { pack, regions: pack.regions } });
-            router.push('/study');
-          }}
-        />
-      </Section>
-
-      <Section header="Play">
-        {gameModesFor(pack).map((mode, i) => (
-          <View key={mode}>
-            {i > 0 && <Separator />}
-            <Row
-              leading={<ModeIcon mode={mode} icon={GAME_MODE_INFO[mode].icon} size={32} />}
-              title={GAME_MODE_INFO[mode].title}
-              subtitle={GAME_MODE_INFO[mode].subtitle}
-              chevron
-              onPress={() => (isLocked ? openPaywall() : router.push({ pathname: '/quiz-setup', params: { packId: pack.id, mode } }))}
-            />
-          </View>
-        ))}
-      </Section>
+      <Button
+        title="Learn"
+        icon="learn"
+        onPress={() => (isLocked ? openPaywall() : router.push({ pathname: '/quiz-setup', params: { packId: pack.id } }))}
+      />
+      <Text style={[styles.learnHint, { color: palette.secondaryText }]}>{studySummary(pack, states, now.getTime())}</Text>
 
       {notes.length > 0 && (
         <Section>
@@ -150,12 +117,6 @@ function PackDetail({ pack }: { pack: Pack }) {
       </Section>
 
       <Section>
-        {showsMap(pack) && (
-          <>
-            <Row icon="share" title="Share mastery map" onPress={() => router.push({ pathname: '/share', params: { packId: pack.id } })} />
-            <Separator />
-          </>
-        )}
         <Row
           icon="reset"
           title="Reset progress"
@@ -178,13 +139,14 @@ function PackDetail({ pack }: { pack: Pack }) {
 function studySummary(pack: Pack, states: Record<string, ReviewState>, now: number): string {
   const due = pack.regions.filter((r) => states[r.id]?.lastReviewed != null && states[r.id].due <= now).length;
   const fresh = pack.regions.filter((r) => states[r.id]?.lastReviewed == null).length;
-  if (due === 0 && fresh === 0) return 'All caught up. Review upcoming cards.';
+  if (due === 0 && fresh === 0) return 'All caught up.';
   if (due === 0) return `${fresh} new`;
   if (fresh === 0) return `${due} due for review`;
   return `${due} due · ${fresh} new`;
 }
 
 const styles = StyleSheet.create({
+  learnHint: { fontSize: 13, textAlign: 'center', marginTop: -8, marginBottom: 16 },
   levelRow: { flexDirection: 'row', alignItems: 'center', padding: 16 },
   note: { flexDirection: 'row', gap: 8, padding: 14 },
   flagsHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },

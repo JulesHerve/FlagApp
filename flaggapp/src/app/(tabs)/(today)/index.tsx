@@ -55,8 +55,8 @@ export default function TodayScreen() {
         <>
           {/* The large title "Today" is the navigation bar's; Settings and You are its buttons. */}
           <Stack.Toolbar placement="right">
-            <Stack.Toolbar.Button icon="slider.horizontal.3" accessibilityLabel="Settings" onPress={() => router.push('/you/account')} />
-            <Stack.Toolbar.Button icon="person.crop.circle" accessibilityLabel="You: progress, achievements and settings" onPress={() => router.push('/you')} />
+            <Stack.Toolbar.Button icon="slider.horizontal.3" accessibilityLabel="Your streak and achievements" onPress={() => router.push('/you')} />
+            <Stack.Toolbar.Button icon="person.crop.circle" accessibilityLabel="Account & settings" onPress={() => router.push('/you/account')} />
           </Stack.Toolbar>
           <View style={styles.header}>
             <Mono style={{ flex: 1 }}>{date}</Mono>

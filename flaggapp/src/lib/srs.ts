@@ -20,6 +20,11 @@ export interface ReviewState {
   /** Milliseconds since 1970. */
   due: number;
   lastReviewed: number | null;
+  /**
+   * True once the name has been typed correctly (Type the Name) since the last wrong answer.
+   * Only then can a flag be Mastered: picking it out of multiple choice isn't enough.
+   */
+  typed?: boolean;
 }
 
 export const INITIAL_EASE = 2.5;
@@ -33,9 +38,10 @@ export function initialReviewState(now = Date.now()): ReviewState {
 }
 
 /** A small SM-2 implementation (the algorithm behind classic Anki/SuperMemo). */
-export function review(state: ReviewState, grade: ReviewGrade, now = Date.now()): ReviewState {
+export function review(state: ReviewState, grade: ReviewGrade, now = Date.now(), typed = false): ReviewState {
   const next = { ...state, lastReviewed: now };
   if (isCorrectGrade(grade)) {
+    if (typed) next.typed = true;
     if (next.repetitions === 0) next.intervalDays = 1;
     else if (next.repetitions === 1) next.intervalDays = grade === ReviewGrade.Easy ? 4 : 3;
     else next.intervalDays = Math.round(next.intervalDays * next.ease);
@@ -47,6 +53,7 @@ export function review(state: ReviewState, grade: ReviewGrade, now = Date.now())
   } else {
     next.repetitions = 0;
     next.lapses += 1;
+    next.typed = false;
     next.intervalDays = 0;
     next.due = now + RELEARN_DELAY_MS;
   }
@@ -66,9 +73,13 @@ export enum Mastery {
 
 export const MASTERY_LEVELS = [Mastery.New, Mastery.Learning, Mastery.Familiar, Mastery.Mastered];
 
-export function masteryOf(state: Pick<ReviewState, 'intervalDays' | 'lastReviewed'> | null | undefined): Mastery {
+/**
+ * Mastered needs both a long review interval and the name typed correctly: a flag only known
+ * from multiple choice stays Familiar however long its interval grows.
+ */
+export function masteryOf(state: Pick<ReviewState, 'intervalDays' | 'lastReviewed' | 'typed'> | null | undefined): Mastery {
   if (!state || state.lastReviewed == null) return Mastery.New;
-  if (state.intervalDays >= 21) return Mastery.Mastered;
+  if (state.intervalDays >= 21) return state.typed ? Mastery.Mastered : Mastery.Familiar;
   if (state.intervalDays >= 3) return Mastery.Familiar;
   return Mastery.Learning;
 }

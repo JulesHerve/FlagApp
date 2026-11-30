@@ -92,7 +92,7 @@ export default function QuizScreen() {
     setState(next);
     if (review) {
       const source = sourceOf(next.pack.id, review.region);
-      recordReview(source.packID, source.regionID, review.grade);
+      recordReview(source.packID, source.regionID, review.grade, next.config.mode === 'typeName');
     }
     if (next.outcome) {
       if (isCorrectOutcome(next.outcome)) haptics.success();

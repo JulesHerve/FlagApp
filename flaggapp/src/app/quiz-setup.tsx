@@ -9,30 +9,35 @@ import { CloseButton } from '@/components/SheetButtons';
 import { loadPack } from '@/data/catalog';
 import { defaultQuizConfig, GAME_MODE_INFO, gameModesFor, type GameMode, type QuizConfig } from '@/lib/quiz';
 import { nativeChrome } from '@/lib/nativeChrome';
-import { useFavouriteIDs } from '@/state/hooks';
 import { useLaunch } from '@/state/launch';
 import { Fonts, usePalette } from '@/theme';
 
-/** Choose the game mode and length before a quiz. */
+const FLASHCARDS = { title: 'Flashcards', subtitle: 'Study at your own pace, then rate yourself', icon: 'cards' };
+
+/** The Learn menu for a pack: flashcards or a game mode, and the length of a game. */
 export default function QuizSetupScreen() {
   const palette = usePalette();
-  const params = useLocalSearchParams<{ packId: string; mode?: GameMode; favourites?: string }>();
+  const params = useLocalSearchParams<{ packId: string; mode?: GameMode }>();
   const pack = loadPack(params.packId);
-  const favouriteIDs = useFavouriteIDs(params.packId);
-  const [config, setConfig] = useState<QuizConfig>(() =>
-    defaultQuizConfig({ mode: params.mode ?? 'flagToName', favouritesOnly: params.favourites === '1' }),
-  );
+  const [studying, setStudying] = useState(false);
+  const [config, setConfig] = useState<QuizConfig>(() => defaultQuizConfig({ mode: params.mode ?? 'flagToName' }));
   if (!pack) return <EmptyState icon="info" title="Pack unavailable" message="This pack couldn't be loaded." />;
 
   const update = (changes: Partial<QuizConfig>) => setConfig((current) => ({ ...current, ...changes }));
-  const favouritesOnly = config.favouritesOnly && favouriteIDs.size > 0;
 
   const start = () => {
-    const favourites = pack.regions.filter((region) => favouriteIDs.has(region.id));
-    const regions = favouritesOnly && favourites.length > 0 ? favourites : pack.regions;
-    useLaunch.setState({ quiz: { pack, config: { ...config, favouritesOnly }, regions } });
+    if (studying) {
+      useLaunch.setState({ study: { pack, regions: pack.regions } });
+      router.replace('/study');
+      return;
+    }
+    useLaunch.setState({ quiz: { pack, config, regions: pack.regions } });
     router.replace('/quiz');
   };
+  const options = [
+    { id: 'study' as const, ...FLASHCARDS },
+    ...gameModesFor(pack).map((mode) => ({ id: mode, ...GAME_MODE_INFO[mode] })),
+  ];
 
   return (
     <Screen>
@@ -47,21 +52,27 @@ export default function QuizSetupScreen() {
           ),
         }}
       />
-      <Section header="Game mode">
-        {gameModesFor(pack).map((mode, i) => {
-          const selected = config.mode === mode;
+      <Section header="How do you want to learn?">
+        {options.map((option, i) => {
+          const selected = option.id === 'study' ? studying : !studying && config.mode === option.id;
           return (
-            <View key={mode}>
+            <View key={option.id}>
               {i > 0 && <Separator />}
               <Pressable
-                onPress={() => update({ mode })}
+                onPress={() => {
+                  if (option.id === 'study') setStudying(true);
+                  else {
+                    setStudying(false);
+                    update({ mode: option.id });
+                  }
+                }}
                 accessibilityRole="radio"
                 accessibilityState={{ selected }}
                 style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, backgroundColor: pressed ? palette.fill : 'transparent' })}>
-                <ModeIcon mode={mode} icon={GAME_MODE_INFO[mode].icon} />
+                <ModeIcon mode={option.id === 'study' ? 'flagToName' : option.id} icon={option.icon} />
                 <View style={{ flex: 1 }}>
-                  <Text style={{ color: palette.text, fontFamily: Fonts.semibold, fontSize: 17 }}>{GAME_MODE_INFO[mode].title}</Text>
-                  <Text style={{ color: palette.secondaryText, fontFamily: Fonts.body, fontSize: 13 }}>{GAME_MODE_INFO[mode].subtitle}</Text>
+                  <Text style={{ color: palette.text, fontFamily: Fonts.semibold, fontSize: 17 }}>{option.title}</Text>
+                  <Text style={{ color: palette.secondaryText, fontFamily: Fonts.body, fontSize: 13 }}>{option.subtitle}</Text>
                 </View>
                 {selected && <Icon name="checkmarkCircle" size={20} color={palette.tint} />}
               </Pressable>
@@ -70,7 +81,7 @@ export default function QuizSetupScreen() {
         })}
       </Section>
 
-      <Section header="Length" footer="Flags that are due for review come first, then new ones, easiest first.">
+      {!studying && <Section header="Length" footer="Flags that are due for review come first, then new ones, easiest first.">
         <ToggleRow title="60-second sprint" value={config.isSprint} onValueChange={(isSprint) => update({ isSprint })} />
         {!config.isSprint && (
           <>
@@ -86,16 +97,7 @@ export default function QuizSetupScreen() {
             <ToggleRow title="Repeat mistakes at the end" value={config.retryMistakes} onValueChange={(retryMistakes) => update({ retryMistakes })} />
           </>
         )}
-      </Section>
-
-      <Section footer={favouriteIDs.size === 0 ? 'Add flags from this pack to your favourites to practise just those.' : undefined}>
-        <ToggleRow
-          title={`Favourites only (${favouriteIDs.size})`}
-          value={favouritesOnly}
-          onValueChange={(value) => update({ favouritesOnly: value })}
-          disabled={favouriteIDs.size === 0}
-        />
-      </Section>
+      </Section>}
 
       <Button title="Start" icon="flag" onPress={start} />
     </Screen>

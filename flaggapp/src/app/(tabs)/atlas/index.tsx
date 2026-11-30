@@ -50,6 +50,8 @@ export default function AtlasScreen() {
   const [tier, setTier] = useState<AtlasTier>('countries');
   const [chosen, setChosen] = useState<Partial<Record<AtlasTier, string>>>({});
   const [query, setQuery] = useState('');
+  // Off while a finger is on the map, so dragging moves the map and not the page.
+  const [scrollEnabled, setScrollEnabled] = useState(true);
 
   const learned = learnedByPack(Object.values(reviews));
   const entries = packsByLearned(tiers[tier], learned);
@@ -70,10 +72,11 @@ export default function AtlasScreen() {
       style={{ flex: 1, backgroundColor: palette.background }}
       contentContainerStyle={styles.page}
       contentInsetAdjustmentBehavior="automatic"
+      scrollEnabled={scrollEnabled}
       keyboardShouldPersistTaps="handled">
       {nativeChrome ? (
         <Stack.Toolbar placement="right">
-          <Stack.Toolbar.Button icon="person.crop.circle" accessibilityLabel="You: progress, achievements and settings" onPress={() => router.push('/you')} />
+          <Stack.Toolbar.Button icon="person.crop.circle" accessibilityLabel="Account & settings" onPress={() => router.push('/you/account')} />
         </Stack.Toolbar>
       ) : (
         <TabTitle title="Atlas" right={<ProfileButton />} />
@@ -162,7 +165,7 @@ export default function AtlasScreen() {
               })}
             </ScrollView>
           )}
-          {packID ? <PackAtlas key={packID} packID={packID} /> : <Caption>No maps at this level yet.</Caption>}
+          {packID ? <PackAtlas key={packID} packID={packID} onTouchingMap={(touching) => setScrollEnabled(!touching)} /> : <Caption>No maps at this level yet.</Caption>}
         </>
       )}
     </ScrollView>
@@ -170,7 +173,7 @@ export default function AtlasScreen() {
 }
 
 /** One pack's map, coloured by mastery, and the flags you've learned in it. */
-function PackAtlas({ packID }: { packID: string }) {
+function PackAtlas({ packID, onTouchingMap }: { packID: string; onTouchingMap: (touching: boolean) => void }) {
   const palette = usePalette();
   const { width } = useWindowDimensions();
   const pack = loadPack(packID);
@@ -204,9 +207,21 @@ function PackAtlas({ packID }: { packID: string }) {
             style={{ height: 300, marginTop: 10 }}
             fill={(region) => MASTERY_COLORS[mastery[region.id] ?? Mastery.New]}
             onTapRegion={(region) => region && openRegion(region.id)}
+            onTouchingChange={onTouchingMap}
           />
         )}
         <MasteryLegend counts={counts} dark />
+        {showsMap(pack) && (
+          <Pressable
+            onPress={() => router.push({ pathname: '/share', params: { packId: pack.id } })}
+            accessibilityRole="button"
+            accessibilityLabel={`Share your ${pack.title} map`}
+            hitSlop={6}
+            style={({ pressed }) => [styles.shareMap, { opacity: pressed ? 0.6 : 1 }]}>
+            <Icon name="share" size={15} color="#FFFFFF" />
+            <Text style={{ fontFamily: Fonts.semibold, fontSize: 14, color: '#FFFFFF' }}>Share map</Text>
+          </Pressable>
+        )}
       </View>
 
       <View style={styles.learnedHeader}>
@@ -250,6 +265,7 @@ function PackAtlas({ packID }: { packID: string }) {
 }
 
 const styles = StyleSheet.create({
+  shareMap: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'center', paddingVertical: 10, paddingHorizontal: 12 },
   page: { padding: 16, paddingBottom: 48, gap: 12 },
   depthHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   tierRow: { flexDirection: 'row', gap: 8 },

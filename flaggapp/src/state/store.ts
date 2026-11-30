@@ -35,7 +35,7 @@ interface StoredState {
 }
 
 interface Actions {
-  recordReview(packID: string, regionID: string, grade: ReviewGrade, now?: number): ReviewRecord;
+  recordReview(packID: string, regionID: string, grade: ReviewGrade, now?: number, typed?: boolean): ReviewRecord;
   /** Returns whether the flag is now a favourite. */
   toggleFavourite(packID: string, regionID: string, now?: number): boolean;
   resetPack(packID: string): void;
@@ -69,10 +69,10 @@ export const useAppStore = create<AppState>()(
       appearance: 'system',
       hasHydrated: false,
 
-      recordReview(packID, regionID, grade, now = Date.now()) {
+      recordReview(packID, regionID, grade, now = Date.now(), typed = false) {
         const key = regionKey(packID, regionID);
         const existing = get().reviews[key] ?? { packID, regionID, correct: 0, incorrect: 0, ...initialReviewState(now) };
-        const state = review(existing, grade, now);
+        const state = review(existing, grade, now, typed);
         const record: ReviewRecord = {
           ...existing,
           ...state,

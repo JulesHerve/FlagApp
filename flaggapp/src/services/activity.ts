@@ -15,8 +15,9 @@ export const useAnnouncements = create<{ pending: Achievement[] }>(() => ({ pend
 
 export const dismissAnnouncement = () => useAnnouncements.setState((s) => ({ pending: s.pending.slice(1) }));
 
-export function recordReview(packID: string, regionID: string, grade: ReviewGrade): void {
-  pushReview(useAppStore.getState().recordReview(packID, regionID, grade));
+/** `typed`: answered by typing the name, the only way a flag becomes Mastered. */
+export function recordReview(packID: string, regionID: string, grade: ReviewGrade, typed = false): void {
+  pushReview(useAppStore.getState().recordReview(packID, regionID, grade, Date.now(), typed));
 }
 
 /** Adds a flag to the shelf, or takes it off. (The shelf is stored as favourites.) */
