@@ -61,6 +61,9 @@ Matches `ios.privacyManifests` in `flaggapp/app.json`. In App Store Connect → 
   - Contact Info → **Name**
   - Identifiers → **User ID**
   - Usage Data / User Content → **Gameplay Content** (progress, quiz results, favourites)
+- And one more, **not linked** to the user, not used for tracking, purpose **App Functionality**
+  (only once crash reports are switched on with `EXPO_PUBLIC_SENTRY_DSN`):
+  - Diagnostics → **Crash Data**
 - Privacy policy URL: host `docs/privacy-policy.md` (e.g. GitHub Pages: Settings → Pages → `docs/`)
   and put the URL in App Store Connect and in `AppLinks.privacyPolicy` (`flaggapp/src/lib/links.ts`).
 

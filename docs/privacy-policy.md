@@ -1,6 +1,6 @@
 # Flag Hunter Privacy Policy
 
-_Last updated: 8 November 2026_
+_Last updated: 30 November 2026_
 
 Flag Hunter is a flag-learning app. This policy explains what data it handles and why.
 
@@ -29,6 +29,14 @@ Data is stored by Google Firebase (Google LLC) on our behalf. See
 ## Purchases
 
 Purchases are handled by Apple. We do not receive your payment details.
+
+## Crash reports
+
+If the app crashes or hits an error, it sends a crash report to Sentry (sentry.io), the service
+we use to find and fix bugs. A report contains the error, the part of the app where it happened,
+your device model, its operating system version and the app version. It does not contain your
+name, email, account, IP address or anything you've done in the app, and it isn't linked to
+you. See the [Sentry privacy policy](https://sentry.io/privacy/).
 
 ## Flag images
 

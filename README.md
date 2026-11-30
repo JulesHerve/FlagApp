@@ -1,5 +1,10 @@
 # Flag Hunter
 
+![Flag Hunter](docs/linkedin/flag-hunter.png)
+
+**A flag-learning app for iPhone and Android.** React Native (Expo) · TypeScript · Firebase ·
+SwiftUI widgets · a Python content pipeline.
+
 A flag app for people who've moved past the famous ones: learn over 3,000 flags, from
 countries of the world down to Japanese prefectures and Slovenian municipalities, plus
 pirate flags, royal and presidential standards, empires, micronations, signal flags and

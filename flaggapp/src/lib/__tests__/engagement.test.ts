@@ -163,3 +163,8 @@ describe('achievements', () => {
     expect(profileTitle(profile)).toBe('Flag Curious');
   });
 });
+
+test('the daily challenge never uses the map mode', () => {
+  expect(AdaptiveDaily.modes).not.toContain('findOnMap');
+  for (let day = 0; day < 30; day++) expect(AdaptiveDaily.mode(new Date(2026, 0, 1 + day))).not.toBe('findOnMap');
+});

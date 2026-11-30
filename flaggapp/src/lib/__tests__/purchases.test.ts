@@ -4,6 +4,7 @@ import { NicheLevel } from '../niche';
 import { isLevelUnlocked, NICHE_PRODUCT_ID, NICHE_UPGRADE_PRODUCT_ID, productForTier, productIDForLevel, TIERS, tierForLevel, UNCOMMON_PRODUCT_ID } from '@/services/purchases';
 
 jest.mock('@react-native-async-storage/async-storage', () => mockAsyncStorage);
+jest.mock('@sentry/react-native', () => ({ init: jest.fn(), wrap: (c: unknown) => c, captureException: jest.fn() }));
 
 test('three tiers: free, uncommon and niche', () => {
   expect(tierForLevel(NicheLevel.Mainstream).id).toBe('free');

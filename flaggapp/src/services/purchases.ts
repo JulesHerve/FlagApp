@@ -5,6 +5,7 @@ import { NicheLevel } from '@/lib/niche';
 import { useAppStore } from '@/state/store';
 
 import { isExpoGo } from './auth';
+import { reportError } from './crashReports';
 import { confirmAction } from './dialogs';
 
 /**
@@ -164,6 +165,7 @@ export async function startPurchases(): Promise<void> {
     });
     await refreshEntitlements();
   } catch (error) {
+    reportError(error, 'store connection');
     usePurchases.setState({ errorMessage: error instanceof Error ? error.message : String(error) });
   }
 }
