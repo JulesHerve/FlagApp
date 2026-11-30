@@ -14,6 +14,7 @@ import { AchievementAnnouncer } from '@/components/AchievementUnlocked';
 import { useStackOptions } from '@/components/navigation';
 import { checkAchievements } from '@/services/activity';
 import { startAuth } from '@/services/auth';
+import { startCrashReports, withCrashReports } from '@/services/crashReports';
 import { startPurchases } from '@/services/purchases';
 import { shareStreak, startWidgetSync } from '@/services/widgets';
 import { configureNotifications, rescheduleReminders } from '@/services/reminders';
@@ -21,10 +22,11 @@ import { syncNow } from '@/services/sync';
 import { useAppStore } from '@/state/store';
 import { usePalette, useScheme } from '@/theme';
 
+startCrashReports();
 SplashScreen.preventAutoHideAsync().catch(() => {});
 configureNotifications();
 
-export default function RootLayout() {
+function RootLayout() {
   const scheme = useScheme();
   const appearance = useAppStore((s) => s.appearance) ?? 'system';
   const palette = usePalette();
@@ -106,3 +108,5 @@ export default function RootLayout() {
     </GestureHandlerRootView>
   );
 }
+
+export default withCrashReports(RootLayout);
