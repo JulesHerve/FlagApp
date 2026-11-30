@@ -5,8 +5,10 @@ import { Pressable, Text, View } from 'react-native';
 import { Icon } from '@/components/Icon';
 import { ModeIcon } from '@/components/QuizParts';
 import { Button, EmptyState, Screen, Section, SegmentedControl, Separator, ToggleRow } from '@/components/ui';
+import { CloseButton } from '@/components/SheetButtons';
 import { loadPack } from '@/data/catalog';
 import { defaultQuizConfig, GAME_MODE_INFO, gameModesFor, type GameMode, type QuizConfig } from '@/lib/quiz';
+import { nativeChrome } from '@/lib/nativeChrome';
 import { useFavouriteIDs } from '@/state/hooks';
 import { useLaunch } from '@/state/launch';
 import { Fonts, usePalette } from '@/theme';
@@ -34,8 +36,9 @@ export default function QuizSetupScreen() {
 
   return (
     <Screen>
+      <CloseButton label="Cancel" />
       <Stack.Screen
-        options={{
+        options={nativeChrome ? { title: pack.title } : {
           title: pack.title,
           headerLeft: () => (
             <Pressable onPress={() => router.back()} accessibilityRole="button" hitSlop={10}>

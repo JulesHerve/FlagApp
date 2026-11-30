@@ -8,10 +8,12 @@ import { Icon } from '@/components/Icon';
 import { NicheBadge } from '@/components/NicheViews';
 import { Display } from '@/components/Specimen';
 import { Button } from '@/components/ui';
+import { CloseButton } from '@/components/SheetButtons';
 import { availableEntries } from '@/data/catalog';
 import { AppLinks } from '@/lib/links';
 import { phoneApp, storeAccount } from '@/lib/platform';
 import { formatCount, levelFromNumber } from '@/lib/niche';
+import { nativeChrome } from '@/lib/nativeChrome';
 import { showMessage } from '@/services/dialogs';
 import { clearPurchaseError, isLevelUnlocked, NICHE_UPGRADE_PRODUCT_ID, productForTier, purchase, restorePurchases, TIERS, tierForLevel, usePurchases, type Tier } from '@/services/purchases';
 import { useAppStore } from '@/state/store';
@@ -51,7 +53,7 @@ export default function PaywallScreen() {
   return (
     <ScrollView contentContainerStyle={styles.page} style={{ backgroundColor: palette.background }}>
       <Stack.Screen
-        options={{
+        options={nativeChrome ? {} : {
           headerLeft: () => (
             <Pressable onPress={() => router.back()} accessibilityRole="button" hitSlop={10}>
               <Text style={{ color: palette.link, fontFamily: Fonts.semibold, fontSize: 17 }}>Close</Text>
@@ -59,6 +61,7 @@ export default function PaywallScreen() {
           ),
         }}
       />
+      <CloseButton />
       <View style={{ alignItems: 'center', gap: 10 }}>
         <BrandMark size={72} tile />
         <Display style={{ textAlign: 'center' }}>How deep can you go?</Display>

@@ -13,6 +13,7 @@ import {
 import { DarkMapPalette, MapPalette, usePalette } from '@/theme';
 
 import { Icon } from './Icon';
+import { GlassSurface, liquidGlass } from './Glass';
 
 const geometries = new Map<string, PackGeometry>();
 
@@ -209,7 +210,25 @@ export function PackMap({ pack, fill, onTapRegion, focus, interactive = true, da
           <Animated.View style={{ flex: 1, transform: [{ translateX }, { translateY }, { scale }] }}>{map}</Animated.View>
         </GestureDetector>
       ) : map)}
-      {interactive && size && (
+      {interactive && size && (liquidGlass ? (
+        // Liquid Glass, as in Apple Maps: zoom in and out share one capsule, reset has its own.
+        <View style={styles.controls}>
+          <GlassSurface interactive style={styles.glassZoom}>
+            <Pressable onPress={() => zoomBy(1.8)} accessibilityRole="button" accessibilityLabel="Zoom in" style={styles.glassButton}>
+              <Icon name="plus" size={16} color={palette.text} />
+            </Pressable>
+            <View style={[styles.glassDivider, { backgroundColor: palette.separator }]} />
+            <Pressable onPress={() => zoomBy(1 / 1.8)} accessibilityRole="button" accessibilityLabel="Zoom out" style={styles.glassButton}>
+              <Icon name="minus" size={16} color={palette.text} />
+            </Pressable>
+          </GlassSurface>
+          <GlassSurface interactive style={styles.glassReset}>
+            <Pressable onPress={() => setView(null)} accessibilityRole="button" accessibilityLabel="Reset map" style={styles.glassButton}>
+              <Icon name="reset" size={16} color={palette.text} />
+            </Pressable>
+          </GlassSurface>
+        </View>
+      ) : (
         <View style={styles.controls}>
           {[
             { icon: 'plus', label: 'Zoom in', action: () => zoomBy(1.8) },
@@ -226,14 +245,18 @@ export function PackMap({ pack, fill, onTapRegion, focus, interactive = true, da
             </Pressable>
           ))}
         </View>
-      )}
+      ))}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: { backgroundColor: MapPalette.ocean, overflow: 'hidden' },
-  controls: { position: 'absolute', right: 8, bottom: 8, gap: 6 },
+  controls: { position: 'absolute', right: 8, bottom: 8, gap: 8, alignItems: 'center' },
+  glassZoom: { width: 40, borderRadius: 20, overflow: 'hidden' },
+  glassReset: { width: 40, height: 40, borderRadius: 20, overflow: 'hidden' },
+  glassButton: { width: 40, height: 40, alignItems: 'center', justifyContent: 'center' },
+  glassDivider: { height: StyleSheet.hairlineWidth, marginHorizontal: 9 },
   control: {
     width: 34, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center',
     shadowColor: '#000', shadowOpacity: 0.15, shadowRadius: 3, shadowOffset: { width: 0, height: 1 }, elevation: 2,

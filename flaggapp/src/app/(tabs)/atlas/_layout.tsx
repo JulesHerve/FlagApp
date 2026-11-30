@@ -1,11 +1,11 @@
 import { Stack } from 'expo-router';
 
-import { useStackOptions } from '@/components/navigation';
+import { tabRootOptions, useStackOptions } from '@/components/navigation';
 
 export default function AtlasLayout() {
   return (
     <Stack screenOptions={useStackOptions()}>
-      <Stack.Screen name="index" options={{ title: 'Atlas', headerShown: false }} />
+      <Stack.Screen name="index" options={tabRootOptions('Atlas')} />
     </Stack>
   );
 }

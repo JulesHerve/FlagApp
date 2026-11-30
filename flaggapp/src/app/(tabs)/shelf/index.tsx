@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { router, Stack } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, useWindowDimensions, View } from 'react-native';
 
@@ -12,6 +12,7 @@ import { TabTitle } from '@/components/TabTitle';
 import { Button, ProgressBar, Screen, Section, Separator } from '@/components/ui';
 import { flagDirectory, shelfFlags } from '@/data/directory';
 import { fold } from '@/lib/answerMatcher';
+import { nativeChrome } from '@/lib/nativeChrome';
 import { levelOf, shelfDepth, shelfSummary } from '@/lib/directory';
 import { formatCount, NICHE_INFO, NICHE_LEVELS, NicheLevel } from '@/lib/niche';
 import { nicheSummary } from '@/lib/niches';
@@ -54,17 +55,24 @@ export default function ShelfScreen() {
 
   return (
     <Screen>
-      <TabTitle
-        title="Favourites"
-        right={
-          <>
-            <Pressable onPress={share} accessibilityRole="button" accessibilityLabel="Share your favourites" hitSlop={10} style={[styles.round, { backgroundColor: palette.card, borderColor: palette.separator }]}>
-              <Icon name="share" size={18} color={palette.text} />
-            </Pressable>
-            <ProfileButton />
-          </>
-        }
-      />
+      {nativeChrome ? (
+        <Stack.Toolbar placement="right">
+          <Stack.Toolbar.Button icon="square.and.arrow.up" accessibilityLabel="Share your favourites" onPress={share} />
+          <Stack.Toolbar.Button icon="person.crop.circle" accessibilityLabel="You: progress, achievements and settings" onPress={() => router.push('/you')} />
+        </Stack.Toolbar>
+      ) : (
+        <TabTitle
+          title="Favourites"
+          right={
+            <>
+              <Pressable onPress={share} accessibilityRole="button" accessibilityLabel="Share your favourites" hitSlop={10} style={[styles.round, { backgroundColor: palette.card, borderColor: palette.separator }]}>
+                <Icon name="share" size={18} color={palette.text} />
+              </Pressable>
+              <ProfileButton />
+            </>
+          }
+        />
+      )}
 
       <View style={[styles.depthCard, { backgroundColor: Tinctures.sable, borderWidth: dark ? StyleSheet.hairlineWidth : 0, borderColor: palette.separator }]}>
         <View style={styles.depthTop}>

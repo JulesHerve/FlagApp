@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { router, Stack } from 'expo-router';
 import { useMemo } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -14,6 +14,7 @@ import { Caption } from '@/components/ui';
 import { catalog, dailyFlags } from '@/data/catalog';
 import { flagDirectory } from '@/data/directory';
 import { flagOfTheDay, streakSummary } from '@/lib/daily';
+import { nativeChrome } from '@/lib/nativeChrome';
 import { dexNumber } from '@/lib/directory';
 import { nicheFeed, nichePacks } from '@/lib/niches';
 import { placeOf } from '@/lib/specimen';
@@ -45,19 +46,34 @@ export default function TodayScreen() {
   return (
     <ScrollView
       style={{ flex: 1, backgroundColor: palette.background }}
-      // The page adds the safe area itself, so the date sits right under the status bar.
-      contentInsetAdjustmentBehavior="never"
-      scrollIndicatorInsets={{ top: insets.top }}
-      contentContainerStyle={[styles.page, { paddingTop: insets.top + 4 }]}>
-      <View style={styles.header}>
-        <View style={{ flex: 1 }}>
-          <Mono>{date}</Mono>
-          <Display style={{ fontSize: 34, lineHeight: 38 }}>Today</Display>
+      // iOS: under the native bar, which insets the page. Elsewhere the page adds the safe
+      // area itself, so the date sits right under the status bar.
+      contentInsetAdjustmentBehavior={nativeChrome ? 'automatic' : 'never'}
+      scrollIndicatorInsets={nativeChrome ? undefined : { top: insets.top }}
+      contentContainerStyle={[styles.page, !nativeChrome && { paddingTop: insets.top + 4 }]}>
+      {nativeChrome ? (
+        <>
+          {/* The large title "Today" is the navigation bar's; Settings and You are its buttons. */}
+          <Stack.Toolbar placement="right">
+            <Stack.Toolbar.Button icon="slider.horizontal.3" accessibilityLabel="Settings" onPress={() => router.push('/you/account')} />
+            <Stack.Toolbar.Button icon="person.crop.circle" accessibilityLabel="You: progress, achievements and settings" onPress={() => router.push('/you')} />
+          </Stack.Toolbar>
+          <View style={styles.header}>
+            <Mono style={{ flex: 1 }}>{date}</Mono>
+            <StreakPill />
+          </View>
+        </>
+      ) : (
+        <View style={styles.header}>
+          <View style={{ flex: 1 }}>
+            <Mono>{date}</Mono>
+            <Display style={{ fontSize: 34, lineHeight: 38 }}>Today</Display>
+          </View>
+          <StreakPill />
+          <SettingsButton />
+          <ProfileButton />
         </View>
-        <StreakPill />
-        <SettingsButton />
-        <ProfileButton />
-      </View>
+      )}
 
       {specimen && (
         <View style={{ gap: 10 }}>

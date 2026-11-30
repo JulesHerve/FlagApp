@@ -1,9 +1,11 @@
 import { Tabs } from 'expo-router';
+import { NativeTabs } from 'expo-router/native-tabs';
 import type { ComponentProps } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Icon } from '@/components/Icon';
 import { haptics } from '@/lib/haptics';
+import { nativeChrome } from '@/lib/nativeChrome';
 import { Fonts, usePalette } from '@/theme';
 
 type BottomTabBarProps = Parameters<NonNullable<ComponentProps<typeof Tabs>['tabBar']>>[0];
@@ -16,7 +18,7 @@ const TABS: Record<string, { label: string; icon: string; active: string }> = {
   shelf: { label: 'Favourites', icon: 'heart', active: 'heartFill' },
 };
 
-/** The tab bar: white, with an Or pill behind the active tab's icon. */
+/** Android and the web: a white tab bar, with an Or pill behind the active tab's icon. */
 function TabBar({ state, navigateToTab, insets }: BottomTabBarProps) {
   const palette = usePalette();
   return (
@@ -49,7 +51,40 @@ function TabBar({ state, navigateToTab, insets }: BottomTabBarProps) {
   );
 }
 
+/**
+ * iOS: the system tab bar (UITabBarController). On iOS 26 and later it floats in Liquid Glass
+ * and shrinks while you scroll down a page, as Apple's own apps do. Selected tabs take the
+ * app's tint (Sable, or Or in dark mode) and labels stay in Bricolage.
+ */
+function NativeTabsLayout() {
+  const palette = usePalette();
+  return (
+    <NativeTabs
+      tintColor={palette.tint}
+      minimizeBehavior="onScrollDown"
+      labelStyle={{ fontFamily: Fonts.semibold, fontSize: 11 }}>
+      <NativeTabs.Trigger name="(today)">
+        <NativeTabs.Trigger.Icon sf={{ default: 'flag', selected: 'flag.fill' }} />
+        <NativeTabs.Trigger.Label>Today</NativeTabs.Trigger.Label>
+      </NativeTabs.Trigger>
+      <NativeTabs.Trigger name="learn">
+        <NativeTabs.Trigger.Icon sf={{ default: 'book', selected: 'book.fill' }} />
+        <NativeTabs.Trigger.Label>Learn</NativeTabs.Trigger.Label>
+      </NativeTabs.Trigger>
+      <NativeTabs.Trigger name="atlas">
+        <NativeTabs.Trigger.Icon sf={{ default: 'globe.europe.africa', selected: 'globe.europe.africa.fill' }} />
+        <NativeTabs.Trigger.Label>Atlas</NativeTabs.Trigger.Label>
+      </NativeTabs.Trigger>
+      <NativeTabs.Trigger name="shelf">
+        <NativeTabs.Trigger.Icon sf={{ default: 'heart', selected: 'heart.fill' }} />
+        <NativeTabs.Trigger.Label>Favourites</NativeTabs.Trigger.Label>
+      </NativeTabs.Trigger>
+    </NativeTabs>
+  );
+}
+
 export default function TabsLayout() {
+  if (nativeChrome) return <NativeTabsLayout />;
   return (
     <Tabs tabBar={(props) => <TabBar {...props} />} screenOptions={{ headerShown: false }}>
       <Tabs.Screen name="(today)" />

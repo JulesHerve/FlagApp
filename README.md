@@ -11,6 +11,17 @@ Every flag is ranked by its depth: how niche it is.
 throughout (see *Design system* below). Flags are shown as catalogue specimens with a notched depth tag. Today's specimen, the share image and
 the widget put the flag on a *colour field*: its own main colour, with white or ink text.
 
+**On iPhone the frame is native**, following Apple's Human Interface Guidelines: the system
+tab bar (it shrinks while you scroll down), navigation bars with large titles that fold away as
+you scroll, toolbar buttons and the system search bar (Learn), ✕ and ✓ buttons in sheets, and
+long-press previews with a menu on packs. Built with Xcode 26 or later, these are drawn in
+**Liquid Glass**, as are the controls that float over content (the map's zoom buttons, the
+quiz's top bar, via `expo-glass-effect`); content itself (cards, flags, answer buttons) keeps
+the Flag Hunter look and Bricolage everywhere. Android and the web keep the custom tab bar and
+in-page titles. The switch is `src/lib/nativeChrome.ts`; the pieces are `src/app/(tabs)/_layout.tsx`
+(tab bar), `src/components/navigation.ts` (bars), `src/components/SheetButtons.tsx` and
+`src/components/Glass.tsx`.
+
 It's a React Native app built with [Expo](https://expo.dev) in [`flaggapp/`](flaggapp), with
 a native WidgetKit home-screen widget in [`flaggapp/targets/widget`](flaggapp/targets/widget).
 `npx expo prebuild` generates the Xcode project, which you open and run in Xcode like any iOS

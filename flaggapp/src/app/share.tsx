@@ -7,6 +7,7 @@ import { captureRef } from 'react-native-view-shot';
 import { NicheBadge } from '@/components/NicheViews';
 import { PackMap } from '@/components/PackMap';
 import { Button, Caption, EmptyState, Screen } from '@/components/ui';
+import { CloseButton } from '@/components/SheetButtons';
 import { loadPack, packLevel } from '@/data/catalog';
 import { Mastery, MASTERY_COLORS, MASTERY_LEVELS, MASTERY_TITLES } from '@/lib/srs';
 import { usePackMastery } from '@/state/hooks';
@@ -47,6 +48,7 @@ export default function ShareScreen() {
   return (
     <Screen>
       <Stack.Screen options={{ title: 'Share' }} />
+      <CloseButton />
       <View ref={card} collapsable={false} style={styles.card}>
         <View style={styles.cardHeader}>
           <View style={{ flex: 1 }}>

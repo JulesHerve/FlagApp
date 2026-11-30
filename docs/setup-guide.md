@@ -18,7 +18,9 @@ Run, for the iPhone Simulator or your own iPhone. No Expo Go needed.
 
 1. **Xcode**: install it from the Mac App Store (it's large). Open it once, accept the
    licence, and when it asks which platforms to install, tick **iOS**. (Later: Xcode →
-   Settings → Components.)
+   Settings → Components.) Use Xcode 26 or later: the tab bar, navigation bars and buttons
+   are drawn in Liquid Glass only when the app is built with the iOS 26 SDK (or newer) and
+   run on iOS 26 or later; on older iPhones they fall back to the standard iOS look.
 2. **Homebrew**, a tool installer. Open **Terminal** (⌘-Space, type Terminal) and paste:
 
    ```sh

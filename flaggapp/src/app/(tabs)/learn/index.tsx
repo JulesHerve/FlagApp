@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { router, Stack } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, useWindowDimensions, View } from 'react-native';
 
@@ -16,6 +16,7 @@ import { flagDirectory } from '@/data/directory';
 import type { CatalogEntry } from '@/data/types';
 import { fold } from '@/lib/answerMatcher';
 import { matchesSearch } from '@/lib/browse';
+import { nativeChrome } from '@/lib/nativeChrome';
 import type { DirectoryFlag } from '@/lib/directory';
 import { nichePacks } from '@/lib/niches';
 import { usePackProgress } from '@/state/hooks';
@@ -109,27 +110,42 @@ export default function LearnScreen() {
       contentContainerStyle={styles.page}
       contentInsetAdjustmentBehavior="automatic"
       keyboardShouldPersistTaps="handled">
-      <TabTitle
-        title="Learn"
-        right={
-          <>
-            <Pressable
-              onPress={() => {
-                setSearching(!searching);
-                setQuery('');
-              }}
-              accessibilityRole="button"
-              accessibilityLabel={searching ? 'Close search' : 'Search a flag, place or pack'}
-              hitSlop={6}
-              style={({ pressed }) => [styles.round, { backgroundColor: searching ? palette.tintFill : palette.card, borderColor: searching ? palette.tintFill : palette.separator, opacity: pressed ? 0.6 : 1 }]}>
-              <Icon name={searching ? 'xmark' : 'magnifier'} size={18} color={searching ? palette.onTint : palette.text} />
-            </Pressable>
-            <ProfileButton />
-          </>
-        }
-      />
+      {nativeChrome ? (
+        <>
+          {/* iOS: the system search bar (pull down to reveal it) and the You button, in the navigation bar. */}
+          <Stack.SearchBar
+            placeholder="Search a flag, place or pack"
+            autoCapitalize="none"
+            onChangeText={(event) => setQuery(event.nativeEvent.text)}
+            onCancelButtonPress={() => setQuery('')}
+          />
+          <Stack.Toolbar placement="right">
+            <Stack.Toolbar.Button icon="person.crop.circle" accessibilityLabel="You: progress, achievements and settings" onPress={() => router.push('/you')} />
+          </Stack.Toolbar>
+        </>
+      ) : (
+        <TabTitle
+          title="Learn"
+          right={
+            <>
+              <Pressable
+                onPress={() => {
+                  setSearching(!searching);
+                  setQuery('');
+                }}
+                accessibilityRole="button"
+                accessibilityLabel={searching ? 'Close search' : 'Search a flag, place or pack'}
+                hitSlop={6}
+                style={({ pressed }) => [styles.round, { backgroundColor: searching ? palette.tintFill : palette.card, borderColor: searching ? palette.tintFill : palette.separator, opacity: pressed ? 0.6 : 1 }]}>
+                <Icon name={searching ? 'xmark' : 'magnifier'} size={18} color={searching ? palette.onTint : palette.text} />
+              </Pressable>
+              <ProfileButton />
+            </>
+          }
+        />
+      )}
 
-      {searching && (
+      {!nativeChrome && searching && (
         <View style={[styles.search, { backgroundColor: palette.card, borderColor: palette.separator }]}>
           <Icon name="magnifier" size={16} color={palette.secondaryText} />
           <TextInput

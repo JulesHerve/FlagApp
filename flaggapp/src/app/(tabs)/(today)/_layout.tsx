@@ -1,11 +1,11 @@
 import { Stack } from 'expo-router';
 
-import { useStackOptions } from '@/components/navigation';
+import { tabRootOptions, useStackOptions } from '@/components/navigation';
 
 export default function TodayLayout() {
   return (
     <Stack screenOptions={useStackOptions()}>
-      <Stack.Screen name="index" options={{ headerShown: false }} />
+      <Stack.Screen name="index" options={tabRootOptions('Today')} />
     </Stack>
   );
 }
