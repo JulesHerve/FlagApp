@@ -14,6 +14,7 @@ Usage:
   cd tools && npm install && python3 build_packs.py [pack-id ...]
 """
 
+import hashlib
 import json
 import math
 import os
@@ -780,16 +781,45 @@ def flag_for_country(built, iso):
     return None
 
 
+# The flag of the day is always niche, whatever the player's own level: Niche (40) or deeper.
+DAILY_MIN_NICHE = 40
+# A year of flags (so none repeats for a year), spread over as many packs as possible.
+DAILY_COUNT = 365
+
+
 def build_flag_of_the_day(built):
-    """Flags the home-screen widget cycles through (its bundle has these folders only)."""
+    """Flags the flag of the day (and the home-screen widgets, which bundle just these
+    images) cycles through: niche flags from every pack, taken in turn from each pack so
+    no pack dominates, flags with a note first."""
+    by_pack = {}
+    seen_assets, seen_names = set(), set()
+    for pack_id in sorted(built):
+        pack = built[pack_id]
+        candidates = []
+        for region in pack.get("regions", []):
+            asset = region["flag"].get("asset")
+            if not asset or region.get("excludeFromQuiz") or region.get("niche", 0) < DAILY_MIN_NICHE:
+                continue
+            candidates.append({"name": region["name"], "asset": asset, "packID": pack_id,
+                               "regionID": region["id"], "packTitle": pack["title"], "note": region.get("note"),
+                               "niche": region.get("niche"), "nicheRank": region.get("nicheRank")})
+        # Flags with a story first; otherwise a fixed, even spread through the pack.
+        candidates.sort(key=lambda f: (f["note"] is None, hashlib.sha1(f["asset"].encode()).hexdigest()))
+        if candidates:
+            by_pack[pack_id] = candidates
     flags = []
-    for pack_id in ("world-countries", "territories"):
-        pack = built.get(pack_id)
-        for region in (pack or {}).get("regions", []):
-            if "asset" in region["flag"] and not region.get("excludeFromQuiz"):
-                flags.append({"name": region["name"], "asset": region["flag"]["asset"], "packID": pack_id,
-                              "regionID": region["id"], "packTitle": pack["title"], "note": region.get("note"),
-                              "niche": region.get("niche"), "nicheRank": region.get("nicheRank")})
+    while len(flags) < DAILY_COUNT and any(by_pack.values()):
+        for pack_id in sorted(by_pack):
+            while by_pack[pack_id]:
+                flag = by_pack[pack_id].pop(0)
+                if flag["asset"] in seen_assets or flag["name"].lower() in seen_names:
+                    continue
+                seen_assets.add(flag["asset"])
+                seen_names.add(flag["name"].lower())
+                flags.append(flag)
+                break
+            if len(flags) == DAILY_COUNT:
+                break
     return sorted(({k: v for k, v in f.items() if v is not None} for f in flags), key=lambda f: f["asset"])
 
 
