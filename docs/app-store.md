@@ -162,7 +162,7 @@ HOW TO USE IT (no account needed)
 5. Widgets: Flag of the Day and Daily Streak can be added from the Home Screen.
 
 PAID FEATURES (three non-consumable in-app purchases)
-Uncommon unlocks the Regional and Niche packs. Niche unlocks the Deep cut and Singular packs and includes Uncommon. Niche Upgrade is only offered to people who already own Uncommon. To see them: open any locked pack (for example "Japan - Prefectures") and tap Unlock, or go to You (person button on Today) > Account & settings > "Go deeper: unlock more packs". Free: the Known packs, the daily challenge and the flag of the day. Restore purchases is in Account & settings.
+Uncommon unlocks the Regional and Niche packs. Niche unlocks the Deep cut and Singular packs and includes Uncommon. Niche Upgrade is only offered to people who already own Uncommon. To see them: open any locked pack (for example "Japan - Prefectures") and tap Unlock, or tap the person button (top right) to open Account & settings > "Go deeper: unlock more packs". Free: the Known packs, the daily challenge and the flag of the day. Restore purchases is in Account & settings.
 
 ACCOUNT (optional)
 Sign in with Apple, Google or email, under You > Account & settings. It only syncs favourites and progress between devices. Account deletion: Account & settings > Delete account (deletes the account and all synced data).

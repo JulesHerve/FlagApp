@@ -290,11 +290,12 @@ open ios/FlagHunter.xcworkspace     # set your Team for both targets, then press
 **Tabs**
 
 - **Today**: your streak (a flame and day count by the person button), the flag of the day
-  on its colour field (the same for everyone) with its depth, ladder and "more niche than
+  on its colour field (the same for everyone, and always Niche or deeper: a year of flags
+  taken in turn from every pack, regardless of your own level) with its depth, ladder and "more niche than
   X%", *Add to favourites* and share, then the daily challenge with the streak panel (current and
   best streak, the last seven days, the next streak goal), then *From your niches* (eight
-  flags a day from the kinds of flag you follow). The gear opens Account & settings; the
-  person button opens **You**.
+  flags a day from the kinds of flag you follow). The person button opens Account & settings;
+  the sliders button opens **You** (streak, progress and achievements).
 - **Learn**: a dark *Continue* card for the pack you're furthest into (with a play button
   straight into a quiz), then *Browse*: every kind of flag (Countries, States & provinces,
   Counties & shires, Cities & towns, Islands, Historical, Peoples & disputed lands,
