@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { router, Stack } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, useWindowDimensions, View } from 'react-native';
 
@@ -14,6 +14,7 @@ import { Button, Caption, Separator } from '@/components/ui';
 import { catalog, catalogEntry, loadPack, showsMap } from '@/data/catalog';
 import { directoryFlag, flagDirectory } from '@/data/directory';
 import { fold } from '@/lib/answerMatcher';
+import { nativeChrome } from '@/lib/nativeChrome';
 import { ATLAS_TIERS, atlasPacks, learnedByPack, packsByLearned, type AtlasTier } from '@/lib/atlas';
 import type { DirectoryFlag } from '@/lib/directory';
 import { placeOf } from '@/lib/specimen';
@@ -70,7 +71,13 @@ export default function AtlasScreen() {
       contentContainerStyle={styles.page}
       contentInsetAdjustmentBehavior="automatic"
       keyboardShouldPersistTaps="handled">
-      <TabTitle title="Atlas" right={<ProfileButton />} />
+      {nativeChrome ? (
+        <Stack.Toolbar placement="right">
+          <Stack.Toolbar.Button icon="person.crop.circle" accessibilityLabel="You: progress, achievements and settings" onPress={() => router.push('/you')} />
+        </Stack.Toolbar>
+      ) : (
+        <TabTitle title="Atlas" right={<ProfileButton />} />
+      )}
       <View style={styles.depthHeader}>
         <Mono style={{ fontSize: 13 }}>Zoom level</Mono>
         <Text style={{ fontFamily: Fonts.semibold, fontSize: 13, color: palette.secondaryText }}>

@@ -1,8 +1,9 @@
-import { router } from 'expo-router';
+import { Link, router } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { entryLevel } from '@/data/catalog';
 import type { CatalogEntry } from '@/data/types';
+import { nativeChrome } from '@/lib/nativeChrome';
 import { useIsLocked } from '@/state/hooks';
 import { Fonts, swatchFor, usePalette } from '@/theme';
 
@@ -48,11 +49,36 @@ export function PackRow({ entry, progress }: { entry: CatalogEntry; progress?: n
     </View>
   );
   if (!entry.available) return content;
+  const label = `${entry.title}${isLocked ? ', locked' : ''}, ${Math.round((progress ?? 0) * 100)} percent learned`;
+  if (nativeChrome) {
+    // iOS: a link with the system's long-press preview of the pack and a menu of shortcuts.
+    return (
+      <Link href={{ pathname: '/learn/pack/[id]', params: { id: entry.id } }} asChild>
+        <Link.Trigger>
+          <Pressable accessibilityRole="button" accessibilityLabel={label} style={({ pressed }) => ({ backgroundColor: pressed ? palette.fill : 'transparent' })}>
+            {content}
+          </Pressable>
+        </Link.Trigger>
+        <Link.Preview />
+        <Link.Menu>
+          {isLocked ? (
+            <Link.MenuAction
+              title="Unlock"
+              icon="lock.open"
+              onPress={() => router.push({ pathname: '/paywall', params: { level: String(entryLevel(entry)) } })}
+            />
+          ) : (
+            <Link.MenuAction title="Play" icon="play.fill" onPress={() => router.push({ pathname: '/quiz-setup', params: { packId: entry.id } })} />
+          )}
+        </Link.Menu>
+      </Link>
+    );
+  }
   return (
     <Pressable
       onPress={() => router.push({ pathname: '/learn/pack/[id]', params: { id: entry.id } })}
       accessibilityRole="button"
-      accessibilityLabel={`${entry.title}${isLocked ? ', locked' : ''}, ${Math.round((progress ?? 0) * 100)} percent learned`}
+      accessibilityLabel={label}
       style={({ pressed }) => ({ backgroundColor: pressed ? palette.fill : 'transparent' })}>
       {content}
     </Pressable>

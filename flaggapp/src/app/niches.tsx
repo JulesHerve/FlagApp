@@ -1,9 +1,11 @@
+import { nativeChrome } from '@/lib/nativeChrome';
 import { router, Stack } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, Text } from 'react-native';
 
 import { NichePicker } from '@/components/NichePicker';
 import { Caption, Screen } from '@/components/ui';
+import { DoneButton } from '@/components/SheetButtons';
 import { useAppStore } from '@/state/store';
 import { Fonts, usePalette } from '@/theme';
 
@@ -16,8 +18,15 @@ export default function NichesScreen() {
 
   return (
     <Screen contentStyle={{ gap: 16 }}>
+      <DoneButton
+        disabled={selected.length === 0}
+        onPress={() => {
+          setNiches(selected);
+          router.back();
+        }}
+      />
       <Stack.Screen
-        options={{
+        options={nativeChrome ? {} : {
           headerRight: () => (
             <Pressable
               onPress={() => {

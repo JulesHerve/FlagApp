@@ -8,6 +8,7 @@ import { NicheMeter, NicheSummary } from '@/components/NicheViews';
 import { Bunting, Pennant } from '@/components/Pennant';
 import { StreakHero } from '@/components/TodayCards';
 import { ProgressBar, Row, Screen, Section, Separator, ValueRow } from '@/components/ui';
+import { DoneButton } from '@/components/SheetButtons';
 import { catalog, findRegion, nicheIndex, packSizes, parseRegionKey } from '@/data/catalog';
 import { shelfStats } from '@/data/directory';
 import { achievementProgress, ACHIEVEMENTS, computeStats, groupOf, type AchievementStats } from '@/lib/achievements';
@@ -47,6 +48,7 @@ export default function YouScreen() {
 
   return (
     <Screen>
+      <DoneButton />
       <View style={[styles.streak, { backgroundColor: palette.card }]}>
         <StreakHero />
       </View>

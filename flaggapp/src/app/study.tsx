@@ -9,11 +9,13 @@ import { QuizFlag } from '@/components/QuizParts';
 import { ShelfButton } from '@/components/ShelfButton';
 import { Display, Mono } from '@/components/Specimen';
 import { Button, EmptyState, ProgressBar, StatTile } from '@/components/ui';
+import { CloseButton } from '@/components/SheetButtons';
 import { isQuizzable, type Region } from '@/data/catalog';
 import { levelForScore } from '@/lib/niche';
 import { pickRegions } from '@/lib/quiz';
 import { STUDY_MODE } from '@/lib/records';
 import { ReviewGrade } from '@/lib/srs';
+import { nativeChrome } from '@/lib/nativeChrome';
 import { recordResult, recordReview } from '@/services/activity';
 import { useLaunch } from '@/state/launch';
 import { statesForPack, useAppStore } from '@/state/store';
@@ -72,7 +74,12 @@ export default function StudyScreen() {
     router.back();
   };
 
-  const header = (
+  const header = nativeChrome ? (
+    <>
+      <Stack.Screen options={{ title: launch.pack.title }} />
+      <CloseButton onPress={close} label="End study session" />
+    </>
+  ) : (
     <Stack.Screen
       options={{
         title: launch.pack.title,

@@ -11,6 +11,7 @@ import { Icon } from '@/components/Icon';
 import { NicheBadge, NicheSummary } from '@/components/NicheViews';
 import { PackMap } from '@/components/PackMap';
 import { Button, EmptyState, ProgressBar, StatTile } from '@/components/ui';
+import { GlassSurface } from '@/components/Glass';
 import { catalog, catalogEntry, entryLevel, type Region } from '@/data/catalog';
 import { haptics } from '@/lib/haptics';
 import {
@@ -169,14 +170,18 @@ function QuizHeader({ state, now, onClose }: { state: QuizState; now: number; on
   return (
     <View style={styles.header}>
       <View style={styles.headerRow}>
-        <Pressable onPress={onClose} accessibilityRole="button" accessibilityLabel="End quiz" hitSlop={8}
-          style={[styles.roundButton, { backgroundColor: palette.card, borderColor: palette.separator }]}>
-          <Icon name="xmark" size={15} color={palette.text} />
-        </Pressable>
-        <View style={[styles.counter, { backgroundColor: palette.card, borderColor: palette.separator }]} accessible accessibilityLabel={`${correctCount(state)} correct`}>
-          <Icon name="checkmark" size={14} color={palette.text} />
-          <Text style={[styles.headerText, { color: palette.text }]}>{correctCount(state)}</Text>
-        </View>
+        {/* The quiz's toolbar: Liquid Glass on iOS 26 and later, white pills elsewhere. */}
+        <GlassSurface interactive style={styles.glassRound} fallbackStyle={[styles.bordered, { backgroundColor: palette.card, borderColor: palette.separator }]}>
+          <Pressable onPress={onClose} accessibilityRole="button" accessibilityLabel="End quiz" hitSlop={8} style={styles.fill}>
+            <Icon name="xmark" size={15} color={palette.text} />
+          </Pressable>
+        </GlassSurface>
+        <GlassSurface style={styles.glassCounter} fallbackStyle={[styles.bordered, { backgroundColor: palette.card, borderColor: palette.separator }]}>
+          <View style={styles.counterInner} accessible accessibilityLabel={`${correctCount(state)} correct`}>
+            <Icon name="checkmark" size={14} color={palette.text} />
+            <Text style={[styles.headerText, { color: palette.text }]}>{correctCount(state)}</Text>
+          </View>
+        </GlassSurface>
         <View style={{ flex: 1, alignItems: 'center' }}>
           {state.config.isSprint ? (
             <Text style={[styles.headerText, { color: remaining <= 10 ? palette.danger : palette.text }]}>{remaining}s</Text>
@@ -186,10 +191,15 @@ function QuizHeader({ state, now, onClose }: { state: QuizState; now: number; on
             </Text>
           )}
         </View>
-        <View style={[styles.counter, { backgroundColor: hot ? palette.tintFill : palette.card, borderColor: hot ? palette.tintFill : palette.separator }]} accessible accessibilityLabel={`Streak ${state.streak}`}>
-          <Icon name="flame" size={14} color={hot ? palette.onTint : palette.secondaryText} />
-          <Text style={[styles.headerText, { color: hot ? palette.onTint : palette.text }]}>{state.streak}</Text>
-        </View>
+        <GlassSurface
+          style={styles.glassCounter}
+          tintColor={hot ? palette.tintFill : undefined}
+          fallbackStyle={[styles.bordered, { backgroundColor: hot ? palette.tintFill : palette.card, borderColor: hot ? palette.tintFill : palette.separator }]}>
+          <View style={styles.counterInner} accessible accessibilityLabel={`Streak ${state.streak}`}>
+            <Icon name="flame" size={14} color={hot ? palette.onTint : palette.secondaryText} />
+            <Text style={[styles.headerText, { color: hot ? palette.onTint : palette.text }]}>{state.streak}</Text>
+          </View>
+        </GlassSurface>
       </View>
       {!state.config.isSprint && <ProgressBar value={quizProgress(state)} color={palette.ink} height={6} />}
       <Text style={[styles.eyebrow, { color: palette.secondaryText }]} numberOfLines={1}>
@@ -615,6 +625,11 @@ const styles = StyleSheet.create({
   headerText: { fontFamily: Fonts.bold, fontSize: 16, fontVariant: ['tabular-nums'] },
   roundButton: { width: 40, height: 40, borderRadius: 20, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   counter: { flexDirection: 'row', alignItems: 'center', gap: 5, borderRadius: 999, borderWidth: 1, paddingHorizontal: 12, height: 40 },
+  glassRound: { width: 40, height: 40, borderRadius: 20 },
+  glassCounter: { height: 40, borderRadius: 20 },
+  counterInner: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingHorizontal: 12, height: 40 },
+  bordered: { borderWidth: 1 },
+  fill: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   eyebrow: { fontFamily: Fonts.semibold, fontSize: 13, textAlign: 'center' },
   prompt: { fontFamily: Fonts.bold, fontSize: 24, letterSpacing: -0.5, textAlign: 'center' },
   optionRow: { flexDirection: 'row', alignItems: 'center', alignSelf: 'stretch', gap: 10 },

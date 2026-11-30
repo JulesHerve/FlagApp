@@ -6,6 +6,7 @@ import { captureRef } from 'react-native-view-shot';
 import { Fonts } from '@/theme';
 
 import { BrandMark } from './Brand';
+import { CloseButton } from './SheetButtons';
 import { Chip } from './Specimen';
 import { Button, Caption, Screen } from './ui';
 
@@ -57,6 +58,7 @@ export function ShareCardPicker({ cards, title }: { cards: ShareCard[]; title: s
 
   return (
     <Screen contentStyle={{ gap: 14 }}>
+      <CloseButton />
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingHorizontal: 16 }} style={{ marginHorizontal: -16 }}>
         {cards.map((card, i) => (
           <Chip key={card.name} label={card.name} selected={i === index} onPress={() => select(i)} />

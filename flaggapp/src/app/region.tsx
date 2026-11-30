@@ -11,12 +11,14 @@ import { PackMap } from '@/components/PackMap';
 import { AddToShelfButton } from '@/components/ShelfButton';
 import { Mono } from '@/components/Specimen';
 import { EmptyState, Section, Separator, ValueRow } from '@/components/ui';
+import { CloseButton } from '@/components/SheetButtons';
 import { catalog, findRegion, loadPack, regionKey, showsMap } from '@/data/catalog';
 import { directoryFlag, flagDirectory, flagShape, flagSignatures } from '@/data/directory';
 import { dexNumber } from '@/lib/directory';
 import { formatCount } from '@/lib/niche';
 import { flagRatio, lookalikes, placeOf, tincturesOf } from '@/lib/specimen';
 import { MASTERY_TITLES, masteryOf } from '@/lib/srs';
+import { nativeChrome } from '@/lib/nativeChrome';
 import { useAppStore } from '@/state/store';
 import { Fonts, MapPalette, usePalette } from '@/theme';
 
@@ -44,8 +46,18 @@ export default function RegionScreen() {
 
   return (
     <View style={{ flex: 1, backgroundColor: palette.background }}>
+      {nativeChrome && (
+        <Stack.Toolbar placement="right">
+          <Stack.Toolbar.Button
+            icon="square.and.arrow.up"
+            accessibilityLabel="Share this flag"
+            onPress={() => router.push({ pathname: '/share-flag', params: { packId: pack.id, regionId: region.id } })}
+          />
+        </Stack.Toolbar>
+      )}
+      <CloseButton />
       <Stack.Screen
-        options={{
+        options={nativeChrome ? { headerTitle: () => <Mono>{number ?? ''}</Mono> } : {
           headerTitle: () => <Mono>{number ?? ''}</Mono>,
           headerLeft: () => (
             <Pressable onPress={() => router.back()} accessibilityRole="button" accessibilityLabel="Close" hitSlop={10} style={[styles.headerButton, { backgroundColor: palette.card, borderColor: palette.separator }]}>
