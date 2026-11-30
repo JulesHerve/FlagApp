@@ -33,7 +33,6 @@ export interface QuizConfig {
   questionCount: number | null;
   /** A 60-second sprint: answer as many as you can. */
   isSprint: boolean;
-  favouritesOnly: boolean;
   /** Wrong answers are asked again at the end of the round. */
   retryMistakes: boolean;
   /** Ask exactly these regions, in this order (used by the daily challenge). */
@@ -49,7 +48,6 @@ export function defaultQuizConfig(overrides: Partial<QuizConfig> = {}): QuizConf
     mode: 'flagToName',
     questionCount: 10,
     isSprint: false,
-    favouritesOnly: false,
     retryMistakes: true,
     fixedRegionIDs: null,
     isDaily: false,

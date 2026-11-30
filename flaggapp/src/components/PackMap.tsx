@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { Animated, Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import {
-  GestureDetector, usePanGesture, usePinchGesture, useSimultaneousGestures, useTapGesture,
+  GestureDetector, useExclusiveGestures, usePanGesture, usePinchGesture, useSimultaneousGestures, useTapGesture,
 } from 'react-native-gesture-handler';
 import Svg, { Circle, Path } from 'react-native-svg';
 
@@ -42,6 +42,11 @@ interface Props {
   interactive?: boolean;
   /** Draw on Sable, for the Atlas's dark map card. */
   dark?: boolean;
+  /**
+   * Called with true while a finger is on the map and false when it lifts, so a scrolling
+   * page around it can stop scrolling and leave the drag to the map.
+   */
+  onTouchingChange?: (touching: boolean) => void;
   style?: StyleProp<ViewStyle>;
 }
 
@@ -49,7 +54,7 @@ interface Props {
  * A pack's regions drawn as an "atlas" map: no base-map labels to give answers away, and a
  * coarse land layer underneath for context. Pinch to zoom, drag to pan, tap a region.
  */
-export function PackMap({ pack, fill, onTapRegion, focus, interactive = true, dark = false, style }: Props) {
+export function PackMap({ pack, fill, onTapRegion, focus, interactive = true, dark = false, onTouchingChange, style }: Props) {
   const palette = usePalette();
   const colours = dark ? { ...MapPalette, ...DarkMapPalette } : MapPalette;
   const geometry = geometryFor(pack);
@@ -127,7 +132,7 @@ export function PackMap({ pack, fill, onTapRegion, focus, interactive = true, da
   const pan = usePanGesture({
     runOnJS: true,
     enabled: interactive,
-    minDistance: 6,
+    minDistance: 4,
     onActivate: () => {
       gesture.current.panBaseX = 0;
       gesture.current.panBaseY = 0;
@@ -143,6 +148,8 @@ export function PackMap({ pack, fill, onTapRegion, focus, interactive = true, da
   const tap = useTapGesture({
     runOnJS: true,
     enabled: interactive && onTapRegion != null,
+    // A tap is a tap: a finger that moves is panning, and never opens a region.
+    maxDistance: 8,
     onActivate: (event) => {
       if (!current || !onTapRegion) return;
       const x = current.x + event.x / current.scale;
@@ -151,7 +158,8 @@ export function PackMap({ pack, fill, onTapRegion, focus, interactive = true, da
     },
   });
 
-  const gestures = useSimultaneousGestures(pinch, pan, tap);
+  // Pinch and pan together; a tap only counts once both have failed (the finger didn't move).
+  const gestures = useExclusiveGestures(useSimultaneousGestures(pinch, pan), tap);
 
   const zoomBy = (factor: number) => {
     if (!size || !current) return;
@@ -204,6 +212,9 @@ export function PackMap({ pack, fill, onTapRegion, focus, interactive = true, da
           setAppliedFocus(null);
         }
       }}
+      onTouchStart={interactive && onTouchingChange ? () => onTouchingChange(true) : undefined}
+      onTouchEnd={interactive && onTouchingChange ? () => onTouchingChange(false) : undefined}
+      onTouchCancel={interactive && onTouchingChange ? () => onTouchingChange(false) : undefined}
       accessibilityLabel={`Map of ${pack.title}`}>
       {map && (interactive ? (
         <GestureDetector gesture={gestures}>

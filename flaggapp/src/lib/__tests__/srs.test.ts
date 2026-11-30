@@ -37,5 +37,20 @@ test('mastery buckets', () => {
   expect(masteryOf(initialReviewState(now))).toBe(Mastery.New);
   expect(masteryOf({ intervalDays: 1, lastReviewed: now })).toBe(Mastery.Learning);
   expect(masteryOf({ intervalDays: 6, lastReviewed: now })).toBe(Mastery.Familiar);
-  expect(masteryOf({ intervalDays: 30, lastReviewed: now })).toBe(Mastery.Mastered);
+  expect(masteryOf({ intervalDays: 30, lastReviewed: now, typed: true })).toBe(Mastery.Mastered);
+});
+
+test('only a typed answer can make a flag Mastered', () => {
+  let state = initialReviewState(0);
+  // Multiple choice only: the interval grows past three weeks, but it stays Familiar.
+  for (let i = 0; i < 5; i++) state = review(state, ReviewGrade.Good, i);
+  expect(state.intervalDays).toBeGreaterThanOrEqual(21);
+  expect(masteryOf(state)).toBe(Mastery.Familiar);
+  // Typing the name correctly masters it.
+  state = review(state, ReviewGrade.Good, 10, true);
+  expect(masteryOf(state)).toBe(Mastery.Mastered);
+  // A wrong answer takes it back, and a multiple-choice answer alone can't restore it.
+  state = review(state, ReviewGrade.Again, 11);
+  for (let i = 0; i < 6; i++) state = review(state, ReviewGrade.Good, 12 + i);
+  expect(masteryOf(state)).toBe(Mastery.Familiar);
 });

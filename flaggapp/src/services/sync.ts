@@ -279,6 +279,7 @@ export function reviewData(record: ReviewRecord): DocumentData {
     incorrect: record.incorrect,
   };
   if (record.lastReviewed != null) data.lastReviewed = seconds(record.lastReviewed);
+  if (record.typed) data.typed = true;
   return data;
 }
 
@@ -297,6 +298,7 @@ export function reviewFromData(data: DocumentData): ReviewRecord | null {
     lastReviewed: ms(data.lastReviewed),
     correct: typeof data.correct === 'number' ? data.correct : 0,
     incorrect: typeof data.incorrect === 'number' ? data.incorrect : 0,
+    typed: data.typed === true,
   };
 }
 

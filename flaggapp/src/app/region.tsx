@@ -7,20 +7,19 @@ import { ColourFieldCard } from '@/components/ColourField';
 import { FlagCard } from '@/components/FlagCard';
 import { Icon } from '@/components/Icon';
 import { NicheSummary } from '@/components/NicheViews';
-import { PackMap } from '@/components/PackMap';
 import { AddToShelfButton } from '@/components/ShelfButton';
 import { Mono } from '@/components/Specimen';
 import { EmptyState, Section, Separator, ValueRow } from '@/components/ui';
 import { CloseButton } from '@/components/SheetButtons';
-import { catalog, findRegion, loadPack, regionKey, showsMap } from '@/data/catalog';
+import { catalog, findRegion, loadPack, regionKey } from '@/data/catalog';
 import { directoryFlag, flagDirectory, flagShape, flagSignatures } from '@/data/directory';
 import { dexNumber } from '@/lib/directory';
 import { formatCount } from '@/lib/niche';
 import { flagRatio, lookalikes, placeOf, tincturesOf } from '@/lib/specimen';
-import { MASTERY_TITLES, masteryOf } from '@/lib/srs';
+import { Mastery, MASTERY_TITLES, masteryOf } from '@/lib/srs';
 import { nativeChrome } from '@/lib/nativeChrome';
 import { useAppStore } from '@/state/store';
-import { Fonts, MapPalette, usePalette } from '@/theme';
+import { Fonts, usePalette } from '@/theme';
 
 /** A flag's catalogue page: the flag on its colour field, its depth, proportions, tinctures, lookalikes and your progress. */
 export default function RegionScreen() {
@@ -136,7 +135,9 @@ export default function RegionScreen() {
           </Section>
         )}
 
-        <Section header="Your progress">
+        <Section
+          header="Your progress"
+          footer={record && !record.typed && masteryOf(record) === Mastery.Familiar ? 'Type its name in Type the Name to master it.' : undefined}>
           <ValueRow label="Status" value={MASTERY_TITLES[masteryOf(record)]} />
           {record && (
             <>
@@ -150,16 +151,6 @@ export default function RegionScreen() {
           )}
         </Section>
 
-        {showsMap(pack) && (
-          <Section header="On the map">
-            <PackMap
-              pack={pack}
-              style={{ height: 240 }}
-              focus={region}
-              fill={(r) => (r.id === region.id ? MapPalette.selected : MapPalette.region)}
-            />
-          </Section>
-        )}
         <Text style={[styles.source, { color: palette.secondaryText }]}>{pack.title}</Text>
       </ScrollView>
 
