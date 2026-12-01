@@ -3,7 +3,6 @@ import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, useWindowDimensions, View } from 'react-native';
 
 import { FlagFan, FoldAwayButton } from '@/components/FlagFan';
-import { TabSwipe } from '@/components/TabSwipe';
 import { CountUp } from '@/components/QuizParts';
 import { FlagImage } from '@/components/FlagImage';
 import { Icon } from '@/components/Icon';
@@ -59,177 +58,175 @@ export default function ShelfScreen() {
   const share = () => router.push('/share-shelf');
 
   return (
-    <TabSwipe index={3}>
-      <Screen>
-        {nativeChrome ? (
-          <Stack.Toolbar placement="right">
-            <Stack.Toolbar.Button icon="square.and.arrow.up" accessibilityLabel="Share your favourites" onPress={share} />
-            <Stack.Toolbar.Button icon="person.crop.circle" accessibilityLabel="Account & settings" onPress={() => router.push('/you/account')} />
-          </Stack.Toolbar>
-        ) : (
-          <TabTitle
-            title="Favourites"
-            right={
-              <>
-                <Pressable onPress={share} accessibilityRole="button" accessibilityLabel="Share your favourites" hitSlop={10} style={[styles.round, { backgroundColor: palette.card, borderColor: palette.separator }]}>
-                  <Icon name="share" size={18} color={palette.text} />
-                </Pressable>
-                <ProfileButton />
-              </>
-            }
-          />
-        )}
-
-        <View style={[styles.depthCard, { backgroundColor: Tinctures.or }]}>
-          <View style={styles.depthTop}>
-            <Mono style={{ color: Tinctures.sable, opacity: 0.6, fontSize: 13 }}>Your depth</Mono>
-            {collected.length > 0 && (
-              <DepthTag
-                label={NICHE_INFO[level].title}
-                // On the Or card, Known's yellow tag would vanish: it goes Sable instead.
-                background={LEVEL_TAGS[level].background === Tinctures.or ? Tinctures.sable : LEVEL_TAGS[level].background}
-                color={LEVEL_TAGS[level].background === Tinctures.or ? Tinctures.or : LEVEL_TAGS[level].text}
-              />
-            )}
-          </View>
-          <View style={styles.depthMiddle}>
-            <CountUp value={depth} style={styles.depthNumber} accessibilityLabel={`Your depth: ${depth}`} />
-            <View style={{ alignItems: 'flex-end', flex: 1 }}>
-              <Mono style={{ color: Tinctures.sable, opacity: 0.6, fontSize: 13 }}>Your niches</Mono>
-              <Text style={styles.niches} numberOfLines={2}>{nicheSummary(niches)}</Text>
-            </View>
-          </View>
-          <DepthBar level={collected.length > 0 ? level : 0} color={Tinctures.sable} track="rgba(20,19,18,0.15)" thickness={5} />
-          <Text style={styles.depthNote}>
-            {collected.length === 0
-              ? 'Add favourites to find your depth.'
-              : next
-                ? `${toNext} more to reach ${NICHE_INFO[next].title}: favourite deeper flags.`
-                : 'As deep as it goes.'}
-          </Text>
-        </View>
-
-        <View style={styles.collectedHeader}>
-          <Text style={[styles.heading, { color: palette.text }]} accessibilityRole="header">Favourites</Text>
-          <Mono style={{ fontSize: 13 }}>{`${formatCount(collected.length)} flag${collected.length === 1 ? '' : 's'}`}</Mono>
-        </View>
-        <View style={[styles.favourites, { backgroundColor: palette.card, borderColor: palette.separator }]}>
-          {collected.length === 0 ? (
-            <View style={{ gap: 12 }}>
-              <Text style={{ fontFamily: Fonts.body, color: palette.secondaryText }}>
-                No favourites yet. Tap Add to favourites on any flag to keep it here.
-              </Text>
-              <Button title="Find flags to favourite" icon="learn" onPress={browse} />
-            </View>
-          ) : !expanded ? (
-            <FlagFan
-              assets={collected.map(({ flag }) => flag.a)}
-              names={collected.map(({ flag }) => flag.n)}
-              noun="favourites"
-              onUnfold={toggle}
-            />
-          ) : (
+    <Screen>
+      {nativeChrome ? (
+        <Stack.Toolbar placement="right">
+          <Stack.Toolbar.Button icon="square.and.arrow.up" accessibilityLabel="Share your favourites" onPress={share} />
+          <Stack.Toolbar.Button icon="person.crop.circle" accessibilityLabel="Account & settings" onPress={() => router.push('/you/account')} />
+        </Stack.Toolbar>
+      ) : (
+        <TabTitle
+          title="Favourites"
+          right={
             <>
-              <View style={{ gap: 10, marginBottom: 14 }}>
-                <View style={[styles.search, { backgroundColor: palette.background, borderColor: palette.separator }]}>
-                  <Icon name="magnifier" size={16} color={palette.secondaryText} />
-                  <TextInput
-                    value={query}
-                    onChangeText={setQuery}
-                    placeholder="Search your favourites"
-                    placeholderTextColor={palette.secondaryText}
-                    style={[styles.searchInput, { color: palette.text }]}
-                    clearButtonMode="while-editing"
-                    autoCorrect={false}
-                    accessibilityLabel="Search your favourites"
-                  />
-                </View>
-                <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingHorizontal: 16 }} style={{ marginHorizontal: -16 }}>
-                  <Chip label="All" selected={filter == null} onPress={() => setFilter(null)} />
-                  {NICHE_LEVELS.map((lvl) => (
-                    <Chip key={lvl} label={`${NICHE_INFO[lvl].title} · ${summary.byLevel[lvl].caught}`} selected={filter === lvl} onPress={() => setFilter(lvl)} />
-                  ))}
-                </ScrollView>
-              </View>
-              <View style={styles.grid}>
-                {filtered.map(({ flag, record }) => {
-                  const isNew = now.getTime() - record.createdAt < NEW_FOR_MS;
-                  return (
-                    <Pressable
-                      key={flag.a}
-                      onPress={() => router.push({ pathname: '/region', params: { packId: record.packID, regionId: record.regionID } })}
-                      accessibilityRole="button"
-                      accessibilityLabel={`${flag.n}${isNew ? ', new' : ''}`}
-                      style={({ pressed }) => [{ width: tileWidth, opacity: pressed ? 0.7 : 1 }]}>
-                      {/* On the flag's own colour, as on its page. */}
-                      <View style={[styles.tile, { height: tileWidth * 0.72, backgroundColor: flagTone(flag.a).background }]}>
-                        <FramedFlag flag={{ asset: flag.a }} maxWidth={tileWidth - 22} maxHeight={tileWidth * 0.72 - 20} />
-                        {isNew && <DepthTag label="New" background={palette.tintFill} color={palette.onTint} size="small" style={styles.newTag} />}
-                      </View>
-                      <Text style={[styles.tileName, { color: palette.text }]} numberOfLines={1}>{flag.n}</Text>
-                    </Pressable>
-                  );
-                })}
-                {!filtering && (
-                  <Pressable
-                    onPress={browse}
-                    accessibilityRole="button"
-                    accessibilityLabel="Find flags to add"
-                    style={({ pressed }) => [{ width: tileWidth, opacity: pressed ? 0.6 : 1 }]}>
-                    <View style={[styles.tile, styles.empty, { height: tileWidth * 0.72, borderColor: Tinctures.orDeep, backgroundColor: `${Tinctures.or}33` }]}>
-                      <Icon name="plus" size={22} color={palette.text} />
-                    </View>
-                    <Text style={[styles.tileName, { color: palette.secondaryText }]}>Add</Text>
-                  </Pressable>
-                )}
-              </View>
-              {filtering && filtered.length === 0 && (
-                <Text style={{ fontFamily: Fonts.body, color: palette.secondaryText, marginBottom: 12 }}>No favourites match.</Text>
-              )}
-              <FoldAwayButton onPress={toggle} />
+              <Pressable onPress={share} accessibilityRole="button" accessibilityLabel="Share your favourites" hitSlop={10} style={[styles.round, { backgroundColor: palette.card, borderColor: palette.separator }]}>
+                <Icon name="share" size={18} color={palette.text} />
+              </Pressable>
+              <ProfileButton />
             </>
+          }
+        />
+      )}
+
+      <View style={[styles.depthCard, { backgroundColor: Tinctures.or }]}>
+        <View style={styles.depthTop}>
+          <Mono style={{ color: Tinctures.sable, opacity: 0.6, fontSize: 13 }}>Your depth</Mono>
+          {collected.length > 0 && (
+            <DepthTag
+              label={NICHE_INFO[level].title}
+              // On the Or card, Known's yellow tag would vanish: it goes Sable instead.
+              background={LEVEL_TAGS[level].background === Tinctures.or ? Tinctures.sable : LEVEL_TAGS[level].background}
+              color={LEVEL_TAGS[level].background === Tinctures.or ? Tinctures.or : LEVEL_TAGS[level].text}
+            />
           )}
         </View>
+        <View style={styles.depthMiddle}>
+          <CountUp value={depth} style={styles.depthNumber} accessibilityLabel={`Your depth: ${depth}`} />
+          <View style={{ alignItems: 'flex-end', flex: 1 }}>
+            <Mono style={{ color: Tinctures.sable, opacity: 0.6, fontSize: 13 }}>Your niches</Mono>
+            <Text style={styles.niches} numberOfLines={2}>{nicheSummary(niches)}</Text>
+          </View>
+        </View>
+        <DepthBar level={collected.length > 0 ? level : 0} color={Tinctures.sable} track="rgba(20,19,18,0.15)" thickness={5} />
+        <Text style={styles.depthNote}>
+          {collected.length === 0
+            ? 'Add favourites to find your depth.'
+            : next
+              ? `${toNext} more to reach ${NICHE_INFO[next].title}: favourite deeper flags.`
+              : 'As deep as it goes.'}
+        </Text>
+      </View>
 
-        {rarest.length > 0 && (
-          <Section header="Rarest flags you know" footer="From your answers in quizzes and flashcards: the least-known flags you've got to Familiar or Mastered.">
-            {rarest.map((flag, i) => (
-              <View key={flag.a}>
-                {i > 0 && <Separator />}
+      <View style={styles.collectedHeader}>
+        <Text style={[styles.heading, { color: palette.text }]} accessibilityRole="header">Favourites</Text>
+        <Mono style={{ fontSize: 13 }}>{`${formatCount(collected.length)} flag${collected.length === 1 ? '' : 's'}`}</Mono>
+      </View>
+      <View style={[styles.favourites, { backgroundColor: palette.card, borderColor: palette.separator }]}>
+        {collected.length === 0 ? (
+          <View style={{ gap: 12 }}>
+            <Text style={{ fontFamily: Fonts.body, color: palette.secondaryText }}>
+              No favourites yet. Tap Add to favourites on any flag to keep it here.
+            </Text>
+            <Button title="Find flags to favourite" icon="learn" onPress={browse} />
+          </View>
+        ) : !expanded ? (
+          <FlagFan
+            assets={collected.map(({ flag }) => flag.a)}
+            names={collected.map(({ flag }) => flag.n)}
+            noun="favourites"
+            onUnfold={toggle}
+          />
+        ) : (
+          <>
+            <View style={{ gap: 10, marginBottom: 14 }}>
+              <View style={[styles.search, { backgroundColor: palette.background, borderColor: palette.separator }]}>
+                <Icon name="magnifier" size={16} color={palette.secondaryText} />
+                <TextInput
+                  value={query}
+                  onChangeText={setQuery}
+                  placeholder="Search your favourites"
+                  placeholderTextColor={palette.secondaryText}
+                  style={[styles.searchInput, { color: palette.text }]}
+                  clearButtonMode="while-editing"
+                  autoCorrect={false}
+                  accessibilityLabel="Search your favourites"
+                />
+              </View>
+              <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingHorizontal: 16 }} style={{ marginHorizontal: -16 }}>
+                <Chip label="All" selected={filter == null} onPress={() => setFilter(null)} />
+                {NICHE_LEVELS.map((lvl) => (
+                  <Chip key={lvl} label={`${NICHE_INFO[lvl].title} · ${summary.byLevel[lvl].caught}`} selected={filter === lvl} onPress={() => setFilter(lvl)} />
+                ))}
+              </ScrollView>
+            </View>
+            <View style={styles.grid}>
+              {filtered.map(({ flag, record }) => {
+                const isNew = now.getTime() - record.createdAt < NEW_FOR_MS;
+                return (
+                  <Pressable
+                    key={flag.a}
+                    onPress={() => router.push({ pathname: '/region', params: { packId: record.packID, regionId: record.regionID } })}
+                    accessibilityRole="button"
+                    accessibilityLabel={`${flag.n}${isNew ? ', new' : ''}`}
+                    style={({ pressed }) => [{ width: tileWidth, opacity: pressed ? 0.7 : 1 }]}>
+                    {/* On the flag's own colour, as on its page. */}
+                    <View style={[styles.tile, { height: tileWidth * 0.72, backgroundColor: flagTone(flag.a).background }]}>
+                      <FramedFlag flag={{ asset: flag.a }} maxWidth={tileWidth - 22} maxHeight={tileWidth * 0.72 - 20} />
+                      {isNew && <DepthTag label="New" background={palette.tintFill} color={palette.onTint} size="small" style={styles.newTag} />}
+                    </View>
+                    <Text style={[styles.tileName, { color: palette.text }]} numberOfLines={1}>{flag.n}</Text>
+                  </Pressable>
+                );
+              })}
+              {!filtering && (
                 <Pressable
-                  onPress={() => router.push({ pathname: '/region', params: { packId: flag.p, regionId: flag.r } })}
+                  onPress={browse}
                   accessibilityRole="button"
-                  accessibilityLabel={`${i + 1}. ${flag.n}`}
-                  style={({ pressed }) => [styles.rareRow, { backgroundColor: pressed ? palette.fill : 'transparent' }]}>
-                  <Text style={[styles.rareRank, { color: palette.secondaryText }]}>{i + 1}</Text>
-                  <FlagImage flag={{ asset: flag.a }} width={52} height={36} cornerRadius={0} mat={2} />
-                  <Text style={{ flex: 1, fontFamily: Fonts.semibold, fontSize: 15, color: palette.text }} numberOfLines={2}>{flag.n}</Text>
-                  <LevelTag score={flag.s} size="small" />
-                </Pressable>
-              </View>
-            ))}
-          </Section>
-        )}
-
-        <Section header="By depth" footer="Tap Add to favourites on any flag's page to keep it here.">
-          {NICHE_LEVELS.map((lvl, i) => {
-            const { caught, total } = summary.byLevel[lvl];
-            return (
-              <View key={lvl}>
-                {i > 0 && <Separator />}
-                <View style={styles.levelRow} accessible accessibilityLabel={`${NICHE_INFO[lvl].title}: ${caught} of ${total} in favourites`}>
-                  <View style={{ width: 96 }}>
-                    <DepthTag label={NICHE_INFO[lvl].title} level={lvl} size="small" />
+                  accessibilityLabel="Find flags to add"
+                  style={({ pressed }) => [{ width: tileWidth, opacity: pressed ? 0.6 : 1 }]}>
+                  <View style={[styles.tile, styles.empty, { height: tileWidth * 0.72, borderColor: Tinctures.orDeep, backgroundColor: `${Tinctures.or}33` }]}>
+                    <Icon name="plus" size={22} color={palette.text} />
                   </View>
-                  <ProgressBar value={total ? caught / total : 0} color={Tinctures.orDeep} height={6} style={{ flex: 1 }} />
-                  <Text style={[styles.fraction, { color: palette.text }]}>{caught} / {formatCount(total)}</Text>
-                </View>
-              </View>
-            );
-          })}
+                  <Text style={[styles.tileName, { color: palette.secondaryText }]}>Add</Text>
+                </Pressable>
+              )}
+            </View>
+            {filtering && filtered.length === 0 && (
+              <Text style={{ fontFamily: Fonts.body, color: palette.secondaryText, marginBottom: 12 }}>No favourites match.</Text>
+            )}
+            <FoldAwayButton onPress={toggle} />
+          </>
+        )}
+      </View>
+
+      {rarest.length > 0 && (
+        <Section header="Rarest flags you know" footer="From your answers in quizzes and flashcards: the least-known flags you've got to Familiar or Mastered.">
+          {rarest.map((flag, i) => (
+            <View key={flag.a}>
+              {i > 0 && <Separator />}
+              <Pressable
+                onPress={() => router.push({ pathname: '/region', params: { packId: flag.p, regionId: flag.r } })}
+                accessibilityRole="button"
+                accessibilityLabel={`${i + 1}. ${flag.n}`}
+                style={({ pressed }) => [styles.rareRow, { backgroundColor: pressed ? palette.fill : 'transparent' }]}>
+                <Text style={[styles.rareRank, { color: palette.secondaryText }]}>{i + 1}</Text>
+                <FlagImage flag={{ asset: flag.a }} width={52} height={36} cornerRadius={0} mat={2} />
+                <Text style={{ flex: 1, fontFamily: Fonts.semibold, fontSize: 15, color: palette.text }} numberOfLines={2}>{flag.n}</Text>
+                <LevelTag score={flag.s} size="small" />
+              </Pressable>
+            </View>
+          ))}
         </Section>
-      </Screen>
-    </TabSwipe>
+      )}
+
+      <Section header="By depth" footer="Tap Add to favourites on any flag's page to keep it here.">
+        {NICHE_LEVELS.map((lvl, i) => {
+          const { caught, total } = summary.byLevel[lvl];
+          return (
+            <View key={lvl}>
+              {i > 0 && <Separator />}
+              <View style={styles.levelRow} accessible accessibilityLabel={`${NICHE_INFO[lvl].title}: ${caught} of ${total} in favourites`}>
+                <View style={{ width: 96 }}>
+                  <DepthTag label={NICHE_INFO[lvl].title} level={lvl} size="small" />
+                </View>
+                <ProgressBar value={total ? caught / total : 0} color={Tinctures.orDeep} height={6} style={{ flex: 1 }} />
+                <Text style={[styles.fraction, { color: palette.text }]}>{caught} / {formatCount(total)}</Text>
+              </View>
+            </View>
+          );
+        })}
+      </Section>
+    </Screen>
   );
 }
 

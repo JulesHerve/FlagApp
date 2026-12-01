@@ -14,7 +14,6 @@ import { CloseButton } from '@/components/SheetButtons';
 import { catalog, catalogEntry, findRegion, loadPack, regionKey } from '@/data/catalog';
 import { directoryFlag, flagDirectory, flagShape, flagSignatures, packsWithFlag } from '@/data/directory';
 import { FlagImage } from '@/components/FlagImage';
-import { useOpenFlag } from '@/components/navigation';
 import { dexNumber } from '@/lib/directory';
 import { formatCount } from '@/lib/niche';
 import { flagRatio, lookalikes, placeOf, tincturesOf } from '@/lib/specimen';
@@ -33,7 +32,6 @@ export default function RegionScreen() {
   const pack = loadPack(packId);
   const region = findRegion(packId, regionId);
   const record = useAppStore((s) => s.reviews[regionKey(packId, regionId)]);
-  const openFlag = useOpenFlag();
 
   if (!pack || !region) return <EmptyState icon="info" title="Flag not found" message="This flag couldn't be loaded." />;
 
@@ -140,7 +138,7 @@ export default function RegionScreen() {
           <Section header="Easily confused with" plain>
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 10 }}>
               {similar.map((flag) => (
-                <FlagCard key={flag.a} flag={flag} width={140} onPress={() => openFlag(flag.p, flag.r)} />
+                <FlagCard key={flag.a} flag={flag} width={140} onPress={() => router.push({ pathname: '/region', params: { packId: flag.p, regionId: flag.r } })} />
               ))}
             </ScrollView>
           </Section>
@@ -175,7 +173,7 @@ export default function RegionScreen() {
               accessibilityLabel={`Open the pack ${entry.title}`}
               style={({ pressed }) => [styles.packButton, { backgroundColor: palette.card, borderColor: palette.separator, opacity: pressed ? 0.6 : 1 }]}>
               {entry.countryFlag ? <FlagImage flag={{ asset: entry.countryFlag }} width={24} height={16} cornerRadius={1} /> : <Icon name="books" size={14} color={palette.text} />}
-              <Text style={{ fontFamily: Fonts.semibold, fontSize: 13, color: palette.text }} numberOfLines={1}>{entry.title}</Text>
+              <Text style={{ fontFamily: Fonts.semibold, fontSize: 13, color: palette.text, flexShrink: 0 }}>{entry.title}</Text>
               <Icon name="chevronRight" size={11} color={palette.tertiaryText} />
             </Pressable>
           ))}
@@ -208,6 +206,6 @@ const styles = StyleSheet.create({
   swatch: { width: 18, height: 18, borderRadius: 9, borderWidth: StyleSheet.hairlineWidth },
   footer: { paddingHorizontal: 16, paddingTop: 10, gap: 10 },
   packs: { gap: 8, paddingHorizontal: 16 },
-  packButton: { flexDirection: 'row', alignItems: 'center', gap: 8, borderWidth: 1, borderRadius: 999, paddingLeft: 10, paddingRight: 12, paddingVertical: 8, maxWidth: 280 },
+  packButton: { flexDirection: 'row', alignItems: 'center', gap: 8, borderWidth: 1, borderRadius: 999, paddingLeft: 10, paddingRight: 12, paddingVertical: 8, flexShrink: 0 },
   source: { fontFamily: Fonts.body, fontSize: 12, textAlign: 'center' },
 });

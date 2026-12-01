@@ -4,7 +4,6 @@ import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } fr
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ColourFieldCard } from '@/components/ColourField';
-import { TabSwipe } from '@/components/TabSwipe';
 import { GlassIconButton } from '@/components/Glass';
 import { FlagCard } from '@/components/FlagCard';
 import { Icon } from '@/components/Icon';
@@ -46,95 +45,93 @@ export default function TodayScreen() {
     : null;
 
   return (
-    <TabSwipe index={0}>
-      <ScrollView
-        style={{ flex: 1, backgroundColor: palette.background }}
-        // iOS: under the native bar, which insets the page. Elsewhere the page adds the safe
-        // area itself, so the date sits right under the status bar.
-        contentInsetAdjustmentBehavior={nativeChrome ? 'automatic' : 'never'}
-        scrollIndicatorInsets={nativeChrome ? undefined : { top: insets.top }}
-        contentContainerStyle={[styles.page, !nativeChrome && { paddingTop: insets.top + 4 }]}>
-        {nativeChrome ? (
-          <>
-            {/* The large title "Today" is the navigation bar's; Settings and You are its buttons. */}
-            <Stack.Toolbar placement="right">
-              <Stack.Toolbar.Button icon="trophy" accessibilityLabel="Your streak, achievements and stats" onPress={() => router.push('/you')} />
-              <Stack.Toolbar.Button icon="person.crop.circle" accessibilityLabel="Account & settings" onPress={() => router.push('/you/account')} />
-            </Stack.Toolbar>
-            <View style={styles.header}>
-              <Mono style={{ flex: 1 }}>{date}</Mono>
-              <StreakPill />
-            </View>
-          </>
-        ) : (
+    <ScrollView
+      style={{ flex: 1, backgroundColor: palette.background }}
+      // iOS: under the native bar, which insets the page. Elsewhere the page adds the safe
+      // area itself, so the date sits right under the status bar.
+      contentInsetAdjustmentBehavior={nativeChrome ? 'automatic' : 'never'}
+      scrollIndicatorInsets={nativeChrome ? undefined : { top: insets.top }}
+      contentContainerStyle={[styles.page, !nativeChrome && { paddingTop: insets.top + 4 }]}>
+      {nativeChrome ? (
+        <>
+          {/* The large title "Today" is the navigation bar's; Settings and You are its buttons. */}
+          <Stack.Toolbar placement="right">
+            <Stack.Toolbar.Button icon="trophy" accessibilityLabel="Your streak, achievements and stats" onPress={() => router.push('/you')} />
+            <Stack.Toolbar.Button icon="person.crop.circle" accessibilityLabel="Account & settings" onPress={() => router.push('/you/account')} />
+          </Stack.Toolbar>
           <View style={styles.header}>
-            <View style={{ flex: 1 }}>
-              <Mono>{date}</Mono>
-              <Display style={{ fontSize: 34, lineHeight: 38 }}>Today</Display>
-            </View>
+            <Mono style={{ flex: 1 }}>{date}</Mono>
             <StreakPill />
-            <StatsButton />
-            <ProfileButton />
           </View>
-        )}
-
-        {specimen && (
-          <View style={{ gap: 10 }}>
-            <Pressable
-              onPress={() => openFlag(specimen.packID, specimen.regionID)}
-              accessibilityRole="button"
-              accessibilityLabel={`Today's specimen: ${specimen.name}. Open details`}
-              style={({ pressed }) => ({ transform: [{ scale: pressed ? 0.98 : 1 }] })}>
-              <ColourFieldCard
-                flag={{ asset: specimen.asset }}
-                name={specimen.name}
-                place={[place?.kind, place?.country].filter(Boolean).join(' · ')}
-                number={specimen.nicheRank ? dexNumber({ k: specimen.nicheRank }) : 'Flag of the day'}
-                score={specimen.niche}
-                percentile={percentile}
-                width={width}
-              />
-            </Pressable>
-            {specimen.note ? (
-              <Text style={[styles.note, { color: palette.secondaryText }]} numberOfLines={3}>{specimen.note}</Text>
-            ) : null}
-            <View style={styles.actions}>
-              <AddToShelfButton packID={specimen.packID} regionID={specimen.regionID} style={{ flex: 1 }} />
-              <GlassIconButton
-                icon="share"
-                label="Share today's flag"
-                onPress={() => router.push({ pathname: '/share-flag', params: { packId: specimen.packID, regionId: specimen.regionID } })}
-              />
-            </View>
+        </>
+      ) : (
+        <View style={styles.header}>
+          <View style={{ flex: 1 }}>
+            <Mono>{date}</Mono>
+            <Display style={{ fontSize: 34, lineHeight: 38 }}>Today</Display>
           </View>
-        )}
-
-        <View style={[styles.card, { backgroundColor: palette.card, borderColor: palette.separator }]}>
-          <DailyChallengeCard />
+          <StreakPill />
+          <StatsButton />
+          <ProfileButton />
         </View>
+      )}
 
-        <View style={styles.rowHeader}>
-          <Text style={[styles.rowTitle, { color: palette.text }]} accessibilityRole="header">From your niches</Text>
-          <View style={{ flexDirection: 'row', gap: 16 }}>
-            <Pressable onPress={() => router.push('/niches')} accessibilityRole="button" hitSlop={10}>
-              <Text style={{ fontFamily: Fonts.semibold, color: palette.secondaryText, fontSize: 14 }}>Edit</Text>
-            </Pressable>
-            <Pressable onPress={() => router.navigate('/learn')} accessibilityRole="button" hitSlop={10}>
-              <Text style={{ fontFamily: Fonts.bold, color: palette.link, fontSize: 14, textDecorationLine: 'underline' }}>See all</Text>
-            </Pressable>
+      {specimen && (
+        <View style={{ gap: 10 }}>
+          <Pressable
+            onPress={() => openFlag(specimen.packID, specimen.regionID)}
+            accessibilityRole="button"
+            accessibilityLabel={`Today's specimen: ${specimen.name}. Open details`}
+            style={({ pressed }) => ({ transform: [{ scale: pressed ? 0.98 : 1 }] })}>
+            <ColourFieldCard
+              flag={{ asset: specimen.asset }}
+              name={specimen.name}
+              place={[place?.kind, place?.country].filter(Boolean).join(' · ')}
+              number={specimen.nicheRank ? dexNumber({ k: specimen.nicheRank }) : 'Flag of the day'}
+              score={specimen.niche}
+              percentile={percentile}
+              width={width}
+            />
+          </Pressable>
+          {specimen.note ? (
+            <Text style={[styles.note, { color: palette.secondaryText }]} numberOfLines={3}>{specimen.note}</Text>
+          ) : null}
+          <View style={styles.actions}>
+            <AddToShelfButton packID={specimen.packID} regionID={specimen.regionID} style={{ flex: 1 }} />
+            <GlassIconButton
+              icon="share"
+              label="Share today's flag"
+              onPress={() => router.push({ pathname: '/share-flag', params: { packId: specimen.packID, regionId: specimen.regionID } })}
+            />
           </View>
         </View>
-        {feed.length > 0 ? (
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.feed} style={styles.feedScroll}>
-            {feed.map((flag) => (
-              <FlagCard key={flag.a} flag={flag} width={150} footer="tag" onPress={() => openFlag(flag.p, flag.r)} />
-            ))}
-          </ScrollView>
-        ) : (
-          <Caption>Pick some niches to get a few of their flags here every day.</Caption>
-        )}
-      </ScrollView>
-    </TabSwipe>
+      )}
+
+      <View style={[styles.card, { backgroundColor: palette.card, borderColor: palette.separator }]}>
+        <DailyChallengeCard />
+      </View>
+
+      <View style={styles.rowHeader}>
+        <Text style={[styles.rowTitle, { color: palette.text }]} accessibilityRole="header">From your niches</Text>
+        <View style={{ flexDirection: 'row', gap: 16 }}>
+          <Pressable onPress={() => router.push('/niches')} accessibilityRole="button" hitSlop={10}>
+            <Text style={{ fontFamily: Fonts.semibold, color: palette.secondaryText, fontSize: 14 }}>Edit</Text>
+          </Pressable>
+          <Pressable onPress={() => router.navigate('/learn')} accessibilityRole="button" hitSlop={10}>
+            <Text style={{ fontFamily: Fonts.bold, color: palette.link, fontSize: 14, textDecorationLine: 'underline' }}>See all</Text>
+          </Pressable>
+        </View>
+      </View>
+      {feed.length > 0 ? (
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.feed} style={styles.feedScroll}>
+          {feed.map((flag) => (
+            <FlagCard key={flag.a} flag={flag} width={150} footer="tag" onPress={() => openFlag(flag.p, flag.r)} />
+          ))}
+        </ScrollView>
+      ) : (
+        <Caption>Pick some niches to get a few of their flags here every day.</Caption>
+      )}
+    </ScrollView>
   );
 }
 
@@ -146,18 +143,14 @@ function StreakPill() {
   const streak = useMemo(() => streakSummary(results.map((r) => r.date), now), [results, now]);
   const lit = streak.current > 0;
   return (
-    <Pressable
-      onPress={() => router.push('/you')}
-      accessibilityRole="button"
+    // Just shows the streak: the trophy button opens your stats.
+    <View
+      accessible
       accessibilityLabel={`${streak.current}-day streak${streak.practisedToday ? '' : '. Play today to keep it'}`}
-      hitSlop={6}
-      style={({ pressed }) => [
-        styles.streakPill,
-        { backgroundColor: lit ? palette.tintFill : palette.card, borderColor: lit ? palette.tintFill : palette.separator, opacity: pressed ? 0.7 : 1 },
-      ]}>
+      style={[styles.streakPill, { backgroundColor: lit ? palette.tintFill : palette.card, borderColor: lit ? palette.tintFill : palette.separator }]}>
       <Icon name="flame" size={17} color={lit ? palette.onTint : palette.secondaryText} />
       <Text maxFontSizeMultiplier={1.6} style={{ fontFamily: Fonts.bold, fontSize: 18, color: lit ? palette.onTint : palette.text, fontVariant: ['tabular-nums'] }}>{streak.current}</Text>
-    </Pressable>
+    </View>
   );
 }
 

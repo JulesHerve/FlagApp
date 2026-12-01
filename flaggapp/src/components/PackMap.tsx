@@ -44,6 +44,11 @@ interface Props {
   interactive?: boolean;
   /** Draw on Sable, for the Atlas's dark map card. */
   dark?: boolean;
+  /**
+   * Called with true while a finger is on the map and false when it lifts, so a scrolling
+   * page around it can hold still and leave dragging and pinching to the map.
+   */
+  onTouchingChange?: (touching: boolean) => void;
   style?: StyleProp<ViewStyle>;
 }
 
@@ -51,7 +56,7 @@ interface Props {
  * A pack's regions drawn as an "atlas" map: no base-map labels to give answers away, and a
  * coarse land layer underneath for context. Pinch to zoom, drag to pan, tap a region.
  */
-export function PackMap({ pack, fill, onTapRegion, focus, interactive = true, dark = false, style }: Props) {
+export function PackMap({ pack, fill, onTapRegion, focus, interactive = true, dark = false, onTouchingChange, style }: Props) {
   const palette = usePalette();
   const colours = dark ? { ...MapPalette, ...DarkMapPalette } : MapPalette;
   const geometry = geometryFor(pack);
@@ -257,6 +262,13 @@ export function PackMap({ pack, fill, onTapRegion, focus, interactive = true, da
           setAppliedFocus(null);
         }
       }}
+      // Capture phase: the page stops scrolling as soon as a finger lands, before it can scroll.
+      onTouchStartCapture={interactive && onTouchingChange ? () => onTouchingChange(true) : undefined}
+      onTouchEndCapture={interactive && onTouchingChange
+        // Only once the last finger lifts: one finger up mid-pinch keeps the page still.
+        ? (event) => { if (event.nativeEvent.touches.length === 0) onTouchingChange(false); }
+        : undefined}
+      onTouchCancel={interactive && onTouchingChange ? () => onTouchingChange(false) : undefined}
       accessibilityLabel={`Map of ${pack.title}`}>
       {map && (interactive ? (
         // Its own gesture root (the map is often in a native modal, outside the app's root view),

@@ -14,6 +14,7 @@ const ICONS: Record<string, Names> = {
   grid: { ios: 'square.grid.2x2.fill', material: 'grid_view' },
   keyboard: { ios: 'keyboard.fill', material: 'keyboard' },
   map: { ios: 'map.fill', material: 'map' },
+  expand: { ios: 'arrow.up.left.and.arrow.down.right', material: 'open_in_full' },
   checkeredFlag: { ios: 'flag.checkered', material: 'sports_score' },
   seal: { ios: 'checkmark.seal.fill', material: 'verified' },
   flame: { ios: 'flame.fill', material: 'local_fire_department' },
