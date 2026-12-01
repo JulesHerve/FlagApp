@@ -2,7 +2,7 @@
   "id": "tt-regions-boroughs",
   "generated": true,
   "title": "Trinidad and Tobago — Regions & Boroughs",
-  "subtitle": "16 regions & boroughs",
+  "subtitle": "15 regions, boroughs and Tobago",
   "category": "subnational",
   "country": "TT",
   "group": "Regions & Boroughs",
@@ -46,6 +46,16 @@
     },
     "TT-SGE": {
       "name": "Sangre Grande Regional Corporation"
+    },
+    "TT-ETO": {
+      "name": "Tobago",
+      "aliases": [
+        "Eastern Tobago",
+        "Tobago House of Assembly"
+      ]
     }
+  },
+  "codeMap": {
+    "TT-WTO": "TT-ETO"
   }
 }

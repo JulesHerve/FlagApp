@@ -48,7 +48,13 @@ describe('niches', () => {
     }
     expect(byNiche.lost).toContain('former-countries');
     expect(byNiche.royals).toContain('royal-standards');
-    expect(byNiche.islands).toContain('mt-local-councils');
+    expect(byNiche.islands).toContain('territories');
+    // Island countries' divisions are with other countries' states, not islands.
+    for (const pack of ['mt-local-councils', 'km-islands', 'tt-regions-boroughs', 'cv-municipalities']) {
+      expect(byNiche.islands).not.toContain(pack);
+      expect(byNiche.states).toContain(pack);
+    }
+    expect(byNiche.antarctic).toEqual(['antarctic']);
   });
 
   test('the feed is the same all day and only from your niches', () => {

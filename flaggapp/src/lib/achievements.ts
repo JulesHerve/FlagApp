@@ -118,18 +118,22 @@ export function computeStats(input: {
   /** From the Shelf. */
   shelf?: { shelfCount: number; singularOnShelf: number; packsOnShelf: number };
   now?: Date;
+  /** One key per flag across packs, so a flag in two packs counts once. */
+  identity?: (packID: string, regionID: string) => string;
 }): AchievementStats {
   const stats = emptyStats();
   const familiarByPack: Record<string, number> = {};
   const knownKeys: string[] = [];
+  const counted = new Set<string>();
   for (const record of input.reviews) {
     const mastery = masteryOf(record);
+    if (mastery >= Mastery.Familiar) familiarByPack[record.packID] = (familiarByPack[record.packID] ?? 0) + 1;
+    const flag = input.identity?.(record.packID, record.regionID) ?? `${record.packID}/${record.regionID}`;
+    if (counted.has(flag)) continue;
+    counted.add(flag);
     if (mastery !== Mastery.New) stats.flagsStudied += 1;
     if (mastery === Mastery.Mastered) stats.flagsMastered += 1;
-    if (mastery >= Mastery.Familiar) {
-      familiarByPack[record.packID] = (familiarByPack[record.packID] ?? 0) + 1;
-      knownKeys.push(`${record.packID}/${record.regionID}`);
-    }
+    if (mastery >= Mastery.Familiar) knownKeys.push(`${record.packID}/${record.regionID}`);
   }
   stats.packsCompleted = Object.entries(familiarByPack).filter(([packID, count]) => {
     const size = input.packSizes[packID];

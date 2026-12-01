@@ -44,8 +44,8 @@ export const TIERS: Tier[] = [
   {
     id: 'free',
     title: 'Free',
-    tagline: 'Every country, every island, micronations and pirate flags.',
-    niches: ['countries', 'islands', 'micronations', 'pirates'],
+    tagline: 'Every country, every island, micronations, pirate flags and Antarctica.',
+    niches: ['countries', 'islands', 'micronations', 'pirates', 'antarctic'],
     productID: null,
   },
   {

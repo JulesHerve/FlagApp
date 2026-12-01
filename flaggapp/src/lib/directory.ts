@@ -27,6 +27,11 @@ export interface FlagDirectory {
   flags: DirectoryFlag[];
   /** Pack ID → the images in it, for completing a pack. */
   packs: Record<string, string[]>;
+  /**
+   * The same flag in several packs (the Holy Roman Empire in Empires and Extinct States):
+   * image → its [packID, regionID] places. Progress and favourites are shared between them.
+   */
+  homes?: Record<string, [string, string][]>;
 }
 
 export const levelOf = (flag: Pick<DirectoryFlag, 's'>) => levelForScore(flag.s);

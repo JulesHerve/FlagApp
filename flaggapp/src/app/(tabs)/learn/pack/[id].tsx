@@ -6,7 +6,7 @@ import { confirmAction } from '@/services/dialogs';
 import { FlagTile } from '@/components/FlagTile';
 import { Icon } from '@/components/Icon';
 import { MasteryLegend } from '@/components/MasteryLegend';
-import { NicheBadge, NicheMeter } from '@/components/NicheViews';
+import { DepthTag } from '@/components/Specimen';
 import { Button, EmptyState, Row, Screen, Section, SegmentedControl, Separator } from '@/components/ui';
 import { catalogEntry, loadPack, packLevel, type Pack } from '@/data/catalog';
 import { NICHE_INFO } from '@/lib/niche';
@@ -37,6 +37,7 @@ function PackDetail({ pack }: { pack: Pack }) {
   const mastery = usePackMastery(pack.id);
   const states = usePackStates(pack.id);
   const [sort, setSort] = useState<Sort>('name');
+  const [descending, setDescending] = useState(false);
   const now = useNow();
 
   const counts = { [Mastery.New]: 0, [Mastery.Learning]: 0, [Mastery.Familiar]: 0, [Mastery.Mastered]: 0 } as Record<Mastery, number>;
@@ -46,21 +47,33 @@ function PackDetail({ pack }: { pack: Pack }) {
   const openRegion = (regionId: string) => router.push({ pathname: '/region', params: { packId: pack.id, regionId } });
 
   const sorted = [...pack.regions].sort((a, b) => {
-    if (sort === 'nicheness') return byNicheness(a, b);
-    if (sort === 'progress') return compareTuples([mastery[a.id] ?? 0, a.name], [mastery[b.id] ?? 0, b.name]);
-    return 0;
+    const order = sort === 'nicheness'
+      ? byNicheness(a, b)
+      : sort === 'progress'
+        ? compareTuples([mastery[a.id] ?? 0, a.name], [mastery[b.id] ?? 0, b.name])
+        : a.name.localeCompare(b.name);
+    return descending ? -order : order;
   });
+  const arrow = (value: Sort) => (sort === value ? (descending ? ' ↓' : ' ↑') : '');
+  // Tap the chosen sort again to flip it between ascending and descending.
+  const chooseSort = (value: Sort) => {
+    if (value === sort) setDescending(!descending);
+    else {
+      setSort(value);
+      setDescending(false);
+    }
+  };
   const notes = [pack.disputedNote, pack.flagNote].filter((note): note is string => Boolean(note));
 
   return (
     <Screen>
       <Stack.Screen options={{ title: pack.title }} />
 
-      <Section footer={info.tagline}>
+      <Section>
+        {/* The pack's level (just the word) and your progress, side by side. */}
         <View style={styles.levelRow}>
-          <NicheBadge level={level} />
-          <View style={{ flex: 1 }} />
-          <NicheMeter level={level} />
+          <DepthTag label={info.title} level={level} size="small" />
+          <MasteryLegend counts={counts} compact style={{ flex: 1 }} />
         </View>
         {isLocked && (
           <>
@@ -74,10 +87,6 @@ function PackDetail({ pack }: { pack: Pack }) {
             />
           </>
         )}
-      </Section>
-
-      <Section>
-        <MasteryLegend counts={counts} />
       </Section>
 
       <View style={styles.learn}>
@@ -105,10 +114,10 @@ function PackDetail({ pack }: { pack: Pack }) {
           <View style={styles.flagsHeader}>
             <Text style={{ color: palette.secondaryText, fontSize: 13, marginLeft: 12 }}>FLAGS</Text>
             <SegmentedControl
-              style={{ width: 230 }}
-              options={[{ value: 'name', label: 'Name' }, { value: 'nicheness', label: 'Nicheness' }, { value: 'progress', label: 'Progress' }]}
+              style={{ width: 250 }}
+              options={[{ value: 'name', label: `Name${arrow('name')}` }, { value: 'nicheness', label: `Nicheness${arrow('nicheness')}` }, { value: 'progress', label: `Progress${arrow('progress')}` }]}
               value={sort}
-              onChange={setSort}
+              onChange={chooseSort}
             />
           </View>
         }>
@@ -151,7 +160,7 @@ function studySummary(pack: Pack, states: Record<string, ReviewState>, now: numb
 const styles = StyleSheet.create({
   learn: { gap: 8, marginBottom: 20 },
   learnHint: { fontSize: 13, textAlign: 'center' },
-  levelRow: { flexDirection: 'row', alignItems: 'center', padding: 16 },
+  levelRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 14, paddingVertical: 12 },
   note: { flexDirection: 'row', gap: 8, padding: 14 },
   flagsHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-around', padding: 6 },

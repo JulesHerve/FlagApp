@@ -171,17 +171,24 @@ struct FlagPicture: View {
   }
 }
 
+/// The flag's name: one line when it fits, otherwise two slightly smaller lines (the flag
+/// above gives up the room).
 struct FlagName: View {
   let flag: DailyFlag
   var size: CGFloat = 20
 
   var body: some View {
+    ViewThatFits(in: .horizontal) {
+      line(size).lineLimit(1).fixedSize(horizontal: true, vertical: false)
+      line(size * 0.82).lineLimit(2).minimumScaleFactor(0.75).fixedSize(horizontal: false, vertical: true)
+    }
+  }
+
+  private func line(_ size: CGFloat) -> some View {
     Text(flag.name)
       .font(.system(size: size, weight: .heavy))
       .tracking(-0.4)
       .foregroundStyle(flag.textColour)
-      .lineLimit(1)
-      .minimumScaleFactor(0.6)
   }
 }
 
@@ -206,11 +213,13 @@ struct FlagOfTheDayView: View {
     case .systemMedium:
       // Wide: the flag and its name on the left; depth, level, ladder and stats on the right.
       HStack(alignment: .center, spacing: 16) {
-        VStack(alignment: .leading, spacing: 0) {
+        VStack(alignment: .leading, spacing: 6) {
           FlagPicture(flag: flag)
-            .frame(maxWidth: .infinity, maxHeight: 84, alignment: .leading)
-          Spacer(minLength: 6)
+            .frame(maxWidth: .infinity, maxHeight: 100, alignment: .leading)
+            .layoutPriority(0)
+          Spacer(minLength: 0)
           FlagName(flag: flag, size: 20)
+            .layoutPriority(1)
         }
         VStack(alignment: .leading, spacing: 4) {
           HStack {
@@ -239,12 +248,15 @@ struct FlagOfTheDayView: View {
       }
     default:
       // Small: the flag, its depth ladder and its name.
-      VStack(alignment: .leading, spacing: 8) {
+      VStack(alignment: .leading, spacing: 6) {
         FlagPicture(flag: flag)
-          .frame(maxWidth: .infinity, maxHeight: 76)
+          .frame(maxWidth: .infinity, maxHeight: 92)
+          .layoutPriority(0)
         Spacer(minLength: 0)
         DepthLadder(flag: flag)
+          .layoutPriority(1)
         FlagName(flag: flag, size: 18)
+          .layoutPriority(1)
       }
     }
   }

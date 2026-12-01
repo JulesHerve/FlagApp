@@ -41,8 +41,8 @@ export function FlagFan({ assets, names, noun, onUnfold }: {
           {assets.slice(0, FAN).map((asset, i) => (
             <View
               key={asset}
-              style={[styles.fanFlag, { marginLeft: i === 0 ? 0 : -overlap, zIndex: FAN - i, transform: [{ rotate: `${FAN_ANGLES[i]}deg` }] }]}>
-              <FlagImage flag={{ asset }} width={fanWidth} height={fanWidth * 0.66} cornerRadius={0} />
+              style={{ marginLeft: i === 0 ? 0 : -overlap, zIndex: FAN - i, transform: [{ rotate: `${FAN_ANGLES[i]}deg` }] }}>
+              <FlagImage flag={{ asset }} width={fanWidth + 6} height={fanWidth * 0.66 + 6} cornerRadius={0} mat={3} shadow="lifted" />
             </View>
           ))}
           {assets.length > FAN && (
@@ -84,10 +84,6 @@ export function FoldAwayButton({ onPress }: { onPress: () => void }) {
 
 const styles = StyleSheet.create({
   fan: { flexDirection: 'row', alignItems: 'center', paddingVertical: 10, paddingLeft: 4 },
-  fanFlag: {
-    backgroundColor: '#FFFFFF', padding: 3, borderRadius: 3,
-    shadowColor: '#000000', shadowOpacity: 0.22, shadowRadius: 6, shadowOffset: { width: 0, height: 3 }, elevation: 4,
-  },
   more: { marginLeft: -22, zIndex: 10, paddingHorizontal: 10, paddingVertical: 6, borderRadius: 10, alignSelf: 'center' },
   footer: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 8 },
   foldButton: { flexDirection: 'row', alignItems: 'center', gap: 6, borderWidth: 1, borderRadius: 999, paddingHorizontal: 16, paddingVertical: 9 },

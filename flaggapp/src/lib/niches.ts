@@ -28,6 +28,7 @@ export const NICHES: Niche[] = [
   { id: 'organisations', title: 'Organisations & militaries' },
   { id: 'pirates', title: 'Pirate flags' },
   { id: 'peoples', title: 'Peoples & disputed lands' },
+  { id: 'antarctic', title: 'Antarctic flags' },
 ];
 
 /** Packs that aren't places, by niche. */
@@ -44,15 +45,20 @@ const SPECIAL_PACKS: Record<string, string> = {
   peoples: 'peoples',
   'disputed-territories': 'peoples',
   'breakaway-regions': 'peoples',
+  antarctic: 'antarctic',
 };
 
 /** Picked for new players who skip choosing. */
 export const DEFAULT_NICHES = ['towns', 'islands', 'states'];
 
-/** Packs of islands, whatever their divisions are called. */
-const ISLAND_PACKS = new Set([
-  'territories', 'km-islands', 'sh-parts', 'wf-kingdoms', 'fm-states', 'pw-states', 'sb-provinces', 'vu-provinces',
-  'cv-municipalities', 'mt-local-councils', 'tt-regions-boroughs', 'channel-islands',
+/**
+ * Packs of islands that aren't countries (dependencies and their parts). Island countries'
+ * divisions (Comoros, Malta, Palau…) are under States, counties & towns, with other countries'.
+ */
+const ISLAND_PACKS = new Set(['territories', 'wf-kingdoms', 'channel-islands']);
+/** Island countries, whose packs read as islands by name but are a country's divisions. */
+const ISLAND_COUNTRY_PACKS = new Set([
+  'km-islands', 'fm-states', 'pw-states', 'sb-provinces', 'vu-provinces', 'cv-municipalities', 'mt-local-councils', 'tt-regions-boroughs',
 ]);
 
 /** The niches a pack belongs to. */
@@ -61,6 +67,7 @@ export function packNiches(packID: string, packTitle: string, sectionID: string)
   if (ISLAND_PACKS.has(packID)) niches.push('islands');
   if (SPECIAL_PACKS[packID]) return [SPECIAL_PACKS[packID]];
   if (sectionID === 'historical') return [...niches, 'lost'];
+  if (ISLAND_COUNTRY_PACKS.has(packID)) return ['states'];
   switch (placeOf(packTitle).tag) {
     case 'COUNTRY':
     case 'NATION':

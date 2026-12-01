@@ -11,7 +11,9 @@ import { ProfileButton } from '@/components/ProfileButton';
 import { Chip, DepthBar, DepthTag, LEVEL_TAGS, Mono } from '@/components/Specimen';
 import { TabTitle } from '@/components/TabTitle';
 import { Button, ProgressBar, Screen, Section, Separator } from '@/components/ui';
-import { flagDirectory, shelfFlags } from '@/data/directory';
+import { flagDirectory, flagTone, knownFlags, shelfFlags } from '@/data/directory';
+import { FramedFlag } from '@/components/ColourField';
+import { LevelTag } from '@/components/Specimen';
 import { fold } from '@/lib/answerMatcher';
 import { nativeChrome } from '@/lib/nativeChrome';
 import { levelOf, shelfDepth, shelfSummary } from '@/lib/directory';
@@ -35,6 +37,8 @@ export default function ShelfScreen() {
   const shelf = useAppStore((s) => s.favourites);
   const niches = useAppStore((s) => s.niches) ?? [];
   const collected = shelfFlags(shelf);
+  const reviews = useAppStore((s) => s.reviews);
+  const rarest = knownFlags(reviews).slice(0, 5);
   const assets = new Set(collected.map(({ flag }) => flag.a));
   const summary = shelfSummary(assets, flagDirectory);
   const { depth, level, next, toNext } = shelfDepth(assets, flagDirectory);
@@ -157,10 +161,9 @@ export default function ShelfScreen() {
                       accessibilityRole="button"
                       accessibilityLabel={`${flag.n}${isNew ? ', new' : ''}`}
                       style={({ pressed }) => [{ width: tileWidth, opacity: pressed ? 0.7 : 1 }]}>
-                      <View style={[styles.tile, { height: tileWidth * 0.72 }]}>
-                        <View style={styles.tileFrame}>
-                          <FlagImage flag={{ asset: flag.a }} width={tileWidth - 10} height={tileWidth * 0.72 - 10} cornerRadius={0} />
-                        </View>
+                      {/* On the flag's own colour, as on its page. */}
+                      <View style={[styles.tile, { height: tileWidth * 0.72, backgroundColor: flagTone(flag.a).background }]}>
+                        <FramedFlag flag={{ asset: flag.a }} maxWidth={tileWidth - 22} maxHeight={tileWidth * 0.72 - 20} />
                         {isNew && <DepthTag label="New" background={palette.tintFill} color={palette.onTint} size="small" style={styles.newTag} />}
                       </View>
                       <Text style={[styles.tileName, { color: palette.text }]} numberOfLines={1}>{flag.n}</Text>
@@ -187,6 +190,26 @@ export default function ShelfScreen() {
             </>
           )}
         </View>
+
+        {rarest.length > 0 && (
+          <Section header="Rarest flags you know" footer="From your answers in quizzes and flashcards: the least-known flags you've got to Familiar or Mastered.">
+            {rarest.map((flag, i) => (
+              <View key={flag.a}>
+                {i > 0 && <Separator />}
+                <Pressable
+                  onPress={() => router.push({ pathname: '/region', params: { packId: flag.p, regionId: flag.r } })}
+                  accessibilityRole="button"
+                  accessibilityLabel={`${i + 1}. ${flag.n}`}
+                  style={({ pressed }) => [styles.rareRow, { backgroundColor: pressed ? palette.fill : 'transparent' }]}>
+                  <Text style={[styles.rareRank, { color: palette.secondaryText }]}>{i + 1}</Text>
+                  <FlagImage flag={{ asset: flag.a }} width={52} height={36} cornerRadius={0} mat={2} />
+                  <Text style={{ flex: 1, fontFamily: Fonts.semibold, fontSize: 15, color: palette.text }} numberOfLines={2}>{flag.n}</Text>
+                  <LevelTag score={flag.s} size="small" />
+                </Pressable>
+              </View>
+            ))}
+          </Section>
+        )}
 
         <Section header="By depth" footer="Tap Add to favourites on any flag's page to keep it here.">
           {NICHE_LEVELS.map((lvl, i) => {
@@ -222,10 +245,6 @@ const styles = StyleSheet.create({
   heading: { fontFamily: Fonts.bold, fontSize: 24, letterSpacing: -0.5 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: GAP, marginBottom: 14 },
   favourites: { borderRadius: 20, borderWidth: 1, padding: 16, marginBottom: 24 },
-  tileFrame: {
-    backgroundColor: '#FFFFFF', padding: 3, borderRadius: 4,
-    shadowColor: '#000000', shadowOpacity: 0.15, shadowRadius: 4, shadowOffset: { width: 0, height: 2 }, elevation: 2,
-  },
   search: { flexDirection: 'row', alignItems: 'center', gap: 8, borderRadius: 14, borderWidth: 1, paddingHorizontal: 14 },
   searchInput: { flex: 1, fontFamily: Fonts.body, fontSize: 16, paddingVertical: 11 },
   tile: { borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
@@ -233,5 +252,7 @@ const styles = StyleSheet.create({
   tileName: { fontFamily: Fonts.semibold, fontSize: 12, marginTop: 6, marginLeft: 2 },
   empty: { borderWidth: 1.5, borderStyle: 'dashed' },
   levelRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 16, paddingVertical: 12 },
+  rareRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 14, paddingVertical: 10 },
+  rareRank: { fontFamily: Fonts.display, fontSize: 18, width: 18, textAlign: 'center' },
   fraction: { minWidth: 64, textAlign: 'right', fontFamily: Fonts.bold, fontSize: 14 },
 });

@@ -95,7 +95,7 @@ export default function YouScreen() {
             <View style={{ padding: 16, gap: 10 }}>
               <Text style={{ color: palette.secondaryText, fontSize: 12, fontFamily: Fonts.semibold }}>Most niche flag you know</Text>
               <View style={styles.inline}>
-                <FlagImage flag={nichest.flag} width={60} height={40} />
+                <FlagImage flag={nichest.flag} width={64} height={44} cornerRadius={0} mat={2} />
                 <Text
                   style={{ color: palette.text, fontSize: 17, fontFamily: Fonts.semibold, flex: 1 }}
                   onPress={() => router.push({ pathname: '/region', params: { packId: nichestRef.packID, regionId: nichest.id } })}>
@@ -153,15 +153,13 @@ function AchievementsPreview({ stats, unlocks }: { stats: AchievementStats; unlo
         <Icon name="chevronRight" size={14} color={palette.tertiaryText} />
       </View>
       <Bunting width={width} itemWidth={itemWidth} count={shown.length}>
-        {(index, tilt) => {
+        {(index, rope) => {
           const achievement = shown[index];
           const group = groupOf(achievement.id);
           return (
             <View style={{ alignItems: 'center' }}>
-              <View style={{ transform: [{ rotate: tilt }] }}>
-                <Pennant icon={achievement.icon} color={group.color} tint={group.tint} earned={unlocks[achievement.id] != null}
-                  progress={achievementProgress(achievement, stats)} width={itemWidth - 14} />
-              </View>
+              <Pennant icon={achievement.icon} color={group.color} tint={group.tint} earned={unlocks[achievement.id] != null}
+                progress={achievementProgress(achievement, stats)} width={itemWidth - 14} rope={rope} />
               <Text style={{ color: palette.secondaryText, fontFamily: Fonts.semibold, fontSize: 11, marginTop: 4, textAlign: 'center' }} numberOfLines={1}>
                 {achievement.title}
               </Text>

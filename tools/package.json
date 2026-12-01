@@ -6,8 +6,8 @@
   "type": "module",
   "scripts": {
     "build": "python3 build_packs.py",
-    "flags": "node rasterize_flags.mjs && node --experimental-strip-types flag_signatures.mjs",
-    "signatures": "node --experimental-strip-types flag_signatures.mjs",
+    "flags": "node rasterize_flags.mjs && node --experimental-strip-types flag_signatures.mjs && python3 flag_cutouts.py",
+    "signatures": "node --experimental-strip-types flag_signatures.mjs && python3 flag_cutouts.py",
     "icons": "node make_icons.mjs",
     "widget": "node --experimental-strip-types widget_data.mjs",
     "harvest": "python3 harvest_flags.py",

@@ -7,7 +7,17 @@ import type { CatalogData, CatalogEntry, DailyFlag, NicheIndexData } from './typ
 export * from './regions';
 
 // require() rather than import so TypeScript doesn't infer types for the large JSON files.
-export const catalog: CatalogData = require('../../assets/packs/catalog.json');
+const fullCatalog: CatalogData = require('../../assets/packs/catalog.json');
+/**
+ * The packs the app ships. Packs not built yet ("coming soon") stay in catalog.json, for the
+ * README and the content pipeline, but the app doesn't show them.
+ */
+export const catalog: CatalogData = {
+  ...fullCatalog,
+  sections: fullCatalog.sections
+    .map((section) => ({ ...section, packs: section.packs.filter((entry) => entry.available) }))
+    .filter((section) => section.packs.length > 0),
+};
 export const nicheIndex = new NicheIndex(require('../../assets/packs/niche.json') as NicheIndexData);
 /** Coarse world land drawn beneath every map for context. */
 export const basemap: { polygons: number[][][] } = require('../../assets/packs/basemap.json');

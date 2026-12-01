@@ -41,7 +41,7 @@ export function FlagCard({ flag, onPress, width, footer = 'place', badge, style 
       accessibilityLabel={`${flag.n}, ${placeLine(flag)}, ${NICHE_INFO[level].title}, depth ${depth}`}
       style={({ pressed }) => [styles.card, { width, backgroundColor: palette.card, borderColor: palette.separator, opacity: pressed ? 0.7 : 1 }, style]}>
       <View style={[styles.image, { height: imageHeight, backgroundColor: palette.specimen }]}>
-        <FlagImage flag={{ asset: flag.a }} width={width - 36} height={imageHeight - 30} cornerRadius={2} style={{ marginTop: 14 }} />
+        <FlagImage flag={{ asset: flag.a }} width={width - 32} height={imageHeight - 26} cornerRadius={0} mat={2} style={{ marginTop: 12 }} />
         <DepthTag
           label={badge ?? NICHE_INFO[level].title}
           level={badge ? undefined : level}

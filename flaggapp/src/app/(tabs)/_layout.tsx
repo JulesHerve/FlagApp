@@ -1,4 +1,4 @@
-import { Tabs } from 'expo-router';
+import { router, Tabs } from 'expo-router';
 import { NativeTabs } from 'expo-router/native-tabs';
 import type { ComponentProps } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
@@ -8,6 +8,7 @@ import { haptics } from '@/lib/haptics';
 import { nativeChrome } from '@/lib/nativeChrome';
 import { Fonts, usePalette } from '@/theme';
 
+type TabListeners = Extract<ComponentProps<typeof NativeTabs.Trigger>['listeners'], (...args: never[]) => unknown>;
 type BottomTabBarProps = Parameters<NonNullable<ComponentProps<typeof Tabs>['tabBar']>>[0];
 
 /** Each tab's label and icons (outline, and filled when active). */
@@ -58,24 +59,37 @@ function TabBar({ state, navigateToTab, insets }: BottomTabBarProps) {
  */
 function NativeTabsLayout() {
   const palette = usePalette();
+  /**
+   * Tapping the tab you're on goes back one page at a time (a pack → its kind of flag → Learn),
+   * instead of the system's jump straight to the first page. On the first page it scrolls to
+   * the top, as usual.
+   */
+  const backOneStep: TabListeners = ({ navigation, route }) => ({
+    tabPress: () => {
+      const state = navigation.getState();
+      const focused = state.routes[state.index]?.key === route.key;
+      const depth = (route as { state?: { routes?: unknown[] } }).state?.routes?.length ?? 1;
+      if (focused && depth > 1) router.back();
+    },
+  });
   return (
     <NativeTabs
       tintColor={palette.tint}
       minimizeBehavior="onScrollDown"
       labelStyle={{ fontFamily: Fonts.semibold, fontSize: 11 }}>
-      <NativeTabs.Trigger name="(today)">
+      <NativeTabs.Trigger name="(today)" disablePopToTop listeners={backOneStep}>
         <NativeTabs.Trigger.Icon sf={{ default: 'flag', selected: 'flag.fill' }} />
         <NativeTabs.Trigger.Label>Today</NativeTabs.Trigger.Label>
       </NativeTabs.Trigger>
-      <NativeTabs.Trigger name="learn">
+      <NativeTabs.Trigger name="learn" disablePopToTop listeners={backOneStep}>
         <NativeTabs.Trigger.Icon sf={{ default: 'book', selected: 'book.fill' }} />
         <NativeTabs.Trigger.Label>Learn</NativeTabs.Trigger.Label>
       </NativeTabs.Trigger>
-      <NativeTabs.Trigger name="atlas">
+      <NativeTabs.Trigger name="atlas" disablePopToTop listeners={backOneStep}>
         <NativeTabs.Trigger.Icon sf={{ default: 'globe.europe.africa', selected: 'globe.europe.africa.fill' }} />
         <NativeTabs.Trigger.Label>Atlas</NativeTabs.Trigger.Label>
       </NativeTabs.Trigger>
-      <NativeTabs.Trigger name="shelf">
+      <NativeTabs.Trigger name="shelf" disablePopToTop listeners={backOneStep}>
         <NativeTabs.Trigger.Icon sf={{ default: 'heart', selected: 'heart.fill' }} />
         <NativeTabs.Trigger.Label>Favourites</NativeTabs.Trigger.Label>
       </NativeTabs.Trigger>

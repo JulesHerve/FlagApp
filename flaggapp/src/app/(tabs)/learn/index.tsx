@@ -12,65 +12,16 @@ import { ProfileButton } from '@/components/ProfileButton';
 import { Mono } from '@/components/Specimen';
 import { TabTitle } from '@/components/TabTitle';
 import { Caption, Section, Separator } from '@/components/ui';
-import { catalog, catalogEntries, catalogEntry, entryLevel, packSizes } from '@/data/catalog';
+import { catalogEntries, catalogEntry } from '@/data/catalog';
+import { CATEGORIES, categoryFlags, categoryLearned, categoryPacks, type CategoryID } from '@/data/learnCategories';
 import { flagDirectory } from '@/data/directory';
 import type { CatalogEntry } from '@/data/types';
 import { fold } from '@/lib/answerMatcher';
 import { matchesSearch } from '@/lib/browse';
 import { nativeChrome } from '@/lib/nativeChrome';
 import type { DirectoryFlag } from '@/lib/directory';
-import { nichePacks } from '@/lib/niches';
 import { usePackProgress } from '@/state/hooks';
 import { Fonts, Tinctures, usePalette } from '@/theme';
-
-/** Learn by kind of flag. Each one shows the packs of one or more niches (src/lib/niches.ts). */
-const CATEGORIES = [
-  { id: 'countries', title: 'Countries', niches: ['countries'] },
-  { id: 'subdivisions', title: 'States, counties & towns', niches: ['states', 'counties', 'towns'] },
-  { id: 'islands', title: 'Islands', niches: ['islands'] },
-  { id: 'lost', title: 'Historical', niches: ['lost'] },
-  { id: 'peoples', title: 'Peoples & disputed lands', niches: ['peoples'] },
-  { id: 'organisations', title: 'Organisations & militaries', niches: ['organisations', 'signals'] },
-  { id: 'heads', title: 'Heads of state', niches: ['royals'] },
-  { id: 'bonus', title: 'Bonus', niches: ['micronations', 'pirates'] },
-] as const;
-
-type CategoryID = (typeof CATEGORIES)[number]['id'];
-
-const packsByCategory = nichePacks(catalog);
-
-/** Each category's packs, easiest first. */
-const categoryPacks: Record<CategoryID, CatalogEntry[]> = Object.fromEntries(
-  CATEGORIES.map((item) => [
-    item.id,
-    [...new Set(item.niches.flatMap((niche) => packsByCategory[niche] ?? []))]
-      .map((id) => catalogEntry(id))
-      .filter((entry): entry is CatalogEntry => entry != null)
-      .sort((a, b) => entryLevel(a) - entryLevel(b) || (a.niche ?? 0) - (b.niche ?? 0)),
-  ]),
-) as Record<CategoryID, CatalogEntry[]>;
-
-/** Three flags to show beside each category: the best-known ones, from different packs where it can. */
-const categoryFlags: Record<CategoryID, DirectoryFlag[]> = Object.fromEntries(
-  CATEGORIES.map((item) => {
-    const ids = new Set(categoryPacks[item.id].map((entry) => entry.id));
-    const flags = flagDirectory.flags.filter((flag) => ids.has(flag.p)).sort((a, b) => a.s - b.s);
-    const picked: DirectoryFlag[] = [];
-    const usedPacks = new Set<string>();
-    for (const flag of flags) {
-      if (picked.length === 3) break;
-      if (!usedPacks.has(flag.p)) {
-        picked.push(flag);
-        usedPacks.add(flag.p);
-      }
-    }
-    for (const flag of flags) {
-      if (picked.length === 3) break;
-      if (!picked.includes(flag)) picked.push(flag);
-    }
-    return [item.id, picked];
-  }),
-) as Record<CategoryID, DirectoryFlag[]>;
 
 /** Everything searchable about a flag: its name and its pack's title. */
 const searchText = new Map(flagDirectory.flags.map((flag) => [flag.a, fold(`${flag.n} ${catalogEntry(flag.p)?.title ?? ''}`)]));
@@ -82,7 +33,6 @@ export default function LearnScreen() {
   const { width } = useWindowDimensions();
   const [query, setQuery] = useState('');
   const [searching, setSearching] = useState(false);
-  const [category, setCategory] = useState<CategoryID | null>(null);
   const progress = usePackProgress();
   const cardWidth = (Math.min(width, 700) - 32 - 10) / 2;
 
@@ -93,17 +43,7 @@ export default function LearnScreen() {
   const continuing = catalogEntries
     .filter((entry) => entry.available && (progress[entry.id] ?? 0) > 0 && (progress[entry.id] ?? 0) < 1)
     .sort((a, b) => (progress[b.id] ?? 0) - (progress[a.id] ?? 0))[0] ?? catalogEntry('world-countries');
-  const learned = (item: CategoryID) => {
-    let known = 0;
-    let total = 0;
-    for (const entry of categoryPacks[item]) {
-      const size = packSizes[entry.id] ?? 0;
-      known += (progress[entry.id] ?? 0) * size;
-      total += size;
-    }
-    return total > 0 ? known / total : 0;
-  };
-  const chosen = category ? CATEGORIES.find((item) => item.id === category) : undefined;
+  const learned = (item: CategoryID) => categoryLearned(item, progress);
 
   return (
     <TabSwipe index={1}>
@@ -188,27 +128,6 @@ export default function LearnScreen() {
               </View>
             )}
           </>
-        ) : chosen ? (
-          <>
-            <Pressable onPress={() => setCategory(null)} accessibilityRole="button" accessibilityLabel="Back to all kinds of flag" hitSlop={8} style={styles.back}>
-              <Icon name="back" size={15} color={palette.text} />
-              <Text style={{ fontFamily: Fonts.bold, fontSize: 15, color: palette.text }}>Browse</Text>
-            </Pressable>
-            <View style={{ gap: 2 }}>
-              <Text style={[styles.categoryTitle, { color: palette.text }]} accessibilityRole="header">{chosen.title}</Text>
-              <Mono style={{ fontSize: 13 }}>
-                {`${categoryPacks[chosen.id].length} pack${categoryPacks[chosen.id].length === 1 ? '' : 's'} · ${Math.round(learned(chosen.id) * 100)}% learned`}
-              </Mono>
-            </View>
-            <Section>
-              {categoryPacks[chosen.id].map((entry, i) => (
-                <View key={entry.id}>
-                  {i > 0 && <Separator />}
-                  <PackRow entry={entry} progress={progress[entry.id]} />
-                </View>
-              ))}
-            </Section>
-          </>
         ) : (
           <>
             {continuing && <ContinueCard entry={continuing} progress={progress[continuing.id] ?? 0} />}
@@ -224,7 +143,7 @@ export default function LearnScreen() {
                       <View style={{ width: `${Math.round(share * 100)}%`, height: 2, backgroundColor: palette.ink }} />
                     </View>
                     <Pressable
-                      onPress={() => setCategory(item.id)}
+                      onPress={() => router.push({ pathname: '/learn/category/[id]', params: { id: item.id } })}
                       accessibilityRole="button"
                       accessibilityLabel={`${item.title}, ${categoryPacks[item.id].length} packs, ${Math.round(share * 100)} percent learned`}
                       style={({ pressed }) => [styles.categoryRow, { opacity: pressed ? 0.6 : 1 }]}>

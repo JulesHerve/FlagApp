@@ -1,7 +1,7 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import Animated, { FadeInDown, useReducedMotion, ZoomIn } from 'react-native-reanimated';
+import Animated, { FadeIn, FadeInDown, useReducedMotion } from 'react-native-reanimated';
 
 import { ColourFieldCard } from '@/components/ColourField';
 import { FlagCard } from '@/components/FlagCard';
@@ -11,8 +11,10 @@ import { AddToShelfButton } from '@/components/ShelfButton';
 import { Mono } from '@/components/Specimen';
 import { EmptyState, Section, Separator, ValueRow } from '@/components/ui';
 import { CloseButton } from '@/components/SheetButtons';
-import { catalog, findRegion, loadPack, regionKey } from '@/data/catalog';
-import { directoryFlag, flagDirectory, flagShape, flagSignatures } from '@/data/directory';
+import { catalog, catalogEntry, findRegion, loadPack, regionKey } from '@/data/catalog';
+import { directoryFlag, flagDirectory, flagShape, flagSignatures, packsWithFlag } from '@/data/directory';
+import { FlagImage } from '@/components/FlagImage';
+import { useOpenFlag } from '@/components/navigation';
 import { dexNumber } from '@/lib/directory';
 import { formatCount } from '@/lib/niche';
 import { flagRatio, lookalikes, placeOf, tincturesOf } from '@/lib/specimen';
@@ -31,6 +33,7 @@ export default function RegionScreen() {
   const pack = loadPack(packId);
   const region = findRegion(packId, regionId);
   const record = useAppStore((s) => s.reviews[regionKey(packId, regionId)]);
+  const openFlag = useOpenFlag();
 
   if (!pack || !region) return <EmptyState icon="info" title="Flag not found" message="This flag couldn't be loaded." />;
 
@@ -42,6 +45,14 @@ export default function RegionScreen() {
   const tinctures = signature ? tincturesOf(signature) : [];
   const similar = entry ? lookalikes(entry, flagDirectory, flagSignatures, 4) : [];
   const number = region.nicheRank ? dexNumber({ k: region.nicheRank }) : null;
+  // Every pack this flag is in (one image, shared by several packs), this one first.
+  const packs = [pack.id, ...packsWithFlag(asset).filter((id) => id !== pack.id)]
+    .map((id) => catalogEntry(id))
+    .filter((e): e is NonNullable<typeof e> => e != null);
+  const openPack = (id: string) => {
+    router.dismissAll();
+    router.navigate({ pathname: '/learn/pack/[id]', params: { id } });
+  };
 
   return (
     <View style={{ flex: 1, backgroundColor: palette.background }}>
@@ -77,7 +88,7 @@ export default function RegionScreen() {
       />
       <ScrollView contentContainerStyle={styles.page} contentInsetAdjustmentBehavior="automatic">
         {/* The card grows into place, as if lifted from the list or Today. */}
-        <Animated.View entering={reduceMotion ? undefined : ZoomIn.springify().damping(16).stiffness(180)}>
+        <Animated.View entering={reduceMotion ? undefined : FadeIn.duration(160)}>
         <ColourFieldCard
           flag={region.flag}
           name={region.name}
@@ -92,7 +103,7 @@ export default function RegionScreen() {
         />
         </Animated.View>
 
-        <Animated.View entering={reduceMotion ? undefined : FadeInDown.delay(120).duration(320)} style={[styles.stats, { borderColor: palette.separator }]}>
+        <Animated.View entering={reduceMotion ? undefined : FadeInDown.delay(60).duration(200)} style={[styles.stats, { borderColor: palette.separator }]}>
           <Stat label="Depth" value={region.niche != null ? String(Math.round(region.niche)) : '–'} />
           <Stat label="Ratio" value={shape ? flagRatio(shape[0], shape[1]) : '–'} border />
           <Stat label="Rank" value={region.nicheRank ? `#${formatCount(region.nicheRank)}` : '–'} border />
@@ -129,7 +140,7 @@ export default function RegionScreen() {
           <Section header="Easily confused with" plain>
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 10 }}>
               {similar.map((flag) => (
-                <FlagCard key={flag.a} flag={flag} width={140} onPress={() => router.push({ pathname: '/region', params: { packId: flag.p, regionId: flag.r } })} />
+                <FlagCard key={flag.a} flag={flag} width={140} onPress={() => openFlag(flag.p, flag.r)} />
               ))}
             </ScrollView>
           </Section>
@@ -155,6 +166,20 @@ export default function RegionScreen() {
       </ScrollView>
 
       <View style={[styles.footer, { paddingBottom: Math.max(insets.bottom, 12), backgroundColor: palette.background }]}>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.packs} style={{ marginHorizontal: -16 }}>
+          {packs.map((entry) => (
+            <Pressable
+              key={entry.id}
+              onPress={() => openPack(entry.id)}
+              accessibilityRole="button"
+              accessibilityLabel={`Open the pack ${entry.title}`}
+              style={({ pressed }) => [styles.packButton, { backgroundColor: palette.card, borderColor: palette.separator, opacity: pressed ? 0.6 : 1 }]}>
+              {entry.countryFlag ? <FlagImage flag={{ asset: entry.countryFlag }} width={24} height={16} cornerRadius={1} /> : <Icon name="books" size={14} color={palette.text} />}
+              <Text style={{ fontFamily: Fonts.semibold, fontSize: 13, color: palette.text }} numberOfLines={1}>{entry.title}</Text>
+              <Icon name="chevronRight" size={11} color={palette.tertiaryText} />
+            </Pressable>
+          ))}
+        </ScrollView>
         <AddToShelfButton packID={pack.id} regionID={region.id} prominent />
       </View>
     </View>
@@ -181,6 +206,8 @@ const styles = StyleSheet.create({
   tinctures: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   tincture: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingLeft: 6, paddingRight: 12, paddingVertical: 6, borderRadius: 999, borderWidth: StyleSheet.hairlineWidth },
   swatch: { width: 18, height: 18, borderRadius: 9, borderWidth: StyleSheet.hairlineWidth },
-  footer: { paddingHorizontal: 16, paddingTop: 10 },
+  footer: { paddingHorizontal: 16, paddingTop: 10, gap: 10 },
+  packs: { gap: 8, paddingHorizontal: 16 },
+  packButton: { flexDirection: 'row', alignItems: 'center', gap: 8, borderWidth: 1, borderRadius: 999, paddingLeft: 10, paddingRight: 12, paddingVertical: 8, maxWidth: 280 },
   source: { fontFamily: Fonts.body, fontSize: 12, textAlign: 'center' },
 });

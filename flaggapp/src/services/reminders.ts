@@ -34,7 +34,35 @@ export async function requestReminderPermission(): Promise<boolean> {
   return requested.granted;
 }
 
-export async function rescheduleReminders(now = new Date()): Promise<void> {
+/** Fires a reminder in a few seconds, so you can check notifications reach you. */
+export async function sendTestReminder(): Promise<void> {
+  if (!remindersSupported) return;
+  await Notifications.scheduleNotificationAsync({
+    identifier: 'test-reminder',
+    content: { title: "Today's daily challenge is ready", body: 'This is a test: reminders are working.', sound: true },
+    trigger: { type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL, seconds: 5 },
+  });
+}
+
+/** Whether today's reminder is skipped because you've already practised today. */
+export function skippedToday(now = new Date()): boolean {
+  const { results } = useAppStore.getState();
+  return streakSummary(results.map((result) => result.date), now).practisedToday;
+}
+
+let queue: Promise<void> = Promise.resolve();
+
+/**
+ * Replaces the scheduled reminders with the next week's. Calls are queued, so two at once
+ * (the app coming to the front just as a quiz ends) can't cancel each other's reminders.
+ */
+export function rescheduleReminders(now = new Date()): Promise<void> {
+  const run = queue.then(() => schedule(now));
+  queue = run.catch(() => {});
+  return run;
+}
+
+async function schedule(now: Date): Promise<void> {
   if (!remindersSupported) return;
   await Promise.all(IDENTIFIERS.map((id) => Notifications.cancelScheduledNotificationAsync(id).catch(() => {})));
   const { reminder, results } = useAppStore.getState();

@@ -63,7 +63,7 @@ function GroupLine({ group, stats, unlocks }: { group: AchievementGroup; stats: 
       </View>
       {lines.map((line, lineIndex) => (
         <Bunting key={lineIndex} width={width} itemWidth={itemWidth} count={line.length}>
-          {(index, tilt) => {
+          {(index, rope) => {
             const achievement = line[index];
             const unlockedAt = unlocks[achievement.id];
             const earned = unlockedAt != null;
@@ -78,8 +78,8 @@ function GroupLine({ group, stats, unlocks }: { group: AchievementGroup; stats: 
                 accessibilityLabel={`${achievement.title}, ${earned ? `earned ${new Date(unlockedAt).toLocaleDateString()}` : `${Math.round(progress * 100)}% of the way`}. ${achievement.detail}`}
                 accessibilityState={{ selected: selected === achievement.id }}
                 style={{ alignItems: 'center' }}>
-                <View style={{ transform: [{ rotate: tilt }], opacity: selected && selected !== achievement.id ? 0.55 : 1 }}>
-                  <Pennant icon={achievement.icon} color={group.color} tint={group.tint} earned={earned} progress={progress} width={itemWidth - 10} />
+                <View style={{ opacity: selected && selected !== achievement.id ? 0.55 : 1 }}>
+                  <Pennant icon={achievement.icon} color={group.color} tint={group.tint} earned={earned} progress={progress} width={itemWidth - 10} rope={rope} />
                 </View>
                 <PennantCaption title={achievement.title} caption={caption} width={itemWidth} />
               </Pressable>

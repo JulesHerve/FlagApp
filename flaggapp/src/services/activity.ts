@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 
 import { nicheIndex, packSizes } from '@/data/catalog';
-import { shelfStats } from '@/data/directory';
+import { flagIdentity, sameFlagElsewhere, shelfStats } from '@/data/directory';
 import { computeStats, newlyEarned, type Achievement } from '@/lib/achievements';
 import { makeSyncID, type QuizResult } from '@/lib/records';
 import type { ReviewGrade } from '@/lib/srs';
@@ -17,12 +17,25 @@ export const dismissAnnouncement = () => useAnnouncements.setState((s) => ({ pen
 
 /** `typed`: answered by typing the name, the only way a flag becomes Mastered. */
 export function recordReview(packID: string, regionID: string, grade: ReviewGrade, typed = false): void {
-  pushReview(useAppStore.getState().recordReview(packID, regionID, grade, Date.now(), typed));
+  const now = Date.now();
+  pushReview(useAppStore.getState().recordReview(packID, regionID, grade, now, typed));
+  // The same flag in other packs learns too: it's one flag, not one per pack.
+  for (const other of sameFlagElsewhere(packID, regionID)) {
+    pushReview(useAppStore.getState().recordReview(other.packID, other.regionID, grade, now, typed));
+  }
 }
 
 /** Adds a flag to the shelf, or takes it off. (The shelf is stored as favourites.) */
 export function toggleFavourite(packID: string, regionID: string): void {
-  pushFavourite(packID, regionID, useAppStore.getState().toggleFavourite(packID, regionID));
+  const isFavourite = useAppStore.getState().toggleFavourite(packID, regionID);
+  pushFavourite(packID, regionID, isFavourite);
+  // Keep the same flag in other packs in step.
+  for (const other of sameFlagElsewhere(packID, regionID)) {
+    const key = `${other.packID}/${other.regionID}`;
+    if (Boolean(useAppStore.getState().favourites[key]) !== isFavourite) {
+      pushFavourite(other.packID, other.regionID, useAppStore.getState().toggleFavourite(other.packID, other.regionID));
+    }
+  }
   checkAchievements();
 }
 
@@ -49,6 +62,7 @@ export function currentStats() {
     packSizes,
     niche: nicheIndex,
     shelf: shelfStats(favourites),
+    identity: flagIdentity,
   });
 }
 

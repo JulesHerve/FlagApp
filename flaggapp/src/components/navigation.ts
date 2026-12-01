@@ -1,3 +1,6 @@
+import { router, useNavigation } from 'expo-router';
+import { CommonActions } from 'expo-router/react-navigation';
+
 import { nativeChrome } from '@/lib/nativeChrome';
 import { Fonts, usePalette } from '@/theme';
 
@@ -32,4 +35,24 @@ export function tabRootOptions(title: string) {
         headerStyle: { backgroundColor: 'transparent' },
       }
     : { title, headerShown: false };
+}
+
+/** At most this many flag pages stacked on top of each other. */
+const MAX_FLAG_PAGES = 3;
+
+/**
+ * Opens a flag's page from another flag's page (a lookalike). Flag pages stack up; once
+ * three are open, the oldest one is closed as the new one opens.
+ */
+export function useOpenFlag() {
+  const navigation = useNavigation();
+  return (packId: string, regionId: string) => {
+    const state = navigation.getState();
+    const flagPages = state?.routes.filter((route) => route.name === 'region') ?? [];
+    if (state && flagPages.length >= MAX_FLAG_PAGES) {
+      const routes = state.routes.filter((route) => route.key !== flagPages[0].key);
+      navigation.dispatch(CommonActions.reset({ ...state, routes, index: routes.length - 1 }));
+    }
+    router.push({ pathname: '/region', params: { packId, regionId } });
+  };
 }

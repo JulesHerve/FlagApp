@@ -1,7 +1,7 @@
 {
   "id": "us-states",
   "title": "United States — States",
-  "subtitle": "50 states and the District of Columbia",
+  "subtitle": "All 50 states",
   "category": "subnational",
   "country": "US",
   "group": "States",
@@ -79,5 +79,8 @@
         "Georgia (U.S. state)"
       ]
     }
-  }
+  },
+  "exclude": [
+    "US-DC"
+  ]
 }

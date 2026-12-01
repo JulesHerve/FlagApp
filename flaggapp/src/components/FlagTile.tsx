@@ -20,7 +20,7 @@ export function FlagTile({ region, mastery, onPress, width = 96 }: {
       accessibilityRole="button"
       accessibilityLabel={region.name}
       style={({ pressed }) => [styles.tile, { width, opacity: pressed ? 0.6 : 1 }]}>
-      <FlagImage flag={region.flag} width={width - 8} height={(width - 8) * 0.62} />
+      <FlagImage flag={region.flag} width={width - 8} height={(width - 8) * 0.62} cornerRadius={0} mat={2} />
       <View style={styles.caption}>
         {mastery != null && mastery !== Mastery.New && (
           <View style={[styles.dot, { backgroundColor: MASTERY_COLORS[mastery] }]} />

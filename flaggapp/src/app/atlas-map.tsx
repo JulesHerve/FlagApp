@@ -1,5 +1,6 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Icon } from '@/components/Icon';
@@ -29,7 +30,9 @@ export default function AtlasMapScreen() {
   for (const region of pack.regions) counts[mastery[region.id] ?? Mastery.New] += 1;
 
   return (
-    <View style={[styles.page, { paddingBottom: insets.bottom }]}>
+    // Its own gesture root: this screen is a native full-screen modal, outside the app's root
+    // view, and pinch needs the gesture handler to see both fingers.
+    <GestureHandlerRootView style={[styles.page, { paddingBottom: insets.bottom }]}>
       <Stack.Screen
         options={nativeChrome ? { title: pack.title } : {
           title: pack.title,
@@ -53,7 +56,7 @@ export default function AtlasMapScreen() {
         <Icon name="info" size={13} color="#A39E98" />
         <Text style={styles.hintText}>Drag to move · pinch to zoom · tap a place to see its flag</Text>
       </View>
-    </View>
+    </GestureHandlerRootView>
   );
 }
 

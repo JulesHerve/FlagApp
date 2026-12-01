@@ -261,7 +261,7 @@ function PackAtlas({ packID }: { packID: string }) {
               accessibilityLabel={region.name}
               style={({ pressed }) => [{ width: tileWidth, opacity: pressed ? 0.7 : 1 }]}>
               <View style={[styles.tile, { height: tileWidth * 0.75, backgroundColor: palette.background }]}>
-                <FlagImage flag={region.flag} width={tileWidth - 22} height={tileWidth * 0.75 - 22} cornerRadius={2} />
+                <FlagImage flag={region.flag} width={tileWidth - 18} height={tileWidth * 0.75 - 18} cornerRadius={0} mat={2} />
               </View>
               <Text style={[styles.tileName, { color: palette.text }]} numberOfLines={1}>{region.name}</Text>
             </Pressable>

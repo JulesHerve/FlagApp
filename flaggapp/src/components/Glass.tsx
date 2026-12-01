@@ -1,6 +1,10 @@
 import { GlassView, isLiquidGlassAvailable } from 'expo-glass-effect';
 import type { ReactNode } from 'react';
-import { View, type ColorValue, type StyleProp, type ViewStyle } from 'react-native';
+import { Pressable, View, type ColorValue, type StyleProp, type ViewStyle } from 'react-native';
+
+import { usePalette } from '@/theme';
+
+import { Icon } from './Icon';
 
 /** Whether this device draws Liquid Glass (iOS 26 and later). */
 export const liquidGlass = isLiquidGlassAvailable();
@@ -30,4 +34,23 @@ export function GlassSurface({ children, style, fallbackStyle, tintColor, intera
     );
   }
   return <View style={[style, fallbackStyle]}>{children}</View>;
+}
+
+/** A round icon button (e.g. Share beside Add to favourites): Liquid Glass on iOS 26. */
+export function GlassIconButton({ icon, label, onPress, size = 50, iconSize = 20 }: {
+  icon: string;
+  label: string;
+  onPress: () => void;
+  size?: number;
+  iconSize?: number;
+}) {
+  const palette = usePalette();
+  const round = { width: size, height: size, borderRadius: size / 2, alignItems: 'center' as const, justifyContent: 'center' as const };
+  const button = (
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={label}
+      style={({ pressed }) => [round, !liquidGlass && { borderWidth: 1, backgroundColor: palette.card, borderColor: palette.separator }, { opacity: pressed ? 0.6 : 1 }]}>
+      <Icon name={icon} size={iconSize} color={palette.text} />
+    </Pressable>
+  );
+  return liquidGlass ? <GlassView glassEffectStyle="regular" isInteractive style={round}>{button}</GlassView> : button;
 }

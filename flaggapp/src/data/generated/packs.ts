@@ -104,7 +104,6 @@ export const packLoaders: Record<string, () => PackData> = {
   'sb-provinces': () => require('../../../assets/packs/sb-provinces.json'),
   'sd-states': () => require('../../../assets/packs/sd-states.json'),
   'se-counties': () => require('../../../assets/packs/se-counties.json'),
-  'sh-parts': () => require('../../../assets/packs/sh-parts.json'),
   'si-municipalities': () => require('../../../assets/packs/si-municipalities.json'),
   'sk-regions': () => require('../../../assets/packs/sk-regions.json'),
   'sm-castelli': () => require('../../../assets/packs/sm-castelli.json'),

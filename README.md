@@ -46,16 +46,16 @@ open ios/FlagHunter.xcworkspace     # set your Team for both targets, then press
 ## What's in the app
 
 <!-- packs:start -->
-**121 packs and 3,632 flags** (3,570 distinct ranked flags), built from open data by the pipeline in `tools/`. Flag images live in one folder per pack under `flaggapp/assets/flags/`. Packs marked *no map* are quizzed without the Find on Map mode. Packs planned but not built yet are listed in [docs/planned-packs.md](docs/planned-packs.md).
+**120 packs and 3,629 flags** (3,457 distinct ranked flags), built from open data by the pipeline in `tools/`. Flag images live in one folder per pack under `flaggapp/assets/flags/`. Packs marked *no map* are quizzed without the Find on Map mode. Packs planned but not built yet are listed in [docs/planned-packs.md](docs/planned-packs.md).
 
-<details><summary><b>Current National: 4 packs, 257 flags</b></summary>
+<details><summary><b>Current National: 4 packs, 259 flags</b></summary>
 
 | Pack | Flags | Level | Flag folder |
 | --- | --- | --- | --- |
 | Countries of the World | 195 | Known | `Countries` |
-| Territories & Special Regions | 43 | Regional | `Territories` |
-| Partially Recognised & De Facto States | 5 | Regional | `PartiallyRecognised` |
-| Antarctic Flags *(no map)* | 14 | Deep cut | `Antarctic`, `Countries` |
+| Territories & Special Regions | 45 | Regional | `Countries`, `Territories` |
+| Partially Recognised & De Facto States | 5 | Regional | `Disputed`, `PartiallyRecognised` |
+| Antarctic Flags *(no map)* | 14 | Deep cut | `Antarctic`, `ArgentinaProvinces` … |
 
 *Coming soon:* Crown Dependencies & SARs, Autonomous Regions.
 
@@ -83,7 +83,7 @@ open ios/FlagHunter.xcworkspace     # set your Team for both targets, then press
 | Liechtenstein — Municipalities | 11 | Singular | `LiechtensteinMunicipalities` |
 | Lithuania — Counties | 10 | Deep cut | `LithuanianCounties` |
 | Malta — Local Councils | 68 | Singular | `MalteseLocalCouncils` |
-| Moldova — Districts | 36 | Singular | `MoldovanDistricts` |
+| Moldova — Districts | 36 | Singular | `Breakaway`, `MoldovanDistricts` |
 | Montenegro — Municipalities | 21 | Deep cut | `MontenegrinMunicipalities` |
 | Netherlands — Provinces | 15 | Niche | `DutchProvinces` |
 | North Macedonia — Municipalities | 80 | Singular | `NorthMacedonianMunicipalities` |
@@ -91,7 +91,7 @@ open ios/FlagHunter.xcworkspace     # set your Team for both targets, then press
 | Poland — Voivodeships | 16 | Niche | `PolishVoivodeships` |
 | Portugal — Districts | 20 | Niche | `PortugueseDistricts` |
 | Romania — Counties | 42 | Deep cut | `RomanianCounties` |
-| Russia — Federal Subjects | 83 | Niche | `RussianFederalSubjects` |
+| Russia — Federal Subjects | 83 | Niche | `Peoples`, `RussianFederalSubjects` |
 | San Marino — Castelli | 9 | Singular | `SanMarineseCastelli` |
 | Slovakia — Regions | 8 | Deep cut | `SlovakRegions` |
 | Slovenia — Municipalities | 192 | Singular | `SlovenianMunicipalities` |
@@ -100,7 +100,7 @@ open ios/FlagHunter.xcworkspace     # set your Team for both targets, then press
 | Switzerland — Cantons | 26 | Regional | `SwissCantons` |
 | Ukraine — Oblasts | 27 | Niche | `UkrainianOblasts` |
 | United Kingdom — Countries | 4 | Known | `UKCountries` |
-| Bosnia and Herzegovina — Entities & Cantons *(no map)* | 12 | Deep cut | `BosniaCantons` |
+| Bosnia and Herzegovina — Entities & Cantons *(no map)* | 12 | Deep cut | `BosniaCantons`, `Breakaway` |
 | Latvia — Municipalities *(no map)* | 43 | Singular | `LatviaMunicipalities` |
 | Serbia — Cities & Municipalities *(no map)* | 41 | Deep cut | `SerbiaCities` |
 | United Kingdom — Counties *(no map)* | 59 | Niche | `UKCounties` |
@@ -110,20 +110,20 @@ open ios/FlagHunter.xcworkspace     # set your Team for both targets, then press
 
 </details>
 
-<details><summary><b>Subnational — North America: 10 packs, 202 flags</b></summary>
+<details><summary><b>Subnational — North America: 10 packs, 200 flags</b></summary>
 
 | Pack | Flags | Level | Flag folder |
 | --- | --- | --- | --- |
 | Canada — Provinces & Territories | 13 | Regional | `CanadianProvinces` |
-| Costa Rica — Provinces | 7 | Deep cut | `CostaRicaProvinces` |
+| Costa Rica — Provinces | 7 | Deep cut | `CostaRicaProvinces`, `EcuadorProvinces` |
 | El Salvador — Departments | 14 | Deep cut | `ElSalvadorDepartments` |
 | Guatemala — Departments | 22 | Deep cut | `GuatemalaDepartments` |
 | Honduras — Departments | 18 | Deep cut | `HondurasDepartments` |
 | Mexico — States | 32 | Niche | `MexicoStates` |
 | Nicaragua — Departments & Autonomous Regions | 17 | Deep cut | `NicaraguaDepartments` |
-| Panama — Provinces & Indigenous Regions | 12 | Deep cut | `PanamaProvinces` |
-| Trinidad and Tobago — Regions & Boroughs | 16 | Deep cut | `TrinidadAndTobagoRegions` |
-| United States — States | 51 | Known | `USStates` |
+| Panama — Provinces & Indigenous Regions | 12 | Deep cut | `ColombiaDepartments`, `PanamaProvinces` |
+| Trinidad and Tobago — Regions & Boroughs | 15 | Deep cut | `TrinidadAndTobagoRegions` |
+| United States — States | 50 | Known | `USStates` |
 
 *Coming soon:* US — City Flags.
 
@@ -152,7 +152,7 @@ open ios/FlagHunter.xcworkspace     # set your Team for both targets, then press
 | Pack | Flags | Level | Flag folder |
 | --- | --- | --- | --- |
 | Bahrain — Governorates | 4 | Deep cut | `BahrainGovernorates` |
-| Georgia — Regions & Autonomous Republics | 12 | Deep cut | `GeorgiaRegions` |
+| Georgia — Regions & Autonomous Republics | 12 | Deep cut | `Disputed`, `GeorgiaRegions` |
 | Indonesia — Provinces | 33 | Niche | `IndonesiaProvinces` |
 | Japan — Prefectures | 47 | Regional | `JapanesePrefectures` |
 | Kyrgyzstan — Regions | 8 | Deep cut | `KyrgyzstanRegions` |
@@ -171,7 +171,7 @@ open ios/FlagHunter.xcworkspace     # set your Team for both targets, then press
 
 </details>
 
-<details><summary><b>Subnational — Africa: 13 packs, 220 flags</b></summary>
+<details><summary><b>Subnational — Africa: 12 packs, 217 flags</b></summary>
 
 | Pack | Flags | Level | Flag folder |
 | --- | --- | --- | --- |
@@ -182,7 +182,6 @@ open ios/FlagHunter.xcworkspace     # set your Team for both targets, then press
 | Gabon — Provinces | 9 | Deep cut | `GabonProvinces` |
 | Liberia — Counties | 13 | Deep cut | `LiberiaCounties` |
 | Nigeria — States | 37 | Deep cut | `NigeriaStates` |
-| Saint Helena, Ascension and Tristan da Cunha — Parts | 3 | Deep cut | `SaintHelenaParts` |
 | Somalia — Regions | 13 | Deep cut | `SomaliaRegions` |
 | South Africa — Provinces | 9 | Niche | `SouthAfricaProvinces` |
 | South Sudan — States | 10 | Deep cut | `SouthSudanStates` |
@@ -211,15 +210,15 @@ open ios/FlagHunter.xcworkspace     # set your Team for both targets, then press
 
 | Pack | Flags | Level | Flag folder |
 | --- | --- | --- | --- |
-| Former Countries | 18 | Regional | `FormerCountries` |
-| Empires & Kingdoms *(no map)* | 146 | Niche | `Empires` |
-| Historical Flags *(no map)* | 32 | Niche | `HistoricalFlags` |
-| Extinct States *(no map)* | 180 | Deep cut | `ExtinctStates` |
+| Former Countries | 18 | Regional | `Countries`, `FormerCountries` … |
+| Empires & Kingdoms *(no map)* | 146 | Niche | `Empires`, `HistoricalFlags` … |
+| Historical Flags *(no map)* | 32 | Niche | `Empires`, `HistoricalFlags` … |
+| Extinct States *(no map)* | 180 | Deep cut | `Breakaway`, `Colonial` … |
 | Soviet & Yugoslav Republics *(no map)* | 22 | Niche | `SovietRepublics` |
 | Japan — Han Domains *(no map)* | 29 | Singular | `HanDomains` |
-| Holy Roman Empire States *(no map)* | 35 | Deep cut | `Countries`, `GermanStates` … |
-| Indian Princely States *(no map)* | 80 | Singular | `PrincelyStates` |
-| Colonial & Imperial Flags *(no map)* | 69 | Niche | `Colonial` |
+| Holy Roman Empire States *(no map)* | 35 | Deep cut | `Countries`, `Empires` … |
+| Indian Princely States *(no map)* | 80 | Singular | `Empires`, `PrincelyStates` |
+| Colonial & Imperial Flags *(no map)* | 69 | Niche | `Colonial`, `Empires` |
 
 </details>
 
@@ -227,9 +226,9 @@ open ios/FlagHunter.xcworkspace     # set your Team for both targets, then press
 
 | Pack | Flags | Level | Flag folder |
 | --- | --- | --- | --- |
-| Flags of Peoples *(no map)* | 50 | Niche | `Peoples` |
+| Flags of Peoples *(no map)* | 50 | Niche | `Breakaway`, `Disputed` … |
 | Disputed Territories *(no map)* | 26 | Regional | `Disputed`, `FrenchRegions` … |
-| Breakaway Regions *(no map)* | 50 | Deep cut | `Breakaway`, `ComorosIslands` … |
+| Breakaway Regions *(no map)* | 50 | Deep cut | `BosniaCantons`, `Breakaway` … |
 
 </details>
 
@@ -239,7 +238,7 @@ open ios/FlagHunter.xcworkspace     # set your Team for both targets, then press
 | --- | --- | --- | --- |
 | International Bodies *(no map)* | 40 | Regional | `International` |
 | Maritime Signal Flags *(no map)* | 41 | Niche | `SignalFlags` |
-| Naval Ensigns *(no map)* | 67 | Niche | `NavalEnsigns` |
+| Naval Ensigns *(no map)* | 67 | Niche | `Military`, `NavalEnsigns` |
 | Military Flags *(no map)* | 59 | Niche | `Military` |
 
 </details>
@@ -258,7 +257,7 @@ open ios/FlagHunter.xcworkspace     # set your Team for both targets, then press
 
 | Pack | Flags | Level | Flag folder |
 | --- | --- | --- | --- |
-| Micronations *(no map)* | 24 | Singular | `Micronations` |
+| Micronations *(no map)* | 24 | Singular | `Antarctic`, `Micronations` |
 | Pirate Flags *(no map)* | 36 | Niche | `Pirates` |
 
 </details>
@@ -471,6 +470,16 @@ Apple Developer Program.
 ## Content pipeline (`tools/`)
 
 Packs are generated from open data, not hand-drawn:
+
+- **One image per flag.** A flag in several packs (the Holy Roman Empire in Empires and Extinct
+  States) is drawn once: `build_packs.py` merges copies that are the same file, the same
+  source, or the same name and look, and remembers the merges in `tools/flag-aliases.json`.
+  `flag-directory.json` lists the places that share a flag (`homes`), so knowing it, or
+  favouriting it, in one pack counts in the others.
+- **Shaped flags.** `flag_cutouts.py` lists the flags that aren't rectangles (swallowtails,
+  pennants); the app draws their white border in the flag's own shape.
+- **Coming soon.** Packs not built yet stay in `tools/catalog.json` (and the planned-packs list)
+  but the app doesn't show them.
 
 ```sh
 cd tools

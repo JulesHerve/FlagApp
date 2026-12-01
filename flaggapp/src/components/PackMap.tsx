@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { Animated, Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import {
-  GestureDetector, useExclusiveGestures, usePanGesture, usePinchGesture, useSimultaneousGestures, useTapGesture,
+  GestureDetector, GestureHandlerRootView, useExclusiveGestures, usePanGesture, usePinchGesture, useSimultaneousGestures, useTapGesture,
 } from 'react-native-gesture-handler';
 import Svg, { Circle, Path } from 'react-native-svg';
 
@@ -259,12 +259,15 @@ export function PackMap({ pack, fill, onTapRegion, focus, interactive = true, da
       }}
       accessibilityLabel={`Map of ${pack.title}`}>
       {map && (interactive ? (
-        // Gestures on a still view, so touch positions don't move with the map under the finger.
-        <GestureDetector gesture={gestures}>
-          <View style={StyleSheet.absoluteFill} collapsable={false}>
-            <Animated.View style={[StyleSheet.absoluteFill, { transform: [{ translateX }, { translateY }, { scale }] }]}>{map}</Animated.View>
-          </View>
-        </GestureDetector>
+        // Its own gesture root (the map is often in a native modal, outside the app's root view),
+        // and gestures on a still view, so touch positions don't move with the map.
+        <GestureHandlerRootView style={StyleSheet.absoluteFill}>
+          <GestureDetector gesture={gestures}>
+            <View style={StyleSheet.absoluteFill} collapsable={false}>
+              <Animated.View style={[StyleSheet.absoluteFill, { transform: [{ translateX }, { translateY }, { scale }] }]}>{map}</Animated.View>
+            </View>
+          </GestureDetector>
+        </GestureHandlerRootView>
       ) : map)}
       {interactive && size && (liquidGlass ? (
         // Liquid Glass, as in Apple Maps: zoom in and out share one capsule, reset has its own.

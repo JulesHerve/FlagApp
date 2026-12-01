@@ -18,7 +18,7 @@ export function iconOn(color: string): string {
  * ink outline. Not yet: white with a dashed edge, and its colour rising from the bottom
  * as you get closer.
  */
-export function Pennant({ icon, color, tint, earned, progress, width = 60 }: {
+export function Pennant({ icon, color, tint, earned, progress, width = 60, rope }: {
   icon: string;
   color: string;
   tint: string;
@@ -26,16 +26,32 @@ export function Pennant({ icon, color, tint, earned, progress, width = 60 }: {
   /** 0–1, for achievements not earned yet. */
   progress: number;
   width?: number;
+  /**
+   * Hanging on bunting: the rope's height at `dx` from the pennant's middle, relative to the
+   * middle. The top edge follows the rope's curve, and each side hangs straight down from it.
+   */
+  rope?: (dx: number) => number;
 }) {
   const palette = usePalette();
   const height = width * 1.3;
   const notch = height * 0.22;
-  const shape = `M1 1H${width - 1}V${height - 1}L${width / 2} ${height - notch}L1 ${height - 1}Z`;
+  // The rope at the left edge, the middle and the right edge; the pennant hangs from it.
+  const left = rope ? rope(-width / 2 + 1) : 0;
+  const right = rope ? rope(width / 2 - 1) : 0;
+  const lift = Math.max(0, -Math.min(left, right, 0));
+  const drop = Math.max(left, right, 0);
+  const top = (y: number) => 1 + lift + y;
+  // A parabola through the three points: its control point, for the top edge.
+  const control = top(0) * 2 - (top(left) + top(right)) / 2;
+  const bottom = (y: number) => top(y) + height - 2;
+  const shape = `M1 ${top(left)}Q${width / 2} ${control} ${width - 1} ${top(right)}`
+    + `V${bottom(right)}L${width / 2} ${bottom(0) - notch + 1}L1 ${bottom(left)}Z`;
+  const totalHeight = height + lift + drop;
   const fillHeight = (height - 2) * Math.max(0, Math.min(1, progress));
   const id = `pennant-${icon}-${Math.round(progress * 100)}-${earned ? 1 : 0}`;
   return (
-    <View style={{ width, height }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-      <Svg width={width} height={height}>
+    <View style={{ width, height: totalHeight, marginTop: -lift }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+      <Svg width={width} height={totalHeight}>
         <Defs>
           <ClipPath id={id}>
             <Path d={shape} />
@@ -47,13 +63,17 @@ export function Pennant({ icon, color, tint, earned, progress, width = 60 }: {
           <G>
             <Path d={shape} fill={palette.card} />
             <G clipPath={`url(#${id})`}>
-              <Rect x={0} y={height - fillHeight} width={width} height={fillHeight} fill={tint} />
+              <Rect x={0} y={totalHeight - drop - fillHeight} width={width} height={fillHeight + drop} fill={tint} />
             </G>
             <Path d={shape} fill="none" stroke={palette.tertiaryText} strokeWidth={1.2} strokeDasharray="4 3" />
           </G>
         )}
       </Svg>
-      <View style={{ position: 'absolute', top: height * 0.22, left: 0, right: 0, alignItems: 'center' }}>
+      {/* The hem: the cloth folded over the rope. */}
+      <Svg width={width} height={totalHeight} style={{ position: 'absolute', top: 0, left: 0 }} pointerEvents="none">
+        <Path d={`M1 ${top(left)}Q${width / 2} ${control} ${width - 1} ${top(right)}`} stroke={Tinctures.sable} strokeOpacity={earned ? 0.35 : 0.2} strokeWidth={4} fill="none" />
+      </Svg>
+      <View style={{ position: 'absolute', top: lift + height * 0.22, left: 0, right: 0, alignItems: 'center' }}>
         <Icon name={icon} size={width * 0.38} color={earned ? iconOn(color) : palette.secondaryText} />
       </View>
     </View>
@@ -69,15 +89,17 @@ export function Bunting({ width, itemWidth, count, sag = 14, children }: {
   itemWidth: number;
   count: number;
   sag?: number;
-  /** Renders slot `index`; `tilt` is a rotation to give the pennant so it follows the rope. */
-  children: (index: number, tilt: string) => React.ReactNode;
+  /**
+   * Renders slot `index`, hung at the rope. `rope(dx)` is the rope's height `dx` from the
+   * slot's middle, relative to the middle: pass it to Pennant so its top follows the rope.
+   */
+  children: (index: number, rope: (dx: number) => number) => React.ReactNode;
 }) {
   const palette = usePalette();
   const post = 8;
   const span = width - post;
   // Rope height at x (0 at the posts, `sag` in the middle).
   const ropeY = (x: number) => 4 + sag * 4 * (x / span) * (1 - x / span);
-  const slope = (x: number) => (sag * 4 * (1 - (2 * x) / span)) / span;
   const slots = 4;
   const gap = (span - slots * itemWidth) / (slots + 1);
   return (
@@ -90,10 +112,10 @@ export function Bunting({ width, itemWidth, count, sag = 14, children }: {
       <View style={{ flexDirection: 'row', paddingLeft: post / 2 + gap, gap }}>
         {Array.from({ length: count }, (_, index) => {
           const centre = gap + index * (itemWidth + gap) + itemWidth / 2;
-          const angle = (Math.atan(slope(centre)) * 180) / Math.PI;
+          const rope = (dx: number) => ropeY(centre + dx) - ropeY(centre);
           return (
             <View key={index} style={{ width: itemWidth, marginTop: ropeY(centre) - 1, alignItems: 'center' }}>
-              {children(index, `${(angle * 0.6).toFixed(1)}deg`)}
+              {children(index, rope)}
             </View>
           );
         })}

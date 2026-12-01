@@ -10,7 +10,7 @@ import { Button, Row, Screen, Section, SegmentedControl, Separator, ToggleRow } 
 import { AppLinks } from '@/lib/links';
 import { clearAuthError, deleteAccount, signOut, useAuth } from '@/services/auth';
 import { isTierUnlocked, resetTestPurchases, restorePurchases, TIERS, usePurchases, type Tier } from '@/services/purchases';
-import { remindersSupported, requestReminderPermission, rescheduleReminders } from '@/services/reminders';
+import { remindersSupported, requestReminderPermission, rescheduleReminders, sendTestReminder, skippedToday } from '@/services/reminders';
 import { syncNow, useSyncStatus } from '@/services/sync';
 import { useAppStore } from '@/state/store';
 import { usePalette } from '@/theme';
@@ -126,7 +126,23 @@ function ReminderSection() {
       return;
     }
     setReminder(changes);
-    await rescheduleReminders();
+    try {
+      await rescheduleReminders();
+    } catch (error) {
+      showMessage("Couldn't set the reminder", error instanceof Error ? error.message : String(error));
+    }
+  };
+  const test = async () => {
+    if (!(await requestReminderPermission())) {
+      showMessage('Notifications are off', 'Allow notifications for Flag Hunter in Settings → Notifications.');
+      return;
+    }
+    try {
+      await sendTestReminder();
+      showMessage('Test reminder on its way', 'It arrives in about 5 seconds. Go to the Home Screen to see it as a banner.');
+    } catch (error) {
+      showMessage("Couldn't send a test", error instanceof Error ? error.message : String(error));
+    }
   };
   const time = new Date(2000, 0, 1, reminder.hour, reminder.minute).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
   const shift = (minutes: number) => {
@@ -135,7 +151,11 @@ function ReminderSection() {
   };
 
   return (
-    <Section header="Reminders" footer="A nudge to play the daily challenge. Skipped on days you've already practised.">
+    <Section
+      header="Reminders"
+      footer={reminder.enabled && skippedToday()
+        ? "You've practised today, so the next reminder comes tomorrow."
+        : "A nudge to play the daily challenge. Skipped on days you've already practised."}>
       <ToggleRow title="Daily reminder" value={reminder.enabled} onValueChange={(enabled) => void update({ enabled })} />
       {reminder.enabled && (
         <>
@@ -149,6 +169,8 @@ function ReminderSection() {
             </Text>
             <Button title="+" kind="bordered" size="small" onPress={() => shift(15)} />
           </View>
+          <Separator />
+          <Row title="Send a test reminder" subtitle="Check that notifications reach you." onPress={() => void test()} />
         </>
       )}
     </Section>

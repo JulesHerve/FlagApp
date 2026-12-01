@@ -278,6 +278,31 @@
       "difficulty": 2,
       "note": "A special territory of Chile. The Reimiro flag, a traditional Rapa Nui pectoral, flies beside Chile's.",
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Flag_of_Rapa_Nui%2C_Chile.svg/500px-Flag_of_Rapa_Nui%2C_Chile.svg.png"
+    },
+    {
+      "id": "SH-AC",
+      "name": "Ascension Island",
+      "aliases": [
+        "Ascension"
+      ],
+      "point": [
+        -7.94,
+        -14.36
+      ],
+      "difficulty": 3,
+      "note": "Part of the British Overseas Territory of Saint Helena, Ascension and Tristan da Cunha",
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SH/SH-AC.svg"
+    },
+    {
+      "id": "SH-TA",
+      "name": "Tristan da Cunha",
+      "point": [
+        -37.11,
+        -12.28
+      ],
+      "difficulty": 3,
+      "note": "Part of the British Overseas Territory of Saint Helena, Ascension and Tristan da Cunha",
+      "flagUrl": "https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SH/SH-TA.svg"
     }
   ]
 }

@@ -1,3 +1,4 @@
+import { GlassView } from 'expo-glass-effect';
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, useWindowDimensions, View, type StyleProp, type TextProps, type TextStyle, type ViewStyle } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
@@ -8,6 +9,7 @@ import { levelForScore, NICHE_INFO, NicheLevel } from '@/lib/niche';
 import { Fonts, usePalette } from '@/theme';
 
 import { FlagImage } from './FlagImage';
+import { liquidGlass } from './Glass';
 import { Icon } from './Icon';
 
 /** An eyebrow label: Bricolage 600 at 12, in sentence case ("Zoom level", "Depth"). */
@@ -146,12 +148,36 @@ export function Chip({ label, selected, onPress, disabled, check, color, style }
   style?: StyleProp<ViewStyle>;
 }) {
   const palette = usePalette();
+  const content = (
+    <>
+      {check && selected && <Icon name="checkmark" size={13} color={palette.onTint} />}
+      <Text style={[styles.chipText, { color: selected ? palette.onTint : palette.text }]}>{label}</Text>
+    </>
+  );
+  const press = () => {
+    haptics.select();
+    onPress();
+  };
+  if (liquidGlass) {
+    // iOS 26: a Liquid Glass chip, tinted when chosen.
+    return (
+      <GlassView glassEffectStyle="regular" isInteractive tintColor={selected ? color ?? palette.tintFill : undefined}
+        style={[styles.glassChip, { opacity: disabled ? 0.45 : 1 }, style]}>
+        <Pressable
+          onPress={press}
+          disabled={disabled}
+          accessibilityRole={check ? 'checkbox' : 'button'}
+          accessibilityState={check ? { checked: selected, disabled } : { selected, disabled }}
+          accessibilityLabel={label}
+          style={({ pressed }) => [styles.chip, { borderWidth: 0, opacity: pressed ? 0.75 : 1 }]}>
+          {content}
+        </Pressable>
+      </GlassView>
+    );
+  }
   return (
     <Pressable
-      onPress={() => {
-        haptics.select();
-        onPress();
-      }}
+      onPress={press}
       disabled={disabled}
       accessibilityRole={check ? 'checkbox' : 'button'}
       accessibilityState={check ? { checked: selected, disabled } : { selected, disabled }}
@@ -165,8 +191,7 @@ export function Chip({ label, selected, onPress, disabled, check, color, style }
         },
         style,
       ]}>
-      {check && selected && <Icon name="checkmark" size={13} color={palette.onTint} />}
-      <Text style={[styles.chipText, { color: selected ? palette.onTint : palette.text }]}>{label}</Text>
+      {content}
     </Pressable>
   );
 }
@@ -208,6 +233,7 @@ const styles = StyleSheet.create({
   specimen: { borderRadius: 20, alignItems: 'center', overflow: 'hidden' },
   number: { position: 'absolute', top: 12, left: 14 },
   tagSlot: { position: 'absolute', left: 14, bottom: 14 },
+  glassChip: { borderRadius: 999 },
   chip: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 16, paddingVertical: 10, borderRadius: 999, borderWidth: 1 },
   chipText: { fontFamily: Fonts.semibold, fontSize: 15 },
   check: { width: 18, height: 18, borderRadius: 9, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },

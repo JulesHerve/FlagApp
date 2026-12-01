@@ -67,8 +67,9 @@ Matches `ios.privacyManifests` in `flaggapp/app.json`. In App Store Connect → 
 - And one more, **not linked** to the user, not used for tracking, purpose **App Functionality**
   (only once crash reports are switched on with `EXPO_PUBLIC_SENTRY_DSN`):
   - Diagnostics → **Crash Data**
-- Privacy policy URL: host `docs/privacy-policy.md` (e.g. GitHub Pages: Settings → Pages → `docs/`)
-  and put the URL in App Store Connect and in `AppLinks.privacyPolicy` (`flaggapp/src/lib/links.ts`).
+- Privacy policy URL: `https://github.com/JulesHerve/FlagApp/blob/HEAD/docs/privacy-policy.md`
+  (the same as `AppLinks.privacyPolicy` in `flaggapp/src/lib/links.ts`). Put it in App Store
+  Connect → App Privacy → Privacy Policy URL, and in the TestFlight test information.
 
 ## 4. Review requirements already handled in the app
 

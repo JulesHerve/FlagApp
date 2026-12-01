@@ -14,10 +14,12 @@
           }
         },
         {
-          "id": "territories"
+          "id": "territories",
+          "icon": "Territories/Greenland"
         },
         {
-          "id": "partially-recognised"
+          "id": "partially-recognised",
+          "icon": "PartiallyRecognised/Taiwan"
         },
         {
           "id": "crown-dependencies",
@@ -406,9 +408,6 @@
           "id": "ng-states"
         },
         {
-          "id": "sh-parts"
-        },
-        {
           "id": "so-regions"
         },
         {
@@ -493,22 +492,26 @@
           "id": "jp-han",
           "title": "Japan — Han Domains",
           "subtitle": "Feudal domain flags",
-          "country": "JP"
+          "country": "JP",
+          "icon": "Countries/Japan"
         },
         {
           "id": "hre-states",
           "title": "Holy Roman Empire States",
-          "subtitle": "Duchies, electorates and free cities"
+          "subtitle": "Duchies, electorates and free cities",
+          "icon": "Empires/HolyRomanEmpire"
         },
         {
           "id": "princely-states",
           "title": "Indian Princely States",
-          "subtitle": "Flags of the princely states"
+          "subtitle": "Flags of the princely states",
+          "icon": "PrincelyStates/Hyderabad"
         },
         {
           "id": "colonial",
           "title": "Colonial & Imperial Flags",
-          "subtitle": "Flags of former empires and colonies"
+          "subtitle": "Flags of former empires and colonies",
+          "icon": "Colonial/BritishRaj"
         }
       ]
     },
@@ -527,7 +530,7 @@
         },
         {
           "id": "breakaway-regions",
-          "icon": "Breakaway/Transnistria"
+          "icon": "Disputed/Transnistria"
         }
       ]
     },

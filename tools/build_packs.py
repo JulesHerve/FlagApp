@@ -36,6 +36,10 @@ OUT_FLAGS = os.path.join(APP, "assets", "flags")
 # packs and flags through these generated tables.
 OUT_INDEX = os.path.join(APP, "src", "data", "generated")
 MAPSHAPER = os.path.join(HERE, "node_modules", ".bin", "mapshaper")
+# Flag images merged into another (the same flag in several packs): asset -> the one kept.
+# Written by dedupe_flags; read on every build so a rebuilt pack points at the kept image.
+ALIASES_PATH = os.path.join(HERE, "flag-aliases.json")
+FLAG_ALIASES = json.load(open(ALIASES_PATH, encoding="utf-8")) if os.path.exists(ALIASES_PATH) else {}
 
 NE_BASE = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson"
 COUNTRY_FLAGS_BASE = "https://raw.githubusercontent.com/hampusborgos/country-flags/main/svg"
@@ -312,6 +316,153 @@ def assign_niche(pack_id, regions, nicheness, report):
 
 def is_ranked(region):
     return bool(region["flag"]) and not region.get("excludeFromQuiz") and "niche" in region
+
+
+_thumbs = {}
+
+
+def looks_alike(a, b, threshold=4.2):
+    """Whether two flag images are the same flag: the same proportions and, shrunk to 24×16 on
+    white, a mean difference under `threshold` (of 255) per channel."""
+    try:
+        from PIL import Image
+    except ImportError:
+        return False
+    for asset in (a, b):
+        if asset not in _thumbs:
+            path = os.path.join(OUT_FLAGS, asset + ".png")
+            if not os.path.exists(path):
+                return False
+            image = Image.open(path).convert("RGBA")
+            ratio = image.width / image.height
+            background = Image.new("RGBA", image.size, (255, 255, 255, 255))
+            background.alpha_composite(image)
+            _thumbs[asset] = (ratio, background.convert("RGB").resize((24, 16)).tobytes())
+    (ra, pa), (rb, pb) = _thumbs[a], _thumbs[b]
+    if abs(ra - rb) / max(ra, rb) > 0.2:
+        return False
+    return sum(abs(x - y) for x, y in zip(pa, pb)) / len(pa) < threshold
+
+
+def dedupe_flags(built, flag_sources, report):
+    """One image per flag. A flag that's in several packs (the Holy Roman Empire in Empires
+    and in Extinct States) was drawn once per pack; every pack now points at one image: the
+    copy used by its most mainstream place. Copies are the same file or the same source.
+    Returns the asset renames, and deletes the spare images."""
+    def file_hash(asset):
+        path = os.path.join(OUT_FLAGS, asset + ".png")
+        if not os.path.exists(path):
+            return None
+        with open(path, "rb") as f:
+            return hashlib.sha1(f.read()).hexdigest()
+
+    best = {}
+    for pack in built.values():
+        for region in pack["regions"]:
+            asset = region["flag"].get("asset")
+            if asset:
+                best[asset] = min(best.get(asset, 101), region.get("niche", 100))
+    parent = {}
+
+    def find(a):
+        while parent.get(a, a) != a:
+            a = parent[a]
+        return a
+
+    def union(a, b):
+        ra, rb = find(a), find(b)
+        if ra != rb:
+            parent[rb] = ra
+
+    for key_of in (file_hash, flag_sources.get):
+        seen = {}
+        for asset in sorted(best):
+            key = key_of(asset)
+            if key:
+                if key in seen:
+                    union(seen[key], asset)
+                else:
+                    seen[key] = asset
+    # The same place in two packs, drawn from two sources: the same name and the same look.
+    # (Standards, ensigns and military flags are kinds of flag of their own, never merged.)
+    own_kinds = {"PresidentialStandards", "FormerPresidentialStandards", "RoyalStandards", "NavalEnsigns", "Military"}
+    by_name = {}
+    for pack_id, pack in built.items():
+        for region in pack["regions"]:
+            asset = region["flag"].get("asset")
+            if not asset or asset.split("/")[0] in own_kinds:
+                continue
+            for name in [region["name"], *region.get("aliases", [])]:
+                key = re.sub(r"[^a-z0-9 ]", "", ascii_fold(name).lower()).strip()
+                by_name.setdefault(key, set()).add(asset)
+    for assets in by_name.values():
+        assets = sorted(assets)
+        for i, a in enumerate(assets):
+            for b in assets[i + 1:]:
+                if a.split("/")[0] != b.split("/")[0] and find(a) != find(b) and looks_alike(a, b):
+                    union(a, b)
+    groups = {}
+    for asset in best:
+        groups.setdefault(find(asset), []).append(asset)
+    renames = {}
+    for members in groups.values():
+        if len(members) < 2:
+            continue
+        keep = min(members, key=lambda a: (best[a], a))
+        for asset in members:
+            if asset != keep:
+                renames[asset] = keep
+    for pack in built.values():
+        for region in pack["regions"]:
+            asset = region["flag"].get("asset")
+            if asset in renames:
+                region["flag"]["asset"] = renames[asset]
+    for asset, keep in renames.items():
+        if flag_sources.get(asset) and not flag_sources.get(keep):
+            flag_sources[keep] = flag_sources[asset]
+        flag_sources.pop(asset, None)
+        path = os.path.join(OUT_FLAGS, asset + ".png")
+        if os.path.exists(path):
+            os.remove(path)
+    if renames:
+        print(f"  {len(renames)} duplicate flag images merged")
+    FLAG_ALIASES.update(renames)
+    for asset in FLAG_ALIASES:
+        flag_sources.pop(asset, None)
+    for asset, keep in list(FLAG_ALIASES.items()):
+        while keep in FLAG_ALIASES and FLAG_ALIASES[keep] != keep:
+            keep = FLAG_ALIASES[keep]
+        FLAG_ALIASES[asset] = keep
+    with open(ALIASES_PATH, "w", encoding="utf-8") as f:
+        json.dump(dict(sorted(FLAG_ALIASES.items())), f, indent=1)
+        f.write("\n")
+    return FLAG_ALIASES
+
+
+def flag_homes(built):
+    """The places that share a flag across packs and are the same thing (the same or a
+    containing name), so knowing it in one pack counts in the others: asset → [[pack, region]]."""
+    def fold(text):
+        return re.sub(r"[^a-z0-9 ]", "", ascii_fold(text).lower()).strip()
+
+    by_asset = {}
+    for pack_id in sorted(built):
+        for region in built[pack_id]["regions"]:
+            asset = region["flag"].get("asset")
+            if asset and not region.get("excludeFromQuiz"):
+                names = {fold(n) for n in [region["name"], *region.get("aliases", [])]}
+                by_asset.setdefault(asset, []).append((pack_id, region["id"], names))
+    homes = {}
+    for asset, places in by_asset.items():
+        if len({p for p, _, _ in places}) < 2:
+            continue
+        def same(a, b):
+            return any(x == y or (len(x) > 3 and len(y) > 3 and (x in y or y in x)) for x in a for y in b)
+        first = places[0]
+        linked = [p for p in places if p is first or same(first[2], p[2])]
+        if len({p for p, _, _ in linked}) > 1:
+            homes[asset] = [[p, r] for p, r, _ in linked]
+    return homes
 
 
 def rank_niche(built):
@@ -649,9 +800,15 @@ def build_pack(manifest, report, notes, flag_sources, nicheness):
                 notes.append(f"[{manifest['id']}] {rid}: no bundled flag, falls back to Wikidata {qid}")
         if url:
             flag = {"asset": f"{folder}/{asset_name(name)}"}
-            if flag_sources.get(flag["asset"], url) != url:
-                report.append(f"[{manifest['id']}] flag name {flag['asset']} is used for two different flags")
-            flag_sources[flag["asset"]] = url
+            aliased = flag["asset"] in FLAG_ALIASES
+            flag["asset"] = FLAG_ALIASES.get(flag["asset"], flag["asset"])
+            if aliased:
+                # The same picture as a flag kept elsewhere, whose pack records its source.
+                pass
+            else:
+                if flag_sources.get(flag["asset"], url) != url:
+                    report.append(f"[{manifest['id']}] flag name {flag['asset']} is used for two different flags")
+                flag_sources[flag["asset"]] = url
             if not os.path.exists(os.path.join(OUT_FLAGS, flag["asset"] + ".png")):
                 report.append(f"[{manifest['id']}] bundled flag missing: {flag['asset']}.png (run `npm run flags`)")
         elif "flag" not in o:
@@ -839,10 +996,10 @@ def build_flag_directory(built):
             if asset not in flags or entry["s"] < flags[asset]["s"]:
                 flags[asset] = entry
     ordered = sorted(flags.values(), key=lambda f: (f["k"] or 10**6, f["a"]))
-    return {"flags": ordered, "packs": {k: sorted(set(v)) for k, v in packs.items()}}
+    return {"flags": ordered, "packs": {k: sorted(set(v)) for k, v in packs.items()}, "homes": flag_homes(built)}
 
 
-def build_catalog(built, nicheness, ranked_flags, report, flag_sources):
+def build_catalog(built, nicheness, ranked_flags, report, flag_sources, renames=None):
     with open(os.path.join(HERE, "catalog.json"), encoding="utf-8") as f:
         catalog = json.load(f)
     catalog["rankedFlags"] = ranked_flags
@@ -868,6 +1025,8 @@ def build_catalog(built, nicheness, ranked_flags, report, flag_sources):
             # A pack's icon: catalog.json's "icon" (a bundled flag, or {asset, url} for one drawn
             # just for the icon), else the flag of its country.
             icon = entry.pop("icon", None)
+            if isinstance(icon, str):
+                icon = FLAG_ALIASES.get(icon, icon)
             if isinstance(icon, dict):
                 flag_sources[icon["asset"]] = icon["url"]
                 icon = icon["asset"]
@@ -952,6 +1111,7 @@ def main(argv):
         rebuilt.add(manifest["id"])
         print(f"  {len(pack['regions'])} regions")
 
+    renames = dedupe_flags(built, flag_sources, report)
     # Ranks span every pack, so packs not rebuilt this run are rewritten with new ranks too.
     niche_index = rank_niche(built)
     for pack_id, pack in built.items():
@@ -982,7 +1142,7 @@ def main(argv):
         json.dump(build_flag_of_the_day(built), f, ensure_ascii=False, separators=(",", ":"))
 
     with open(os.path.join(OUT_PACKS, "catalog.json"), "w", encoding="utf-8") as f:
-        json.dump(build_catalog(built, nicheness, niche_index["total"], report, flag_sources), f, ensure_ascii=False, indent=1)
+        json.dump(build_catalog(built, nicheness, niche_index["total"], report, flag_sources, renames), f, ensure_ascii=False, indent=1)
 
     write_app_indexes(built)
 

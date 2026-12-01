@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ColourFieldCard } from '@/components/ColourField';
 import { TabSwipe } from '@/components/TabSwipe';
+import { GlassIconButton } from '@/components/Glass';
 import { FlagCard } from '@/components/FlagCard';
 import { Icon } from '@/components/Icon';
 import { ProfileButton, StatsButton } from '@/components/ProfileButton';
@@ -99,13 +100,11 @@ export default function TodayScreen() {
             ) : null}
             <View style={styles.actions}>
               <AddToShelfButton packID={specimen.packID} regionID={specimen.regionID} style={{ flex: 1 }} />
-              <Pressable
+              <GlassIconButton
+                icon="share"
+                label="Share today's flag"
                 onPress={() => router.push({ pathname: '/share-flag', params: { packId: specimen.packID, regionId: specimen.regionID } })}
-                accessibilityRole="button"
-                accessibilityLabel="Share today's flag"
-                style={({ pressed }) => [styles.round, { backgroundColor: palette.card, borderColor: palette.separator, opacity: pressed ? 0.6 : 1 }]}>
-                <Icon name="share" size={20} color={palette.text} />
-              </Pressable>
+              />
             </View>
           </View>
         )}

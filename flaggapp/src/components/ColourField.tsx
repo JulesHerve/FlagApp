@@ -17,11 +17,7 @@ export function FramedFlag({ flag, maxWidth, maxHeight }: { flag: FlagSource; ma
   const aspect = shape ? shape[1] / shape[0] : 2 / 3;
   const width = Math.min(maxWidth, maxHeight / aspect);
   const height = width * aspect;
-  return (
-    <View style={[styles.frame, { width: width + 4, height: height + 4 }]}>
-      <FlagImage flag={flag} width={width} height={height} cornerRadius={0} />
-    </View>
-  );
+  return <FlagImage flag={flag} width={width + 4} height={height + 4} cornerRadius={0} mat={2} shadow="lifted" />;
 }
 
 /** Five dashes filled up to a flag's depth level, in the field's text colour. */

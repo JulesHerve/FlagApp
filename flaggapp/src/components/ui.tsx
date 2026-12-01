@@ -1,3 +1,4 @@
+import { GlassView } from 'expo-glass-effect';
 import type { ReactNode } from 'react';
 import {
   ActivityIndicator, Pressable, ScrollView, StyleSheet, Switch, Text, View,
@@ -7,6 +8,7 @@ import {
 import { haptics } from '@/lib/haptics';
 import { Fonts, usePalette } from '@/theme';
 
+import { liquidGlass } from './Glass';
 import { Icon } from './Icon';
 
 /** A scrolling page with the grouped-list background. */
@@ -154,6 +156,38 @@ export function Button({ title, onPress, kind = 'prominent', color, disabled, bu
   const foreground = kind === 'prominent'
     ? (fill === palette.tintFill ? palette.onTint : fill === palette.ink ? palette.onInk : '#FFFFFF')
     : color ?? palette.text;
+  const content = busy ? (
+    <ActivityIndicator color={foreground} />
+  ) : (
+    <View style={styles.buttonContent}>
+      {icon && <Icon name={icon} size={size === 'small' ? 15 : 18} color={foreground} />}
+      <Text style={[styles.buttonText, size === 'small' && { fontSize: 15 }, { color: foreground }]}>{title}</Text>
+    </View>
+  );
+  if (liquidGlass && kind !== 'plain') {
+    // iOS 26: a Liquid Glass button, tinted Or for the main action (the system's
+    // glass and prominent-glass button styles).
+    return (
+      <GlassView
+        glassEffectStyle="regular"
+        isInteractive
+        tintColor={kind === 'prominent' ? fill : undefined}
+        style={[styles.button, size === 'small' && styles.buttonSmall, { padding: 0, paddingVertical: 0, paddingHorizontal: 0, opacity: disabled ? 0.4 : 1 }, style]}>
+        <Pressable
+          onPress={() => {
+            haptics.tap();
+            onPress();
+          }}
+          disabled={disabled || busy}
+          accessibilityRole="button"
+          accessibilityLabel={title}
+          accessibilityState={{ disabled: disabled || busy }}
+          style={({ pressed }) => [styles.button, size === 'small' && styles.buttonSmall, { alignSelf: 'stretch', opacity: pressed ? 0.75 : 1 }]}>
+          {content}
+        </Pressable>
+      </GlassView>
+    );
+  }
   return (
     <Pressable
       onPress={() => {
@@ -171,14 +205,7 @@ export function Button({ title, onPress, kind = 'prominent', color, disabled, bu
         kind === 'bordered' && { borderWidth: 1, borderColor: palette.separator },
         style,
       ]}>
-      {busy ? (
-        <ActivityIndicator color={foreground} />
-      ) : (
-        <View style={styles.buttonContent}>
-          {icon && <Icon name={icon} size={size === 'small' ? 15 : 18} color={foreground} />}
-          <Text style={[styles.buttonText, size === 'small' && { fontSize: 15 }, { color: foreground }]}>{title}</Text>
-        </View>
-      )}
+      {content}
     </Pressable>
   );
 }
