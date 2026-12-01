@@ -1,6 +1,7 @@
 {
   "name": "flagapp-tools",
   "private": true,
+  "license": "SEE LICENSE IN ../LICENSE",
   "description": "Content pipeline for FlagApp map packs",
   "type": "module",
   "scripts": {

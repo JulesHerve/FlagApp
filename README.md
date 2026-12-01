@@ -663,11 +663,20 @@ remains in the git history (commit `42e38f4`).
   licensed ones could be added.
 - **Polish**: localisation, an iPad layout, more accessibility work on the map modes.
 
+## Licence
+
+**Proprietary: all rights reserved.** The code is public so you can read it and report
+problems, but you may not copy, reuse or redistribute it. See [LICENSE](LICENSE).
+Found a bug or have an idea? [Open an issue](../../issues/new/choose). Pull requests aren't
+accepted.
+
 ## Data & licences
 
 - Boundaries: [Natural Earth](https://www.naturalearthdata.com), public domain.
 - Country/territory flags: hampusborgos/country-flags (public domain, from Wikimedia Commons).
 - Subdivision flags: amckenna41/iso3166-flags (MIT-licensed collection of Wikimedia Commons
   files; licences vary per file), plus a few from Wikimedia Commons via Wikidata.
+- Font: [Bricolage Grotesque](https://fonts.google.com/specimen/Bricolage+Grotesque), SIL Open
+  Font License 1.1.
 - Disputed territories follow Natural Earth's de facto boundaries; showing a territory or
   flag is not an endorsement of any claim.
