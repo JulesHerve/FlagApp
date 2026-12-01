@@ -45,9 +45,9 @@ Use exactly these IDs (the app asks Google Play for them):
 
 | Product ID | Name | Suggested price | Description |
 | --- | --- | --- | --- |
-| `com.julesherve.flagapp.uncommon` | Uncommon | US$2.99 | Regional and Niche packs: territories, famous states and provinces, and flags from history. |
-| `com.julesherve.flagapp.niche` | Niche | US$5.99 | Deep cut and Singular packs, down to municipalities and micro-states. Includes Uncommon. |
-| `com.julesherve.flagapp.niche.upgrade` | Niche (upgrade) | US$2.99 | Niche for people who already own Uncommon, for the difference in price. |
+| `com.julesherve.flagapp.uncommon` | Uncommon | US$2.99 | States, counties, towns and historical flags. |
+| `com.julesherve.flagapp.niche` | Niche | US$5.99 | Peoples, militaries, standards. Includes Uncommon. |
+| `com.julesherve.flagapp.niche.upgrade` | Niche (upgrade) | US$2.99 | Niche for Uncommon owners, for the difference. |
 
 Products can only be created after the first build with billing has been uploaded to a test
 track (step 6), so do that first. Purchases are acknowledged by the app as soon as they go
@@ -118,8 +118,9 @@ Google account under **Settings → License testing**: test purchases then cost 
 > EVERY FLAG IS A SPECIMEN
 > • Its proportions, its tinctures (the heraldic names of its colours), and the flags it gets mistaken for
 >
-> Known packs, the daily challenge and the flag of the day are free. Unlock deeper levels one
-> at a time, or everything at once. No subscription, no ads.
+> Every country and every island are free, with micronations, pirate flags, the daily
+> challenge and the flag of the day. Unlock states, towns and history, or everything at once.
+> No subscription, no ads.
 >
 > Sign in with Google to keep your favourites and progress in sync across your devices (optional).
 
