@@ -5,24 +5,22 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { BrandMark } from '@/components/Brand';
 import { Icon } from '@/components/Icon';
-import { NicheBadge } from '@/components/NicheViews';
 import { Display } from '@/components/Specimen';
 import { Button } from '@/components/ui';
 import { CloseButton } from '@/components/SheetButtons';
-import { availableEntries } from '@/data/catalog';
 import { AppLinks } from '@/lib/links';
-import { formatCount, levelFromNumber } from '@/lib/niche';
+import { formatCount } from '@/lib/niche';
 import { nativeChrome } from '@/lib/nativeChrome';
 import { showMessage } from '@/services/dialogs';
-import { clearPurchaseError, isLevelUnlocked, NICHE_UPGRADE_PRODUCT_ID, productForTier, purchase, restorePurchases, TIERS, tierForLevel, usePurchases, type Tier } from '@/services/purchases';
+import { clearPurchaseError, isTierUnlocked, NICHE_UPGRADE_PRODUCT_ID, productForTier, purchase, restorePurchases, tierByID, tierEntries, TIERS, usePurchases, type Tier } from '@/services/purchases';
 import { useAppStore } from '@/state/store';
 import { Fonts, usePalette } from '@/theme';
 
 /** Three tiers: Free, Uncommon and Niche (which includes Uncommon). One-off purchases. */
 export default function PaywallScreen() {
   const palette = usePalette();
-  const params = useLocalSearchParams<{ level?: string }>();
-  const wanted = params.level ? tierForLevel(levelFromNumber(Number(params.level))) : null;
+  const params = useLocalSearchParams<{ tier?: string }>();
+  const wanted = tierByID(params.tier);
   const owned = useAppStore((s) => s.ownedProducts);
   const mode = usePurchases((s) => s.mode);
   const errorMessage = usePurchases((s) => s.errorMessage);
@@ -37,7 +35,7 @@ export default function PaywallScreen() {
   };
 
   // Close once the tier the user wanted is unlocked.
-  const unlockedWanted = wanted != null && wanted.productID != null && isLevelUnlocked(wanted.levels[0], owned);
+  const unlockedWanted = wanted != null && wanted.productID != null && isTierUnlocked(wanted.id, owned);
   useEffect(() => {
     if (unlockedWanted && router.canGoBack()) router.back();
   }, [unlockedWanted]);
@@ -100,16 +98,13 @@ export default function PaywallScreen() {
 
 function TierCard({ tier, highlighted, owned }: { tier: Tier; highlighted: boolean; owned: string[] }) {
   const palette = usePalette();
-  const entries = tier.levels.flatMap((level) => availableEntries(level));
+  const entries = tierEntries(tier);
   const flags = entries.reduce((sum, entry) => sum + (entry.regionCount ?? 0), 0);
-  const unlocked = tier.levels.every((level) => isLevelUnlocked(level, owned));
+  const unlocked = isTierUnlocked(tier.id, owned);
   return (
     <View style={[styles.card, { backgroundColor: palette.card, borderColor: highlighted ? palette.tint : 'transparent' }]}>
       <View style={styles.inline}>
         <Text style={{ color: palette.text, fontFamily: Fonts.display, fontSize: 24, flex: 1 }}>{tier.title}</Text>
-        {tier.levels.map((level) => (
-          <NicheBadge key={level} level={level} compact />
-        ))}
       </View>
       <Text style={{ color: palette.text, fontFamily: Fonts.body, fontSize: 15 }}>{tier.tagline}</Text>
       <Text style={{ color: palette.secondaryText, fontFamily: Fonts.mono, fontSize: 11 }}>

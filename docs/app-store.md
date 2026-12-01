@@ -22,8 +22,11 @@ in the `flaggapp/` folder.
 
 ## 2. In-app purchases
 
-Packs are sold in three tiers. **Free**: Known packs (Countries of the World, UK countries, US
-states), the daily challenge and the flag of the day. **Uncommon** and **Niche** are one-off
+Packs are sold in three tiers, by kind of flag. **Free**: countries, islands, micronations and
+pirate flags (17 packs, 478 flags), plus the daily challenge and the flag of the day.
+**Uncommon**: states and provinces, counties, cities and towns, and historical flags (94 packs,
+2,637 flags). **Niche**: peoples and disputed lands, militaries and organisations, signal flags
+and royal and presidential standards (10 packs, 517 flags), and everything in Uncommon. **Uncommon** and **Niche** are one-off
 purchases; Niche includes everything in Uncommon.
 
 App Store Connect → your app → **Monetization → In-App Purchases → +**, three times. All
@@ -33,13 +36,13 @@ separate, cheaper product is the standard way to charge only the difference):
 
 | Product ID | Reference / display name | Suggested price | Description |
 | --- | --- | --- | --- |
-| `com.julesherve.flagapp.uncommon` | Uncommon | US$2.99 | Regional and Niche packs: territories, famous states and provinces, and flags from history. |
-| `com.julesherve.flagapp.niche` | Niche | US$5.99 | Deep cut and Singular packs, down to municipalities and micro-states. Includes Uncommon. |
-| `com.julesherve.flagapp.niche.upgrade` | Niche (upgrade) | US$2.99 | Niche for people who already own Uncommon: Deep cut and Singular packs, for the difference in price. |
+| `com.julesherve.flagapp.uncommon` | Uncommon | US$2.99 | States, counties, towns and historical flags. |
+| `com.julesherve.flagapp.niche` | Niche | US$5.99 | Peoples, militaries, standards. Includes Uncommon. |
+| `com.julesherve.flagapp.niche.upgrade` | Niche (upgrade) | US$2.99 | Niche for Uncommon owners, for the difference. |
 
 Change the prices freely; the app shows whatever App Store Connect returns. Which packs are in
-which tier follows each pack's depth level (`tools/nicheness.json`) and `TIERS` in
-`src/services/purchases.ts`.
+which tier follows each pack's kind of flag (`packNiches` in `src/lib/niches.ts`) and `TIERS` in
+`src/services/purchases.ts`. Descriptions are at most 55 characters (Apple's limit).
 
 Review screenshot for each: the paywall (You → Account & settings → Go deeper: unlock more packs). For the upgrade, take it after buying Uncommon in a test build.
 
@@ -116,8 +119,9 @@ from France to Slovenian villages, and find out how deep you can really go.
 > • Its proportions, its tinctures (the heraldic names of its colours), and the flags it
 >   gets mistaken for
 >
-> Known packs, the daily challenge and the flag of the day are free. Unlock deeper levels one
-> at a time, or everything at once. No subscription, no ads.
+> Every country and every island are free, with micronations, pirate flags, the daily
+> challenge and the flag of the day. Unlock states, towns and history, or everything at once.
+> No subscription, no ads.
 >
 > Sign in with Apple to keep your favourites and progress in sync across your devices (optional).
 
@@ -165,7 +169,7 @@ HOW TO USE IT (no account needed)
 5. Widgets: Flag of the Day and Daily Streak can be added from the Home Screen.
 
 PAID FEATURES (three non-consumable in-app purchases)
-Uncommon unlocks the Regional and Niche packs. Niche unlocks the Deep cut and Singular packs and includes Uncommon. Niche Upgrade is only offered to people who already own Uncommon. To see them: open any locked pack (for example "Japan - Prefectures") and tap Unlock, or tap the person button (top right) to open Account & settings > "Go deeper: unlock more packs". Free: the Known packs, the daily challenge and the flag of the day. Restore purchases is in Account & settings.
+Uncommon unlocks states and provinces, counties, cities and towns, and historical flags. Niche unlocks peoples and disputed lands, militaries and organisations, signal flags and royal standards, and includes Uncommon. Niche Upgrade is only offered to people who already own Uncommon. To see them: open any locked pack (for example "Japan — Prefectures") and tap Unlock, or tap the person button (top right) to open Account & settings > "Go deeper: unlock more packs". Free: countries, islands, micronations, pirate flags, the daily challenge and the flag of the day. Restore purchases is in Account & settings.
 
 ACCOUNT (optional)
 Sign in with Apple, Google or email, under You > Account & settings. It only syncs favourites and progress between devices. Account deletion: Account & settings > Delete account (deletes the account and all synced data).

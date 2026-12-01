@@ -1,7 +1,9 @@
 import { Platform } from 'react-native';
 import { create } from 'zustand';
 
-import { NicheLevel } from '@/lib/niche';
+import { catalog, catalogEntries } from '@/data/catalog';
+import type { CatalogEntry } from '@/data/types';
+import { packNiches } from '@/lib/niches';
 import { useAppStore } from '@/state/store';
 
 import { isExpoGo } from './auth';
@@ -9,9 +11,11 @@ import { reportError } from './crashReports';
 import { confirmAction } from './dialogs';
 
 /**
- * Three tiers: Free (Known packs), Uncommon (Regional and Niche packs) and Niche (Deep cut
- * and Singular packs, and everything in Uncommon too). Each paid tier is a one-off purchase.
- * The daily challenge and the flag of the day are free whatever their level.
+ * Three tiers by kind of flag: Free (countries, islands, micronations and pirate flags),
+ * Uncommon (states, provinces, counties, cities and towns, and historical flags) and Niche
+ * (peoples and disputed lands, organisations and militaries, signal flags and royal
+ * standards, and everything in Uncommon too). Each paid tier is a one-off purchase. The
+ * daily challenge and the flag of the day are free whatever their packs.
  *
  * Real purchases use StoreKit / Google Play through expo-iap, in an app built from Xcode (or
  * EAS). On the web there is no store, so a test store unlocks tiers for free, clearly
@@ -23,8 +27,8 @@ export interface Tier {
   id: TierID;
   title: string;
   tagline: string;
-  /** The depth levels whose packs this tier unlocks. */
-  levels: NicheLevel[];
+  /** The kinds of flag (src/lib/niches.ts) whose packs this tier unlocks. */
+  niches: string[];
   productID: string | null;
 }
 
@@ -40,39 +44,61 @@ export const TIERS: Tier[] = [
   {
     id: 'free',
     title: 'Free',
-    tagline: 'The flags everyone has seen: countries of the world, US states, the UK.',
-    levels: [NicheLevel.Mainstream],
+    tagline: 'Every country, every island, micronations and pirate flags.',
+    niches: ['countries', 'islands', 'micronations', 'pirates'],
     productID: null,
   },
   {
     id: 'uncommon',
     title: 'Uncommon',
-    tagline: 'Territories, famous states and provinces, and flags from history.',
-    levels: [NicheLevel.OffTheBeatenTrack, NicheLevel.Niche],
+    tagline: 'States and provinces, counties, cities and towns, and flags from history.',
+    niches: ['states', 'counties', 'towns', 'lost'],
     productID: UNCOMMON_PRODUCT_ID,
   },
   {
     id: 'niche',
     title: 'Niche',
-    tagline: 'Deep cuts down to municipalities and micro-states. Includes Uncommon.',
-    levels: [NicheLevel.VeryNiche, NicheLevel.UltraNiche],
+    tagline: 'Peoples and disputed lands, militaries and organisations, signal flags and royal standards. Includes Uncommon.',
+    niches: ['peoples', 'organisations', 'signals', 'royals'],
     productID: NICHE_PRODUCT_ID,
   },
 ];
 
-export const tierForLevel = (level: NicheLevel): Tier => TIERS.find((tier) => tier.levels.includes(level)) ?? TIERS[0];
+const TIER_ORDER: TierID[] = ['free', 'uncommon', 'niche'];
 
-/** The purchase that unlocks a level's packs, or null when they're free. */
-export const productIDForLevel = (level: NicheLevel): string | null => tierForLevel(level).productID;
+/**
+ * The tier a pack belongs to: the cheapest tier of any of its kinds, so an island pack that's
+ * also a list of municipalities is free.
+ */
+export function tierForNiches(niches: readonly string[]): Tier {
+  const ids = niches.map((niche) => TIERS.find((tier) => tier.niches.includes(niche))?.id ?? 'niche');
+  const best = TIER_ORDER.find((id) => ids.includes(id)) ?? 'niche';
+  return TIERS.find((tier) => tier.id === best)!;
+}
+
+const packTiers = new Map<string, Tier>(
+  catalog.sections.flatMap((section) =>
+    section.packs.map((entry) => [entry.id, tierForNiches(packNiches(entry.id, entry.title, section.id))] as const),
+  ),
+);
+
+/** The tier that unlocks a pack. Packs outside the catalog (the daily challenge) are free. */
+export const tierForPack = (packID: string): Tier => packTiers.get(packID) ?? TIERS[0];
+
+export const tierByID = (id: string | undefined | null): Tier | null => TIERS.find((tier) => tier.id === id) ?? null;
+
+/** The available packs a tier unlocks (not counting Uncommon's inside Niche). */
+export const tierEntries = (tier: Tier): CatalogEntry[] =>
+  catalogEntries.filter((entry) => entry.available && tierForPack(entry.id).id === tier.id);
 
 export const ALL_PRODUCT_IDS = [UNCOMMON_PRODUCT_ID, NICHE_PRODUCT_ID, NICHE_UPGRADE_PRODUCT_ID];
 
 const ownsNiche = (owned: readonly string[]) =>
   owned.includes(NICHE_PRODUCT_ID) || (owned.includes(NICHE_UPGRADE_PRODUCT_ID) && owned.includes(UNCOMMON_PRODUCT_ID));
 
-/** Whether `owned` product IDs unlock a level. Niche includes everything in Uncommon. */
-export function isLevelUnlocked(level: NicheLevel, owned: readonly string[]): boolean {
-  switch (tierForLevel(level).id) {
+/** Whether `owned` product IDs unlock a tier. Niche includes everything in Uncommon. */
+export function isTierUnlocked(tier: TierID, owned: readonly string[]): boolean {
+  switch (tier) {
     case 'free':
       return true;
     case 'uncommon':
@@ -81,6 +107,8 @@ export function isLevelUnlocked(level: NicheLevel, owned: readonly string[]): bo
       return ownsNiche(owned);
   }
 }
+
+export const isPackUnlocked = (packID: string, owned: readonly string[]) => isTierUnlocked(tierForPack(packID).id, owned);
 
 /** The product that unlocks a tier for this person: Niche is the cheaper upgrade for Uncommon owners. */
 export function productForTier(tier: Tier, owned: readonly string[]): string | null {

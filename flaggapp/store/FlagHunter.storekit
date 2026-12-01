@@ -8,7 +8,7 @@
       "internalID": "6740000101",
       "localizations": [
         {
-          "description": "Regional and Niche packs: territories, famous states and provinces, and flags from history.",
+          "description": "States, counties, towns and historical flags.",
           "displayName": "Uncommon",
           "locale": "en_US"
         }
@@ -23,7 +23,7 @@
       "internalID": "6740000102",
       "localizations": [
         {
-          "description": "Deep cut and Singular packs, down to municipalities and micro-states. Includes Uncommon.",
+          "description": "Peoples, militaries, standards. Includes Uncommon.",
           "displayName": "Niche",
           "locale": "en_US"
         }
@@ -38,7 +38,7 @@
       "internalID": "6740000103",
       "localizations": [
         {
-          "description": "Niche for Uncommon owners: Deep cut and Singular packs, for the difference in price.",
+          "description": "Niche for Uncommon owners, for the difference.",
           "displayName": "Niche (upgrade)",
           "locale": "en_US"
         }

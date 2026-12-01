@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { Animated, Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import {
   GestureDetector, useExclusiveGestures, usePanGesture, usePinchGesture, useSimultaneousGestures, useTapGesture,
@@ -29,6 +29,8 @@ export function geometryFor(pack: Pack): PackGeometry {
 
 const MARKER_RADIUS = 5;
 const TAP_RADIUS = 16;
+/** How much of the screen is drawn beyond each edge of an interactive map. */
+const OVERSCAN = 0.5;
 
 interface Props {
   pack: Pack;
@@ -42,11 +44,6 @@ interface Props {
   interactive?: boolean;
   /** Draw on Sable, for the Atlas's dark map card. */
   dark?: boolean;
-  /**
-   * Called with true while a finger is on the map and false when it lifts, so a scrolling
-   * page around it can stop scrolling and leave the drag to the map.
-   */
-  onTouchingChange?: (touching: boolean) => void;
   style?: StyleProp<ViewStyle>;
 }
 
@@ -54,7 +51,7 @@ interface Props {
  * A pack's regions drawn as an "atlas" map: no base-map labels to give answers away, and a
  * coarse land layer underneath for context. Pinch to zoom, drag to pan, tap a region.
  */
-export function PackMap({ pack, fill, onTapRegion, focus, interactive = true, dark = false, onTouchingChange, style }: Props) {
+export function PackMap({ pack, fill, onTapRegion, focus, interactive = true, dark = false, style }: Props) {
   const palette = usePalette();
   const colours = dark ? { ...MapPalette, ...DarkMapPalette } : MapPalette;
   const geometry = geometryFor(pack);
@@ -77,56 +74,89 @@ export function PackMap({ pack, fill, onTapRegion, focus, interactive = true, da
     setAppliedFocus(null);
   }
 
-  // The live transform while a gesture is in progress; committed to `view` when it ends,
-  // so the SVG is redrawn sharply at the new zoom.
+  // The map is drawn bigger than the screen (OVERSCAN of a screen on every side), so a drag
+  // moves an already-drawn picture: nothing is redrawn while a finger moves. When a drag
+  // nears the edge of what's drawn, or a gesture ends, the picture is redrawn around the new
+  // view and the transform reset in the same frame, so it doesn't jump.
   const [translateX] = useState(() => new Animated.Value(0));
   const [translateY] = useState(() => new Animated.Value(0));
   const [scale] = useState(() => new Animated.Value(1));
-  const gesture = useRef({ scale: 1, scaleBase: 1, focalX: 0, focalY: 0, panX: 0, panY: 0, panBaseX: 0, panBaseY: 0 });
+  const gesture = useRef({ scale: 1, focalX: 0, focalY: 0, panX: 0, panY: 0, panBaseX: 0, panBaseY: 0, pinching: false });
+  // Latest values for the gesture callbacks, which may outlive a render.
+  const latest = useRef({ size, current, limits });
+  useLayoutEffect(() => {
+    latest.current = { size, current, limits };
+  });
+  const pendingReset = useRef(false);
+
+  const clampScale = (s: number) => {
+    const { current: view, limits: l } = latest.current;
+    return view ? Math.max(l.min / view.scale, Math.min(l.max / view.scale, s)) : s;
+  };
 
   const applyTransform = () => {
-    if (!size || !current) return;
+    const { size: box } = latest.current;
+    if (!box) return;
     const g = gesture.current;
-    const s = Math.max(limits.min / current.scale, Math.min(limits.max / current.scale, g.scale));
-    translateX.setValue((1 - s) * (g.focalX - size.width / 2) + g.panX);
-    translateY.setValue((1 - s) * (g.focalY - size.height / 2) + g.panY);
+    const s = clampScale(g.scale);
+    translateX.setValue((1 - s) * (g.focalX - box.width / 2) + g.panX);
+    translateY.setValue((1 - s) * (g.focalY - box.height / 2) + g.panY);
     scale.setValue(s);
   };
 
+  /** Folds the live transform into `view`; the transform is reset once the new view is drawn. */
   const commit = () => {
-    if (!size || !current) return;
+    const { size: box, current: view } = latest.current;
+    if (!box || !view) return;
     const g = gesture.current;
-    const s = Math.max(limits.min / current.scale, Math.min(limits.max / current.scale, g.scale));
+    const s = clampScale(g.scale);
+    if (s === 1 && g.panX === 0 && g.panY === 0) return;
     const next = {
-      x: current.x - ((1 - s) * g.focalX + g.panX) / (current.scale * s),
-      y: current.y - ((1 - s) * g.focalY + g.panY) / (current.scale * s),
-      scale: current.scale * s,
+      x: view.x - ((1 - s) * g.focalX + g.panX) / (view.scale * s),
+      y: view.y - ((1 - s) * g.focalY + g.panY) / (view.scale * s),
+      scale: view.scale * s,
     };
-    setView(clampView(next, geometry.bounds, size.width, size.height));
+    const clamped = clampView(next, geometry.bounds, box.width, box.height);
+    latest.current = { ...latest.current, current: clamped };
     g.panBaseX += g.panX;
     g.panBaseY += g.panY;
     g.panX = 0;
     g.panY = 0;
-    g.scaleBase *= g.scale;
     g.scale = 1;
-    translateX.setValue(0);
-    translateY.setValue(0);
-    scale.setValue(1);
+    pendingReset.current = true;
+    setView(clamped);
   };
+
+  // Runs after the redrawn map is on screen: only now drop the old transform.
+  useLayoutEffect(() => {
+    if (!pendingReset.current) return;
+    pendingReset.current = false;
+    const g = gesture.current;
+    if (g.panX === 0 && g.panY === 0 && g.scale === 1) {
+      translateX.setValue(0);
+      translateY.setValue(0);
+      scale.setValue(1);
+    } else {
+      applyTransform();
+    }
+  });
 
   const pinch = usePinchGesture({
     runOnJS: true,
     enabled: interactive,
     onActivate: (event) => {
+      gesture.current.pinching = true;
       gesture.current.focalX = event.focalX;
       gesture.current.focalY = event.focalY;
-      gesture.current.scaleBase = 1;
     },
     onUpdate: (event) => {
-      gesture.current.scale = event.scale / gesture.current.scaleBase;
+      gesture.current.scale = event.scale;
       applyTransform();
     },
-    onDeactivate: commit,
+    onDeactivate: () => {
+      gesture.current.pinching = false;
+      commit();
+    },
   });
 
   const pan = usePanGesture({
@@ -138,9 +168,13 @@ export function PackMap({ pack, fill, onTapRegion, focus, interactive = true, da
       gesture.current.panBaseY = 0;
     },
     onUpdate: (event) => {
-      gesture.current.panX = event.translationX - gesture.current.panBaseX;
-      gesture.current.panY = event.translationY - gesture.current.panBaseY;
+      const g = gesture.current;
+      g.panX = event.translationX - g.panBaseX;
+      g.panY = event.translationY - g.panBaseY;
       applyTransform();
+      // Nearly at the edge of what's drawn: redraw around here, mid-drag.
+      const box = latest.current.size;
+      if (box && !g.pinching && (Math.abs(g.panX) > box.width * OVERSCAN * 0.7 || Math.abs(g.panY) > box.height * OVERSCAN * 0.7)) commit();
     },
     onDeactivate: commit,
   });
@@ -151,10 +185,11 @@ export function PackMap({ pack, fill, onTapRegion, focus, interactive = true, da
     // A tap is a tap: a finger that moves is panning, and never opens a region.
     maxDistance: 8,
     onActivate: (event) => {
-      if (!current || !onTapRegion) return;
-      const x = current.x + event.x / current.scale;
-      const y = current.y + event.y / current.scale;
-      onTapRegion(regionAt(geometry, x, y, TAP_RADIUS / current.scale, current.scale));
+      const view = latest.current.current;
+      if (!view || !onTapRegion) return;
+      const x = view.x + event.x / view.scale;
+      const y = view.y + event.y / view.scale;
+      onTapRegion(regionAt(geometry, x, y, TAP_RADIUS / view.scale, view.scale));
     },
   });
 
@@ -166,40 +201,50 @@ export function PackMap({ pack, fill, onTapRegion, focus, interactive = true, da
     setView(clampView(zoomView(current, factor, size.width / 2, size.height / 2, limits), geometry.bounds, size.width, size.height));
   };
 
-  const map = size && current && (
-    <Svg
-      width={size.width}
-      height={size.height}
-      viewBox={`${current.x} ${current.y} ${size.width / current.scale} ${size.height / current.scale}`}>
-      <Path d={geometry.basemapPath} fill={colours.context} fillRule="evenodd" />
-      {geometry.regions.map((projected) =>
-        projected.path ? (
-          <Path
-            key={projected.region.id}
-            d={projected.path}
-            fill={fill(projected.region)}
-            fillRule="evenodd"
-            stroke={colours.border}
-            strokeWidth={0.6 / current.scale}
-            strokeLinejoin="round"
-          />
-        ) : null,
-      )}
-      {geometry.regions.map((projected) =>
-        projected.marker && showsMarkerAt(projected, current.scale) ? (
-          <Circle
-            key={`marker-${projected.region.id}`}
-            cx={projected.marker[0]}
-            cy={projected.marker[1]}
-            r={MARKER_RADIUS / current.scale}
-            fill={fill(projected.region)}
-            stroke={colours.border}
-            strokeWidth={1 / current.scale}
-          />
-        ) : null,
-      )}
-    </Svg>
-  );
+  // The drawn area: the screen plus OVERSCAN of it on every side (none for a still map).
+  const margin = interactive ? OVERSCAN : 0;
+  const map = size && current && (() => {
+    const ox = size.width * margin;
+    const oy = size.height * margin;
+    const width = size.width + 2 * ox;
+    const height = size.height + 2 * oy;
+    return (
+      <Svg
+        width={width}
+        height={height}
+        style={{ position: 'absolute', left: -ox, top: -oy }}
+        pointerEvents="none"
+        viewBox={`${current.x - ox / current.scale} ${current.y - oy / current.scale} ${width / current.scale} ${height / current.scale}`}>
+        <Path d={geometry.basemapPath} fill={colours.context} fillRule="evenodd" />
+        {geometry.regions.map((projected) =>
+          projected.path ? (
+            <Path
+              key={projected.region.id}
+              d={projected.path}
+              fill={fill(projected.region)}
+              fillRule="evenodd"
+              stroke={colours.border}
+              strokeWidth={0.6 / current.scale}
+              strokeLinejoin="round"
+            />
+          ) : null,
+        )}
+        {geometry.regions.map((projected) =>
+          projected.marker && showsMarkerAt(projected, current.scale) ? (
+            <Circle
+              key={`marker-${projected.region.id}`}
+              cx={projected.marker[0]}
+              cy={projected.marker[1]}
+              r={MARKER_RADIUS / current.scale}
+              fill={fill(projected.region)}
+              stroke={colours.border}
+              strokeWidth={1 / current.scale}
+            />
+          ) : null,
+        )}
+      </Svg>
+    );
+  })();
 
   return (
     <View
@@ -212,13 +257,13 @@ export function PackMap({ pack, fill, onTapRegion, focus, interactive = true, da
           setAppliedFocus(null);
         }
       }}
-      onTouchStart={interactive && onTouchingChange ? () => onTouchingChange(true) : undefined}
-      onTouchEnd={interactive && onTouchingChange ? () => onTouchingChange(false) : undefined}
-      onTouchCancel={interactive && onTouchingChange ? () => onTouchingChange(false) : undefined}
       accessibilityLabel={`Map of ${pack.title}`}>
       {map && (interactive ? (
+        // Gestures on a still view, so touch positions don't move with the map under the finger.
         <GestureDetector gesture={gestures}>
-          <Animated.View style={{ flex: 1, transform: [{ translateX }, { translateY }, { scale }] }}>{map}</Animated.View>
+          <View style={StyleSheet.absoluteFill} collapsable={false}>
+            <Animated.View style={[StyleSheet.absoluteFill, { transform: [{ translateX }, { translateY }, { scale }] }]}>{map}</Animated.View>
+          </View>
         </GestureDetector>
       ) : map)}
       {interactive && size && (liquidGlass ? (

@@ -1,22 +1,16 @@
 import { useEffect, useMemo, useState } from 'react';
 import { AppState } from 'react-native';
 
-import { entryLevel, packSizes } from '@/data/catalog';
+import { packSizes } from '@/data/catalog';
 import type { CatalogEntry } from '@/data/types';
-import type { NicheLevel } from '@/lib/niche';
 import { Mastery, masteryOf, type ReviewState } from '@/lib/srs';
-import { isLevelUnlocked } from '@/services/purchases';
+import { isPackUnlocked } from '@/services/purchases';
 
 import { statesForPack, useAppStore } from './store';
 
-export function useIsLevelUnlocked(level: NicheLevel): boolean {
-  const owned = useAppStore((s) => s.ownedProducts);
-  return isLevelUnlocked(level, owned);
-}
-
 export function useIsLocked(entry: CatalogEntry | undefined): boolean {
   const owned = useAppStore((s) => s.ownedProducts);
-  return entry != null && !isLevelUnlocked(entryLevel(entry), owned);
+  return entry != null && !isPackUnlocked(entry.id, owned);
 }
 
 /** Fraction of each pack's regions that are at least "familiar". */

@@ -172,11 +172,13 @@ export function Chip({ label, selected, onPress, disabled, check, color, style }
 }
 
 /** Five segments filled up to a depth level, as on the Shelf and the Spot sheet. */
-export function DepthBar({ level, style, segments = 5, color, highlight, thickness = 4 }: {
+export function DepthBar({ level, style, segments = 5, color, track, highlight, thickness = 4 }: {
   level: number;
   style?: StyleProp<ViewStyle>;
   segments?: number;
   color?: string;
+  /** The colour of the levels not reached yet. */
+  track?: string;
   /** Picks out the current level in Or (the Favourites hero card). */
   highlight?: boolean;
   thickness?: number;
@@ -187,7 +189,7 @@ export function DepthBar({ level, style, segments = 5, color, highlight, thickne
       {Array.from({ length: segments }, (_, i) => (
         <View
           key={i}
-          style={{ flex: 1, height: thickness, borderRadius: thickness / 2, backgroundColor: i < level ? (highlight && i === level - 1 ? palette.tintFill : color ?? palette.ink) : palette.fill }}
+          style={{ flex: 1, height: thickness, borderRadius: thickness / 2, backgroundColor: i < level ? (highlight && i === level - 1 ? palette.tintFill : color ?? palette.ink) : track ?? palette.fill }}
         />
       ))}
     </View>

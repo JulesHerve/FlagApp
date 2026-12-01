@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, useWindowDimensions, View } from 'react-native';
 
 import { FramedFlag } from '@/components/ColourField';
+import { TabSwipe } from '@/components/TabSwipe';
 import { FlagCard } from '@/components/FlagCard';
 import { FlagImage } from '@/components/FlagImage';
 import { Icon } from '@/components/Icon';
@@ -105,139 +106,141 @@ export default function LearnScreen() {
   const chosen = category ? CATEGORIES.find((item) => item.id === category) : undefined;
 
   return (
-    <ScrollView
-      style={{ flex: 1, backgroundColor: palette.background }}
-      contentContainerStyle={styles.page}
-      contentInsetAdjustmentBehavior="automatic"
-      keyboardShouldPersistTaps="handled">
-      {nativeChrome ? (
-        <>
-          {/* iOS: the system search bar (pull down to reveal it) and the You button, in the navigation bar. */}
-          <Stack.SearchBar
-            placeholder="Search a flag, place or pack"
-            autoCapitalize="none"
-            onChangeText={(event) => setQuery(event.nativeEvent.text)}
-            onCancelButtonPress={() => setQuery('')}
+    <TabSwipe index={1}>
+      <ScrollView
+        style={{ flex: 1, backgroundColor: palette.background }}
+        contentContainerStyle={styles.page}
+        contentInsetAdjustmentBehavior="automatic"
+        keyboardShouldPersistTaps="handled">
+        {nativeChrome ? (
+          <>
+            {/* iOS: the system search bar (pull down to reveal it) and the You button, in the navigation bar. */}
+            <Stack.SearchBar
+              placeholder="Search a flag, place or pack"
+              autoCapitalize="none"
+              onChangeText={(event) => setQuery(event.nativeEvent.text)}
+              onCancelButtonPress={() => setQuery('')}
+            />
+            <Stack.Toolbar placement="right">
+              <Stack.Toolbar.Button icon="person.crop.circle" accessibilityLabel="Account & settings" onPress={() => router.push('/you/account')} />
+            </Stack.Toolbar>
+          </>
+        ) : (
+          <TabTitle
+            title="Learn"
+            right={
+              <>
+                <Pressable
+                  onPress={() => {
+                    setSearching(!searching);
+                    setQuery('');
+                  }}
+                  accessibilityRole="button"
+                  accessibilityLabel={searching ? 'Close search' : 'Search a flag, place or pack'}
+                  hitSlop={6}
+                  style={({ pressed }) => [styles.round, { backgroundColor: searching ? palette.tintFill : palette.card, borderColor: searching ? palette.tintFill : palette.separator, opacity: pressed ? 0.6 : 1 }]}>
+                  <Icon name={searching ? 'xmark' : 'magnifier'} size={18} color={searching ? palette.onTint : palette.text} />
+                </Pressable>
+                <ProfileButton />
+              </>
+            }
           />
-          <Stack.Toolbar placement="right">
-            <Stack.Toolbar.Button icon="person.crop.circle" accessibilityLabel="Account & settings" onPress={() => router.push('/you/account')} />
-          </Stack.Toolbar>
-        </>
-      ) : (
-        <TabTitle
-          title="Learn"
-          right={
-            <>
-              <Pressable
-                onPress={() => {
-                  setSearching(!searching);
-                  setQuery('');
-                }}
-                accessibilityRole="button"
-                accessibilityLabel={searching ? 'Close search' : 'Search a flag, place or pack'}
-                hitSlop={6}
-                style={({ pressed }) => [styles.round, { backgroundColor: searching ? palette.tintFill : palette.card, borderColor: searching ? palette.tintFill : palette.separator, opacity: pressed ? 0.6 : 1 }]}>
-                <Icon name={searching ? 'xmark' : 'magnifier'} size={18} color={searching ? palette.onTint : palette.text} />
-              </Pressable>
-              <ProfileButton />
-            </>
-          }
-        />
-      )}
+        )}
 
-      {!nativeChrome && searching && (
-        <View style={[styles.search, { backgroundColor: palette.card, borderColor: palette.separator }]}>
-          <Icon name="magnifier" size={16} color={palette.secondaryText} />
-          <TextInput
-            value={query}
-            onChangeText={setQuery}
-            placeholder="Search a flag, place or pack"
-            placeholderTextColor={palette.secondaryText}
-            style={[styles.searchInput, { color: palette.text }]}
-            clearButtonMode="while-editing"
-            autoFocus
-            autoCorrect={false}
-            spellCheck={false}
-            accessibilityLabel="Search a flag, place or pack"
-          />
-        </View>
-      )}
+        {!nativeChrome && searching && (
+          <View style={[styles.search, { backgroundColor: palette.card, borderColor: palette.separator }]}>
+            <Icon name="magnifier" size={16} color={palette.secondaryText} />
+            <TextInput
+              value={query}
+              onChangeText={setQuery}
+              placeholder="Search a flag, place or pack"
+              placeholderTextColor={palette.secondaryText}
+              style={[styles.searchInput, { color: palette.text }]}
+              clearButtonMode="while-editing"
+              autoFocus
+              autoCorrect={false}
+              spellCheck={false}
+              accessibilityLabel="Search a flag, place or pack"
+            />
+          </View>
+        )}
 
-      {needle ? (
-        <>
-          {packResults.length > 0 && (
-            <Section header="Packs">
-              {packResults.map((entry, i) => (
+        {needle ? (
+          <>
+            {packResults.length > 0 && (
+              <Section header="Packs">
+                {packResults.map((entry, i) => (
+                  <View key={entry.id}>
+                    {i > 0 && <Separator />}
+                    <PackRow entry={entry} progress={progress[entry.id]} />
+                  </View>
+                ))}
+              </Section>
+            )}
+            <Text style={[styles.heading, { color: palette.text }]}>Flags</Text>
+            {flagResults.length === 0 ? (
+              <Caption>No flags match “{query.trim()}”.</Caption>
+            ) : (
+              <View style={styles.grid}>
+                {flagResults.map((flag) => (
+                  <FlagCard key={flag.a} flag={flag} width={cardWidth} onPress={() => router.push({ pathname: '/region', params: { packId: flag.p, regionId: flag.r } })} />
+                ))}
+              </View>
+            )}
+          </>
+        ) : chosen ? (
+          <>
+            <Pressable onPress={() => setCategory(null)} accessibilityRole="button" accessibilityLabel="Back to all kinds of flag" hitSlop={8} style={styles.back}>
+              <Icon name="back" size={15} color={palette.text} />
+              <Text style={{ fontFamily: Fonts.bold, fontSize: 15, color: palette.text }}>Browse</Text>
+            </Pressable>
+            <View style={{ gap: 2 }}>
+              <Text style={[styles.categoryTitle, { color: palette.text }]} accessibilityRole="header">{chosen.title}</Text>
+              <Mono style={{ fontSize: 13 }}>
+                {`${categoryPacks[chosen.id].length} pack${categoryPacks[chosen.id].length === 1 ? '' : 's'} · ${Math.round(learned(chosen.id) * 100)}% learned`}
+              </Mono>
+            </View>
+            <Section>
+              {categoryPacks[chosen.id].map((entry, i) => (
                 <View key={entry.id}>
                   {i > 0 && <Separator />}
                   <PackRow entry={entry} progress={progress[entry.id]} />
                 </View>
               ))}
             </Section>
-          )}
-          <Text style={[styles.heading, { color: palette.text }]}>Flags</Text>
-          {flagResults.length === 0 ? (
-            <Caption>No flags match “{query.trim()}”.</Caption>
-          ) : (
-            <View style={styles.grid}>
-              {flagResults.map((flag) => (
-                <FlagCard key={flag.a} flag={flag} width={cardWidth} onPress={() => router.push({ pathname: '/region', params: { packId: flag.p, regionId: flag.r } })} />
-              ))}
-            </View>
-          )}
-        </>
-      ) : chosen ? (
-        <>
-          <Pressable onPress={() => setCategory(null)} accessibilityRole="button" accessibilityLabel="Back to all kinds of flag" hitSlop={8} style={styles.back}>
-            <Icon name="back" size={15} color={palette.text} />
-            <Text style={{ fontFamily: Fonts.bold, fontSize: 15, color: palette.text }}>Browse</Text>
-          </Pressable>
-          <View style={{ gap: 2 }}>
-            <Text style={[styles.categoryTitle, { color: palette.text }]} accessibilityRole="header">{chosen.title}</Text>
-            <Mono style={{ fontSize: 13 }}>
-              {`${categoryPacks[chosen.id].length} pack${categoryPacks[chosen.id].length === 1 ? '' : 's'} · ${Math.round(learned(chosen.id) * 100)}% learned`}
-            </Mono>
-          </View>
-          <Section>
-            {categoryPacks[chosen.id].map((entry, i) => (
-              <View key={entry.id}>
-                {i > 0 && <Separator />}
-                <PackRow entry={entry} progress={progress[entry.id]} />
-              </View>
-            ))}
-          </Section>
-        </>
-      ) : (
-        <>
-          {continuing && <ContinueCard entry={continuing} progress={progress[continuing.id] ?? 0} />}
+          </>
+        ) : (
+          <>
+            {continuing && <ContinueCard entry={continuing} progress={progress[continuing.id] ?? 0} />}
 
-          <View>
-            <Mono style={{ fontSize: 13, marginBottom: 6 }}>Browse</Mono>
-            {CATEGORIES.map((item) => {
-              const share = learned(item.id);
-              return (
-                <View key={item.id}>
-                  {/* The divider doubles as the category's progress: Sable for the part you've learned. */}
-                  <View style={[styles.divider, { backgroundColor: palette.separator }]}>
-                    <View style={{ width: `${Math.round(share * 100)}%`, height: 2, backgroundColor: palette.ink }} />
+            <View>
+              <Mono style={{ fontSize: 13, marginBottom: 6 }}>Browse</Mono>
+              {CATEGORIES.map((item) => {
+                const share = learned(item.id);
+                return (
+                  <View key={item.id}>
+                    {/* The divider doubles as the category's progress: Sable for the part you've learned. */}
+                    <View style={[styles.divider, { backgroundColor: palette.separator }]}>
+                      <View style={{ width: `${Math.round(share * 100)}%`, height: 2, backgroundColor: palette.ink }} />
+                    </View>
+                    <Pressable
+                      onPress={() => setCategory(item.id)}
+                      accessibilityRole="button"
+                      accessibilityLabel={`${item.title}, ${categoryPacks[item.id].length} packs, ${Math.round(share * 100)} percent learned`}
+                      style={({ pressed }) => [styles.categoryRow, { opacity: pressed ? 0.6 : 1 }]}>
+                      <FlagStack flags={categoryFlags[item.id]} />
+                      <Text style={[styles.categoryName, { color: palette.text }]} numberOfLines={2}>{item.title}</Text>
+                      <Text style={[styles.count, { color: palette.secondaryText }]}>{categoryPacks[item.id].length}</Text>
+                      <Icon name="chevronRight" size={13} color={palette.tertiaryText} />
+                    </Pressable>
                   </View>
-                  <Pressable
-                    onPress={() => setCategory(item.id)}
-                    accessibilityRole="button"
-                    accessibilityLabel={`${item.title}, ${categoryPacks[item.id].length} packs, ${Math.round(share * 100)} percent learned`}
-                    style={({ pressed }) => [styles.categoryRow, { opacity: pressed ? 0.6 : 1 }]}>
-                    <FlagStack flags={categoryFlags[item.id]} />
-                    <Text style={[styles.categoryName, { color: palette.text }]} numberOfLines={2}>{item.title}</Text>
-                    <Text style={[styles.count, { color: palette.secondaryText }]}>{categoryPacks[item.id].length}</Text>
-                    <Icon name="chevronRight" size={13} color={palette.tertiaryText} />
-                  </Pressable>
-                </View>
-              );
-            })}
-          </View>
-        </>
-      )}
-    </ScrollView>
+                );
+              })}
+            </View>
+          </>
+        )}
+      </ScrollView>
+    </TabSwipe>
   );
 }
 

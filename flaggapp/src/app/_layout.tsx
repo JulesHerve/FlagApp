@@ -90,7 +90,10 @@ function RootLayout() {
             <Stack.Screen name="quiz" options={{ presentation: 'fullScreenModal', gestureEnabled: false, headerShown: false }} />
             <Stack.Screen name="study" options={{ presentation: 'fullScreenModal', gestureEnabled: false }} />
             <Stack.Screen name="paywall" options={{ presentation: 'modal', title: '' }} />
-            <Stack.Screen name="region" options={{ presentation: 'modal', title: '' }} />
+            {/* Still a sheet (swipe down to close), but it fades in instead of springing up. */}
+            <Stack.Screen name="region" options={{ presentation: 'modal', animation: 'fade', title: '' }} />
+            {/* Full screen, so dragging the map never pulls a sheet down. */}
+            <Stack.Screen name="atlas-map" options={{ presentation: 'fullScreenModal', title: '' }} />
             <Stack.Screen name="share" options={{ presentation: 'modal', title: 'Share' }} />
             <Stack.Screen name="you" options={{ presentation: 'modal', headerShown: false }} />
             <Stack.Screen name="share-flag" options={{ presentation: 'modal', title: 'Share' }} />

@@ -9,7 +9,7 @@ import { SignInSection } from '@/components/SignInSection';
 import { Button, Row, Screen, Section, SegmentedControl, Separator, ToggleRow } from '@/components/ui';
 import { AppLinks } from '@/lib/links';
 import { clearAuthError, deleteAccount, signOut, useAuth } from '@/services/auth';
-import { isLevelUnlocked, resetTestPurchases, restorePurchases, TIERS, usePurchases, type Tier } from '@/services/purchases';
+import { isTierUnlocked, resetTestPurchases, restorePurchases, TIERS, usePurchases, type Tier } from '@/services/purchases';
 import { remindersSupported, requestReminderPermission, rescheduleReminders } from '@/services/reminders';
 import { syncNow, useSyncStatus } from '@/services/sync';
 import { useAppStore } from '@/state/store';
@@ -160,7 +160,7 @@ function PurchasesSection() {
   const mode = usePurchases((s) => s.mode);
   const palette = usePalette();
   const paid = TIERS.filter((tier) => tier.productID != null);
-  const unlocked = (tier: Tier) => tier.levels.every((level) => isLevelUnlocked(level, owned));
+  const unlocked = (tier: Tier) => isTierUnlocked(tier.id, owned);
   return (
     <Section header="Purchases" footer={mode === 'test' ? 'Test store (web): tiers unlock for free here.' : undefined}>
       {paid.map((tier, i) => (
