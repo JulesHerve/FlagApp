@@ -14,6 +14,7 @@ import { byNicheness } from '@/lib/quiz';
 import { compareTuples } from '@/lib/random';
 import { Mastery, type ReviewState } from '@/lib/srs';
 import { resetPackProgress } from '@/services/activity';
+import { tierForPack } from '@/services/purchases';
 import { useIsLocked, useNow, usePackMastery, usePackStates } from '@/state/hooks';
 import { usePalette } from '@/theme';
 
@@ -41,7 +42,7 @@ function PackDetail({ pack }: { pack: Pack }) {
   const counts = { [Mastery.New]: 0, [Mastery.Learning]: 0, [Mastery.Familiar]: 0, [Mastery.Mastered]: 0 } as Record<Mastery, number>;
   for (const region of pack.regions) counts[mastery[region.id] ?? Mastery.New] += 1;
 
-  const openPaywall = () => router.push({ pathname: '/paywall', params: { level: String(level) } });
+  const openPaywall = () => router.push({ pathname: '/paywall', params: { tier: tierForPack(pack.id).id } });
   const openRegion = (regionId: string) => router.push({ pathname: '/region', params: { packId: pack.id, regionId } });
 
   const sorted = [...pack.regions].sort((a, b) => {
@@ -66,8 +67,8 @@ function PackDetail({ pack }: { pack: Pack }) {
             <Separator />
             <Row
               icon="lockOpen"
-              title={`Unlock ${info.title}`}
-              subtitle={`Browse for free; unlock the ${info.title} level to study and play every pack in it.`}
+              title={`Unlock ${tierForPack(pack.id).title}`}
+              subtitle={`Browse for free; unlock ${tierForPack(pack.id).title} to study and play this pack and every pack like it.`}
               onPress={openPaywall}
               chevron
             />
@@ -79,12 +80,14 @@ function PackDetail({ pack }: { pack: Pack }) {
         <MasteryLegend counts={counts} />
       </Section>
 
-      <Button
-        title="Learn"
-        icon="learn"
-        onPress={() => (isLocked ? openPaywall() : router.push({ pathname: '/quiz-setup', params: { packId: pack.id } }))}
-      />
-      <Text style={[styles.learnHint, { color: palette.secondaryText }]}>{studySummary(pack, states, now.getTime())}</Text>
+      <View style={styles.learn}>
+        <Button
+          title="Learn"
+          icon="learn"
+          onPress={() => (isLocked ? openPaywall() : router.push({ pathname: '/quiz-setup', params: { packId: pack.id } }))}
+        />
+        <Text style={[styles.learnHint, { color: palette.secondaryText }]}>{studySummary(pack, states, now.getTime())}</Text>
+      </View>
 
       {notes.length > 0 && (
         <Section>
@@ -146,7 +149,8 @@ function studySummary(pack: Pack, states: Record<string, ReviewState>, now: numb
 }
 
 const styles = StyleSheet.create({
-  learnHint: { fontSize: 13, textAlign: 'center', marginTop: -8, marginBottom: 16 },
+  learn: { gap: 8, marginBottom: 20 },
+  learnHint: { fontSize: 13, textAlign: 'center' },
   levelRow: { flexDirection: 'row', alignItems: 'center', padding: 16 },
   note: { flexDirection: 'row', gap: 8, padding: 14 },
   flagsHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },

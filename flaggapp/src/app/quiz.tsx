@@ -21,6 +21,7 @@ import {
   type Outcome, type Question, type QuizState, type Review,
 } from '@/lib/quiz';
 import { recordResult, recordReview } from '@/services/activity';
+import { tierForPack } from '@/services/purchases';
 import { useLaunch, type QuizLaunch } from '@/state/launch';
 import { useIsLocked } from '@/state/hooks';
 import { statesForPack, useAppStore } from '@/state/store';
@@ -585,10 +586,9 @@ function DailyPackRow({ packID, flags }: { packID: string; flags: { region: Regi
   const entry = catalogEntry(packID);
   const locked = useIsLocked(entry);
   if (!entry) return null;
-  const level = entryLevel(entry);
   const open = () => {
     if (locked) {
-      router.push({ pathname: '/paywall', params: { level: String(level) } });
+      router.push({ pathname: '/paywall', params: { tier: tierForPack(packID).id } });
     } else {
       router.back();
       router.push({ pathname: '/learn/pack/[id]', params: { id: packID } });
@@ -600,7 +600,7 @@ function DailyPackRow({ packID, flags }: { packID: string; flags: { region: Regi
         <View style={{ flex: 1, gap: 4 }}>
           <Text style={{ color: palette.text, fontFamily: Fonts.displayBold, fontSize: 17 }} numberOfLines={2}>{entry.title}</Text>
           <View style={styles.inline}>
-            <NicheBadge level={level} compact />
+            <NicheBadge level={entryLevel(entry)} compact />
             <Text style={{ color: palette.secondaryText, fontFamily: Fonts.mono, fontSize: 11 }}>
               {flags.filter((f) => f.correct).length} of {flags.length} right
             </Text>

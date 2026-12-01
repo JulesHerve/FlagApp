@@ -20,17 +20,17 @@ export function ProfileButton() {
   );
 }
 
-/** Opens You: your streak, progress and achievements (on Today, beside the person button). */
-export function SettingsButton() {
+/** Opens You: your streak, achievements and stats (on Today, beside the person button). */
+export function StatsButton() {
   const palette = usePalette();
   return (
     <Pressable
       onPress={() => router.push('/you')}
       accessibilityRole="button"
-      accessibilityLabel="Your streak and achievements"
+      accessibilityLabel="Your streak, achievements and stats"
       hitSlop={10}
       style={({ pressed }) => ({ width: 44, height: 44, borderRadius: 22, borderWidth: 1, borderColor: palette.separator, backgroundColor: palette.card, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}>
-      <Icon name="sliders" size={19} color={palette.text} />
+      <Icon name="trophy" size={19} color={palette.text} />
     </Pressable>
   );
 }

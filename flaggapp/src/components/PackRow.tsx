@@ -2,6 +2,7 @@ import { Link, router } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { entryLevel } from '@/data/catalog';
+import { tierForPack } from '@/services/purchases';
 import type { CatalogEntry } from '@/data/types';
 import { nativeChrome } from '@/lib/nativeChrome';
 import { useIsLocked } from '@/state/hooks';
@@ -65,7 +66,7 @@ export function PackRow({ entry, progress }: { entry: CatalogEntry; progress?: n
             <Link.MenuAction
               title="Unlock"
               icon="lock.open"
-              onPress={() => router.push({ pathname: '/paywall', params: { level: String(entryLevel(entry)) } })}
+              onPress={() => router.push({ pathname: '/paywall', params: { tier: tierForPack(entry.id).id } })}
             />
           ) : (
             <Link.MenuAction title="Play" icon="play.fill" onPress={() => router.push({ pathname: '/quiz-setup', params: { packId: entry.id } })} />

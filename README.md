@@ -292,7 +292,7 @@ open ios/FlagHunter.xcworkspace     # set your Team for both targets, then press
 - **Achievements** for knowing 10 flags at each level, one of the 100 most niche flags
   (*Rarest of the Rare*), and 50 Singular flags (*Hipster*).
 
-**Tabs**
+**Tabs** (swipe left or right on a tab's main screen to move between them)
 
 - **Today**: your streak (a flame and day count by the person button), the flag of the day
   on its colour field (the same for everyone, and always Niche or deeper: a year of flags
@@ -300,7 +300,7 @@ open ios/FlagHunter.xcworkspace     # set your Team for both targets, then press
   X%", *Add to favourites* and share, then the daily challenge with the streak panel (current and
   best streak, the last seven days, the next streak goal), then *From your niches* (eight
   flags a day from the kinds of flag you follow). The person button opens Account & settings;
-  the sliders button opens **You** (streak, progress and achievements).
+  the trophy button opens **You** (streak, achievements and stats).
 - **Learn**: a dark *Continue* card for the pack you're furthest into (with a play button
   straight into a quiz), then *Browse*: every kind of flag (Countries, States & provinces,
   Counties & shires, Cities & towns, Islands, Historical, Peoples & disputed lands,
@@ -411,8 +411,9 @@ account deletion). Signing in is optional; the whole app works as a guest.
 **Maps**: drawn by the app as SVG (no map service), in an "atlas" look with no place
 names to give answers away, over Natural Earth's 1:50m land (the same scale as the country
 shapes, so coasts line up), cropped to the area around each pack. Maps live in the Atlas tab (and the Find on Map
-game). Pinch to zoom, drag to pan (the page holds still while a finger is on the map), tap a
-region; a drag never counts as a tap. Places too small to tap get a dot until you zoom in.
+game). In the Atlas the map is a picture you tap to open full screen, so its gestures never
+fight the page's scrolling. Pinch to zoom, drag to pan (the map is drawn half a screen beyond
+each edge, so nothing is blank while you drag), tap a region; a drag never counts as a tap. Places too small to tap get a dot until you zoom in.
 
 **Flashcards** (*Learn* → Flashcards on any pack): see the flag, flip the card, and grade yourself
 Again / Hard / Good / Easy. Grades feed the same spaced-repetition schedule as quizzes.
@@ -435,9 +436,11 @@ through Firestore and merge with what's already on the device. Rules are in
 `firestore.rules`.
 
 **Payments**: in-app purchases through [expo-iap](https://github.com/hyochan/expo-iap)
-(StoreKit 2), in three tiers: **Free** (Known packs), **Uncommon** (`com.julesherve.flagapp.uncommon`,
-$2.99: Regional and Niche packs) and **Niche** (`com.julesherve.flagapp.niche`, $5.99: Deep cut
-and Singular packs, and everything in Uncommon). People who own Uncommon see Niche as an
+(StoreKit 2), in three tiers by kind of flag: **Free** (countries, islands, micronations and
+pirate flags), **Uncommon** (`com.julesherve.flagapp.uncommon`, $2.99: states and provinces,
+counties, cities and towns, and historical flags) and **Niche** (`com.julesherve.flagapp.niche`,
+$5.99: peoples and disputed lands, militaries and organisations, signal flags and royal
+standards, and everything in Uncommon). People who own Uncommon see Niche as an
 upgrade, `com.julesherve.flagapp.niche.upgrade` at $2.99 (the difference; Apple has no $3.00
 price point), so nobody pays twice. Purchases come back by themselves at every launch;
 Account & settings keeps a small *Restore purchases* row because App Review asks for one.

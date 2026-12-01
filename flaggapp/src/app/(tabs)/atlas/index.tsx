@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, useWindowDimensions, View } from 'react-native';
 
 import { FlagFan, FoldAwayButton } from '@/components/FlagFan';
+import { TabSwipe } from '@/components/TabSwipe';
 import { FlagImage } from '@/components/FlagImage';
 import { Icon } from '@/components/Icon';
 import { MasteryLegend } from '@/components/MasteryLegend';
@@ -50,8 +51,6 @@ export default function AtlasScreen() {
   const [tier, setTier] = useState<AtlasTier>('countries');
   const [chosen, setChosen] = useState<Partial<Record<AtlasTier, string>>>({});
   const [query, setQuery] = useState('');
-  // Off while a finger is on the map, so dragging moves the map and not the page.
-  const [scrollEnabled, setScrollEnabled] = useState(true);
 
   const learned = learnedByPack(Object.values(reviews));
   const entries = packsByLearned(tiers[tier], learned);
@@ -68,112 +67,113 @@ export default function AtlasScreen() {
   };
 
   return (
-    <ScrollView
-      style={{ flex: 1, backgroundColor: palette.background }}
-      contentContainerStyle={styles.page}
-      contentInsetAdjustmentBehavior="automatic"
-      scrollEnabled={scrollEnabled}
-      keyboardShouldPersistTaps="handled">
-      {nativeChrome ? (
-        <Stack.Toolbar placement="right">
-          <Stack.Toolbar.Button icon="person.crop.circle" accessibilityLabel="Account & settings" onPress={() => router.push('/you/account')} />
-        </Stack.Toolbar>
-      ) : (
-        <TabTitle title="Atlas" right={<ProfileButton />} />
-      )}
-      <View style={styles.depthHeader}>
-        <Mono style={{ fontSize: 13 }}>Zoom level</Mono>
-        <Text style={{ fontFamily: Fonts.semibold, fontSize: 13, color: palette.secondaryText }}>
-          {totalLearned} of {totalFlags} learned
-        </Text>
-      </View>
-      <View style={styles.tierRow}>
-        {ATLAS_TIERS.map((item) => (
-          <Chip
-            key={item.id}
-            label={item.title}
-            selected={item.id === tier}
-            onPress={() => {
-              setTier(item.id);
-              setQuery('');
-            }}
-            style={{ flexGrow: 1, justifyContent: 'center' }}
-          />
-        ))}
-      </View>
-
-      {tier !== 'countries' && (
-        <View style={[styles.search, { backgroundColor: palette.card, borderColor: palette.separator }]}>
-          <Icon name="magnifier" size={16} color={palette.secondaryText} />
-          <TextInput
-            value={query}
-            onChangeText={setQuery}
-            placeholder={tier === 'cities' ? 'Search a country or town' : 'Search a country or region'}
-            placeholderTextColor={palette.secondaryText}
-            style={[styles.searchInput, { color: palette.text }]}
-            clearButtonMode="while-editing"
-            autoCorrect={false}
-            accessibilityLabel={tier === 'cities' ? 'Search a country or town' : 'Search a country or region'}
-          />
+    <TabSwipe index={2}>
+      <ScrollView
+        style={{ flex: 1, backgroundColor: palette.background }}
+        contentContainerStyle={styles.page}
+        contentInsetAdjustmentBehavior="automatic"
+        keyboardShouldPersistTaps="handled">
+        {nativeChrome ? (
+          <Stack.Toolbar placement="right">
+            <Stack.Toolbar.Button icon="person.crop.circle" accessibilityLabel="Account & settings" onPress={() => router.push('/you/account')} />
+          </Stack.Toolbar>
+        ) : (
+          <TabTitle title="Atlas" right={<ProfileButton />} />
+        )}
+        <View style={styles.depthHeader}>
+          <Mono style={{ fontSize: 13 }}>Zoom level</Mono>
+          <Text style={{ fontFamily: Fonts.semibold, fontSize: 13, color: palette.secondaryText }}>
+            {totalLearned} of {totalFlags} learned
+          </Text>
         </View>
-      )}
-
-      {needle ? (
-        <View style={[styles.results, { backgroundColor: palette.card }]}>
-          {packMatches.length === 0 && placeMatches.length === 0 && (
-            <Caption style={{ padding: 16 }}>Nothing matches “{query.trim()}” at this zoom level.</Caption>
-          )}
-          {packMatches.map((entry, i) => (
-            <View key={entry.id}>
-              {i > 0 && <Separator />}
-              <Pressable onPress={() => choose(entry.id)} accessibilityRole="button" style={({ pressed }) => [styles.result, { opacity: pressed ? 0.6 : 1 }]}>
-                {entry.countryFlag ? <FlagImage flag={{ asset: entry.countryFlag }} width={36} height={24} cornerRadius={2} /> : <Icon name="globe" size={22} color={palette.secondaryText} />}
-                <View style={{ flex: 1 }}>
-                  <Text style={[styles.resultName, { color: palette.text }]}>{countryName(entry.title)}</Text>
-                  <Text style={[styles.resultSub, { color: palette.secondaryText }]}>{entry.title} · show the map</Text>
-                </View>
-              </Pressable>
-            </View>
-          ))}
-          {placeMatches.map(({ flag, packID }, i) => (
-            <View key={`${packID}/${flag.a}`}>
-              {(i > 0 || packMatches.length > 0) && <Separator />}
-              <Pressable
-                onPress={() => {
-                  choose(packID);
-                  router.push({ pathname: '/region', params: { packId: flag.p, regionId: flag.r } });
-                }}
-                accessibilityRole="button"
-                style={({ pressed }) => [styles.result, { opacity: pressed ? 0.6 : 1 }]}>
-                <FlagImage flag={{ asset: flag.a }} width={36} height={24} cornerRadius={2} />
-                <View style={{ flex: 1 }}>
-                  <Text style={[styles.resultName, { color: palette.text }]}>{flag.n}</Text>
-                  <Text style={[styles.resultSub, { color: palette.secondaryText }]}>{catalogEntry(packID)?.title}</Text>
-                </View>
-              </Pressable>
-            </View>
+        <View style={styles.tierRow}>
+          {ATLAS_TIERS.map((item) => (
+            <Chip
+              key={item.id}
+              label={item.title}
+              selected={item.id === tier}
+              onPress={() => {
+                setTier(item.id);
+                setQuery('');
+              }}
+              style={{ flexGrow: 1, justifyContent: 'center' }}
+            />
           ))}
         </View>
-      ) : (
-        <>
-          {entries.length > 1 && (
-            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.packChips} style={styles.packScroll}>
-              {entries.map((entry) => {
-                const count = learned[entry.id] ?? 0;
-                const label = tier === 'countries' ? entry.title : countryName(entry.title);
-                return <Chip key={entry.id} label={`${label}${count ? ` · ${count}` : ''}`} selected={entry.id === packID} onPress={() => choose(entry.id)} />;
-              })}
-            </ScrollView>
-          )}
-          {packID ? <PackAtlas key={packID} packID={packID} onTouchingMap={(touching) => setScrollEnabled(!touching)} /> : <Caption>No maps at this level yet.</Caption>}
-        </>
-      )}
-    </ScrollView>
+
+        {tier !== 'countries' && (
+          <View style={[styles.search, { backgroundColor: palette.card, borderColor: palette.separator }]}>
+            <Icon name="magnifier" size={16} color={palette.secondaryText} />
+            <TextInput
+              value={query}
+              onChangeText={setQuery}
+              placeholder={tier === 'cities' ? 'Search a country or town' : 'Search a country or region'}
+              placeholderTextColor={palette.secondaryText}
+              style={[styles.searchInput, { color: palette.text }]}
+              clearButtonMode="while-editing"
+              autoCorrect={false}
+              accessibilityLabel={tier === 'cities' ? 'Search a country or town' : 'Search a country or region'}
+            />
+          </View>
+        )}
+
+        {needle ? (
+          <View style={[styles.results, { backgroundColor: palette.card }]}>
+            {packMatches.length === 0 && placeMatches.length === 0 && (
+              <Caption style={{ padding: 16 }}>Nothing matches “{query.trim()}” at this zoom level.</Caption>
+            )}
+            {packMatches.map((entry, i) => (
+              <View key={entry.id}>
+                {i > 0 && <Separator />}
+                <Pressable onPress={() => choose(entry.id)} accessibilityRole="button" style={({ pressed }) => [styles.result, { opacity: pressed ? 0.6 : 1 }]}>
+                  {entry.countryFlag ? <FlagImage flag={{ asset: entry.countryFlag }} width={36} height={24} cornerRadius={2} /> : <Icon name="globe" size={22} color={palette.secondaryText} />}
+                  <View style={{ flex: 1 }}>
+                    <Text style={[styles.resultName, { color: palette.text }]}>{countryName(entry.title)}</Text>
+                    <Text style={[styles.resultSub, { color: palette.secondaryText }]}>{entry.title} · show the map</Text>
+                  </View>
+                </Pressable>
+              </View>
+            ))}
+            {placeMatches.map(({ flag, packID }, i) => (
+              <View key={`${packID}/${flag.a}`}>
+                {(i > 0 || packMatches.length > 0) && <Separator />}
+                <Pressable
+                  onPress={() => {
+                    choose(packID);
+                    router.push({ pathname: '/region', params: { packId: flag.p, regionId: flag.r } });
+                  }}
+                  accessibilityRole="button"
+                  style={({ pressed }) => [styles.result, { opacity: pressed ? 0.6 : 1 }]}>
+                  <FlagImage flag={{ asset: flag.a }} width={36} height={24} cornerRadius={2} />
+                  <View style={{ flex: 1 }}>
+                    <Text style={[styles.resultName, { color: palette.text }]}>{flag.n}</Text>
+                    <Text style={[styles.resultSub, { color: palette.secondaryText }]}>{catalogEntry(packID)?.title}</Text>
+                  </View>
+                </Pressable>
+              </View>
+            ))}
+          </View>
+        ) : (
+          <>
+            {entries.length > 1 && (
+              <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.packChips} style={styles.packScroll}>
+                {entries.map((entry) => {
+                  const count = learned[entry.id] ?? 0;
+                  const label = tier === 'countries' ? entry.title : countryName(entry.title);
+                  return <Chip key={entry.id} label={`${label}${count ? ` · ${count}` : ''}`} selected={entry.id === packID} onPress={() => choose(entry.id)} />;
+                })}
+              </ScrollView>
+            )}
+            {packID ? <PackAtlas key={packID} packID={packID} /> : <Caption>No maps at this level yet.</Caption>}
+          </>
+        )}
+      </ScrollView>
+    </TabSwipe>
   );
 }
 
 /** One pack's map, coloured by mastery, and the flags you've learned in it. */
-function PackAtlas({ packID, onTouchingMap }: { packID: string; onTouchingMap: (touching: boolean) => void }) {
+function PackAtlas({ packID }: { packID: string }) {
   const palette = usePalette();
   const { width } = useWindowDimensions();
   const pack = loadPack(packID);
@@ -201,14 +201,25 @@ function PackAtlas({ packID, onTouchingMap }: { packID: string; onTouchingMap: (
           </View>
         </View>
         {showsMap(pack) && (
-          <PackMap
-            pack={pack}
-            dark
-            style={{ height: 300, marginTop: 10 }}
-            fill={(region) => MASTERY_COLORS[mastery[region.id] ?? Mastery.New]}
-            onTapRegion={(region) => region && openRegion(region.id)}
-            onTouchingChange={onTouchingMap}
-          />
+          // A still picture in the page; tap it for the full-screen map, where dragging and
+          // pinching don't fight the page's scrolling.
+          <Pressable
+            onPress={() => router.push({ pathname: '/atlas-map', params: { packId: pack.id } })}
+            accessibilityRole="button"
+            accessibilityLabel={`Open the ${pack.title} map`}
+            style={({ pressed }) => ({ opacity: pressed ? 0.85 : 1 })}>
+            <PackMap
+              pack={pack}
+              dark
+              interactive={false}
+              style={{ height: 300, marginTop: 10 }}
+              fill={(region) => MASTERY_COLORS[mastery[region.id] ?? Mastery.New]}
+            />
+            <View style={styles.openMap}>
+              <Icon name="map" size={14} color="#141312" />
+              <Text style={{ fontFamily: Fonts.bold, fontSize: 13, color: '#141312' }}>Explore the map</Text>
+            </View>
+          </Pressable>
         )}
         <MasteryLegend counts={counts} dark />
         {showsMap(pack) && (
@@ -265,6 +276,10 @@ function PackAtlas({ packID, onTouchingMap }: { packID: string; onTouchingMap: (
 }
 
 const styles = StyleSheet.create({
+  openMap: {
+    position: 'absolute', right: 12, bottom: 12, flexDirection: 'row', alignItems: 'center', gap: 6,
+    backgroundColor: '#FFD21E', borderRadius: 999, paddingHorizontal: 12, paddingVertical: 8,
+  },
   shareMap: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'center', paddingVertical: 10, paddingHorizontal: 12 },
   page: { padding: 16, paddingBottom: 48, gap: 12 },
   depthHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
