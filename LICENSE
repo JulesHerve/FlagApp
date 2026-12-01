@@ -1,0 +1,32 @@
+Flag Hunter
+Copyright (c) 2026 Jules Herve. All rights reserved.
+
+This repository is published so people can read it and report problems. It is not open
+source.
+
+1. No licence is granted. You may view this repository on GitHub and open issues about it.
+   You may not copy, modify, merge, publish, distribute, sublicense, sell, or create
+   derivative works from any of its contents, in whole or in part, or use them in any other
+   project, product or service, without the copyright holder's prior written permission.
+
+2. GitHub's Terms of Service let GitHub users view this repository and fork it on GitHub.
+   A fork grants no further rights: everything in point 1 still applies to it.
+
+3. Issues and suggestions. If you open an issue or send a suggestion, you agree that the
+   copyright holder may use it, without obligation or payment, to improve Flag Hunter.
+   Pull requests are not accepted.
+
+4. The names "Flag Hunter", the app icon and the Flag Hunter brand artwork may not be used
+   without permission.
+
+5. Third-party material keeps its own licence and is not covered by points 1 to 4: flag
+   images from Wikimedia Commons (licences vary per file; most are public domain), Natural
+   Earth map data (public domain), the Bricolage Grotesque font (SIL Open Font License 1.1),
+   and the open-source packages listed in flaggapp/package.json and tools/package.json under
+   their own licences. See "Data & licences" in README.md.
+
+THE CONTENTS OF THIS REPOSITORY ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+OR IMPLIED. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY ARISING FROM THEM OR THEIR USE.
+
+For permission requests, open an issue titled "Permission request".

@@ -64,6 +64,7 @@
     "test": "jest"
   },
   "private": true,
+  "license": "SEE LICENSE IN ../LICENSE",
   "jest": {
     "preset": "jest-expo",
     "testMatch": [
