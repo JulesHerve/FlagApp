@@ -21,8 +21,9 @@ tab bar (it shrinks while you scroll down), navigation bars with large titles th
 you scroll, toolbar buttons and the system search bar (Learn), ✕ and ✓ buttons in sheets, and
 long-press previews with a menu on packs. Built with Xcode 26 or later, these are drawn in
 **Liquid Glass**, as are the controls that float over content (the map's zoom buttons, the
-quiz's top bar, via `expo-glass-effect`); content itself (cards, flags, answer buttons) keeps
-the Flag Hunter look and Bricolage everywhere. Android and the web keep the custom tab bar and
+quiz's top bar, via `expo-glass-effect`), and on iOS 26 the app's own buttons, filter chips
+and the round share button (prominent ones tinted Or). Content itself (cards, flags, answer
+buttons) keeps the Flag Hunter look and Bricolage everywhere. Android and the web keep the custom tab bar and
 in-page titles. The switch is `src/lib/nativeChrome.ts`; the pieces are `src/app/(tabs)/_layout.tsx`
 (tab bar), `src/components/navigation.ts` (bars), `src/components/SheetButtons.tsx` and
 `src/components/Glass.tsx`.
@@ -46,7 +47,7 @@ open ios/FlagHunter.xcworkspace     # set your Team for both targets, then press
 ## What's in the app
 
 <!-- packs:start -->
-**120 packs and 3,629 flags** (3,457 distinct ranked flags), built from open data by the pipeline in `tools/`. Flag images live in one folder per pack under `flaggapp/assets/flags/`. Packs marked *no map* are quizzed without the Find on Map mode. Packs planned but not built yet are listed in [docs/planned-packs.md](docs/planned-packs.md).
+**120 packs and 3,629 flags** (3,457 distinct ranked flags), built from open data by the pipeline in `tools/`. Flag images live in one folder per pack under `flaggapp/assets/flags/`. Packs marked *no map* are quizzed without the Find on Map mode. Packs planned but not built yet are listed in [docs/planned-packs.md](docs/planned-packs.md); the app doesn't show them.
 
 <details><summary><b>Current National: 4 packs, 259 flags</b></summary>
 
@@ -291,9 +292,10 @@ open ios/FlagHunter.xcworkspace     # set your Team for both targets, then press
 - **Achievements** for knowing 10 flags at each level, one of the 100 most niche flags
   (*Rarest of the Rare*), and 50 Singular flags (*Hipster*).
 
-**Tabs** (swipe left or right on a tab's main screen to move between them)
+**Tabs**: tapping the tab you're on goes back one page at a time (a pack → its kind of
+flag → Learn), and on a tab's first page scrolls to the top.
 
-- **Today**: your streak (a flame and day count by the person button), the flag of the day
+- **Today**: your streak (a flame and day count, display only), the flag of the day
   on its colour field (the same for everyone, and always Niche or deeper: a year of flags
   taken in turn from every pack, regardless of your own level) with its depth, ladder and "more niche than
   X%", *Add to favourites* and share, then the daily challenge with the streak panel (current and
@@ -301,19 +303,28 @@ open ios/FlagHunter.xcworkspace     # set your Team for both targets, then press
   flags a day from the kinds of flag you follow). The person button opens Account & settings;
   the trophy button opens **You** (streak, achievements and stats).
 - **Learn**: a dark *Continue* card for the pack you're furthest into (with a play button
-  straight into a quiz), then *Browse*: every kind of flag (Countries, States & provinces,
-  Counties & shires, Cities & towns, Islands, Historical, Peoples & disputed lands,
-  Organisations & militaries, Heads of state, Bonus) with three of its flags,
-  its pack count, and a line along the divider showing how much of it you've learned. Tap one
-  for its packs; the search button searches flags and packs. Each pack has flashcards, a map
-  where it has one, and its game modes.
+  straight into a quiz), then *Browse*: every kind of flag (Countries; States, counties &
+  towns; Islands; Historical; Peoples & disputed lands; Organisations & militaries; Heads of
+  state; Bonus, with micronations, pirate flags and Antarctic flags) with three of its flags,
+  its pack count, and a line along the divider showing how much of it you've learned. Each
+  kind opens as its own page (with a back button in the bar) listing its packs. Search (the
+  system search bar on iPhone) finds flags and packs. Islands lists dependencies and their
+  parts; island countries' divisions (Malta, Comoros, Palau…) are with other countries'.
+- **A pack**: its level (just the word) beside your New / Learning / Familiar / Mastered
+  counts, one *Learn* button (Flashcards or a game mode, then the length), notes, its flags
+  (sort by name, nicheness or progress; tap the chosen sort again to flip it between
+  ascending and descending), *Reset progress* and sources. Long-press a pack in a list (iPhone)
+  for a preview and Play / Unlock.
 - **Atlas**: maps coloured by the flags you've learned, at three zoom levels: **Countries**
-  (the world), **Regions** (a country's states, provinces or counties) and **Cities & towns**,
-  with the flags you know below each map, fanned out and unfolding like Favourites.
-- **Favourites**: the flags you've added with *Add to favourites*: the first six fanned out,
-  *Unfold* for all of them (new ones tagged, search, filter by depth), your depth (counting
-  up), and progress by depth.
-- **You** (from the person button): the streak panel first, then your niches, Account &
+  (the world), **Regions** (a country's states, provinces or counties) and **Cities & towns**.
+  Drag, pinch and tap places right on the page (the page holds still while a finger is on the
+  map); a corner button opens the map full screen. Below each map: *Share map*, the flags you
+  know (fanned out, unfolding like Favourites) and a button to learn the pack.
+- **Favourites**: the flags you've added with *Add to favourites*: your depth on an Or card
+  (counting up), the first six fanned out, *Unfold* for all of them (each on its own colour
+  field; new ones tagged, search, filter by depth), *Rarest flags you know* (the least-known
+  flags you've got to Familiar or Mastered, from your answers) and progress by depth.
+- **You** (from the trophy button on Today): the streak panel first, then your niches, Account &
   settings, your depth as a learner, stats and achievements.
 
 **Home-screen widgets** (SwiftUI/WidgetKit, `flaggapp/targets/widget`), small and wide:
@@ -342,7 +353,7 @@ text on light colours) into `flag-tones.json` (`src/lib/flagTone.ts`).
 success and error buzzes on right and wrong answers, and a success buzz on *Add to favourites*.
 
 **Motion** (Reanimated, all off with Reduce Motion): right answers pulse and wrong ones
-shake, a flag's page grows into place, and your depth counts up.
+shake, a flag's page fades in, and your depth counts up.
 
 **Design system** (`src/theme.ts`): one accent, **Or** (#FFD21E: the main action, selection
 and the active tab), with **Sable** (#141312: text, the dark hero card, depth), Paper, White, a
@@ -376,8 +387,18 @@ switch filled tags, the flame badge and the week's ticks to outlines so they sta
 **Flag pages** show the flag as a specimen with its catalogue number, kind and place
 ("State flag · United States"), depth, proportions ("8:13", from the bundled image), rank,
 its tinctures (main colours in heraldic terms: Gules, Argent, Azure …), the flags it's
-easily confused with (closest colour and layout matches), your progress, and
-the map.
+easily confused with (closest colour and layout matches) and your progress. Buttons at the
+bottom open every pack the flag is in, above *Add to favourites*. Flags open as sheets that
+fade in; opening a lookalike stacks another on top.
+
+**Flag frames**: flags sit in a thin white border with a soft shadow, so even a white flag
+stands out on a white card. Flags that aren't rectangles (swallowtails, pennants, Nepal's
+or Ohio's) get a border in their own shape instead of a white box (`isShapedFlag`, from
+`tools/flag_cutouts.py`).
+
+**One flag, many packs**: a flag that's in several packs (the Holy Roman Empire in Empires
+and in Extinct States) is one image, and learning or favouriting it in one pack counts in
+all of them. Stats and lists count it once.
 
 **Game modes**
 
@@ -410,8 +431,7 @@ account deletion). Signing in is optional; the whole app works as a guest.
 **Maps**: drawn by the app as SVG (no map service), in an "atlas" look with no place
 names to give answers away, over Natural Earth's 1:50m land (the same scale as the country
 shapes, so coasts line up), cropped to the area around each pack. Maps live in the Atlas tab (and the Find on Map
-game). In the Atlas the map is a picture you tap to open full screen, so its gestures never
-fight the page's scrolling. Pinch to zoom, drag to pan (the map is drawn half a screen beyond
+game). Pinch to zoom, drag to pan (the map is drawn half a screen beyond
 each edge, so nothing is blank while you drag), tap a region; a drag never counts as a tap. Places too small to tap get a dot until you zoom in.
 
 **Flashcards** (*Learn* → Flashcards on any pack): see the flag, flip the card, and grade yourself
@@ -428,7 +448,7 @@ pennants per group, coloured in when earned and filling up as you get closer. A 
 opens as its own full-screen page with confetti, how many you've earned, what's next in its
 group, and *Share this badge* (three 4:5 images: Pennant, Bunting and Medal). *Share* renders your mastery map as an image; any flag can be shared as one of four 4:5
 images (Specimen, on the flag's colour field; Poster; Catalogue; Rarity), and your favourites as
-their own set.
+their own set (Depth; Favourites; The rarest flags I know).
 
 **Sync**: when signed in, favourites, review progress, quiz history and achievements sync
 through Firestore and merge with what's already on the device. Rules are in
