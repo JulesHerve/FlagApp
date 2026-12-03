@@ -1,6 +1,6 @@
 # Flag Hunter
 
-![Flag Hunter](docs/linkedin/flag-hunter.png)
+![Flag Hunter](docs/linkedin/flag-hunter-dark.png)
 
 **A flag-learning app for iPhone and Android.** React Native (Expo) · TypeScript · Firebase ·
 SwiftUI widgets · a Python content pipeline.
