@@ -40,6 +40,8 @@ export interface QuizConfig {
   isDaily: boolean;
   /** The daily challenge's Hard version. */
   isHard?: boolean;
+  /** A duel with a friend: the score is sent to it at the end. */
+  duelID?: string;
 }
 
 export const SPRINT_DURATION_MS = 60_000;

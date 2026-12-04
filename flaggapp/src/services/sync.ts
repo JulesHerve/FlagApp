@@ -280,6 +280,7 @@ export function reviewData(record: ReviewRecord): DocumentData {
   };
   if (record.lastReviewed != null) data.lastReviewed = seconds(record.lastReviewed);
   if (record.typed) data.typed = true;
+  if (record.learnedAt != null) data.learnedAt = seconds(record.learnedAt);
   return data;
 }
 
@@ -299,6 +300,7 @@ export function reviewFromData(data: DocumentData): ReviewRecord | null {
     correct: typeof data.correct === 'number' ? data.correct : 0,
     incorrect: typeof data.incorrect === 'number' ? data.incorrect : 0,
     typed: data.typed === true,
+    ...(typeof data.learnedAt === 'number' ? { learnedAt: data.learnedAt * 1000 } : {}),
   };
 }
 

@@ -17,6 +17,7 @@ const TABS: Record<string, { label: string; icon: string; active: string }> = {
   learn: { label: 'Learn', icon: 'book', active: 'learn' },
   atlas: { label: 'Atlas', icon: 'globeOutline', active: 'globeOutline' },
   shelf: { label: 'Favourites', icon: 'heart', active: 'heartFill' },
+  friends: { label: 'Friends', icon: 'peopleOutline', active: 'people' },
 };
 
 /** Android and the web: a white tab bar, with an Or pill behind the active tab's icon. */
@@ -93,6 +94,10 @@ function NativeTabsLayout() {
         <NativeTabs.Trigger.Icon sf={{ default: 'heart', selected: 'heart.fill' }} />
         <NativeTabs.Trigger.Label>Favourites</NativeTabs.Trigger.Label>
       </NativeTabs.Trigger>
+      <NativeTabs.Trigger name="friends" disablePopToTop listeners={backOneStep}>
+        <NativeTabs.Trigger.Icon sf={{ default: 'person.2', selected: 'person.2.fill' }} />
+        <NativeTabs.Trigger.Label>Friends</NativeTabs.Trigger.Label>
+      </NativeTabs.Trigger>
     </NativeTabs>
   );
 }
@@ -105,6 +110,7 @@ export default function TabsLayout() {
       <Tabs.Screen name="learn" />
       <Tabs.Screen name="atlas" />
       <Tabs.Screen name="shelf" />
+      <Tabs.Screen name="friends" />
     </Tabs>
   );
 }

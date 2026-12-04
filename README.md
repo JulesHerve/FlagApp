@@ -8,7 +8,8 @@ SwiftUI widgets · a Python content pipeline.
 A flag app for people who've moved past the famous ones: learn over 3,000 flags, from
 countries of the world down to Japanese prefectures and Slovenian municipalities, plus
 pirate flags, royal and presidential standards, empires, micronations, signal flags and
-flags of peoples. Keep your favourites and a daily streak.
+flags of peoples. Keep your favourites and a daily streak, and play with friends: a weekly
+leaderboard, duels and private leagues.
 Every flag is ranked by its depth: how niche it is.
 
 **Design**: the *Flag Hunter* identity: the Planet Earth flag in Or for the mark, one accent (Or
@@ -300,14 +301,15 @@ flag → Learn), and on a tab's first page scrolls to the top.
   taken in turn from every pack, regardless of your own level) with its depth, ladder and "more niche than
   X%", *Add to favourites* and share, then the daily challenge with the streak panel (current and
   best streak, the last seven days, the next streak goal), then *From your niches* (eight
-  flags a day from the kinds of flag you follow). The person button opens Account & settings;
+  flags a day from the kinds of flag you follow), with **this week's leaderboard** just above it
+  (the top five and your place; sign in and pick a name to join). The person button opens Account & settings;
   the trophy button opens **You** (streak, achievements and stats).
-- **Learn**: a dark *Continue* card for the pack you're furthest into (with a play button
-  straight into a quiz), then *Browse*: every kind of flag (Countries; States, counties &
+- **Learn**: *Browse*: every kind of flag (Countries; States, counties &
   towns; Islands; Historical; Peoples & disputed lands; Organisations & militaries; Heads of
-  state; Bonus, with micronations, pirate flags and Antarctic flags) with three of its flags,
+  state; Bonus, with micronations, pirate flags and Antarctic flags), free ones first, with three of its flags,
   its pack count, and a line along the divider showing how much of it you've learned. Each
-  kind opens as its own page (with a back button in the bar) listing its packs. Search (the
+  kind opens as its own page (with a back button in the bar) listing its packs: Free, then
+  Uncommon, then Niche, each in alphabetical order. Search (the
   system search bar on iPhone) finds flags and packs. Islands lists dependencies and their
   parts; island countries' divisions (Malta, Comoros, Palau…) are with other countries'.
 - **A pack**: its level (just the word) beside your New / Learning / Familiar / Mastered
@@ -322,8 +324,31 @@ flag → Learn), and on a tab's first page scrolls to the top.
   know (fanned out, unfolding like Favourites) and a button to learn the pack.
 - **Favourites**: the flags you've added with *Add to favourites*: your depth on an Or card
   (counting up), the first six fanned out, *Unfold* for all of them (each on its own colour
-  field; new ones tagged, search, filter by depth), *Rarest flags you know* (the least-known
+  field; search, filter by depth), *Rarest flags you know* (the least-known
   flags you've got to Familiar or Mastered, from your answers) and progress by depth.
+- **Friends** (needs an account; `src/services/social.ts`, rules in `firestore.rules`):
+  - **Display name**, built from approved words (an adjective and a flag word, "Crimson
+    Pennant"), so nothing rude reaches the leaderboard. The word lists are in
+    `src/lib/social.ts` and `firestore.rules`, which refuses any other name; a test keeps them
+    the same.
+  - **Weekly leaderboard**: flags learned this week (a flag counts the first time it becomes
+    Familiar, right twice in a row; each flag once whichever packs it's in). Weeks run Monday
+    to Sunday in UTC. Everyone, or just your friends: the top 10, then you if you're further
+    down.
+  - **Friends** by friend code (8 characters, no 0/O or 1/I); requests have to be accepted.
+  - **Duels**: challenge a friend from their profile in Name the Flag, Pick the Flag or Type
+    the Name. Both play the same ten flags from the free packs (picked from a shared seed);
+    most right wins, the faster round breaks a tie. Your turn, waiting and results are listed
+    on Friends.
+  - **Private leagues** of up to 30 players: a weekly board of their own, joined with a
+    6-character code. The founder leaving closes the league.
+  - **Profile, for friends only**: streak and best streak, flags learned this week, favourite
+    region (the pack you know best beyond the countries), mastery counts, three rarest badges
+    and a **flag passport** with a stamp for every pack where you know five flags (or all of a
+    smaller one).
+  - Scores are written by the app itself, so the rules check their shape and range (names
+    from the lists, at most 5,000 a week, one go per duel) but can't prove them; a Cloud
+    Function would be needed for that.
 - **You** (from the trophy button on Today): the streak panel first, then your niches, Account &
   settings, your depth as a learner, stats and achievements.
 
@@ -345,7 +370,8 @@ islands, states & provinces, countries, lost countries, micronations, signal fla
 presidential standards, organisations & militaries, pirate flags, peoples & disputed lands,
 and more. Change them any time from Today or You.
 
-**Colour fields**: `tools/flag_signatures.mjs` works out every flag's main colour (its
+**Colour fields**: flag lists (Favourites, a pack's flags, *From your niches*, search) show each
+flag on its own colour field too (`ColourTile`). `tools/flag_signatures.mjs` works out every flag's main colour (its
 biggest colour, skipping white and grey; darkened until white text reads clearly, or ink
 text on light colours) into `flag-tones.json` (`src/lib/flagTone.ts`).
 
@@ -360,7 +386,7 @@ and the active tab), with **Sable** (#141312: text, the dark hero card, depth), 
 hairline and three greys. Flag colour fields are the only other colour. Bricolage Grotesque
 throughout: Display 700, Heading 700, Body 400 and sentence-case Eyebrow labels 600. The depth
 tags run Known (Grey 300), Regional (Grey 500), Niche (Or), Deep cut (Grey 700) and Singular
-(Sable with Or). Mastery is New (dark), Learning (grey), Familiar (Or) and Mastered (white) on
+(Sable with Or). Mastery is New (dark), Learning (grey), Familiar (white) and Mastered (Or) on
 the Atlas's dark map. Answers: right is Or with a Sable edge and a tick, wrong is Sable with a
 cross, so they never rely on colour alone. A custom tab bar puts an Or pill behind the active
 tab. Tags grow with Dynamic Type. **Appearance**: System, Light or Dark, under Account &
@@ -414,7 +440,8 @@ all of them. Stats and lists count it once.
 - The whole name, typed out, is accepted at once; shorter forms count when you press Check,
   so a keyboard suggestion can never answer for you.
 - A pack's *Learn* button opens one menu: Flashcards or a game mode, then 10 / 20 / all
-  questions, a 60-second sprint, and repeating mistakes
+  questions, a 60-second sprint, and repeating mistakes (it starts on all the flags, with
+  repeating mistakes off)
 
 **Learning**: SM-2 spaced repetition. Each answer updates that flag's review schedule;
 quizzes ask due flags first, then new ones (easiest first). The Atlas's maps are coloured by
@@ -438,7 +465,8 @@ each edge, so nothing is blank while you drag), tap a region; a drag never count
 Again / Hard / Good / Easy. Grades feed the same spaced-repetition schedule as quizzes.
 
 **Daily challenge, streaks and reminders**: ten flags a day at your level (it gets harder
-as you get better), from a rotating game mode. Any practice counts towards the daily streak. An optional
+as you get better), from a rotating game mode. **Hard** is a second round each day, 20
+points deeper and always typed; it keeps your streak but doesn't change your level. Any practice counts towards the daily streak. An optional
 reminder (You → Account & settings → Reminders) fires at a time you pick, and skips days you've already
 practised.
 
@@ -452,7 +480,10 @@ their own set (Depth; Favourites; The rarest flags I know).
 
 **Sync**: when signed in, favourites, review progress, quiz history and achievements sync
 through Firestore and merge with what's already on the device. Rules are in
-`firestore.rules`.
+`firestore.rules`, tested in the Firestore emulator by `tools/rules` (`npm install && npm
+test` there; needs Java). To try sign-in and Friends without a Firebase project, set
+`EXPO_PUBLIC_FIREBASE_EMULATOR_HOST` (see `.env.example`) and run `npx firebase
+emulators:start --only auth,firestore` from the repo's root (`firebase.json`).
 
 **Payments**: in-app purchases through [expo-iap](https://github.com/hyochan/expo-iap)
 (StoreKit 2), in three tiers by kind of flag: **Free** (countries, islands, micronations and
@@ -480,7 +511,7 @@ Full steps, a testing checklist and troubleshooting are in
 | Test purchases | Add `store/FlagHunter.storekit` to the Xcode scheme (setup guide, part 6) |
 | Turn on sign-in and sync | Fill in the Firebase keys in `flaggapp/.env` |
 | Sign in with Apple | Apple Developer Program; remove `EXPO_PUBLIC_APPLE_SIGN_IN=off` from `.env` and prebuild again |
-| Checks | `npm test` (69 tests), `npm run typecheck`, `npm run lint` |
+| Checks | `npm test` (100 tests; `tools/rules` tests the Firestore rules), `npm run typecheck`, `npm run lint` |
 | App Store | Xcode → Product → Archive, or `npx eas-cli@latest build --platform ios --profile production` (see [docs/app-store.md](docs/app-store.md)) |
 
 A free Apple account is enough for the Simulator, your own iPhone (apps last 7 days), the
@@ -655,7 +686,7 @@ flaggapp/                 the Expo app
   store/                  StoreKit test file for trying purchases in Xcode
   assets/packs/           pack JSON, catalog, nicheness index (generated by tools/)
   assets/flags/           2,197 bundled flag PNGs, one folder per pack (generated by tools/)
-  src/app/                screens (Expo Router): tabs (Today, Learn, Atlas, Favourites), You,
+  src/app/                screens (Expo Router): tabs (Today, Learn, Atlas, Favourites, Friends), You,
                           onboarding, pack and section pages, quiz, flashcards, paywall,
                           flag pages, share
   src/components/         map (SVG with pinch/pan/tap), flag images, specimens and depth
@@ -664,13 +695,15 @@ flaggapp/                 the Expo app
                           daily challenge, streaks, achievements, nicheness, map geometry,
                           favourites and depth, the Atlas's zoom levels, specimens
                           (tinctures, proportions, lookalikes, places), niches
-  src/services/           Firebase sign-in and sync, purchases, reminders, remote flags
+  src/services/           Firebase sign-in and sync, Friends, purchases, reminders, remote flags
   src/state/              saved progress (zustand + AsyncStorage) and shared hooks
   src/data/               pack loading; generated/ holds the asset import tables
 docs/                     setup guide (Xcode), App Store guide and screenshots, privacy policy
 tools/                    content pipeline (manifests, build_packs.py, rasterize_flags.mjs,
-                          flag_signatures.mjs, widget_data.mjs, make_icons.mjs)
-firestore.rules           Firestore security rules for synced data
+                          flag_signatures.mjs, widget_data.mjs, make_icons.mjs); rules/ tests
+                          firestore.rules in the emulator
+firestore.rules           Firestore security rules for synced data and Friends
+firebase.json             Firebase CLI config: the rules, and the emulators for development
 ```
 
 The first version of the app was written in SwiftUI; it was replaced by this Expo app and

@@ -92,36 +92,52 @@ export const AdaptiveDaily = {
   },
 
   /**
-   * The round as a pack the quiz can play: the asked flags (and the wrong options) taken
-   * from their own packs, each remembering where it came from so progress, favourites and
-   * the review at the end go to the real pack.
+   * Today's round, ready to play (see buildMixedRound).
    */
   build(flags: readonly DirectoryFlag[], depth: number, date: Date, load: (packID: string) => Pack | null, hard = false): {
     pack: Pack; regions: Region[]; config: QuizConfig; level: NicheLevel; packIDs: string[];
   } {
     const { asked, pool } = AdaptiveDaily.pick(flags, depth, date);
-    const ignored = new Set<string>();
-    const toRegion = (flag: DirectoryFlag): Region | null => {
-      const source = load(flag.p);
-      const region = source?.regions.find((r) => r.id === flag.r);
-      if (!source || !region || !isQuizzable(region)) return null;
-      source.ignoredWords.forEach((word) => ignored.add(word));
-      return { ...region, id: `${flag.p}~${flag.r}`, sourcePackID: flag.p, sourceRegionID: flag.r, polygons: [], label: null };
-    };
-    const regions = asked.map(toRegion).filter((r): r is Region => r != null);
-    const distractors = pool.map(toRegion).filter((r): r is Region => r != null);
-    const pack: Pack = {
-      id: 'daily', version: 1, title: 'Daily challenge', category: 'daily',
-      camera: { center: [20, 0], span: [140, 360] }, ignoredWords: [...ignored], hasMap: false, attribution: [],
-      regions: [...regions, ...distractors],
-    };
-    const mode = AdaptiveDaily.mode(date, hard);
-    const config = defaultQuizConfig({
-      mode, questionCount: regions.length, retryMistakes: false, isDaily: true, isHard: hard, fixedRegionIDs: regions.map((r) => r.id),
+    const round = buildMixedRound(asked, pool, load, 'daily', 'Daily challenge', {
+      mode: AdaptiveDaily.mode(date, hard), isDaily: true, isHard: hard,
     });
-    return { pack, regions: pack.regions, config, level: levelForScore(depth), packIDs: [...new Set(asked.map((f) => f.p))] };
+    return { ...round, level: levelForScore(depth), packIDs: [...new Set(asked.map((f) => f.p))] };
   },
 };
+
+/**
+ * A round of flags from many packs as a pack the quiz can play (the daily challenge, a duel):
+ * the asked flags, and the wrong options, taken from their own packs, each remembering where
+ * it came from so progress, favourites and the review at the end go to the real pack.
+ */
+export function buildMixedRound(
+  asked: readonly DirectoryFlag[],
+  pool: readonly DirectoryFlag[],
+  load: (packID: string) => Pack | null,
+  id: string,
+  title: string,
+  overrides: Partial<QuizConfig>,
+): { pack: Pack; regions: Region[]; config: QuizConfig } {
+  const ignored = new Set<string>();
+  const toRegion = (flag: DirectoryFlag): Region | null => {
+    const source = load(flag.p);
+    const region = source?.regions.find((r) => r.id === flag.r);
+    if (!source || !region || !isQuizzable(region)) return null;
+    source.ignoredWords.forEach((word) => ignored.add(word));
+    return { ...region, id: `${flag.p}~${flag.r}`, sourcePackID: flag.p, sourceRegionID: flag.r, polygons: [], label: null };
+  };
+  const regions = asked.map(toRegion).filter((r): r is Region => r != null);
+  const distractors = pool.map(toRegion).filter((r): r is Region => r != null);
+  const pack: Pack = {
+    id, version: 1, title, category: id,
+    camera: { center: [20, 0], span: [140, 360] }, ignoredWords: [...ignored], hasMap: false, attribution: [],
+    regions: [...regions, ...distractors],
+  };
+  const config = defaultQuizConfig({
+    questionCount: regions.length, retryMistakes: false, fixedRegionIDs: regions.map((r) => r.id), ...overrides,
+  });
+  return { pack, regions: pack.regions, config };
+}
 
 export interface StreakSummary {
   /** Days in the current run. Still counts yesterday's run until today ends. */

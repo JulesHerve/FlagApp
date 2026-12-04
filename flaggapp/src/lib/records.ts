@@ -7,6 +7,11 @@ export interface ReviewRecord extends ReviewState {
   regionID: string;
   correct: number;
   incorrect: number;
+  /**
+   * ms since 1970 when the flag first became Familiar (right twice in a row): the moment it
+   * counts as learned for the weekly leaderboard. Flags learned before 1.2 have none.
+   */
+  learnedAt?: number;
 }
 
 /** A flag the user has starred. */

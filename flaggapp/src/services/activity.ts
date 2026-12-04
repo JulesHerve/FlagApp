@@ -8,6 +8,7 @@ import type { ReviewGrade } from '@/lib/srs';
 import { useAppStore } from '@/state/store';
 
 import { rescheduleReminders } from './reminders';
+import { socialProgressChanged } from './social';
 import { pushAchievement, pushFavourite, pushReset, pushResult, pushReview } from './sync';
 
 /** Achievements earned but not yet announced. */
@@ -50,6 +51,7 @@ export function recordResult(result: Omit<QuizResult, 'syncID' | 'date'>): void 
   useAppStore.getState().addResult(saved);
   pushResult(saved);
   checkAchievements();
+  socialProgressChanged();
   void rescheduleReminders().catch(() => {});
 }
 

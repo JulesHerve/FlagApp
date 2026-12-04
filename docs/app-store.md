@@ -63,7 +63,9 @@ Matches `ios.privacyManifests` in `flaggapp/app.json`. In App Store Connect → 
   - Contact Info → **Email Address**
   - Contact Info → **Name**
   - Identifiers → **User ID**
-  - Usage Data / User Content → **Gameplay Content** (progress, quiz results, favourites)
+  - Usage Data / User Content → **Gameplay Content** (progress, quiz results, favourites; with
+    Friends: display name, friend code, friends, weekly score, leagues, duels and the profile
+    friends see)
 - And one more, **not linked** to the user, not used for tracking, purpose **App Functionality**
   (only once crash reports are switched on with `EXPO_PUBLIC_SENTRY_DSN`):
   - Diagnostics → **Crash Data**
@@ -167,20 +169,21 @@ HOW TO USE IT (no account needed)
 2. Today: today's flag, the daily challenge (10 flags) and your streak.
 3. Learn: pick a category, open a pack, tap Start and choose a game mode (name the flag, pick the flag, type the name, hunt it tile by tile, or find it on the map).
 4. Atlas: the map of the flags you know. Favourites: tap "Add to favourites" on any flag.
-5. Widgets: Flag of the Day and Daily Streak can be added from the Home Screen.
+5. Friends (needs an account): the weekly leaderboard, friends added by friend code, duels and private leagues.
+6. Widgets: Flag of the Day and Daily Streak can be added from the Home Screen.
 
 PAID FEATURES (three non-consumable in-app purchases)
 Uncommon unlocks states and provinces, counties, cities and towns, and historical flags. Niche unlocks peoples and disputed lands, militaries and organisations, signal flags and royal standards, and includes Uncommon. Niche Upgrade is only offered to people who already own Uncommon. To see them: open any locked pack (for example "Japan — Prefectures") and tap Unlock, or tap the person button (top right) to open Account & settings > "Go deeper: unlock more packs". Free: countries, islands, micronations, pirate flags, the daily challenge and the flag of the day. Restore purchases is in Account & settings.
 
 ACCOUNT (optional)
-Sign in with Apple, Google or email, under You > Account & settings. It only syncs favourites and progress between devices. Account deletion: Account & settings > Delete account (deletes the account and all synced data).
+Sign in with Apple, Google or email, under You > Account & settings. It syncs favourites and progress between devices, and turns on the Friends tab. Account deletion: Account & settings > Delete account (deletes the account and all synced data).
 Demo account: email DEMO_EMAIL / password DEMO_PASSWORD (the app works fully without signing in).
 
 USER-GENERATED CONTENT
-None. There are no social features, so no reporting or blocking.
+Minimal, and no free text anywhere. Display names and league names are built only from approved word lists (for example "Crimson Pennant"), and the server refuses anything else. Friends are added only by exchanging an 8-character friend code, and requests must be accepted. Removing a friend (on their profile) ends their access to your profile and your duels at once. Profiles show only game stats and are visible only to friends; the leaderboard shows display names and scores.
 
 EXTERNAL SERVICES
-- Firebase Authentication and Cloud Firestore (Google): sign-in and syncing, only when signed in.
+- Firebase Authentication and Cloud Firestore (Google): sign-in, syncing and Friends, only when signed in.
 - Sign in with Apple and Google Sign-In.
 - App Store / StoreKit: in-app purchases.
 - Wikimedia Commons and Wikidata: a few flag images that are not bundled are loaded on first view, then cached.

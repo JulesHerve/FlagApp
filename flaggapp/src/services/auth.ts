@@ -43,6 +43,13 @@ const toAccount = (user: User): Account => ({
   providers: user.providerData.map((info) => info.providerId),
 });
 
+/**
+ * Other services that keep data under the account (Friends) register here, so this file
+ * doesn't import them: they're told about sign-ins and asked to clear up before a deletion.
+ */
+const accountHooks: { changed: (uid: string | null) => void; deleting: (uid: string) => Promise<void> }[] = [];
+export const addAccountHooks = (hooks: (typeof accountHooks)[number]) => accountHooks.push(hooks);
+
 /** Starts listening for sign-in changes. Call once at launch. */
 export function startAuth(): () => void {
   const services = firebase();
@@ -50,6 +57,7 @@ export function startAuth(): () => void {
   return onAuthStateChanged(services.auth, (user) => {
     useAuth.setState({ account: user ? toAccount(user) : null });
     void accountChanged(user?.uid ?? null);
+    accountHooks.forEach((hooks) => hooks.changed(user?.uid ?? null));
   });
 }
 
@@ -223,6 +231,7 @@ export const deleteAccount = () =>
       await reauthenticateWithCredential(user, credential);
       if (apple.authorizationCode) await revokeAccessToken(auth, apple.authorizationCode);
     }
+    for (const hooks of accountHooks) await hooks.deleting(user.uid);
     await deleteRemoteData(user.uid);
     await deleteUser(user);
     await googleModule()?.GoogleSignin.signOut().catch(() => null);

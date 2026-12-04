@@ -1,16 +1,153 @@
 rules_version = '2';
 
-// Each signed-in user can read and write only their own data:
-// users/{uid} and its subcollections (reviews, favorites, results, achievements, catches).
+// Who can read and write what. Private progress lives under users/{uid}, readable only by its
+// owner. Friends (src/services/social.ts) adds the shared collections below it.
 service cloud.firestore {
   match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isMe(uid) { return signedIn() && request.auth.uid == uid; }
+    function onlyChanges(keys) { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys); }
+
+    // Display names are two words from these lists (src/lib/social.ts keeps the same lists;
+    // a test checks they match), so nothing rude can reach the leaderboard.
+    function approvedWords(adjective, noun) {
+      return adjective in [
+        'Arctic', 'Azure', 'Bold', 'Brave', 'Bright', 'Calm', 'Clever', 'Coastal', 'Cosmic', 'Crimson',
+        'Daring', 'Eager', 'Eastern', 'Emerald', 'Gallant', 'Golden', 'Hardy', 'Jolly', 'Keen', 'Lucky',
+        'Lunar', 'Merry', 'Mighty', 'Nimble', 'Noble', 'Northern', 'Plucky', 'Proud', 'Quick', 'Quiet',
+        'Rapid', 'Royal', 'Scarlet', 'Sharp', 'Silver', 'Southern', 'Steady', 'Stellar', 'Sunny', 'Swift',
+        'Tidal', 'Valiant', 'Vivid', 'Wandering', 'Western', 'Windy', 'Wise', 'Zesty'
+      ] && noun in [
+        'Atlas', 'Banner', 'Bear', 'Bend', 'Bicolour', 'Burgee', 'Canton', 'Cartographer', 'Chevron', 'Comet',
+        'Compass', 'Crescent', 'Crest', 'Dragon', 'Eagle', 'Emblem', 'Ensign', 'Explorer', 'Falcon', 'Fox',
+        'Gonfalon', 'Griffin', 'Guidon', 'Harbour', 'Herald', 'Heron', 'Jack', 'Lighthouse', 'Lion', 'Navigator',
+        'Oriflamme', 'Pall', 'Pennant', 'Pennon', 'Saltire', 'Shield', 'Stag', 'Standard', 'Star', 'Streamer',
+        'Summit', 'Sun', 'Swan', 'Tricolour', 'Vexillum', 'Voyager', 'Wolf', 'Wyvern'
+      ];
+    }
+    function approvedName(name) {
+      return name is string && name.size() <= 30 && name.split(' ').size() == 2
+        && approvedWords(name.split(' ')[0], name.split(' ')[1]);
+    }
+    // League names are a display name and a suffix: "Crimson Pennant Club".
+    function approvedLeagueName(name) {
+      return name is string && name.size() <= 40 && name.split(' ').size() == 3
+        && approvedWords(name.split(' ')[0], name.split(' ')[1])
+        && name.split(' ')[2] in ['Club', 'Crew', 'League', 'Society', 'Squad'];
+    }
+    function friendshipID(a, b) { return a < b ? a + '_' + b : b + '_' + a; }
+    function areFriends(a, b) {
+      let path = /databases/$(database)/documents/friendships/$(friendshipID(a, b));
+      return exists(path) && get(path).data.status == 'accepted';
+    }
+
     match /users/{uid} {
-      allow read, write: if request.auth != null && request.auth.uid == uid;
+      allow read, write: if isMe(uid);
 
       match /{collection}/{document} {
-        allow read, write: if request.auth != null && request.auth.uid == uid
+        allow read, write: if isMe(uid)
           && collection in ['reviews', 'favorites', 'results', 'achievements', 'catches'];
       }
+    }
+
+    // Display name and friend code. Any player can read them (to show a friend's name).
+    match /profiles/{uid} {
+      allow read: if signedIn();
+      allow delete: if isMe(uid);
+      allow create, update: if isMe(uid)
+        && request.resource.data.keys().hasOnly(['name', 'friendCode', 'weeks', 'updatedAt'])
+        && (!('name' in request.resource.data) || approvedName(request.resource.data.name))
+        && (!('friendCode' in request.resource.data) || resource == null || !('friendCode' in resource.data)
+            || request.resource.data.friendCode == resource.data.friendCode);
+    }
+
+    // Friend code → uid. Looked up one at a time, never listed.
+    match /friendCodes/{code} {
+      allow get: if signedIn();
+      allow create: if isMe(request.resource.data.uid) && code.size() == 8
+        && request.resource.data.keys().hasOnly(['uid']);
+      allow delete: if isMe(resource.data.uid);
+    }
+
+    // A friend request, then a friendship: only the two people can see it. The other person
+    // accepts; either can end it.
+    match /friendships/{id} {
+      allow read: if signedIn() && request.auth.uid in resource.data.members;
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['members', 'requester', 'status', 'createdAt'])
+        && request.resource.data.requester == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.members.size() == 2
+        && request.auth.uid in request.resource.data.members
+        && id == friendshipID(request.resource.data.members[0], request.resource.data.members[1]);
+      allow update: if signedIn() && request.auth.uid in resource.data.members
+        && request.auth.uid != resource.data.requester
+        && onlyChanges(['status']) && request.resource.data.status == 'accepted';
+      allow delete: if signedIn() && request.auth.uid in resource.data.members;
+    }
+
+    // The friends-only profile: streak, mastery, badges, passport stamps.
+    match /passports/{uid} {
+      allow read: if isMe(uid) || (signedIn() && areFriends(request.auth.uid, uid));
+      allow write: if isMe(uid);
+    }
+
+    // Flags learned each week. Anyone can see the board; you can only write your own score,
+    // under your own display name.
+    match /weeks/{week}/scores/{uid} {
+      allow read: if signedIn();
+      allow delete: if isMe(uid);
+      allow create, update: if isMe(uid)
+        && request.resource.data.keys().hasOnly(['name', 'score', 'updatedAt'])
+        && approvedName(request.resource.data.name)
+        && request.resource.data.score is int
+        && request.resource.data.score >= 0 && request.resource.data.score <= 5000;
+    }
+
+    // Private leagues of up to 30 players. Members can see them; anyone with the code can
+    // join (adding only themselves) and any member can leave (removing only themselves).
+    match /leagues/{id} {
+      allow read: if signedIn() && request.auth.uid in resource.data.members;
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['name', 'code', 'owner', 'members', 'createdAt'])
+        && request.resource.data.owner == request.auth.uid
+        && request.resource.data.members == [request.auth.uid]
+        && approvedLeagueName(request.resource.data.name);
+      allow update: if signedIn() && onlyChanges(['members'])
+        && request.resource.data.members.size() <= 30
+        && (
+          (request.resource.data.members.toSet() == resource.data.members.toSet().union([request.auth.uid].toSet())
+            && !(request.auth.uid in resource.data.members))
+          || (request.resource.data.members.toSet() == resource.data.members.toSet().difference([request.auth.uid].toSet())
+            && request.auth.uid in resource.data.members)
+        );
+      allow delete: if signedIn() && (resource.data.owner == request.auth.uid || resource.data.members == [request.auth.uid]);
+    }
+
+    // League code → league. Looked up one at a time, never listed.
+    match /leagueCodes/{code} {
+      allow get: if signedIn();
+      allow create: if signedIn() && request.resource.data.owner == request.auth.uid && code.size() == 6
+        && request.resource.data.keys().hasOnly(['leagueID', 'owner']);
+      allow delete: if signedIn() && resource.data.owner == request.auth.uid;
+    }
+
+    // A duel between two friends. Each player writes only their own score, once.
+    match /duels/{id} {
+      allow read, delete: if signedIn() && request.auth.uid in resource.data.members;
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['members', 'challenger', 'seed', 'mode', 'scores', 'createdAt'])
+        && request.resource.data.challenger == request.auth.uid
+        && request.resource.data.members.size() == 2
+        && request.resource.data.members[0] == request.auth.uid
+        && request.resource.data.scores.size() == 0
+        && areFriends(request.auth.uid, request.resource.data.members[1]);
+      allow update: if signedIn() && request.auth.uid in resource.data.members
+        && onlyChanges(['scores'])
+        && request.resource.data.scores.diff(resource.data.scores).affectedKeys().hasOnly([request.auth.uid])
+        && !(request.auth.uid in resource.data.scores)
+        && request.resource.data.scores[request.auth.uid].correct is int
+        && request.resource.data.scores[request.auth.uid].correct <= 10;
     }
   }
 }

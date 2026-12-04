@@ -6,3 +6,6 @@ tools/.cache/
 
 .DS_Store
 __pycache__/
+
+# Firebase emulator logs (npx firebase emulators:start)
+*-debug.log

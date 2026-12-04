@@ -1,6 +1,6 @@
 # Flag Hunter Privacy Policy
 
-_Last updated: 30 November 2026_
+_Last updated: 4 December 2026_
 
 Flag Hunter is a flag-learning app. This policy explains what data it handles and why.
 
@@ -18,6 +18,18 @@ If you choose to sign in with Apple, Google or email, we use Google Firebase to:
 - **Sync your progress.** We store which flags you have studied and your review schedule,
   the flags on your shelf, your quiz results and your achievements, so they are available
   on your other devices.
+- **Run Friends** (only once you open the Friends tab and choose a display name):
+  - your **display name**, built from approved words (such as "Crimson Pennant"), never your real name;
+  - your **friend code**;
+  - your **friends** and friend requests;
+  - how many flags you **learned each week**, shown on the weekly leaderboard with your display name;
+  - the **private leagues** you start or join;
+  - your **duels** and their scores;
+  - a **profile that only your friends can see**: your streak, mastery counts, rarest badges,
+    favourite region and flag passport stamps.
+
+  Other players can see your display name and weekly score on the leaderboard. Nothing else
+  about you is shown to anyone but your friends, and your email is never shown to anyone.
 
 This data is used only to provide these features. We do not sell it, use it for
 advertising, or track you across other apps or websites. Flag Hunter contains no ads and no
@@ -51,7 +63,9 @@ If you turn on daily reminders, they are scheduled on your device. No data leave
 ## Deleting your data
 
 In the app, go to **Account → Delete account**. This permanently deletes your account and
-all data synced to it. Data stored only on your device is removed when you delete the app.
+all data synced to it, including your display name, friend code, friends, leaderboard scores,
+duels and profile, and takes you out of any leagues (leagues you started are closed). Data
+stored only on your device is removed when you delete the app.
 
 ## Children
 

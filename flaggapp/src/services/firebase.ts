@@ -1,7 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getApps, initializeApp, type FirebaseApp } from 'firebase/app';
 import * as FirebaseAuth from 'firebase/auth';
-import { getFirestore, initializeFirestore, type Firestore } from 'firebase/firestore';
+import { connectFirestoreEmulator, getFirestore, initializeFirestore, type Firestore } from 'firebase/firestore';
 import { Platform } from 'react-native';
 
 /**
@@ -16,6 +16,12 @@ const config = {
 };
 
 export const isFirebaseConfigured = Boolean(config.apiKey && config.projectId && config.appId);
+
+/**
+ * For development: the host of the Firebase emulators (Auth on 9099, Firestore on 8080), to
+ * try sign-in and Friends without a real project. See .env.example.
+ */
+const emulatorHost = process.env.EXPO_PUBLIC_FIREBASE_EMULATOR_HOST;
 
 interface Services {
   app: FirebaseApp;
@@ -44,6 +50,10 @@ export function firebase(): Services | null {
     auth = FirebaseAuth.initializeAuth(app, { persistence: getReactNativePersistence(AsyncStorage) });
     // React Native has no WebChannel streaming; long polling keeps Firestore working.
     db = initializeFirestore(app, { experimentalAutoDetectLongPolling: true });
+  }
+  if (emulatorHost && !existing) {
+    FirebaseAuth.connectAuthEmulator(auth, `http://${emulatorHost}:9099`, { disableWarnings: true });
+    connectFirestoreEmulator(db, emulatorHost, 8080);
   }
   services = { app, auth, db };
   return services;

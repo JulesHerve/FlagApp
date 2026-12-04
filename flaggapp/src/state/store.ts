@@ -5,7 +5,7 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 import { regionKey } from '@/data/regions';
 import type { BrowseMode } from '@/lib/browse';
 import type { FavouriteRecord, QuizResult, ReviewRecord } from '@/lib/records';
-import { initialReviewState, isCorrectGrade, review, type ReviewGrade, type ReviewState } from '@/lib/srs';
+import { initialReviewState, isCorrectGrade, Mastery, masteryOf, review, type ReviewGrade, type ReviewState } from '@/lib/srs';
 
 export interface ReminderSettings {
   enabled: boolean;
@@ -79,6 +79,7 @@ export const useAppStore = create<AppState>()(
           correct: existing.correct + (isCorrectGrade(grade) ? 1 : 0),
           incorrect: existing.incorrect + (isCorrectGrade(grade) ? 0 : 1),
         };
+        if (record.learnedAt == null && masteryOf(record) >= Mastery.Familiar) record.learnedAt = now;
         set((s) => ({ reviews: { ...s.reviews, [key]: record } }));
         return record;
       },

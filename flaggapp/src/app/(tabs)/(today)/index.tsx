@@ -10,6 +10,7 @@ import { Icon } from '@/components/Icon';
 import { ProfileButton, StatsButton } from '@/components/ProfileButton';
 import { AddToShelfButton } from '@/components/ShelfButton';
 import { Display, Mono } from '@/components/Specimen';
+import { LeaderboardCard } from '@/components/Social';
 import { DailyChallengeCard } from '@/components/TodayCards';
 import { Caption } from '@/components/ui';
 import { catalog, dailyFlags } from '@/data/catalog';
@@ -110,6 +111,8 @@ export default function TodayScreen() {
       <View style={[styles.card, { backgroundColor: palette.card, borderColor: palette.separator }]}>
         <DailyChallengeCard />
       </View>
+
+      <LeaderboardCard />
 
       <View style={styles.rowHeader}>
         <Text style={[styles.rowTitle, { color: palette.text }]} accessibilityRole="header">From your niches</Text>

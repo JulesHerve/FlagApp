@@ -21,6 +21,7 @@ import {
   type Outcome, type Question, type QuizState, type Review,
 } from '@/lib/quiz';
 import { recordResult, recordReview } from '@/services/activity';
+import { submitDuelScore } from '@/services/social';
 import { tierForPack } from '@/services/purchases';
 import { useLaunch, type QuizLaunch } from '@/state/launch';
 import { useIsLocked } from '@/state/hooks';
@@ -52,8 +53,15 @@ export default function QuizScreen() {
   if (state && state.isFinished && savedRound !== state && answeredCount(state) > 0) {
     setSavedRound(state);
   }
+  // When the round started, for a duel's tie-break.
+  const [startedAt] = useState(() => Date.now());
   useEffect(() => {
     if (!savedRound) return;
+    if (savedRound.config.duelID) {
+      void submitDuelScore(savedRound.config.duelID, {
+        correct: correctCount(savedRound), total: answeredCount(savedRound), time: Date.now() - startedAt,
+      });
+    }
     recordResult({
       packID: savedRound.pack.id,
       mode: savedRound.config.mode,
@@ -64,7 +72,7 @@ export default function QuizScreen() {
       ...(savedRound.config.isHard ? { isHard: true } : {}),
       isSprint: savedRound.config.isSprint,
     });
-  }, [savedRound]);
+  }, [savedRound, startedAt]);
 
   // Move on by itself shortly after a correct answer.
   const outcome = state?.outcome;
@@ -118,7 +126,7 @@ export default function QuizScreen() {
       {state.isFinished ? (
         <QuizResults
           state={state}
-          onPlayAgain={state.config.isDaily ? undefined : () => setState(startQuiz(launch))}
+          onPlayAgain={state.config.isDaily || state.config.duelID ? undefined : () => setState(startQuiz(launch))}
           onDone={() => router.back()}
         />
       ) : (
@@ -499,7 +507,7 @@ function QuizResults({ state, onPlayAgain, onDone }: { state: QuizState; onPlayA
   return (
     <ScrollView contentContainerStyle={styles.results}>
       <View style={{ alignItems: 'center', gap: 4 }}>
-        <Mono style={{ fontSize: 14 }}>{state.config.isDaily ? (state.config.isHard ? 'Daily challenge · Hard' : 'Daily challenge') : GAME_MODE_INFO[state.config.mode].title}</Mono>
+        <Mono style={{ fontSize: 14 }}>{state.config.isDaily ? (state.config.isHard ? 'Daily challenge · Hard' : 'Daily challenge') : state.config.duelID ? 'Duel' : GAME_MODE_INFO[state.config.mode].title}</Mono>
         <Display style={styles.headline}>{headline}</Display>
       </View>
       <View style={styles.tiles}>
