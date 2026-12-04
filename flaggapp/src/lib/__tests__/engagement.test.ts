@@ -52,6 +52,18 @@ describe('daily challenge', () => {
     expect(AdaptiveDaily.depth(Array.from({ length: 120 }, (_, i) => daily(-120 + i, 10)), monday)).toBe(95);
   });
 
+  test('Hard goes deeper, is always typed and leaves your depth alone', () => {
+    const good = [daily(-3, 10), daily(-2, 10), daily(-1, 9)];
+    const hardRound = { ...daily(-1, 0), syncID: 'hard', isHard: true };
+    expect(AdaptiveDaily.depth([...good, hardRound], monday)).toBe(AdaptiveDaily.depth(good, monday));
+    expect(AdaptiveDaily.hardDepth(30)).toBe(30 + AdaptiveDaily.hardOffset);
+    expect(AdaptiveDaily.hardDepth(90)).toBe(95);
+    for (let offset = 0; offset < 3; offset++) expect(AdaptiveDaily.mode(addDays(monday, offset), true)).toBe('typeName');
+    const round = AdaptiveDaily.build(flagDirectory.flags, AdaptiveDaily.hardDepth(15), monday, loadPack, true);
+    expect(round.config.isHard).toBe(true);
+    expect(round.config.mode).toBe('typeName');
+  });
+
   test('same day and depth, same flags; another day, other flags', () => {
     const first = build(15).regions.slice(0, 10).map((r) => r.id);
     expect(first).toHaveLength(10);

@@ -38,6 +38,8 @@ export interface QuizConfig {
   /** Ask exactly these regions, in this order (used by the daily challenge). */
   fixedRegionIDs: string[] | null;
   isDaily: boolean;
+  /** The daily challenge's Hard version. */
+  isHard?: boolean;
 }
 
 export const SPRINT_DURATION_MS = 60_000;

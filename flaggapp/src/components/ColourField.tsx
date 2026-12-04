@@ -20,6 +20,28 @@ export function FramedFlag({ flag, maxWidth, maxHeight }: { flag: FlagSource; ma
   return <FlagImage flag={flag} width={width + 4} height={height + 4} cornerRadius={0} mat={2} shadow="lifted" />;
 }
 
+/**
+ * A flag on a rounded tile of its own main colour, as in Favourites: used wherever flags are
+ * shown as a grid or a row of cards.
+ */
+export function ColourTile({ flag, width, height, radius = 12, children, style }: {
+  flag: FlagSource;
+  width: number;
+  height: number;
+  radius?: number;
+  /** Drawn over the tile, e.g. a depth tag in a corner. */
+  children?: ReactNode;
+  style?: StyleProp<ViewStyle>;
+}) {
+  const pad = Math.max(8, Math.round(Math.min(width, height) * 0.14));
+  return (
+    <View style={[styles.tile, { width, height, borderRadius: radius, backgroundColor: flagTone(flag.asset).background }, style]}>
+      <FramedFlag flag={flag} maxWidth={width - pad * 2} maxHeight={height - pad * 2} />
+      {children}
+    </View>
+  );
+}
+
 /** Five dashes filled up to a flag's depth level, in the field's text colour. */
 export function DepthLadder({ score, color, style }: { score: number; color: string; style?: StyleProp<ViewStyle> }) {
   const steps = NICHE_LEVELS.indexOf(levelForScore(score)) + 1;
@@ -167,6 +189,7 @@ export function ColourFieldCard({ flag, name, place, number, score, percentile, 
 }
 
 const styles = StyleSheet.create({
+  tile: { alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
   panelCard: { borderRadius: 20, borderWidth: 1, overflow: 'hidden' },
   panel: { flexDirection: 'row', alignItems: 'flex-start', paddingHorizontal: 16, paddingTop: 14, paddingBottom: 16, gap: 12 },
   panelName: { fontFamily: Fonts.bold, fontSize: 26, letterSpacing: -0.6 },

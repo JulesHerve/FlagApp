@@ -32,6 +32,8 @@ export interface QuizResult {
   /** ms since 1970 */
   date: number;
   isDaily: boolean;
+  /** A Hard daily challenge (doesn't move your daily depth). */
+  isHard?: boolean;
   isSprint: boolean;
 }
 

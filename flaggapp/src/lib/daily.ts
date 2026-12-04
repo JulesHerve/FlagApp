@@ -13,6 +13,9 @@ import { compareTuples, dayNumber, daySeed, seededRandom, shuffled } from './ran
  * round goes badly (70% keeps it where it is). Each day's ten flags come from every pack:
  * three a little below your depth, four at it and three a little beyond, so it gets harder
  * as you get better. Only past days count, so the challenge doesn't change during the day.
+ *
+ * Hard is a second round each day: 20 points deeper than your depth, always typed. It keeps
+ * your streak but doesn't move your depth.
  */
 export const AdaptiveDaily = {
   startDepth: 15,
@@ -21,6 +24,13 @@ export const AdaptiveDaily = {
   /** Flags in the pool that aren't asked, as wrong options for multiple choice. */
   distractors: 30,
   modes: ['flagToName', 'nameToFlag', 'typeName'] as GameMode[],
+  /** How much deeper Hard goes than your depth. */
+  hardOffset: 20,
+
+  /** The depth of today's Hard round. */
+  hardDepth(depth: number): number {
+    return Math.min(95, depth + AdaptiveDaily.hardOffset);
+  },
 
   /** Your daily depth on a given day, from the daily challenges you played before it. */
   depth(results: readonly QuizResult[], date: Date): number {
@@ -28,7 +38,7 @@ export const AdaptiveDaily = {
     const byDay = new Map<number, QuizResult>();
     for (const result of results) {
       const day = dayNumber(new Date(result.date));
-      if (result.isDaily && result.total > 0 && day < today && !byDay.has(day)) byDay.set(day, result);
+      if (result.isDaily && !result.isHard && result.total > 0 && day < today && !byDay.has(day)) byDay.set(day, result);
     }
     let depth = AdaptiveDaily.startDepth;
     for (const day of [...byDay.keys()].sort((a, b) => a - b)) {
@@ -39,7 +49,8 @@ export const AdaptiveDaily = {
     return Math.round(depth);
   },
 
-  mode(date: Date): GameMode {
+  mode(date: Date, hard = false): GameMode {
+    if (hard) return 'typeName';
     const count = AdaptiveDaily.modes.length;
     return AdaptiveDaily.modes[((dayNumber(date) % count) + count) % count];
   },
@@ -85,7 +96,7 @@ export const AdaptiveDaily = {
    * from their own packs, each remembering where it came from so progress, favourites and
    * the review at the end go to the real pack.
    */
-  build(flags: readonly DirectoryFlag[], depth: number, date: Date, load: (packID: string) => Pack | null): {
+  build(flags: readonly DirectoryFlag[], depth: number, date: Date, load: (packID: string) => Pack | null, hard = false): {
     pack: Pack; regions: Region[]; config: QuizConfig; level: NicheLevel; packIDs: string[];
   } {
     const { asked, pool } = AdaptiveDaily.pick(flags, depth, date);
@@ -104,9 +115,9 @@ export const AdaptiveDaily = {
       camera: { center: [20, 0], span: [140, 360] }, ignoredWords: [...ignored], hasMap: false, attribution: [],
       regions: [...regions, ...distractors],
     };
-    const mode = AdaptiveDaily.mode(date);
+    const mode = AdaptiveDaily.mode(date, hard);
     const config = defaultQuizConfig({
-      mode, questionCount: regions.length, retryMistakes: false, isDaily: true, fixedRegionIDs: regions.map((r) => r.id),
+      mode, questionCount: regions.length, retryMistakes: false, isDaily: true, isHard: hard, fixedRegionIDs: regions.map((r) => r.id),
     });
     return { pack, regions: pack.regions, config, level: levelForScore(depth), packIDs: [...new Set(asked.map((f) => f.p))] };
   },

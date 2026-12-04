@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { loadPack } from '@/data/catalog';
@@ -15,7 +15,7 @@ import { Fonts, usePalette } from '@/theme';
 
 import { Icon } from './Icon';
 import { NicheBadge } from './NicheViews';
-import { Button } from './ui';
+import { Button, SegmentedControl } from './ui';
 
 /** Streak goals, for "4 more days to a 7-day streak". */
 const STREAK_MILESTONES = [3, 7, 14, 30, 50, 100, 200, 365, 500, 1000];
@@ -79,16 +79,20 @@ export function StreakHero({ compact = false }: { compact?: boolean }) {
   );
 }
 
-/** Today's challenge, with the streak it keeps alive. */
+/** Today's challenge, Normal or Hard, with the streak it keeps alive. */
 export function DailyChallengeCard() {
   const palette = usePalette();
   const now = useNow();
   const results = useAppStore((s) => s.results);
+  const [hard, setHard] = useState(false);
   const today = dayNumber(now);
-  const done = results.findLast((r) => r.isDaily && dayNumber(new Date(r.date)) === today);
-  const depth = AdaptiveDaily.depth(results, now);
+  const doneToday = (isHard: boolean) =>
+    results.findLast((r) => r.isDaily && Boolean(r.isHard) === isHard && dayNumber(new Date(r.date)) === today);
+  const done = doneToday(hard);
+  const normalDepth = AdaptiveDaily.depth(results, now);
+  const depth = hard ? AdaptiveDaily.hardDepth(normalDepth) : normalDepth;
   const level = levelForScore(depth);
-  const mode = AdaptiveDaily.mode(now);
+  const mode = AdaptiveDaily.mode(now, hard);
   const info = NICHE_INFO[level];
   // Which packs today's flags come from, without loading them until you play.
   const packCount = useMemo(
@@ -97,11 +101,13 @@ export function DailyChallengeCard() {
   );
 
   const start = () => {
-    const round = AdaptiveDaily.build(flagDirectory.flags, depth, now, loadPack);
+    const round = AdaptiveDaily.build(flagDirectory.flags, depth, now, loadPack, hard);
     if (round.config.questionCount === 0) return;
     useLaunch.setState({ quiz: { pack: round.pack, config: round.config, regions: round.regions } });
     router.push('/quiz');
   };
+
+  const label = (isHard: boolean) => `${isHard ? 'Hard' : 'Normal'}${doneToday(isHard) ? ' ✓' : ''}`;
 
   return (
     <View style={styles.card}>
@@ -120,16 +126,26 @@ export function DailyChallengeCard() {
         </View>
       </View>
 
+      <SegmentedControl
+        options={[{ value: 'normal', label: label(false) }, { value: 'hard', label: label(true) }]}
+        value={hard ? 'hard' : 'normal'}
+        onChange={(value) => setHard(value === 'hard')}
+      />
+
       {done ? (
         <View style={[styles.done, { backgroundColor: palette.fill }]}>
           <Icon name="checkmarkCircle" size={18} color={palette.text} />
-          <Text style={{ color: palette.text, fontFamily: Fonts.semibold, fontSize: 15 }}>Done: {done.correct} / {done.total}. Come back tomorrow!</Text>
+          <Text style={{ color: palette.text, fontFamily: Fonts.semibold, fontSize: 15, flexShrink: 1 }}>
+            {hard ? 'Hard done' : 'Done'}: {done.correct} / {done.total}. Come back tomorrow!
+          </Text>
         </View>
       ) : (
         <View style={{ gap: 6 }}>
-          <Button title="Play today's challenge" onPress={start} />
+          <Button title={hard ? "Play today's Hard challenge" : "Play today's challenge"} onPress={start} />
           <Text style={{ color: palette.secondaryText, fontFamily: Fonts.body, fontSize: 12, textAlign: 'center' }}>
-            Your level: {info.title} · depth {depth}. Score well and tomorrow&apos;s goes deeper.
+            {hard
+              ? `${AdaptiveDaily.hardOffset} points deeper than your level, and every answer typed. Keeps your streak; doesn't change your level.`
+              : `Your level: ${info.title} · depth ${depth}. Score well and tomorrow's goes deeper.`}
           </Text>
         </View>
       )}

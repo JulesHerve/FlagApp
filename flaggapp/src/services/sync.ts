@@ -311,6 +311,7 @@ export function resultData(result: QuizResult): DocumentData {
     bestStreak: result.bestStreak,
     date: seconds(result.date),
     isDaily: result.isDaily,
+    ...(result.isHard ? { isHard: true } : {}),
     isSprint: result.isSprint,
   };
 }
@@ -328,6 +329,7 @@ export function resultFromData(data: DocumentData, syncID: string): QuizResult |
     bestStreak: number(data.bestStreak),
     date,
     isDaily: data.isDaily === true,
+    ...(data.isHard === true ? { isHard: true } : {}),
     isSprint: data.isSprint === true,
   };
 }

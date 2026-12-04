@@ -61,6 +61,7 @@ export default function QuizScreen() {
       total: answeredCount(savedRound),
       bestStreak: savedRound.bestStreak,
       isDaily: savedRound.config.isDaily,
+      ...(savedRound.config.isHard ? { isHard: true } : {}),
       isSprint: savedRound.config.isSprint,
     });
   }, [savedRound]);
@@ -107,7 +108,7 @@ export default function QuizScreen() {
     else router.back();
   };
 
-  const title = state.config.isDaily ? 'Daily Challenge' : GAME_MODE_INFO[state.config.mode].title;
+  const title = state.config.isDaily ? (state.config.isHard ? 'Daily Challenge · Hard' : 'Daily Challenge') : GAME_MODE_INFO[state.config.mode].title;
   const question = currentQuestion(state);
 
   return (
@@ -498,7 +499,7 @@ function QuizResults({ state, onPlayAgain, onDone }: { state: QuizState; onPlayA
   return (
     <ScrollView contentContainerStyle={styles.results}>
       <View style={{ alignItems: 'center', gap: 4 }}>
-        <Mono style={{ fontSize: 14 }}>{state.config.isDaily ? 'Daily challenge' : GAME_MODE_INFO[state.config.mode].title}</Mono>
+        <Mono style={{ fontSize: 14 }}>{state.config.isDaily ? (state.config.isHard ? 'Daily challenge · Hard' : 'Daily challenge') : GAME_MODE_INFO[state.config.mode].title}</Mono>
         <Display style={styles.headline}>{headline}</Display>
       </View>
       <View style={styles.tiles}>

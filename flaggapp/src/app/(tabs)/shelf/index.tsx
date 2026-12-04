@@ -4,14 +4,13 @@ import { Pressable, ScrollView, StyleSheet, Text, TextInput, useWindowDimensions
 
 import { FlagFan, FoldAwayButton } from '@/components/FlagFan';
 import { CountUp } from '@/components/QuizParts';
-import { FlagImage } from '@/components/FlagImage';
 import { Icon } from '@/components/Icon';
 import { ProfileButton } from '@/components/ProfileButton';
 import { Chip, DepthBar, DepthTag, LEVEL_TAGS, LevelTag, Mono } from '@/components/Specimen';
 import { TabTitle } from '@/components/TabTitle';
 import { Button, ProgressBar, Screen, Section, Separator } from '@/components/ui';
-import { flagDirectory, flagTone, knownFlags, shelfFlags } from '@/data/directory';
-import { FramedFlag } from '@/components/ColourField';
+import { flagDirectory, knownFlags, shelfFlags } from '@/data/directory';
+import { ColourTile } from '@/components/ColourField';
 import { fold } from '@/lib/answerMatcher';
 import { nativeChrome } from '@/lib/nativeChrome';
 import { levelOf, shelfDepth, shelfSummary } from '@/lib/directory';
@@ -154,9 +153,7 @@ export default function ShelfScreen() {
                     accessibilityLabel={flag.n}
                     style={({ pressed }) => [{ width: tileWidth, opacity: pressed ? 0.7 : 1 }]}>
                     {/* On the flag's own colour, as on its page. */}
-                    <View style={[styles.tile, { height: tileWidth * 0.72, backgroundColor: flagTone(flag.a).background }]}>
-                      <FramedFlag flag={{ asset: flag.a }} maxWidth={tileWidth - 22} maxHeight={tileWidth * 0.72 - 20} />
-                    </View>
+                    <ColourTile flag={{ asset: flag.a }} width={tileWidth} height={tileWidth * 0.72} radius={14} />
                     <Text style={[styles.tileName, { color: palette.text }]} numberOfLines={1}>{flag.n}</Text>
                   </Pressable>
                 );
@@ -193,7 +190,7 @@ export default function ShelfScreen() {
                 accessibilityLabel={`${i + 1}. ${flag.n}`}
                 style={({ pressed }) => [styles.rareRow, { backgroundColor: pressed ? palette.fill : 'transparent' }]}>
                 <Text style={[styles.rareRank, { color: palette.secondaryText }]}>{i + 1}</Text>
-                <FlagImage flag={{ asset: flag.a }} width={52} height={36} cornerRadius={0} mat={2} />
+                <ColourTile flag={{ asset: flag.a }} width={70} height={50} radius={10} />
                 <Text style={{ flex: 1, fontFamily: Fonts.semibold, fontSize: 15, color: palette.text }} numberOfLines={2}>{flag.n}</Text>
                 <LevelTag score={flag.s} size="small" />
               </Pressable>

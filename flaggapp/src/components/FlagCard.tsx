@@ -6,7 +6,7 @@ import { NICHE_INFO } from '@/lib/niche';
 import { placeOf } from '@/lib/specimen';
 import { Fonts, usePalette } from '@/theme';
 
-import { FlagImage } from './FlagImage';
+import { ColourTile } from './ColourField';
 import { DepthTag } from './Specimen';
 
 /** Where a flag is from: "Brittany, France" for a region, the pack's kind otherwise. */
@@ -17,7 +17,7 @@ export function placeLine(flag: DirectoryFlag): string {
 }
 
 /**
- * A flag in a grid or row: the flag on argent with its depth tag, then its name and place.
+ * A flag in a grid or row: the flag on its own colour with its depth tag, then its name and place.
  * `footer` "tag" shows "TOWN · 38" under the name instead of the place, as on Today.
  */
 export function FlagCard({ flag, onPress, width, footer = 'place', badge, style }: {
@@ -40,15 +40,15 @@ export function FlagCard({ flag, onPress, width, footer = 'place', badge, style 
       accessibilityRole="button"
       accessibilityLabel={`${flag.n}, ${placeLine(flag)}, ${NICHE_INFO[level].title}, depth ${depth}`}
       style={({ pressed }) => [styles.card, { width, backgroundColor: palette.card, borderColor: palette.separator, opacity: pressed ? 0.7 : 1 }, style]}>
-      <View style={[styles.image, { height: imageHeight, backgroundColor: palette.specimen }]}>
-        <FlagImage flag={{ asset: flag.a }} width={width - 32} height={imageHeight - 26} cornerRadius={0} mat={2} style={{ marginTop: 12 }} />
+      {/* On the flag's own colour, as in Favourites. */}
+      <ColourTile flag={{ asset: flag.a }} width={width - 14} height={imageHeight}>
         <DepthTag
           label={badge ?? NICHE_INFO[level].title}
           level={badge ? undefined : level}
           size="small"
           style={styles.tag}
         />
-      </View>
+      </ColourTile>
       <View style={styles.text}>
         <Text style={[styles.name, { color: palette.text }]} numberOfLines={1}>{flag.n}</Text>
         {footer === 'tag' ? (
@@ -63,7 +63,6 @@ export function FlagCard({ flag, onPress, width, footer = 'place', badge, style 
 
 const styles = StyleSheet.create({
   card: { borderRadius: 16, borderWidth: 1, overflow: 'hidden', padding: 6 },
-  image: { borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   tag: { position: 'absolute', top: 6, left: 6 },
   text: { paddingHorizontal: 6, paddingTop: 8, paddingBottom: 6, gap: 2 },
   name: { fontFamily: Fonts.bold, fontSize: 15 },
