@@ -2,7 +2,6 @@ import { router, Stack } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, useWindowDimensions, View } from 'react-native';
 
-import { FramedFlag } from '@/components/ColourField';
 import { FlagCard } from '@/components/FlagCard';
 import { FlagImage } from '@/components/FlagImage';
 import { Icon } from '@/components/Icon';
@@ -14,19 +13,19 @@ import { Caption, Section, Separator } from '@/components/ui';
 import { catalogEntries, catalogEntry } from '@/data/catalog';
 import { CATEGORIES, categoryFlags, categoryLearned, categoryPacks, type CategoryID } from '@/data/learnCategories';
 import { flagDirectory } from '@/data/directory';
-import type { CatalogEntry } from '@/data/types';
 import { fold } from '@/lib/answerMatcher';
 import { matchesSearch } from '@/lib/browse';
 import { nativeChrome } from '@/lib/nativeChrome';
 import type { DirectoryFlag } from '@/lib/directory';
 import { usePackProgress } from '@/state/hooks';
-import { Fonts, Tinctures, usePalette } from '@/theme';
+import { Fonts, usePalette } from '@/theme';
+import { KEYBOARD_BAR } from '@/components/KeyboardBar';
 
 /** Everything searchable about a flag: its name and its pack's title. */
 const searchText = new Map(flagDirectory.flags.map((flag) => [flag.a, fold(`${flag.n} ${catalogEntry(flag.p)?.title ?? ''}`)]));
 const FLAG_RESULTS = 20;
 
-/** Learn: carry on where you left off, browse every kind of flag, or search. */
+/** Learn: browse every kind of flag, or search. */
 export default function LearnScreen() {
   const palette = usePalette();
   const { width } = useWindowDimensions();
@@ -38,10 +37,6 @@ export default function LearnScreen() {
   const needle = fold(query.trim());
   const flagResults = needle ? flagDirectory.flags.filter((flag) => searchText.get(flag.a)?.includes(needle)).slice(0, FLAG_RESULTS) : [];
   const packResults = needle ? catalogEntries.filter((entry) => matchesSearch(entry, query)) : [];
-  // The pack to continue: the one you're furthest into, or the world's countries to start.
-  const continuing = catalogEntries
-    .filter((entry) => entry.available && (progress[entry.id] ?? 0) > 0 && (progress[entry.id] ?? 0) < 1)
-    .sort((a, b) => (progress[b.id] ?? 0) - (progress[a.id] ?? 0))[0] ?? catalogEntry('world-countries');
   const learned = (item: CategoryID) => categoryLearned(item, progress);
 
   return (
@@ -88,7 +83,7 @@ export default function LearnScreen() {
       {!nativeChrome && searching && (
         <View style={[styles.search, { backgroundColor: palette.card, borderColor: palette.separator }]}>
           <Icon name="magnifier" size={16} color={palette.secondaryText} />
-          <TextInput
+          <TextInput inputAccessoryViewID={KEYBOARD_BAR}
             value={query}
             onChangeText={setQuery}
             placeholder="Search a flag, place or pack"
@@ -128,8 +123,6 @@ export default function LearnScreen() {
         </>
       ) : (
         <>
-          {continuing && <ContinueCard entry={continuing} progress={progress[continuing.id] ?? 0} />}
-
           <View>
             <Mono style={{ fontSize: 13, marginBottom: 6 }}>Browse</Mono>
             {CATEGORIES.map((item) => {
@@ -173,32 +166,6 @@ function FlagStack({ flags }: { flags: DirectoryFlag[] }) {
   );
 }
 
-/** The dark "Continue" card: the pack you're furthest into, with a play button. */
-function ContinueCard({ entry, progress }: { entry: CatalogEntry; progress: number }) {
-  const flag = entry.countryFlag ?? flagDirectory.flags.find((f) => f.p === entry.id)?.a;
-  const open = () => router.push({ pathname: '/learn/pack/[id]', params: { id: entry.id } });
-  const play = () => router.push({ pathname: '/quiz-setup', params: { packId: entry.id, mode: 'flagToName' } });
-  return (
-    <Pressable onPress={open} accessibilityRole="button" accessibilityLabel={`Continue ${entry.title}, ${Math.round(progress * 100)} percent learned`}
-      style={({ pressed }) => [styles.continue, { opacity: pressed ? 0.9 : 1 }]}>
-      <View style={styles.continueFlag}>
-        {flag ? <FramedFlag flag={{ asset: flag }} maxWidth={52} maxHeight={36} /> : null}
-      </View>
-      <View style={{ flex: 1, gap: 4 }}>
-        <Text style={{ fontFamily: Fonts.bold, fontSize: 13, color: Tinctures.or }}>Continue</Text>
-        <Text style={{ fontFamily: Fonts.bold, fontSize: 17, color: '#FFFFFF', letterSpacing: -0.3 }} numberOfLines={1}>{entry.title}</Text>
-        <View style={styles.continueTrack}>
-          <View style={{ width: `${Math.max(2, Math.round(progress * 100))}%`, height: '100%', backgroundColor: Tinctures.or, borderRadius: 2 }} />
-        </View>
-      </View>
-      <Pressable onPress={play} accessibilityRole="button" accessibilityLabel={`Play ${entry.title}`} hitSlop={8}
-        style={({ pressed }) => [styles.play, { opacity: pressed ? 0.8 : 1 }]}>
-        <Icon name="play" size={18} color={Tinctures.sable} />
-      </Pressable>
-    </Pressable>
-  );
-}
-
 const styles = StyleSheet.create({
   page: { padding: 16, paddingBottom: 32, gap: 14 },
   round: { width: 44, height: 44, borderRadius: 22, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
@@ -206,10 +173,6 @@ const styles = StyleSheet.create({
   searchInput: { flex: 1, fontFamily: Fonts.body, fontSize: 16, paddingVertical: 11 },
   heading: { fontFamily: Fonts.bold, fontSize: 22, letterSpacing: -0.4 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
-  continue: { flexDirection: 'row', alignItems: 'center', gap: 14, padding: 14, borderRadius: 18, backgroundColor: Tinctures.sable },
-  continueFlag: { width: 58, alignItems: 'center' },
-  continueTrack: { height: 4, borderRadius: 2, backgroundColor: '#3A3835', overflow: 'hidden', marginTop: 4, marginRight: 8 },
-  play: { width: 44, height: 44, borderRadius: 22, backgroundColor: Tinctures.or, alignItems: 'center', justifyContent: 'center' },
   divider: { height: 2, borderRadius: 1, overflow: 'hidden' },
   categoryRow: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 14, minHeight: 58 },
   categoryName: { flex: 1, fontFamily: Fonts.bold, fontSize: 18, letterSpacing: -0.3 },

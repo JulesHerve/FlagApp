@@ -10,6 +10,7 @@ import { usePalette, useScheme } from '@/theme';
 
 import { showMessage } from '@/services/dialogs';
 import { Button, Caption, Section, SegmentedControl } from './ui';
+import { KEYBOARD_BAR } from '@/components/KeyboardBar';
 
 /** Sign in with Apple, Google or email. Optional: the whole app works without an account. */
 export function SignInSection() {
@@ -64,9 +65,9 @@ export function SignInSection() {
           onChange={setMode}
         />
         {mode === 'create' && (
-          <TextInput value={name} onChangeText={setName} placeholder="Name (optional)" placeholderTextColor={palette.secondaryText} style={inputStyle} textContentType="name" />
+          <TextInput inputAccessoryViewID={KEYBOARD_BAR} value={name} onChangeText={setName} placeholder="Name (optional)" placeholderTextColor={palette.secondaryText} style={inputStyle} textContentType="name" />
         )}
-        <TextInput
+        <TextInput inputAccessoryViewID={KEYBOARD_BAR}
           value={email}
           onChangeText={setEmail}
           placeholder="Email"
@@ -77,7 +78,7 @@ export function SignInSection() {
           keyboardType="email-address"
           textContentType="emailAddress"
         />
-        <TextInput
+        <TextInput inputAccessoryViewID={KEYBOARD_BAR}
           value={password}
           onChangeText={setPassword}
           placeholder="Password"

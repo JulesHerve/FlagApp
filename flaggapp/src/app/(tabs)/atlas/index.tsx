@@ -22,6 +22,7 @@ import { Mastery, MASTERY_COLORS } from '@/lib/srs';
 import { usePackMastery } from '@/state/hooks';
 import { useAppStore } from '@/state/store';
 import { Fonts, usePalette } from '@/theme';
+import { KEYBOARD_BAR } from '@/components/KeyboardBar';
 
 const tiers = atlasPacks(catalog);
 const COLUMNS = 3;
@@ -105,7 +106,7 @@ export default function AtlasScreen() {
       {tier !== 'countries' && (
         <View style={[styles.search, { backgroundColor: palette.card, borderColor: palette.separator }]}>
           <Icon name="magnifier" size={16} color={palette.secondaryText} />
-          <TextInput
+          <TextInput inputAccessoryViewID={KEYBOARD_BAR}
             value={query}
             onChangeText={setQuery}
             placeholder={tier === 'cities' ? 'Search a country or town' : 'Search a country or region'}

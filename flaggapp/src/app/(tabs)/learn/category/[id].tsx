@@ -6,8 +6,11 @@ import { Mono } from '@/components/Specimen';
 import { EmptyState, Section, Separator } from '@/components/ui';
 import { categoryByID, categoryLearned, categoryPacks } from '@/data/learnCategories';
 import { nativeChrome } from '@/lib/nativeChrome';
+import { tierForPack, type TierID } from '@/services/purchases';
 import { usePackProgress } from '@/state/hooks';
 import { usePalette } from '@/theme';
+
+const TIER_RANK: Record<TierID, number> = { free: 0, uncommon: 1, niche: 2 };
 
 /**
  * One kind of flag in Learn (Countries, Historical…): its packs. A page of its own, so the
@@ -19,7 +22,8 @@ export default function CategoryScreen() {
   const progress = usePackProgress();
   const category = categoryByID(id);
   if (!category) return <EmptyState icon="info" title="Not found" message="This kind of flag couldn't be found." />;
-  const packs = categoryPacks[category.id];
+  // Free packs first, then Uncommon, then Niche; alphabetical within each.
+  const packs = [...categoryPacks[category.id]].sort((a, b) => TIER_RANK[tierForPack(a.id).id] - TIER_RANK[tierForPack(b.id).id]);
   const learned = Math.round(categoryLearned(category.id, progress) * 100);
 
   return (

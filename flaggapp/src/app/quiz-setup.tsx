@@ -20,7 +20,9 @@ export default function QuizSetupScreen() {
   const params = useLocalSearchParams<{ packId: string; mode?: GameMode }>();
   const pack = loadPack(params.packId);
   const [studying, setStudying] = useState(false);
-  const [config, setConfig] = useState<QuizConfig>(() => defaultQuizConfig({ mode: params.mode ?? 'flagToName' }));
+  const [config, setConfig] = useState<QuizConfig>(() =>
+    defaultQuizConfig({ mode: params.mode ?? 'flagToName', questionCount: null, retryMistakes: false }),
+  );
   if (!pack) return <EmptyState icon="info" title="Pack unavailable" message="This pack couldn't be loaded." />;
 
   const update = (changes: Partial<QuizConfig>) => setConfig((current) => ({ ...current, ...changes }));

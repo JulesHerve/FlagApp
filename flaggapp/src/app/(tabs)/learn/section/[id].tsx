@@ -9,6 +9,7 @@ import { matchesSearch, packGroups, type BrowseMode } from '@/lib/browse';
 import { NICHE_INFO } from '@/lib/niche';
 import { usePackProgress } from '@/state/hooks';
 import { usePalette } from '@/theme';
+import { KEYBOARD_BAR } from '@/components/KeyboardBar';
 
 /** Every pack in one group of the Learn tab. */
 export default function SectionScreen() {
@@ -22,7 +23,7 @@ export default function SectionScreen() {
   return (
     <Screen>
       <Stack.Screen options={{ title: group?.title ?? 'Packs' }} />
-      <TextInput
+      <TextInput inputAccessoryViewID={KEYBOARD_BAR}
         value={search}
         onChangeText={setSearch}
         autoCorrect={false}

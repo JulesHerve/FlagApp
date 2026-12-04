@@ -1,33 +1,37 @@
-import { catalog, catalogEntry, entryLevel, packSizes } from '@/data/catalog';
+import { catalog, catalogEntry, packSizes } from '@/data/catalog';
 import { flagDirectory } from '@/data/directory';
 import type { CatalogEntry } from '@/data/types';
 import type { DirectoryFlag } from '@/lib/directory';
 import { nichePacks } from '@/lib/niches';
 
-/** Learn by kind of flag. Each one shows the packs of one or more niches (src/lib/niches.ts). */
+/**
+ * Learn by kind of flag. Each one shows the packs of one or more niches (src/lib/niches.ts).
+ * In the order of the purchase tiers: free (countries, islands, bonus), then Uncommon
+ * (states, historical), then Niche (the rest).
+ */
 export const CATEGORIES = [
   { id: 'countries', title: 'Countries', niches: ['countries'] },
-  { id: 'subdivisions', title: 'States, counties & towns', niches: ['states', 'counties', 'towns'] },
   { id: 'islands', title: 'Islands', niches: ['islands'] },
+  { id: 'bonus', title: 'Bonus', niches: ['micronations', 'pirates', 'antarctic'] },
+  { id: 'subdivisions', title: 'States, counties & towns', niches: ['states', 'counties', 'towns'] },
   { id: 'lost', title: 'Historical', niches: ['lost'] },
   { id: 'peoples', title: 'Peoples & disputed lands', niches: ['peoples'] },
   { id: 'organisations', title: 'Organisations & militaries', niches: ['organisations', 'signals'] },
   { id: 'heads', title: 'Heads of state', niches: ['royals'] },
-  { id: 'bonus', title: 'Bonus', niches: ['micronations', 'pirates', 'antarctic'] },
 ] as const;
 
 export type CategoryID = (typeof CATEGORIES)[number]['id'];
 
 const packsByCategory = nichePacks(catalog);
 
-/** Each category's packs, easiest first. */
+/** Each category's packs, in alphabetical order. */
 export const categoryPacks: Record<CategoryID, CatalogEntry[]> = Object.fromEntries(
   CATEGORIES.map((item) => [
     item.id,
     [...new Set(item.niches.flatMap((niche) => packsByCategory[niche] ?? []))]
       .map((id) => catalogEntry(id))
       .filter((entry): entry is CatalogEntry => entry != null)
-      .sort((a, b) => entryLevel(a) - entryLevel(b) || (a.niche ?? 0) - (b.niche ?? 0)),
+      .sort((a, b) => a.title.localeCompare(b.title, 'en', { sensitivity: 'base' })),
   ]),
 ) as Record<CategoryID, CatalogEntry[]>;
 

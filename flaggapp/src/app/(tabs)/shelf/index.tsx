@@ -7,32 +7,27 @@ import { CountUp } from '@/components/QuizParts';
 import { FlagImage } from '@/components/FlagImage';
 import { Icon } from '@/components/Icon';
 import { ProfileButton } from '@/components/ProfileButton';
-import { Chip, DepthBar, DepthTag, LEVEL_TAGS, Mono } from '@/components/Specimen';
+import { Chip, DepthBar, DepthTag, LEVEL_TAGS, LevelTag, Mono } from '@/components/Specimen';
 import { TabTitle } from '@/components/TabTitle';
 import { Button, ProgressBar, Screen, Section, Separator } from '@/components/ui';
 import { flagDirectory, flagTone, knownFlags, shelfFlags } from '@/data/directory';
 import { FramedFlag } from '@/components/ColourField';
-import { LevelTag } from '@/components/Specimen';
 import { fold } from '@/lib/answerMatcher';
 import { nativeChrome } from '@/lib/nativeChrome';
 import { levelOf, shelfDepth, shelfSummary } from '@/lib/directory';
 import { formatCount, NICHE_INFO, NICHE_LEVELS, NicheLevel } from '@/lib/niche';
 import { nicheSummary } from '@/lib/niches';
-import { useNow } from '@/state/hooks';
 import { useAppStore } from '@/state/store';
-import { Fonts, Tinctures, usePalette, useScheme } from '@/theme';
+import { Fonts, Tinctures, usePalette } from '@/theme';
+import { KEYBOARD_BAR } from '@/components/KeyboardBar';
 
-/** Flags added this recently are tagged NEW. */
-const NEW_FOR_MS = 2 * 24 * 60 * 60 * 1000;
 const COLUMNS = 3;
 const GAP = 10;
 
 /** Favourites: the flags you've saved, and how deep they go. */
 export default function ShelfScreen() {
   const palette = usePalette();
-  const dark = useScheme() === 'dark';
   const { width } = useWindowDimensions();
-  const now = useNow();
   const shelf = useAppStore((s) => s.favourites);
   const niches = useAppStore((s) => s.niches) ?? [];
   const collected = shelfFlags(shelf);
@@ -131,7 +126,7 @@ export default function ShelfScreen() {
             <View style={{ gap: 10, marginBottom: 14 }}>
               <View style={[styles.search, { backgroundColor: palette.background, borderColor: palette.separator }]}>
                 <Icon name="magnifier" size={16} color={palette.secondaryText} />
-                <TextInput
+                <TextInput inputAccessoryViewID={KEYBOARD_BAR}
                   value={query}
                   onChangeText={setQuery}
                   placeholder="Search your favourites"
@@ -151,18 +146,16 @@ export default function ShelfScreen() {
             </View>
             <View style={styles.grid}>
               {filtered.map(({ flag, record }) => {
-                const isNew = now.getTime() - record.createdAt < NEW_FOR_MS;
                 return (
                   <Pressable
                     key={flag.a}
                     onPress={() => router.push({ pathname: '/region', params: { packId: record.packID, regionId: record.regionID } })}
                     accessibilityRole="button"
-                    accessibilityLabel={`${flag.n}${isNew ? ', new' : ''}`}
+                    accessibilityLabel={flag.n}
                     style={({ pressed }) => [{ width: tileWidth, opacity: pressed ? 0.7 : 1 }]}>
                     {/* On the flag's own colour, as on its page. */}
                     <View style={[styles.tile, { height: tileWidth * 0.72, backgroundColor: flagTone(flag.a).background }]}>
                       <FramedFlag flag={{ asset: flag.a }} maxWidth={tileWidth - 22} maxHeight={tileWidth * 0.72 - 20} />
-                      {isNew && <DepthTag label="New" background={palette.tintFill} color={palette.onTint} size="small" style={styles.newTag} />}
                     </View>
                     <Text style={[styles.tileName, { color: palette.text }]} numberOfLines={1}>{flag.n}</Text>
                   </Pressable>
@@ -245,7 +238,6 @@ const styles = StyleSheet.create({
   search: { flexDirection: 'row', alignItems: 'center', gap: 8, borderRadius: 14, borderWidth: 1, paddingHorizontal: 14 },
   searchInput: { flex: 1, fontFamily: Fonts.body, fontSize: 16, paddingVertical: 11 },
   tile: { borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
-  newTag: { position: 'absolute', top: 6, left: 6 },
   tileName: { fontFamily: Fonts.semibold, fontSize: 12, marginTop: 6, marginLeft: 2 },
   empty: { borderWidth: 1.5, borderStyle: 'dashed' },
   levelRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 16, paddingVertical: 12 },

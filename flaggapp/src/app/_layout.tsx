@@ -21,6 +21,7 @@ import { configureNotifications, rescheduleReminders } from '@/services/reminder
 import { syncNow } from '@/services/sync';
 import { useAppStore } from '@/state/store';
 import { usePalette, useScheme } from '@/theme';
+import { KeyboardBar } from '@/components/KeyboardBar';
 
 startCrashReports();
 SplashScreen.preventAutoHideAsync().catch(() => {});
@@ -107,6 +108,7 @@ function RootLayout() {
           </Stack.Protected>
         </Stack>
         <AchievementAnnouncer />
+        <KeyboardBar />
       </ThemeProvider>
     </GestureHandlerRootView>
   );

@@ -26,6 +26,7 @@ import { useLaunch, type QuizLaunch } from '@/state/launch';
 import { useIsLocked } from '@/state/hooks';
 import { statesForPack, useAppStore } from '@/state/store';
 import { Fonts, MapPalette, usePalette, type Palette } from '@/theme';
+import { KEYBOARD_BAR } from '@/components/KeyboardBar';
 
 /** Where a flag really lives: its own pack and ID, even in the daily challenge's mixed round. */
 const sourceOf = (packID: string, region: Region) => ({
@@ -332,7 +333,7 @@ function HuntQuestion({ state, question, onGuess }: { state: QuizState; question
       {state.outcome == null && (
         <>
           <View style={styles.huntInputRow}>
-            <TextInput
+            <TextInput inputAccessoryViewID={KEYBOARD_BAR}
               value={text}
               onChangeText={setText}
               onSubmitEditing={() => guess(text)}
@@ -394,7 +395,7 @@ function TypeNameQuestion({ state, question, onSubmit, onGiveUp, onHint }: {
       <QuizFlag flag={question.answer.flag} width={width} height={width * 0.56} />
       <Text style={[styles.prompt, { color: palette.text }]}>What is this flag called?</Text>
       <AnswerMotion look={look} style={{ alignSelf: 'stretch' }}>
-        <TextInput
+        <TextInput inputAccessoryViewID={KEYBOARD_BAR}
           value={text}
           onChangeText={change}
           onSubmitEditing={submit}
@@ -428,8 +429,6 @@ function TypeNameQuestion({ state, question, onSubmit, onGiveUp, onHint }: {
 function FindOnMapQuestion({ state, question, onTap }: { state: QuizState; question: Question; onTap: (region: Region | null) => void }) {
   const palette = usePalette();
   const outcome = state.outcome;
-  // After a wrong tap, fly to the right answer.
-  const focus = outcome && !isCorrectOutcome(outcome) ? question.answer : null;
   return (
     <View style={{ flex: 1 }}>
       <View style={[styles.mapPrompt, { backgroundColor: palette.card }]}>
@@ -439,7 +438,6 @@ function FindOnMapQuestion({ state, question, onTap }: { state: QuizState; quest
       <PackMap
         pack={state.pack}
         style={{ flex: 1 }}
-        focus={focus}
         onTapRegion={(region) => {
           if (!state.outcome) onTap(region);
         }}

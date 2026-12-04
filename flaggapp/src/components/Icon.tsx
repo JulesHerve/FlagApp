@@ -13,6 +13,7 @@ const ICONS: Record<string, Names> = {
   flag: { ios: 'flag.fill', material: 'flag' },
   grid: { ios: 'square.grid.2x2.fill', material: 'grid_view' },
   keyboard: { ios: 'keyboard.fill', material: 'keyboard' },
+  hideKeyboard: { ios: 'keyboard.chevron.compact.down', material: 'keyboard_hide' },
   map: { ios: 'map.fill', material: 'map' },
   expand: { ios: 'arrow.up.left.and.arrow.down.right', material: 'open_in_full' },
   checkeredFlag: { ios: 'flag.checkered', material: 'sports_score' },

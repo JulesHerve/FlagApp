@@ -91,10 +91,10 @@ export const MASTERY_TITLES: Record<Mastery, string> = {
   [Mastery.Mastered]: 'Mastered',
 };
 
-/** A sequential, colour-blind-safe scale (light → dark), so progress reads by lightness too. */
+/** Dark to light through New, Learning and Familiar, then the brand's Or for Mastered. */
 export const MASTERY_COLORS: Record<Mastery, string> = {
   [Mastery.New]: '#3A3835',
   [Mastery.Learning]: '#A39E98',
-  [Mastery.Familiar]: '#FFD21E',
-  [Mastery.Mastered]: '#FFFFFF',
+  [Mastery.Familiar]: '#FFFFFF',
+  [Mastery.Mastered]: '#FFD21E',
 };
