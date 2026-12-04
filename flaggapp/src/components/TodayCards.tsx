@@ -79,7 +79,7 @@ export function StreakHero({ compact = false }: { compact?: boolean }) {
   );
 }
 
-/** Today's challenge, Normal or Hard, with the streak it keeps alive. */
+/** Today's challenge, Normal or Hard, first, then the streak it keeps alive. */
 export function DailyChallengeCard() {
   const palette = usePalette();
   const now = useNow();
@@ -111,8 +111,6 @@ export function DailyChallengeCard() {
 
   return (
     <View style={styles.card}>
-      <StreakHero />
-      <View style={[styles.divider, { backgroundColor: palette.separator }]} />
       <View style={{ gap: 4 }}>
         <View style={styles.header}>
           <Text style={[styles.title, { color: palette.text, flex: 1 }]}>Daily challenge</Text>
@@ -149,6 +147,9 @@ export function DailyChallengeCard() {
           </Text>
         </View>
       )}
+
+      <View style={[styles.divider, { backgroundColor: palette.separator }]} />
+      <StreakHero />
     </View>
   );
 }

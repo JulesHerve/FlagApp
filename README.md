@@ -299,7 +299,7 @@ flag → Learn), and on a tab's first page scrolls to the top.
 - **Today**: your streak (a flame and day count, display only), the flag of the day
   on its colour field (the same for everyone, and always Niche or deeper: a year of flags
   taken in turn from every pack, regardless of your own level) with its depth, ladder and "more niche than
-  X%", *Add to favourites* and share, then the daily challenge with the streak panel (current and
+  X%", *Add to favourites* and share, then the daily challenge (its Play button first) with the streak panel under it (current and
   best streak, the last seven days, the next streak goal), then *From your niches* (eight
   flags a day from the kinds of flag you follow), with **this week's leaderboard** just above it
   (the top five and your place; sign in and pick a name to join). The person button opens Account & settings;
@@ -428,6 +428,8 @@ all of them. Stats and lists count it once.
 
 **Game modes**
 
+- After each answer the quiz waits on it (the name, *Add to favourites*, *Next*); only the
+  60-second sprint moves on by itself after a right answer.
 - **Name the Flag**: multiple choice, flag → name
 - **Pick the Flag**: multiple choice, name → flag
 - **Type the Name**: free text, forgiving accents, punctuation, "St/Saint" and small

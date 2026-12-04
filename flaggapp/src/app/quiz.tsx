@@ -74,14 +74,16 @@ export default function QuizScreen() {
     });
   }, [savedRound, startedAt]);
 
-  // Move on by itself shortly after a correct answer.
+  // In a sprint, move on by itself shortly after a correct answer (the clock is running).
+  // Otherwise stay on the answer, so there's time to read the name and favourite the flag.
   const outcome = state?.outcome;
   const index = state?.index;
+  const isSprint = Boolean(state?.config.isSprint);
   useEffect(() => {
-    if (!outcome || !isCorrectOutcome(outcome)) return;
+    if (!isSprint || !outcome || !isCorrectOutcome(outcome)) return;
     const timer = setTimeout(() => setState((s) => (s && s.index === index && s.outcome ? advance(s) : s)), 900);
     return () => clearTimeout(timer);
-  }, [outcome, index]);
+  }, [isSprint, outcome, index]);
 
   // Sprint clock.
   const isSprintRunning = Boolean(state?.config.isSprint && !state.isFinished);
