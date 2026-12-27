@@ -22,9 +22,7 @@ import {
 } from '@/lib/quiz';
 import { recordResult, recordReview } from '@/services/activity';
 import { submitDuelScore } from '@/services/social';
-import { tierForPack } from '@/services/purchases';
 import { useLaunch, type QuizLaunch } from '@/state/launch';
-import { useIsLocked } from '@/state/hooks';
 import { statesForPack, useAppStore } from '@/state/store';
 import { Fonts, MapPalette, usePalette, type Palette } from '@/theme';
 import { KEYBOARD_BAR } from '@/components/KeyboardBar';
@@ -557,7 +555,7 @@ function QuizResults({ state, onPlayAgain, onDone }: { state: QuizState; onPlayA
 
 /**
  * After the daily challenge: today's flags grouped by the pack each comes from, with how
- * you did, and a way into each pack (Practise if you own it, Unlock if not).
+ * you did, and a way into each pack (Practise).
  */
 function DailyPacks({ state }: { state: QuizState }) {
   const palette = usePalette();
@@ -582,15 +580,10 @@ function DailyPacks({ state }: { state: QuizState }) {
 function DailyPackRow({ packID, flags }: { packID: string; flags: { region: Region; correct: boolean }[] }) {
   const palette = usePalette();
   const entry = catalogEntry(packID);
-  const locked = useIsLocked(entry);
   if (!entry) return null;
   const open = () => {
-    if (locked) {
-      router.push({ pathname: '/paywall', params: { tier: tierForPack(packID).id } });
-    } else {
-      router.back();
-      router.push({ pathname: '/learn/pack/[id]', params: { id: packID } });
-    }
+    router.back();
+    router.push({ pathname: '/learn/pack/[id]', params: { id: packID } });
   };
   return (
     <View style={[styles.card, { backgroundColor: palette.card, gap: 10 }]}>
@@ -604,13 +597,7 @@ function DailyPackRow({ packID, flags }: { packID: string; flags: { region: Regi
             </Text>
           </View>
         </View>
-        <Button
-          title={locked ? 'Unlock' : 'Practise'}
-          icon={locked ? 'lock' : 'learn'}
-          size="small"
-          kind={locked ? 'bordered' : 'prominent'}
-          onPress={open}
-        />
+        <Button title="Practise" icon="learn" size="small" onPress={open} />
       </View>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
         {flags.map(({ region, correct }) => (

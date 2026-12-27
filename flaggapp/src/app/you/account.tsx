@@ -9,7 +9,6 @@ import { SignInSection } from '@/components/SignInSection';
 import { Button, Row, Screen, Section, SegmentedControl, Separator, ToggleRow } from '@/components/ui';
 import { AppLinks } from '@/lib/links';
 import { clearAuthError, deleteAccount, signOut, useAuth } from '@/services/auth';
-import { isTierUnlocked, resetTestPurchases, restorePurchases, TIERS, usePurchases, type Tier } from '@/services/purchases';
 import { remindersSupported, requestReminderPermission, rescheduleReminders, skippedToday } from '@/services/reminders';
 import { syncNow, useSyncStatus } from '@/services/sync';
 import { useAppStore } from '@/state/store';
@@ -57,7 +56,6 @@ export default function AccountScreen() {
 
       <AppearanceSection />
       <ReminderSection />
-      <PurchasesSection />
 
       <Section header="About">
         <Row title="Data sources & licences" chevron onPress={() => router.push('/you/credits')} />
@@ -159,42 +157,6 @@ function ReminderSection() {
             <Button title="+" kind="bordered" size="small" onPress={() => shift(15)} />
           </View>
         </>
-      )}
-    </Section>
-  );
-}
-
-function PurchasesSection() {
-  const owned = useAppStore((s) => s.ownedProducts);
-  const mode = usePurchases((s) => s.mode);
-  const palette = usePalette();
-  const paid = TIERS.filter((tier) => tier.productID != null);
-  const unlocked = (tier: Tier) => isTierUnlocked(tier.id, owned);
-  return (
-    <Section header="Purchases" footer={mode === 'test' ? 'Test store (web): tiers unlock for free here.' : undefined}>
-      {paid.map((tier, i) => (
-        <View key={tier.id}>
-          {i > 0 && <Separator />}
-          <Row
-            title={tier.title}
-            subtitle={tier.tagline}
-            trailing={<Icon name={unlocked(tier) ? 'seal' : 'lock'} size={18} color={unlocked(tier) ? palette.success : palette.secondaryText} />}
-          />
-        </View>
-      ))}
-      {!paid.every(unlocked) && (
-        <>
-          <Separator />
-          <Row icon="lockOpen" title="Go deeper: unlock more packs" chevron onPress={() => router.push('/paywall')} />
-        </>
-      )}
-      <Separator />
-      {mode === 'store' ? (
-        <Row title="Restore purchases" subtitle="Purchases also come back on their own when the app opens." onPress={() => void restorePurchases()} />
-      ) : (
-        <View style={{ padding: 12 }}>
-          <Button title="Reset test purchases" kind="plain" size="small" onPress={resetTestPurchases} />
-        </View>
       )}
     </Section>
   );

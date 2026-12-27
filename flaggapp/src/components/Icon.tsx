@@ -33,8 +33,6 @@ const ICONS: Record<string, Names> = {
   cards: { ios: 'rectangle.on.rectangle.angled', material: 'style' },
   diamond: { ios: 'diamond.fill', material: 'diamond' },
   glasses: { ios: 'eyeglasses', material: 'eyeglasses' },
-  lock: { ios: 'lock.fill', material: 'lock' },
-  lockOpen: { ios: 'lock.open.fill', material: 'lock_open' },
   checkmarkCircle: { ios: 'checkmark.circle.fill', material: 'check_circle' },
   checkmarkCircleOutline: { ios: 'checkmark.circle', material: 'check_circle' },
   xmarkCircle: { ios: 'xmark.circle.fill', material: 'cancel' },

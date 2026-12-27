@@ -43,7 +43,7 @@ export interface PackData {
   title: string;
   subtitle?: string;
   category: string;
-  /** Nicheness level, 1-5; decides which purchase unlocks the pack. */
+  /** Nicheness level, 1-5. */
   level?: number;
   group?: string;
   country?: string;

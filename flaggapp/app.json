@@ -112,7 +112,6 @@
         }
       ],
       "expo-sharing",
-      "expo-iap",
       "@bacons/apple-targets"
     ],
     "experiments": {

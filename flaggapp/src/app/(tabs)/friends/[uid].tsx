@@ -58,7 +58,7 @@ export default function ProfileScreen() {
       {!isMe && friendship && (
         <View style={[styles.duel, { backgroundColor: palette.card, borderColor: palette.separator }]}>
           <Text style={[styles.duelTitle, { color: palette.text }]}>Challenge to a duel</Text>
-          <Caption>Ten flags from the free packs, the same for both of you. Most right wins; the faster round breaks a tie.</Caption>
+          <Caption>Ten flags, the same for both of you: countries, islands, micronations and pirates. Most right wins; the faster round breaks a tie.</Caption>
           <SegmentedControl
             options={DUEL_MODES.map((value) => ({ value, label: GAME_MODE_INFO[value].title }))}
             value={mode}

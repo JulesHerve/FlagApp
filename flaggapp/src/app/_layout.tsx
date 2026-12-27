@@ -15,7 +15,6 @@ import { useStackOptions } from '@/components/navigation';
 import { checkAchievements } from '@/services/activity';
 import { startAuth } from '@/services/auth';
 import { startCrashReports, withCrashReports } from '@/services/crashReports';
-import { startPurchases } from '@/services/purchases';
 import { shareStreak, startWidgetSync } from '@/services/widgets';
 import { configureNotifications, rescheduleReminders } from '@/services/reminders';
 import { syncNow } from '@/services/sync';
@@ -46,7 +45,6 @@ function RootLayout() {
 
   useEffect(() => {
     const stopAuth = startAuth();
-    void startPurchases();
     const stopWidgetSync = startWidgetSync();
     const subscription = AppState.addEventListener('change', (state) => {
       if (state === 'active') {
@@ -90,7 +88,6 @@ function RootLayout() {
             <Stack.Screen name="quiz-setup" options={{ presentation: 'modal', title: 'Play' }} />
             <Stack.Screen name="quiz" options={{ presentation: 'fullScreenModal', gestureEnabled: false, headerShown: false }} />
             <Stack.Screen name="study" options={{ presentation: 'fullScreenModal', gestureEnabled: false }} />
-            <Stack.Screen name="paywall" options={{ presentation: 'modal', title: '' }} />
             {/* Still a sheet (swipe down to close), but it fades in instead of springing up. */}
             <Stack.Screen name="region" options={{ presentation: 'modal', animation: 'fade', title: '' }} />
             {/* Full screen, so dragging the map never pulls a sheet down. */}

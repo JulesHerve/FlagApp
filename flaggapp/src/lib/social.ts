@@ -131,9 +131,12 @@ export function weeklyLearned(
 
 export const DUEL_LENGTH = 10;
 
+/** The kinds of flag asked in duels: ones a friend has a fair chance of knowing. */
+export const DUEL_NICHES = ['countries', 'islands', 'micronations', 'pirates', 'antarctic'];
+
 /**
- * A duel's ten flags, the same for both players: picked from `flags` (the free packs, so
- * everyone can play) by the duel's seed. Four well known, four less so and two harder ones,
+ * A duel's ten flags, the same for both players: picked from `flags` (those of
+ * the packs in `DUEL_NICHES`) by the duel's seed. Four well known, four less so and two harder ones,
  * one name each and at most two from a pack.
  */
 export function pickDuel(flags: readonly DirectoryFlag[], seed: number): { asked: DirectoryFlag[]; pool: DirectoryFlag[] } {

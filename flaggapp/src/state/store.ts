@@ -22,8 +22,6 @@ interface StoredState {
   results: QuizResult[];
   /** Achievement ID → unlocked at (ms). */
   achievements: Record<string, number>;
-  /** Product IDs the App Store says this Apple Account owns (cached for offline use). */
-  ownedProducts: string[];
   browseMode: BrowseMode;
   reminder: ReminderSettings;
   /** Per account: the favourites seen at the last sync, for the three-way merge. */
@@ -43,7 +41,6 @@ interface Actions {
   unlockAchievements(ids: string[], now?: number): void;
   setBrowseMode(mode: BrowseMode): void;
   setReminder(settings: Partial<ReminderSettings>): void;
-  setOwnedProducts(ids: string[]): void;
   setNiches(ids: string[]): void;
   setAppearance(appearance: 'system' | 'light' | 'dark'): void;
   /** Bulk updates from a sync. */
@@ -61,7 +58,6 @@ export const useAppStore = create<AppState>()(
       favourites: {},
       results: [],
       achievements: {},
-      ownedProducts: [],
       browseMode: 'category',
       reminder: { enabled: false, hour: DEFAULT_REMINDER_HOUR, minute: 0 },
       favouritesBase: {},
@@ -116,10 +112,6 @@ export const useAppStore = create<AppState>()(
         set((s) => ({ reminder: { ...s.reminder, ...settings } }));
       },
 
-      setOwnedProducts(ownedProducts) {
-        set({ ownedProducts });
-      },
-
       setAppearance(appearance) {
         set({ appearance });
       },
@@ -141,7 +133,6 @@ export const useAppStore = create<AppState>()(
         favourites: state.favourites,
         results: state.results,
         achievements: state.achievements,
-        ownedProducts: state.ownedProducts,
         browseMode: state.browseMode,
         reminder: state.reminder,
         favouritesBase: state.favouritesBase,

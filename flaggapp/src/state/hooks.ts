@@ -2,16 +2,9 @@ import { useEffect, useMemo, useState } from 'react';
 import { AppState } from 'react-native';
 
 import { packSizes } from '@/data/catalog';
-import type { CatalogEntry } from '@/data/types';
 import { Mastery, masteryOf, type ReviewState } from '@/lib/srs';
-import { isPackUnlocked } from '@/services/purchases';
 
 import { statesForPack, useAppStore } from './store';
-
-export function useIsLocked(entry: CatalogEntry | undefined): boolean {
-  const owned = useAppStore((s) => s.ownedProducts);
-  return entry != null && !isPackUnlocked(entry.id, owned);
-}
 
 /** Fraction of each pack's regions that are at least "familiar". */
 export function usePackProgress(): Record<string, number> {

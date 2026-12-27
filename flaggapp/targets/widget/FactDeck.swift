@@ -15,8 +15,12 @@ struct FlagFact: Decodable {
   /// The colour field behind the flag ("RRGGBB") and whether its text is ink, not white.
   let background: String
   let inkText: Bool
-  /// Not a rectangle (Nepal, pennants), so it gets no frame.
+  /// Not a rectangle (Nepal, pennants), so it never runs to the widget's edges.
   let shaped: Bool
+  /// The picture's width over its height.
+  let ratio: CGFloat
+  /// The share of its height that can be trimmed, half at each end, losing only plain field.
+  let spare: CGFloat
 }
 
 /// The kinds of flag the widget can be set to. The raw values are also in facts.json.

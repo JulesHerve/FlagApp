@@ -7,15 +7,14 @@ import { FlagTile } from '@/components/FlagTile';
 import { Icon } from '@/components/Icon';
 import { MasteryLegend } from '@/components/MasteryLegend';
 import { DepthTag } from '@/components/Specimen';
-import { Button, EmptyState, Row, Screen, Section, SegmentedControl, Separator } from '@/components/ui';
-import { catalogEntry, loadPack, packLevel, type Pack } from '@/data/catalog';
+import { Button, EmptyState, Row, Screen, Section, SegmentedControl } from '@/components/ui';
+import { loadPack, packLevel, type Pack } from '@/data/catalog';
 import { NICHE_INFO } from '@/lib/niche';
 import { byNicheness } from '@/lib/quiz';
 import { compareTuples } from '@/lib/random';
 import { Mastery, type ReviewState } from '@/lib/srs';
 import { resetPackProgress } from '@/services/activity';
-import { tierForPack } from '@/services/purchases';
-import { useIsLocked, useNow, usePackMastery, usePackStates } from '@/state/hooks';
+import { useNow, usePackMastery, usePackStates } from '@/state/hooks';
 import { usePalette } from '@/theme';
 
 type Sort = 'name' | 'nicheness' | 'progress';
@@ -33,7 +32,6 @@ function PackDetail({ pack }: { pack: Pack }) {
   const palette = usePalette();
   const level = packLevel(pack);
   const info = NICHE_INFO[level];
-  const isLocked = useIsLocked(catalogEntry(pack.id));
   const mastery = usePackMastery(pack.id);
   const states = usePackStates(pack.id);
   const [sort, setSort] = useState<Sort>('name');
@@ -43,7 +41,6 @@ function PackDetail({ pack }: { pack: Pack }) {
   const counts = { [Mastery.New]: 0, [Mastery.Learning]: 0, [Mastery.Familiar]: 0, [Mastery.Mastered]: 0 } as Record<Mastery, number>;
   for (const region of pack.regions) counts[mastery[region.id] ?? Mastery.New] += 1;
 
-  const openPaywall = () => router.push({ pathname: '/paywall', params: { tier: tierForPack(pack.id).id } });
   const openRegion = (regionId: string) => router.push({ pathname: '/region', params: { packId: pack.id, regionId } });
 
   const sorted = [...pack.regions].sort((a, b) => {
@@ -75,25 +72,13 @@ function PackDetail({ pack }: { pack: Pack }) {
           <DepthTag label={info.title} level={level} size="small" />
           <MasteryLegend counts={counts} compact style={{ flex: 1 }} />
         </View>
-        {isLocked && (
-          <>
-            <Separator />
-            <Row
-              icon="lockOpen"
-              title={`Unlock ${tierForPack(pack.id).title}`}
-              subtitle={`Browse for free; unlock ${tierForPack(pack.id).title} to study and play this pack and every pack like it.`}
-              onPress={openPaywall}
-              chevron
-            />
-          </>
-        )}
       </Section>
 
       <View style={styles.learn}>
         <Button
           title="Learn"
           icon="learn"
-          onPress={() => (isLocked ? openPaywall() : router.push({ pathname: '/quiz-setup', params: { packId: pack.id } }))}
+          onPress={() => router.push({ pathname: '/quiz-setup', params: { packId: pack.id } })}
         />
         <Text style={[styles.learnHint, { color: palette.secondaryText }]}>{studySummary(pack, states, now.getTime())}</Text>
       </View>

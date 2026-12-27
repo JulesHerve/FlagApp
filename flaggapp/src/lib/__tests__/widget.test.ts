@@ -36,7 +36,7 @@ declare const __dirname: string;
 const { readFileSync } = require('fs') as { readFileSync: (path: string, encoding: 'utf8') => string };
 
 /** The Flag Facts widget's data (targets/widget/assets/facts.json, from tools/widget_data.mjs). */
-type Fact = { name: string; asset: string; of: string; fact: string; category: string; background: string; inkText: boolean; shaped: boolean };
+type Fact = { name: string; asset: string; of: string; fact: string; category: string; background: string; inkText: boolean; shaped: boolean; ratio: number; spare: number };
 const facts: Fact[] = require('../../../targets/widget/assets/facts.json').flags;
 
 test('every flag in the app has one fact in the Flag Facts widget', () => {
@@ -47,6 +47,10 @@ test('every flag in the app has one fact in the Flag Facts widget', () => {
     // Longer ones don't fit the small widget.
     expect(flag.fact.length).toBeLessThanOrEqual(90);
     expect(flag.background).toMatch(/^[0-9A-F]{6}$/);
+    // FactLayout.swift lays the flag out from its proportions.
+    expect(flag.ratio).toBeGreaterThan(0);
+    expect(flag.spare).toBeGreaterThanOrEqual(0);
+    expect(flag.spare).toBeLessThanOrEqual(0.15);
   }
 });
 

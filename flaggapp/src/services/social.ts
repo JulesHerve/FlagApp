@@ -9,9 +9,10 @@ import { catalog, catalogEntry, loadPack, packSizes } from '@/data/catalog';
 import { flagDirectory, flagIdentity } from '@/data/directory';
 import { buildMixedRound, streakSummary } from '@/lib/daily';
 import type { DirectoryFlag } from '@/lib/directory';
+import { nichePacks } from '@/lib/niches';
 import type { GameMode } from '@/lib/quiz';
 import {
-  DUEL_LENGTH, earnsStamp, FRIEND_CODE_LENGTH, isApprovedLeagueName, isApprovedName, LEAGUE_CODE_LENGTH, makeCode,
+  DUEL_LENGTH, DUEL_NICHES, earnsStamp, FRIEND_CODE_LENGTH, isApprovedLeagueName, isApprovedName, LEAGUE_CODE_LENGTH, makeCode,
   masteryCounts, pairID, pickDuel, rarestBadges, weekID, weeklyLearned,
   type DuelScore, type MasteryCounts,
 } from '@/lib/social';
@@ -21,7 +22,6 @@ import { useAppStore } from '@/state/store';
 
 import { addAccountHooks } from './auth';
 import { firebase } from './firebase';
-import { tierForPack } from './purchases';
 
 /**
  * Friends, leagues, duels and the weekly leaderboard, in Firestore beside each player's
@@ -454,8 +454,9 @@ function duelFromData(id: string, data: DocumentData): Duel | null {
   };
 }
 
-/** Duels use the free packs, so whoever you challenge can play every flag. */
-const duelFlags = (): DirectoryFlag[] => flagDirectory.flags.filter((flag) => tierForPack(flag.p).id === 'free');
+const packsByNiche = nichePacks(catalog);
+const duelPacks = new Set(DUEL_NICHES.flatMap((niche) => packsByNiche[niche]));
+const duelFlags = (): DirectoryFlag[] => flagDirectory.flags.filter((flag) => duelPacks.has(flag.p));
 
 export const DUEL_MODES: GameMode[] = ['flagToName', 'nameToFlag', 'typeName'];
 

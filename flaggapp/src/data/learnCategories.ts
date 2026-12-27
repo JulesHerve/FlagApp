@@ -6,8 +6,7 @@ import { nichePacks } from '@/lib/niches';
 
 /**
  * Learn by kind of flag. Each one shows the packs of one or more niches (src/lib/niches.ts).
- * In the order of the purchase tiers: free (countries, islands, bonus), then Uncommon
- * (states, historical), then Niche (the rest).
+ * Roughly from the best known to the most niche.
  */
 export const CATEGORIES = [
   { id: 'countries', title: 'Countries', niches: ['countries'] },

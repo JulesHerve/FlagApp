@@ -7,6 +7,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+import sharp from "sharp";
+
 import { seededRandom, shuffled } from "../flaggapp/src/lib/random.ts";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -53,15 +55,45 @@ fs.writeFileSync(path.join(target, "images.json"), JSON.stringify(images, null, 
 console.log(`wrote the widget's ${flags.length} flags`);
 
 // Flag Facts: [name, picture, main colour, shape, group, fact, what it is of], already in a mixed
-// order. The colour and shape come from the app's own data instead, so they match its cards.
+// order. The colour and proportions come from the app's own data instead, so they match its cards.
 const CATEGORIES = ["", "countries", "regions", "historical", "peoples", "organisations", "heads", "pirates"];
 const source = JSON.parse(fs.readFileSync(path.join(here, "flag-facts.json"), "utf8")).flags;
 const cutouts = new Set(JSON.parse(fs.readFileSync(path.join(app, "assets", "packs", "flag-cutouts.json"), "utf8")));
-const facts = source.map(([name, asset, , , group, fact, of]) => {
+const shapes = JSON.parse(fs.readFileSync(path.join(app, "assets", "packs", "flag-shapes.json"), "utf8"));
+/** Whether ink or white text stands out more on a colour (WCAG contrast). */
+const readsInInk = (hex) => {
+  const [r, g, b] = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  const light = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  return (light + 0.05) / 0.0565 > 1.05 / (light + 0.05); // 0.0565: ink, #141312
+};
+/**
+ * How much of a flag's height can go, shared between top and bottom, without losing anything but
+ * plain field: rows that all match the edge's, on a flag whose sides are one colour from top to
+ * bottom (so stripes keep their widths). Up to 15%; most flags have none.
+ */
+const spareHeight = async (asset) => {
+  const { data, info } = await sharp(path.join(app, "assets", "flags", `${asset}.png`)).flatten({ background: "#7F7F7F" }).resize(60, 100, { fit: "fill" }).raw().toBuffer({ resolveWithObject: true });
+  const at = (x, y) => data.subarray((y * info.width + x) * info.channels, (y * info.width + x) * info.channels + 3);
+  const same = (a, b) => Math.max(...[0, 1, 2].map((i) => Math.abs(a[i] - b[i]))) <= 12;
+  const columns = [...Array(info.width).keys()];
+  for (const x of [1, info.width - 2]) {
+    for (let y = 1; y < info.height - 1; y++) if (!same(at(x, y), at(x, 1))) return 0;
+  }
+  // From the second row in, as the outermost can be blended with nothing.
+  const plain = (from, step) => {
+    let rows = 0;
+    while (rows < 20 && columns.every((x) => same(at(x, from + step * rows), at(x, from)))) rows++;
+    return rows;
+  };
+  // Leaves a little of the plain field around whatever comes next.
+  const spare = Math.min(plain(1, 1), plain(info.height - 2, -1)) - 4;
+  return Math.max(0, Math.min(0.15, (2 * spare) / info.height));
+};
+const facts = await Promise.all(source.map(async ([name, asset, , , group, fact, of]) => {
   if (!fs.existsSync(path.join(app, "assets", "flags", `${asset}.png`))) throw new Error(`missing flag image ${asset}`);
   if (!CATEGORIES[group]) throw new Error(`${asset}: unknown group ${group}`);
-  const tone = tones[asset] ?? "121316w";
-  return { name, asset, of, fact, category: CATEGORIES[group], background: tone.slice(0, 6), inkText: tone.endsWith("i"), shaped: cutouts.has(asset) };
-});
+  const background = (tones[asset] ?? "121316w").slice(0, 6);
+  return { name, asset, of, fact, category: CATEGORIES[group], background, inkText: readsInInk(background), shaped: cutouts.has(asset), ratio: Math.round((shapes[asset][0] / shapes[asset][1]) * 1000) / 1000, spare: cutouts.has(asset) ? 0 : await spareHeight(asset) };
+}));
 fs.writeFileSync(path.join(target, "assets", "facts.json"), JSON.stringify({ flags: facts }));
 console.log(`wrote ${facts.length} flag facts`);

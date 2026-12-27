@@ -16,7 +16,7 @@ export const haptics = {
   select: () => {
     if (enabled) void Haptics.selectionAsync().catch(() => {});
   },
-  /** A right answer, a purchase, a kept streak. */
+  /** A right answer, a kept streak. */
   success: () => {
     if (enabled) void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
   },

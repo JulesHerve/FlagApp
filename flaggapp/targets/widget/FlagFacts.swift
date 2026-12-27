@@ -140,90 +140,86 @@ extension FlagFact {
   var textColour: Color { inkText ? factInk : .white }
 }
 
-/// The front: the flag, its name and what it's of.
-struct FactFlagSide: View {
-  let flag: FlagFact
-
-  var body: some View {
-    VStack(spacing: 6) {
-      picture
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .accessibilityHidden(true)
-      VStack(spacing: 1) {
-        Text(flag.name)
-          .font(.system(size: 16, weight: .heavy))
-          .tracking(-0.3)
-          .lineLimit(2)
-          .minimumScaleFactor(0.7)
-        if !flag.of.isEmpty {
-          Text(flag.of)
-            .font(.system(size: 11, weight: .medium))
-            .lineLimit(2)
-            .minimumScaleFactor(0.85)
-        }
-      }
-      .multilineTextAlignment(.center)
-      .fixedSize(horizontal: false, vertical: true)
-      .layoutPriority(1)
-    }
-  }
-
-  @ViewBuilder
-  private var picture: some View {
-    if let image = FlagFacts.picture(flag) {
-      let fitted = image.resizable().keepingFullColour().aspectRatio(contentMode: .fit)
-      if flag.shaped {
-        fitted.shadow(color: .black.opacity(0.25), radius: 5, y: 2)
-      } else {
-        fitted
-          .overlay(Rectangle().stroke(Color.white, lineWidth: 1.5))
-          .shadow(color: .black.opacity(0.25), radius: 5, y: 2)
-      }
+extension FactLayout {
+  /// Laid out with the system font, as `FactWords` draws it.
+  init(_ flag: FlagFact, revealed: Bool, in size: CGSize) {
+    self = .make(flag, revealed: revealed, in: size) { text, fontSize, weight, width in
+      let font = UIFont.systemFont(ofSize: fontSize, weight: weight.uiKit)
+      let widest = text.split(separator: " ").map { ceil((String($0) as NSString).size(withAttributes: [.font: font]).width) }.max() ?? 0
+      // A long hyphenated name can still break at its hyphen.
+      if widest > width, !text.contains(where: { "-–".contains($0) }) { return nil }
+      let bounds = (text as NSString).boundingRect(
+        with: CGSize(width: width, height: .greatestFiniteMagnitude),
+        options: [.usesLineFragmentOrigin, .usesFontLeading],
+        attributes: [.font: font],
+        context: nil
+      )
+      return ceil(bounds.height)
     }
   }
 }
 
-/// The back: the fact, as large as it fits, under the flag's name.
-struct FactTextSide: View {
+extension FactLayout.Weight {
+  var uiKit: UIFont.Weight {
+    switch self {
+    case .regular: .regular
+    case .semibold: .semibold
+    case .bold: .bold
+    }
+  }
+
+  var swiftUI: Font.Weight {
+    switch self {
+    case .regular: .regular
+    case .semibold: .semibold
+    case .bold: .bold
+    }
+  }
+}
+
+private extension View {
+  /// Puts a view at a place in the widget, from its top left corner.
+  func placed(_ frame: CGRect) -> some View {
+    self.frame(width: frame.width, height: frame.height, alignment: .topLeading)
+      .offset(x: frame.minX, y: frame.minY)
+  }
+}
+
+struct FactWords: View {
+  let words: FactLayout.Words
+
+  var body: some View {
+    Text(words.text)
+      .font(.system(size: words.size, weight: words.weight.swiftUI))
+      .multilineTextAlignment(.leading)
+      .minimumScaleFactor(0.85)
+      .placed(words.frame)
+  }
+}
+
+/// One side of the widget: the flag and its name, or the fact. FactLayout says where it all goes.
+struct FactSide: View {
   let flag: FlagFact
-  private static let gap: CGFloat = 6
+  let revealed: Bool
 
   var body: some View {
     GeometryReader { geo in
-      let name = Self.height(flag.name, size: 13, weight: .bold, width: geo.size.width)
-      let below = Self.size(for: flag.fact, in: CGSize(width: geo.size.width, height: geo.size.height - name - Self.gap))
-      VStack(alignment: .leading, spacing: Self.gap) {
-        // On the smallest phones a long fact needs the name's room too.
-        if below != nil {
-          Text(flag.name).font(.system(size: 13, weight: .bold))
+      let layout = FactLayout(flag, revealed: revealed, in: geo.size)
+      ZStack(alignment: .topLeading) {
+        if let image = FlagFacts.picture(flag), layout.flag.width > 0 {
+          image.resizable().keepingFullColour()
+            .aspectRatio(contentMode: .fill)
+            .frame(width: layout.flag.width, height: layout.flag.height)
+            .clipped()
+            .offset(x: layout.flag.minX, y: layout.flag.minY)
+            .accessibilityHidden(true)
         }
-        Text(flag.fact)
-          .font(.system(size: below ?? Self.size(for: flag.fact, in: geo.size) ?? 12, weight: .semibold))
-          .minimumScaleFactor(0.8)
+        FactWords(words: layout.name)
+        if let of = layout.of { FactWords(words: of) }
+        if let fact = layout.fact { FactWords(words: fact) }
       }
-      .multilineTextAlignment(.leading)
-      .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+      .frame(width: geo.size.width, height: geo.size.height, alignment: .topLeading)
     }
-  }
-
-  /// The largest size at which the whole text fits with no word broken over two lines.
-  private static func size(for text: String, in room: CGSize) -> CGFloat? {
-    let words = text.split(separator: " ").map(String.init)
-    return [28, 24, 20, 17, 15, 13].first { size in
-      let font = UIFont.systemFont(ofSize: size, weight: .semibold)
-      let widest = words.map { ($0 as NSString).size(withAttributes: [.font: font]).width }.max() ?? 0
-      return widest <= room.width && height(text, size: size, weight: .semibold, width: room.width) <= room.height
-    }
-  }
-
-  private static func height(_ text: String, size: CGFloat, weight: UIFont.Weight, width: CGFloat) -> CGFloat {
-    let bounds = (text as NSString).boundingRect(
-      with: CGSize(width: width, height: .greatestFiniteMagnitude),
-      options: [.usesLineFragmentOrigin, .usesFontLeading],
-      attributes: [.font: UIFont.systemFont(ofSize: size, weight: weight)],
-      context: nil
-    )
-    return bounds.height.rounded(.up)
   }
 }
 
@@ -233,18 +229,11 @@ struct FlagFactsView: View {
   var body: some View {
     if let flag = entry.flag {
       Button(intent: TurnFlagIntent(category: entry.category)) {
-        Group {
-          if entry.revealed {
-            FactTextSide(flag: flag)
-          } else {
-            FactFlagSide(flag: flag)
-          }
-        }
-        .foregroundStyle(flag.textColour)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .contentShape(Rectangle())
-        .transition(.opacity)
-        .id("\(flag.asset) \(entry.revealed)")
+        FactSide(flag: flag, revealed: entry.revealed)
+          .foregroundStyle(flag.textColour)
+          .contentShape(Rectangle())
+          .transition(.opacity)
+          .id("\(flag.asset) \(entry.revealed)")
       }
       .buttonStyle(.plain)
       .accessibilityHint(entry.revealed ? "Shows another flag" : "Shows a fact about this flag")
@@ -252,6 +241,7 @@ struct FlagFactsView: View {
       Text("Open Flag Hunter to load the flags.")
         .font(.caption)
         .foregroundStyle(.white)
+        .padding()
     }
   }
 }
@@ -264,8 +254,16 @@ struct FlagFactsWidget: Widget {
     }
     .configurationDisplayName("Flag Facts")
     .description("A new flag every day. Tap it for a fact, and again for another flag.")
-    .supportedFamilies([.systemSmall])
+    .supportedFamilies([.systemSmall, .systemMedium])
+    // The flag runs to the widget's edges; FactLayout keeps the words inside them.
+    .contentMarginsDisabled()
   }
+}
+
+#Preview(as: .systemMedium) {
+  FlagFactsWidget()
+} timeline: {
+  FactEntry(date: .now, category: .all, deck: FlagFacts.deck(.all))
 }
 
 #Preview(as: .systemSmall) {
