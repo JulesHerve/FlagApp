@@ -170,7 +170,7 @@ HOW TO USE IT (no account needed)
 3. Learn: pick a category, open a pack, tap Start and choose a game mode (name the flag, pick the flag, type the name, hunt it tile by tile, or find it on the map).
 4. Atlas: the map of the flags you know. Favourites: tap "Add to favourites" on any flag.
 5. Friends (needs an account): the weekly leaderboard, friends added by friend code, duels and private leagues.
-6. Widgets: Flag of the Day and Daily Streak can be added from the Home Screen.
+6. Widgets: Flag of the Day, Daily Streak and Flag Facts can be added from the Home Screen.
 
 PAID FEATURES (three non-consumable in-app purchases)
 Uncommon unlocks states and provinces, counties, cities and towns, and historical flags. Niche unlocks peoples and disputed lands, militaries and organisations, signal flags and royal standards, and includes Uncommon. Niche Upgrade is only offered to people who already own Uncommon. To see them: open any locked pack (for example "Japan — Prefectures") and tap Unlock, or tap the person button (top right) to open Account & settings > "Go deeper: unlock more packs". Free: countries, islands, micronations, pirate flags, the daily challenge and the flag of the day. Restore purchases is in Account & settings.

@@ -1,4 +1,5 @@
 import { dailyFlags } from '@/data/catalog';
+import { flagDirectory } from '@/data/directory';
 
 import { flagOfTheDay } from '../daily';
 import { addDays } from '../random';
@@ -27,4 +28,30 @@ test('the widget shows the same flag as the app, every day', () => {
 
 test('every widget flag has a bundled image', () => {
   for (const flag of widget.flags) expect(images[flag.image]).toMatch(/^\.\.\/\.\.\/assets\/flags\/.+\.png$/);
+});
+
+// Node's fs, for reading the Swift source (the app's TypeScript setup has no Node types).
+declare const __dirname: string;
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const { readFileSync } = require('fs') as { readFileSync: (path: string, encoding: 'utf8') => string };
+
+/** The Flag Facts widget's data (targets/widget/assets/facts.json, from tools/widget_data.mjs). */
+type Fact = { name: string; asset: string; of: string; fact: string; category: string; background: string; inkText: boolean; shaped: boolean };
+const facts: Fact[] = require('../../../targets/widget/assets/facts.json').flags;
+
+test('every flag in the app has one fact in the Flag Facts widget', () => {
+  expect(facts.map((flag) => flag.asset).sort()).toEqual(flagDirectory.flags.map((flag) => flag.a).sort());
+  for (const flag of facts) {
+    expect(flag.name).not.toBe('');
+    expect(flag.fact).not.toBe('');
+    // Longer ones don't fit the small widget.
+    expect(flag.fact.length).toBeLessThanOrEqual(90);
+    expect(flag.background).toMatch(/^[0-9A-F]{6}$/);
+  }
+});
+
+test('Flag Facts has flags for each category the widget offers', () => {
+  const swift = readFileSync(`${__dirname}/../../../targets/widget/FactDeck.swift`, 'utf8');
+  const offered = swift.match(/case (all, .+)/)![1].split(', ').filter((name: string) => name !== 'all');
+  expect([...new Set(facts.map((flag) => flag.category))].sort()).toEqual([...offered].sort());
 });

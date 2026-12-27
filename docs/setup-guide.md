@@ -114,6 +114,10 @@ shows the same flag as Today in the app; tapping it opens that flag's page.
 red, with *Done* or *Not yet* for today; the wide one adds the last seven days, how far to
 the next streak goal and *Practise today*. Play anything in the app and it updates.
 
+**Flag Facts** is the third (small only): tap the flag for a fact, tap again for another flag.
+Press and hold it → **Edit Widget** to choose a category. Use a Release build to see all the
+flags; a Debug build only has Flag of the Day's 365.
+
 To work on the widget itself: in Xcode's scheme menu (next to ▶) choose **FlagOfTheDay**,
 press ▶, and pick the app when asked; the widget appears on the home screen. Or open
 `expo:targets/widget/FlagOfTheDay.swift` in Xcode's sidebar and show the preview with
@@ -219,9 +223,9 @@ then sign in on another device or the Simulator: the shelf and progress appear t
 - [ ] **Shelf**: your depth, collected flags (new ones tagged), progress by depth; share.
 - [ ] **You**: depth title, streaks, stats, achievements, your niches, Account & settings,
       reminders, purchases.
-- [ ] **Widget** on the home screen (part 4).
+- [ ] **Widgets** on the home screen (part 4): Flag of the Day, Daily Streak and Flag Facts.
 
-Automated checks, in `flaggapp/`: `npm test` (69 tests), `npm run typecheck`, `npm run lint`.
+Automated checks, in `flaggapp/`: `npm test` (102 tests), `npm run typecheck`, `npm run lint`.
 
 ## 10. Getting new versions of the code
 

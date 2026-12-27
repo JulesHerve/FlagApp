@@ -1,6 +1,7 @@
 // Writes the Flag of the Day widget's data (flaggapp/targets/widget): the flags in the order
 // the app shows them, and the list of images to bundle. The order comes from the app's own
 // shuffle, so the widget and the app always agree; the widget only picks today's place in it.
+// Also writes the Flag Facts widget's flags and facts, from flag-facts.json.
 // Run after build_packs.py (npm run widget). Needs Node 22.6+ for TypeScript imports.
 import fs from "node:fs";
 import path from "node:path";
@@ -50,3 +51,17 @@ fs.mkdirSync(path.join(target, "assets"), { recursive: true });
 fs.writeFileSync(path.join(target, "assets", "flags.json"), JSON.stringify({ flags }));
 fs.writeFileSync(path.join(target, "images.json"), JSON.stringify(images, null, 1) + "\n");
 console.log(`wrote the widget's ${flags.length} flags`);
+
+// Flag Facts: [name, picture, main colour, shape, group, fact, what it is of], already in a mixed
+// order. The colour and shape come from the app's own data instead, so they match its cards.
+const CATEGORIES = ["", "countries", "regions", "historical", "peoples", "organisations", "heads", "pirates"];
+const source = JSON.parse(fs.readFileSync(path.join(here, "flag-facts.json"), "utf8")).flags;
+const cutouts = new Set(JSON.parse(fs.readFileSync(path.join(app, "assets", "packs", "flag-cutouts.json"), "utf8")));
+const facts = source.map(([name, asset, , , group, fact, of]) => {
+  if (!fs.existsSync(path.join(app, "assets", "flags", `${asset}.png`))) throw new Error(`missing flag image ${asset}`);
+  if (!CATEGORIES[group]) throw new Error(`${asset}: unknown group ${group}`);
+  const tone = tones[asset] ?? "121316w";
+  return { name, asset, of, fact, category: CATEGORIES[group], background: tone.slice(0, 6), inkText: tone.endsWith("i"), shaped: cutouts.has(asset) };
+});
+fs.writeFileSync(path.join(target, "assets", "facts.json"), JSON.stringify({ flags: facts }));
+console.log(`wrote ${facts.length} flag facts`);
