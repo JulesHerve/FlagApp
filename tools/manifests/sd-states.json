@@ -2,7 +2,7 @@
   "id": "sd-states",
   "generated": true,
   "title": "Sudan — States",
-  "subtitle": "16 states",
+  "subtitle": "All 18 states",
   "category": "subnational",
   "country": "SD",
   "group": "States",
@@ -29,7 +29,7 @@
       "name": "Al Qadarif"
     },
     "SD-DW": {
-      "name": "West Soudan"
+      "name": "West Darfur"
     },
     "SD-KS": {
       "name": "South Kordofan"
@@ -39,6 +39,45 @@
     },
     "SD-KN": {
       "name": "North Kordofan"
+    },
+    "SD-DC": {
+      "name": "Central Darfur"
+    },
+    "SD-DE": {
+      "name": "East Darfur"
+    },
+    "SD-DS": {
+      "name": "South Darfur"
     }
-  }
+  },
+  "extras": [
+    {
+      "id": "SD-GK",
+      "name": "West Kordofan",
+      "point": [
+        11.73,
+        28.36
+      ],
+      "difficulty": 3,
+      "note": "Brought back in 2013, from parts of North and South Kordofan."
+    }
+  ],
+  "reassign": [
+    {
+      "from": "SD-DE",
+      "to": "SD-DC",
+      "near": [
+        12.2,
+        23.35
+      ]
+    },
+    {
+      "from": "SD-DS",
+      "to": "SD-DE",
+      "near": [
+        11.03,
+        26.53
+      ]
+    }
+  ]
 }

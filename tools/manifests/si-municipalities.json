@@ -1,7 +1,7 @@
 {
   "id": "si-municipalities",
   "title": "Slovenia — Municipalities",
-  "subtitle": "Municipalities of Slovenia",
+  "subtitle": "All 212 municipalities of Slovenia",
   "category": "subnational",
   "country": "SI",
   "group": "Municipalities",
@@ -17,5 +17,216 @@
     "municipality",
     "obcina"
   ],
-  "matchNames": true
+  "matchNames": true,
+  "extras": [
+    {
+      "id": "SI-010",
+      "name": "Tišina",
+      "point": [
+        46.656,
+        16.093
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "SI-088",
+      "name": "Osilnica",
+      "point": [
+        45.529,
+        14.698
+      ],
+      "difficulty": 3
+    },
+    {
+      "id": "SI-196",
+      "name": "Cirkulane",
+      "point": [
+        46.345,
+        15.995
+      ],
+      "difficulty": 3,
+      "note": "Split from Gorišnica in 2006."
+    },
+    {
+      "id": "SI-197",
+      "name": "Kostanjevica na Krki",
+      "point": [
+        45.846,
+        15.425
+      ],
+      "difficulty": 3,
+      "note": "Split from Krško in 2006."
+    },
+    {
+      "id": "SI-198",
+      "name": "Makole",
+      "point": [
+        46.317,
+        15.667
+      ],
+      "difficulty": 3,
+      "note": "Split from Slovenska Bistrica in 2006."
+    },
+    {
+      "id": "SI-199",
+      "name": "Mokronog-Trebelno",
+      "point": [
+        45.934,
+        15.14
+      ],
+      "difficulty": 3,
+      "note": "Split from Trebnje in 2006."
+    },
+    {
+      "id": "SI-200",
+      "name": "Poljčane",
+      "point": [
+        46.312,
+        15.579
+      ],
+      "difficulty": 3,
+      "note": "Split from Slovenska Bistrica in 2006."
+    },
+    {
+      "id": "SI-201",
+      "name": "Renče-Vogrsko",
+      "point": [
+        45.893,
+        13.67
+      ],
+      "difficulty": 3,
+      "note": "Split from Nova Gorica in 2006."
+    },
+    {
+      "id": "SI-202",
+      "name": "Središče ob Dravi",
+      "point": [
+        46.394,
+        16.268
+      ],
+      "difficulty": 3,
+      "note": "Split from Ormož in 2006."
+    },
+    {
+      "id": "SI-203",
+      "name": "Straža",
+      "point": [
+        45.78,
+        15.073
+      ],
+      "difficulty": 3,
+      "note": "Split from Novo Mesto in 2006."
+    },
+    {
+      "id": "SI-204",
+      "name": "Sveta Trojica v Slovenskih goricah",
+      "point": [
+        46.577,
+        15.877
+      ],
+      "difficulty": 3,
+      "note": "Split from Lenart in 2006.",
+      "aliases": [
+        "Sveta Trojica"
+      ]
+    },
+    {
+      "id": "SI-205",
+      "name": "Sveti Tomaž",
+      "point": [
+        46.484,
+        16.079
+      ],
+      "difficulty": 3,
+      "note": "Split from Ormož in 2006."
+    },
+    {
+      "id": "SI-206",
+      "name": "Šmarješke Toplice",
+      "point": [
+        45.861,
+        15.222
+      ],
+      "difficulty": 3,
+      "note": "Split from Novo Mesto in 2006."
+    },
+    {
+      "id": "SI-207",
+      "name": "Gorje",
+      "point": [
+        46.38,
+        14.07
+      ],
+      "difficulty": 3,
+      "note": "Split from Bled in 2006."
+    },
+    {
+      "id": "SI-208",
+      "name": "Log-Dragomer",
+      "point": [
+        46.018,
+        14.387
+      ],
+      "difficulty": 3,
+      "note": "Split from Vrhnika in 2006."
+    },
+    {
+      "id": "SI-209",
+      "name": "Rečica ob Savinji",
+      "point": [
+        46.324,
+        14.922
+      ],
+      "difficulty": 3,
+      "note": "Split from Mozirje in 2006."
+    },
+    {
+      "id": "SI-210",
+      "name": "Sveti Jurij v Slovenskih goricah",
+      "point": [
+        46.617,
+        15.778
+      ],
+      "difficulty": 3,
+      "note": "Split from Lenart in 2006.",
+      "aliases": [
+        "Sveti Jurij"
+      ]
+    },
+    {
+      "id": "SI-211",
+      "name": "Šentrupert",
+      "point": [
+        45.978,
+        15.092
+      ],
+      "difficulty": 3,
+      "note": "Split from Trebnje in 2006."
+    },
+    {
+      "id": "SI-212",
+      "name": "Mirna",
+      "point": [
+        45.955,
+        15.062
+      ],
+      "difficulty": 3,
+      "note": "Split from Trebnje in 2011."
+    },
+    {
+      "id": "SI-213",
+      "name": "Ankaran",
+      "point": [
+        45.579,
+        13.736
+      ],
+      "difficulty": 3,
+      "note": "Split from Koper in 2011."
+    }
+  ],
+  "overrides": {
+    "SI-05": {
+      "name": "Zagorje ob Savi"
+    }
+  }
 }

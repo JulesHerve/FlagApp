@@ -2,7 +2,7 @@
   "id": "ph-provinces",
   "generated": true,
   "title": "Philippines — Provinces",
-  "subtitle": "83 provinces",
+  "subtitle": "84 provinces, old and new",
   "category": "subnational",
   "country": "PH",
   "group": "Provinces",
@@ -31,7 +31,7 @@
   "flagNote": "Most provincial flags show the province's official seal.",
   "overrides": {
     "PH-SUN": {
-      "name": "Dinagat Islands"
+      "name": "Surigao del Norte"
     },
     "PH-COM": {
       "name": "Davao de Oro"
@@ -51,7 +51,55 @@
     },
     "PH-MAG": {
       "name": "Maguindanao",
-      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Flag_of_Maguindanao_%28province%29.svg/500px-Flag_of_Maguindanao_%28province%29.svg.png"
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Flag_of_Maguindanao_%28province%29.svg/500px-Flag_of_Maguindanao_%28province%29.svg.png",
+      "note": "Split into Maguindanao del Norte and Maguindanao del Sur in 2022."
+    },
+    "PH-DIN": {
+      "name": "Dinagat Islands",
+      "difficulty": 3,
+      "note": "Split from Surigao del Norte in 2006."
     }
-  }
+  },
+  "extras": [
+    {
+      "id": "PH-DVO",
+      "name": "Davao Occidental",
+      "point": [
+        6.2,
+        125.6
+      ],
+      "difficulty": 3,
+      "note": "Split from Davao del Sur in 2013."
+    },
+    {
+      "id": "PH-MGN",
+      "name": "Maguindanao del Norte",
+      "point": [
+        7.13,
+        124.28
+      ],
+      "difficulty": 3,
+      "note": "One of the two halves of Maguindanao, split in 2022."
+    },
+    {
+      "id": "PH-MGS",
+      "name": "Maguindanao del Sur",
+      "point": [
+        6.8,
+        124.55
+      ],
+      "difficulty": 3,
+      "note": "One of the two halves of Maguindanao, split in 2022."
+    }
+  ],
+  "split": [
+    {
+      "from": "PH-SUN",
+      "to": "PH-DIN",
+      "near": [
+        10.13,
+        125.6
+      ]
+    }
+  ]
 }

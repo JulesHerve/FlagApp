@@ -46,5 +46,21 @@
   "codeMap": {
     "MD-CAM": "MD-SN",
     "MD-GRI": "MD-SN"
-  }
+  },
+  "extras": [
+    {
+      "id": "MD-DU",
+      "name": "Dubăsari District",
+      "point": [
+        47.26,
+        29.03
+      ],
+      "difficulty": 3,
+      "note": "The part of Dubăsari that Moldova controls; the town itself is in Transnistria.",
+      "aliases": [
+        "Dubasari",
+        "Raionul Dubasari"
+      ]
+    }
+  ]
 }

@@ -134,8 +134,8 @@ export function LeaderboardCard() {
         </>
       ) : !name ? (
         <>
-          <Caption>Pick a display name to join the weekly leaderboard.</Caption>
-          <Button title="Choose a name" kind="bordered" size="small" onPress={() => router.navigate('/friends/name')} />
+          <Caption>Spin the wheel for a display name to join the weekly leaderboard.</Caption>
+          <Button title="Get a name" kind="bordered" size="small" onPress={() => router.navigate('/friends/name')} />
         </>
       ) : (
         <>

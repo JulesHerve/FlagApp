@@ -23,5 +23,37 @@
         "Niksic"
       ]
     }
-  }
+  },
+  "extras": [
+    {
+      "id": "ME-22",
+      "name": "Gusinje",
+      "point": [
+        42.562,
+        19.834
+      ],
+      "difficulty": 3,
+      "note": "Split from Plav in 2014."
+    },
+    {
+      "id": "ME-23",
+      "name": "Petnjica",
+      "point": [
+        42.909,
+        19.964
+      ],
+      "difficulty": 3,
+      "note": "Split from Berane in 2013."
+    },
+    {
+      "id": "ME-24",
+      "name": "Tuzi",
+      "point": [
+        42.366,
+        19.331
+      ],
+      "difficulty": 3,
+      "note": "Split from Podgorica in 2018."
+    }
+  ]
 }

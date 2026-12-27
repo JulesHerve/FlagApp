@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600">
+  <!-- The naval ensign's stripes are 30:33:37, so they look equal when it flies. -->
+  <rect width="900" height="600" fill="#fff"/>
+  <rect width="270" height="600" fill="#000091"/>
+  <rect x="567" width="333" height="600" fill="#e1000f"/>
+</svg>

@@ -1,7 +1,7 @@
 {
   "id": "us-states",
   "title": "United States — States",
-  "subtitle": "All 50 states",
+  "subtitle": "All 50 states and the District of Columbia",
   "category": "subnational",
   "country": "US",
   "group": "States",
@@ -36,7 +36,8 @@
     "US-AZ",
     "US-CO",
     "US-NM",
-    "US-WA"
+    "US-WA",
+    "US-DC"
   ],
   "obscure": [
     "US-ND",
@@ -67,7 +68,8 @@
         "Washington DC",
         "Washington D.C.",
         "DC"
-      ]
+      ],
+      "note": "A federal district, not a state: it holds the capital, Washington."
     },
     "US-WA": {
       "aliases": [
@@ -80,7 +82,5 @@
       ]
     }
   },
-  "exclude": [
-    "US-DC"
-  ]
+  "exclude": []
 }

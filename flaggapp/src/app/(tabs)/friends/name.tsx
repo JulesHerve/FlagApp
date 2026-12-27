@@ -1,70 +1,103 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 
+import { NameWheel, useNameWheel } from '@/components/NameWheel';
 import { Mono } from '@/components/Specimen';
 import { Button, Caption } from '@/components/ui';
 import { haptics } from '@/lib/haptics';
-import { LEAGUE_SUFFIXES, leagueName, makeName, NAME_ADJECTIVES, NAME_NOUNS, randomName, splitName } from '@/lib/social';
+import { LEAGUE_SUFFIXES, leagueName, NAME_ADJECTIVES, NAME_NOUNS, randomName, splitName } from '@/lib/social';
 import { createLeague, setDisplayName, useSocial } from '@/services/social';
 import { Fonts, usePalette } from '@/theme';
 
 /**
- * Pick a display name (or, with ?league=1, a league's name) from the approved words: an
- * adjective and a flag word. No free text, so nothing unkind reaches the leaderboard.
+ * Your display name, from the wheel (or, with ?league=1, a new league's name). There's no
+ * free text in either, so nothing unkind reaches the leaderboard.
  */
 export default function NameScreen() {
-  const palette = usePalette();
   const { league } = useLocalSearchParams<{ league?: string }>();
-  const forLeague = league === '1';
+  return league === '1' ? <LeagueName /> : <DisplayName />;
+}
+
+/** Spin the wheel for a display name, as often as you like, and keep the one you want. */
+function DisplayName() {
+  const palette = usePalette();
+  const { width } = useWindowDimensions();
   const current = useSocial((s) => s.profile?.name);
-  const [initialAdjective, initialNoun] = splitName((!forLeague && current) || randomName()) ?? ['Bold', 'Pennant'];
+  const wheel = useNameWheel(current);
+  const [busy, setBusy] = useState(false);
+  const { landed, spinning, spin } = wheel;
+  const shown = landed ?? (spinning ? null : current);
+
+  const save = async () => {
+    if (!landed) return;
+    setBusy(true);
+    const saved = await setDisplayName(landed);
+    setBusy(false);
+    if (saved) router.back();
+  };
+
+  return (
+    <ScrollView style={{ flex: 1, backgroundColor: palette.background }} contentContainerStyle={styles.page} contentInsetAdjustmentBehavior="automatic">
+      <Stack.Screen options={{ title: 'Display name' }} />
+      <View style={[styles.preview, { backgroundColor: palette.tintFill }]} accessibilityLiveRegion="polite">
+        <Mono style={{ fontSize: 11, color: palette.onTint }}>{landed || !current ? 'You’ll appear as' : spinning ? 'Your new name' : 'You appear as'}</Mono>
+        <Text style={[styles.name, { color: palette.onTint }]} adjustsFontSizeToFit numberOfLines={1}>{shown ?? (spinning ? '…' : 'Spin to find out')}</Text>
+      </View>
+      <NameWheel wheel={wheel} size={Math.min(width - 56, 400)} />
+      {landed ? (
+        <>
+          <Button title="Use this name" onPress={() => void save()} busy={busy} />
+          <Button title="Spin again" icon="reset" kind="bordered" onPress={spin} disabled={busy} />
+        </>
+      ) : (
+        <Button title={spinning ? 'Spinning…' : 'Spin the wheel'} onPress={spin} disabled={spinning} />
+      )}
+      <Caption style={{ textAlign: 'center' }}>Every name on the wheel is approved, so everyone on the leaderboard plays nice.</Caption>
+    </ScrollView>
+  );
+}
+
+/** Build a league's name from the approved words. */
+function LeagueName() {
+  const palette = usePalette();
+  const [[initialAdjective, initialNoun]] = useState(() => splitName(randomName())!);
   const [adjective, setAdjective] = useState<string>(initialAdjective);
   const [noun, setNoun] = useState<string>(initialNoun);
   const [suffix, setSuffix] = useState<string>('Club');
   const [busy, setBusy] = useState(false);
-  const name = forLeague ? leagueName(adjective, noun, suffix) : makeName(adjective, noun);
+  const name = leagueName(adjective, noun, suffix);
 
   const shuffle = () => {
     const [a, n] = splitName(randomName())!;
     setAdjective(a);
     setNoun(n);
-    if (forLeague) setSuffix(LEAGUE_SUFFIXES[Math.floor(Math.random() * LEAGUE_SUFFIXES.length)]);
+    setSuffix(LEAGUE_SUFFIXES[Math.floor(Math.random() * LEAGUE_SUFFIXES.length)]);
     haptics.select();
   };
 
   const save = async () => {
     setBusy(true);
-    if (forLeague) {
-      const created = await createLeague(name);
-      setBusy(false);
-      if (created) router.replace({ pathname: '/friends/league/[id]', params: { id: created.id } });
-    } else {
-      const saved = await setDisplayName(name);
-      setBusy(false);
-      if (saved) router.back();
-    }
+    const created = await createLeague(name);
+    setBusy(false);
+    if (created) router.replace({ pathname: '/friends/league/[id]', params: { id: created.id } });
   };
 
   return (
     <ScrollView style={{ flex: 1, backgroundColor: palette.background }} contentContainerStyle={styles.page} contentInsetAdjustmentBehavior="automatic">
-      <Stack.Screen options={{ title: forLeague ? 'New league' : 'Display name' }} />
+      <Stack.Screen options={{ title: 'New league' }} />
       <View style={[styles.preview, { backgroundColor: palette.tintFill }]}>
-        <Mono style={{ fontSize: 11, color: palette.onTint }}>{forLeague ? 'Your league' : 'You’ll appear as'}</Mono>
+        <Mono style={{ fontSize: 11, color: palette.onTint }}>Your league</Mono>
         <Text style={[styles.name, { color: palette.onTint }]} adjustsFontSizeToFit numberOfLines={2}>{name}</Text>
       </View>
-      <Caption style={{ textAlign: 'center' }}>
-        {forLeague
-          ? 'Names are built from approved words. You’ll get a code to share once it’s made.'
-          : 'Names are built from approved words, so everyone on the leaderboard plays nice.'}
-      </Caption>
+      <Caption style={{ textAlign: 'center' }}>Names are built from approved words. You’ll get a code to share once it’s made.</Caption>
       <Button title="Shuffle" icon="reset" kind="bordered" onPress={shuffle} />
 
       <WordPicker title="First word" words={NAME_ADJECTIVES} value={adjective} onChange={setAdjective} />
       <WordPicker title="Second word" words={NAME_NOUNS} value={noun} onChange={setNoun} />
-      {forLeague && <WordPicker title="Last word" words={LEAGUE_SUFFIXES} value={suffix} onChange={setSuffix} />}
+      <WordPicker title="Last word" words={LEAGUE_SUFFIXES} value={suffix} onChange={setSuffix} />
 
-      <Button title={forLeague ? 'Start the league' : 'Save name'} onPress={() => void save()} busy={busy} disabled={!forLeague && name === current} />
+      <Button title="Start the league" onPress={() => void save()} busy={busy} />
     </ScrollView>
   );
 }

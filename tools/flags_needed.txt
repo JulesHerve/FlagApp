@@ -835,7 +835,9 @@ https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/ET/ET-GA.svg	EthiopiaRegionalStates/GambelaPeoples
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/ET/ET-HA.svg	EthiopiaRegionalStates/HarariPeople
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/ET/ET-OR.svg	EthiopiaRegionalStates/Oromia
+https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/ET/ET-SI.svg	EthiopiaRegionalStates/Sidama
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/ET/ET-SO.svg	EthiopiaRegionalStates/Somali
+https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/ET/ET-SW.svg	EthiopiaRegionalStates/SouthWestEthiopiaPeoples
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/ET/ET-SN.svg	EthiopiaRegionalStates/SouthernNationsNationalitiesAndPeoples
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/ET/ET-TI.svg	EthiopiaRegionalStates/Tigray
 https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Flag_of_the_Aceh_Sultanate.png/500px-Flag_of_the_Aceh_Sultanate.png	ExtinctStates/AcehSultanate
@@ -1250,6 +1252,7 @@ https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/ID/ID-JA.svg	IndonesiaProvinces/Jambi
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/ID/ID-LA.svg	IndonesiaProvinces/Lampung
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/ID/ID-MA.svg	IndonesiaProvinces/Maluku
+https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/ID/ID-KU.svg	IndonesiaProvinces/NorthKalimantan
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/ID/ID-MU.svg	IndonesiaProvinces/NorthMaluku
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/ID/ID-SA.svg	IndonesiaProvinces/NorthSulawesi
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/ID/ID-SU.svg	IndonesiaProvinces/NorthSumatra
@@ -1478,6 +1481,7 @@ https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/LV/LV-106.svg	LatviaMunicipalities/VentspilsMunicipality
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/LR/LR-BM.svg	LiberiaCounties/Bomi
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/LR/LR-BG.svg	LiberiaCounties/Bong
+https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/LR/LR-GP.svg	LiberiaCounties/Gbarpolu
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/LR/LR-GB.svg	LiberiaCounties/GrandBassa
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/LR/LR-CM.svg	LiberiaCounties/GrandCapeMount
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/LR/LR-GG.svg	LiberiaCounties/GrandGedeh
@@ -1488,6 +1492,7 @@ https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/LR/LR-MO.svg	LiberiaCounties/Montserrado
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/LR/LR-NI.svg	LiberiaCounties/Nimba
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/LR/LR-RI.svg	LiberiaCounties/RiverCess
+https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/LR/LR-RG.svg	LiberiaCounties/RiverGee
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/LR/LR-SI.svg	LiberiaCounties/Sinoe
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/LI/LI-01.svg	LiechtensteinMunicipalities/Balzers
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/LI/LI-02.svg	LiechtensteinMunicipalities/Eschen
@@ -1721,6 +1726,7 @@ https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/MD/MD-CR.png	MoldovanDistricts/Criuleni
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/MD/MD-DO.png	MoldovanDistricts/Donduseni
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/MD/MD-DR.png	MoldovanDistricts/Drochia
+https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/MD/MD-DU.svg	MoldovanDistricts/DubasariDistrict
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/MD/MD-ED.svg	MoldovanDistricts/Edinet
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/MD/MD-FA.png	MoldovanDistricts/Falesti
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/MD/MD-FL.svg	MoldovanDistricts/Floresti
@@ -1771,11 +1777,13 @@ https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/ME/ME-05.png	MontenegrinMunicipalities/Budva
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/ME/ME-06.svg	MontenegrinMunicipalities/Cetinje
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/ME/ME-07.png	MontenegrinMunicipalities/Danilovgrad
+https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/ME/ME-22.png	MontenegrinMunicipalities/Gusinje
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/ME/ME-08.jpg	MontenegrinMunicipalities/HercegNovi
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/ME/ME-09.png	MontenegrinMunicipalities/Kolasin
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/ME/ME-10.jpg	MontenegrinMunicipalities/Kotor
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/ME/ME-11.png	MontenegrinMunicipalities/Mojkovac
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/ME/ME-12.png	MontenegrinMunicipalities/Niksic
+https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/ME/ME-23.png	MontenegrinMunicipalities/Petnjica
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/ME/ME-13.png	MontenegrinMunicipalities/Plav
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/ME/ME-14.png	MontenegrinMunicipalities/Pljevlja
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/ME/ME-15.svg	MontenegrinMunicipalities/Pluzine
@@ -1783,6 +1791,7 @@ https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/ME/ME-17.svg	MontenegrinMunicipalities/Rozaje
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/ME/ME-18.svg	MontenegrinMunicipalities/Savnik
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/ME/ME-19.svg	MontenegrinMunicipalities/Tivat
+https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/ME/ME-24.svg	MontenegrinMunicipalities/Tuzi
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/ME/ME-20.svg	MontenegrinMunicipalities/Ulcinj
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/ME/ME-21.png	MontenegrinMunicipalities/Zabljak
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/MM/MM-07.svg	MyanmarRegions/Ayeyarwady
@@ -1818,6 +1827,7 @@ https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Naval_Ensign_of_Egypt.
 https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Naval_ensign_of_Estonia.svg/500px-Naval_ensign_of_Estonia.svg.png	NavalEnsigns/NavyOfEstonia
 https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Naval_Ensign_of_Fiji.svg/500px-Naval_Ensign_of_Fiji.svg.png	NavalEnsigns/NavyOfFiji
 https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Military_flag_of_Finland.svg/500px-Military_flag_of_Finland.svg.png	NavalEnsigns/NavyOfFinland
+flags/FrenchNavalEnsign.svg	NavalEnsigns/NavyOfFrance
 https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Naval_Ensign_of_Germany.svg/500px-Naval_Ensign_of_Germany.svg.png	NavalEnsigns/NavyOfGermany
 https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Naval_Ensign_of_Ghana.svg/500px-Naval_Ensign_of_Ghana.svg.png	NavalEnsigns/NavyOfGhana
 https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Naval_Ensign_of_Grenada.svg/500px-Naval_Ensign_of_Grenada.svg.png	NavalEnsigns/NavyOfGrenada
@@ -1933,7 +1943,7 @@ https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/MK/MK-210.svg	NorthMacedonianMunicipalities/CesinovoOblesevo
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/MK/MK-816.png	NorthMacedonianMunicipalities/CucerSandevo
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/MK/MK-303.svg	NorthMacedonianMunicipalities/Debar
-https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/MK/MK-304.svg	NorthMacedonianMunicipalities/Debarca
+https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/MK/MK-304.svg	NorthMacedonianMunicipalities/Debrca
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/MK/MK-203.svg	NorthMacedonianMunicipalities/Delcevo
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/MK/MK-502.svg	NorthMacedonianMunicipalities/DemirHisar
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/MK/MK-103.svg	NorthMacedonianMunicipalities/DemirKapija
@@ -2041,7 +2051,9 @@ https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/PA/PA-KY.svg	PanamaProvinces/GunaYala
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/PA/PA-6.svg	PanamaProvinces/Herrera
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/PA/PA-7.svg	PanamaProvinces/LosSantos
+https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/PA/PA-NT.png	PanamaProvinces/NasoTjerDiComarca
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/PA/PA-NB.svg	PanamaProvinces/NgobeBugleComarca
+https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/PA/PA-10.svg	PanamaProvinces/PanamaOeste
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/PA/PA-9.svg	PanamaProvinces/Veraguas
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/PG/PG-NSB.svg	PapuaNewGuineaProvinces/Bougainville
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/PG/PG-CPM.svg	PapuaNewGuineaProvinces/Central
@@ -2051,6 +2063,8 @@ https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/PG/PG-EHG.svg	PapuaNewGuineaProvinces/EasternHighlands
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/PG/PG-EPW.png	PapuaNewGuineaProvinces/Enga
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/PG/PG-GPK.png	PapuaNewGuineaProvinces/Gulf
+https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/PG/PG-HLA.svg	PapuaNewGuineaProvinces/Hela
+https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/PG/PG-JWK.svg	PapuaNewGuineaProvinces/Jiwaka
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/PG/PG-MPM.svg	PapuaNewGuineaProvinces/Madang
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/PG/PG-MRL.svg	PapuaNewGuineaProvinces/Manus
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/PG/PG-MBA.svg	PapuaNewGuineaProvinces/MilneBay
@@ -2179,8 +2193,9 @@ https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/PH/PH-COM.jpg	PhilippinesProvinces/DavaoDeOro
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/PH/PH-DAV.png	PhilippinesProvinces/DavaoDelNorte
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/PH/PH-DAS.jpg	PhilippinesProvinces/DavaoDelSur
+https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/PH/PH-DVO.png	PhilippinesProvinces/DavaoOccidental
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/PH/PH-DAO.svg	PhilippinesProvinces/DavaoOriental
-https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/PH/PH-SUN.svg	PhilippinesProvinces/DinagatIslands
+https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/PH/PH-DIN.png	PhilippinesProvinces/DinagatIslands
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/PH/PH-EAS.png	PhilippinesProvinces/EasternSamar
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/PH/PH-GUI.png	PhilippinesProvinces/Guimaras
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/PH/PH-IFU.png	PhilippinesProvinces/Ifugao
@@ -2195,6 +2210,8 @@ https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/PH/PH-LAS.png	PhilippinesProvinces/LanaoDelSur
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/PH/PH-LEY.png	PhilippinesProvinces/Leyte
 https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Flag_of_Maguindanao_%28province%29.svg/500px-Flag_of_Maguindanao_%28province%29.svg.png	PhilippinesProvinces/Maguindanao
+https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/PH/PH-MGN.png	PhilippinesProvinces/MaguindanaoDelNorte
+https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/PH/PH-MGS.png	PhilippinesProvinces/MaguindanaoDelSur
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/PH/PH-MAD.png	PhilippinesProvinces/Marinduque
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/PH/PH-MAS.png	PhilippinesProvinces/Masbate
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/PH/PH-MSC.svg	PhilippinesProvinces/MisamisOccidental
@@ -2222,6 +2239,7 @@ https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/PH/PH-SLE.png	PhilippinesProvinces/SouthernLeyte
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/PH/PH-SUK.png	PhilippinesProvinces/SultanKudarat
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/PH/PH-SLU.svg	PhilippinesProvinces/Sulu
+https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/PH/PH-SUN.svg	PhilippinesProvinces/SurigaoDelNorte
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/PH/PH-SUR.png	PhilippinesProvinces/SurigaoDelSur
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/PH/PH-TAR.svg	PhilippinesProvinces/Tarlac
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/PH/PH-TAW.png	PhilippinesProvinces/TawiTawi
@@ -2757,6 +2775,7 @@ https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SK/SK-TA.svg	SlovakRegions/TrnavaRegion
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SK/SK-ZI.svg	SlovakRegions/ZilinaRegion
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-001.png	SlovenianMunicipalities/Ajdovscina
+https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-213.svg	SlovenianMunicipalities/Ankaran
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-195.png	SlovenianMunicipalities/Apace
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-002.svg	SlovenianMunicipalities/Beltinci
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-148.png	SlovenianMunicipalities/Benedikt
@@ -2776,6 +2795,7 @@ https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-013.svg	SlovenianMunicipalities/Cerknica
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-014.png	SlovenianMunicipalities/Cerkno
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-153.png	SlovenianMunicipalities/Cerkvenjak
+https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-196.png	SlovenianMunicipalities/Cirkulane
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-015.png	SlovenianMunicipalities/Crensovci
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-016.png	SlovenianMunicipalities/CrnaNaKoroskem
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-017.svg	SlovenianMunicipalities/Crnomelj
@@ -2794,6 +2814,7 @@ https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-026.svg	SlovenianMunicipalities/Duplek
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-027.svg	SlovenianMunicipalities/GorenjaVasPoljane
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-028.png	SlovenianMunicipalities/Gorisnica
+https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-207.png	SlovenianMunicipalities/Gorje
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-029.svg	SlovenianMunicipalities/GornjaRadgona
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-030.svg	SlovenianMunicipalities/GornjiGrad
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-031.png	SlovenianMunicipalities/GornjiPetrovci
@@ -2822,6 +2843,7 @@ https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-049.png	SlovenianMunicipalities/Komen
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-164.png	SlovenianMunicipalities/Komenda
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-050.svg	SlovenianMunicipalities/Koper
+https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-197.png	SlovenianMunicipalities/KostanjevicaNaKrki
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-165.png	SlovenianMunicipalities/Kostel
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-051.png	SlovenianMunicipalities/Kozje
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-052.svg	SlovenianMunicipalities/Kranj
@@ -2837,6 +2859,7 @@ https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-061.svg	SlovenianMunicipalities/Ljubljana
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-062.png	SlovenianMunicipalities/Ljubno
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-063.png	SlovenianMunicipalities/Ljutomer
+https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-208.svg	SlovenianMunicipalities/LogDragomer
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-064.png	SlovenianMunicipalities/Logatec
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-065.png	SlovenianMunicipalities/LoskaDolina
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-066.png	SlovenianMunicipalities/LoskiPotok
@@ -2844,6 +2867,7 @@ https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-067.png	SlovenianMunicipalities/Luce
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-068.png	SlovenianMunicipalities/Lukovica
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-069.svg	SlovenianMunicipalities/Majsperk
+https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-198.png	SlovenianMunicipalities/Makole
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-070.svg	SlovenianMunicipalities/Maribor
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-168.svg	SlovenianMunicipalities/Markovci
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-071.svg	SlovenianMunicipalities/Medvode
@@ -2852,8 +2876,10 @@ https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-074.png	SlovenianMunicipalities/Mezica
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-169.png	SlovenianMunicipalities/MiklavzNaDravskemPolju
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-075.png	SlovenianMunicipalities/MirenKostanjevica
+https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-212.png	SlovenianMunicipalities/Mirna
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-170.png	SlovenianMunicipalities/MirnaPec
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-076.png	SlovenianMunicipalities/Mislinja
+https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-199.png	SlovenianMunicipalities/MokronogTrebelno
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-077.png	SlovenianMunicipalities/Moravce
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-078.png	SlovenianMunicipalities/MoravskeToplice
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-079.png	SlovenianMunicipalities/Mozirje
@@ -2866,12 +2892,14 @@ https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-086.png	SlovenianMunicipalities/Odranci
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-171.png	SlovenianMunicipalities/Oplotnica
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-087.png	SlovenianMunicipalities/Ormoz
+https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-088.png	SlovenianMunicipalities/Osilnica
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-089.png	SlovenianMunicipalities/Pesnica
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-090.svg	SlovenianMunicipalities/Piran
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-091.png	SlovenianMunicipalities/Pivka
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-092.png	SlovenianMunicipalities/Podcetrtek
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-172.svg	SlovenianMunicipalities/Podlehnik
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-093.png	SlovenianMunicipalities/Podvelka
+https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-200.svg	SlovenianMunicipalities/Poljcane
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-173.png	SlovenianMunicipalities/Polzela
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-094.svg	SlovenianMunicipalities/Postojna
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-174.png	SlovenianMunicipalities/Prebold
@@ -2886,6 +2914,8 @@ https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-102.png	SlovenianMunicipalities/Radovljica
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-103.png	SlovenianMunicipalities/RavneNaKoroskem
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-176.png	SlovenianMunicipalities/Razkrizje
+https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-209.png	SlovenianMunicipalities/RecicaObSavinji
+https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-201.png	SlovenianMunicipalities/RenceVogrsko
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-104.svg	SlovenianMunicipalities/Ribnica
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-177.png	SlovenianMunicipalities/RibnicaNaPohorju
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-106.svg	SlovenianMunicipalities/RogaskaSlatina
@@ -2900,6 +2930,7 @@ https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-118.png	SlovenianMunicipalities/Sentilj
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-119.png	SlovenianMunicipalities/Sentjernej
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-120.png	SlovenianMunicipalities/SentjurPriCelju
+https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-211.svg	SlovenianMunicipalities/Sentrupert
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-110.png	SlovenianMunicipalities/Sevnica
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-111.png	SlovenianMunicipalities/Sezana
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-121.png	SlovenianMunicipalities/Skocjan
@@ -2909,17 +2940,24 @@ https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-113.png	SlovenianMunicipalities/SlovenskaBistrica
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-114.png	SlovenianMunicipalities/SlovenskeKonjice
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-124.png	SlovenianMunicipalities/SmarjePriJelsah
+https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-206.svg	SlovenianMunicipalities/SmarjeskeToplice
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-194.png	SlovenianMunicipalities/SmartnoInLitiji
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-125.svg	SlovenianMunicipalities/SmartnoObPaki
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-179.png	SlovenianMunicipalities/Sodrazica
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-180.png	SlovenianMunicipalities/Solcava
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-126.png	SlovenianMunicipalities/Sostanj
+https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-202.png	SlovenianMunicipalities/SredisceObDravi
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-115.png	SlovenianMunicipalities/Starse
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-127.png	SlovenianMunicipalities/Store
+https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-203.png	SlovenianMunicipalities/Straza
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-181.png	SlovenianMunicipalities/SvetaAna
+https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-204.svg	SlovenianMunicipalities/SvetaTrojicaVSlovenskihGoricah
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-182.png	SlovenianMunicipalities/SvetiAndrazVSlovenskihGoricah
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-116.png	SlovenianMunicipalities/SvetiJurij
+https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-210.png	SlovenianMunicipalities/SvetiJurijVSlovenskihGoricah
+https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-205.png	SlovenianMunicipalities/SvetiTomaz
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-184.png	SlovenianMunicipalities/Tabor
+https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-010.png	SlovenianMunicipalities/Tisina
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-128.svg	SlovenianMunicipalities/Tolmin
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-129.png	SlovenianMunicipalities/Trbovlje
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-130.png	SlovenianMunicipalities/Trebnje
@@ -2939,8 +2977,8 @@ https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-189.png	SlovenianMunicipalities/Vransko
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-140.png	SlovenianMunicipalities/Vrhnika
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-141.png	SlovenianMunicipalities/Vuzenica
+https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-142.png	SlovenianMunicipalities/ZagorjeObSavi
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-190.png	SlovenianMunicipalities/Zalec
-https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-142.png	SlovenianMunicipalities/Zasavska
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-143.png	SlovenianMunicipalities/Zavrc
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-146.png	SlovenianMunicipalities/Zelezniki
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SI/SI-191.png	SlovenianMunicipalities/Zetale
@@ -2957,6 +2995,7 @@ https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SB/SB-ML.svg	SolomonIslandsProvinces/Malaita
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SB/SB-RB.svg	SolomonIslandsProvinces/RennellAndBellona
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SB/SB-TE.svg	SolomonIslandsProvinces/Temotu
+https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SB/SB-WE.png	SolomonIslandsProvinces/Western
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SO/SO-BK.svg	SomaliaRegions/Bakool
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SO/SO-BN.svg	SomaliaRegions/Banaadir
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SO/SO-BR.svg	SomaliaRegions/Bari
@@ -3059,7 +3098,8 @@ https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SD/SD-GZ.png	SudanStates/AlJazirah
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SD/SD-GD.png	SudanStates/AlQadarif
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SD/SD-NB.png	SudanStates/BlueNile
-https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SD/SD-DE.png	SudanStates/CentralDarfur
+https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SD/SD-DC.png	SudanStates/CentralDarfur
+https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SD/SD-DE.png	SudanStates/EastDarfur
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SD/SD-KA.png	SudanStates/Kassala
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SD/SD-KH.png	SudanStates/Khartoum
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SD/SD-DN.png	SudanStates/NorthDarfur
@@ -3070,7 +3110,8 @@ https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SD/SD-SI.png	SudanStates/Sennar
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SD/SD-DS.png	SudanStates/SouthDarfur
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SD/SD-KS.png	SudanStates/SouthKordofan
-https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SD/SD-DW.png	SudanStates/WestSoudan
+https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SD/SD-DW.png	SudanStates/WestDarfur
+https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SD/SD-GK.png	SudanStates/WestKordofan
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SD/SD-NW.png	SudanStates/WhiteNile
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SE/SE-K.svg	SwedishCounties/Blekinge
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/SE/SE-W.svg	SwedishCounties/Dalarna
@@ -3128,6 +3169,7 @@ https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/TW/TW-KHH.svg	TaiwanCounties/KaohsiungCity
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/TW/TW-KEE.svg	TaiwanCounties/KeelungCity
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/TW/TW-KIN.svg	TaiwanCounties/Kinmen
+https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/TW/TW-LIE.svg	TaiwanCounties/Lienchiang
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/TW/TW-MIA.svg	TaiwanCounties/Miaoli
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/TW/TW-NAN.svg	TaiwanCounties/Nantou
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/TW/TW-NWT.svg	TaiwanCounties/NewTaipei
@@ -3345,6 +3387,7 @@ https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/US/US-CO.svg	USStates/Colorado
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/US/US-CT.svg	USStates/Connecticut
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/US/US-DE.svg	USStates/Delaware
+https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/US/US-DC.svg	USStates/DistrictOfColumbia
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/US/US-FL.svg	USStates/Florida
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/US/US-GA.svg	USStates/Georgia
 https://raw.githubusercontent.com/amckenna41/iso3166-flags/main/iso3166-2-flags/US/US-HI.svg	USStates/Hawaii

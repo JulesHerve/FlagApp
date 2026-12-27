@@ -2,7 +2,7 @@
   "id": "id-provinces",
   "generated": true,
   "title": "Indonesia — Provinces",
-  "subtitle": "33 provinces",
+  "subtitle": "34 provinces",
   "category": "subnational",
   "country": "ID",
   "group": "Provinces",
@@ -88,5 +88,17 @@
     "ID-BB": {
       "name": "Bangka Belitung Islands"
     }
-  }
+  },
+  "extras": [
+    {
+      "id": "ID-KU",
+      "name": "North Kalimantan",
+      "point": [
+        3.1,
+        116.4
+      ],
+      "difficulty": 3,
+      "note": "Split from East Kalimantan in 2012."
+    }
+  ]
 }

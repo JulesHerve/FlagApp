@@ -2,7 +2,7 @@
   "id": "tw-counties-cities",
   "generated": true,
   "title": "Taiwan — Counties & Cities",
-  "subtitle": "21 counties & cities",
+  "subtitle": "22 counties & cities",
   "category": "subnational",
   "country": "TW",
   "group": "Counties & Cities",
@@ -44,5 +44,21 @@
     "TW-NWT": {
       "name": "New Taipei"
     }
-  }
+  },
+  "extras": [
+    {
+      "id": "TW-LIE",
+      "name": "Lienchiang",
+      "point": [
+        26.157,
+        119.94
+      ],
+      "difficulty": 3,
+      "note": "The Matsu Islands, just off China's coast.",
+      "aliases": [
+        "Matsu",
+        "Matsu Islands"
+      ]
+    }
+  ]
 }

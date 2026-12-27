@@ -112,7 +112,7 @@ function SignedIn() {
             <Text style={[styles.avatarText, { color: palette.onTint }]}>{initials(profile?.name ?? null)}</Text>
           </View>
           <View style={{ flex: 1, gap: 2 }}>
-            <Text style={[styles.meName, { color: palette.text }]}>{profile?.name ?? 'Choose a display name'}</Text>
+            <Text style={[styles.meName, { color: palette.text }]}>{profile?.name ?? 'Spin for a display name'}</Text>
             <Caption>{profile?.name ? 'See your profile as friends see it' : 'Needed for the leaderboard and friends'}</Caption>
           </View>
           <Icon name="chevronRight" size={14} color={palette.tertiaryText} />
@@ -149,7 +149,7 @@ function SignedIn() {
             onChange={setScope}
           />
           {!profile?.name ? (
-            <Caption>Choose a display name to appear on the board.</Caption>
+            <Caption>Spin for a display name to appear on the board.</Caption>
           ) : (
             <LeaderboardList
               board={board}

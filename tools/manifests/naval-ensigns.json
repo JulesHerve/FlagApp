@@ -251,6 +251,18 @@
       "note": "The naval ensign of Finland."
     },
     {
+      "id": "FRANCE",
+      "name": "Navy of France",
+      "difficulty": 1,
+      "flagUrl": "flags/FrenchNavalEnsign.svg",
+      "aliases": [
+        "France Navy",
+        "France",
+        "Marine nationale"
+      ],
+      "note": "The naval ensign of France: the tricolour with stripes of 30:33:37, so they look equal in the wind."
+    },
+    {
       "id": "GHANA",
       "name": "Navy of Ghana",
       "difficulty": 2,

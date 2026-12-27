@@ -11,9 +11,9 @@ import { Mastery, masteryOf } from './srs';
 // MARK: - Display names
 
 /**
- * Display names are two words picked from these lists ("Crimson Pennant"), so nobody can
- * put anything rude on the leaderboard. firestore.rules has the same lists and refuses any
- * other name; a test keeps the two in step.
+ * Display names are two words from these lists ("Crimson Pennant"), 2,304 in all. A wheel
+ * (lib/nameWheel.ts) picks yours, so nobody can put anything rude on the leaderboard.
+ * firestore.rules has the same lists and refuses any other name; a test keeps the two in step.
  */
 export const NAME_ADJECTIVES = [
   'Arctic', 'Azure', 'Bold', 'Brave', 'Bright', 'Calm', 'Clever', 'Coastal', 'Cosmic', 'Crimson',

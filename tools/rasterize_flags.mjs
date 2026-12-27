@@ -8,6 +8,9 @@
 //   - https://github.com/fonttools/region-flags (replacements where the above are wrong)
 //   - tools/flags/*.svg (hand-checked replacements where no collection has the flag)
 // The collections gather flags from Wikimedia Commons. Inputs may be SVG, PNG or JPEG.
+//
+// --missing draws only the flags that have no PNG yet, so adding a few doesn't download them
+// all. Delete a PNG first if its source has changed.
 import crypto from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -17,6 +20,7 @@ const here = path.dirname(new URL(import.meta.url).pathname);
 const outDir = path.join(here, "..", "flaggapp", "assets", "flags");
 const cacheDir = path.join(here, ".cache", "flag-files");
 const width = 480;
+const onlyMissing = process.argv.includes("--missing");
 
 // Each line: "<source URL>\t<Folder/PlaceName>".
 const flags = (await fs.readFile(path.join(here, "flags_needed.txt"), "utf8"))
@@ -48,7 +52,16 @@ async function download(url) {
   }
 }
 
+const drawn = new Set();
+
 async function render([url, name]) {
+  if (onlyMissing) {
+    const existing = path.join(outDir, `${name}.png`);
+    try {
+      await fs.access(existing);
+      return existing;
+    } catch {}
+  }
   const source = await download(url);
   const output = path.join(outDir, `${name}.png`);
   await fs.mkdir(path.dirname(output), { recursive: true });
@@ -61,6 +74,7 @@ async function render([url, name]) {
     .resize({ width, withoutEnlargement: !isSvg })
     .png({ compressionLevel: 9, palette: true, quality: 95 })
     .toFile(output);
+  drawn.add(output);
   return output;
 }
 
@@ -101,18 +115,19 @@ const thumbs = [];
 for (const file of written) {
   const pixels = await sharp(file).flatten({ background: "#ffffff" })
     .resize(24, 16, { fit: "fill" }).removeAlpha().raw().toBuffer();
-  thumbs.push([path.relative(outDir, file).replace(/\.png$/, ""), pixels]);
+  thumbs.push([path.relative(outDir, file).replace(/\.png$/, ""), pixels, drawn.has(file)]);
 }
 const similar = [];
 for (let i = 0; i < thumbs.length; i++) {
   for (let j = i + 1; j < thumbs.length; j++) {
+    if (onlyMissing && !thumbs[i][2] && !thumbs[j][2]) continue;
     let d = 0;
     for (let k = 0; k < thumbs[i][1].length; k++) d += Math.abs(thumbs[i][1][k] - thumbs[j][1][k]);
     if (d / thumbs[i][1].length < 3) similar.push(`${thumbs[i][0]} ~ ${thumbs[j][0]}`);
   }
 }
 
-console.log(`rendered ${written.size}/${flags.length} flags to ${outDir}`);
+console.log(`rendered ${drawn.size} flags; ${written.size}/${flags.length} are in ${outDir}`);
 if (similar.length) {
   console.log(`\n${similar.length} pairs of near-identical flags (check each is really the same design):`);
   for (const pair of similar) console.log("  " + pair);

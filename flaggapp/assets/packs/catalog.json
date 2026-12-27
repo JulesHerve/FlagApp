@@ -277,7 +277,7 @@
      "title": "Moldova — Districts",
      "subtitle": "Districts, municipalities and autonomous units",
      "country": "MD",
-     "regionCount": 36,
+     "regionCount": 37,
      "available": true,
      "countryFlag": "Countries/Moldova"
     },
@@ -288,7 +288,7 @@
      "title": "Montenegro — Municipalities",
      "subtitle": "Municipalities of Montenegro",
      "country": "ME",
-     "regionCount": 21,
+     "regionCount": 24,
      "available": true,
      "countryFlag": "Countries/Montenegro"
     },
@@ -396,9 +396,9 @@
      "niche": 91,
      "level": 5,
      "title": "Slovenia — Municipalities",
-     "subtitle": "Municipalities of Slovenia",
+     "subtitle": "All 212 municipalities of Slovenia",
      "country": "SI",
-     "regionCount": 192,
+     "regionCount": 212,
      "available": true,
      "countryFlag": "Countries/Slovenia"
     },
@@ -656,9 +656,9 @@
      "niche": 68,
      "level": 4,
      "title": "Panama — Provinces & Indigenous Regions",
-     "subtitle": "12 provinces & indigenous regions",
+     "subtitle": "14 provinces & indigenous regions",
      "country": "PA",
-     "regionCount": 12,
+     "regionCount": 14,
      "available": true,
      "countryFlag": "Countries/Panama"
     },
@@ -678,9 +678,9 @@
      "niche": 16,
      "level": 1,
      "title": "United States — States",
-     "subtitle": "All 50 states",
+     "subtitle": "All 50 states and the District of Columbia",
      "country": "US",
-     "regionCount": 50,
+     "regionCount": 51,
      "available": true,
      "countryFlag": "Countries/UnitedStates"
     },
@@ -856,9 +856,9 @@
      "niche": 56,
      "level": 3,
      "title": "Indonesia — Provinces",
-     "subtitle": "33 provinces",
+     "subtitle": "34 provinces",
      "country": "ID",
-     "regionCount": 33,
+     "regionCount": 34,
      "available": true,
      "countryFlag": "Countries/Indonesia"
     },
@@ -933,9 +933,9 @@
      "niche": 72,
      "level": 4,
      "title": "Philippines — Provinces",
-     "subtitle": "83 provinces",
+     "subtitle": "84 provinces, old and new",
      "country": "PH",
-     "regionCount": 80,
+     "regionCount": 84,
      "available": true,
      "countryFlag": "Countries/Philippines"
     },
@@ -967,8 +967,8 @@
      "niche": 60,
      "level": 4,
      "title": "Taiwan — Counties & Cities",
-     "subtitle": "21 counties & cities",
-     "regionCount": 21,
+     "subtitle": "22 counties & cities",
+     "regionCount": 22,
      "available": true,
      "countryFlag": "PartiallyRecognised/Taiwan"
     },
@@ -1099,9 +1099,9 @@
      "niche": 62,
      "level": 4,
      "title": "Ethiopia — Regional States & Administrations",
-     "subtitle": "11 regional states & administrations",
+     "subtitle": "13 regional states & administrations",
      "country": "ET",
-     "regionCount": 11,
+     "regionCount": 13,
      "available": true,
      "countryFlag": "Countries/Ethiopia"
     },
@@ -1121,9 +1121,9 @@
      "niche": 74,
      "level": 4,
      "title": "Liberia — Counties",
-     "subtitle": "13 counties",
+     "subtitle": "All 15 counties",
      "country": "LR",
-     "regionCount": 13,
+     "regionCount": 15,
      "available": true,
      "countryFlag": "Countries/Liberia"
     },
@@ -1176,9 +1176,9 @@
      "niche": 70,
      "level": 4,
      "title": "Sudan — States",
-     "subtitle": "16 states",
+     "subtitle": "All 18 states",
      "country": "SD",
-     "regionCount": 16,
+     "regionCount": 18,
      "available": true,
      "countryFlag": "Countries/Sudan"
     },
@@ -1249,9 +1249,9 @@
      "niche": 72,
      "level": 4,
      "title": "Papua New Guinea — Provinces",
-     "subtitle": "20 provinces",
+     "subtitle": "22 provinces",
      "country": "PG",
-     "regionCount": 20,
+     "regionCount": 22,
      "available": true,
      "countryFlag": "Countries/PapuaNewGuinea"
     },
@@ -1260,9 +1260,9 @@
      "niche": 80,
      "level": 5,
      "title": "Solomon Islands — Provinces",
-     "subtitle": "9 provinces",
+     "subtitle": "All 10 provinces",
      "country": "SB",
-     "regionCount": 9,
+     "regionCount": 10,
      "available": true,
      "countryFlag": "Countries/SolomonIslands"
     },
@@ -1468,7 +1468,7 @@
      "level": 3,
      "title": "Naval Ensigns",
      "subtitle": "The flags navies fly at sea",
-     "regionCount": 67,
+     "regionCount": 68,
      "available": true,
      "hasMap": false,
      "countryFlag": "NavalEnsigns/NavyOfTheUnitedKingdom"
@@ -1556,5 +1556,5 @@
    ]
   }
  ],
- "rankedFlags": 3457
+ "rankedFlags": 3500
 }

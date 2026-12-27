@@ -610,6 +610,8 @@ def select_admin1(manifest, source, report):
       groupMap     maps that field's values to region keys ("." becomes "-" by default)
       absorbTypes  NE types merged into the region that surrounds them (e.g. urban counties)
       reassign     [{"from", "to", "near": [lat, lon]}] fixes a feature with a duplicated code
+      split        [{"from", "to", "near": [lat, lon]}] makes the part of a region (an island)
+                   around a point its own region, for places that split after the map was drawn
       includeTypes keep only these NE types; extraCodes / exclude add or drop NE codes
     """
     country = manifest["country_filter"]
@@ -666,6 +668,22 @@ def select_admin1(manifest, source, report):
     members = {}
     for key, feat in kept:
         members.setdefault(key, []).append(feat)
+    for rule in manifest.get("split", []):
+        lat, lon = rule["near"]
+        whole = members[rule["from"]]
+        moved = []
+        for i, feat in enumerate(whole):
+            parts = polygons_of(feat["geometry"])
+            part = [p for p in parts if point_in_polygons(lon, lat, [p])]
+            if part:
+                rest = [p for p in parts if p not in part]
+                whole[i] = {**feat, "geometry": {"type": "MultiPolygon", "coordinates": rest}}
+                moved.append({"type": "Feature", "properties": {"iso_a2": country, "name": rule["to"]},
+                              "geometry": {"type": "MultiPolygon", "coordinates": part}})
+        if moved:
+            members[rule["to"]] = moved
+        else:
+            report.append(f"[{manifest['id']}] split: no part of {rule['from']} is at {rule['near']}")
     return sorted(members.items())
 
 

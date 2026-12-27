@@ -2,7 +2,7 @@
   "id": "lr-counties",
   "generated": true,
   "title": "Liberia — Counties",
-  "subtitle": "13 counties",
+  "subtitle": "All 15 counties",
   "category": "subnational",
   "country": "LR",
   "group": "Counties",
@@ -17,18 +17,19 @@
   "matchNames": true,
   "missingFlags": "allow",
   "wikidataFallback": false,
-  "exclude": [
-    "LR-X1~",
-    "LR-X2~"
-  ],
+  "exclude": [],
   "ignoredWords": [
     "counties",
     "of",
     "the"
   ],
   "overrides": {
-    "LR-X1~": {
+    "LR-GP": {
       "name": "Gbarpolu"
     }
+  },
+  "codeMap": {
+    "LR-X1~": "LR-GP",
+    "LR-X2~": "LR-RG"
   }
 }

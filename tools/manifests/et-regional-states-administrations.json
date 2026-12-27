@@ -2,7 +2,7 @@
   "id": "et-regional-states-administrations",
   "generated": true,
   "title": "Ethiopia — Regional States & Administrations",
-  "subtitle": "11 regional states & administrations",
+  "subtitle": "13 regional states & administrations",
   "category": "subnational",
   "country": "ET",
   "group": "Regional States & Administrations",
@@ -35,5 +35,31 @@
     "ET-SN": {
       "note": "Split into Sidama, South West Ethiopia, South Ethiopia and Central Ethiopia between 2020 and 2023."
     }
-  }
+  },
+  "extras": [
+    {
+      "id": "ET-SI",
+      "name": "Sidama",
+      "point": [
+        6.74,
+        38.43
+      ],
+      "difficulty": 3,
+      "note": "Split from the Southern region in 2020."
+    },
+    {
+      "id": "ET-SW",
+      "name": "South West Ethiopia Peoples",
+      "point": [
+        7.0,
+        36.2
+      ],
+      "difficulty": 3,
+      "note": "Split from the Southern region in 2021.",
+      "aliases": [
+        "South West Ethiopia",
+        "Southwest Ethiopia Peoples"
+      ]
+    }
+  ]
 }

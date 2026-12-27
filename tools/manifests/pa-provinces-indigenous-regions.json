@@ -2,7 +2,7 @@
   "id": "pa-provinces-indigenous-regions",
   "generated": true,
   "title": "Panama — Provinces & Indigenous Regions",
-  "subtitle": "12 provinces & indigenous regions",
+  "subtitle": "14 provinces & indigenous regions",
   "category": "subnational",
   "country": "PA",
   "group": "Provinces & Indigenous Regions",
@@ -38,5 +38,34 @@
     "PA-NB": {
       "name": "Ngöbe-Buglé Comarca"
     }
-  }
+  },
+  "extras": [
+    {
+      "id": "PA-10",
+      "name": "Panamá Oeste",
+      "point": [
+        8.75,
+        -79.9
+      ],
+      "difficulty": 3,
+      "note": "Split from Panamá Province in 2014.",
+      "aliases": [
+        "West Panama"
+      ]
+    },
+    {
+      "id": "PA-NT",
+      "name": "Naso Tjër Di Comarca",
+      "point": [
+        9.28,
+        -82.73
+      ],
+      "difficulty": 3,
+      "note": "Created in 2020 for the Naso people.",
+      "aliases": [
+        "Naso Tjer Di",
+        "Naso"
+      ]
+    }
+  ]
 }

@@ -2,7 +2,7 @@
   "id": "sb-provinces",
   "generated": true,
   "title": "Solomon Islands — Provinces",
-  "subtitle": "9 provinces",
+  "subtitle": "All 10 provinces",
   "category": "subnational",
   "country": "SB",
   "group": "Provinces",
@@ -27,5 +27,15 @@
     "SB-MK": {
       "name": "Makira-Ulawa"
     }
-  }
+  },
+  "reassign": [
+    {
+      "from": "SB-CH",
+      "to": "SB-WE",
+      "near": [
+        -8.73,
+        157.55
+      ]
+    }
+  ]
 }

@@ -2,7 +2,7 @@
   "id": "pg-provinces",
   "generated": true,
   "title": "Papua New Guinea — Provinces",
-  "subtitle": "20 provinces",
+  "subtitle": "22 provinces",
   "category": "subnational",
   "country": "PG",
   "group": "Provinces",
@@ -37,5 +37,27 @@
         "Autonomous Region of Bougainville"
       ]
     }
-  }
+  },
+  "extras": [
+    {
+      "id": "PG-HLA",
+      "name": "Hela",
+      "point": [
+        -5.85,
+        142.85
+      ],
+      "difficulty": 3,
+      "note": "Split from Southern Highlands in 2012."
+    },
+    {
+      "id": "PG-JWK",
+      "name": "Jiwaka",
+      "point": [
+        -5.86,
+        144.7
+      ],
+      "difficulty": 3,
+      "note": "Split from Western Highlands in 2012."
+    }
+  ]
 }
