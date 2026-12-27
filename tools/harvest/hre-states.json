@@ -210,7 +210,9 @@
    "difficulty": 3,
    "aliases": [
     "Salzburg"
-   ]
+   ],
+   "file": "Flag of Salzburg (state).svg",
+   "note": "The flag of the Austrian state today, with the arms of the archbishopric."
   },
   {
    "name": "County of Tyrol",
@@ -218,7 +220,9 @@
    "difficulty": 3,
    "aliases": [
     "Tyrol"
-   ]
+   ],
+   "file": "Flag of Tirol (state).svg",
+   "note": "The flag of the Austrian state today, with the eagle the county bore."
   },
   {
    "name": "Duchy of Styria",
@@ -226,7 +230,8 @@
    "difficulty": 3,
    "aliases": [
     "Styria"
-   ]
+   ],
+   "file": "Styrian Banner of Arms.svg"
   },
   {
    "name": "Duchy of Carinthia",
@@ -285,7 +290,8 @@
    "aliases": [
     "Oldenburg",
     "County of Oldenburg"
-   ]
+   ],
+   "file": "Civil flag of Oldenburg.svg"
   },
   {
    "name": "Principality of Anhalt",
@@ -293,7 +299,9 @@
    "difficulty": 3,
    "aliases": [
     "Anhalt"
-   ]
+   ],
+   "file": "Flagge Herzogtum Anhalt.svg",
+   "note": "The flag it flew in the 1800s, as the Duchy of Anhalt."
   },
   {
    "name": "Principality of Liechtenstein",
@@ -334,7 +342,8 @@
    "aliases": [
     "Nuremberg",
     "Nürnberg"
-   ]
+   ],
+   "file": "Flag of Nuremberg.svg"
   },
   {
    "name": "Republic of Genoa",
@@ -359,7 +368,9 @@
    "aliases": [
     "Brunswick",
     "Brunswick-Wolfenbüttel"
-   ]
+   ],
+   "file": "Flagge Herzogtum Braunschweig.svg",
+   "note": "The flag it flew in the 1800s, as the Duchy of Brunswick."
   },
   {
    "name": "Duchy of Saxe-Weimar",
@@ -376,7 +387,8 @@
    "difficulty": 3,
    "aliases": [
     "Nassau"
-   ]
+   ],
+   "file": "Flag of the House of Nassau Weilburg.svg"
   }
  ]
 }

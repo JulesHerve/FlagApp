@@ -403,6 +403,16 @@
         "Knights of Malta"
       ],
       "note": "A Catholic order with observer status at the UN."
+    },
+    {
+      "id": "ASEAN",
+      "name": "ASEAN",
+      "difficulty": 2,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/ASEAN_Flag_2026.svg/500px-ASEAN_Flag_2026.svg.png",
+      "aliases": [
+        "Association of Southeast Asian Nations"
+      ],
+      "note": "Association of Southeast Asian Nations. The flag gained an eleventh rice stalk in November 2026, for Timor-Leste."
     }
   ]
 }

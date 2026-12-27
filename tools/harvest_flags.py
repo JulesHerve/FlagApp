@@ -407,6 +407,8 @@ def harvest_fixes(path):
             o = manifest.setdefault("overrides", {}).setdefault(p["key"], {})
             o["flagUrl"] = url
             o.pop("excludeFromQuiz", None)
+            if p.get("excludeFromQuiz"):
+                o["excludeFromQuiz"] = True
             if p.get("note"):
                 o["note"] = p["note"]
             elif "no flag" in o.get("note", "").lower() or "tricolour" in o.get("note", ""):

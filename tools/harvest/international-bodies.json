@@ -56,13 +56,11 @@
   {
    "name": "ASEAN",
    "difficulty": 2,
-   "note": "Association of Southeast Asian Nations.",
+   "note": "Association of Southeast Asian Nations. The flag gained an eleventh rice stalk in November 2026, for Timor-Leste.",
    "aliases": [
     "Association of Southeast Asian Nations"
    ],
-   "files": [
-    "ASEAN Flag.svg"
-   ]
+   "file": "ASEAN Flag 2026.svg"
   },
   {
    "name": "Arab League",

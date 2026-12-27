@@ -638,6 +638,24 @@
    "aliases": [
     "Kutlehar State"
    ]
+  },
+  {
+   "name": "Kolhapur",
+   "difficulty": 3,
+   "aliases": [
+    "Kolhapur State"
+   ],
+   "file": "Kolhapur flag.svg",
+   "excludeFromQuiz": true,
+   "note": "Nearly the same as the flag of Indore, so it isn't asked in quizzes."
+  },
+  {
+   "name": "Kota",
+   "difficulty": 3,
+   "aliases": [
+    "Kota State"
+   ],
+   "file": "Flag of Kotah.svg"
   }
  ]
 }

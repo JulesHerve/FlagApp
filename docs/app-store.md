@@ -70,7 +70,7 @@ Matches `ios.privacyManifests` in `flaggapp/app.json`. In App Store Connect → 
 - Sign-in is optional; the app works fully without an account (5.1.1).
 - In-app account deletion, which also deletes synced data and revokes the Sign in with Apple
   token (5.1.1(v)).
-- Friends has no free text: display names and league names come from approved word lists, which
+- Friends has no free text: display names (from a wheel) and league names come from approved word lists, which
   the server checks (1.2, user-generated content). There is no chat.
 - Privacy manifest (`ios.privacyManifests` in `app.json`); `ios.config.usesNonExemptEncryption: false` (export compliance).
 - Terms of use link: Apple's standard EULA (`AppLinks.termsOfUse`).
@@ -90,7 +90,7 @@ villages. New: add friends, duel them and race up the weekly leaderboard.
 > How deep does your flag knowledge go?
 >
 > Anyone can name France. Flag Hunter takes you past the famous flags, through more than
-> 3,600 of them ranked from "everyone knows it" to "almost nobody has seen it": US states and
+> 3,500 of them ranked from "everyone knows it" to "almost nobody has seen it": US states and
 > Japanese prefectures, Swiss cantons and Brazilian states, all the way down to Slovenian
 > municipalities and Maltese local councils.
 >
@@ -199,7 +199,7 @@ Sign in with Apple, Google or email, under You > Account & settings. It syncs fa
 Demo account: email DEMO_EMAIL / password DEMO_PASSWORD (the app works fully without signing in).
 
 USER-GENERATED CONTENT
-Minimal, and no free text anywhere. Display names and league names are built only from approved word lists (for example "Crimson Pennant"), and the server refuses anything else. Friends are added only by exchanging an 8-character friend code, and requests must be accepted. Removing a friend (on their profile) ends their access to your profile and your duels at once. Profiles show only game stats and are visible only to friends; the leaderboard shows display names and scores.
+Minimal, and no free text anywhere. Display names come from a wheel the player spins, which picks from 2,304 approved names (for example "Crimson Pennant"); league names are built from the same approved words. The server refuses anything else. Friends are added only by exchanging an 8-character friend code, and requests must be accepted. Removing a friend (on their profile) ends their access to your profile and your duels at once. Profiles show only game stats and are visible only to friends; the leaderboard shows display names and scores.
 
 EXTERNAL SERVICES
 - Firebase Authentication and Cloud Firestore (Google): sign-in, syncing and Friends, only when signed in.
@@ -220,7 +220,7 @@ Recorded on an iPhone: launch the app, welcome screen, Today, a Learn quiz, Atla
 **The recording** (Control Centre → Screen Recording on the iPhone, with the TestFlight build)
 should begin at launching the app and show, in this order: welcome screen → Today → Learn → open a
 pack → play a quiz → Atlas → Favourites → You → Account & settings → sign in with Apple →
-Friends → choose a display name → leaderboard → a duel → Account & settings → Delete account. A
+Friends → spin the wheel for a display name → leaderboard → a duel → Account & settings → Delete account. A
 few minutes is enough.
 
 **The demo account** needs a friend for the reviewer to see Friends working: make a second

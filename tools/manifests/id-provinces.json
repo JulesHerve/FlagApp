@@ -2,7 +2,7 @@
   "id": "id-provinces",
   "generated": true,
   "title": "Indonesia — Provinces",
-  "subtitle": "34 provinces",
+  "subtitle": "38 provinces",
   "category": "subnational",
   "country": "ID",
   "group": "Provinces",
@@ -99,6 +99,62 @@
       ],
       "difficulty": 3,
       "note": "Split from East Kalimantan in 2012."
+    },
+    {
+      "id": "ID-PE",
+      "name": "Highland Papua",
+      "point": [
+        -4.1,
+        139.0
+      ],
+      "difficulty": 3,
+      "note": "Split from Papua in 2022.",
+      "aliases": [
+        "Papua Pegunungan"
+      ],
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Flag_of_Highland_Papua.svg/500px-Flag_of_Highland_Papua.svg.png"
+    },
+    {
+      "id": "ID-PS",
+      "name": "South Papua",
+      "point": [
+        -7.2,
+        139.5
+      ],
+      "difficulty": 3,
+      "note": "Split from Papua in 2022.",
+      "aliases": [
+        "Papua Selatan"
+      ],
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Flag_of_South_Papua.svg/500px-Flag_of_South_Papua.svg.png"
+    },
+    {
+      "id": "ID-PD",
+      "name": "Southwest Papua",
+      "point": [
+        -1.1,
+        131.9
+      ],
+      "difficulty": 3,
+      "note": "Split from West Papua in 2022.",
+      "aliases": [
+        "Papua Barat Daya"
+      ],
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Flag_of_Southwest_Papua.svg/500px-Flag_of_Southwest_Papua.svg.png"
+    },
+    {
+      "id": "ID-PT",
+      "name": "Central Papua",
+      "point": [
+        -3.8,
+        136.2
+      ],
+      "difficulty": 3,
+      "note": "Split from Papua in 2022.",
+      "aliases": [
+        "Papua Tengah"
+      ],
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Flag_of_Central_Papua_Province.svg/500px-Flag_of_Central_Papua_Province.svg.png"
     }
   ]
 }

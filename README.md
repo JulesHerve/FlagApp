@@ -48,7 +48,7 @@ open ios/FlagHunter.xcworkspace     # set your Team for both targets, then press
 ## What's in the app
 
 <!-- packs:start -->
-**120 packs and 3,629 flags** (3,457 distinct ranked flags), built from open data by the pipeline in `tools/`. Flag images live in one folder per pack under `flaggapp/assets/flags/`. Packs marked *no map* are quizzed without the Find on Map mode. Packs planned but not built yet are listed in [docs/planned-packs.md](docs/planned-packs.md); the app doesn't show them.
+**120 packs and 3,689 flags** (3,516 distinct ranked flags), built from open data by the pipeline in `tools/`. Flag images live in one folder per pack under `flaggapp/assets/flags/`. Packs marked *no map* are quizzed without the Find on Map mode. Packs planned but not built yet are listed in [docs/planned-packs.md](docs/planned-packs.md).
 
 <details><summary><b>Current National: 4 packs, 259 flags</b></summary>
 
@@ -63,7 +63,7 @@ open ios/FlagHunter.xcworkspace     # set your Team for both targets, then press
 
 </details>
 
-<details><summary><b>Subnational — Europe: 40 packs, 1,096 flags</b></summary>
+<details><summary><b>Subnational — Europe: 40 packs, 1,121 flags</b></summary>
 
 | Pack | Flags | Level | Flag folder |
 | --- | --- | --- | --- |
@@ -85,8 +85,8 @@ open ios/FlagHunter.xcworkspace     # set your Team for both targets, then press
 | Liechtenstein — Municipalities | 11 | Singular | `LiechtensteinMunicipalities` |
 | Lithuania — Counties | 10 | Deep cut | `LithuanianCounties` |
 | Malta — Local Councils | 68 | Singular | `MalteseLocalCouncils` |
-| Moldova — Districts | 36 | Singular | `Breakaway`, `MoldovanDistricts` |
-| Montenegro — Municipalities | 21 | Deep cut | `MontenegrinMunicipalities` |
+| Moldova — Districts | 37 | Singular | `Breakaway`, `MoldovanDistricts` |
+| Montenegro — Municipalities | 24 | Deep cut | `MontenegrinMunicipalities` |
 | Netherlands — Provinces | 15 | Niche | `DutchProvinces` |
 | North Macedonia — Municipalities | 80 | Singular | `NorthMacedonianMunicipalities` |
 | Norway — Counties | 15 | Niche | `NorwegianCounties` |
@@ -96,7 +96,7 @@ open ios/FlagHunter.xcworkspace     # set your Team for both targets, then press
 | Russia — Federal Subjects | 83 | Niche | `Peoples`, `RussianFederalSubjects` |
 | San Marino — Castelli | 9 | Singular | `SanMarineseCastelli` |
 | Slovakia — Regions | 8 | Deep cut | `SlovakRegions` |
-| Slovenia — Municipalities | 192 | Singular | `SlovenianMunicipalities` |
+| Slovenia — Municipalities | 212 | Singular | `SlovenianMunicipalities` |
 | Spain — Autonomous Communities | 19 | Regional | `SpanishAutonomousCommunities` |
 | Sweden — Counties | 21 | Niche | `SwedishCounties` |
 | Switzerland — Cantons | 26 | Regional | `SwissCantons` |
@@ -105,14 +105,14 @@ open ios/FlagHunter.xcworkspace     # set your Team for both targets, then press
 | Bosnia and Herzegovina — Entities & Cantons *(no map)* | 12 | Deep cut | `BosniaCantons`, `Breakaway` |
 | Latvia — Municipalities *(no map)* | 43 | Singular | `LatviaMunicipalities` |
 | Serbia — Cities & Municipalities *(no map)* | 41 | Deep cut | `SerbiaCities` |
-| United Kingdom — Counties *(no map)* | 59 | Niche | `UKCounties` |
+| United Kingdom — Counties *(no map)* | 60 | Niche | `UKCounties` |
 | Channel Islands Parishes *(no map)* | 21 | Deep cut | `ChannelIslands`, `Territories` |
 
 *Coming soon:* Bulgaria — Provinces, Cyprus — Districts, Greece — Regions, Iceland — Regions, Luxembourg — Cantons.
 
 </details>
 
-<details><summary><b>Subnational — North America: 10 packs, 200 flags</b></summary>
+<details><summary><b>Subnational — North America: 10 packs, 203 flags</b></summary>
 
 | Pack | Flags | Level | Flag folder |
 | --- | --- | --- | --- |
@@ -123,9 +123,9 @@ open ios/FlagHunter.xcworkspace     # set your Team for both targets, then press
 | Honduras — Departments | 18 | Deep cut | `HondurasDepartments` |
 | Mexico — States | 32 | Niche | `MexicoStates` |
 | Nicaragua — Departments & Autonomous Regions | 17 | Deep cut | `NicaraguaDepartments` |
-| Panama — Provinces & Indigenous Regions | 12 | Deep cut | `ColombiaDepartments`, `PanamaProvinces` |
+| Panama — Provinces & Indigenous Regions | 14 | Deep cut | `ColombiaDepartments`, `PanamaProvinces` |
 | Trinidad and Tobago — Regions & Boroughs | 15 | Deep cut | `TrinidadAndTobagoRegions` |
-| United States — States | 50 | Known | `USStates` |
+| United States — States | 51 | Known | `USStates` |
 
 *Coming soon:* US — City Flags.
 
@@ -149,23 +149,23 @@ open ios/FlagHunter.xcworkspace     # set your Team for both targets, then press
 
 </details>
 
-<details><summary><b>Subnational — Asia: 15 packs, 374 flags</b></summary>
+<details><summary><b>Subnational — Asia: 15 packs, 384 flags</b></summary>
 
 | Pack | Flags | Level | Flag folder |
 | --- | --- | --- | --- |
 | Bahrain — Governorates | 4 | Deep cut | `BahrainGovernorates` |
 | Georgia — Regions & Autonomous Republics | 12 | Deep cut | `Disputed`, `GeorgiaRegions` |
-| Indonesia — Provinces | 33 | Niche | `IndonesiaProvinces` |
+| Indonesia — Provinces | 38 | Niche | `IndonesiaProvinces` |
 | Japan — Prefectures | 47 | Regional | `JapanesePrefectures` |
 | Kyrgyzstan — Regions | 8 | Deep cut | `KyrgyzstanRegions` |
 | Malaysia — States & Federal Territories | 16 | Niche | `MalaysiaStates` |
 | Mongolia — Provinces | 22 | Deep cut | `MongoliaProvinces` |
 | Myanmar — Regions & States | 14 | Deep cut | `MyanmarRegions` |
 | Pakistan — Provinces & Territories | 7 | Niche | `PakistanProvinces` |
-| Philippines — Provinces | 80 | Deep cut | `PhilippinesProvinces` |
+| Philippines — Provinces | 84 | Deep cut | `PhilippinesProvinces` |
 | South Korea — Provinces & Cities | 17 | Niche | `SouthKoreaProvinces` |
 | Sri Lanka — Provinces | 9 | Deep cut | `SriLankaProvinces` |
-| Taiwan — Counties & Cities | 21 | Deep cut | `TaiwanCounties` |
+| Taiwan — Counties & Cities | 22 | Deep cut | `TaiwanCounties` |
 | Thailand — Provinces | 77 | Deep cut | `ThailandProvinces` |
 | United Arab Emirates — Emirates | 7 | Niche | `UnitedArabEmiratesEmirates` |
 
@@ -173,42 +173,42 @@ open ios/FlagHunter.xcworkspace     # set your Team for both targets, then press
 
 </details>
 
-<details><summary><b>Subnational — Africa: 12 packs, 217 flags</b></summary>
+<details><summary><b>Subnational — Africa: 12 packs, 224 flags</b></summary>
 
 | Pack | Flags | Level | Flag folder |
 | --- | --- | --- | --- |
 | Cabo Verde — Municipalities | 22 | Singular | `CaboVerdeMunicipalities` |
 | Comoros — Islands | 3 | Deep cut | `ComorosIslands` |
 | Egypt — Governorates | 27 | Deep cut | `EgyptGovernorates` |
-| Ethiopia — Regional States & Administrations | 11 | Deep cut | `EthiopiaRegionalStates` |
+| Ethiopia — Regional States & Administrations | 14 | Deep cut | `EthiopiaRegionalStates` |
 | Gabon — Provinces | 9 | Deep cut | `GabonProvinces` |
-| Liberia — Counties | 13 | Deep cut | `LiberiaCounties` |
+| Liberia — Counties | 15 | Deep cut | `LiberiaCounties` |
 | Nigeria — States | 37 | Deep cut | `NigeriaStates` |
 | Somalia — Regions | 13 | Deep cut | `SomaliaRegions` |
 | South Africa — Provinces | 9 | Niche | `SouthAfricaProvinces` |
 | South Sudan — States | 10 | Deep cut | `SouthSudanStates` |
-| Sudan — States | 16 | Deep cut | `SudanStates` |
+| Sudan — States | 18 | Deep cut | `SudanStates` |
 | Kenya — Counties *(no map)* | 47 | Deep cut | `KenyaCounties` |
 
 *Coming soon:* Ghana — Subdivisions.
 
 </details>
 
-<details><summary><b>Subnational — Oceania: 7 packs, 66 flags</b></summary>
+<details><summary><b>Subnational — Oceania: 7 packs, 69 flags</b></summary>
 
 | Pack | Flags | Level | Flag folder |
 | --- | --- | --- | --- |
 | Australia — States & Territories | 8 | Regional | `AustraliaStates` |
 | Federated States of Micronesia — States | 4 | Deep cut | `FederatedStatesOfMicronesiaStates` |
 | Palau — States | 16 | Singular | `PalauStates` |
-| Papua New Guinea — Provinces | 20 | Deep cut | `PapuaNewGuineaProvinces` |
-| Solomon Islands — Provinces | 9 | Singular | `SolomonIslandsProvinces` |
+| Papua New Guinea — Provinces | 22 | Deep cut | `PapuaNewGuineaProvinces` |
+| Solomon Islands — Provinces | 10 | Singular | `SolomonIslandsProvinces` |
 | Vanuatu — Provinces | 6 | Deep cut | `VanuatuProvinces` |
 | Wallis and Futuna — Kingdoms | 3 | Singular | `WallisAndFutunaKingdoms` |
 
 </details>
 
-<details><summary><b>Historical: 9 packs, 611 flags</b></summary>
+<details><summary><b>Historical: 9 packs, 621 flags</b></summary>
 
 | Pack | Flags | Level | Flag folder |
 | --- | --- | --- | --- |
@@ -218,8 +218,8 @@ open ios/FlagHunter.xcworkspace     # set your Team for both targets, then press
 | Extinct States *(no map)* | 180 | Deep cut | `Breakaway`, `Colonial` … |
 | Soviet & Yugoslav Republics *(no map)* | 22 | Niche | `SovietRepublics` |
 | Japan — Han Domains *(no map)* | 29 | Singular | `HanDomains` |
-| Holy Roman Empire States *(no map)* | 35 | Deep cut | `Countries`, `Empires` … |
-| Indian Princely States *(no map)* | 80 | Singular | `Empires`, `PrincelyStates` |
+| Holy Roman Empire States *(no map)* | 43 | Deep cut | `AustrianStates`, `Countries` … |
+| Indian Princely States *(no map)* | 82 | Singular | `Empires`, `PrincelyStates` |
 | Colonial & Imperial Flags *(no map)* | 69 | Niche | `Colonial`, `Empires` |
 
 </details>
@@ -234,13 +234,13 @@ open ios/FlagHunter.xcworkspace     # set your Team for both targets, then press
 
 </details>
 
-<details><summary><b>Organisations & International: 4 packs, 207 flags</b></summary>
+<details><summary><b>Organisations & International: 4 packs, 209 flags</b></summary>
 
 | Pack | Flags | Level | Flag folder |
 | --- | --- | --- | --- |
-| International Bodies *(no map)* | 40 | Regional | `International` |
+| International Bodies *(no map)* | 41 | Regional | `International` |
 | Maritime Signal Flags *(no map)* | 41 | Niche | `SignalFlags` |
-| Naval Ensigns *(no map)* | 67 | Niche | `Military`, `NavalEnsigns` |
+| Naval Ensigns *(no map)* | 68 | Niche | `Military`, `NavalEnsigns` |
 | Military Flags *(no map)* | 59 | Niche | `Military` |
 
 </details>
@@ -326,10 +326,11 @@ flag → Learn), and on a tab's first page scrolls to the top.
   field; search, filter by depth), *Rarest flags you know* (the least-known
   flags you've got to Familiar or Mastered, from your answers) and progress by depth.
 - **Friends** (needs an account; `src/services/social.ts`, rules in `firestore.rules`):
-  - **Display name**, built from approved words (an adjective and a flag word, "Crimson
-    Pennant"), so nothing rude reaches the leaderboard. The word lists are in
-    `src/lib/social.ts` and `firestore.rules`, which refuses any other name; a test keeps them
-    the same.
+  - **Display name**, from a wheel you spin (`src/components/NameWheel.tsx`, as often as you
+    like). It picks from approved names (an adjective and a flag word, "Crimson Pennant"), so
+    nothing rude reaches the leaderboard. League names are built from the same words. The word
+    lists are in `src/lib/social.ts` and `firestore.rules`, which refuses any other name; a test
+    keeps them the same.
   - **Weekly leaderboard**: flags learned this week (a flag counts the first time it becomes
     Familiar, right twice in a row; each flag once whichever packs it's in). Weeks run Monday
     to Sunday in UTC. Everyone, or just your friends: the top 10, then you if you're further
@@ -538,7 +539,8 @@ cd tools
 npm install                 # mapshaper (geometry) + sharp (SVG → PNG)
 python3 generate_world_manifests.py   # regenerate the per-country subnational manifests
 python3 build_packs.py      # all packs, or e.g. `python3 build_packs.py jp-prefectures`
-npm run flags               # download + render the flags in flags_needed.txt (removes unused ones),
+npm run flags               # (or `node rasterize_flags.mjs --missing && npm run signatures` for just the new ones)
+                            # download + render the flags in flags_needed.txt (removes unused ones),
                             # then write their colour signatures and proportions
 npm run icons               # redraw the app icons and splash screens from the brand mark
 python3 build_packs.py      # re-run so the gap report sees the new flags
@@ -715,7 +717,7 @@ remains in the git history (commit `42e38f4`).
   Japanese han, Holy Roman Empire states, Indian princely states, colonial flags) and the
   subnational packs marked *Coming soon* need a flag source and, for most, boundaries.
 - **Flags still missing**: [docs/missing-flags.md](docs/missing-flags.md) lists the places in the
-  packs with no flag, the ones the packs leave out, and where a flag for each can be found.
+  packs that still have no flag, and what was found when looking.
 - **Flag licences**: most flags are public domain, but some Commons files (coats of arms,
   logos of organisations) carry other licences; check them before launch.
 - **Fictional flags** (films, TV, books): most are owned by their studios (Star Wars is

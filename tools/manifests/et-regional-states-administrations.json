@@ -2,7 +2,7 @@
   "id": "et-regional-states-administrations",
   "generated": true,
   "title": "Ethiopia — Regional States & Administrations",
-  "subtitle": "13 regional states & administrations",
+  "subtitle": "14 regional states & administrations",
   "category": "subnational",
   "country": "ET",
   "group": "Regional States & Administrations",
@@ -60,6 +60,20 @@
         "South West Ethiopia",
         "Southwest Ethiopia Peoples"
       ]
+    },
+    {
+      "id": "ET-CE",
+      "name": "Central Ethiopia",
+      "point": [
+        7.75,
+        37.9
+      ],
+      "difficulty": 3,
+      "note": "Split from the Southern region in 2023.",
+      "aliases": [
+        "Central Ethiopia Regional State"
+      ],
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Flag_of_Central_Ethiopia_Regional_State.svg/500px-Flag_of_Central_Ethiopia_Regional_State.svg.png"
     }
   ]
 }

@@ -550,7 +550,7 @@
      "country": "GB",
      "niche": 48,
      "level": 3,
-     "regionCount": 59,
+     "regionCount": 60,
      "available": true,
      "hasMap": false,
      "countryFlag": "Countries/UnitedKingdom"
@@ -856,9 +856,9 @@
      "niche": 56,
      "level": 3,
      "title": "Indonesia — Provinces",
-     "subtitle": "34 provinces",
+     "subtitle": "38 provinces",
      "country": "ID",
-     "regionCount": 34,
+     "regionCount": 38,
      "available": true,
      "countryFlag": "Countries/Indonesia"
     },
@@ -1099,9 +1099,9 @@
      "niche": 62,
      "level": 4,
      "title": "Ethiopia — Regional States & Administrations",
-     "subtitle": "13 regional states & administrations",
+     "subtitle": "14 regional states & administrations",
      "country": "ET",
-     "regionCount": 13,
+     "regionCount": 14,
      "available": true,
      "countryFlag": "Countries/Ethiopia"
     },
@@ -1366,7 +1366,7 @@
      "subtitle": "Flags and banners of the empire's states, cities and principalities",
      "niche": 76,
      "level": 4,
-     "regionCount": 35,
+     "regionCount": 43,
      "available": true,
      "hasMap": false,
      "countryFlag": "Empires/HolyRomanEmpire"
@@ -1377,7 +1377,7 @@
      "subtitle": "Flags of the princely states of British India",
      "niche": 80,
      "level": 5,
-     "regionCount": 80,
+     "regionCount": 82,
      "available": true,
      "hasMap": false,
      "countryFlag": "PrincelyStates/Hyderabad"
@@ -1446,7 +1446,7 @@
      "level": 2,
      "title": "International Bodies",
      "subtitle": "UN, EU, NATO, African Union and more",
-     "regionCount": 40,
+     "regionCount": 41,
      "available": true,
      "hasMap": false,
      "countryFlag": "International/UnitedNations"
@@ -1556,5 +1556,5 @@
    ]
   }
  ],
- "rankedFlags": 3500
+ "rankedFlags": 3516
 }

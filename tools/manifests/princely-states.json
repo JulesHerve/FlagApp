@@ -715,6 +715,26 @@
       "aliases": [
         "Kutlehar State"
       ]
+    },
+    {
+      "id": "KOLHAPUR",
+      "name": "Kolhapur",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Kolhapur_flag.svg/500px-Kolhapur_flag.svg.png",
+      "aliases": [
+        "Kolhapur State"
+      ],
+      "note": "Nearly the same as the flag of Indore, so it isn't asked in quizzes.",
+      "excludeFromQuiz": true
+    },
+    {
+      "id": "KOTA",
+      "name": "Kota",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Flag_of_Kotah.svg/500px-Flag_of_Kotah.svg.png",
+      "aliases": [
+        "Kota State"
+      ]
     }
   ]
 }

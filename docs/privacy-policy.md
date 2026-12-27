@@ -18,8 +18,8 @@ If you choose to sign in with Apple, Google or email, we use Google Firebase to:
 - **Sync your progress.** We store which flags you have studied and your review schedule,
   your favourite flags, your quiz results and your achievements, so they are available
   on your other devices.
-- **Run Friends** (only once you open the Friends tab and choose a display name):
-  - your **display name**, built from approved words (such as "Crimson Pennant"), never your real name;
+- **Run Friends** (only once you open the Friends tab and spin for a display name):
+  - your **display name**, picked by a wheel from approved names (such as "Crimson Pennant"), never your real name;
   - your **friend code**;
   - your **friends** and friend requests;
   - how many flags you **learned each week**, shown on the weekly leaderboard with your display name;

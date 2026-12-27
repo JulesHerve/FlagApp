@@ -1,13 +1,13 @@
 # Flag categories
 
 Every category of flag in Flag Hunter, by catalogue section. Counts are flags in each pack.
-**3,632 flags** in available packs.
+**3,692 flags** in available packs.
 
 
 ## Current National
 
 - **Countries of the World** — 195 flags · 193 UN members and 2 observer states
-- **Territories & Special Regions** — 43 flags · Dependencies, crown dependencies, SARs and autonomous regions
+- **Territories & Special Regions** — 45 flags · Dependencies, crown dependencies, SARs and autonomous regions
 - **Partially Recognised & De Facto States** — 5 flags · States with limited international recognition
 - Crown Dependencies & SARs — coming soon
 - Autonomous Regions — coming soon
@@ -33,8 +33,8 @@ Every category of flag in Flag Hunter, by catalogue section. Counts are flags in
 - **Liechtenstein — Municipalities** — 11 flags · 11 municipalities
 - **Lithuania — Counties** — 10 flags · 10 counties
 - **Malta — Local Councils** — 68 flags · 68 local councils
-- **Moldova — Districts** — 36 flags · Districts, municipalities and autonomous units
-- **Montenegro — Municipalities** — 21 flags · Municipalities of Montenegro
+- **Moldova — Districts** — 37 flags · Districts, municipalities and autonomous units
+- **Montenegro — Municipalities** — 24 flags · Municipalities of Montenegro
 - **Netherlands — Provinces** — 15 flags · 12 provinces and the Caribbean Netherlands
 - **North Macedonia — Municipalities** — 80 flags · Municipalities of North Macedonia
 - **Norway — Counties** — 15 flags · 15 counties (2024)
@@ -44,7 +44,7 @@ Every category of flag in Flag Hunter, by catalogue section. Counts are flags in
 - **Russia — Federal Subjects** — 83 flags · Republics, krais, oblasts and more
 - **San Marino — Castelli** — 9 flags · 9 castelli (municipalities)
 - **Slovakia — Regions** — 8 flags · 8 regions
-- **Slovenia — Municipalities** — 192 flags · Municipalities of Slovenia
+- **Slovenia — Municipalities** — 212 flags · All 212 municipalities of Slovenia
 - **Spain — Autonomous Communities** — 19 flags · 17 communities and 2 autonomous cities
 - **Sweden — Counties** — 21 flags · 21 counties
 - **Switzerland — Cantons** — 26 flags · 26 cantons
@@ -58,7 +58,7 @@ Every category of flag in Flag Hunter, by catalogue section. Counts are flags in
 - **Latvia — Municipalities** — 43 flags · 36 municipalities and 7 state cities
 - Luxembourg — Cantons — coming soon
 - **Serbia — Cities & Municipalities** — 41 flags · Vojvodina, cities and Belgrade's city municipalities
-- **United Kingdom — Counties** — 59 flags · Historic counties of England, Scotland, Wales and Northern Ireland
+- **United Kingdom — Counties** — 60 flags · Historic counties of England, Scotland, Wales and Northern Ireland
 - **Channel Islands Parishes** — 21 flags · Jersey's and Guernsey's parishes and islands
 
 ## Subnational — North America
@@ -70,9 +70,9 @@ Every category of flag in Flag Hunter, by catalogue section. Counts are flags in
 - **Honduras — Departments** — 18 flags · 18 departments
 - **Mexico — States** — 32 flags · 32 states
 - **Nicaragua — Departments & Autonomous Regions** — 17 flags · 17 departments & autonomous regions
-- **Panama — Provinces & Indigenous Regions** — 12 flags · 12 provinces & indigenous regions
-- **Trinidad and Tobago — Regions & Boroughs** — 16 flags · 16 regions & boroughs
-- **United States — States** — 51 flags · 50 states and the District of Columbia
+- **Panama — Provinces & Indigenous Regions** — 14 flags · 14 provinces & indigenous regions
+- **Trinidad and Tobago — Regions & Boroughs** — 15 flags · 15 regions, boroughs and Tobago
+- **United States — States** — 51 flags · All 50 states and the District of Columbia
 - US — City Flags — coming soon
 
 ## Subnational — South America
@@ -93,17 +93,17 @@ Every category of flag in Flag Hunter, by catalogue section. Counts are flags in
 
 - **Bahrain — Governorates** — 4 flags · 4 governorates
 - **Georgia — Regions & Autonomous Republics** — 12 flags · 12 regions & autonomous republics
-- **Indonesia — Provinces** — 33 flags · 33 provinces
+- **Indonesia — Provinces** — 38 flags · 38 provinces
 - **Japan — Prefectures** — 47 flags · 47 prefectures of Japan
 - **Kyrgyzstan — Regions** — 8 flags · 8 regions
 - **Malaysia — States & Federal Territories** — 16 flags · 16 states & federal territories
 - **Mongolia — Provinces** — 22 flags · 22 provinces
 - **Myanmar — Regions & States** — 14 flags · 14 regions & states
 - **Pakistan — Provinces & Territories** — 7 flags · 7 provinces & territories
-- **Philippines — Provinces** — 80 flags · 83 provinces
+- **Philippines — Provinces** — 84 flags · 84 provinces, old and new
 - **South Korea — Provinces & Cities** — 17 flags · 17 provinces & cities
 - **Sri Lanka — Provinces** — 9 flags · 9 provinces
-- **Taiwan — Counties & Cities** — 21 flags · 21 counties & cities
+- **Taiwan — Counties & Cities** — 22 flags · 22 counties & cities
 - **Thailand — Provinces** — 77 flags · 77 provinces
 - **United Arab Emirates — Emirates** — 7 flags · 7 emirates
 - India — Subdivisions — coming soon
@@ -118,15 +118,15 @@ Every category of flag in Flag Hunter, by catalogue section. Counts are flags in
 - **Cabo Verde — Municipalities** — 22 flags · 22 municipalities
 - **Comoros — Islands** — 3 flags · 3 islands
 - **Egypt — Governorates** — 27 flags · 27 governorates
-- **Ethiopia — Regional States & Administrations** — 11 flags · 11 regional states & administrations
+- **Ethiopia — Regional States & Administrations** — 14 flags · 14 regional states & administrations
 - **Gabon — Provinces** — 9 flags · 9 provinces
-- **Liberia — Counties** — 13 flags · 13 counties
+- **Liberia — Counties** — 15 flags · All 15 counties
 - **Nigeria — States** — 37 flags · 37 states
 - **Saint Helena, Ascension and Tristan da Cunha — Parts** — 3 flags · 3 parts
 - **Somalia — Regions** — 13 flags · 13 regions
 - **South Africa — Provinces** — 9 flags · 9 provinces
 - **South Sudan — States** — 10 flags · 10 states
-- **Sudan — States** — 16 flags · 16 states
+- **Sudan — States** — 18 flags · All 18 states
 - **Kenya — Counties** — 47 flags · 47 counties
 - Ghana — Subdivisions — coming soon
 
@@ -135,8 +135,8 @@ Every category of flag in Flag Hunter, by catalogue section. Counts are flags in
 - **Australia — States & Territories** — 8 flags · 8 states & territories
 - **Federated States of Micronesia — States** — 4 flags · 4 states
 - **Palau — States** — 16 flags · 16 states
-- **Papua New Guinea — Provinces** — 20 flags · 20 provinces
-- **Solomon Islands — Provinces** — 9 flags · 9 provinces
+- **Papua New Guinea — Provinces** — 22 flags · 22 provinces
+- **Solomon Islands — Provinces** — 10 flags · All 10 provinces
 - **Vanuatu — Provinces** — 6 flags · 6 provinces
 - **Wallis and Futuna — Kingdoms** — 3 flags · 3 kingdoms
 
@@ -148,8 +148,8 @@ Every category of flag in Flag Hunter, by catalogue section. Counts are flags in
 - **Extinct States** — 180 flags · Flags of countries that no longer exist
 - **Soviet & Yugoslav Republics** — 22 flags · Republics of the USSR, Yugoslavia and Czechoslovakia
 - **Japan — Han Domains** — 29 flags · Banners of the feudal domains of Edo Japan
-- **Holy Roman Empire States** — 35 flags · Flags and banners of the empire's states, cities and principalities
-- **Indian Princely States** — 80 flags · Flags of the princely states of British India
+- **Holy Roman Empire States** — 43 flags · Flags and banners of the empire's states, cities and principalities
+- **Indian Princely States** — 82 flags · Flags of the princely states of British India
 - **Colonial & Imperial Flags** — 69 flags · Flags of former colonies and protectorates
 
 ## Peoples & Disputed Lands
@@ -160,9 +160,9 @@ Every category of flag in Flag Hunter, by catalogue section. Counts are flags in
 
 ## Organisations & International
 
-- **International Bodies** — 40 flags · UN, EU, NATO, African Union and more
+- **International Bodies** — 41 flags · UN, EU, NATO, African Union and more
 - **Maritime Signal Flags** — 41 flags · The International Code of Signals
-- **Naval Ensigns** — 67 flags · The flags navies fly at sea
+- **Naval Ensigns** — 68 flags · The flags navies fly at sea
 - **Military Flags** — 59 flags · Armies, air forces, marines and war flags
 
 ## Heads of State

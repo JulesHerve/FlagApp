@@ -33,13 +33,14 @@
       "note": "No reliable image of this flag yet, so it isn't asked in quizzes."
     },
     "NG-AD": {
-      "flag": {},
-      "note": "No reliable image of this flag yet, so it isn't asked in quizzes."
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Adamawa_State_Flag.svg/500px-Adamawa_State_Flag.svg.png",
+      "excludeFromQuiz": true,
+      "note": "Plain green, like the flag of Zamfara, so it isn't asked in quizzes."
     },
     "NG-ZA": {
-      "flag": {},
-      "note": "No reliable image of this flag yet, so it isn't asked in quizzes.",
-      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Zamfara_State_Flag.svg/500px-Zamfara_State_Flag.svg.png"
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Zamfara_State_Flag.svg/500px-Zamfara_State_Flag.svg.png",
+      "excludeFromQuiz": true,
+      "note": "Plain green, like the flag of Adamawa, so it isn't asked in quizzes."
     }
   }
 }

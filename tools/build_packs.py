@@ -874,6 +874,17 @@ def build_pack(manifest, report, notes, flag_sources, nicheness):
         overrides.setdefault(key, {}).update(extra)
         regions.append(make_region(key, []))
 
+    # Natural Earth's other names can be a neighbour's real name ("West Darfur" for Central
+    # Darfur), which would mark a wrong answer right. "Bartholomew Roberts" stays fine for
+    # "Bartholomew Roberts (second flag)".
+    names = {ascii_fold(r["name"]).lower() for r in regions}
+    for r in regions:
+        if "aliases" in r:
+            r["aliases"] = [a for a in r["aliases"] if ascii_fold(a).lower() not in names
+                            or r["name"].startswith(a + " (")]
+            if not r["aliases"]:
+                del r["aliases"]
+
     regions.sort(key=lambda r: ascii_fold(r["name"]).lower())
     assign_niche(manifest["id"], regions, nicheness, report)
     for region in regions:

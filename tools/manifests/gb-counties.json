@@ -428,6 +428,17 @@
       "difficulty": 3,
       "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Flag_of_Sutherland.svg/500px-Flag_of_Sutherland.svg.png",
       "note": "Historic county of Scotland"
+    },
+    {
+      "id": "MORAYSHIRE",
+      "name": "Morayshire",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Flag_of_Morayshire.svg/500px-Flag_of_Morayshire.svg.png",
+      "aliases": [
+        "Moray",
+        "Elginshire"
+      ],
+      "note": "Historic county of Scotland"
     }
   ]
 }

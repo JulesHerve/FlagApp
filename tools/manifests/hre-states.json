@@ -353,6 +353,85 @@
         "Saxe-Weimar",
         "Weimar"
       ]
+    },
+    {
+      "id": "FREE-CITY-OF-NUREMBERG",
+      "name": "Free City of Nuremberg",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Flag_of_Nuremberg.svg/500px-Flag_of_Nuremberg.svg.png",
+      "aliases": [
+        "Nuremberg",
+        "Nürnberg"
+      ]
+    },
+    {
+      "id": "DUCHY-OF-OLDENBURG",
+      "name": "Duchy of Oldenburg",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Civil_flag_of_Oldenburg.svg/500px-Civil_flag_of_Oldenburg.svg.png",
+      "aliases": [
+        "Oldenburg",
+        "County of Oldenburg"
+      ]
+    },
+    {
+      "id": "DUCHY-OF-STYRIA",
+      "name": "Duchy of Styria",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Styrian_Banner_of_Arms.svg/500px-Styrian_Banner_of_Arms.svg.png",
+      "aliases": [
+        "Styria"
+      ]
+    },
+    {
+      "id": "COUNTY-OF-NASSAU",
+      "name": "County of Nassau",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Flag_of_the_House_of_Nassau_Weilburg.svg/500px-Flag_of_the_House_of_Nassau_Weilburg.svg.png",
+      "aliases": [
+        "Nassau"
+      ]
+    },
+    {
+      "id": "DUCHY-OF-BRUNSWICK-WOLFENBUTTEL",
+      "name": "Duchy of Brunswick-Wolfenbüttel",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Flagge_Herzogtum_Braunschweig.svg/500px-Flagge_Herzogtum_Braunschweig.svg.png",
+      "aliases": [
+        "Brunswick",
+        "Brunswick-Wolfenbüttel"
+      ],
+      "note": "The flag it flew in the 1800s, as the Duchy of Brunswick."
+    },
+    {
+      "id": "PRINCIPALITY-OF-ANHALT",
+      "name": "Principality of Anhalt",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Flagge_Herzogtum_Anhalt.svg/500px-Flagge_Herzogtum_Anhalt.svg.png",
+      "aliases": [
+        "Anhalt"
+      ],
+      "note": "The flag it flew in the 1800s, as the Duchy of Anhalt."
+    },
+    {
+      "id": "COUNTY-OF-TYROL",
+      "name": "County of Tyrol",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Flag_of_Tirol_%28state%29.svg/500px-Flag_of_Tirol_%28state%29.svg.png",
+      "aliases": [
+        "Tyrol"
+      ],
+      "note": "The flag of the Austrian state today, with the eagle the county bore."
+    },
+    {
+      "id": "PRINCE-ARCHBISHOPRIC-OF-SALZBURG",
+      "name": "Prince-Archbishopric of Salzburg",
+      "difficulty": 3,
+      "flagUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Flag_of_Salzburg_%28state%29.svg/500px-Flag_of_Salzburg_%28state%29.svg.png",
+      "aliases": [
+        "Salzburg"
+      ],
+      "note": "The flag of the Austrian state today, with the arms of the archbishopric."
     }
   ]
 }

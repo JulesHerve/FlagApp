@@ -219,7 +219,9 @@ Work through this on an iPhone, with a **Release** build or TestFlight. ★ mark
 
 **★ Friends** (two accounts, on two devices or an iPhone and the Simulator)
 
-- [ ] Signed out, it offers sign-in. Signed in, it asks for a display name; *Shuffle* works.
+- [ ] Signed out, it offers sign-in. Signed in, it asks for a display name.
+- [ ] Spin the wheel for a name: it slows to a stop on the name shown at the top, *Spin again*
+      gives new names, and *Use this name* saves it.
 - [ ] Add the second account by its friend code; accept on the other device.
 - [ ] Open the friend's profile → **Challenge to a duel**. Both play the same ten flags, and both
       see the same result.

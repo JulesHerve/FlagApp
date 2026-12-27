@@ -26,6 +26,10 @@
   "overrides": {
     "KG-Y": {
       "name": "Issyk-Kul"
+    },
+    "KG-O": {
+      "name": "Osh",
+      "note": "The flag of the city of Osh, the region's capital."
     }
   }
 }

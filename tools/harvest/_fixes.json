@@ -3,11 +3,6 @@
  "about": "Flags for places in map packs that had none, found the same way as the lists' flags. Written into those packs' manifests.",
  "patches": [
   {
-   "manifest": "ng-states",
-   "key": "NG-ZA",
-   "qid": "Q145793"
-  },
-  {
    "manifest": "no-counties",
    "key": "NO-32",
    "qid": "Q50615",
@@ -48,15 +43,6 @@
    ]
   },
   {
-   "manifest": "th-provinces",
-   "key": "TH-58",
-   "qid": "Q269270",
-   "files": [
-    "Flag of Mae Hong Son Province.png",
-    "Flag of Mae Hong Son Province.svg"
-   ]
-  },
-  {
    "manifest": "territories",
    "extra": {
     "id": "RAPA-NUI",
@@ -75,6 +61,133 @@
    },
    "files": [
     "Flag of Rapa Nui, Chile.svg"
+   ]
+  },
+  {
+   "manifest": "id-provinces",
+   "extra": {
+    "id": "ID-PE",
+    "name": "Highland Papua",
+    "point": [
+     -4.1,
+     139.0
+    ],
+    "difficulty": 3,
+    "note": "Split from Papua in 2022.",
+    "aliases": [
+     "Papua Pegunungan"
+    ]
+   },
+   "files": [
+    "Flag of Highland Papua.svg"
+   ]
+  },
+  {
+   "manifest": "id-provinces",
+   "extra": {
+    "id": "ID-PS",
+    "name": "South Papua",
+    "point": [
+     -7.2,
+     139.5
+    ],
+    "difficulty": 3,
+    "note": "Split from Papua in 2022.",
+    "aliases": [
+     "Papua Selatan"
+    ]
+   },
+   "files": [
+    "Flag of South Papua.svg"
+   ]
+  },
+  {
+   "manifest": "id-provinces",
+   "extra": {
+    "id": "ID-PD",
+    "name": "Southwest Papua",
+    "point": [
+     -1.1,
+     131.9
+    ],
+    "difficulty": 3,
+    "note": "Split from West Papua in 2022.",
+    "aliases": [
+     "Papua Barat Daya"
+    ]
+   },
+   "files": [
+    "Flag of Southwest Papua.svg"
+   ]
+  },
+  {
+   "manifest": "et-regional-states-administrations",
+   "extra": {
+    "id": "ET-CE",
+    "name": "Central Ethiopia",
+    "point": [
+     7.75,
+     37.9
+    ],
+    "difficulty": 3,
+    "note": "Split from the Southern region in 2023.",
+    "aliases": [
+     "Central Ethiopia Regional State"
+    ]
+   },
+   "files": [
+    "Flag of Central Ethiopia Regional State.svg"
+   ]
+  },
+  {
+   "manifest": "ng-states",
+   "key": "NG-AD",
+   "files": [
+    "Adamawa State Flag.svg"
+   ],
+   "excludeFromQuiz": true,
+   "note": "Plain green, like the flag of Zamfara, so it isn't asked in quizzes."
+  },
+  {
+   "manifest": "ng-states",
+   "key": "NG-ZA",
+   "files": [
+    "Zamfara State Flag.svg"
+   ],
+   "excludeFromQuiz": true,
+   "note": "Plain green, like the flag of Adamawa, so it isn't asked in quizzes."
+  },
+  {
+   "manifest": "th-provinces",
+   "key": "TH-58",
+   "files": [
+    "Flag of Mae Hong Son Province.svg"
+   ]
+  },
+  {
+   "manifest": "id-provinces",
+   "extra": {
+    "id": "ID-PT",
+    "name": "Central Papua",
+    "point": [
+     -3.8,
+     136.2
+    ],
+    "difficulty": 3,
+    "note": "Split from Papua in 2022.",
+    "aliases": [
+     "Papua Tengah"
+    ]
+   },
+   "files": [
+    "Flag of Central Papua Province.svg"
+   ]
+  },
+  {
+   "manifest": "cv-municipalities",
+   "key": "CV-CF",
+   "files": [
+    "Santa Catarina do Fogo.gif"
    ]
   }
  ]

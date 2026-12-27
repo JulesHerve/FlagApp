@@ -15,5 +15,11 @@
   "folder": "LiechtensteinMunicipalities",
   "ignoredWords": [
     "municipality"
-  ]
+  ],
+  "overrides": {
+    "LI-03": {
+      "excludeFromQuiz": true,
+      "note": "Gamprin flies the same flag as Balzers, so it isn't asked in quizzes."
+    }
+  }
 }

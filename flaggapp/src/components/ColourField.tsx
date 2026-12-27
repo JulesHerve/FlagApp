@@ -98,7 +98,7 @@ export function ColourFieldPoster({ flag, name, place, number, score, percentile
   return (
     <View style={[styles.card, { backgroundColor: tone.background, padding: pad, borderRadius: Math.round(width * 0.07) }, style]}>
       <View style={styles.row}>
-        <Text style={[styles.mono, { color: text, fontSize: Math.max(11, width * 0.032) }]}>{number ?? 'Today'}</Text>
+        <Text style={[styles.mono, { color: text, fontSize: Math.max(11, width * 0.032) }]}>{number}</Text>
         {depth != null && <FieldTag label={NICHE_INFO[levelForScore(depth)].title} color={text} background={tone.background} />}
       </View>
       <View style={{ alignItems: 'center', marginTop: pad * 1.1, marginBottom: pad * 1.2 }}>
@@ -159,7 +159,7 @@ export function ColourFieldCard({ flag, name, place, number, score, percentile, 
     <View style={[styles.panelCard, { width, backgroundColor: palette.card, borderColor: palette.separator }, style]}>
       <View style={{ height: field, backgroundColor: tone.background, paddingHorizontal: 16, paddingTop: 14 }}>
         <View style={styles.row}>
-          <Text style={{ fontFamily: Fonts.bold, fontSize: 13, color: text }}>{number ?? 'Flag of the day'}</Text>
+          <Text style={{ fontFamily: Fonts.bold, fontSize: 13, color: text }}>{number}</Text>
           {depth != null && <FieldTag label={NICHE_INFO[levelForScore(depth)].title} color={text} background={tone.background} />}
         </View>
         <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', paddingBottom: 14 }}>

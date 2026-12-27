@@ -540,13 +540,15 @@
    "note": "Historic county of Scotland"
   },
   {
-   "name": "Moray",
-   "wiki": "Moray",
-   "files": [
-    "Flag of Moray.svg"
-   ],
+   "name": "Morayshire",
+   "wiki": "Morayshire",
    "difficulty": 3,
-   "note": "Historic county of Scotland"
+   "note": "Historic county of Scotland",
+   "file": "Flag of Morayshire.svg",
+   "aliases": [
+    "Moray",
+    "Elginshire"
+   ]
   },
   {
    "name": "Nairnshire",
