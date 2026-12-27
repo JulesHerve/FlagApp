@@ -9,7 +9,7 @@ A flag app for people who've moved past the famous ones: learn over 3,000 flags,
 countries of the world down to Japanese prefectures and Slovenian municipalities, plus
 pirate flags, royal and presidential standards, empires, micronations, signal flags and
 flags of peoples. Keep your favourites and a daily streak, and play with friends: a weekly
-leaderboard, duels and private leagues.
+leaderboard, duels and private leagues. It's completely free: no ads and nothing to unlock.
 Every flag is ranked by its depth: how niche it is.
 
 **Design**: the *Flag Hunter* identity: the Planet Earth flag in Or for the mark, one accent (Or
@@ -274,8 +274,7 @@ open ios/FlagHunter.xcworkspace     # set your Team for both targets, then press
   place is (Natural Earth label rank, population and area, plus the manifest's
   famous/obscure lists). Individual flags can be pinned there too (e.g. Texas).
 - **Five levels**: Known (0–19), Regional (20–39), Niche (40–59), Deep cut (60–79) and
-  Singular (80+). A pack's level decides which purchase unlocks it. Each level has a
-  heraldic accent colour; tags are sable, or gules for Deep cut and Singular.
+  Singular (80+). Each level has a heraldic accent colour; tags are sable, or gules for Deep cut and Singular.
 - **Where it shows**:
   - depth tags ("REGIONAL · 41") on every flag card and specimen;
   - the Atlas's *How deep?* filter, and *Group by depth* for packs;
@@ -288,8 +287,8 @@ open ios/FlagHunter.xcworkspace     # set your Team for both targets, then press
 - **The daily challenge follows your level**: ten flags from across every pack, around your
   *daily depth* (three just below it, four at it, three just beyond, at most two per pack).
   Depth starts at 15 (Known) and moves after each daily: up to 4.5 points deeper for a
-  perfect round, shallower below 70%. It's free whatever the packs, and the results group
-  the flags by pack, with *Practise* for packs you own and *Unlock* for the rest.
+  perfect round, shallower below 70%. The results group the flags by pack, with *Practise* for
+  each.
 - **Achievements** for knowing 10 flags at each level, one of the 100 most niche flags
   (*Rarest of the Rare*), and 50 Singular flags (*Hipster*).
 
@@ -306,17 +305,17 @@ flag → Learn), and on a tab's first page scrolls to the top.
   the trophy button opens **You** (streak, achievements and stats).
 - **Learn**: *Browse*: every kind of flag (Countries; States, counties &
   towns; Islands; Historical; Peoples & disputed lands; Organisations & militaries; Heads of
-  state; Bonus, with micronations, pirate flags and Antarctic flags), free ones first, with three of its flags,
+  state; Bonus, with micronations, pirate flags and Antarctic flags), with three of its flags,
   its pack count, and a line along the divider showing how much of it you've learned. Each
-  kind opens as its own page (with a back button in the bar) listing its packs: Free, then
-  Uncommon, then Niche, each in alphabetical order. Search (the
+  kind opens as its own page (with a back button in the bar) listing its packs in
+  alphabetical order. Search (the
   system search bar on iPhone) finds flags and packs. Islands lists dependencies and their
   parts; island countries' divisions (Malta, Comoros, Palau…) are with other countries'.
 - **A pack**: its level (just the word) beside your New / Learning / Familiar / Mastered
   counts, one *Learn* button (Flashcards or a game mode, then the length), notes, its flags
   (sort by name, nicheness or progress; tap the chosen sort again to flip it between
   ascending and descending), *Reset progress* and sources. Long-press a pack in a list (iPhone)
-  for a preview and Play / Unlock.
+  for a preview and Play.
 - **Atlas**: maps coloured by the flags you've learned, at three zoom levels: **Countries**
   (the world), **Regions** (a country's states, provinces or counties) and **Cities & towns**.
   Drag, pinch and tap places right on the page (the page holds still while a finger is on the
@@ -337,7 +336,8 @@ flag → Learn), and on a tab's first page scrolls to the top.
     down.
   - **Friends** by friend code (8 characters, no 0/O or 1/I); requests have to be accepted.
   - **Duels**: challenge a friend from their profile in Name the Flag, Pick the Flag or Type
-    the Name. Both play the same ten flags from the free packs (picked from a shared seed);
+    the Name. Both play the same ten flags, from the countries, islands, micronations and pirate
+    packs (picked from a shared seed);
     most right wins, the faster round breaks a tie. Your turn, waiting and results are listed
     on Friends.
   - **Private leagues** of up to 30 players: a weekly board of their own, joined with a
@@ -364,12 +364,14 @@ flag → Learn), and on a tab's first page scrolls to the top.
   than X%". It shows the same flag as Today: `tools/widget_data.mjs` exports the app's own
   daily order, the flag images and each flag's colours, and a test checks the two agree
   every day. Tapping it opens that flag in the app.
-- *Flag Facts* (small only): a flag on its colour field with its name and what it's of. Tap it
-  for a fact about it, tap again for another flag; there's a new one every day too. Long-press
-  → *Edit Widget* picks a category (countries, historical, pirates and micronations…). Every
-  flag has a fact, kept in `tools/flag-facts.json`: correct one there and run `npm run widget`.
-  The pictures are read from the app's own bundle, so they aren't stored twice; a build that
-  loads from the dev server only has Flag of the Day's 365.
+- *Flag Facts*: the flag across the top, running to the widget's edges, with its name and what
+  it's of on the flag's main colour; in the wide one, side by side. Tap it and it turns over: the
+  name, a small flag, and a fact about it. Tap again for another flag; there's a new one every
+  day too. Long-press → *Edit Widget* picks a category (countries, historical, pirates and
+  micronations…). `FactLayout.swift` works out where everything goes and how large the words can
+  be. Every flag has a fact, kept in `tools/flag-facts.json`: correct one there and run `npm run
+  widget`. The pictures are read from the app's own bundle, so they aren't stored twice; a build
+  that loads from the dev server only has Flag of the Day's 365.
 
 **Onboarding**: *Pick your niche* on first launch: cities & towns, counties & shires,
 islands, states & provinces, countries, lost countries, micronations, signal flags, royal &
@@ -493,20 +495,12 @@ test` there; needs Java). To try sign-in and Friends without a Firebase project,
 `EXPO_PUBLIC_FIREBASE_EMULATOR_HOST` (see `.env.example`) and run `npx firebase
 emulators:start --only auth,firestore` from the repo's root (`firebase.json`).
 
-**Payments**: in-app purchases through [expo-iap](https://github.com/hyochan/expo-iap)
-(StoreKit 2), in three tiers by kind of flag: **Free** (countries, islands, micronations and
-pirate flags), **Uncommon** (`com.julesherve.flagapp.uncommon`, $2.99: states and provinces,
-counties, cities and towns, and historical flags) and **Niche** (`com.julesherve.flagapp.niche`,
-$5.99: peoples and disputed lands, militaries and organisations, signal flags and royal
-standards, and everything in Uncommon). People who own Uncommon see Niche as an
-upgrade, `com.julesherve.flagapp.niche.upgrade` at $2.99 (the difference; Apple has no $3.00
-price point), so nobody pays twice. Purchases come back by themselves at every launch;
-Account & settings keeps a small *Restore purchases* row because App Review asks for one.
-The daily challenge, the flag of the day and favourites are free. In Xcode, `flaggapp/store/FlagHunter.storekit` tests purchases with no charge and
-no developer account; on the web, a clearly labelled test store unlocks tiers for free.
+**Price**: free. Every pack is open to everyone, with no in-app purchases and no ads. (Up to 1.1,
+packs were sold in two unlocks; that code is in the git history.)
 
-**App Store paperwork**: `docs/app-store.md` (setup checklist, in-app purchase, privacy
-label, review notes, listing copy, screenshots) and `docs/privacy-policy.md`.
+**App Store paperwork**: `docs/app-store.md` (setup checklist, price, privacy label,
+review notes, listing copy, screenshots), `docs/app-store/release-1.2-guide.pdf` (step by step from
+Xcode to the App Store) and `docs/privacy-policy.md`.
 
 ## Running the app
 
@@ -516,14 +510,13 @@ Full steps, a testing checklist and troubleshooting are in
 | What | How |
 | --- | --- |
 | Run in the Simulator or on your iPhone | `npx expo prebuild --platform ios --clean`, open `ios/FlagHunter.xcworkspace` in Xcode, set the Team, press Run |
-| Test purchases | Add `store/FlagHunter.storekit` to the Xcode scheme (setup guide, part 6) |
 | Turn on sign-in and sync | Fill in the Firebase keys in `flaggapp/.env` |
 | Sign in with Apple | Apple Developer Program; remove `EXPO_PUBLIC_APPLE_SIGN_IN=off` from `.env` and prebuild again |
-| Checks | `npm test` (102 tests; `tools/rules` tests the Firestore rules), `npm run typecheck`, `npm run lint` |
+| Checks | `npm test` (98 tests; `tools/rules` tests the Firestore rules), `npm run typecheck`, `npm run lint` |
 | App Store | Xcode → Product → Archive, or `npx eas-cli@latest build --platform ios --profile production` (see [docs/app-store.md](docs/app-store.md)) |
 
-A free Apple account is enough for the Simulator, your own iPhone (apps last 7 days), the
-widget and test purchases. Sign in with Apple, TestFlight and the App Store need the paid
+A free Apple account is enough for the Simulator, your own iPhone (apps last 7 days) and the
+widgets. Sign in with Apple, TestFlight and the App Store need the paid
 Apple Developer Program.
 
 ## Content pipeline (`tools/`)
@@ -667,7 +660,7 @@ would get the same name, and `flags_needed.txt` maps each source URL to its file
   Northern Cyprus.
 
 Both collections come from Wikimedia Commons, where licences vary by file, so check them
-before shipping a paid pack.
+before release.
 
 **Checking flags.** Every bundled flag was reviewed by eye on labelled contact sheets and
 cross-checked against [fonttools/region-flags](https://github.com/fonttools/region-flags)
@@ -691,11 +684,10 @@ flaggapp/                 the Expo app
   .env.example            settings to copy into .env (Apple sign-in switch, Firebase, Google)
   plugins/                config plugin that drops Sign in with Apple for free Apple accounts
   targets/widget/         the three home-screen widgets (SwiftUI/WidgetKit) and their flag data
-  store/                  StoreKit test file for trying purchases in Xcode
   assets/packs/           pack JSON, catalog, nicheness index (generated by tools/)
   assets/flags/           2,197 bundled flag PNGs, one folder per pack (generated by tools/)
   src/app/                screens (Expo Router): tabs (Today, Learn, Atlas, Favourites, Friends), You,
-                          onboarding, pack and section pages, quiz, flashcards, paywall,
+                          onboarding, pack and section pages, quiz, flashcards,
                           flag pages, share
   src/components/         map (SVG with pinch/pan/tap), flag images, specimens and depth
                           tags, brand mark, UI kit
@@ -703,7 +695,7 @@ flaggapp/                 the Expo app
                           daily challenge, streaks, achievements, nicheness, map geometry,
                           favourites and depth, the Atlas's zoom levels, specimens
                           (tinctures, proportions, lookalikes, places), niches
-  src/services/           Firebase sign-in and sync, Friends, purchases, reminders, remote flags
+  src/services/           Firebase sign-in and sync, Friends, reminders, remote flags
   src/state/              saved progress (zustand + AsyncStorage) and shared hooks
   src/data/               pack loading; generated/ holds the asset import tables
 docs/                     setup guide (Xcode), App Store guide and screenshots, privacy policy
@@ -722,11 +714,10 @@ remains in the git history (commit `42e38f4`).
 - **Coming-soon packs**: the remaining historical packs (Soviet and Yugoslav republics,
   Japanese han, Holy Roman Empire states, Indian princely states, colonial flags) and the
   subnational packs marked *Coming soon* need a flag source and, for most, boundaries.
-- **Flags still missing**: a few places have no reliable flag image yet (Saint-Martin's local
-  flag, Mae Hong Son, several Honduran departments and Nigerian states); they're left out of
-  quizzes until one is found. `tools/harvest/_fixes.json` is where to add them.
+- **Flags still missing**: [docs/missing-flags.md](docs/missing-flags.md) lists the places in the
+  packs with no flag, the ones the packs leave out, and where a flag for each can be found.
 - **Flag licences**: most flags are public domain, but some Commons files (coats of arms,
-  logos of organisations) carry other licences; check the paid packs' files before launch.
+  logos of organisations) carry other licences; check them before launch.
 - **Fictional flags** (films, TV, books): most are owned by their studios (Star Wars is
   Lucasfilm's, Gotham City is DC's, Wadiya is Paramount's), and Apple rejects apps that use
   others' intellectual property without permission (guideline 5.2). Only public-domain or

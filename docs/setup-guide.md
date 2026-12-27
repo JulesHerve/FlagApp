@@ -2,15 +2,14 @@
 
 Flag Hunter is a React Native (Expo) app in the `flaggapp/` folder. You don't edit an Xcode
 project by hand: one command (`npx expo prebuild`) generates a normal Xcode project from the
-code, including the **Flag of the Day** home-screen widget. You then open it in Xcode and press
+code, including the three home-screen widgets. You then open it in Xcode and press
 Run, for the iPhone Simulator or your own iPhone. No Expo Go needed.
 
 | You want to… | Needs |
 | --- | --- |
 | Run it in the iPhone Simulator | A Mac with Xcode. Free. |
 | Run it on your own iPhone | The same, a USB cable and a free Apple account. The app expires after 7 days; run it from Xcode again. |
-| Test purchases | Nothing more: the StoreKit test file in this repo (part 6). |
-| Sign in with Apple, TestFlight, the App Store, sandbox purchases, other people's phones | The **Apple Developer Program**, US$99/year (part 7). |
+| Sign in with Apple, TestFlight, the App Store, other people's phones | The **Apple Developer Program**, US$99/year (part 6). |
 
 ---
 
@@ -50,7 +49,7 @@ mkdir -p ~/Developer
 cd ~/Developer
 git clone https://github.com/JulesHerve/FlagApp.git
 cd FlagApp
-git checkout claude/youthful-feynman-80ds96     # until this branch is merged
+git checkout claude/kind-shannon-b7ysvq         # version 1.2, until it's merged
 cd flaggapp
 npm install
 cp .env.example .env                            # settings; see the comments inside
@@ -60,7 +59,7 @@ open ios/FlagHunter.xcworkspace
 
 - Always open the **`.xcworkspace`**, never the `.xcodeproj`.
 - `.env` starts with `EXPO_PUBLIC_APPLE_SIGN_IN=off`, which leaves out Sign in with Apple so a
-  free account can sign the app. Keep it until you join the Apple Developer Program (part 7).
+  free account can sign the app. Keep it until you join the Apple Developer Program (part 6).
 - The `ios/` folder is generated: don't commit or hand-edit it. To change native settings,
   edit `app.json` (or `targets/widget/` for the widget) and run the prebuild command again.
 
@@ -86,10 +85,6 @@ Xcode shows a signing error about App Groups, add `EXPO_PUBLIC_APP_GROUP=off` to
 `flaggapp/.env` and prebuild again: everything else works, and the streak widget asks you to
 open the app instead.
 
-The lines `config values: horizonAppId …, pinnedStore …, amazonAppStoreKey …, vega …,
-onside …` that prebuild prints come from the payments plugin (expo-iap) listing its
-settings. They're normal and need nothing from you.
-
 If Xcode says the bundle identifier isn't available (someone else registered
 `com.julesherve.flagapp`), change `ios.bundleIdentifier` in `flaggapp/app.json` to something
 unique, like `com.yourname.flaghunter`, and run `npx expo prebuild --platform ios --clean`
@@ -114,9 +109,9 @@ shows the same flag as Today in the app; tapping it opens that flag's page.
 red, with *Done* or *Not yet* for today; the wide one adds the last seven days, how far to
 the next streak goal and *Practise today*. Play anything in the app and it updates.
 
-**Flag Facts** is the third (small only): tap the flag for a fact, tap again for another flag.
-Press and hold it → **Edit Widget** to choose a category. Use a Release build to see all the
-flags; a Debug build only has Flag of the Day's 365.
+**Flag Facts** is the third, small or medium: a flag with its name. Tap it for a fact, tap again
+for another flag. Press and hold it → **Edit Widget** to choose a category. Use a Release build to
+see all the flags; a Debug build only has Flag of the Day's 365.
 
 To work on the widget itself: in Xcode's scheme menu (next to ▶) choose **FlagOfTheDay**,
 press ▶, and pick the app when asked; the widget appears on the home screen. Or open
@@ -136,40 +131,13 @@ General → Date & Time.
 With a free account the app stops opening after 7 days; connect the phone and press ▶ again.
 A free account can have 3 such apps on a phone at once.
 
-## 6. Test purchases (no developer account needed)
+## 6. Do I need the Apple Developer Program?
 
-The repo has a StoreKit test file with the three purchases, Uncommon, Niche and the Niche
-upgrade for Uncommon owners
-(`flaggapp/store/FlagHunter.storekit`).
-Xcode uses it instead of the App Store, so nothing is charged:
-
-1. In Xcode: **File → Add Files to "FlagHunter"…**, choose
-   `flaggapp/store/FlagHunter.storekit`. Untick **Copy items if needed**, untick every
-   target, and click **Add**.
-2. **Product → Scheme → Edit Scheme… → Run → Options → StoreKit Configuration**: choose
-   **FlagHunter.storekit**.
-3. Run the app. Open a locked pack (e.g. Japan — Prefectures) → **Unlock**: the paywall shows
-   Free, Uncommon and Niche; buy one and a test payment sheet appears; confirm it and the
-   tier unlocks. Buy Uncommon first and Niche then shows *Upgrade for $2.99* instead of $5.99.
-4. To try again: **Debug → StoreKit → Manage Transactions…**, select the purchase and delete it.
-   Purchases you haven't deleted come back by themselves when the app starts (and from
-   You → Account & settings → Restore purchases).
-
-This works in the Simulator and on your iPhone when run from Xcode. Redo steps 1–2 after a
-`prebuild --clean`, which recreates the project.
-
-Real (sandbox) purchases, which talk to Apple's servers, need the Apple Developer Program and
-the products set up in App Store Connect (`docs/app-store.md`, section 2): then add a sandbox
-tester (App Store Connect → Users and Access → Sandbox) and sign in with it on the iPhone
-(Settings → Developer → Sandbox Apple Account).
-
-## 7. Do I need the Apple Developer Program?
-
-**Not to build and try the app.** The Simulator, your own iPhone, the widget and test
-purchases all work with a free Apple account.
+**Not to build and try the app.** The Simulator, your own iPhone and the widgets all work with a
+free Apple account.
 
 **Yes, US$99/year, for**: Sign in with Apple (Apple only gives it to paid accounts), TestFlight
-and the App Store, sandbox purchases, and installing on other people's phones. Join at
+and the App Store, and installing on other people's phones. Join at
 <https://developer.apple.com/programs/enroll/>.
 
 Once you've joined, to let everyone sign in with their Apple ID:
@@ -177,15 +145,16 @@ Once you've joined, to let everyone sign in with their Apple ID:
 1. Delete the line `EXPO_PUBLIC_APPLE_SIGN_IN=off` from `flaggapp/.env`.
 2. `npx expo prebuild --platform ios --clean`, open the workspace, and choose your paid team
    in Signing for both targets (part 3). The Sign in with Apple capability is added for you.
-3. In Firebase → Authentication → Sign-in method → **Apple**: enable it (part 8 sets up
+3. In Firebase → Authentication → Sign-in method → **Apple**: enable it (part 7 sets up
    Firebase). For account deletion to revoke Apple's token (an App Store requirement): at
    <https://developer.apple.com/account> → Keys → **+** → *Sign in with Apple*, download the
    `.p8`, and enter your Team ID, the Key ID and the key in the Apple provider's settings.
 4. **You → Account & settings → Sign in with Apple** in the app.
 
-## 8. Sign-in and sync (Firebase)
+## 7. Sign-in, sync and Friends (Firebase)
 
-Without this, the account screen says sign-in isn't set up; everything else works.
+Without this, the account screen and the Friends tab say sign-in isn't set up; everything else
+works.
 
 1. <https://console.firebase.google.com> → **Add project** (Google Analytics isn't needed).
 2. In the project, **Add app → Web** (the `</>` icon). Any nickname; no hosting.
@@ -199,35 +168,94 @@ Without this, the account screen says sign-in isn't set up; everything else work
    ```
 
 4. **Build → Authentication → Get started → Sign-in method**: enable **Email/Password**
-   (and **Apple**, part 7).
+   (and **Apple**, part 6).
 5. **Build → Firestore Database → Create database** (production mode), then paste
-   `firestore.rules` from this repo into the **Rules** tab and **Publish**.
+   `firestore.rules` from this repo into the **Rules** tab and **Publish**. **Do this again
+   whenever the file changes.** Friends (new in 1.2) shows errors until the 1.2 rules are published;
+   the new rules still work for people on older versions of the app.
 6. Build and run again from Xcode (the keys are read when the app's code is bundled).
 
-Check: create an account with email (You → Account & settings), add flags to your shelf,
-then sign in on another device or the Simulator: the shelf and progress appear there too.
+Check: create an account with email (You → Account & settings), add flags to your favourites,
+then sign in on another device or the Simulator: the favourites and progress appear there too.
 
-## 9. Test the app
+## 8. Test the app
 
-- [ ] **Pick your niche** on first launch; **Hoist my feed** opens Today.
-- [ ] **Today**: the flag of the day as a specimen, **Add to shelf**, share, *From your niches*
-      (*See all* opens Learn) and the daily challenge. The person button opens **You**.
-- [ ] **Learn**: search ("ohio", "brittany"), category chips (Countries, States & provinces,
-      Counties, Cities & towns, Islands, Historical), *Continue learning*, and every pack.
-      A pack has its map, flashcards and five game modes.
-- [ ] **Atlas**: **Countries / Regions / Cities & towns**; under Regions and Cities pick a
-      country. The map colours what you know (learned = Familiar or Mastered), with the
-      flags you know below it.
-- [ ] **A flag's page**: depth, ratio (Ohio is 8:13), rank, tinctures, lookalikes, progress,
-      map, and **Add to shelf**.
-- [ ] **Shelf**: your depth, collected flags (new ones tagged), progress by depth; share.
-- [ ] **You**: depth title, streaks, stats, achievements, your niches, Account & settings,
-      reminders, purchases.
-- [ ] **Widgets** on the home screen (part 4): Flag of the Day, Daily Streak and Flag Facts.
+Work through this on an iPhone, with a **Release** build or TestFlight. ★ marks what's new in 1.2.
 
-Automated checks, in `flaggapp/`: `npm test` (102 tests), `npm run typecheck`, `npm run lint`.
+**First launch**
 
-## 10. Getting new versions of the code
+- [ ] The welcome screen: **Skip** works, and so does picking a few niches and **Hoist my feed**.
+- [ ] ★ **Updating from the version you have now**: install 1.2 over it without deleting it.
+      Favourites, streak and progress are all still there.
+
+**Today**
+
+- [ ] The flag of the day, *Add to favourites* and share.
+- [ ] ★ The daily challenge: play **Normal**, then **Hard** (every answer typed). Each gets a ✓ and
+      says *Come back tomorrow!*; the streak goes up by one, not two.
+- [ ] ★ After a right answer the quiz waits for you to go on.
+- [ ] *From your niches*, *Edit* and *See all*. The trophy opens **You**; the person opens
+      **Account & settings**.
+- [ ] ★ This week's leaderboard is there once you're signed in and have a display name.
+
+**Learn**
+
+- [ ] Search for "ohio" and "brittany" (flags) and "japan" (a pack).
+- [ ] ★ **Nothing is locked**: open a pack of every kind, such as Japan — Prefectures, a signal
+      flag pack and Royal & Presidential Standards. No prices and no *Unlock* anywhere.
+- [ ] In a pack: the map, Flashcards, each game mode, the 60-second sprint, *Reset progress*,
+      sorting the flags, and a long press on the pack in the list.
+- [ ] A flag's page: depth, proportions (Ohio is 8:13), tinctures, lookalikes, map.
+
+**Atlas**
+
+- [ ] **Countries / Regions / Cities & towns**: drag, pinch, tap a place, open full screen.
+- [ ] A flag you've answered right a few times colours in. *Share map* works.
+
+**Favourites**
+
+- [ ] Add and remove flags; your depth, *Unfold*, search, the depth filter, *Rarest flags you
+      know*, and share.
+
+**★ Friends** (two accounts, on two devices or an iPhone and the Simulator)
+
+- [ ] Signed out, it offers sign-in. Signed in, it asks for a display name; *Shuffle* works.
+- [ ] Add the second account by its friend code; accept on the other device.
+- [ ] Open the friend's profile → **Challenge to a duel**. Both play the same ten flags, and both
+      see the same result.
+- [ ] Learn a flag (right twice in a row): the leaderboard goes up on both devices, under
+      *Everyone* and *Friends*.
+- [ ] Start a league, join it with its code from the other account, then leave it.
+- [ ] *Remove friend*: the profile and duels go from both devices.
+
+**You, and Account & settings**
+
+- [ ] Streak, stats, achievements, your niches; Light and Dark.
+- [ ] *Daily reminder*: turn it on for a few minutes from now, and it arrives.
+- [ ] Sign in with Apple, with Google (if set up) and with email; sign out; *Sync now*.
+- [ ] ★ There's no *Restore purchases* or *Go deeper* row any more.
+- [ ] *Privacy Policy*, *Terms of Use* and *Support* open. The policy should be dated 27 December
+      2026; an older date means the 1.2 branch isn't merged yet.
+- [ ] *Delete account* on the second account: it disappears from the first one's friends.
+
+**Widgets** (part 4)
+
+- [ ] Flag of the Day (small and medium): the same flag as Today; tapping opens its page.
+- [ ] Daily Streak (small and medium): turns to *Done* after a round.
+- [ ] ★ Flag Facts, **small** and **medium**: tap for the fact, tap for the next flag. Go through
+      ten or so and look for words cut off or a flag in the wrong place. *Edit Widget* → each
+      category. Try it with a tinted Home Screen too (long press → Edit → Customise).
+
+**The phone itself**
+
+- [ ] Aeroplane mode: everything but Friends still works.
+- [ ] The smallest iPhone you can find (or an iPhone SE in the Simulator), and large text
+      (Settings → Accessibility → Display & Text Size).
+
+Automated checks, in `flaggapp/`: `npm test` (98 tests), `npm run typecheck`, `npm run lint`. The
+Firestore rules have their own, in `tools/rules/` (`npm install && npm test`; needs Java).
+
+## 9. Getting new versions of the code
 
 ```sh
 cd ~/Developer/FlagApp/flaggapp
@@ -237,9 +265,9 @@ npx expo prebuild --platform ios --clean
 open ios/FlagHunter.xcworkspace
 ```
 
-Then redo signing (part 3) and the StoreKit file (part 6), and press ▶.
+Then redo signing (part 3) if your Team ID isn't in `.env`, and press ▶.
 
-## 11. Content pipeline (optional)
+## 10. Content pipeline (optional)
 
 Only to add or change packs and flags. Needs Python 3 (`brew install python`).
 
@@ -274,12 +302,12 @@ git push
 
 `npm run everything` is safe to run again: anything already downloaded is skipped, and it
 prints each flag it couldn't find (those are simply left out of their pack). Then rebuild
-in Xcode (part 10) to see the new packs.
+in Xcode (part 9) to see the new packs.
 
-## 12. The App Store
+## 11. The App Store
 
-See `docs/app-store.md`: products, privacy answers, the listing copy and screenshots, review
-notes. Builds for the store can be made in Xcode (**Product → Archive**, then **Distribute
+`docs/app-store/release-1.2-guide.pdf` goes through releasing 1.2 step by step. `docs/app-store.md`
+has everything to paste: privacy answers, the listing copy and screenshots, review notes. Builds for the store can be made in Xcode (**Product → Archive**, then **Distribute
 App**) or in the cloud with EAS (`npx eas-cli@latest build --platform ios --profile production`).
 
 ## Troubleshooting
@@ -294,7 +322,6 @@ App**) or in the cloud with EAS (`npx eas-cli@latest build --platform ios --prof
 | `Command PhaseScriptExecution failed` mentioning node | Xcode can't find Node. In `flaggapp/ios/.xcode.env.local` put `export NODE_BINARY=$(command -v node)`, or run `which node` and use that path. |
 | "Untrusted Developer" on the iPhone | Settings → General → VPN & Device Management → Trust (part 5). |
 | The app stopped opening after a week | Free accounts sign for 7 days: run it from Xcode again. |
-| Paywall shows no prices | The StoreKit file isn't selected in the scheme (part 6). |
 | Account screen says sign-in isn't set up | `.env` Firebase values missing; fill them in and build again. |
-| Sync says "permission denied" | Firestore not created, or `firestore.rules` not published. |
+| Sync or Friends says "permission denied" | Firestore not created, or the latest `firestore.rules` not published (part 7). |
 | Widget missing from the widget gallery | Run the app once first; then look under **Flag Hunter**. |

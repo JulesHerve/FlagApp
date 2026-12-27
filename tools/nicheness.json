@@ -1,8 +1,8 @@
 {
   "_about": [
     "How niche each pack is, 0 (everyone knows these flags) to 100 (almost nobody does).",
-    "A pack's score sets its level, which decides which purchase unlocks it:",
-    "0-19 Mainstream (free), 20-39 Off the Beaten Track, 40-59 Niche, 60-79 Very Niche, 80+ Ultra Niche.",
+    "A pack's score sets its level:",
+    "0-19 Mainstream, 20-39 Off the Beaten Track, 40-59 Niche, 60-79 Very Niche, 80+ Ultra Niche.",
     "Each flag's own score is its pack's score moved up or down by up to spread/2, by how",
     "prominent it is within the pack (Natural Earth label rank, population, area, and the",
     "manifest's famous/obscure lists). 'flags' pins individual flags, keyed packID/regionID.",

@@ -1,6 +1,6 @@
 # Flag Hunter Privacy Policy
 
-_Last updated: 4 December 2026_
+_Last updated: 27 December 2026_
 
 Flag Hunter is a flag-learning app. This policy explains what data it handles and why.
 
@@ -16,7 +16,7 @@ If you choose to sign in with Apple, Google or email, we use Google Firebase to:
 - **Authenticate you.** We store your account identifier, your email address and, if you
   provide one, your name.
 - **Sync your progress.** We store which flags you have studied and your review schedule,
-  the flags on your shelf, your quiz results and your achievements, so they are available
+  your favourite flags, your quiz results and your achievements, so they are available
   on your other devices.
 - **Run Friends** (only once you open the Friends tab and choose a display name):
   - your **display name**, built from approved words (such as "Crimson Pennant"), never your real name;
@@ -32,15 +32,11 @@ If you choose to sign in with Apple, Google or email, we use Google Firebase to:
   about you is shown to anyone but your friends, and your email is never shown to anyone.
 
 This data is used only to provide these features. We do not sell it, use it for
-advertising, or track you across other apps or websites. Flag Hunter contains no ads and no
-third-party analytics.
+advertising, or track you across other apps or websites. Flag Hunter is free, with no ads, no
+in-app purchases and no third-party analytics.
 
 Data is stored by Google Firebase (Google LLC) on our behalf. See
 [Firebase's privacy information](https://firebase.google.com/support/privacy).
-
-## Purchases
-
-Purchases are handled by Apple. We do not receive your payment details.
 
 ## Crash reports
 
@@ -62,7 +58,7 @@ If you turn on daily reminders, they are scheduled on your device. No data leave
 
 ## Deleting your data
 
-In the app, go to **Account → Delete account**. This permanently deletes your account and
+In the app, go to **You → Account & settings → Delete account**. This permanently deletes your account and
 all data synced to it, including your display name, friend code, friends, leaderboard scores,
 duels and profile, and takes you out of any leagues (leagues you started are closed). Data
 stored only on your device is removed when you delete the app.
