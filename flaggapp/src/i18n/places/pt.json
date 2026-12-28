@@ -3127,6 +3127,32 @@
   ],
   "krai": [
    "krai"
+  ],
+  "tw-counties-cities": [
+   "o",
+   "a",
+   "os",
+   "as",
+   "um",
+   "uma",
+   "de",
+   "do",
+   "da",
+   "dos",
+   "das"
+  ],
+  "mx-states": [
+   "o",
+   "a",
+   "os",
+   "as",
+   "um",
+   "uma",
+   "de",
+   "do",
+   "da",
+   "dos",
+   "das"
   ]
  }
 }

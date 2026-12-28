@@ -3018,6 +3018,26 @@
   ],
   "krai": [
    "region"
+  ],
+  "tw-counties-cities": [
+   "der",
+   "die",
+   "das",
+   "des",
+   "dem",
+   "den",
+   "von",
+   "vom"
+  ],
+  "mx-states": [
+   "der",
+   "die",
+   "das",
+   "des",
+   "dem",
+   "den",
+   "von",
+   "vom"
   ]
  }
 }

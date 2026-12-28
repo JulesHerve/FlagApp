@@ -3219,6 +3219,26 @@
   ],
   "krai": [
    "krai"
+  ],
+  "tw-counties-cities": [
+   "el",
+   "la",
+   "los",
+   "las",
+   "un",
+   "una",
+   "de",
+   "del"
+  ],
+  "mx-states": [
+   "el",
+   "la",
+   "los",
+   "las",
+   "un",
+   "una",
+   "de",
+   "del"
   ]
  }
 }

@@ -1,4 +1,4 @@
-import { onLanguageChange } from '@/i18n';
+import { locale, onLanguageChange } from '@/i18n';
 import { NicheIndex, levelFromNumber, type NicheLevel } from '@/lib/niche';
 
 import { packLoaders } from './generated/packs';
@@ -43,7 +43,7 @@ export const packLevel = (pack: Pack): NicheLevel => levelFromNumber(pack.level)
 export function availableEntries(level: NicheLevel): CatalogEntry[] {
   return catalogEntries
     .filter((entry) => entry.available && entryLevel(entry) === level)
-    .sort((a, b) => (a.niche ?? 0) - (b.niche ?? 0) || a.title.localeCompare(b.title));
+    .sort((a, b) => (a.niche ?? 0) - (b.niche ?? 0) || a.title.localeCompare(b.title, locale()));
 }
 
 const packs = new Map<string, Pack>();

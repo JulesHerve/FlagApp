@@ -15,7 +15,7 @@ interface Places {
   /** Pack, section and round titles and subtitles. */
   titles: Record<string, string>;
   notes: Record<string, string>;
-  /** Words that don't matter in a typed answer: "" for every pack ("la"), or by the English word a pack ignores. */
+  /** Words that don't matter in a typed answer: "" for every pack ("la"), or by the English word a pack ignores. A pack's ID has just that pack's. */
   ignored: Record<string, string[]>;
 }
 
@@ -69,7 +69,7 @@ export function translatePack(pack: PackData): PackData {
   if (source.flagNote) pack.flagNote = found?.notes[source.flagNote] ?? source.flagNote;
   if (source.disputedNote) pack.disputedNote = found?.notes[source.disputedNote] ?? source.disputedNote;
   pack.ignoredWords = found
-    ? [...source.ignoredWords, ...['', ...source.ignoredWords].flatMap((word) => found.ignored[word] ?? [])]
+    ? [...source.ignoredWords, ...(found.ignored[pack.id] ?? ['', ...source.ignoredWords].flatMap((word) => found.ignored[word] ?? []))]
     : source.ignoredWords;
   pack.english = source.title;
   for (const region of pack.regions) translateRegion(region, pack.id, found);

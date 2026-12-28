@@ -52,6 +52,7 @@ function canonical(word: string): string {
     case 'st':
     case 'ste':
     case 'sainte':
+    case 'sankt':
       return 'st';
     case 'mount':
     case 'mt':
@@ -59,6 +60,14 @@ function canonical(word: string): string {
     default:
       return word;
   }
+}
+
+/** "And" in the app's languages, between two words: a lone "E" or "Y" is a name. */
+const AND = new Set(['and', 'et', 'y', 'e', 'und']);
+
+function canonicalWords(text: string): string[] {
+  const all = words(fold(text).replace(/&/g, ' and '));
+  return all.map((word, i) => (i > 0 && i < all.length - 1 && AND.has(word) ? 'and' : canonical(word)));
 }
 
 /** Allowed typos grow with the length of the answer. */
@@ -95,7 +104,7 @@ export class AnswerMatcher {
   }
 
   normalize(text: string): string {
-    const all = words(fold(text).replace(/&/g, ' and ')).map(canonical);
+    const all = canonicalWords(text);
     const filtered = all.filter((word) => word !== 'the' && word !== 'of' && !this.ignoredWords.has(word));
     // Never strip a name down to nothing (e.g. a region literally called "To").
     return (filtered.length > 0 ? filtered : all).join(' ');
@@ -103,7 +112,7 @@ export class AnswerMatcher {
 
   /** The whole name, folded, with nothing left out: for accepting an answer as it's typed. */
   full(text: string): string {
-    return words(fold(text).replace(/&/g, ' and ')).map(canonical).join(' ');
+    return canonicalWords(text).join(' ');
   }
 
   /**

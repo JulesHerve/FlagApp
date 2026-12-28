@@ -220,6 +220,9 @@ IGNORED = {
            'presidential': 'presidencial', 'navy': 'marinha', 'king': 'rei', 'sultanate': 'sultanato', 'duchy': 'ducado', 'krai': 'krai'},
 }
 
+# Packs where those words tell two flags apart (Chiayi's city and its county), so only "" is ignored.
+WORDS_MATTER = ['tw-counties-cities', 'mx-states']
+
 
 def packs():
     for file in sorted((APP / 'assets/packs').glob('*.json')):
@@ -314,7 +317,8 @@ def main():
             'aliases': {k: v[i] for k, v in sorted(aliases.items()) if v[i]},
             'titles': {k: spaced(lang, v[i]) for k, v in sorted(titles.items())},
             'notes': {k: spaced(lang, v[i]) for k, v in sorted(notes.items()) if v[i] != k},
-            'ignored': {k: v.split() for k, v in IGNORED[lang].items() if not k or k in ignored},
+            'ignored': {k: v.split() for k, v in IGNORED[lang].items() if not k or k in ignored}
+            | {pack: IGNORED[lang][''].split() for pack in WORDS_MATTER},
         }
         (out / f'{lang}.json').write_text(json.dumps(data, ensure_ascii=False, indent=1) + '\n')
         print(f'{lang}: {len(data["names"])} names, {len(titles)} titles, {len(notes)} notes')
