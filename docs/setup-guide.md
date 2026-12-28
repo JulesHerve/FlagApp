@@ -264,6 +264,7 @@ Firestore rules have their own, in `tools/rules/` (`npm install && npm test`; ne
 
 ```sh
 cd ~/Developer/FlagApp/flaggapp
+git stash                    # sets aside changes the prebuild made, which can block the pull
 git pull
 npm install
 npx expo prebuild --platform ios --clean
@@ -331,4 +332,4 @@ App**) or in the cloud with EAS (`npx eas-cli@latest build --platform ios --prof
 | The app stopped opening after a week | Free accounts sign for 7 days: run it from Xcode again. |
 | Account screen says sign-in isn't set up | `.env` Firebase values missing; fill them in and build again. |
 | Sync or Friends says "permission denied" | Firestore not created, or the latest `firestore.rules` not published (part 7). |
-| Widget missing from the widget gallery | Run the app once first; then look under **Flag Hunter**. If only the newest one is missing, the app was built from an old `ios/` folder: do part 9, prebuild included. Still missing: delete the app and press ▶ again (sign in first if you want to keep your progress), or restart the iPhone, which keeps its own list of widgets. |
+| Widget missing from the widget gallery | Run the app once first; then look under **Flag Hunter**. If only the newest one is missing, the app was built from an old `ios/` folder: do part 9, prebuild included, and check that `git pull` ended without an error. Still missing: delete the app and press ▶ again (sign in first if you want to keep your progress), or restart the iPhone, which keeps its own list of widgets. |
