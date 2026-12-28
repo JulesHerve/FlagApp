@@ -4,6 +4,7 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { loadPack } from '@/data/catalog';
 import { flagDirectory } from '@/data/directory';
+import { t } from '@/i18n';
 import { AdaptiveDaily, recentDays, streakSummary } from '@/lib/daily';
 import { levelForScore, NICHE_INFO } from '@/lib/niche';
 import { GAME_MODE_INFO } from '@/lib/quiz';
@@ -31,24 +32,24 @@ export function StreakHero({ compact = false }: { compact?: boolean }) {
   const lit = streak.current > 0;
   const next = STREAK_MILESTONES.find((m) => m > streak.current);
   const status = streak.practisedToday
-    ? next ? `Safe for today. ${next - streak.current} more day${next - streak.current === 1 ? '' : 's'} to a ${next}-day streak.` : 'Safe for today. Legendary.'
-    : lit ? 'Play today to keep your streak alive.' : 'Play today to start a streak.';
+    ? next ? t.n('Safe for today. {n} more day to a {next}-day streak.', 'Safe for today. {n} more days to a {next}-day streak.', next - streak.current, { next }) : t('Safe for today. Legendary.')
+    : lit ? t('Play today to keep your streak alive.') : t('Play today to start a streak.');
   return (
     <View style={[styles.hero, compact && { paddingVertical: 4 }]}>
       <View style={styles.heroTop}>
         <View style={[styles.flame, { backgroundColor: lit ? palette.tintFill : palette.fill }]}>
           <Icon name="flame" size={compact ? 24 : 28} color={lit ? palette.onTint : palette.tertiaryText} />
         </View>
-        <View style={{ flex: 1, flexDirection: 'row', alignItems: 'baseline', gap: 6 }} accessible accessibilityLabel={`${streak.current}-day streak. Best ${streak.longest}.`}>
+        <View style={{ flex: 1, flexDirection: 'row', alignItems: 'baseline', gap: 6 }} accessible accessibilityLabel={t.n('{n}-day streak. Best {longest}.', '{n}-day streak. Best {longest}.', streak.current, { longest: streak.longest })}>
           <Text style={[styles.heroNumber, { color: palette.text, fontSize: compact ? 40 : 46, lineHeight: compact ? 44 : 50 }]}>{streak.current}</Text>
-          <Text style={[styles.heroUnit, { color: palette.text }]}>day streak</Text>
+          <Text style={[styles.heroUnit, { color: palette.text }]}>{t.n('day streak', 'day streak', streak.current)}</Text>
         </View>
         <View style={{ alignItems: 'flex-end' }}>
-          <Text style={{ fontFamily: Fonts.semibold, fontSize: 13, color: palette.secondaryText }}>Best</Text>
+          <Text style={{ fontFamily: Fonts.semibold, fontSize: 13, color: palette.secondaryText }}>{t('Best')}</Text>
           <Text style={{ fontFamily: Fonts.bold, fontSize: 24, color: palette.text }}>{streak.longest}</Text>
         </View>
       </View>
-      <View style={styles.weekRow} accessible accessibilityLabel={`Practised on ${week.filter(Boolean).length} of the last 7 days`}>
+      <View style={styles.weekRow} accessible accessibilityLabel={t('Practised on {count} of the last 7 days', { count: week.filter(Boolean).length })}>
         {week.map((practised, i) => {
           const day = new Date(now.getFullYear(), now.getMonth(), now.getDate() - (week.length - 1 - i));
           const isToday = i === week.length - 1;
@@ -63,7 +64,7 @@ export function StreakHero({ compact = false }: { compact?: boolean }) {
                 {practised && <Icon name="flame" size={13} color={palette.onTint} />}
               </View>
               <Text style={{ color: isToday ? palette.text : palette.secondaryText, fontSize: 12, fontFamily: isToday ? Fonts.bold : Fonts.medium }}>
-                {isToday ? 'Today' : 'SMTWTFS'[day.getDay()]}
+                {isToday ? t('Today') : t('SMTWTFS|the week’s initials, from Sunday')[day.getDay()]}
               </Text>
             </View>
           );
@@ -107,20 +108,18 @@ export function DailyChallengeCard() {
     router.push('/quiz');
   };
 
-  const label = (isHard: boolean) => `${isHard ? 'Hard' : 'Normal'}${doneToday(isHard) ? ' ✓' : ''}`;
+  const label = (isHard: boolean) => `${isHard ? t('Hard') : t('Normal')}${doneToday(isHard) ? ' ✓' : ''}`;
 
   return (
     <View style={styles.card}>
       <View style={{ gap: 4 }}>
         <View style={styles.header}>
-          <Text style={[styles.title, { color: palette.text, flex: 1 }]}>Daily challenge</Text>
+          <Text style={[styles.title, { color: palette.text, flex: 1 }]}>{t('Daily challenge')}</Text>
           <NicheBadge level={level} compact />
         </View>
         <View style={styles.inline}>
           <Icon name={GAME_MODE_INFO[mode].icon} size={14} color={palette.secondaryText} />
-          <Text style={{ color: palette.secondaryText, fontFamily: Fonts.body, fontSize: 14 }}>
-            10 flags from {packCount} packs · {GAME_MODE_INFO[mode].title}
-          </Text>
+          <Text style={{ color: palette.secondaryText, fontFamily: Fonts.body, fontSize: 14 }}>{t('10 flags from {packCount} packs · {title}', { packCount, title: GAME_MODE_INFO[mode].title })}</Text>
         </View>
       </View>
 
@@ -133,17 +132,17 @@ export function DailyChallengeCard() {
       {done ? (
         <View style={[styles.done, { backgroundColor: palette.fill }]}>
           <Icon name="checkmarkCircle" size={18} color={palette.text} />
-          <Text style={{ color: palette.text, fontFamily: Fonts.semibold, fontSize: 15, flexShrink: 1 }}>
-            {hard ? 'Hard done' : 'Done'}: {done.correct} / {done.total}. Come back tomorrow!
-          </Text>
+          <Text style={{ color: palette.text, fontFamily: Fonts.semibold, fontSize: 15, flexShrink: 1 }}>{hard
+            ? t('Hard done: {correct} / {total}. Come back tomorrow!', { correct: done.correct, total: done.total })
+            : t('Done: {correct} / {total}. Come back tomorrow!', { correct: done.correct, total: done.total })}</Text>
         </View>
       ) : (
         <View style={{ gap: 6 }}>
-          <Button title={hard ? "Play today's Hard challenge" : "Play today's challenge"} onPress={start} />
+          <Button title={hard ? t('Play today\'s Hard challenge') : t('Play today\'s challenge')} onPress={start} />
           <Text style={{ color: palette.secondaryText, fontFamily: Fonts.body, fontSize: 12, textAlign: 'center' }}>
             {hard
-              ? `${AdaptiveDaily.hardOffset} points deeper than your level, and every answer typed. Keeps your streak; doesn't change your level.`
-              : `Your level: ${info.title} · depth ${depth}. Score well and tomorrow's goes deeper.`}
+              ? t('{hardOffset} points deeper than your level, and every answer typed. Keeps your streak; doesn\'t change your level.', { hardOffset: AdaptiveDaily.hardOffset })
+              : t('Your level: {title} · depth {depth}. Score well and tomorrow\'s goes deeper.', { title: info.title, depth })}
           </Text>
         </View>
       )}

@@ -4,6 +4,7 @@ import { Pressable, StyleSheet, Text, useWindowDimensions, View, type StyleProp,
 import Svg, { Path } from 'react-native-svg';
 
 import type { FlagSource } from '@/data/types';
+import { t } from '@/i18n';
 import { haptics } from '@/lib/haptics';
 import { levelForScore, NICHE_INFO, NicheLevel } from '@/lib/niche';
 import { Fonts, usePalette } from '@/theme';
@@ -210,7 +211,7 @@ export function DepthBar({ level, style, segments = 5, color, track, highlight, 
 }) {
   const palette = usePalette();
   return (
-    <View style={[{ flexDirection: 'row', gap: 4 }, style]} accessible accessibilityLabel={`Depth level ${level} of ${segments}`}>
+    <View style={[{ flexDirection: 'row', gap: 4 }, style]} accessible accessibilityLabel={t('Depth level {level} of {segments}', { level, segments })}>
       {Array.from({ length: segments }, (_, i) => (
         <View
           key={i}

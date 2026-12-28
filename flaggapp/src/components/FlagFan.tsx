@@ -1,5 +1,6 @@
 import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 
+import { t } from '@/i18n';
 import { Fonts, usePalette } from '@/theme';
 
 import { FlagImage } from './FlagImage';
@@ -12,7 +13,7 @@ const FAN_ANGLES = [-4, 3, -2, 4, -3, 2];
 /** "Sonsorol, Gudja, Chuuk and 20 more" */
 export function namesSummary(names: string[]): string {
   if (names.length <= 3) return names.join(', ');
-  return `${names.slice(0, 3).join(', ')} and ${names.length - 3} more`;
+  return t('{names} and {more} more', { names: names.slice(0, 3).join(', '), more: names.length - 3 });
 }
 
 /**
@@ -36,7 +37,7 @@ export function FlagFan({ assets, names, noun, onUnfold }: {
   const overlap = fanWidth * 0.42;
   return (
     <>
-      <Pressable onPress={onUnfold} accessibilityRole="button" accessibilityLabel={`Unfold all ${assets.length} ${noun}`}>
+      <Pressable onPress={onUnfold} accessibilityRole="button" accessibilityLabel={t('Unfold all {count} {noun}', { count: assets.length, noun })}>
         <View style={styles.fan}>
           {assets.slice(0, FAN).map((asset, i) => (
             <View
@@ -60,7 +61,7 @@ export function FlagFan({ assets, names, noun, onUnfold }: {
           onPress={onUnfold}
           accessibilityRole="button"
           style={({ pressed }) => [styles.foldButton, { borderColor: palette.separator, backgroundColor: palette.card, opacity: pressed ? 0.6 : 1 }]}>
-          <Text style={{ fontFamily: Fonts.bold, fontSize: 16, color: palette.text }}>Unfold</Text>
+          <Text style={{ fontFamily: Fonts.bold, fontSize: 16, color: palette.text }}>{t('Unfold')}</Text>
           <Icon name="chevronDown" size={13} color={palette.text} />
         </Pressable>
       </View>
@@ -76,7 +77,7 @@ export function FoldAwayButton({ onPress }: { onPress: () => void }) {
       onPress={onPress}
       accessibilityRole="button"
       style={({ pressed }) => [styles.foldWide, { borderColor: palette.separator, backgroundColor: palette.card, opacity: pressed ? 0.6 : 1 }]}>
-      <Text style={{ fontFamily: Fonts.bold, fontSize: 16, color: palette.text }}>Fold away</Text>
+      <Text style={{ fontFamily: Fonts.bold, fontSize: 16, color: palette.text }}>{t('Fold away')}</Text>
       <Icon name="chevronUp" size={13} color={palette.text} />
     </Pressable>
   );

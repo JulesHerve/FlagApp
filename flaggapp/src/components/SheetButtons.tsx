@@ -1,5 +1,6 @@
 import { router, Stack } from 'expo-router';
 
+import { t } from '@/i18n';
 import { nativeChrome } from '@/lib/nativeChrome';
 
 /**
@@ -8,7 +9,7 @@ import { nativeChrome } from '@/lib/nativeChrome';
  * right to confirm. On iOS 26 and later they sit in Liquid Glass, Done tinted. They render
  * nothing on Android and the web, where screens keep their own text buttons.
  */
-export function CloseButton({ onPress = () => router.back(), label = 'Close' }: { onPress?: () => void; label?: string }) {
+export function CloseButton({ onPress = () => router.back(), label = t('Close') }: { onPress?: () => void; label?: string }) {
   if (!nativeChrome) return null;
   return (
     <Stack.Toolbar placement="left">
@@ -21,7 +22,7 @@ export function DoneButton({ onPress = () => router.back(), disabled }: { onPres
   if (!nativeChrome) return null;
   return (
     <Stack.Toolbar placement="right">
-      <Stack.Toolbar.Button icon="checkmark" variant="done" accessibilityLabel="Done" disabled={disabled} onPress={onPress} />
+      <Stack.Toolbar.Button icon="checkmark" variant="done" accessibilityLabel={t('Done')} disabled={disabled} onPress={onPress} />
     </Stack.Toolbar>
   );
 }

@@ -11,6 +11,7 @@ import { Appearance, AppState } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { AchievementAnnouncer } from '@/components/AchievementUnlocked';
+import { KeyedByLanguage } from '@/components/KeyedByLanguage';
 import { useStackOptions } from '@/components/navigation';
 import { checkAchievements } from '@/services/activity';
 import { startAuth } from '@/services/auth';
@@ -21,12 +22,14 @@ import { syncNow } from '@/services/sync';
 import { useAppStore } from '@/state/store';
 import { usePalette, useScheme } from '@/theme';
 import { KeyboardBar } from '@/components/KeyboardBar';
+import { onLanguageChange, useT } from '@/i18n';
 
 startCrashReports();
 SplashScreen.preventAutoHideAsync().catch(() => {});
 configureNotifications();
 
 function RootLayout() {
+  const t = useT();
   const scheme = useScheme();
   const appearance = useAppStore((s) => s.appearance) ?? 'system';
   const palette = usePalette();
@@ -46,6 +49,8 @@ function RootLayout() {
   useEffect(() => {
     const stopAuth = startAuth();
     const stopWidgetSync = startWidgetSync();
+    // The reminders already scheduled are in the old language.
+    const stopLanguage = onLanguageChange(() => void rescheduleReminders().catch(() => {}));
     const subscription = AppState.addEventListener('change', (state) => {
       if (state === 'active') {
         shareStreak();
@@ -56,6 +61,7 @@ function RootLayout() {
     return () => {
       stopAuth();
       stopWidgetSync();
+      stopLanguage();
       subscription.remove();
     };
   }, []);
@@ -82,23 +88,23 @@ function RootLayout() {
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <ThemeProvider value={{ ...theme, colors: { ...theme.colors, primary: palette.tint, background: palette.background, card: palette.background, text: palette.text } }}>
-        <Stack screenOptions={stackOptions}>
+        <Stack screenOptions={stackOptions} screenLayout={KeyedByLanguage}>
           <Stack.Protected guard={onboarded}>
             <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-            <Stack.Screen name="quiz-setup" options={{ presentation: 'modal', title: 'Play' }} />
+            <Stack.Screen name="quiz-setup" options={{ presentation: 'modal', title: t('Play') }} />
             <Stack.Screen name="quiz" options={{ presentation: 'fullScreenModal', gestureEnabled: false, headerShown: false }} />
             <Stack.Screen name="study" options={{ presentation: 'fullScreenModal', gestureEnabled: false }} />
             {/* Still a sheet (swipe down to close), but it fades in instead of springing up. */}
             <Stack.Screen name="region" options={{ presentation: 'modal', animation: 'fade', title: '' }} />
             {/* Full screen, so dragging the map never pulls a sheet down. */}
             <Stack.Screen name="atlas-map" options={{ presentation: 'fullScreenModal', title: '' }} />
-            <Stack.Screen name="share" options={{ presentation: 'modal', title: 'Share' }} />
+            <Stack.Screen name="share" options={{ presentation: 'modal', title: t('Share') }} />
             <Stack.Screen name="you" options={{ presentation: 'modal', headerShown: false }} />
-            <Stack.Screen name="share-flag" options={{ presentation: 'modal', title: 'Share' }} />
-            <Stack.Screen name="share-shelf" options={{ presentation: 'modal', title: 'Share your favourites' }} />
-            <Stack.Screen name="niches" options={{ presentation: 'modal', title: 'Your niches' }} />
+            <Stack.Screen name="share-flag" options={{ presentation: 'modal', title: t('Share') }} />
+            <Stack.Screen name="share-shelf" options={{ presentation: 'modal', title: t('Share your favourites') }} />
+            <Stack.Screen name="niches" options={{ presentation: 'modal', title: t('Your niches') }} />
             <Stack.Screen name="achievement" options={{ presentation: 'fullScreenModal', animation: 'fade', headerShown: false, gestureEnabled: false }} />
-            <Stack.Screen name="share-badge" options={{ presentation: 'modal', title: 'Share your badge' }} />
+            <Stack.Screen name="share-badge" options={{ presentation: 'modal', title: t('Share your badge') }} />
           </Stack.Protected>
           <Stack.Protected guard={!onboarded}>
             <Stack.Screen name="welcome" options={{ headerShown: false, animation: 'fade' }} />

@@ -2,6 +2,9 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
+import { getLocales } from 'expo-localization';
+
+import { applyLanguage, resolveLanguage, type LanguageSetting } from '@/i18n';
 import { regionKey } from '@/data/regions';
 import type { BrowseMode } from '@/lib/browse';
 import type { FavouriteRecord, QuizResult, ReviewRecord } from '@/lib/records';
@@ -30,6 +33,8 @@ interface StoredState {
   niches: string[] | null;
   /** Light, dark, or follow the system. */
   appearance: 'system' | 'light' | 'dark';
+  /** One of the app's languages, or whichever the phone is set to. */
+  language: LanguageSetting;
 }
 
 interface Actions {
@@ -43,6 +48,7 @@ interface Actions {
   setReminder(settings: Partial<ReminderSettings>): void;
   setNiches(ids: string[]): void;
   setAppearance(appearance: 'system' | 'light' | 'dark'): void;
+  setLanguage(language: LanguageSetting): void;
   /** Bulk updates from a sync. */
   merge(changes: Partial<Pick<StoredState, 'reviews' | 'favourites' | 'results' | 'achievements' | 'favouritesBase'>>): void;
 }
@@ -50,6 +56,10 @@ interface Actions {
 export type AppState = StoredState & Actions & { hasHydrated: boolean };
 
 export const DEFAULT_REMINDER_HOUR = 19;
+
+function putInLanguage(setting: LanguageSetting): void {
+  applyLanguage(resolveLanguage(setting, getLocales().map((found) => found.languageTag)));
+}
 
 export const useAppStore = create<AppState>()(
   persist(
@@ -63,6 +73,7 @@ export const useAppStore = create<AppState>()(
       favouritesBase: {},
       niches: null,
       appearance: 'system',
+      language: 'system',
       hasHydrated: false,
 
       recordReview(packID, regionID, grade, now = Date.now(), typed = false) {
@@ -116,6 +127,11 @@ export const useAppStore = create<AppState>()(
         set({ appearance });
       },
 
+      setLanguage(language) {
+        set({ language });
+        putInLanguage(language);
+      },
+
       setNiches(niches) {
         set({ niches });
       },
@@ -138,8 +154,13 @@ export const useAppStore = create<AppState>()(
         favouritesBase: state.favouritesBase,
         niches: state.niches,
         appearance: state.appearance,
+        language: state.language,
       }),
-      onRehydrateStorage: () => () => useAppStore.setState({ hasHydrated: true }),
+      onRehydrateStorage: () => () => {
+        // Before anything is drawn: the splash screen stays up until this.
+        putInLanguage(useAppStore.getState().language);
+        useAppStore.setState({ hasHydrated: true });
+      },
     },
   ),
 );

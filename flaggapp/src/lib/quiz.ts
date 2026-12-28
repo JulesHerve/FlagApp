@@ -1,4 +1,5 @@
 import { allNames, isQuizzable, showsMap, type Pack, type Region } from '@/data/regions';
+import { t } from '@/i18n';
 
 import { AnswerMatcher } from './answerMatcher';
 import { compareTuples, shuffled, type Random } from './random';
@@ -9,11 +10,11 @@ export type GameMode = 'flagToName' | 'nameToFlag' | 'typeName' | 'hunt' | 'find
 export const GAME_MODES: GameMode[] = ['flagToName', 'nameToFlag', 'typeName', 'hunt', 'findOnMap'];
 
 export const GAME_MODE_INFO: Record<GameMode, { title: string; subtitle: string; icon: string }> = {
-  flagToName: { title: 'Name the Flag', subtitle: 'Multiple choice: flag → name', icon: 'flag' },
-  nameToFlag: { title: 'Pick the Flag', subtitle: 'Multiple choice: name → flag', icon: 'grid' },
-  typeName: { title: 'Type the Name', subtitle: 'Spell it out, typos forgiven', icon: 'keyboard' },
-  findOnMap: { title: 'Find on Map', subtitle: 'Tap where the flag belongs', icon: 'map' },
-  hunt: { title: 'Flag Hunt', subtitle: 'Six tiles: one more shows with every wrong guess', icon: 'puzzle' },
+  flagToName: { get title() { return t('Name the Flag'); }, get subtitle() { return t('Multiple choice: flag → name'); }, icon: 'flag' },
+  nameToFlag: { get title() { return t('Pick the Flag'); }, get subtitle() { return t('Multiple choice: name → flag'); }, icon: 'grid' },
+  typeName: { get title() { return t('Type the Name'); }, get subtitle() { return t('Spell it out, typos forgiven'); }, icon: 'keyboard' },
+  findOnMap: { get title() { return t('Find on Map'); }, get subtitle() { return t('Tap where the flag belongs'); }, icon: 'map' },
+  hunt: { get title() { return t('Flag Hunt'); }, get subtitle() { return t('Six tiles: one more shows with every wrong guess'); }, icon: 'puzzle' },
 };
 
 export const usesOptions = (mode: GameMode) => mode === 'flagToName' || mode === 'nameToFlag';
@@ -364,7 +365,7 @@ export function hint(state: QuizState): [QuizState, string | null] {
   const hintLevel = Math.min(state.hintLevel + 1, 2);
   const [first, ...rest] = Array.from(name);
   const masked = rest.map((character) => (character.toLowerCase() !== character.toUpperCase() ? '_' : character)).join(' ');
-  return [{ ...state, hintLevel }, hintLevel === 1 ? `Starts with “${first}”` : `${first} ${masked}`];
+  return [{ ...state, hintLevel }, hintLevel === 1 ? t('Starts with “{first}”', { first }) : `${first} ${masked}`];
 }
 
 export function advance(state: QuizState, now = Date.now(), random: Random = Math.random): QuizState {

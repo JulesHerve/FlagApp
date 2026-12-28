@@ -11,6 +11,7 @@ import { ProgressBar, Row, Screen, Section, Separator, ValueRow } from '@/compon
 import { DoneButton } from '@/components/SheetButtons';
 import { catalog, findRegion, nicheIndex, packSizes, parseRegionKey } from '@/data/catalog';
 import { shelfStats } from '@/data/directory';
+import { t } from '@/i18n';
 import { achievementProgress, ACHIEVEMENTS, computeStats, groupOf, type AchievementStats } from '@/lib/achievements';
 import { makeNicheProfile, NICHE_INFO, NICHE_LEVELS, nextGoal, profileTitle, reachedLevel, formatCount } from '@/lib/niche';
 import { nicheSummary } from '@/lib/niches';
@@ -56,12 +57,12 @@ export default function YouScreen() {
       <AchievementsPreview stats={stats} unlocks={unlocks} />
 
       <Section>
-        <Row icon="binoculars" title="Your niches" subtitle={nicheSummary(niches)} chevron onPress={() => router.push('/niches')} />
+        <Row icon="binoculars" title={t('Your niches')} subtitle={nicheSummary(niches)} chevron onPress={() => router.push('/niches')} />
         <Separator />
-        <Row icon="person" title="Account & settings" chevron onPress={() => router.push('/you/account')} />
+        <Row icon="person" title={t('Account & settings')} chevron onPress={() => router.push('/you/account')} />
       </Section>
 
-      <Section header="Your depth" footer="Flags you know (familiar or mastered) at each level.">
+      <Section header={t('Your depth')} footer={t('Flags you know (familiar or mastered) at each level.')}>
         <View style={styles.profile} accessible>
           <View style={[styles.profileIcon, { backgroundColor: `${reached ? NICHE_INFO[reached].color : palette.secondaryText}26` }]}>
             <Icon name={reached ? NICHE_INFO[reached].icon : 'flag'} size={26} color={reached ? NICHE_INFO[reached].color : palette.secondaryText} />
@@ -78,7 +79,7 @@ export default function YouScreen() {
           return (
             <View key={level}>
               <Separator />
-              <View style={styles.levelRow} accessible accessibilityLabel={`${NICHE_INFO[level].title}: ${known} of ${total}`}>
+              <View style={styles.levelRow} accessible accessibilityLabel={t('{title}: {known} of {total}', { title: NICHE_INFO[level].title, known, total })}>
                 <View style={styles.inline}>
                   <Icon name={NICHE_INFO[level].icon} size={15} color={NICHE_INFO[level].color} />
                   <Text style={{ color: palette.text, flex: 1, fontSize: 15, fontFamily: Fonts.medium }}>{NICHE_INFO[level].title}</Text>
@@ -93,7 +94,7 @@ export default function YouScreen() {
           <>
             <Separator />
             <View style={{ padding: 16, gap: 10 }}>
-              <Text style={{ color: palette.secondaryText, fontSize: 12, fontFamily: Fonts.semibold }}>Most niche flag you know</Text>
+              <Text style={{ color: palette.secondaryText, fontSize: 12, fontFamily: Fonts.semibold }}>{t('Most niche flag you know')}</Text>
               <View style={styles.inline}>
                 <FlagImage flag={nichest.flag} width={64} height={44} cornerRadius={0} mat={2} />
                 <Text
@@ -108,15 +109,15 @@ export default function YouScreen() {
         )}
       </Section>
 
-      <Section header="Stats">
+      <Section header={t('Stats')}>
         {([
-          ['Flags studied', stats.flagsStudied],
-          ['Flags mastered', stats.flagsMastered],
-          ['Quizzes played', stats.quizzesPlayed],
-          ['Daily challenges', stats.dailyChallenges],
-          ['Flashcard sessions', stats.studySessions],
-          ['Best sprint', stats.bestSprint],
-          ['Packs completed', stats.packsCompleted],
+          [t('Flags studied'), stats.flagsStudied],
+          [t('Flags mastered'), stats.flagsMastered],
+          [t('Quizzes played'), stats.quizzesPlayed],
+          [t('Daily challenges'), stats.dailyChallenges],
+          [t('Flashcard sessions'), stats.studySessions],
+          [t('Best sprint'), stats.bestSprint],
+          [t('Packs completed'), stats.packsCompleted],
         ] as const).map(([label, value], i) => (
           <View key={label}>
             {i > 0 && <Separator />}
@@ -145,11 +146,11 @@ function AchievementsPreview({ stats, unlocks }: { stats: AchievementStats; unlo
     <Pressable
       onPress={() => router.push('/you/achievements')}
       accessibilityRole="button"
-      accessibilityLabel={`Achievements, ${earnedIDs.length} of ${ACHIEVEMENTS.length} earned`}
+      accessibilityLabel={t('Achievements, {earned} of {count} earned', { earned: earnedIDs.length, count: ACHIEVEMENTS.length })}
       style={[styles.bunting, { backgroundColor: palette.card }]}>
       <View style={styles.inline}>
-        <Text style={{ flex: 1, color: palette.text, fontFamily: Fonts.displayBold, fontSize: 18 }}>Achievements</Text>
-        <Text style={{ color: palette.secondaryText, fontFamily: Fonts.mono, fontSize: 12 }}>{earnedIDs.length} OF {ACHIEVEMENTS.length}</Text>
+        <Text style={{ flex: 1, color: palette.text, fontFamily: Fonts.displayBold, fontSize: 18 }}>{t('Achievements')}</Text>
+        <Text style={{ color: palette.secondaryText, fontFamily: Fonts.mono, fontSize: 12 }}>{t('{value} OF {goal}', { value: earnedIDs.length, goal: ACHIEVEMENTS.length })}</Text>
         <Icon name="chevronRight" size={14} color={palette.tertiaryText} />
       </View>
       <Bunting width={width} itemWidth={itemWidth} count={shown.length}>

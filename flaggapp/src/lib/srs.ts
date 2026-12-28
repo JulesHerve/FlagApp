@@ -1,3 +1,5 @@
+import { t } from '@/i18n';
+
 /** How well the learner answered, mapped onto SM-2 quality scores. */
 export enum ReviewGrade {
   /** Wrong answer. */
@@ -85,10 +87,10 @@ export function masteryOf(state: Pick<ReviewState, 'intervalDays' | 'lastReviewe
 }
 
 export const MASTERY_TITLES: Record<Mastery, string> = {
-  [Mastery.New]: 'New',
-  [Mastery.Learning]: 'Learning',
-  [Mastery.Familiar]: 'Familiar',
-  [Mastery.Mastered]: 'Mastered',
+  get [Mastery.New]() { return t('New'); },
+  get [Mastery.Learning]() { return t('Learning|a flag'); },
+  get [Mastery.Familiar]() { return t('Familiar'); },
+  get [Mastery.Mastered]() { return t('Mastered'); },
 };
 
 /** Dark to light through New, Learning and Familiar, then the brand's Or for Mastered. */

@@ -143,7 +143,7 @@ export function pickDuel(flags: readonly DirectoryFlag[], seed: number): { asked
   const random = seededRandom(BigInt(Math.abs(Math.floor(seed))) + 0x9e3779b97f4a7c15n);
   const names = new Set<string>();
   const sorted = [...flags].sort((a, b) => compareTuples([a.s, a.a], [b.s, b.a])).filter((flag) => {
-    const name = flag.n.toLowerCase();
+    const name = (flag.e ?? flag.n).toLowerCase();
     if (names.has(name)) return false;
     names.add(name);
     return true;

@@ -9,6 +9,7 @@ import { PackMap } from '@/components/PackMap';
 import { CloseButton } from '@/components/SheetButtons';
 import { EmptyState } from '@/components/ui';
 import { loadPack, showsMap } from '@/data/catalog';
+import { t } from '@/i18n';
 import { nativeChrome } from '@/lib/nativeChrome';
 import { Mastery, MASTERY_COLORS } from '@/lib/srs';
 import { usePackMastery } from '@/state/hooks';
@@ -24,7 +25,7 @@ export default function AtlasMapScreen() {
   const mastery = usePackMastery(packId);
   const palette = usePalette();
   const insets = useSafeAreaInsets();
-  if (!pack || !showsMap(pack)) return <EmptyState icon="info" title="No map" message="This pack doesn't have a map." />;
+  if (!pack || !showsMap(pack)) return <EmptyState icon="info" title={t('No map')} message={t('This pack doesn\'t have a map.')} />;
 
   const counts = { [Mastery.New]: 0, [Mastery.Learning]: 0, [Mastery.Familiar]: 0, [Mastery.Mastered]: 0 } as Record<Mastery, number>;
   for (const region of pack.regions) counts[mastery[region.id] ?? Mastery.New] += 1;
@@ -38,7 +39,7 @@ export default function AtlasMapScreen() {
           title: pack.title,
           headerLeft: () => (
             <Pressable onPress={() => router.back()} accessibilityRole="button" hitSlop={10}>
-              <Text style={{ color: palette.link, fontFamily: Fonts.semibold, fontSize: 17 }}>Close</Text>
+              <Text style={{ color: palette.link, fontFamily: Fonts.semibold, fontSize: 17 }}>{t('Close')}</Text>
             </Pressable>
           ),
         }}
@@ -54,7 +55,7 @@ export default function AtlasMapScreen() {
       <MasteryLegend counts={counts} dark />
       <View style={styles.hint}>
         <Icon name="info" size={13} color="#A39E98" />
-        <Text style={styles.hintText}>Drag to move · pinch to zoom · tap a place to see its flag</Text>
+        <Text style={styles.hintText}>{t('Drag to move · pinch to zoom · tap a place to see its flag')}</Text>
       </View>
     </GestureHandlerRootView>
   );

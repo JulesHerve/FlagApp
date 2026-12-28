@@ -26,6 +26,7 @@ import { useLaunch, type QuizLaunch } from '@/state/launch';
 import { statesForPack, useAppStore } from '@/state/store';
 import { Fonts, MapPalette, usePalette, type Palette } from '@/theme';
 import { KEYBOARD_BAR } from '@/components/KeyboardBar';
+import { t } from '@/i18n';
 
 /** Where a flag really lives: its own pack and ID, even in the daily challenge's mixed round. */
 const sourceOf = (packID: string, region: Region) => ({
@@ -96,7 +97,7 @@ export default function QuizScreen() {
   }, [isSprintRunning]);
 
   if (!launch || !state) {
-    return <EmptyState icon="info" title="Nothing to play" message="Start a quiz from a pack." />;
+    return <EmptyState icon="info" title={t('Nothing to play')} message={t('Start a quiz from a pack.')} />;
   }
 
   const apply = ([next, review]: [QuizState, Review | null]) => {
@@ -116,7 +117,7 @@ export default function QuizScreen() {
     else router.back();
   };
 
-  const title = state.config.isDaily ? (state.config.isHard ? 'Daily Challenge · Hard' : 'Daily Challenge') : GAME_MODE_INFO[state.config.mode].title;
+  const title = state.config.isDaily ? (state.config.isHard ? t('Daily challenge · Hard') : t('Daily challenge')) : GAME_MODE_INFO[state.config.mode].title;
   const question = currentQuestion(state);
 
   return (
@@ -177,18 +178,18 @@ function QuizHeader({ state, now, onClose }: { state: QuizState; now: number; on
   const palette = usePalette();
   const remaining = Math.ceil((timeRemaining(state, now) ?? 0) / 1000);
   const hot = state.streak > 0;
-  const packTitle = state.pack.id === 'daily' ? 'Daily challenge' : state.pack.title;
+  const packTitle = state.pack.id === 'daily' ? t('Daily challenge') : state.pack.title;
   return (
     <View style={styles.header}>
       <View style={styles.headerRow}>
         {/* The quiz's toolbar: Liquid Glass on iOS 26 and later, white pills elsewhere. */}
         <GlassSurface interactive style={styles.glassRound} fallbackStyle={[styles.bordered, { backgroundColor: palette.card, borderColor: palette.separator }]}>
-          <Pressable onPress={onClose} accessibilityRole="button" accessibilityLabel="End quiz" hitSlop={8} style={styles.fill}>
+          <Pressable onPress={onClose} accessibilityRole="button" accessibilityLabel={t('End quiz')} hitSlop={8} style={styles.fill}>
             <Icon name="xmark" size={15} color={palette.text} />
           </Pressable>
         </GlassSurface>
         <GlassSurface style={styles.glassCounter} fallbackStyle={[styles.bordered, { backgroundColor: palette.card, borderColor: palette.separator }]}>
-          <View style={styles.counterInner} accessible accessibilityLabel={`${correctCount(state)} correct`}>
+          <View style={styles.counterInner} accessible accessibilityLabel={t('{count} correct', { count: correctCount(state) })}>
             <Icon name="checkmark" size={14} color={palette.text} />
             <Text style={[styles.headerText, { color: palette.text }]}>{correctCount(state)}</Text>
           </View>
@@ -206,7 +207,7 @@ function QuizHeader({ state, now, onClose }: { state: QuizState; now: number; on
           style={styles.glassCounter}
           tintColor={hot ? palette.tintFill : undefined}
           fallbackStyle={[styles.bordered, { backgroundColor: hot ? palette.tintFill : palette.card, borderColor: hot ? palette.tintFill : palette.separator }]}>
-          <View style={styles.counterInner} accessible accessibilityLabel={`Streak ${state.streak}`}>
+          <View style={styles.counterInner} accessible accessibilityLabel={t('Streak {streak}', { streak: state.streak })}>
             <Icon name="flame" size={14} color={hot ? palette.onTint : palette.secondaryText} />
             <Text style={[styles.headerText, { color: hot ? palette.onTint : palette.text }]}>{state.streak}</Text>
           </View>
@@ -221,6 +222,10 @@ function QuizHeader({ state, now, onClose }: { state: QuizState; now: number; on
 }
 
 type OptionLook = 'idle' | 'correct' | 'wrong' | 'dimmed';
+
+/** What a screen reader adds to an answered option. */
+const lookLabel = (look: OptionLook) =>
+  look === 'correct' ? `, ${t('right answer')}` : look === 'wrong' ? `, ${t('your answer, wrong')}` : '';
 
 function optionLook(option: Region, question: Question, outcome: Outcome | null): OptionLook {
   if (!outcome) return 'idle';
@@ -258,14 +263,14 @@ function ChoiceQuestion({ state, question, onChoose }: {
     <ScrollView contentContainerStyle={styles.question}>
       {pickFlag ? (
         <View style={{ alignItems: 'center', gap: 6 }}>
-          <Mono style={{ fontSize: 14 }}>Which flag belongs to</Mono>
+          <Mono style={{ fontSize: 14 }}>{t('Which flag belongs to')}</Mono>
           <Display style={styles.bigName} adjustsFontSizeToFit numberOfLines={2}>{question.answer.name}</Display>
           {question.answer.localName ? <Text style={[styles.subName, { color: palette.secondaryText }]}>{question.answer.localName}</Text> : null}
         </View>
       ) : (
         <>
           <QuizFlag flag={question.answer.flag} width={width} />
-          <Text style={[styles.prompt, { color: palette.text }]}>What is this flag called?</Text>
+          <Text style={[styles.prompt, { color: palette.text }]}>{t('What is this flag called?')}</Text>
         </>
       )}
       <View style={pickFlag ? styles.flagGrid : styles.nameList}>
@@ -279,8 +284,8 @@ function ChoiceQuestion({ state, question, onChoose }: {
                 disabled={state.outcome != null}
                 accessibilityRole="button"
                 accessibilityLabel={pickFlag
-                  ? `Option ${i + 1}${state.outcome ? `, ${option.name}${look === 'correct' ? ', right answer' : look === 'wrong' ? ', your answer, wrong' : ''}` : ''}`
-                  : `${option.name}${look === 'correct' ? ', right answer' : look === 'wrong' ? ', your answer, wrong' : ''}`}
+                  ? `${t('Option {number}', { number: i + 1 })}${state.outcome ? `, ${option.name}${lookLabel(look)}` : ''}`
+                  : `${option.name}${lookLabel(look)}`}
                 style={({ pressed }) => [styles.option, pickFlag && styles.flagOption, optionStyle(look, palette), pressed && { transform: [{ scale: 0.97 }] }]}>
                 {pickFlag ? (
                   <>
@@ -323,14 +328,14 @@ function HuntQuestion({ state, question, onGuess }: { state: QuizState; question
     <ScrollView contentContainerStyle={styles.question} keyboardShouldPersistTaps="handled">
       <HuntBoard flag={question.answer.flag} order={question.tileOrder} shown={shown} width={width} />
       <View style={styles.huntStatus}>
-        <Text style={[styles.prompt, { color: palette.text, textAlign: 'left', flex: 1 }]}>Whose flag is this?</Text>
+        <Text style={[styles.prompt, { color: palette.text, textAlign: 'left', flex: 1 }]}>{t('Whose flag is this?')}</Text>
         <View style={[styles.counter, { backgroundColor: palette.card, borderColor: palette.separator }]}>
           <Icon name="grid" size={13} color={palette.text} />
           <Text style={[styles.headerText, { color: palette.text }]}>{shown}/{HUNT_TILES}</Text>
         </View>
       </View>
       {state.guesses.length > 0 && (
-        <View style={styles.guesses} accessibilityLabel={`Wrong guesses: ${state.guesses.join(', ')}`}>
+        <View style={styles.guesses} accessibilityLabel={t('Wrong guesses: {names}', { names: state.guesses.join(', ') })}>
           {state.guesses.map((g, i) => (
             <View key={`${g}-${i}`} style={[styles.guess, { backgroundColor: palette.ink }]}>
               <Icon name="xmark" size={10} color={palette.onInk} />
@@ -346,7 +351,7 @@ function HuntQuestion({ state, question, onGuess }: { state: QuizState; question
               value={text}
               onChangeText={setText}
               onSubmitEditing={() => guess(text)}
-              placeholder={`Guess ${state.guesses.length + 1} of ${HUNT_TILES}…`}
+              placeholder={t('Guess {number} of {total}…', { number: state.guesses.length + 1, total: HUNT_TILES })}
               placeholderTextColor={palette.secondaryText}
               autoCorrect={false}
               spellCheck={false}
@@ -354,10 +359,10 @@ function HuntQuestion({ state, question, onGuess }: { state: QuizState; question
               textContentType="none"
               autoCapitalize="words"
               returnKeyType="go"
-              accessibilityLabel="Your guess"
+              accessibilityLabel={t('Your guess')}
               style={[styles.input, { flex: 1, backgroundColor: palette.card, color: palette.text, borderColor: palette.separator }]}
             />
-            <Button title="Guess" size="small" onPress={() => guess(text)} disabled={!text.trim()} style={{ alignSelf: 'stretch', justifyContent: 'center' }} />
+            <Button title={t('Guess')} size="small" onPress={() => guess(text)} disabled={!text.trim()} style={{ alignSelf: 'stretch', justifyContent: 'center' }} />
           </View>
           {suggestions.length > 0 && (
             <View style={[styles.suggestions, { backgroundColor: palette.card, borderColor: palette.separator }]}>
@@ -402,13 +407,13 @@ function TypeNameQuestion({ state, question, onSubmit, onGiveUp, onHint }: {
   return (
     <ScrollView contentContainerStyle={styles.question} keyboardShouldPersistTaps="handled">
       <QuizFlag flag={question.answer.flag} width={width} height={width * 0.56} />
-      <Text style={[styles.prompt, { color: palette.text }]}>What is this flag called?</Text>
+      <Text style={[styles.prompt, { color: palette.text }]}>{t('What is this flag called?')}</Text>
       <AnswerMotion look={look} style={{ alignSelf: 'stretch' }}>
         <TextInput inputAccessoryViewID={KEYBOARD_BAR}
           value={text}
           onChangeText={change}
           onSubmitEditing={submit}
-          placeholder="Type the name…"
+          placeholder={t('Type the name…')}
           placeholderTextColor={palette.secondaryText}
           autoFocus
           autoCorrect={false}
@@ -418,17 +423,17 @@ function TypeNameQuestion({ state, question, onSubmit, onGiveUp, onHint }: {
           autoCapitalize="words"
           returnKeyType="done"
           editable={state.outcome == null}
-          accessibilityLabel="Your answer"
+          accessibilityLabel={t('Your answer')}
           style={[styles.input, { backgroundColor: palette.card, color: palette.text, borderColor: look === 'correct' ? palette.success : look === 'wrong' ? palette.danger : palette.card }]}
         />
       </AnswerMotion>
       {hintText ? <Text style={[styles.hint, { color: palette.secondaryText }]}>{hintText}</Text> : null}
       {state.outcome == null && (
         <View style={styles.typeButtons}>
-          <Button title="Hint" icon="lightbulb" kind="plain" size="small" onPress={() => setHintText(onHint())} />
+          <Button title={t('Hint')} icon="lightbulb" kind="plain" size="small" onPress={() => setHintText(onHint())} />
           <View style={{ flex: 1 }} />
-          <Button title="Give up" kind="bordered" size="small" onPress={onGiveUp} />
-          <Button title="Check" size="small" onPress={submit} disabled={!text.trim()} />
+          <Button title={t('Give up')} kind="bordered" size="small" onPress={onGiveUp} />
+          <Button title={t('Check')} size="small" onPress={submit} disabled={!text.trim()} />
         </View>
       )}
     </ScrollView>
@@ -442,7 +447,7 @@ function FindOnMapQuestion({ state, question, onTap }: { state: QuizState; quest
     <View style={{ flex: 1 }}>
       <View style={[styles.mapPrompt, { backgroundColor: palette.card }]}>
         <FramedFlag flag={question.answer.flag} maxWidth={84} maxHeight={56} />
-        <Text style={{ color: palette.text, fontFamily: Fonts.displayBold, fontSize: 18, flex: 1 }}>Where does this flag belong?</Text>
+        <Text style={{ color: palette.text, fontFamily: Fonts.displayBold, fontSize: 18, flex: 1 }}>{t('Where does this flag belong?')}</Text>
       </View>
       <PackMap
         pack={state.pack}
@@ -468,14 +473,14 @@ function FeedbackBar({ outcome, question, packID, onNext }: { outcome: Outcome; 
   const source = sourceOf(packID, answer);
   const name = answer.localName ? `${answer.name} (${answer.localName})` : answer.name;
   const correct = isCorrectOutcome(outcome);
-  const title = outcome.kind === 'correct' ? 'Correct!' : outcome.kind === 'close' ? 'Close enough!' : 'Not quite';
+  const title = outcome.kind === 'correct' ? t('Correct!') : outcome.kind === 'close' ? t('Close enough!') : t('Not quite');
   const detail = outcome.kind === 'correct'
     ? name
     : outcome.kind === 'close'
-      ? `It's spelled ${outcome.spelling}.`
+      ? t('It\'s spelled {spelling}.', { spelling: outcome.spelling })
       : outcome.given
-        ? `That's ${outcome.given.name}. The answer was ${name}.`
-        : `The answer was ${name}.`;
+        ? t('That\'s {given}. The answer was {name}.', { given: outcome.given.name, name })
+        : t('The answer was {name}.', { name });
   return (
     <View
       style={[styles.feedback, { backgroundColor: palette.card, paddingBottom: 14 + insets.bottom, borderColor: correct ? palette.tintFill : palette.ink }]}
@@ -488,7 +493,7 @@ function FeedbackBar({ outcome, question, packID, onNext }: { outcome: Outcome; 
       <View style={[styles.heartButton, { backgroundColor: palette.fill }]}>
         <ShelfButton packID={source.packID} regionID={source.regionID} size={20} />
       </View>
-      <Button title="Next" size="small" onPress={onNext} style={{ paddingHorizontal: 22 }} />
+      <Button title={t('Next')} size="small" onPress={onNext} style={{ paddingHorizontal: 22 }} />
     </View>
   );
 }
@@ -500,25 +505,25 @@ function QuizResults({ state, onPlayAgain, onDone }: { state: QuizState; onPlayA
   const accuracy = answered > 0 ? Math.round((correct / answered) * 100) : 0;
   const nichest = nichestCorrect(state);
   const headline = state.config.isSprint
-    ? "Time's up!"
+    ? t('Time\'s up!')
     : state.config.isDaily && accuracy === 100
-      ? 'Perfect daily!'
-      : accuracy === 100 ? 'Perfect round!' : accuracy >= 80 ? 'Great work!' : accuracy >= 50 ? 'Getting there' : 'Keep practising';
+      ? t('Perfect daily!')
+      : accuracy === 100 ? t('Perfect round!') : accuracy >= 80 ? t('Great work!') : accuracy >= 50 ? t('Getting there') : t('Keep practising');
   return (
     <ScrollView contentContainerStyle={styles.results}>
       <View style={{ alignItems: 'center', gap: 4 }}>
-        <Mono style={{ fontSize: 14 }}>{state.config.isDaily ? (state.config.isHard ? 'Daily challenge · Hard' : 'Daily challenge') : state.config.duelID ? 'Duel' : GAME_MODE_INFO[state.config.mode].title}</Mono>
+        <Mono style={{ fontSize: 14 }}>{state.config.isDaily ? (state.config.isHard ? t('Daily challenge · Hard') : t('Daily challenge')) : state.config.duelID ? t('Duel') : GAME_MODE_INFO[state.config.mode].title}</Mono>
         <Display style={styles.headline}>{headline}</Display>
       </View>
       <View style={styles.tiles}>
-        <StatTile title="Score" value={`${correct}/${answered}`} />
-        <StatTile title="Accuracy" value={`${accuracy}%`} />
-        <StatTile title="Best streak" value={String(state.bestStreak)} />
+        <StatTile title={t('Score')} value={`${correct}/${answered}`} />
+        <StatTile title={t('Accuracy')} value={`${accuracy}%`} />
+        <StatTile title={t('Best streak')} value={String(state.bestStreak)} />
       </View>
 
       {nichest?.niche != null && (
         <View style={[styles.card, { backgroundColor: palette.card }]}>
-          <Text style={[styles.sectionTitle, { color: palette.text }]}>Your nichest answer</Text>
+          <Text style={[styles.sectionTitle, { color: palette.text }]}>{t('Your nichest answer')}</Text>
           <View style={styles.inline}>
             <FramedFlag flag={nichest.flag} maxWidth={60} maxHeight={40} />
             <Text style={{ color: palette.text, fontFamily: Fonts.semibold, fontSize: 17, flex: 1 }}>{nichest.name}</Text>
@@ -531,7 +536,7 @@ function QuizResults({ state, onPlayAgain, onDone }: { state: QuizState; onPlayA
 
       {mistakes(state).length > 0 && (
         <View style={{ gap: 10, alignSelf: 'stretch' }}>
-          <Text style={[styles.sectionTitle, { color: palette.text }]}>Review these</Text>
+          <Text style={[styles.sectionTitle, { color: palette.text }]}>{t('Review these')}</Text>
           {mistakes(state).map((region) => (
             <View key={region.id} style={[styles.mistake, { backgroundColor: palette.card }]}>
               <FramedFlag flag={region.flag} maxWidth={60} maxHeight={40} />
@@ -546,8 +551,8 @@ function QuizResults({ state, onPlayAgain, onDone }: { state: QuizState; onPlayA
       )}
 
       <View style={{ gap: 10, alignSelf: 'stretch' }}>
-        {onPlayAgain && <Button title="Play again" icon="reset" onPress={onPlayAgain} />}
-        <Button title="Done" kind="bordered" onPress={onDone} />
+        {onPlayAgain && <Button title={t('Play again')} icon="reset" onPress={onPlayAgain} />}
+        <Button title={t('Done')} kind="bordered" onPress={onDone} />
       </View>
     </ScrollView>
   );
@@ -568,10 +573,8 @@ function DailyPacks({ state }: { state: QuizState }) {
   if (groups.size === 0) return null;
   return (
     <View style={{ gap: 10, alignSelf: 'stretch' }}>
-      <Text style={[styles.sectionTitle, { color: palette.text }]}>Today&apos;s flags by pack</Text>
-      <Text style={{ color: palette.secondaryText, fontFamily: Fonts.body, fontSize: 14, marginTop: -4 }}>
-        Every flag came from a different corner of the catalogue. Practise the packs you liked.
-      </Text>
+      <Text style={[styles.sectionTitle, { color: palette.text }]}>{t('Today\'s flags by pack')}</Text>
+      <Text style={{ color: palette.secondaryText, fontFamily: Fonts.body, fontSize: 14, marginTop: -4 }}>{t('Every flag came from a different corner of the catalogue. Practise the packs you liked.')}</Text>
       {[...groups].map(([packID, flags]) => <DailyPackRow key={packID} packID={packID} flags={flags} />)}
     </View>
   );
@@ -592,12 +595,10 @@ function DailyPackRow({ packID, flags }: { packID: string; flags: { region: Regi
           <Text style={{ color: palette.text, fontFamily: Fonts.displayBold, fontSize: 17 }} numberOfLines={2}>{entry.title}</Text>
           <View style={styles.inline}>
             <NicheBadge level={entryLevel(entry)} compact />
-            <Text style={{ color: palette.secondaryText, fontFamily: Fonts.mono, fontSize: 11 }}>
-              {flags.filter((f) => f.correct).length} of {flags.length} right
-            </Text>
+            <Text style={{ color: palette.secondaryText, fontFamily: Fonts.mono, fontSize: 11 }}>{t('{correct} of {total} right', { correct: flags.filter((f) => f.correct).length, total: flags.length })}</Text>
           </View>
         </View>
-        <Button title="Practise" icon="learn" size="small" onPress={open} />
+        <Button title={t('Practise')} icon="learn" size="small" onPress={open} />
       </View>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
         {flags.map(({ region, correct }) => (

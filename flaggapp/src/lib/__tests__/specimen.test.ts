@@ -24,8 +24,8 @@ describe('specimens', () => {
   });
 
   test('places from pack titles', () => {
-    expect(placeOf('Germany — States')).toEqual({ country: 'Germany', kind: 'State flag', tag: 'STATE' });
-    expect(placeOf('Countries of the World')).toEqual({ country: null, kind: 'Country flag', tag: 'COUNTRY' });
+    expect(placeOf('Germany — States')).toEqual({ country: 'Germany', kind: 'State flag', tag: 'STATE', type: 'State' });
+    expect(placeOf('Countries of the World')).toEqual({ country: null, kind: 'Country flag', tag: 'COUNTRY', type: 'Country' });
     expect(placeOf('Slovenia — Municipalities').tag).toBe('TOWN');
     expect(placeOf('Malta — Local Councils').tag).toBe('TOWN');
     expect(placeOf('Albania — Counties').tag).toBe('COUNTY');

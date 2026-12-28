@@ -1,6 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 
 import { catalog } from '@/data/catalog';
+import { t } from '@/i18n';
 import { nichePacks, NICHES } from '@/lib/niches';
 
 import { Chip } from './Specimen';
@@ -18,7 +19,7 @@ export function NichePicker({ selected, onChange }: { selected: readonly string[
         return (
           <Chip
             key={niche.id}
-            label={soon ? `${niche.title} · soon` : niche.title}
+            label={soon ? t('{title} · soon', { title: niche.title }) : niche.title}
             selected={isOn}
             check
             disabled={soon}

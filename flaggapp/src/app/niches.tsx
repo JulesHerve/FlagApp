@@ -6,6 +6,7 @@ import { Pressable, Text } from 'react-native';
 import { NichePicker } from '@/components/NichePicker';
 import { Caption, Screen } from '@/components/ui';
 import { DoneButton } from '@/components/SheetButtons';
+import { t } from '@/i18n';
 import { useAppStore } from '@/state/store';
 import { Fonts, usePalette } from '@/theme';
 
@@ -36,12 +37,12 @@ export default function NichesScreen() {
               disabled={selected.length === 0}
               accessibilityRole="button"
               hitSlop={10}>
-              <Text style={{ fontFamily: Fonts.semibold, fontSize: 17, color: selected.length === 0 ? palette.secondaryText : palette.link }}>Done</Text>
+              <Text style={{ fontFamily: Fonts.semibold, fontSize: 17, color: selected.length === 0 ? palette.secondaryText : palette.link }}>{t('Done')}</Text>
             </Pressable>
           ),
         }}
       />
-      <Caption>Today’s “From your niches” row picks flags from these.</Caption>
+      <Caption>{t('Today’s “From your niches” row picks flags from these.')}</Caption>
       <NichePicker selected={selected} onChange={setSelected} />
     </Screen>
   );

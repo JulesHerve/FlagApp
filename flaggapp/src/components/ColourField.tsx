@@ -4,6 +4,7 @@ import Svg, { Path } from 'react-native-svg';
 
 import { flagShape, flagTone } from '@/data/directory';
 import type { FlagSource } from '@/data/types';
+import { t } from '@/i18n';
 import { INK } from '@/lib/flagTone';
 import { levelForScore, NICHE_INFO, NICHE_LEVELS } from '@/lib/niche';
 import { Fonts, usePalette } from '@/theme';
@@ -46,7 +47,7 @@ export function ColourTile({ flag, width, height, radius = 12, children, style }
 export function DepthLadder({ score, color, style }: { score: number; color: string; style?: StyleProp<ViewStyle> }) {
   const steps = NICHE_LEVELS.indexOf(levelForScore(score)) + 1;
   return (
-    <View style={[styles.ladder, style]} accessible accessibilityLabel={`Depth level ${steps} of 5`}>
+    <View style={[styles.ladder, style]} accessible accessibilityLabel={t('Depth level {level} of {segments}', { level: steps, segments: 5 })}>
       {NICHE_LEVELS.map((_, i) => (
         <View key={i} style={[styles.dash, { backgroundColor: color, opacity: i < steps ? 1 : 0.22 }]} />
       ))}
@@ -114,12 +115,12 @@ export function ColourFieldPoster({ flag, name, place, number, score, percentile
         </View>
         {depth != null && (
           <View style={{ alignItems: 'flex-end' }}>
-            <Text style={[styles.mono, { color: text, opacity: 0.85, fontSize: Math.max(10, width * 0.028) }]}>Depth</Text>
-            <Text style={[styles.depth, { color: text, fontSize: width * 0.2, lineHeight: width * 0.21 }]} accessibilityLabel={`Depth ${depth}`}>
+            <Text style={[styles.mono, { color: text, opacity: 0.85, fontSize: Math.max(10, width * 0.028) }]}>{t('Depth')}</Text>
+            <Text style={[styles.depth, { color: text, fontSize: width * 0.2, lineHeight: width * 0.21 }]} accessibilityLabel={t('Depth {depth}', { depth })}>
               {depth}
             </Text>
             {percentile ? (
-              <Text style={[styles.place, { color: text, fontSize: Math.max(11, width * 0.03) }]}>More niche than {percentile}%</Text>
+              <Text style={[styles.place, { color: text, fontSize: Math.max(11, width * 0.03) }]}>{t('More niche than {percentile}%', { percentile })}</Text>
             ) : null}
           </View>
         )}
@@ -173,14 +174,14 @@ export function ColourFieldCard({ flag, name, place, number, score, percentile, 
           {depth != null && (
             <View style={[styles.row, { justifyContent: 'flex-start', gap: 12, marginTop: 10 }]}>
               <DepthLadder score={depth} color={palette.text} style={{ width: 100 }} />
-              {percentile ? <Text style={{ fontFamily: Fonts.medium, fontSize: 13, color: palette.secondaryText, flexShrink: 1 }} numberOfLines={1} adjustsFontSizeToFit>More niche than {percentile}%</Text> : null}
+              {percentile ? <Text style={{ fontFamily: Fonts.medium, fontSize: 13, color: palette.secondaryText, flexShrink: 1 }} numberOfLines={1} adjustsFontSizeToFit>{t('More niche than {percentile}%', { percentile })}</Text> : null}
             </View>
           )}
         </View>
         {depth != null && (
           <View style={{ alignItems: 'flex-end' }}>
-            <Text style={{ fontFamily: Fonts.semibold, fontSize: 13, color: palette.secondaryText }}>Depth</Text>
-            <Text style={[styles.panelDepth, { color: palette.text }]} accessibilityLabel={`Depth ${depth}`}>{depth}</Text>
+            <Text style={{ fontFamily: Fonts.semibold, fontSize: 13, color: palette.secondaryText }}>{t('Depth')}</Text>
+            <Text style={[styles.panelDepth, { color: palette.text }]} accessibilityLabel={t('Depth {depth}', { depth })}>{depth}</Text>
           </View>
         )}
       </View>

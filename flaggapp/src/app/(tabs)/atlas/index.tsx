@@ -16,13 +16,14 @@ import { directoryFlag, flagDirectory } from '@/data/directory';
 import { fold } from '@/lib/answerMatcher';
 import { nativeChrome } from '@/lib/nativeChrome';
 import { ATLAS_TIERS, atlasPacks, learnedByPack, packsByLearned, type AtlasTier } from '@/lib/atlas';
-import type { DirectoryFlag } from '@/lib/directory';
+import { matchesName, type DirectoryFlag } from '@/lib/directory';
 import { placeOf } from '@/lib/specimen';
 import { Mastery, MASTERY_COLORS } from '@/lib/srs';
 import { usePackMastery } from '@/state/hooks';
 import { useAppStore } from '@/state/store';
 import { Fonts, usePalette } from '@/theme';
 import { KEYBOARD_BAR } from '@/components/KeyboardBar';
+import { t } from '@/i18n';
 
 const tiers = atlasPacks(catalog);
 const COLUMNS = 3;
@@ -61,8 +62,8 @@ export default function AtlasScreen() {
   const totalFlags = tiers[tier].reduce((sum, entry) => sum + (entry.regionCount ?? 0), 0);
 
   const needle = tier === 'countries' ? '' : fold(query.trim());
-  const packMatches = needle ? entries.filter((entry) => fold(entry.title).includes(needle)).slice(0, RESULTS) : [];
-  const placeMatches = needle ? tierPlaces[tier].filter(({ flag }) => fold(flag.n).includes(needle)).slice(0, RESULTS) : [];
+  const packMatches = needle ? entries.filter((entry) => fold(`${entry.title} ${entry.english ?? ''}`).includes(needle)).slice(0, RESULTS) : [];
+  const placeMatches = needle ? tierPlaces[tier].filter(({ flag }) => matchesName(flag, needle)).slice(0, RESULTS) : [];
   const choose = (id: string) => {
     setChosen({ ...chosen, [tier]: id });
     setQuery('');
@@ -77,16 +78,14 @@ export default function AtlasScreen() {
       keyboardShouldPersistTaps="handled">
       {nativeChrome ? (
         <Stack.Toolbar placement="right">
-          <Stack.Toolbar.Button icon="person.crop.circle" accessibilityLabel="Account & settings" onPress={() => router.push('/you/account')} />
+          <Stack.Toolbar.Button icon="person.crop.circle" accessibilityLabel={t('Account & settings')} onPress={() => router.push('/you/account')} />
         </Stack.Toolbar>
       ) : (
-        <TabTitle title="Atlas" right={<ProfileButton />} />
+        <TabTitle title={t('Atlas')} right={<ProfileButton />} />
       )}
       <View style={styles.depthHeader}>
-        <Mono style={{ fontSize: 13 }}>Zoom level</Mono>
-        <Text style={{ fontFamily: Fonts.semibold, fontSize: 13, color: palette.secondaryText }}>
-          {totalLearned} of {totalFlags} learned
-        </Text>
+        <Mono style={{ fontSize: 13 }}>{t('Zoom level')}</Mono>
+        <Text style={{ fontFamily: Fonts.semibold, fontSize: 13, color: palette.secondaryText }}>{t('{known} of {total} learned', { known: totalLearned, total: totalFlags })}</Text>
       </View>
       <View style={styles.tierRow}>
         {ATLAS_TIERS.map((item) => (
@@ -109,12 +108,12 @@ export default function AtlasScreen() {
           <TextInput inputAccessoryViewID={KEYBOARD_BAR}
             value={query}
             onChangeText={setQuery}
-            placeholder={tier === 'cities' ? 'Search a country or town' : 'Search a country or region'}
+            placeholder={tier === 'cities' ? t('Search a country or town') : t('Search a country or region')}
             placeholderTextColor={palette.secondaryText}
             style={[styles.searchInput, { color: palette.text }]}
             clearButtonMode="while-editing"
             autoCorrect={false}
-            accessibilityLabel={tier === 'cities' ? 'Search a country or town' : 'Search a country or region'}
+            accessibilityLabel={tier === 'cities' ? t('Search a country or town') : t('Search a country or region')}
           />
         </View>
       )}
@@ -122,7 +121,7 @@ export default function AtlasScreen() {
       {needle ? (
         <View style={[styles.results, { backgroundColor: palette.card }]}>
           {packMatches.length === 0 && placeMatches.length === 0 && (
-            <Caption style={{ padding: 16 }}>Nothing matches “{query.trim()}” at this zoom level.</Caption>
+            <Caption style={{ padding: 16 }}>{t('Nothing matches “{query}” at this zoom level.', { query: query.trim() })}</Caption>
           )}
           {packMatches.map((entry, i) => (
             <View key={entry.id}>
@@ -131,7 +130,7 @@ export default function AtlasScreen() {
                 {entry.countryFlag ? <FlagImage flag={{ asset: entry.countryFlag }} width={36} height={24} cornerRadius={2} /> : <Icon name="globe" size={22} color={palette.secondaryText} />}
                 <View style={{ flex: 1 }}>
                   <Text style={[styles.resultName, { color: palette.text }]}>{countryName(entry.title)}</Text>
-                  <Text style={[styles.resultSub, { color: palette.secondaryText }]}>{entry.title} · show the map</Text>
+                  <Text style={[styles.resultSub, { color: palette.secondaryText }]}>{t('{title} · show the map', { title: entry.title })}</Text>
                 </View>
               </Pressable>
             </View>
@@ -166,7 +165,7 @@ export default function AtlasScreen() {
               })}
             </ScrollView>
           )}
-          {packID ? <PackAtlas key={packID} packID={packID} onTouchingMap={(touching) => setScrollEnabled(!touching)} /> : <Caption>No maps at this level yet.</Caption>}
+          {packID ? <PackAtlas key={packID} packID={packID} onTouchingMap={(touching) => setScrollEnabled(!touching)} /> : <Caption>{t('No maps at this level yet.')}</Caption>}
         </>
       )}
     </ScrollView>
@@ -195,7 +194,7 @@ function PackAtlas({ packID, onTouchingMap }: { packID: string; onTouchingMap: (
         <View style={styles.mapHeader}>
           <Text style={[styles.packTitle, { color: '#FFFFFF' }]} numberOfLines={1}>{pack.title}</Text>
           <View style={styles.learnedRow}>
-            <Text style={{ fontFamily: Fonts.semibold, fontSize: 13, color: '#D6D2CC' }}>{`${learnedRegions.length} / ${pack.regions.length} learned`}</Text>
+            <Text style={{ fontFamily: Fonts.semibold, fontSize: 13, color: '#D6D2CC' }}>{t('{known} / {total} learned', { known: learnedRegions.length, total: pack.regions.length })}</Text>
             <View style={styles.darkTrack}>
               <View style={{ width: `${pack.regions.length ? (learnedRegions.length / pack.regions.length) * 100 : 0}%`, height: '100%', backgroundColor: '#FFD21E', borderRadius: 3 }} />
             </View>
@@ -216,7 +215,7 @@ function PackAtlas({ packID, onTouchingMap }: { packID: string; onTouchingMap: (
             <Pressable
               onPress={() => router.push({ pathname: '/atlas-map', params: { packId: pack.id } })}
               accessibilityRole="button"
-              accessibilityLabel={`Open the ${pack.title} map full screen`}
+              accessibilityLabel={t('Open the {title} map full screen', { title: pack.title })}
               hitSlop={8}
               style={({ pressed }) => [styles.openMap, { opacity: pressed ? 0.7 : 1 }]}>
               <Icon name="expand" size={15} color="#141312" />
@@ -228,27 +227,27 @@ function PackAtlas({ packID, onTouchingMap }: { packID: string; onTouchingMap: (
           <Pressable
             onPress={() => router.push({ pathname: '/share', params: { packId: pack.id } })}
             accessibilityRole="button"
-            accessibilityLabel={`Share your ${pack.title} map`}
+            accessibilityLabel={t('Share your {title} map', { title: pack.title })}
             hitSlop={6}
             style={({ pressed }) => [styles.shareMap, { opacity: pressed ? 0.6 : 1 }]}>
             <Icon name="share" size={15} color="#FFFFFF" />
-            <Text style={{ fontFamily: Fonts.semibold, fontSize: 14, color: '#FFFFFF' }}>Share map</Text>
+            <Text style={{ fontFamily: Fonts.semibold, fontSize: 14, color: '#FFFFFF' }}>{t('Share map')}</Text>
           </Pressable>
         )}
       </View>
 
       <View style={styles.learnedHeader}>
-        <Text style={[styles.heading, { color: palette.text }]}>Flags you know</Text>
-        <Mono style={{ fontSize: 13 }}>{`${learnedRegions.length} flag${learnedRegions.length === 1 ? '' : 's'}`}</Mono>
+        <Text style={[styles.heading, { color: palette.text }]}>{t('Flags you know')}</Text>
+        <Mono style={{ fontSize: 13 }}>{t.n('{n} flag', '{n} flags', learnedRegions.length)}</Mono>
       </View>
       {learnedRegions.length === 0 ? (
-        <Caption>None yet. Flags show up here once you know them (after a few right answers).</Caption>
+        <Caption>{t('None yet. Flags show up here once you know them (after a few right answers).')}</Caption>
       ) : !expanded ? (
         <View style={[styles.known, { backgroundColor: palette.card, borderColor: palette.separator }]}>
           <FlagFan
             assets={learnedRegions.flatMap((region) => (region.flag.asset ? [region.flag.asset] : []))}
             names={learnedRegions.map((region) => region.name)}
-            noun="flags you know"
+            noun={t('flags you know')}
             onUnfold={() => setExpanded(true)}
           />
         </View>
@@ -272,7 +271,7 @@ function PackAtlas({ packID, onTouchingMap }: { packID: string; onTouchingMap: (
         <FoldAwayButton onPress={() => setExpanded(false)} />
         </View>
       )}
-      <Button title={`Learn ${pack.title}`} icon="learn" kind="bordered" onPress={() => router.push({ pathname: '/learn/pack/[id]', params: { id: pack.id } })} />
+      <Button title={t('Learn {title}', { title: pack.title })} icon="learn" kind="bordered" onPress={() => router.push({ pathname: '/learn/pack/[id]', params: { id: pack.id } })} />
     </View>
   );
 }

@@ -1,6 +1,7 @@
 import { Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { catalogEntry } from '@/data/catalog';
+import { t } from '@/i18n';
 import { levelOf, type DirectoryFlag } from '@/lib/directory';
 import { NICHE_INFO } from '@/lib/niche';
 import { placeOf } from '@/lib/specimen';
@@ -11,8 +12,8 @@ import { DepthTag } from './Specimen';
 
 /** Where a flag is from: "Brittany, France" for a region, the pack's kind otherwise. */
 export function placeLine(flag: DirectoryFlag): string {
-  const title = catalogEntry(flag.p)?.title ?? '';
-  const place = placeOf(title);
+  const entry = catalogEntry(flag.p);
+  const place = placeOf(entry?.title ?? '', entry?.english);
   return place.country ?? place.kind;
 }
 
@@ -32,13 +33,14 @@ export function FlagCard({ flag, onPress, width, footer = 'place', badge, style 
   const palette = usePalette();
   const level = levelOf(flag);
   const depth = Math.round(flag.s);
-  const place = placeOf(catalogEntry(flag.p)?.title ?? '');
+  const entry = catalogEntry(flag.p);
+  const place = placeOf(entry?.title ?? '', entry?.english);
   const imageHeight = width * 0.62;
   return (
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
-      accessibilityLabel={`${flag.n}, ${placeLine(flag)}, ${NICHE_INFO[level].title}, depth ${depth}`}
+      accessibilityLabel={t('{name}, {place}, {level}, depth {depth}', { name: flag.n, place: placeLine(flag), level: NICHE_INFO[level].title, depth })}
       style={({ pressed }) => [styles.card, { width, backgroundColor: palette.card, borderColor: palette.separator, opacity: pressed ? 0.7 : 1 }, style]}>
       {/* On the flag's own colour, as in Favourites. */}
       <ColourTile flag={{ asset: flag.a }} width={width - 14} height={imageHeight}>
@@ -52,7 +54,7 @@ export function FlagCard({ flag, onPress, width, footer = 'place', badge, style 
       <View style={styles.text}>
         <Text style={[styles.name, { color: palette.text }]} numberOfLines={1}>{flag.n}</Text>
         {footer === 'tag' ? (
-          <Text style={[styles.place, { color: palette.secondaryText }]} numberOfLines={1}>{place.kind} · depth {depth}</Text>
+          <Text style={[styles.place, { color: palette.secondaryText }]} numberOfLines={1}>{t('{kind} · depth {depth}', { kind: place.kind, depth })}</Text>
         ) : (
           <Text style={[styles.place, { color: palette.secondaryText }]} numberOfLines={1}>{placeLine(flag)}</Text>
         )}

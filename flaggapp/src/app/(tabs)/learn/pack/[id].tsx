@@ -9,6 +9,7 @@ import { MasteryLegend } from '@/components/MasteryLegend';
 import { DepthTag } from '@/components/Specimen';
 import { Button, EmptyState, Row, Screen, Section, SegmentedControl } from '@/components/ui';
 import { loadPack, packLevel, type Pack } from '@/data/catalog';
+import { locale, t } from '@/i18n';
 import { NICHE_INFO } from '@/lib/niche';
 import { byNicheness } from '@/lib/quiz';
 import { compareTuples } from '@/lib/random';
@@ -23,7 +24,7 @@ export default function PackScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const pack = loadPack(id);
   if (!pack) {
-    return <EmptyState icon="info" title="Pack unavailable" message="This pack couldn't be loaded." />;
+    return <EmptyState icon="info" title={t('Pack unavailable')} message={t('This pack couldn\'t be loaded.')} />;
   }
   return <PackDetail pack={pack} />;
 }
@@ -48,7 +49,7 @@ function PackDetail({ pack }: { pack: Pack }) {
       ? byNicheness(a, b)
       : sort === 'progress'
         ? compareTuples([mastery[a.id] ?? 0, a.name], [mastery[b.id] ?? 0, b.name])
-        : a.name.localeCompare(b.name);
+        : a.name.localeCompare(b.name, locale());
     return descending ? -order : order;
   });
   const arrow = (value: Sort) => (sort === value ? (descending ? ' ↓' : ' ↑') : '');
@@ -76,7 +77,7 @@ function PackDetail({ pack }: { pack: Pack }) {
 
       <View style={styles.learn}>
         <Button
-          title="Learn"
+          title={t('Learn')}
           icon="learn"
           onPress={() => router.push({ pathname: '/quiz-setup', params: { packId: pack.id } })}
         />
@@ -97,10 +98,10 @@ function PackDetail({ pack }: { pack: Pack }) {
       <Section
         header={
           <View style={styles.flagsHeader}>
-            <Text style={{ color: palette.secondaryText, fontSize: 13, marginLeft: 12 }}>FLAGS</Text>
+            <Text style={{ color: palette.secondaryText, fontSize: 13, marginLeft: 12 }}>{t('FLAGS')}</Text>
             <SegmentedControl
               style={{ width: 250 }}
-              options={[{ value: 'name', label: `Name${arrow('name')}` }, { value: 'nicheness', label: `Nicheness${arrow('nicheness')}` }, { value: 'progress', label: `Progress${arrow('progress')}` }]}
+              options={[{ value: 'name', label: `${t('Name')}${arrow('name')}` }, { value: 'nicheness', label: `${t('Nicheness')}${arrow('nicheness')}` }, { value: 'progress', label: `${t('Progress')}${arrow('progress')}` }]}
               value={sort}
               onChange={chooseSort}
             />
@@ -116,15 +117,15 @@ function PackDetail({ pack }: { pack: Pack }) {
       <Section>
         <Row
           icon="reset"
-          title="Reset progress"
+          title={t('Reset progress')}
           destructive
           onPress={async () => {
-            if (await confirmAction(`Reset progress for ${pack.title}?`, 'Your favourites are kept.', 'Reset')) resetPackProgress(pack.id);
+            if (await confirmAction(t('Reset progress for {title}?', { title: pack.title }), t('Your favourites are kept.'), t('Reset'))) resetPackProgress(pack.id);
           }}
         />
       </Section>
 
-      <Section header="Sources">
+      <Section header={t('Sources')}>
         {pack.attribution.map((line) => (
           <Text key={line} style={[styles.source, { color: palette.secondaryText }]}>{line}</Text>
         ))}
@@ -136,10 +137,10 @@ function PackDetail({ pack }: { pack: Pack }) {
 function studySummary(pack: Pack, states: Record<string, ReviewState>, now: number): string {
   const due = pack.regions.filter((r) => states[r.id]?.lastReviewed != null && states[r.id].due <= now).length;
   const fresh = pack.regions.filter((r) => states[r.id]?.lastReviewed == null).length;
-  if (due === 0 && fresh === 0) return 'All caught up.';
-  if (due === 0) return `${fresh} new`;
-  if (fresh === 0) return `${due} due for review`;
-  return `${due} due · ${fresh} new`;
+  if (due === 0 && fresh === 0) return t('All caught up.');
+  if (due === 0) return t('{fresh} new', { fresh });
+  if (fresh === 0) return t('{due} due for review', { due });
+  return t('{due} due · {fresh} new', { due, fresh });
 }
 
 const styles = StyleSheet.create({

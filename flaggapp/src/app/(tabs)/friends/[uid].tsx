@@ -5,6 +5,7 @@ import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-nat
 import { Avatar, PassportView } from '@/components/Social';
 import { Mono } from '@/components/Specimen';
 import { Button, Caption, SegmentedControl } from '@/components/ui';
+import { t } from '@/i18n';
 import { GAME_MODE_INFO, type GameMode } from '@/lib/quiz';
 import { confirmAction } from '@/services/dialogs';
 import { challenge, DUEL_MODES, fetchPassport, makePassport, nameOf, removeFriend, useSocial, type Passport } from '@/services/social';
@@ -40,7 +41,7 @@ export default function ProfileScreen() {
 
   const unfriend = async () => {
     if (!friendship) return;
-    if (await confirmAction('Remove friend?', `${nameOf(uid)} won’t see your profile any more, and your duels end.`, 'Remove')) {
+    if (await confirmAction(t('Remove friend?'), t('{name} won’t see your profile any more, and your duels end.', { name: nameOf(uid) }), t('Remove'))) {
       await removeFriend(friendship.id);
       router.back();
     }
@@ -48,35 +49,37 @@ export default function ProfileScreen() {
 
   return (
     <ScrollView style={{ flex: 1, backgroundColor: palette.background }} contentContainerStyle={styles.page} contentInsetAdjustmentBehavior="automatic">
-      <Stack.Screen options={{ title: isMe ? 'Your profile' : '' }} />
+      <Stack.Screen options={{ title: isMe ? t('Your profile') : '' }} />
       <View style={styles.header}>
         <Avatar name={name} size={72} />
         <Text style={[styles.name, { color: palette.text }]}>{name ?? 'Flag Hunter'}</Text>
-        <Mono style={{ fontSize: 12 }}>{isMe ? 'Only your friends can see this' : 'Friend'}</Mono>
+        <Mono style={{ fontSize: 12 }}>{isMe ? t('Only your friends can see this') : t('Friend')}</Mono>
       </View>
 
       {!isMe && friendship && (
         <View style={[styles.duel, { backgroundColor: palette.card, borderColor: palette.separator }]}>
-          <Text style={[styles.duelTitle, { color: palette.text }]}>Challenge to a duel</Text>
-          <Caption>Ten flags, the same for both of you: countries, islands, micronations and pirates. Most right wins; the faster round breaks a tie.</Caption>
+          <Text style={[styles.duelTitle, { color: palette.text }]}>{t('Challenge to a duel')}</Text>
+          <Caption>{t('Ten flags, the same for both of you: countries, islands, micronations and pirates. Most right wins; the faster round breaks a tie.')}</Caption>
           <SegmentedControl
             options={DUEL_MODES.map((value) => ({ value, label: GAME_MODE_INFO[value].title }))}
             value={mode}
             onChange={setMode}
           />
-          <Button title="Start the duel" icon="bolt" onPress={() => void duel()} busy={busy} />
+          <Button title={t('Start the duel')} icon="bolt" onPress={() => void duel()} busy={busy} />
         </View>
       )}
 
       {passport === undefined ? (
         <ActivityIndicator color={palette.secondaryText} style={{ paddingVertical: 30 }} />
       ) : passport === null ? (
-        <Caption style={{ textAlign: 'center' }}>{name ?? 'They'} haven’t shared a profile yet. It appears once they’ve played with Friends open.</Caption>
+        <Caption style={{ textAlign: 'center' }}>{name
+              ? t('{name} hasn’t shared a profile yet. It appears after a game with Friends open.', { name })
+              : t('No profile shared yet. It appears after a game with Friends open.')}</Caption>
       ) : (
         <PassportView passport={passport} />
       )}
 
-      {!isMe && friendship && <Button title="Remove friend" kind="plain" color={palette.danger} onPress={() => void unfriend()} />}
+      {!isMe && friendship && <Button title={t('Remove friend')} kind="plain" color={palette.danger} onPress={() => void unfriend()} />}
     </ScrollView>
   );
 }

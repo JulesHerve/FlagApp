@@ -9,6 +9,8 @@ import {
 import { Platform } from 'react-native';
 import { create } from 'zustand';
 
+import { t } from '@/i18n';
+
 import { firebase, isFirebaseConfigured } from './firebase';
 import { accountChanged, deleteRemoteData } from './sync';
 
@@ -68,7 +70,7 @@ type SignInMethod = 'email' | 'apple' | 'google';
 /** Runs a sign-in step with a busy flag and a friendly error. */
 async function run(task: () => Promise<void>, method: SignInMethod = 'email'): Promise<boolean> {
   if (!firebase()) {
-    useAuth.setState({ errorMessage: "Sign-in isn't set up yet. Add your Firebase keys to .env (see .env.example)." });
+    useAuth.setState({ errorMessage: t('Sign-in isn\'t set up yet. Add your Firebase keys to .env (see .env.example).') });
     return false;
   }
   useAuth.setState({ isBusy: true, errorMessage: null });
@@ -90,28 +92,28 @@ function friendlyMessage(error: unknown, method: SignInMethod): string | null {
   // Firebase uses "invalid-credential" for a rejected Apple or Google sign-in too, which isn't
   // a wrong password: say which sign-in failed, and show the code so it can be traced.
   if (method !== 'email' && (code === 'auth/invalid-credential' || code === 'auth/invalid-id-token')) {
-    return `Sign in with ${method === 'apple' ? 'Apple' : 'Google'} didn't work (${code}). Try again, or use email instead.`;
+    return t('Sign in with {provider} didn\'t work ({code}). Try again, or use email instead.', { provider: method === 'apple' ? 'Apple' : 'Google', code });
   }
   switch (code) {
     case 'ERR_REQUEST_CANCELED':
     case 'SIGN_IN_CANCELLED':
       return null;
     case 'auth/invalid-email':
-      return "That email address doesn't look right.";
+      return t('That email address doesn\'t look right.');
     case 'auth/invalid-credential':
     case 'auth/wrong-password':
     case 'auth/user-not-found':
-      return 'Wrong email or password.';
+      return t('Wrong email or password.');
     case 'auth/email-already-in-use':
-      return 'An account with this email already exists. Sign in instead.';
+      return t('An account with this email already exists. Sign in instead.');
     case 'auth/weak-password':
-      return 'Choose a password of at least 6 characters.';
+      return t('Choose a password of at least 6 characters.');
     case 'auth/network-request-failed':
-      return 'No connection. Check your internet and try again.';
+      return t('No connection. Check your internet and try again.');
     case 'auth/requires-recent-login':
-      return 'For your security, sign out and sign in again, then try once more.';
+      return t('For your security, sign out and sign in again, then try once more.');
     case 'auth/operation-not-allowed':
-      return 'This sign-in method is turned off in the Firebase console.';
+      return t('This sign-in method is turned off in the Firebase console.');
     default:
       return error instanceof Error ? error.message : String(error);
   }
@@ -154,7 +156,7 @@ async function appleCredential() {
     requestedScopes: [AppleAuthentication.AppleAuthenticationScope.FULL_NAME, AppleAuthentication.AppleAuthenticationScope.EMAIL],
     nonce: hashedNonce,
   });
-  if (!apple.identityToken) throw new Error('Apple did not return an identity token.');
+  if (!apple.identityToken) throw new Error(t('Apple did not return an identity token.'));
   const credential = new OAuthProvider('apple.com').credential({ idToken: apple.identityToken, rawNonce });
   return { credential, apple };
 }
@@ -193,8 +195,8 @@ export const signInWithGoogle = () =>
     const module = googleModule();
     if (!module) {
       throw new Error(isExpoGo
-        ? 'Google sign-in needs a development build of the app; it isn’t available in Expo Go.'
-        : 'Google sign-in isn’t set up. Add the Google client IDs to .env (see .env.example).');
+        ? t('Google sign-in needs a development build of the app; it isn’t available in Expo Go.')
+        : t('Google sign-in isn’t set up. Add the Google client IDs to .env (see .env.example).'));
     }
     const { GoogleSignin } = module;
     GoogleSignin.configure({
@@ -204,7 +206,7 @@ export const signInWithGoogle = () =>
     if (Platform.OS === 'android') await GoogleSignin.hasPlayServices({ showPlayServicesUpdateDialog: true });
     const response = await GoogleSignin.signIn();
     if (response.type !== 'success') return;
-    if (!response.data.idToken) throw new Error('Google did not return an ID token. Check the web client ID.');
+    if (!response.data.idToken) throw new Error(t('Google did not return an ID token. Check the web client ID.'));
     await signInWithCredential(firebase()!.auth, GoogleAuthProvider.credential(response.data.idToken));
   }, 'google');
 

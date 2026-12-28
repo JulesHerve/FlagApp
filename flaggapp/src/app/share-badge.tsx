@@ -6,6 +6,7 @@ import { Icon } from '@/components/Icon';
 import { Pennant } from '@/components/Pennant';
 import { CardBase, CardBrand, ShareCardPicker, type ShareCard } from '@/components/ShareCards';
 import { EmptyState } from '@/components/ui';
+import { locale, t } from '@/i18n';
 import { ACHIEVEMENT_GROUPS, ACHIEVEMENTS, groupOf } from '@/lib/achievements';
 import { useNow } from '@/state/hooks';
 import { useAppStore } from '@/state/store';
@@ -19,21 +20,21 @@ export default function ShareBadgeScreen() {
   const unlocks = useAppStore((s) => s.achievements);
   const now = useNow();
   const achievement = byID.get(id);
-  if (!achievement) return <EmptyState icon="info" title="Badge not found" message="This achievement couldn't be loaded." />;
+  if (!achievement) return <EmptyState icon="info" title={t('Badge not found')} message={t('This achievement couldn\'t be loaded.')} />;
 
   const group = groupOf(achievement.id);
   const earned = Object.keys(unlocks).length;
   const date = new Date(unlocks[achievement.id] ?? now.getTime())
-    .toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+    .toLocaleDateString(locale(), { day: 'numeric', month: 'short', year: 'numeric' });
   const groupAchievements = group.ids.map((other) => byID.get(other)!).filter(Boolean);
 
   const cards: ShareCard[] = [
     {
-      name: 'Pennant',
+      name: t('Pennant'),
       render: (w) => (
         <CardBase width={w} background={group.color} style={{ justifyContent: 'space-between' }}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-            <Text style={{ fontFamily: Fonts.monoBold, fontSize: w * 0.03, color: Tinctures.sable }}>Achievement unlocked</Text>
+            <Text style={{ fontFamily: Fonts.monoBold, fontSize: w * 0.03, color: Tinctures.sable }}>{t('Achievement unlocked')}</Text>
             <Text style={{ fontFamily: Fonts.mono, fontSize: w * 0.03, color: Tinctures.sable }}>{date}</Text>
           </View>
           <View style={{ alignItems: 'center' }}>
@@ -49,7 +50,7 @@ export default function ShareBadgeScreen() {
             </Text>
             <Text style={{ fontFamily: Fonts.semibold, fontSize: w * 0.045, color: Tinctures.sable }}>{achievement.detail}</Text>
             <Text style={{ fontFamily: Fonts.mono, fontSize: w * 0.03, color: Tinctures.sable, marginTop: w * 0.01 }}>
-              {`${earned} of ${ACHIEVEMENTS.length} flying · ${group.title}`}
+              {t('{earned} of {count} flying · {title}', { earned, count: ACHIEVEMENTS.length, title: group.title })}
             </Text>
           </View>
           <CardBrand width={w} color={Tinctures.sable} onLight={group.color === Tinctures.or} />
@@ -57,7 +58,7 @@ export default function ShareBadgeScreen() {
       ),
     },
     {
-      name: 'Bunting',
+      name: t('Bunting'),
       render: (w) => (
         <CardBase width={w} background={Tinctures.sable} style={{ justifyContent: 'space-between' }}>
           <View style={{ marginHorizontal: -w * 0.07 }}>
@@ -72,7 +73,7 @@ export default function ShareBadgeScreen() {
             </View>
           </View>
           <View style={{ gap: w * 0.02 }}>
-            <Text style={{ fontFamily: Fonts.monoBold, fontSize: w * 0.03, color: Tinctures.or }}>New pennant</Text>
+            <Text style={{ fontFamily: Fonts.monoBold, fontSize: w * 0.03, color: Tinctures.or }}>{t('New pennant')}</Text>
             <Text style={{ fontFamily: Fonts.display, fontSize: w * 0.12, lineHeight: w * 0.125, color: '#FFFFFF', letterSpacing: -1.5 }}>
               {achievement.title}
             </Text>
@@ -96,7 +97,7 @@ export default function ShareBadgeScreen() {
       ),
     },
     {
-      name: 'Medal',
+      name: t('Medal'),
       render: (w) => (
         <CardBase width={w} background={Tinctures.argent} style={{ alignItems: 'center', justifyContent: 'space-between' }}>
           <Text style={{ fontFamily: Fonts.monoBold, fontSize: w * 0.03, letterSpacing: 2, color: Tinctures.sable, alignSelf: 'flex-start' }}>
@@ -124,5 +125,5 @@ export default function ShareBadgeScreen() {
     },
   ];
 
-  return <ShareCardPicker cards={cards} title={`${achievement.title} on Flag Hunter`} />;
+  return <ShareCardPicker cards={cards} title={t('{title} on Flag Hunter', { title: achievement.title })} />;
 }

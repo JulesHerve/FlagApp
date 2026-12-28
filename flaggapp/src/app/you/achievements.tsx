@@ -4,6 +4,7 @@ import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-na
 import { Icon } from '@/components/Icon';
 import { Bunting, iconOn, Pennant, PennantCaption } from '@/components/Pennant';
 import { Screen } from '@/components/ui';
+import { locale, t } from '@/i18n';
 import {
   achievementProgress, ACHIEVEMENT_GROUPS, ACHIEVEMENTS, type Achievement, type AchievementGroup, type AchievementStats,
 } from '@/lib/achievements';
@@ -16,7 +17,7 @@ const PER_LINE = 4;
 const byID = new Map(ACHIEVEMENTS.map((a) => [a.id, a]));
 
 const shortDate = (time: number) =>
-  new Date(time).toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
+  new Date(time).toLocaleDateString(locale(), { day: 'numeric', month: 'short' });
 
 /** Achievements as bunting: one line of pennants per group, coloured in as you earn them. */
 export default function AchievementsScreen() {
@@ -26,14 +27,12 @@ export default function AchievementsScreen() {
   const earned = ACHIEVEMENTS.filter((a) => unlocks[a.id] != null).length;
   return (
     <Screen>
-      <View style={styles.header} accessible accessibilityLabel={`${earned} of ${ACHIEVEMENTS.length} achievements earned`}>
+      <View style={styles.header} accessible accessibilityLabel={t('{earned} of {count} achievements earned', { earned, count: ACHIEVEMENTS.length })}>
         <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 8, flex: 1 }}>
           <Text style={[styles.count, { color: palette.text }]}>{earned}</Text>
-          <Text style={[styles.countOf, { color: palette.secondaryText }]}>of {ACHIEVEMENTS.length} flying</Text>
+          <Text style={[styles.countOf, { color: palette.secondaryText }]}>{t('of {count} flying', { count: ACHIEVEMENTS.length })}</Text>
         </View>
-        <Text style={{ color: palette.secondaryText, fontFamily: Fonts.body, fontSize: 14, textAlign: 'right', maxWidth: 150 }}>
-          Colour fills up as you get closer.
-        </Text>
+        <Text style={{ color: palette.secondaryText, fontFamily: Fonts.body, fontSize: 14, textAlign: 'right', maxWidth: 150 }}>{t('Colour fills up as you get closer.')}</Text>
       </View>
       {ACHIEVEMENT_GROUPS.map((group) => (
         <GroupLine key={group.id} group={group} stats={stats} unlocks={unlocks} />
@@ -75,7 +74,7 @@ function GroupLine({ group, stats, unlocks }: { group: AchievementGroup; stats: 
               <Pressable
                 onPress={() => setSelected((s) => (s === achievement.id ? null : achievement.id))}
                 accessibilityRole="button"
-                accessibilityLabel={`${achievement.title}, ${earned ? `earned ${new Date(unlockedAt).toLocaleDateString()}` : `${Math.round(progress * 100)}% of the way`}. ${achievement.detail}`}
+                accessibilityLabel={`${achievement.title}, ${earned ? t('earned {date}', { date: new Date(unlockedAt).toLocaleDateString(locale()) }) : t('{percent}% of the way', { percent: Math.round(progress * 100) })}. ${achievement.detail}`}
                 accessibilityState={{ selected: selected === achievement.id }}
                 style={{ alignItems: 'center' }}>
                 <View style={{ opacity: selected && selected !== achievement.id ? 0.55 : 1 }}>
@@ -107,15 +106,13 @@ function Detail({ achievement, group, stats, unlockedAt }: {
         <Text style={{ color: palette.text, fontFamily: Fonts.displayBold, fontSize: 17 }}>{achievement.title}</Text>
         <Text style={{ color: palette.secondaryText, fontFamily: Fonts.body, fontSize: 14 }}>{achievement.detail}</Text>
         {unlockedAt != null ? (
-          <Text style={{ color: palette.text, fontFamily: Fonts.semibold, fontSize: 13 }}>Earned {shortDate(unlockedAt)}</Text>
+          <Text style={{ color: palette.text, fontFamily: Fonts.semibold, fontSize: 13 }}>{t('Earned {date}', { date: shortDate(unlockedAt) })}</Text>
         ) : (
           <View style={{ gap: 4 }}>
             <View style={[styles.track, { backgroundColor: palette.card }]}>
               <View style={{ width: `${Math.round(progress * 100)}%`, height: '100%', backgroundColor: group.color, borderRadius: 3 }} />
             </View>
-            <Text style={{ color: palette.secondaryText, fontFamily: Fonts.mono, fontSize: 11 }}>
-              {formatCount(value)} OF {formatCount(achievement.goal)}
-            </Text>
+            <Text style={{ color: palette.secondaryText, fontFamily: Fonts.mono, fontSize: 11 }}>{t('{value} OF {goal}', { value: formatCount(value), goal: formatCount(achievement.goal) })}</Text>
           </View>
         )}
       </View>

@@ -1,6 +1,7 @@
 import Constants from 'expo-constants';
 import { Platform } from 'react-native';
 
+import { language, onLanguageChange } from '@/i18n';
 import { dayNumber } from '@/lib/random';
 import { streakSummary } from '@/lib/daily';
 import { useAppStore } from '@/state/store';
@@ -30,6 +31,20 @@ function storageModule(): StorageModule | null {
 const DAYS_KEPT = 800;
 
 let lastWritten = '';
+let lastLanguage = '';
+
+/** Tells the widgets which language the app is in, so they match it rather than the phone. */
+export function shareLanguage(): void {
+  const module = storageModule();
+  if (!module || !appGroup || language() === lastLanguage) return;
+  try {
+    new module.ExtensionStorage(appGroup).set('language', language());
+    module.ExtensionStorage.reloadWidget();
+    lastLanguage = language();
+  } catch {
+    // Without the app group the widgets use the phone's language.
+  }
+}
 
 export function shareStreak(): void {
   const module = storageModule();
@@ -53,7 +68,13 @@ export function shareStreak(): void {
 /** Keeps the widget in step with the app: now, and whenever a quiz or session is recorded. */
 export function startWidgetSync(): () => void {
   shareStreak();
-  return useAppStore.subscribe((state, previous) => {
+  shareLanguage();
+  const stopLanguage = onLanguageChange(shareLanguage);
+  const stopStreak = useAppStore.subscribe((state, previous) => {
     if (state.results !== previous.results) shareStreak();
   });
+  return () => {
+    stopLanguage();
+    stopStreak();
+  };
 }

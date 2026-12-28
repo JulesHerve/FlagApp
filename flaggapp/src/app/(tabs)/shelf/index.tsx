@@ -13,12 +13,13 @@ import { flagDirectory, knownFlags, shelfFlags } from '@/data/directory';
 import { ColourTile } from '@/components/ColourField';
 import { fold } from '@/lib/answerMatcher';
 import { nativeChrome } from '@/lib/nativeChrome';
-import { levelOf, shelfDepth, shelfSummary } from '@/lib/directory';
+import { levelOf, matchesName, shelfDepth, shelfSummary } from '@/lib/directory';
 import { formatCount, NICHE_INFO, NICHE_LEVELS, NicheLevel } from '@/lib/niche';
 import { nicheSummary } from '@/lib/niches';
 import { useAppStore } from '@/state/store';
 import { Fonts, Tinctures, usePalette } from '@/theme';
 import { KEYBOARD_BAR } from '@/components/KeyboardBar';
+import { t } from '@/i18n';
 
 const COLUMNS = 3;
 const GAP = 10;
@@ -41,7 +42,7 @@ export default function ShelfScreen() {
   const [filter, setFilter] = useState<NicheLevel | null>(null);
   const [query, setQuery] = useState('');
   const needle = fold(query.trim());
-  const filtered = collected.filter(({ flag }) => (filter == null || levelOf(flag) === filter) && (!needle || fold(flag.n).includes(needle)));
+  const filtered = collected.filter(({ flag }) => (filter == null || levelOf(flag) === filter) && (!needle || matchesName(flag, needle)));
   const filtering = filter != null || needle !== '';
   const toggle = () => {
     setExpanded(!expanded);
@@ -55,15 +56,15 @@ export default function ShelfScreen() {
     <Screen>
       {nativeChrome ? (
         <Stack.Toolbar placement="right">
-          <Stack.Toolbar.Button icon="square.and.arrow.up" accessibilityLabel="Share your favourites" onPress={share} />
-          <Stack.Toolbar.Button icon="person.crop.circle" accessibilityLabel="Account & settings" onPress={() => router.push('/you/account')} />
+          <Stack.Toolbar.Button icon="square.and.arrow.up" accessibilityLabel={t('Share your favourites')} onPress={share} />
+          <Stack.Toolbar.Button icon="person.crop.circle" accessibilityLabel={t('Account & settings')} onPress={() => router.push('/you/account')} />
         </Stack.Toolbar>
       ) : (
         <TabTitle
-          title="Favourites"
+          title={t('Favourites')}
           right={
             <>
-              <Pressable onPress={share} accessibilityRole="button" accessibilityLabel="Share your favourites" hitSlop={10} style={[styles.round, { backgroundColor: palette.card, borderColor: palette.separator }]}>
+              <Pressable onPress={share} accessibilityRole="button" accessibilityLabel={t('Share your favourites')} hitSlop={10} style={[styles.round, { backgroundColor: palette.card, borderColor: palette.separator }]}>
                 <Icon name="share" size={18} color={palette.text} />
               </Pressable>
               <ProfileButton />
@@ -74,7 +75,7 @@ export default function ShelfScreen() {
 
       <View style={[styles.depthCard, { backgroundColor: Tinctures.or }]}>
         <View style={styles.depthTop}>
-          <Mono style={{ color: Tinctures.sable, opacity: 0.6, fontSize: 13 }}>Your depth</Mono>
+          <Mono style={{ color: Tinctures.sable, opacity: 0.6, fontSize: 13 }}>{t('Your depth')}</Mono>
           {collected.length > 0 && (
             <DepthTag
               label={NICHE_INFO[level].title}
@@ -85,33 +86,31 @@ export default function ShelfScreen() {
           )}
         </View>
         <View style={styles.depthMiddle}>
-          <CountUp value={depth} style={styles.depthNumber} accessibilityLabel={`Your depth: ${depth}`} />
+          <CountUp value={depth} style={styles.depthNumber} accessibilityLabel={t('Your depth: {depth}', { depth })} />
           <View style={{ alignItems: 'flex-end', flex: 1 }}>
-            <Mono style={{ color: Tinctures.sable, opacity: 0.6, fontSize: 13 }}>Your niches</Mono>
+            <Mono style={{ color: Tinctures.sable, opacity: 0.6, fontSize: 13 }}>{t('Your niches')}</Mono>
             <Text style={styles.niches} numberOfLines={2}>{nicheSummary(niches)}</Text>
           </View>
         </View>
         <DepthBar level={collected.length > 0 ? level : 0} color={Tinctures.sable} track="rgba(20,19,18,0.15)" thickness={5} />
         <Text style={styles.depthNote}>
           {collected.length === 0
-            ? 'Add favourites to find your depth.'
+            ? t('Add favourites to find your depth.')
             : next
-              ? `${toNext} more to reach ${NICHE_INFO[next].title}: favourite deeper flags.`
-              : 'As deep as it goes.'}
+              ? t.n('{n} more to reach {level}: favourite deeper flags.', '{n} more to reach {level}: favourite deeper flags.', toNext, { level: NICHE_INFO[next].title })
+              : t('As deep as it goes.')}
         </Text>
       </View>
 
       <View style={styles.collectedHeader}>
-        <Text style={[styles.heading, { color: palette.text }]} accessibilityRole="header">Favourites</Text>
-        <Mono style={{ fontSize: 13 }}>{`${formatCount(collected.length)} flag${collected.length === 1 ? '' : 's'}`}</Mono>
+        <Text style={[styles.heading, { color: palette.text }]} accessibilityRole="header">{t('Favourites')}</Text>
+        <Mono style={{ fontSize: 13 }}>{t.n('{n} flag', '{n} flags', collected.length)}</Mono>
       </View>
       <View style={[styles.favourites, { backgroundColor: palette.card, borderColor: palette.separator }]}>
         {collected.length === 0 ? (
           <View style={{ gap: 12 }}>
-            <Text style={{ fontFamily: Fonts.body, color: palette.secondaryText }}>
-              No favourites yet. Tap Add to favourites on any flag to keep it here.
-            </Text>
-            <Button title="Find flags to favourite" icon="learn" onPress={browse} />
+            <Text style={{ fontFamily: Fonts.body, color: palette.secondaryText }}>{t('No favourites yet. Tap Add to favourites on any flag to keep it here.')}</Text>
+            <Button title={t('Find flags to favourite')} icon="learn" onPress={browse} />
           </View>
         ) : !expanded ? (
           <FlagFan
@@ -128,16 +127,16 @@ export default function ShelfScreen() {
                 <TextInput inputAccessoryViewID={KEYBOARD_BAR}
                   value={query}
                   onChangeText={setQuery}
-                  placeholder="Search your favourites"
+                  placeholder={t('Search your favourites')}
                   placeholderTextColor={palette.secondaryText}
                   style={[styles.searchInput, { color: palette.text }]}
                   clearButtonMode="while-editing"
                   autoCorrect={false}
-                  accessibilityLabel="Search your favourites"
+                  accessibilityLabel={t('Search your favourites')}
                 />
               </View>
               <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingHorizontal: 16 }} style={{ marginHorizontal: -16 }}>
-                <Chip label="All" selected={filter == null} onPress={() => setFilter(null)} />
+                <Chip label={t('All')} selected={filter == null} onPress={() => setFilter(null)} />
                 {NICHE_LEVELS.map((lvl) => (
                   <Chip key={lvl} label={`${NICHE_INFO[lvl].title} · ${summary.byLevel[lvl].caught}`} selected={filter === lvl} onPress={() => setFilter(lvl)} />
                 ))}
@@ -162,17 +161,17 @@ export default function ShelfScreen() {
                 <Pressable
                   onPress={browse}
                   accessibilityRole="button"
-                  accessibilityLabel="Find flags to add"
+                  accessibilityLabel={t('Find flags to add')}
                   style={({ pressed }) => [{ width: tileWidth, opacity: pressed ? 0.6 : 1 }]}>
                   <View style={[styles.tile, styles.empty, { height: tileWidth * 0.72, borderColor: Tinctures.orDeep, backgroundColor: `${Tinctures.or}33` }]}>
                     <Icon name="plus" size={22} color={palette.text} />
                   </View>
-                  <Text style={[styles.tileName, { color: palette.secondaryText }]}>Add</Text>
+                  <Text style={[styles.tileName, { color: palette.secondaryText }]}>{t('Add')}</Text>
                 </Pressable>
               )}
             </View>
             {filtering && filtered.length === 0 && (
-              <Text style={{ fontFamily: Fonts.body, color: palette.secondaryText, marginBottom: 12 }}>No favourites match.</Text>
+              <Text style={{ fontFamily: Fonts.body, color: palette.secondaryText, marginBottom: 12 }}>{t('No favourites match.')}</Text>
             )}
             <FoldAwayButton onPress={toggle} />
           </>
@@ -180,7 +179,7 @@ export default function ShelfScreen() {
       </View>
 
       {rarest.length > 0 && (
-        <Section header="Rarest flags you know" footer="From your answers in quizzes and flashcards: the least-known flags you've got to Familiar or Mastered.">
+        <Section header={t('Rarest flags you know')} footer={t('From your answers in quizzes and flashcards: the least-known flags you\'ve got to Familiar or Mastered.')}>
           {rarest.map((flag, i) => (
             <View key={flag.a}>
               {i > 0 && <Separator />}
@@ -199,13 +198,13 @@ export default function ShelfScreen() {
         </Section>
       )}
 
-      <Section header="By depth" footer="Tap Add to favourites on any flag's page to keep it here.">
+      <Section header={t('By depth')} footer={t('Tap Add to favourites on any flag\'s page to keep it here.')}>
         {NICHE_LEVELS.map((lvl, i) => {
           const { caught, total } = summary.byLevel[lvl];
           return (
             <View key={lvl}>
               {i > 0 && <Separator />}
-              <View style={styles.levelRow} accessible accessibilityLabel={`${NICHE_INFO[lvl].title}: ${caught} of ${total} in favourites`}>
+              <View style={styles.levelRow} accessible accessibilityLabel={t('{title}: {caught} of {total} in favourites', { title: NICHE_INFO[lvl].title, caught, total })}>
                 <View style={{ width: 96 }}>
                   <DepthTag label={NICHE_INFO[lvl].title} level={lvl} size="small" />
                 </View>

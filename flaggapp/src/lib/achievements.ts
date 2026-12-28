@@ -1,3 +1,5 @@
+import { t } from '@/i18n';
+
 import { streakSummary } from './daily';
 import { makeNicheProfile, NICHE_INFO, NICHE_THRESHOLD, NicheIndex, NicheLevel } from './niche';
 import { STUDY_MODE, type QuizResult, type ReviewRecord } from './records';
@@ -64,39 +66,39 @@ export interface Achievement {
 const known = (level: NicheLevel) => (stats: AchievementStats) => stats.knownByLevel[level] ?? 0;
 
 export const ACHIEVEMENTS: Achievement[] = [
-  { id: 'first-quiz', title: 'First Flag', detail: 'Finish your first quiz', icon: 'checkeredFlag', goal: 1, value: (s) => s.quizzesPlayed },
-  { id: 'perfect-round', title: 'Flawless', detail: 'Finish a round of 10 or more without a mistake', icon: 'seal', goal: 1, value: (s) => s.perfectRounds },
-  { id: 'perfect-10', title: 'Perfectionist', detail: 'Finish 10 flawless rounds', icon: 'seal', goal: 10, value: (s) => s.perfectRounds },
-  { id: 'streak-3', title: 'Warming Up', detail: 'Practise 3 days in a row', icon: 'flame', goal: 3, value: (s) => s.longestStreak },
-  { id: 'streak-7', title: 'On Fire', detail: 'Practise 7 days in a row', icon: 'flame', goal: 7, value: (s) => s.longestStreak },
-  { id: 'streak-30', title: 'Unstoppable', detail: 'Practise 30 days in a row', icon: 'flame', goal: 30, value: (s) => s.longestStreak },
-  { id: 'streak-100', title: 'Legend', detail: 'Practise 100 days in a row', icon: 'crown', goal: 100, value: (s) => s.longestStreak },
-  { id: 'daily-1', title: 'Daily Dose', detail: 'Finish a daily challenge', icon: 'calendar', goal: 1, value: (s) => s.dailyChallenges },
-  { id: 'daily-30', title: 'Regular', detail: 'Finish 30 daily challenges', icon: 'calendar', goal: 30, value: (s) => s.dailyChallenges },
-  { id: 'studied-50', title: 'Explorer', detail: 'Study 50 different flags', icon: 'binoculars', goal: 50, value: (s) => s.flagsStudied },
-  { id: 'studied-500', title: 'Globetrotter', detail: 'Study 500 different flags', icon: 'globe', goal: 500, value: (s) => s.flagsStudied },
-  { id: 'studied-2000', title: 'Vexillologist', detail: 'Study 2,000 different flags', icon: 'books', goal: 2000, value: (s) => s.flagsStudied },
-  { id: 'mastered-25', title: 'Sharp Eye', detail: 'Master 25 flags', icon: 'eye', goal: 25, value: (s) => s.flagsMastered },
-  { id: 'mastered-195', title: 'World Class', detail: 'Master 195 flags', icon: 'star', goal: 195, value: (s) => s.flagsMastered },
-  { id: 'mastered-1000', title: 'Flag Sage', detail: 'Master 1,000 flags', icon: 'sparkles', goal: 1000, value: (s) => s.flagsMastered },
-  { id: 'pack-complete', title: 'Pack Complete', detail: 'Know every flag in a pack', icon: 'stack', goal: 1, value: (s) => s.packsCompleted },
-  { id: 'packs-complete-10', title: 'Completionist', detail: 'Know every flag in 10 packs', icon: 'stack', goal: 10, value: (s) => s.packsCompleted },
-  { id: 'packs-10', title: 'Wanderer', detail: 'Play 10 different packs', icon: 'map', goal: 10, value: (s) => s.packsPlayed },
-  { id: 'sprint-20', title: 'Speed Demon', detail: 'Get 20 right in one 60-second sprint', icon: 'bolt', goal: 20, value: (s) => s.bestSprint },
-  { id: 'typing-10', title: 'Speller', detail: 'Type 10 names right in a row', icon: 'keyboard', goal: 10, value: (s) => s.bestTypingStreak },
-  { id: 'map-10', title: 'Cartographer', detail: 'Find 10 flags on the map in a row', icon: 'pin', goal: 10, value: (s) => s.bestMapStreak },
-  { id: 'favourites-10', title: 'Collector', detail: 'Add 10 flags to your favourites', icon: 'shelf', goal: 10, value: (s) => s.shelfCount },
-  { id: 'study-10', title: 'Bookworm', detail: 'Finish 10 flashcard sessions', icon: 'cards', goal: 10, value: (s) => s.studySessions },
-  { id: 'niche-2', title: 'Off the Map', detail: 'Know 10 Regional flags', icon: NICHE_INFO[NicheLevel.OffTheBeatenTrack].icon, goal: NICHE_THRESHOLD, value: known(NicheLevel.OffTheBeatenTrack) },
-  { id: 'niche-3', title: 'Niche Explorer', detail: 'Know 10 Niche flags', icon: NICHE_INFO[NicheLevel.Niche].icon, goal: NICHE_THRESHOLD, value: known(NicheLevel.Niche) },
-  { id: 'niche-4', title: 'Deep Diver', detail: 'Know 10 Deep cut flags', icon: NICHE_INFO[NicheLevel.VeryNiche].icon, goal: NICHE_THRESHOLD, value: known(NicheLevel.VeryNiche) },
-  { id: 'niche-5', title: 'Singular Mind', detail: 'Know 10 Singular flags', icon: NICHE_INFO[NicheLevel.UltraNiche].icon, goal: NICHE_THRESHOLD, value: known(NicheLevel.UltraNiche) },
-  { id: 'deep-cut', title: 'Rarest of the Rare', detail: 'Know one of the 100 most niche flags in the app', icon: 'diamond', goal: 1, value: (s) => s.deepCuts },
-  { id: 'shelf-1', title: 'First Find', detail: 'Add your first favourite flag', icon: 'plus', goal: 1, value: (s) => s.shelfCount },
-  { id: 'shelf-100', title: 'Flag Hoarder', detail: 'Add 100 flags to your favourites', icon: 'trophy', goal: 100, value: (s) => s.shelfCount },
-  { id: 'shelf-singular', title: 'Singular Find', detail: 'Add a Singular flag to your favourites', icon: 'sparkles', goal: 1, value: (s) => s.singularOnShelf },
-  { id: 'shelf-pack', title: 'Gotta Flag ’Em All', detail: 'Add every flag in a pack to your favourites', icon: 'shelf', goal: 1, value: (s) => s.packsOnShelf },
-  { id: 'niche-50', title: 'Hipster', detail: 'Know 50 Singular flags', icon: 'glasses', goal: 50, value: known(NicheLevel.UltraNiche) },
+  { id: 'first-quiz', get title() { return t('First Flag'); }, get detail() { return t('Finish your first quiz'); }, icon: 'checkeredFlag', goal: 1, value: (s) => s.quizzesPlayed },
+  { id: 'perfect-round', get title() { return t('Flawless'); }, get detail() { return t('Finish a round of 10 or more without a mistake'); }, icon: 'seal', goal: 1, value: (s) => s.perfectRounds },
+  { id: 'perfect-10', get title() { return t('Perfectionist'); }, get detail() { return t('Finish 10 flawless rounds'); }, icon: 'seal', goal: 10, value: (s) => s.perfectRounds },
+  { id: 'streak-3', get title() { return t('Warming Up'); }, get detail() { return t('Practise 3 days in a row'); }, icon: 'flame', goal: 3, value: (s) => s.longestStreak },
+  { id: 'streak-7', get title() { return t('On Fire'); }, get detail() { return t('Practise 7 days in a row'); }, icon: 'flame', goal: 7, value: (s) => s.longestStreak },
+  { id: 'streak-30', get title() { return t('Unstoppable'); }, get detail() { return t('Practise 30 days in a row'); }, icon: 'flame', goal: 30, value: (s) => s.longestStreak },
+  { id: 'streak-100', get title() { return t('Legend'); }, get detail() { return t('Practise 100 days in a row'); }, icon: 'crown', goal: 100, value: (s) => s.longestStreak },
+  { id: 'daily-1', get title() { return t('Daily Dose'); }, get detail() { return t('Finish a daily challenge'); }, icon: 'calendar', goal: 1, value: (s) => s.dailyChallenges },
+  { id: 'daily-30', get title() { return t('Regular'); }, get detail() { return t('Finish 30 daily challenges'); }, icon: 'calendar', goal: 30, value: (s) => s.dailyChallenges },
+  { id: 'studied-50', get title() { return t('Explorer'); }, get detail() { return t('Study 50 different flags'); }, icon: 'binoculars', goal: 50, value: (s) => s.flagsStudied },
+  { id: 'studied-500', get title() { return t('Globetrotter'); }, get detail() { return t('Study 500 different flags'); }, icon: 'globe', goal: 500, value: (s) => s.flagsStudied },
+  { id: 'studied-2000', get title() { return t('Vexillologist'); }, get detail() { return t('Study 2,000 different flags'); }, icon: 'books', goal: 2000, value: (s) => s.flagsStudied },
+  { id: 'mastered-25', get title() { return t('Sharp Eye'); }, get detail() { return t('Master 25 flags'); }, icon: 'eye', goal: 25, value: (s) => s.flagsMastered },
+  { id: 'mastered-195', get title() { return t('World Class'); }, get detail() { return t('Master 195 flags'); }, icon: 'star', goal: 195, value: (s) => s.flagsMastered },
+  { id: 'mastered-1000', get title() { return t('Flag Sage'); }, get detail() { return t('Master 1,000 flags'); }, icon: 'sparkles', goal: 1000, value: (s) => s.flagsMastered },
+  { id: 'pack-complete', get title() { return t('Pack Complete'); }, get detail() { return t('Know every flag in a pack'); }, icon: 'stack', goal: 1, value: (s) => s.packsCompleted },
+  { id: 'packs-complete-10', get title() { return t('Completionist'); }, get detail() { return t('Know every flag in 10 packs'); }, icon: 'stack', goal: 10, value: (s) => s.packsCompleted },
+  { id: 'packs-10', get title() { return t('Wanderer'); }, get detail() { return t('Play 10 different packs'); }, icon: 'map', goal: 10, value: (s) => s.packsPlayed },
+  { id: 'sprint-20', get title() { return t('Speed Demon'); }, get detail() { return t('Get 20 right in one 60-second sprint'); }, icon: 'bolt', goal: 20, value: (s) => s.bestSprint },
+  { id: 'typing-10', get title() { return t('Speller'); }, get detail() { return t('Type 10 names right in a row'); }, icon: 'keyboard', goal: 10, value: (s) => s.bestTypingStreak },
+  { id: 'map-10', get title() { return t('Cartographer'); }, get detail() { return t('Find 10 flags on the map in a row'); }, icon: 'pin', goal: 10, value: (s) => s.bestMapStreak },
+  { id: 'favourites-10', get title() { return t('Collector'); }, get detail() { return t('Add 10 flags to your favourites'); }, icon: 'shelf', goal: 10, value: (s) => s.shelfCount },
+  { id: 'study-10', get title() { return t('Bookworm'); }, get detail() { return t('Finish 10 flashcard sessions'); }, icon: 'cards', goal: 10, value: (s) => s.studySessions },
+  { id: 'niche-2', get title() { return t('Off the Map'); }, get detail() { return t('Know 10 Regional flags'); }, icon: NICHE_INFO[NicheLevel.OffTheBeatenTrack].icon, goal: NICHE_THRESHOLD, value: known(NicheLevel.OffTheBeatenTrack) },
+  { id: 'niche-3', get title() { return t('Niche Explorer'); }, get detail() { return t('Know 10 Niche flags'); }, icon: NICHE_INFO[NicheLevel.Niche].icon, goal: NICHE_THRESHOLD, value: known(NicheLevel.Niche) },
+  { id: 'niche-4', get title() { return t('Deep Diver'); }, get detail() { return t('Know 10 Deep cut flags'); }, icon: NICHE_INFO[NicheLevel.VeryNiche].icon, goal: NICHE_THRESHOLD, value: known(NicheLevel.VeryNiche) },
+  { id: 'niche-5', get title() { return t('Singular Mind'); }, get detail() { return t('Know 10 Singular flags'); }, icon: NICHE_INFO[NicheLevel.UltraNiche].icon, goal: NICHE_THRESHOLD, value: known(NicheLevel.UltraNiche) },
+  { id: 'deep-cut', get title() { return t('Rarest of the Rare'); }, get detail() { return t('Know one of the 100 most niche flags in the app'); }, icon: 'diamond', goal: 1, value: (s) => s.deepCuts },
+  { id: 'shelf-1', get title() { return t('First Find'); }, get detail() { return t('Add your first favourite flag'); }, icon: 'plus', goal: 1, value: (s) => s.shelfCount },
+  { id: 'shelf-100', get title() { return t('Flag Hoarder'); }, get detail() { return t('Add 100 flags to your favourites'); }, icon: 'trophy', goal: 100, value: (s) => s.shelfCount },
+  { id: 'shelf-singular', get title() { return t('Singular Find'); }, get detail() { return t('Add a Singular flag to your favourites'); }, icon: 'sparkles', goal: 1, value: (s) => s.singularOnShelf },
+  { id: 'shelf-pack', get title() { return t('Gotta Flag ’Em All'); }, get detail() { return t('Add every flag in a pack to your favourites'); }, icon: 'shelf', goal: 1, value: (s) => s.packsOnShelf },
+  { id: 'niche-50', get title() { return t('Hipster'); }, get detail() { return t('Know 50 Singular flags'); }, icon: 'glasses', goal: 50, value: known(NicheLevel.UltraNiche) },
 ];
 
 export const isEarned = (achievement: Achievement, stats: AchievementStats) => achievement.value(stats) >= achievement.goal;
@@ -171,12 +173,12 @@ export interface AchievementGroup {
 }
 
 export const ACHIEVEMENT_GROUPS: AchievementGroup[] = [
-  { id: 'quiz', title: 'Quiz skills', color: '#615D59', tint: '#D6D2CC', ids: ['first-quiz', 'perfect-round', 'perfect-10', 'sprint-20', 'typing-10', 'map-10'] },
-  { id: 'streaks', title: 'Streaks & daily', color: '#FFD21E', tint: '#FFEC9E', ids: ['streak-3', 'streak-7', 'streak-30', 'streak-100', 'daily-1', 'daily-30'] },
-  { id: 'learning', title: 'Learning', color: '#141312', tint: '#D6D2CC', ids: ['studied-50', 'studied-500', 'studied-2000', 'mastered-25', 'mastered-195', 'mastered-1000', 'study-10'] },
-  { id: 'packs', title: 'Packs', color: '#615D59', tint: '#D6D2CC', ids: ['pack-complete', 'packs-complete-10', 'packs-10'] },
-  { id: 'niche', title: 'Niche', color: '#FFD21E', tint: '#FFEC9E', ids: ['niche-2', 'niche-3', 'niche-4', 'niche-5', 'niche-50', 'deep-cut'] },
-  { id: 'shelf', title: 'Favourites', color: '#141312', tint: '#D6D2CC', ids: ['shelf-1', 'favourites-10', 'shelf-100', 'shelf-singular', 'shelf-pack'] },
+  { id: 'quiz', get title() { return t('Quiz skills'); }, color: '#615D59', tint: '#D6D2CC', ids: ['first-quiz', 'perfect-round', 'perfect-10', 'sprint-20', 'typing-10', 'map-10'] },
+  { id: 'streaks', get title() { return t('Streaks & daily'); }, color: '#FFD21E', tint: '#FFEC9E', ids: ['streak-3', 'streak-7', 'streak-30', 'streak-100', 'daily-1', 'daily-30'] },
+  { id: 'learning', get title() { return t('Learning'); }, color: '#141312', tint: '#D6D2CC', ids: ['studied-50', 'studied-500', 'studied-2000', 'mastered-25', 'mastered-195', 'mastered-1000', 'study-10'] },
+  { id: 'packs', get title() { return t('Packs'); }, color: '#615D59', tint: '#D6D2CC', ids: ['pack-complete', 'packs-complete-10', 'packs-10'] },
+  { id: 'niche', get title() { return t('Niche'); }, color: '#FFD21E', tint: '#FFEC9E', ids: ['niche-2', 'niche-3', 'niche-4', 'niche-5', 'niche-50', 'deep-cut'] },
+  { id: 'shelf', get title() { return t('Favourites'); }, color: '#141312', tint: '#D6D2CC', ids: ['shelf-1', 'favourites-10', 'shelf-100', 'shelf-singular', 'shelf-pack'] },
 ];
 
 /** The group an achievement belongs to. */

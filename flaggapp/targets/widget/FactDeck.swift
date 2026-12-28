@@ -5,12 +5,12 @@ import Foundation
 
 /// One flag and its fact (assets/facts.json, written by tools/widget_data.mjs).
 struct FlagFact: Decodable {
-  let name: String
+  var name: String
   /// The app's name for the flag's image: "Countries/Nepal".
   let asset: String
   /// What the flag is of ("State of Brazil"); empty where the name already says it.
-  let of: String
-  let fact: String
+  var of: String
+  var fact: String
   let category: FactCategory
   /// The colour field behind the flag ("RRGGBB") and whether its text is ink, not white.
   let background: String
@@ -21,6 +21,14 @@ struct FlagFact: Decodable {
   let ratio: CGFloat
   /// The share of its height that can be trimmed, half at each end, losing only plain field.
   let spare: CGFloat
+
+  /// The same flag with its words in the app's language, where it has them.
+  var translated: FlagFact {
+    guard let words = Words.translation?.facts[asset], words.count == 3 else { return self }
+    var flag = self
+    (flag.name, flag.of, flag.fact) = (words[0], words[1], words[2])
+    return flag
+  }
 }
 
 /// The kinds of flag the widget can be set to. The raw values are also in facts.json.

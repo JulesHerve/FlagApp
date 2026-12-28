@@ -1,13 +1,18 @@
 import { findRegion } from '@/data/catalog';
 import { regionKey } from '@/data/regions';
+import { onLanguageChange } from '@/i18n';
 import { shelfSummary, signatureLookup, type DirectoryFlag, type FlagDirectory } from '@/lib/directory';
 import { decodeTone, INK, type FlagTone } from '@/lib/flagTone';
 import { NicheLevel } from '@/lib/niche';
 import type { FavouriteRecord, ReviewRecord } from '@/lib/records';
 import { Mastery, masteryOf } from '@/lib/srs';
 
+import { translateDirectory } from './translate';
+
 /** Every collectable flag, with nicheness and the packs it completes. */
 export const flagDirectory: FlagDirectory = require('../../assets/packs/flag-directory.json');
+translateDirectory(flagDirectory.flags);
+onLanguageChange(() => translateDirectory(flagDirectory.flags));
 
 /** Colour signatures of every flag, for naming its tinctures and finding lookalikes. */
 export const flagSignatures = signatureLookup(require('../../assets/packs/flag-colours.json') as Record<string, string>);

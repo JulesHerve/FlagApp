@@ -1,6 +1,7 @@
 import { InputAccessoryView, Keyboard, Platform, Pressable, StyleSheet, View } from 'react-native';
 
 import { Icon } from '@/components/Icon';
+import { useT } from '@/i18n';
 import { usePalette } from '@/theme';
 
 /** Give a TextInput `inputAccessoryViewID={KEYBOARD_BAR}` to show the hide button above its keyboard. */
@@ -12,6 +13,7 @@ export const KEYBOARD_BAR = 'hide-keyboard';
  * gesture for this, so nothing is drawn there.
  */
 export function KeyboardBar() {
+  const t = useT();
   const palette = usePalette();
   if (Platform.OS !== 'ios') return null;
   return (
@@ -20,7 +22,7 @@ export function KeyboardBar() {
         <Pressable
           onPress={() => Keyboard.dismiss()}
           accessibilityRole="button"
-          accessibilityLabel="Hide keyboard"
+          accessibilityLabel={t('Hide keyboard')}
           hitSlop={8}
           style={({ pressed }) => [styles.button, { opacity: pressed ? 0.5 : 1 }]}>
           <Icon name="hideKeyboard" size={22} color={palette.text} />

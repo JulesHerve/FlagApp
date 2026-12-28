@@ -19,11 +19,12 @@ struct Streak {
 
   /// "2 days to On Fire": the next streak goal, named like the app's achievements.
   var nextGoal: String? {
-    let goals: [(Int, String)] = [(3, "Warming Up"), (7, "On Fire"), (14, "a 14-day streak"), (30, "Unstoppable"),
-                                  (50, "a 50-day streak"), (100, "a 100-day streak"), (365, "a year-long streak")]
+    let goals: [(Int, String)] = [(3, "Warming Up"), (7, "On Fire"), (14, "a {n}-day streak"), (30, "Unstoppable"),
+                                  (50, "a {n}-day streak"), (100, "a {n}-day streak"), (365, "a year-long streak")]
     guard let goal = goals.first(where: { $0.0 > current }) else { return nil }
     let left = goal.0 - current
-    return "\(left) day\(left == 1 ? "" : "s") to \(goal.1)"
+    let name = Words.say(goal.1, ["n": "\(goal.0)"])
+    return Words.say(left == 1 ? "{n} day to {goal}" : "{n} days to {goal}", ["n": "\(left)", "goal": name])
   }
 
   /// The app group shared with the app: the same name as APP_GROUP in app.config.ts.
@@ -43,9 +44,10 @@ struct Streak {
     }
     var calendar = Calendar(identifier: .gregorian)
     calendar.timeZone = .current
+    let initials = Words.say("SMTWTFS").map(String.init)
     let letters = (0..<7).map { offset -> String in
       let past = calendar.date(byAdding: .day, value: offset - 6, to: date) ?? date
-      return ["S", "M", "T", "W", "T", "F", "S"][calendar.component(.weekday, from: past) - 1]
+      return initials[calendar.component(.weekday, from: past) - 1]
     }
     return Streak(
       current: current,
@@ -130,6 +132,8 @@ struct StreakTag: View {
     let label = Text(text)
       .font(.system(size: 10, weight: .heavy))
       .tracking(0.9)
+      .lineLimit(1)
+      .minimumScaleFactor(0.7)
       .padding(.leading, 7)
       .padding(.trailing, 11)
       .padding(.vertical, 4)
@@ -225,7 +229,7 @@ struct DailyStreakView: View {
       VStack(alignment: .leading, spacing: 8) {
         FlameBadge()
         Spacer(minLength: 0)
-        Text("Open Flag Hunter to start your streak.")
+        Text(Words.say("Open Flag Hunter to start your streak."))
           .font(.system(size: 13, weight: .semibold))
           .foregroundStyle(streakInk)
       }
@@ -244,9 +248,11 @@ struct DailyStreakView: View {
         VStack(alignment: .leading, spacing: 0) {
           HStack(spacing: 8) {
             FlameBadge()
-            Text("Day streak")
+            Text(Words.say("Day streak"))
               .font(.system(size: 13, weight: .semibold))
               .foregroundStyle(streakInk)
+              .lineLimit(1)
+              .minimumScaleFactor(0.8)
           }
           Spacer(minLength: 0)
           StreakNumber(streak: streak, size: 66)
@@ -254,8 +260,10 @@ struct DailyStreakView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         VStack(alignment: .leading, spacing: 7) {
           HStack {
-            Text("Last 7 days")
+            Text(Words.say("Last 7 days"))
               .font(.system(size: 12, weight: .semibold))
+              .lineLimit(1)
+              .minimumScaleFactor(0.8)
             Spacer()
             Text("\(streak.week.filter { $0 }.count)/7")
               .font(.system(size: 12, weight: .bold))
@@ -270,7 +278,7 @@ struct DailyStreakView: View {
               .minimumScaleFactor(0.8)
           }
           Spacer(minLength: 0)
-          StreakTag(text: streak.practisedToday ? "PRACTISED TODAY" : "PRACTISE TODAY", filled: streak.practisedToday)
+          StreakTag(text: Words.say(streak.practisedToday ? "PRACTISED TODAY" : "PRACTISE TODAY"), filled: streak.practisedToday)
         }
         .frame(width: 150)
       }
@@ -279,11 +287,11 @@ struct DailyStreakView: View {
         HStack {
           FlameBadge()
           Spacer()
-          StreakTag(text: streak.practisedToday ? "DONE" : "NOT YET", filled: streak.practisedToday)
+          StreakTag(text: Words.say(streak.practisedToday ? "DONE" : "NOT YET"), filled: streak.practisedToday)
         }
         Spacer(minLength: 0)
         StreakNumber(streak: streak, size: 58)
-        Text("Day streak")
+        Text(Words.say("Day streak"))
           .font(.system(size: 13, weight: .semibold))
           .foregroundStyle(streakInk)
       }

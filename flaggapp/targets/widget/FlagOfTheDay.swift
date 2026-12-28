@@ -98,6 +98,8 @@ extension Color {
 }
 
 extension DailyFlag {
+  /// Its name in the app's language.
+  var title: String { Words.translation?.names[image] ?? name }
   var fieldColour: Color { Color(hex: background) }
   var textColour: Color { inkText ? ink : .white }
   /// 1 (Known) to 5 (Singular): how much of the depth ladder is filled.
@@ -125,9 +127,11 @@ struct LevelTag: View {
   let flag: DailyFlag
 
   var body: some View {
-    let label = Text(flag.level.uppercased())
+    let label = Text(Words.say(flag.level).uppercased())
       .font(.system(size: 9, weight: .heavy))
       .tracking(0.8)
+      .lineLimit(1)
+      .minimumScaleFactor(0.7)
       .padding(.leading, 6)
       .padding(.trailing, 10)
       .padding(.vertical, 3)
@@ -185,7 +189,7 @@ struct FlagName: View {
   }
 
   private func line(_ size: CGFloat) -> some View {
-    Text(flag.name)
+    Text(flag.title)
       .font(.system(size: size, weight: .heavy))
       .tracking(-0.4)
       .foregroundStyle(flag.textColour)
@@ -201,7 +205,7 @@ struct FlagOfTheDayView: View {
       content(flag)
         .widgetURL(URL(string: "flagapp://region?packId=\(flag.packID)&regionId=\(flag.regionID)"))
     } else {
-      Text("Open Flag Hunter to load today's flag.")
+      Text(Words.say("Open Flag Hunter to load today's flag."))
         .font(.caption)
         .foregroundStyle(.white)
     }
@@ -223,8 +227,10 @@ struct FlagOfTheDayView: View {
         }
         VStack(alignment: .leading, spacing: 4) {
           HStack {
-            Text("Depth")
+            Text(Words.say("Depth"))
               .font(.system(size: 12, weight: .semibold))
+              .lineLimit(1)
+              .minimumScaleFactor(0.75)
               .foregroundStyle(flag.textColour.opacity(0.85))
             Spacer(minLength: 4)
             LevelTag(flag: flag)
@@ -237,7 +243,7 @@ struct FlagOfTheDayView: View {
             .minimumScaleFactor(0.6)
           DepthLadder(flag: flag)
           if flag.percentile > 0 {
-            Text("More niche than \(flag.percentile)%")
+            Text(Words.say("More niche than {n}%", ["n": "\(flag.percentile)"]))
               .font(.system(size: 11, weight: .medium))
               .foregroundStyle(flag.textColour.opacity(0.9))
               .lineLimit(1)

@@ -105,7 +105,7 @@ struct FactEntry: TimelineEntry {
     let day = DailyFlags.dayNumber(date)
     self.date = date
     self.category = category
-    flag = deck.flag(at: progress.place(on: day))
+    flag = deck.flag(at: progress.place(on: day))?.translated
     revealed = progress.isRevealed(on: day)
   }
 }
@@ -236,9 +236,9 @@ struct FlagFactsView: View {
           .id("\(flag.asset) \(entry.revealed)")
       }
       .buttonStyle(.plain)
-      .accessibilityHint(entry.revealed ? "Shows another flag" : "Shows a fact about this flag")
+      .accessibilityHint(Words.say(entry.revealed ? "Shows another flag" : "Shows a fact about this flag"))
     } else {
-      Text("Open Flag Hunter to load the flags.")
+      Text(Words.say("Open Flag Hunter to load the flags."))
         .font(.caption)
         .foregroundStyle(.white)
         .padding()

@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { entryLevel } from '@/data/catalog';
 import type { CatalogEntry } from '@/data/types';
+import { t } from '@/i18n';
 import { nativeChrome } from '@/lib/nativeChrome';
 import { Fonts, swatchFor, usePalette } from '@/theme';
 
@@ -30,13 +31,13 @@ export function PackRow({ entry, progress }: { entry: CatalogEntry; progress?: n
           <ProgressBar value={progress ?? 0} color={palette.ink} height={4} style={{ marginTop: 2 }} />
         ) : (
           <View style={[styles.soon, { backgroundColor: palette.fill }]}>
-            <Text style={{ color: palette.secondaryText, fontSize: 12, fontFamily: Fonts.semibold }}>Coming soon</Text>
+            <Text style={{ color: palette.secondaryText, fontSize: 12, fontFamily: Fonts.semibold }}>{t('Coming soon')}</Text>
           </View>
         )}
       </View>
       <View style={styles.trailing}>
         {entry.regionCount != null ? (
-          <Text style={{ color: palette.secondaryText, fontFamily: Fonts.mono, fontSize: 12, fontVariant: ['tabular-nums'] }} accessibilityLabel={`${entry.regionCount} flags`}>
+          <Text style={{ color: palette.secondaryText, fontFamily: Fonts.mono, fontSize: 12, fontVariant: ['tabular-nums'] }} accessibilityLabel={t.n('{n} flag', '{n} flags', entry.regionCount ?? 0)}>
             {entry.regionCount}
           </Text>
         ) : null}
@@ -45,7 +46,7 @@ export function PackRow({ entry, progress }: { entry: CatalogEntry; progress?: n
     </View>
   );
   if (!entry.available) return content;
-  const label = `${entry.title}, ${Math.round((progress ?? 0) * 100)} percent learned`;
+  const label = t('{title}, {percent} percent learned', { title: entry.title, percent: Math.round((progress ?? 0) * 100) });
   if (nativeChrome) {
     // iOS: a link with the system's long-press preview of the pack and a menu of shortcuts.
     return (
@@ -57,7 +58,7 @@ export function PackRow({ entry, progress }: { entry: CatalogEntry; progress?: n
         </Link.Trigger>
         <Link.Preview />
         <Link.Menu>
-          <Link.MenuAction title="Play" icon="play.fill" onPress={() => router.push({ pathname: '/quiz-setup', params: { packId: entry.id } })} />
+          <Link.MenuAction title={t('Play')} icon="play.fill" onPress={() => router.push({ pathname: '/quiz-setup', params: { packId: entry.id } })} />
         </Link.Menu>
       </Link>
     );

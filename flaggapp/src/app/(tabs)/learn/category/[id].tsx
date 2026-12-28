@@ -5,6 +5,7 @@ import { PackRow } from '@/components/PackRow';
 import { Mono } from '@/components/Specimen';
 import { EmptyState, Section, Separator } from '@/components/ui';
 import { categoryByID, categoryLearned, categoryPacks } from '@/data/learnCategories';
+import { t } from '@/i18n';
 import { nativeChrome } from '@/lib/nativeChrome';
 import { usePackProgress } from '@/state/hooks';
 import { usePalette } from '@/theme';
@@ -18,7 +19,7 @@ export default function CategoryScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const progress = usePackProgress();
   const category = categoryByID(id);
-  if (!category) return <EmptyState icon="info" title="Not found" message="This kind of flag couldn't be found." />;
+  if (!category) return <EmptyState icon="info" title={t('Not found')} message={t('This kind of flag couldn\'t be found.')} />;
   const packs = categoryPacks[category.id];
   const learned = Math.round(categoryLearned(category.id, progress) * 100);
 
@@ -32,7 +33,7 @@ export default function CategoryScreen() {
           ? { title: category.title, headerLargeTitle: true, headerTransparent: true, headerStyle: { backgroundColor: 'transparent' } }
           : { title: category.title }}
       />
-      <Mono style={{ fontSize: 13 }}>{`${packs.length} pack${packs.length === 1 ? '' : 's'} · ${learned}% learned`}</Mono>
+      <Mono style={{ fontSize: 13 }}>{t.n('{n} pack · {learned}% learned', '{n} packs · {learned}% learned', packs.length, { learned })}</Mono>
       <Section>
         {packs.map((entry, i) => (
           <View key={entry.id}>

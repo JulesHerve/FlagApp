@@ -7,6 +7,7 @@ import { create } from 'zustand';
 
 import { catalog, catalogEntry, loadPack, packSizes } from '@/data/catalog';
 import { flagDirectory, flagIdentity } from '@/data/directory';
+import { t } from '@/i18n';
 import { buildMixedRound, streakSummary } from '@/lib/daily';
 import type { DirectoryFlag } from '@/lib/directory';
 import { nichePacks } from '@/lib/niches';
@@ -206,7 +207,7 @@ async function loadNames(uids: string[]): Promise<void> {
 /** A name for anyone: you, a friend, or a placeholder while it loads. */
 export function nameOf(uid: string): string {
   const state = useSocial.getState();
-  if (uid === state.uid) return state.profile?.name ?? 'You';
+  if (uid === state.uid) return state.profile?.name ?? t('You');
   return state.names[uid] ?? 'Flag Hunter';
 }
 
@@ -395,7 +396,7 @@ export async function createLeague(name: string): Promise<League | null> {
       });
       if (created) return { id: leagueRef.id, name, code, owner: uid, members: [uid] };
     }
-    throw new Error('Couldn’t make a league code. Try again.');
+    throw new Error(t('Couldn’t make a league code. Try again.'));
   });
 }
 
@@ -477,7 +478,7 @@ export async function challenge(friend: string, mode: GameMode): Promise<boolean
 /** Opens the duel's ten flags in the quiz. */
 export function playDuel(duel: Duel): boolean {
   const { asked, pool } = pickDuel(duelFlags(), duel.seed);
-  const round = buildMixedRound(asked.slice(0, DUEL_LENGTH), pool, loadPack, 'duel', 'Duel', { mode: duel.mode, duelID: duel.id });
+  const round = buildMixedRound(asked.slice(0, DUEL_LENGTH), pool, loadPack, 'duel', t('Duel'), { mode: duel.mode, duelID: duel.id });
   if (round.config.questionCount === 0) return false;
   useLaunch.setState({ quiz: { pack: round.pack, config: round.config, regions: round.regions } });
   return true;
@@ -526,7 +527,7 @@ export function makePassport(now = new Date()): Passport {
   const stamps = packs
     .filter(([packID, known]) => earnsStamp(known, packSizes[packID] ?? known))
     .slice(0, 60)
-    .map(([packID, known]) => ({ packID, title: catalogEntry(packID)?.title ?? packID, asset: entryAsset(packID), known }));
+    .map(([packID, known]) => ({ packID, title: catalogEntry(packID)?.english ?? packID, asset: entryAsset(packID), known }));
   return {
     name: useSocial.getState().profile?.name ?? null,
     streak: streak.current,
@@ -534,7 +535,7 @@ export function makePassport(now = new Date()): Passport {
     weekly: weeklyLearned(records, now, flagIdentity),
     mastery: masteryCounts(records, flagIdentity),
     favouriteRegion: favourite
-      ? { title: catalogEntry(favourite[0])?.title ?? favourite[0], asset: entryAsset(favourite[0]), known: favourite[1] }
+      ? { title: catalogEntry(favourite[0])?.english ?? favourite[0], asset: entryAsset(favourite[0]), known: favourite[1] }
       : null,
     badges: rarestBadges(Object.keys(achievements), 3),
     stamps,

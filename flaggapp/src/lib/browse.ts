@@ -34,5 +34,5 @@ export function packGroups(catalog: CatalogData, mode: BrowseMode): PackGroup[] 
 
 export function matchesSearch(entry: CatalogEntry, search: string): boolean {
   const query = search.trim().toLowerCase();
-  return !query || entry.title.toLowerCase().includes(query) || (entry.subtitle?.toLowerCase().includes(query) ?? false);
+  return !query || entry.title.toLowerCase().includes(query) || (entry.subtitle?.toLowerCase().includes(query) ?? false) || (entry.english?.toLowerCase().includes(query) ?? false);
 }

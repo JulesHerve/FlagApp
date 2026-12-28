@@ -1,4 +1,5 @@
 import type { CatalogData, CatalogEntry } from '@/data/types';
+import { t } from '@/i18n';
 
 import { type ReviewRecord } from './records';
 import { placeOf } from './specimen';
@@ -11,16 +12,16 @@ import { Mastery, masteryOf } from './srs';
 export type AtlasTier = 'countries' | 'regions' | 'cities';
 
 export const ATLAS_TIERS: { id: AtlasTier; title: string }[] = [
-  { id: 'countries', title: 'Countries' },
-  { id: 'regions', title: 'Regions' },
-  { id: 'cities', title: 'Cities & towns' },
+  { id: 'countries', get title() { return t('Countries'); } },
+  { id: 'regions', get title() { return t('Regions'); } },
+  { id: 'cities', get title() { return t('Cities & towns'); } },
 ];
 
 /** Which tier a pack's map belongs to, or null for packs that aren't places on today's map. */
-export function tierOf(entry: Pick<CatalogEntry, 'title'>, sectionID: string): AtlasTier | null {
+export function tierOf(entry: Pick<CatalogEntry, 'title' | 'english'>, sectionID: string): AtlasTier | null {
   if (sectionID === 'national') return 'countries';
   if (!sectionID.startsWith('subnational') && sectionID !== 'europe') return null;
-  return placeOf(entry.title).tag === 'TOWN' ? 'cities' : 'regions';
+  return placeOf(entry.english ?? entry.title).type === 'Town' ? 'cities' : 'regions';
 }
 
 /** Available packs in each tier, in catalog order. */

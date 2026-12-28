@@ -7,6 +7,7 @@ import Svg, { Circle, Path } from 'react-native-svg';
 
 import { basemap } from '@/data/catalog';
 import { showsMarker, type Pack, type Region } from '@/data/regions';
+import { t } from '@/i18n';
 import {
   clampView, fitView, focusRect, projectPack, regionAt, showsMarkerAt, zoomView, type PackGeometry, type View as MapView,
 } from '@/lib/geometry';
@@ -269,7 +270,7 @@ export function PackMap({ pack, fill, onTapRegion, focus, interactive = true, da
         ? (event) => { if (event.nativeEvent.touches.length === 0) onTouchingChange(false); }
         : undefined}
       onTouchCancel={interactive && onTouchingChange ? () => onTouchingChange(false) : undefined}
-      accessibilityLabel={`Map of ${pack.title}`}>
+      accessibilityLabel={t('Map of {title}', { title: pack.title })}>
       {map && (interactive ? (
         // Its own gesture root (the map is often in a native modal, outside the app's root view),
         // and gestures on a still view, so touch positions don't move with the map.
@@ -285,16 +286,16 @@ export function PackMap({ pack, fill, onTapRegion, focus, interactive = true, da
         // Liquid Glass, as in Apple Maps: zoom in and out share one capsule, reset has its own.
         <View style={styles.controls}>
           <GlassSurface interactive style={styles.glassZoom}>
-            <Pressable onPress={() => zoomBy(1.8)} accessibilityRole="button" accessibilityLabel="Zoom in" style={styles.glassButton}>
+            <Pressable onPress={() => zoomBy(1.8)} accessibilityRole="button" accessibilityLabel={t('Zoom in')} style={styles.glassButton}>
               <Icon name="plus" size={16} color={palette.text} />
             </Pressable>
             <View style={[styles.glassDivider, { backgroundColor: palette.separator }]} />
-            <Pressable onPress={() => zoomBy(1 / 1.8)} accessibilityRole="button" accessibilityLabel="Zoom out" style={styles.glassButton}>
+            <Pressable onPress={() => zoomBy(1 / 1.8)} accessibilityRole="button" accessibilityLabel={t('Zoom out')} style={styles.glassButton}>
               <Icon name="minus" size={16} color={palette.text} />
             </Pressable>
           </GlassSurface>
           <GlassSurface interactive style={styles.glassReset}>
-            <Pressable onPress={() => setView(null)} accessibilityRole="button" accessibilityLabel="Reset map" style={styles.glassButton}>
+            <Pressable onPress={() => setView(null)} accessibilityRole="button" accessibilityLabel={t('Reset map')} style={styles.glassButton}>
               <Icon name="reset" size={16} color={palette.text} />
             </Pressable>
           </GlassSurface>
@@ -302,9 +303,9 @@ export function PackMap({ pack, fill, onTapRegion, focus, interactive = true, da
       ) : (
         <View style={styles.controls}>
           {[
-            { icon: 'plus', label: 'Zoom in', action: () => zoomBy(1.8) },
-            { icon: 'minus', label: 'Zoom out', action: () => zoomBy(1 / 1.8) },
-            { icon: 'reset', label: 'Reset map', action: () => setView(null) },
+            { icon: 'plus', label: t('Zoom in'), action: () => zoomBy(1.8) },
+            { icon: 'minus', label: t('Zoom out'), action: () => zoomBy(1 / 1.8) },
+            { icon: 'reset', label: t('Reset map'), action: () => setView(null) },
           ].map((control) => (
             <Pressable
               key={control.icon}

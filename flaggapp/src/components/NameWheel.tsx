@@ -4,6 +4,7 @@ import Animated, { Easing, useAnimatedReaction, useAnimatedStyle, useReducedMoti
 import Svg, { Circle, G, Path, Text as SvgText } from 'react-native-svg';
 import { scheduleOnRN } from 'react-native-worklets';
 
+import { t } from '@/i18n';
 import { haptics } from '@/lib/haptics';
 import { nextStop, sliceAt, WHEEL_SLICES, wheelNames } from '@/lib/nameWheel';
 import { Fonts, Tinctures, usePalette } from '@/theme';
@@ -90,8 +91,8 @@ export function NameWheel({ wheel, size }: { wheel: ReturnType<typeof useNameWhe
       onPress={spin}
       disabled={spinning}
       accessibilityRole="button"
-      accessibilityLabel={landed ? `Name wheel, stopped on ${landed}` : 'Name wheel'}
-      accessibilityHint="Spins the wheel to choose a name"
+      accessibilityLabel={landed ? t('Name wheel, stopped on {landed}', { landed }) : t('Name wheel')}
+      accessibilityHint={t('Spins the wheel to choose a name')}
       accessibilityState={{ busy: spinning }}
       style={{ width: size, height: size, alignSelf: 'center' }}>
       <Animated.View style={[{ width: size, height: size }, turning]}>

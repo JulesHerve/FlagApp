@@ -16,6 +16,9 @@
       "config": {
         "usesNonExemptEncryption": false
       },
+      "infoPlist": {
+        "CFBundleAllowMixedLocalizations": true
+      },
       "privacyManifests": {
         "NSPrivacyTracking": false,
         "NSPrivacyCollectedDataTypes": [
@@ -120,6 +123,12 @@
         }
       ],
       "expo-sharing",
+      [
+        "expo-localization",
+        {
+          "supportedLocales": ["en", "fr", "es", "de", "pt-BR"]
+        }
+      ],
       "@bacons/apple-targets"
     ],
     "experiments": {

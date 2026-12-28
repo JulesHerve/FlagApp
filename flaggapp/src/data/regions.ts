@@ -19,6 +19,6 @@ export const isQuizzable = (region: Region) => hasFlag(region.flag) && !region.e
 /** False for packs without boundaries (e.g. historical flags): no map, no map mode. */
 export const showsMap = (pack: Pack) => pack.hasMap !== false;
 
-export const allNames = (region: Region) => [region.name, ...(region.aliases ?? [])];
+export const allNames = (region: Region) => [region.name, ...(region.aliases ?? []), ...(region.answers ?? [])];
 
 export const showsMarker = (region: Region) => Boolean(region.marker) || region.polygons.length === 0;

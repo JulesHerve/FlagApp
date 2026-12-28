@@ -7,6 +7,7 @@ import { scheduleOnRN } from 'react-native-worklets';
 
 import type { FlagSource } from '@/data/types';
 import { flagShape, flagTone } from '@/data/directory';
+import { t } from '@/i18n';
 import { HUNT_TILES, type GameMode } from '@/lib/quiz';
 import { Fonts, SWATCHES, usePalette, type Swatch } from '@/theme';
 
@@ -62,7 +63,7 @@ export function ResultBadge({ correct, size = 24, onOption, style }: {
   return (
     <View
       style={[{ width: size, height: size, borderRadius: size / 2, backgroundColor: background, alignItems: 'center', justifyContent: 'center' }, style]}
-      accessibilityLabel={correct ? 'Right' : 'Wrong'}>
+      accessibilityLabel={correct ? t('Right') : t('Wrong')}>
       <Icon name={correct ? 'checkmark' : 'xmark'} size={size * 0.5} color={foreground} />
     </View>
   );
@@ -107,7 +108,7 @@ export function HuntBoard({ flag, order, shown, width }: { flag: FlagSource; ord
   const open = new Set(order.slice(0, shown));
   return (
     <View style={[styles.field, { width, height: imageHeight + 48, backgroundColor: tone.background }]}>
-      <View style={styles.huntFrame} accessible accessibilityLabel={`${shown} of ${HUNT_TILES} tiles showing`}>
+      <View style={styles.huntFrame} accessible accessibilityLabel={t('{shown} of {total} tiles showing', { shown, total: HUNT_TILES })}>
         <FlagImage flag={flag} width={imageWidth} height={imageHeight} cornerRadius={0} />
         {Array.from({ length: HUNT_TILES }, (_, tile) => (open.has(tile) ? null : (
           <View

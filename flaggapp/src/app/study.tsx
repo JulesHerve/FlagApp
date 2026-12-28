@@ -11,6 +11,7 @@ import { Display, Mono } from '@/components/Specimen';
 import { Button, EmptyState, ProgressBar, StatTile } from '@/components/ui';
 import { CloseButton } from '@/components/SheetButtons';
 import { isQuizzable, type Region } from '@/data/catalog';
+import { t } from '@/i18n';
 import { levelForScore } from '@/lib/niche';
 import { pickRegions } from '@/lib/quiz';
 import { STUDY_MODE } from '@/lib/records';
@@ -43,7 +44,7 @@ export default function StudyScreen() {
   const [isSaved, setIsSaved] = useState(false);
   const [rotation] = useState(() => new Animated.Value(0));
 
-  if (!launch) return <EmptyState icon="cards" title="Nothing to study" message="Open flashcards from a pack." />;
+  if (!launch) return <EmptyState icon="cards" title={t('Nothing to study')} message={t('Open flashcards from a pack.')} />;
 
   const save = (reviewed: number, knew: number) => {
     if (isSaved || reviewed === 0) return;
@@ -77,14 +78,14 @@ export default function StudyScreen() {
   const header = nativeChrome ? (
     <>
       <Stack.Screen options={{ title: launch.pack.title }} />
-      <CloseButton onPress={close} label="End study session" />
+      <CloseButton onPress={close} label={t('End study session')} />
     </>
   ) : (
     <Stack.Screen
       options={{
         title: launch.pack.title,
         headerLeft: () => (
-          <Pressable onPress={close} accessibilityRole="button" accessibilityLabel="End study session" hitSlop={12}>
+          <Pressable onPress={close} accessibilityRole="button" accessibilityLabel={t('End study session')} hitSlop={12}>
             <Icon name="xmark" size={20} color={palette.secondaryText} />
           </Pressable>
         ),
@@ -96,7 +97,7 @@ export default function StudyScreen() {
     return (
       <>
         {header}
-        <EmptyState icon="cards" title="Nothing to study" message="This pack has no flags to study." />
+        <EmptyState icon="cards" title={t('Nothing to study')} message={t('This pack has no flags to study.')} />
       </>
     );
   }
@@ -106,16 +107,14 @@ export default function StudyScreen() {
       <ScrollView contentContainerStyle={styles.summary}>
         {header}
         <Icon name="checkmarkCircle" size={64} color={palette.success} />
-        <Display style={styles.summaryTitle}>Session complete</Display>
+        <Display style={styles.summaryTitle}>{t('Session complete')}</Display>
         <View style={styles.tiles}>
-          <StatTile title="Knew it" value={String(counts[ReviewGrade.Good] + counts[ReviewGrade.Easy])} />
-          <StatTile title="Hard" value={String(counts[ReviewGrade.Hard])} />
-          <StatTile title="Again" value={String(counts[ReviewGrade.Again])} />
+          <StatTile title={t('Knew it')} value={String(counts[ReviewGrade.Good] + counts[ReviewGrade.Easy])} />
+          <StatTile title={t('Hard')} value={String(counts[ReviewGrade.Hard])} />
+          <StatTile title={t('Again')} value={String(counts[ReviewGrade.Again])} />
         </View>
-        <Text style={{ color: palette.secondaryText, fontFamily: Fonts.body, fontSize: 15, textAlign: 'center' }}>
-          Cards you missed will come back soon; the ones you knew are scheduled further out.
-        </Text>
-        <Button title="Done" onPress={() => router.back()} style={{ alignSelf: 'stretch' }} />
+        <Text style={{ color: palette.secondaryText, fontFamily: Fonts.body, fontSize: 15, textAlign: 'center' }}>{t('Cards you missed will come back soon; the ones you knew are scheduled further out.')}</Text>
+        <Button title={t('Done')} onPress={() => router.back()} style={{ alignSelf: 'stretch' }} />
       </ScrollView>
     );
   }
@@ -128,18 +127,18 @@ export default function StudyScreen() {
     <ScrollView contentContainerStyle={styles.page}>
       {header}
       <ProgressBar value={index / cards.length} color={palette.tint} height={6} />
-      <Mono style={{ textAlign: 'center', fontSize: 13 }}>Card {index + 1} of {cards.length}</Mono>
+      <Mono style={{ textAlign: 'center', fontSize: 13 }}>{t('Card {number} of {total}', { number: index + 1, total: cards.length })}</Mono>
 
       <Pressable
         onPress={() => flip(!isFlipped)}
         accessibilityRole="button"
-        accessibilityHint={isFlipped ? undefined : 'Shows the answer'}
-        accessibilityLabel={isFlipped ? region.name : 'Which flag is this?'}
+        accessibilityHint={isFlipped ? undefined : t('Shows the answer')}
+        accessibilityLabel={isFlipped ? region.name : t('Which flag is this?')}
         style={styles.cardArea}>
         <Animated.View style={[styles.card, { backgroundColor: palette.card, transform: [{ perspective: 1000 }, { rotateY: frontRotate }] }]}>
           <QuizFlag flag={region.flag} width={cardWidth - 32} />
-          <Text style={{ color: palette.text, fontFamily: Fonts.bold, fontSize: 22, letterSpacing: -0.4 }}>What is this flag called?</Text>
-          <Text style={{ color: palette.secondaryText, fontFamily: Fonts.body, fontSize: 14 }}>Tap to flip</Text>
+          <Text style={{ color: palette.text, fontFamily: Fonts.bold, fontSize: 22, letterSpacing: -0.4 }}>{t('What is this flag called?')}</Text>
+          <Text style={{ color: palette.secondaryText, fontFamily: Fonts.body, fontSize: 14 }}>{t('Tap to flip')}</Text>
         </Animated.View>
         <Animated.View style={[styles.card, styles.back, { backgroundColor: palette.card, transform: [{ perspective: 1000 }, { rotateY: backRotate }] }]}>
           <FramedFlag flag={region.flag} maxWidth={150} maxHeight={96} />
@@ -147,7 +146,7 @@ export default function StudyScreen() {
           {region.localName ? <Text style={{ color: palette.secondaryText, fontFamily: Fonts.body, fontSize: 18 }}>{region.localName}</Text> : null}
           {region.niche != null && <NicheBadge level={levelForScore(region.niche)} />}
           {region.aliases?.length ? (
-            <Text style={{ color: palette.secondaryText, fontFamily: Fonts.body, fontSize: 14, textAlign: 'center' }}>Also: {region.aliases.slice(0, 3).join(', ')}</Text>
+            <Text style={{ color: palette.secondaryText, fontFamily: Fonts.body, fontSize: 14, textAlign: 'center' }}>{t('Also: {names}', { names: region.aliases.slice(0, 3).join(', ') })}</Text>
           ) : null}
           {region.note ? <Text style={{ color: palette.secondaryText, fontFamily: Fonts.body, fontSize: 14, textAlign: 'center' }}>{region.note}</Text> : null}
           <ShelfButton packID={launch.pack.id} regionID={region.id} />
@@ -157,16 +156,16 @@ export default function StudyScreen() {
       {isFlipped ? (
         <View style={styles.grades}>
           {([
-            ['Again', ReviewGrade.Again, palette.ink],
-            ['Hard', ReviewGrade.Hard, palette.hard],
-            ['Good', ReviewGrade.Good, palette.tintFill],
-            ['Easy', ReviewGrade.Easy, '#A39E98'],
+            [t('Again'), ReviewGrade.Again, palette.ink],
+            [t('Hard'), ReviewGrade.Hard, palette.hard],
+            [t('Good'), ReviewGrade.Good, palette.tintFill],
+            [t('Easy'), ReviewGrade.Easy, '#A39E98'],
           ] as const).map(([title, value, color]) => (
             <Button key={title} title={title} color={color} size="small" style={{ flex: 1 }} onPress={() => grade(region, value)} />
           ))}
         </View>
       ) : (
-        <Button title="Show answer" onPress={() => flip(true)} />
+        <Button title={t('Show answer')} onPress={() => flip(true)} />
       )}
     </ScrollView>
   );

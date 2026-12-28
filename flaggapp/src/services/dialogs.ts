@@ -1,5 +1,7 @@
 import { Alert, Platform } from 'react-native';
 
+import { t } from '@/i18n';
+
 /** Asks before an action. Resolves true if confirmed. */
 export function confirmAction(title: string, message: string, confirmLabel: string, destructive = true): Promise<boolean> {
   if (Platform.OS === 'web') {
@@ -7,7 +9,7 @@ export function confirmAction(title: string, message: string, confirmLabel: stri
   }
   return new Promise((resolve) => {
     Alert.alert(title, message, [
-      { text: 'Cancel', style: 'cancel', onPress: () => resolve(false) },
+      { text: t('Cancel'), style: 'cancel', onPress: () => resolve(false) },
       { text: confirmLabel, style: destructive ? 'destructive' : 'default', onPress: () => resolve(true) },
     ], { cancelable: true, onDismiss: () => resolve(false) });
   });

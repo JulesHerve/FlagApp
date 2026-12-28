@@ -1,3 +1,5 @@
+import { msg, t } from '@/i18n';
+
 import { COLOUR_NAMES, similarity, type ColourSignature } from './flagColours';
 import type { DirectoryFlag, FlagDirectory } from './directory';
 
@@ -14,15 +16,15 @@ export interface Tincture {
 
 /** COLOUR_NAMES in heraldry. */
 const TINCTURES: Record<(typeof COLOUR_NAMES)[number], Tincture> = {
-  white: { name: 'Argent', swatch: '#FFFFFF' },
-  black: { name: 'Sable', swatch: '#121316' },
-  red: { name: 'Gules', swatch: '#C8102E' },
-  orange: { name: 'Tenné', swatch: '#E87722' },
-  yellow: { name: 'Or', swatch: '#F6C200' },
-  green: { name: 'Vert', swatch: '#00843D' },
-  'light blue': { name: 'Bleu celeste', swatch: '#6CACE4' },
-  blue: { name: 'Azure', swatch: '#0A3A8C' },
-  purple: { name: 'Purpure', swatch: '#6A2C91' },
+  white: { get name() { return t('Argent'); }, swatch: '#FFFFFF' },
+  black: { get name() { return t('Sable'); }, swatch: '#121316' },
+  red: { get name() { return t('Gules'); }, swatch: '#C8102E' },
+  orange: { get name() { return t('Tenné'); }, swatch: '#E87722' },
+  yellow: { get name() { return t('Or'); }, swatch: '#F6C200' },
+  green: { get name() { return t('Vert'); }, swatch: '#00843D' },
+  'light blue': { get name() { return t('Bleu celeste'); }, swatch: '#6CACE4' },
+  blue: { get name() { return t('Azure'); }, swatch: '#0A3A8C' },
+  purple: { get name() { return t('Purpure'); }, swatch: '#6A2C91' },
 };
 
 /** The flag's main colours, most prominent first. */
@@ -74,31 +76,34 @@ export interface Place {
   kind: string;
   /** Short, for tags: "STATE", "CITY", "ISLAND" … */
   tag: string;
+  /** The tag in English, for code: "Town", "Island" … */
+  type: string;
 }
 
 const KINDS: [RegExp, string, string][] = [
-  [/countr(y|ies) of the world|partially recognised/i, 'Country flag', 'Country'],
-  [/former countries/i, 'Historical flag', 'Lost'],
-  [/territor(y|ies) & special/i, 'Territory flag', 'Territory'],
-  [/municipalit|local council|castelli|boroughs|city flags/i, 'Municipal flag', 'Town'],
-  [/islands/i, 'Island flag', 'Island'],
-  [/count(y|ies)|district|parish/i, 'County flag', 'County'],
-  [/canton/i, 'Canton flag', 'Canton'],
-  [/province/i, 'Provincial flag', 'Province'],
-  [/prefecture/i, 'Prefecture flag', 'Prefecture'],
-  [/department/i, 'Department flag', 'Dept'],
-  [/governorate/i, 'Governorate flag', 'Governorate'],
-  [/emirate/i, 'Emirate flag', 'Emirate'],
-  [/kingdom/i, 'Kingdom flag', 'Kingdom'],
-  [/oblast|voivodeship|federal subject|autonomous communit|region/i, 'Regional flag', 'Region'],
-  [/state/i, 'State flag', 'State'],
-  [/countries/i, 'National flag', 'Nation'],
+  [/countr(y|ies) of the world|partially recognised/i, msg('Country flag'), msg('Country|kind of place')],
+  [/former countries/i, msg('Historical flag'), msg('Lost|kind of place')],
+  [/territor(y|ies) & special/i, msg('Territory flag'), msg('Territory|kind of place')],
+  [/municipalit|local council|castelli|boroughs|city flags/i, msg('Municipal flag'), msg('Town|kind of place')],
+  [/islands/i, msg('Island flag'), msg('Island|kind of place')],
+  [/count(y|ies)|district|parish/i, msg('County flag'), msg('County|kind of place')],
+  [/canton/i, msg('Canton flag'), msg('Canton|kind of place')],
+  [/province/i, msg('Provincial flag'), msg('Province|kind of place')],
+  [/prefecture/i, msg('Prefecture flag'), msg('Prefecture|kind of place')],
+  [/department/i, msg('Department flag'), msg('Dept|kind of place')],
+  [/governorate/i, msg('Governorate flag'), msg('Governorate|kind of place')],
+  [/emirate/i, msg('Emirate flag'), msg('Emirate|kind of place')],
+  [/kingdom/i, msg('Kingdom flag'), msg('Kingdom|kind of place')],
+  [/oblast|voivodeship|federal subject|autonomous communit|region/i, msg('Regional flag'), msg('Region|kind of place')],
+  [/state/i, msg('State flag'), msg('State|kind of place')],
+  [/countries/i, msg('National flag'), msg('Nation|kind of place')],
 ];
 
-export function placeOf(packTitle: string): Place {
+/** `english` is the pack's title in English, which says what kind of place it is. */
+export function placeOf(packTitle: string, english = packTitle): Place {
   const [first, rest] = packTitle.split(' — ');
   const country = rest ? first : null;
-  const subject = rest ?? first;
+  const subject = english.split(' — ')[1] ?? english;
   const match = KINDS.find(([pattern]) => pattern.test(subject));
-  return { country, kind: match?.[1] ?? 'Flag', tag: (match?.[2] ?? 'Flag').toUpperCase() };
+  return { country, kind: t(match?.[1] ?? 'Flag'), tag: t(match?.[2] ?? 'Flag').toUpperCase(), type: match?.[2].split('|')[0] ?? 'Flag' };
 }

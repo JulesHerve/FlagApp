@@ -20,9 +20,21 @@ import type { DirectoryFlag } from '@/lib/directory';
 import { usePackProgress } from '@/state/hooks';
 import { Fonts, usePalette } from '@/theme';
 import { KEYBOARD_BAR } from '@/components/KeyboardBar';
+import { language, onLanguageChange, t } from '@/i18n';
 
 /** Everything searchable about a flag: its name and its pack's title. */
-const searchText = new Map(flagDirectory.flags.map((flag) => [flag.a, fold(`${flag.n} ${catalogEntry(flag.p)?.title ?? ''}`)]));
+function readSearchText(): Map<string, string> {
+  return new Map(flagDirectory.flags.map((flag) => {
+    const pack = catalogEntry(flag.p);
+    // In other languages the English still finds it.
+    const words = language() === 'en' ? [flag.n, pack?.title] : [flag.n, pack?.title, flag.e, pack?.english];
+    return [flag.a, fold(words.join(' '))];
+  }));
+}
+let searchText = readSearchText();
+onLanguageChange(() => {
+  searchText = readSearchText();
+});
 const FLAG_RESULTS = 20;
 
 /** Learn: browse every kind of flag, or search. */
@@ -49,18 +61,18 @@ export default function LearnScreen() {
         <>
           {/* iOS: the system search bar (pull down to reveal it) and the You button, in the navigation bar. */}
           <Stack.SearchBar
-            placeholder="Search a flag, place or pack"
+            placeholder={t('Search a flag, place or pack')}
             autoCapitalize="none"
             onChangeText={(event) => setQuery(event.nativeEvent.text)}
             onCancelButtonPress={() => setQuery('')}
           />
           <Stack.Toolbar placement="right">
-            <Stack.Toolbar.Button icon="person.crop.circle" accessibilityLabel="Account & settings" onPress={() => router.push('/you/account')} />
+            <Stack.Toolbar.Button icon="person.crop.circle" accessibilityLabel={t('Account & settings')} onPress={() => router.push('/you/account')} />
           </Stack.Toolbar>
         </>
       ) : (
         <TabTitle
-          title="Learn"
+          title={t('Learn')}
           right={
             <>
               <Pressable
@@ -69,7 +81,7 @@ export default function LearnScreen() {
                   setQuery('');
                 }}
                 accessibilityRole="button"
-                accessibilityLabel={searching ? 'Close search' : 'Search a flag, place or pack'}
+                accessibilityLabel={searching ? t('Close search') : t('Search a flag, place or pack')}
                 hitSlop={6}
                 style={({ pressed }) => [styles.round, { backgroundColor: searching ? palette.tintFill : palette.card, borderColor: searching ? palette.tintFill : palette.separator, opacity: pressed ? 0.6 : 1 }]}>
                 <Icon name={searching ? 'xmark' : 'magnifier'} size={18} color={searching ? palette.onTint : palette.text} />
@@ -86,14 +98,14 @@ export default function LearnScreen() {
           <TextInput inputAccessoryViewID={KEYBOARD_BAR}
             value={query}
             onChangeText={setQuery}
-            placeholder="Search a flag, place or pack"
+            placeholder={t('Search a flag, place or pack')}
             placeholderTextColor={palette.secondaryText}
             style={[styles.searchInput, { color: palette.text }]}
             clearButtonMode="while-editing"
             autoFocus
             autoCorrect={false}
             spellCheck={false}
-            accessibilityLabel="Search a flag, place or pack"
+            accessibilityLabel={t('Search a flag, place or pack')}
           />
         </View>
       )}
@@ -101,7 +113,7 @@ export default function LearnScreen() {
       {needle ? (
         <>
           {packResults.length > 0 && (
-            <Section header="Packs">
+            <Section header={t('Packs')}>
               {packResults.map((entry, i) => (
                 <View key={entry.id}>
                   {i > 0 && <Separator />}
@@ -110,9 +122,9 @@ export default function LearnScreen() {
               ))}
             </Section>
           )}
-          <Text style={[styles.heading, { color: palette.text }]}>Flags</Text>
+          <Text style={[styles.heading, { color: palette.text }]}>{t('Flags')}</Text>
           {flagResults.length === 0 ? (
-            <Caption>No flags match “{query.trim()}”.</Caption>
+            <Caption>{t('No flags match “{query}”.', { query: query.trim() })}</Caption>
           ) : (
             <View style={styles.grid}>
               {flagResults.map((flag) => (
@@ -124,7 +136,7 @@ export default function LearnScreen() {
       ) : (
         <>
           <View>
-            <Mono style={{ fontSize: 13, marginBottom: 6 }}>Browse</Mono>
+            <Mono style={{ fontSize: 13, marginBottom: 6 }}>{t('Browse')}</Mono>
             {CATEGORIES.map((item) => {
               const share = learned(item.id);
               return (
@@ -136,7 +148,7 @@ export default function LearnScreen() {
                   <Pressable
                     onPress={() => router.push({ pathname: '/learn/category/[id]', params: { id: item.id } })}
                     accessibilityRole="button"
-                    accessibilityLabel={`${item.title}, ${categoryPacks[item.id].length} packs, ${Math.round(share * 100)} percent learned`}
+                    accessibilityLabel={t.n('{title}, {n} pack, {percent} percent learned', '{title}, {n} packs, {percent} percent learned', categoryPacks[item.id].length, { title: item.title, percent: Math.round(share * 100) })}
                     style={({ pressed }) => [styles.categoryRow, { opacity: pressed ? 0.6 : 1 }]}>
                     <FlagStack flags={categoryFlags[item.id]} />
                     <Text style={[styles.categoryName, { color: palette.text }]} numberOfLines={2}>{item.title}</Text>

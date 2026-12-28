@@ -1,6 +1,7 @@
 import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
 
+import { t } from '@/i18n';
 import { streakSummary } from '@/lib/daily';
 import { addDays, startOfDay } from '@/lib/random';
 import { useAppStore } from '@/state/store';
@@ -68,8 +69,8 @@ async function schedule(now: Date): Promise<void> {
     // otherwise tomorrow's.
     const isNextReminder = offset === (streak.practisedToday ? 1 : 0);
     const content = isNextReminder && streak.current > 0
-      ? { title: `Keep your ${streak.current}-day streak going 🔥`, body: "Today's daily challenge is ready: 10 flags, about two minutes." }
-      : { title: "Today's daily challenge is ready", body: '10 flags, about two minutes. Can you get them all?' };
+      ? { title: t.n('Keep your {n}-day streak going 🔥', 'Keep your {n}-day streak going 🔥', streak.current), body: t('Today\'s daily challenge is ready: 10 flags, about two minutes.') }
+      : { title: t('Today\'s daily challenge is ready'), body: t('10 flags, about two minutes. Can you get them all?') };
     await Notifications.scheduleNotificationAsync({
       identifier: IDENTIFIERS[offset],
       content: { ...content, sound: true },

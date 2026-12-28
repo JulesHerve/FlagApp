@@ -14,6 +14,7 @@ import { CloseButton } from '@/components/SheetButtons';
 import { catalog, catalogEntry, findRegion, loadPack, regionKey } from '@/data/catalog';
 import { directoryFlag, flagDirectory, flagShape, flagSignatures, packsWithFlag } from '@/data/directory';
 import { FlagImage } from '@/components/FlagImage';
+import { locale, t } from '@/i18n';
 import { dexNumber } from '@/lib/directory';
 import { formatCount } from '@/lib/niche';
 import { flagRatio, lookalikes, placeOf, tincturesOf } from '@/lib/specimen';
@@ -33,11 +34,11 @@ export default function RegionScreen() {
   const region = findRegion(packId, regionId);
   const record = useAppStore((s) => s.reviews[regionKey(packId, regionId)]);
 
-  if (!pack || !region) return <EmptyState icon="info" title="Flag not found" message="This flag couldn't be loaded." />;
+  if (!pack || !region) return <EmptyState icon="info" title={t('Flag not found')} message={t('This flag couldn\'t be loaded.')} />;
 
   const asset = region.flag.asset;
   const entry = asset ? directoryFlag(asset) : undefined;
-  const place = placeOf(pack.title);
+  const place = placeOf(pack.title, pack.english);
   const shape = asset ? flagShape(asset) : undefined;
   const signature = asset ? flagSignatures(asset) : null;
   const tinctures = signature ? tincturesOf(signature) : [];
@@ -58,7 +59,7 @@ export default function RegionScreen() {
         <Stack.Toolbar placement="right">
           <Stack.Toolbar.Button
             icon="square.and.arrow.up"
-            accessibilityLabel="Share this flag"
+            accessibilityLabel={t('Share this flag')}
             onPress={() => router.push({ pathname: '/share-flag', params: { packId: pack.id, regionId: region.id } })}
           />
         </Stack.Toolbar>
@@ -68,7 +69,7 @@ export default function RegionScreen() {
         options={nativeChrome ? { headerTitle: () => <Mono>{number ?? ''}</Mono> } : {
           headerTitle: () => <Mono>{number ?? ''}</Mono>,
           headerLeft: () => (
-            <Pressable onPress={() => router.back()} accessibilityRole="button" accessibilityLabel="Close" hitSlop={10} style={[styles.headerButton, { backgroundColor: palette.card, borderColor: palette.separator }]}>
+            <Pressable onPress={() => router.back()} accessibilityRole="button" accessibilityLabel={t('Close')} hitSlop={10} style={[styles.headerButton, { backgroundColor: palette.card, borderColor: palette.separator }]}>
               <Icon name="xmark" size={14} color={palette.text} />
             </Pressable>
           ),
@@ -76,7 +77,7 @@ export default function RegionScreen() {
             <Pressable
               onPress={() => router.push({ pathname: '/share-flag', params: { packId: pack.id, regionId: region.id } })}
               accessibilityRole="button"
-              accessibilityLabel="Share this flag"
+              accessibilityLabel={t('Share this flag')}
               hitSlop={10}
               style={[styles.headerButton, { backgroundColor: palette.card, borderColor: palette.separator }]}>
               <Icon name="share" size={16} color={palette.text} />
@@ -102,19 +103,19 @@ export default function RegionScreen() {
         </Animated.View>
 
         <Animated.View entering={reduceMotion ? undefined : FadeInDown.delay(60).duration(200)} style={[styles.stats, { borderColor: palette.separator }]}>
-          <Stat label="Depth" value={region.niche != null ? String(Math.round(region.niche)) : '–'} />
-          <Stat label="Ratio" value={shape ? flagRatio(shape[0], shape[1]) : '–'} border />
-          <Stat label="Rank" value={region.nicheRank ? `#${formatCount(region.nicheRank)}` : '–'} border />
+          <Stat label={t('Depth')} value={region.niche != null ? String(Math.round(region.niche)) : '–'} />
+          <Stat label={t('Ratio')} value={shape ? flagRatio(shape[0], shape[1]) : '–'} border />
+          <Stat label={t('Rank')} value={region.nicheRank ? `#${formatCount(region.nicheRank)}` : '–'} border />
         </Animated.View>
 
         {region.note ? <Text style={[styles.body, { color: palette.text }]}>{region.note}</Text> : null}
         {region.aliases?.length ? (
-          <Text style={[styles.body, { color: palette.secondaryText }]}>Also known as {region.aliases.slice(0, 4).join(', ')}.</Text>
+          <Text style={[styles.body, { color: palette.secondaryText }]}>{t('Also known as {names}.', { names: region.aliases.slice(0, 4).join(', ') })}</Text>
         ) : null}
 
         {tinctures.length > 0 && (
           <View style={styles.tinctureRow}>
-            <Mono>Tinctures</Mono>
+            <Mono>{t('Tinctures')}</Mono>
             <View style={styles.tinctures}>
               {tinctures.map((tincture) => (
                 <View key={tincture.name} style={[styles.tincture, { backgroundColor: palette.card, borderColor: palette.separator }]}>
@@ -135,7 +136,7 @@ export default function RegionScreen() {
         )}
 
         {similar.length > 0 && (
-          <Section header="Easily confused with" plain>
+          <Section header={t('Easily confused with')} plain>
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 10 }}>
               {similar.map((flag) => (
                 <FlagCard key={flag.a} flag={flag} width={140} onPress={() => router.push({ pathname: '/region', params: { packId: flag.p, regionId: flag.r } })} />
@@ -145,17 +146,17 @@ export default function RegionScreen() {
         )}
 
         <Section
-          header="Your progress"
-          footer={record && !record.typed && masteryOf(record) === Mastery.Familiar ? 'Type its name in Type the Name to master it.' : undefined}>
-          <ValueRow label="Status" value={MASTERY_TITLES[masteryOf(record)]} />
+          header={t('Your progress')}
+          footer={record && !record.typed && masteryOf(record) === Mastery.Familiar ? t('Type its name in Type the Name to master it.') : undefined}>
+          <ValueRow label={t('Status')} value={MASTERY_TITLES[masteryOf(record)]} />
           {record && (
             <>
               <Separator />
-              <ValueRow label="Correct" value={String(record.correct)} />
+              <ValueRow label={t('Correct')} value={String(record.correct)} />
               <Separator />
-              <ValueRow label="Missed" value={String(record.incorrect)} />
+              <ValueRow label={t('Missed')} value={String(record.incorrect)} />
               <Separator />
-              <ValueRow label="Next review" value={new Date(record.due).toLocaleDateString()} />
+              <ValueRow label={t('Next review')} value={new Date(record.due).toLocaleDateString(locale())} />
             </>
           )}
         </Section>
@@ -170,7 +171,7 @@ export default function RegionScreen() {
               key={entry.id}
               onPress={() => openPack(entry.id)}
               accessibilityRole="button"
-              accessibilityLabel={`Open the pack ${entry.title}`}
+              accessibilityLabel={t('Open the pack {title}', { title: entry.title })}
               style={({ pressed }) => [styles.packButton, { backgroundColor: palette.card, borderColor: palette.separator, opacity: pressed ? 0.6 : 1 }]}>
               {entry.countryFlag ? <FlagImage flag={{ asset: entry.countryFlag }} width={24} height={16} cornerRadius={1} /> : <Icon name="books" size={14} color={palette.text} />}
               <Text style={{ fontFamily: Fonts.semibold, fontSize: 13, color: palette.text, flexShrink: 0 }}>{entry.title}</Text>

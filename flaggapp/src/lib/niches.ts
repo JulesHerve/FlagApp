@@ -1,4 +1,5 @@
 import type { CatalogData } from '@/data/types';
+import { t } from '@/i18n';
 
 import type { DirectoryFlag, FlagDirectory } from './directory';
 import { daySeed, seededRandom, shuffled } from './random';
@@ -11,24 +12,26 @@ import { placeOf } from './specimen';
 export interface Niche {
   id: string;
   title: string;
+  /** For "Cities, islands, states". */
+  short: string;
   /** Packs not built yet: shown, but can't be picked. */
   comingSoon?: boolean;
 }
 
 export const NICHES: Niche[] = [
-  { id: 'towns', title: 'Cities & towns' },
-  { id: 'counties', title: 'Counties & shires' },
-  { id: 'islands', title: 'Islands' },
-  { id: 'states', title: 'States & provinces' },
-  { id: 'countries', title: 'Countries' },
-  { id: 'lost', title: 'Lost countries' },
-  { id: 'micronations', title: 'Micronations' },
-  { id: 'signals', title: 'Signal flags' },
-  { id: 'royals', title: 'Royal & presidential standards' },
-  { id: 'organisations', title: 'Organisations & militaries' },
-  { id: 'pirates', title: 'Pirate flags' },
-  { id: 'peoples', title: 'Peoples & disputed lands' },
-  { id: 'antarctic', title: 'Antarctic flags' },
+  { id: 'towns', get title() { return t('Cities & towns'); }, get short() { return t('cities|in a list'); } },
+  { id: 'counties', get title() { return t('Counties & shires'); }, get short() { return t('counties|in a list'); } },
+  { id: 'islands', get title() { return t('Islands'); }, get short() { return t('islands|in a list'); } },
+  { id: 'states', get title() { return t('States & provinces'); }, get short() { return t('states|in a list'); } },
+  { id: 'countries', get title() { return t('Countries'); }, get short() { return t('countries|in a list'); } },
+  { id: 'lost', get title() { return t('Lost countries'); }, get short() { return t('lost countries|in a list'); } },
+  { id: 'micronations', get title() { return t('Micronations'); }, get short() { return t('micronations|in a list'); } },
+  { id: 'signals', get title() { return t('Signal flags'); }, get short() { return t('signal flags|in a list'); } },
+  { id: 'royals', get title() { return t('Royal & presidential standards'); }, get short() { return t('royal standards|in a list'); } },
+  { id: 'organisations', get title() { return t('Organisations & militaries'); }, get short() { return t('organisations|in a list'); } },
+  { id: 'pirates', get title() { return t('Pirate flags'); }, get short() { return t('pirates|in a list'); } },
+  { id: 'peoples', get title() { return t('Peoples & disputed lands'); }, get short() { return t('peoples|in a list'); } },
+  { id: 'antarctic', get title() { return t('Antarctic flags'); }, get short() { return t('Antarctica|in a list'); } },
 ];
 
 /** Packs that aren't places, by niche. */
@@ -68,19 +71,19 @@ export function packNiches(packID: string, packTitle: string, sectionID: string)
   if (SPECIAL_PACKS[packID]) return [SPECIAL_PACKS[packID]];
   if (sectionID === 'historical') return [...niches, 'lost'];
   if (ISLAND_COUNTRY_PACKS.has(packID)) return ['states'];
-  switch (placeOf(packTitle).tag) {
-    case 'COUNTRY':
-    case 'NATION':
+  switch (placeOf(packTitle).type) {
+    case 'Country':
+    case 'Nation':
       niches.push('countries');
       break;
-    case 'TOWN':
+    case 'Town':
       niches.push('towns');
       break;
-    case 'COUNTY':
+    case 'County':
       niches.push('counties');
       break;
-    case 'TERRITORY':
-    case 'ISLAND':
+    case 'Territory':
+    case 'Island':
       if (!niches.includes('islands')) niches.push('islands');
       break;
     default:
@@ -95,7 +98,7 @@ export function nichePacks(catalog: CatalogData): Record<string, string[]> {
   for (const section of catalog.sections) {
     for (const entry of section.packs) {
       if (!entry.available) continue;
-      for (const niche of packNiches(entry.id, entry.title, section.id)) result[niche]?.push(entry.id);
+      for (const niche of packNiches(entry.id, entry.english ?? entry.title, section.id)) result[niche]?.push(entry.id);
     }
   }
   return result;
@@ -103,8 +106,8 @@ export function nichePacks(catalog: CatalogData): Record<string, string[]> {
 
 /** "Cities, islands, states" */
 export function nicheSummary(ids: readonly string[]): string {
-  const titles = NICHES.filter((niche) => ids.includes(niche.id)).map((niche) => niche.title.split(' ')[0].toLowerCase());
-  if (titles.length === 0) return 'None yet';
+  const titles = NICHES.filter((niche) => ids.includes(niche.id)).map((niche) => niche.short);
+  if (titles.length === 0) return t('None yet');
   const text = titles.join(', ');
   return text[0].toUpperCase() + text.slice(1);
 }

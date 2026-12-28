@@ -14,6 +14,8 @@ export interface RegionData {
   id: string;
   name: string;
   aliases?: string[];
+  /** Right answers that aren't shown: the English names, in other languages. */
+  answers?: string[];
   localName?: string;
   /** 1 = famous, 2 = medium, 3 = obscure. */
   difficulty: number;
@@ -41,6 +43,8 @@ export interface PackData {
   id: string;
   version: number;
   title: string;
+  /** The title in English, in any language. */
+  english?: string;
   subtitle?: string;
   category: string;
   /** Nicheness level, 1-5. */
@@ -66,6 +70,8 @@ export interface PackData {
 export interface CatalogEntry {
   id: string;
   title: string;
+  /** The title in English, in any language. */
+  english?: string;
   subtitle?: string;
   country?: string;
   /** Bundled flag of `country`, used as the pack's icon. */

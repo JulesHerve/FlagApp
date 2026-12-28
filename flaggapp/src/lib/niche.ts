@@ -1,4 +1,5 @@
 import type { NicheIndexData } from '@/data/types';
+import { groupDigits, t } from '@/i18n';
 
 /**
  * How niche a pack or flag is: its depth. Every flag has a depth from 0 (everyone has seen
@@ -33,32 +34,32 @@ export interface NicheLevelInfo {
 
 export const NICHE_INFO: Record<NicheLevel, NicheLevelInfo> = {
   [NicheLevel.Mainstream]: {
-    title: 'Known',
-    tagline: 'Flags everyone has seen.',
+    get title() { return t('Known'); },
+    get tagline() { return t('Flags everyone has seen.'); },
     icon: 'people',
     color: '#7E848D',
   },
   [NicheLevel.OffTheBeatenTrack]: {
-    title: 'Regional',
-    tagline: 'Territories, famous states and flags from history.',
+    get title() { return t('Regional'); },
+    get tagline() { return t('Territories, famous states and flags from history.'); },
     icon: 'hiking',
     color: '#A87412',
   },
   [NicheLevel.Niche]: {
-    title: 'Niche',
-    tagline: "Provinces and regions most people couldn't name.",
+    get title() { return t('Niche'); },
+    get tagline() { return t('Provinces and regions most people couldn\'t name.'); },
     icon: 'binoculars',
     color: '#3A6BC0',
   },
   [NicheLevel.VeryNiche]: {
-    title: 'Deep cut',
-    tagline: 'Deep cuts for true flag fans.',
+    get title() { return t('Deep cut'); },
+    get tagline() { return t('Deep cuts for true flag fans.'); },
     icon: 'magnifier',
     color: '#D4371C',
   },
   [NicheLevel.UltraNiche]: {
-    title: 'Singular',
-    tagline: 'Municipalities and micro-states. Almost nobody knows these.',
+    get title() { return t('Singular'); },
+    get tagline() { return t('Municipalities and micro-states. Almost nobody knows these.'); },
     icon: 'sparkleMagnifier',
     color: '#9558BA',
   },
@@ -161,17 +162,17 @@ export function reachedLevel(profile: NicheProfile): NicheLevel | null {
 export function profileTitle(profile: NicheProfile): string {
   switch (reachedLevel(profile)) {
     case null:
-      return 'Flag Curious';
+      return t('Flag Curious');
     case NicheLevel.Mainstream:
-      return 'Flag Spotter';
+      return t('Flag Spotter');
     case NicheLevel.OffTheBeatenTrack:
-      return 'Wanderer';
+      return t('Wanderer');
     case NicheLevel.Niche:
-      return 'Niche Explorer';
+      return t('Niche Explorer');
     case NicheLevel.VeryNiche:
-      return 'Deep Diver';
+      return t('Deep Diver');
     case NicheLevel.UltraNiche:
-      return 'Singular';
+      return t('Singular');
   }
 }
 
@@ -180,17 +181,17 @@ export function nextGoal(profile: NicheProfile): string | null {
   const next = reached == null ? NicheLevel.Mainstream : reached + 1;
   if (next > NicheLevel.UltraNiche) return null;
   const remaining = NICHE_THRESHOLD - (profile.known[next as NicheLevel] ?? 0);
-  return `Know ${remaining} more ${NICHE_INFO[next as NicheLevel].title} flag${remaining === 1 ? '' : 's'} to go deeper.`;
+  return t.n('Know {n} more {title} flag to go deeper.', 'Know {n} more {title} flags to go deeper.', remaining, { title: NICHE_INFO[next as NicheLevel].title });
 }
 
-/** 2201 → "2,201". */
-export const formatCount = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+/** 2201 → "2,201", with the language's own separator. */
+export const formatCount = (n: number) => groupDigits(n);
 
 /** "#2,150 of 2,201 flags. More niche than 98% of the flags in the app." */
 export function rankDescription(rank: number, total: number): string {
   const percentile = Math.round((rank / total) * 100);
-  const position = `#${formatCount(rank)} of ${formatCount(total)} flags`;
-  if (percentile >= 95) return `${position}. More niche than ${Math.min(percentile, 99)}% of the flags in the app.`;
-  if (percentile < 10) return `${position}. One of the best-known flags.`;
-  return `${position}, from best-known to most niche.`;
+  const position = t('#{rank} of {total} flags', { rank: formatCount(rank), total: formatCount(total) });
+  if (percentile >= 95) return t('{position}. More niche than {percent}% of the flags in the app.', { position, percent: Math.min(percentile, 99) });
+  if (percentile < 10) return t('{position}. One of the best-known flags.', { position });
+  return t('{position}, from best-known to most niche.', { position });
 }

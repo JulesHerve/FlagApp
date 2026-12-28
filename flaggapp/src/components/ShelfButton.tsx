@@ -1,6 +1,7 @@
 import { Pressable } from 'react-native';
 
 import { regionKey } from '@/data/regions';
+import { t } from '@/i18n';
 import { haptics } from '@/lib/haptics';
 import { toggleFavourite } from '@/services/activity';
 import { useAppStore } from '@/state/store';
@@ -25,7 +26,7 @@ export function ShelfButton({ packID, regionID, size = 22 }: { packID: string; r
       onPress={() => toggle(packID, regionID)}
       hitSlop={10}
       accessibilityRole="button"
-      accessibilityLabel={onShelf ? 'Remove from favourites' : 'Add to favourites'}
+      accessibilityLabel={onShelf ? t('Remove from favourites') : t('Add to favourites')}
       accessibilityState={{ selected: onShelf }}>
       <Icon name={onShelf ? 'heartFill' : 'heart'} size={size} color={onShelf ? palette.text : palette.secondaryText} />
     </Pressable>
@@ -43,7 +44,7 @@ export function AddToShelfButton({ packID, regionID, style, prominent }: {
   const onShelf = useOnShelf(packID, regionID);
   return (
     <Button
-      title={onShelf ? 'In your favourites' : 'Add to favourites'}
+      title={onShelf ? t('In your favourites') : t('Add to favourites')}
       icon={onShelf ? 'heartFill' : 'heart'}
       kind={prominent && !onShelf ? 'prominent' : 'bordered'}
       onPress={() => toggle(packID, regionID)}

@@ -6,6 +6,7 @@ import { BrandLockup } from '@/components/Brand';
 import { NichePicker } from '@/components/NichePicker';
 import { PoleFlag } from '@/components/Specimen';
 import { Button } from '@/components/ui';
+import { t } from '@/i18n';
 import { DEFAULT_NICHES } from '@/lib/niches';
 import { useAppStore } from '@/state/store';
 import { Fonts, usePalette } from '@/theme';
@@ -23,7 +24,7 @@ export default function WelcomeScreen() {
         <View style={styles.top}>
           <BrandLockup size={26} />
           <Pressable onPress={() => setNiches(DEFAULT_NICHES)} accessibilityRole="button" hitSlop={10}>
-            <Text style={{ fontFamily: Fonts.bold, color: palette.secondaryText, fontSize: 16 }}>Skip</Text>
+            <Text style={{ fontFamily: Fonts.bold, color: palette.secondaryText, fontSize: 16 }}>{t('Skip')}</Text>
           </Pressable>
         </View>
 
@@ -35,21 +36,19 @@ export default function WelcomeScreen() {
         <View style={[styles.ground, { backgroundColor: palette.ink }]} />
 
         <Text style={[styles.headline, { color: palette.text }]} accessibilityRole="header">
-          Pick your{'\n'}<Text style={{ backgroundColor: palette.tintFill, color: palette.onTint }}> niche. </Text>
+          {t('Pick your|niche.')}{'\n'}<Text style={{ backgroundColor: palette.tintFill, color: palette.onTint }}> {t('niche.')} </Text>
         </Text>
-        <Text style={[styles.body, { color: palette.secondaryText }]}>
-          Cities, islands, lost countries and more. We’ll skip the famous ones.
-        </Text>
+        <Text style={[styles.body, { color: palette.secondaryText }]}>{t('Cities, islands, lost countries and more. We’ll skip the famous ones.')}</Text>
         <NichePicker selected={selected} onChange={setSelected} />
       </ScrollView>
 
       <View style={styles.footer}>
         <Button
-          title={selected.length === 0 ? 'Pick at least one' : `Hoist my feed · ${selected.length} niche${selected.length === 1 ? '' : 's'}`}
+          title={selected.length === 0 ? t('Pick at least one') : t.n('Hoist my feed · {n} niche', 'Hoist my feed · {n} niches', selected.length)}
           disabled={selected.length === 0}
           onPress={() => setNiches(selected)}
         />
-        <Text style={[styles.note, { color: palette.secondaryText }]}>Change your niches any time.</Text>
+        <Text style={[styles.note, { color: palette.secondaryText }]}>{t('Change your niches any time.')}</Text>
       </View>
     </View>
   );

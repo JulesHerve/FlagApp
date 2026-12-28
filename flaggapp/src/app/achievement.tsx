@@ -7,6 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { setAchievementScreenShowing } from '@/components/AchievementUnlocked';
 import { Icon } from '@/components/Icon';
+import { t } from '@/i18n';
 import { achievementProgress, ACHIEVEMENTS, nextInGroup, type Achievement } from '@/lib/achievements';
 import { haptics } from '@/lib/haptics';
 import { dismissAnnouncement, useAnnouncements } from '@/services/activity';
@@ -82,9 +83,9 @@ function Celebration({ achievement, onContinue }: { achievement: Achievement; on
       {!reduceMotion && <ConfettiBurst key={burst} origin={badgeCentre} />}
 
       <View style={styles.content} accessibilityViewIsModal>
-        <Text style={[styles.kicker, { color: OR }]} accessibilityRole="header">Achievement unlocked</Text>
+        <Text style={[styles.kicker, { color: OR }]} accessibilityRole="header">{t('Achievement unlocked')}</Text>
 
-        <Pressable onPress={again} accessibilityRole="button" accessibilityLabel={`${achievement.title} badge. Tap for more confetti.`}>
+        <Pressable onPress={again} accessibilityRole="button" accessibilityLabel={t('{title} badge. Tap for more confetti.', { title: achievement.title })}>
           <Animated.View
             style={{
               transform: [
@@ -106,7 +107,7 @@ function Celebration({ achievement, onContinue }: { achievement: Achievement; on
         </View>
 
         <View style={{ alignSelf: 'stretch', gap: 8 }}>
-          <Text style={styles.count}>{earnedIDs.size} of {ACHIEVEMENTS.length} earned</Text>
+          <Text style={styles.count}>{t('{earned} of {count} earned', { earned: earnedIDs.size, count: ACHIEVEMENTS.length })}</Text>
           <View style={styles.segments} accessibilityElementsHidden>
             {ACHIEVEMENTS.map((a) => (
               <View
@@ -125,7 +126,7 @@ function Celebration({ achievement, onContinue }: { achievement: Achievement; on
               <Icon name={next.icon} size={20} color={OR} />
             </View>
             <View style={{ flex: 1, gap: 2 }}>
-              <Text style={styles.nextKicker}>Next up</Text>
+              <Text style={styles.nextKicker}>{t('Next up')}</Text>
               <Text style={styles.nextTitle}>{next.title}</Text>
               <Text style={styles.nextDetail}>{next.detail}</Text>
               <View style={styles.nextTrack}>
@@ -139,13 +140,13 @@ function Celebration({ achievement, onContinue }: { achievement: Achievement; on
       <View style={styles.buttons}>
         <Pressable onPress={share} style={({ pressed }) => [styles.button, styles.shareButton, pressed && { opacity: 0.7 }]} accessibilityRole="button">
           <Icon name="share" size={17} color="#FFFFFF" />
-          <Text style={[styles.buttonText, { color: '#FFFFFF' }]}>Share this badge</Text>
+          <Text style={[styles.buttonText, { color: '#FFFFFF' }]}>{t('Share this badge')}</Text>
         </Pressable>
         <Pressable
           onPress={onContinue}
           style={({ pressed }) => [styles.button, { backgroundColor: OR }, pressed && { opacity: 0.8 }]}
           accessibilityRole="button">
-          <Text style={[styles.buttonText, { color: Tinctures.sable }]}>Continue</Text>
+          <Text style={[styles.buttonText, { color: Tinctures.sable }]}>{t('Continue')}</Text>
         </Pressable>
       </View>
     </View>

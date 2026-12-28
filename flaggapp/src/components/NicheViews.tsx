@@ -1,5 +1,6 @@
 import { Text, View } from 'react-native';
 
+import { t } from '@/i18n';
 import { levelForScore, NICHE_INFO, NICHE_LEVELS, NicheLevel, rankDescription } from '@/lib/niche';
 import { Fonts, usePalette } from '@/theme';
 
@@ -13,7 +14,7 @@ export function NicheMeter({ level, pipSize = 6 }: { level: NicheLevel; pipSize?
     <View
       style={{ flexDirection: 'row', gap: pipSize / 2 }}
       accessible
-      accessibilityLabel={`Depth: ${info.title}, level ${level} of 5`}>
+      accessibilityLabel={t('Depth: {title}, level {level} of {segments}', { title: info.title, level, segments: 5 })}>
       {NICHE_LEVELS.map((step) => (
         <View
           key={step}
@@ -43,7 +44,7 @@ export function NicheSummary({ score, rank, total }: { score: number; rank?: num
       <View style={{ flexDirection: 'row', alignItems: 'center' }}>
         <NicheBadge level={level} />
         <View style={{ flex: 1 }} />
-        <Text style={{ color: palette.text, fontFamily: Fonts.bold, fontSize: 15 }}>Depth {Math.round(score)} / 100</Text>
+        <Text style={{ color: palette.text, fontFamily: Fonts.bold, fontSize: 15 }}>{t('Depth {score} / 100', { score: Math.round(score) })}</Text>
       </View>
       <DepthBar level={level} thickness={5} />
       {rank != null && total != null && total > 0 && (

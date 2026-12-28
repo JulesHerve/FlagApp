@@ -1,3 +1,5 @@
+import { t } from '@/i18n';
+
 import { fold } from './answerMatcher';
 import { decodeSignature, type ColourSignature } from './flagColours';
 import { levelFloor, levelForScore, NICHE_LEVELS, NicheLevel } from './niche';
@@ -14,6 +16,8 @@ export interface DirectoryFlag {
   a: string;
   /** Name. */
   n: string;
+  /** Name in English, in any language: what picks a duel's or a day's flags, so they're the same for everyone. */
+  e?: string;
   /** The most mainstream pack and region using this image. */
   p: string;
   r: string;
@@ -37,7 +41,7 @@ export interface FlagDirectory {
 export const levelOf = (flag: Pick<DirectoryFlag, 's'>) => levelForScore(flag.s);
 
 /** A flag's catalogue number, its nicheness rank: "No. 0042". */
-export const dexNumber = (flag: Pick<DirectoryFlag, 'k'>) => (flag.k > 0 ? `No. ${String(flag.k).padStart(4, '0')}` : 'No. ----');
+export const dexNumber = (flag: Pick<DirectoryFlag, 'k'>) => t('No. {number}', { number: flag.k > 0 ? String(flag.k).padStart(4, '0') : '----' });
 
 /** Decodes and caches signatures from flag-colours.json. */
 export function signatureLookup(encoded: Record<string, string>): (asset: string) => ColourSignature | null {
@@ -53,11 +57,14 @@ export function signatureLookup(encoded: Record<string, string>): (asset: string
   };
 }
 
+/** Whether a flag's name, or its English name, contains some folded text. */
+export const matchesName = (flag: DirectoryFlag, needle: string) => fold(flag.n).includes(needle) || (flag.e != null && fold(flag.e).includes(needle));
+
 /** Flags whose name contains the query, ignoring case and accents; better-known first. */
 export function searchDirectory(directory: FlagDirectory, query: string, limit = 30): DirectoryFlag[] {
   const needle = fold(query.trim());
   if (!needle) return [];
-  return directory.flags.filter((flag) => fold(flag.n).includes(needle)).slice(0, limit);
+  return directory.flags.filter((flag) => matchesName(flag, needle)).slice(0, limit);
 }
 
 export interface ShelfSummary {

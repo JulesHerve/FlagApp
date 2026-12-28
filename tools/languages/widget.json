@@ -1,0 +1,264 @@
+{
+ "words": {
+  "Day streak": [
+   "Jours de suite",
+   "Días seguidos",
+   "Tage in Folge",
+   "Dias seguidos"
+  ],
+  "Last 7 days": [
+   "7 derniers jours",
+   "Últimos 7 días",
+   "Letzte 7 Tage",
+   "Últimos 7 dias"
+  ],
+  "PRACTISED TODAY": [
+   "JOUÉ AUJOURD’HUI",
+   "HECHO HOY",
+   "HEUTE GEÜBT",
+   "FEITO HOJE"
+  ],
+  "PRACTISE TODAY": [
+   "À FAIRE AUJ.",
+   "PRACTICA HOY",
+   "HEUTE ÜBEN",
+   "PRATIQUE HOJE"
+  ],
+  "DONE": [
+   "FAIT",
+   "HECHO",
+   "GEÜBT",
+   "FEITO"
+  ],
+  "NOT YET": [
+   "À FAIRE",
+   "AÚN NO",
+   "OFFEN",
+   "AINDA NÃO"
+  ],
+  "SMTWTFS": [
+   "DLMMJVS",
+   "DLMXJVS",
+   "SMDMDFS",
+   "DSTQQSS"
+  ],
+  "{n} day to {goal}": [
+   "{n} jour avant {goal}",
+   "{n} día para {goal}",
+   "Noch {n} Tag bis {goal}",
+   "{n} dia para {goal}"
+  ],
+  "{n} days to {goal}": [
+   "{n} jours avant {goal}",
+   "{n} días para {goal}",
+   "Noch {n} Tage bis {goal}",
+   "{n} dias para {goal}"
+  ],
+  "Warming Up": [
+   "Échauffement",
+   "Calentando",
+   "Warmlaufen",
+   "Aquecendo"
+  ],
+  "On Fire": [
+   "En feu",
+   "En llamas",
+   "In Flammen",
+   "Pegando fogo"
+  ],
+  "Unstoppable": [
+   "Inarrêtable",
+   "Imparable",
+   "Nicht zu stoppen",
+   "Imparável"
+  ],
+  "a {n}-day streak": [
+   "{n} jours de suite",
+   "{n} días seguidos",
+   "{n} Tagen in Folge",
+   "{n} dias seguidos"
+  ],
+  "a year-long streak": [
+   "un an de suite",
+   "un año seguido",
+   "einem Jahr in Folge",
+   "um ano seguido"
+  ],
+  "Open Flag Hunter to start your streak.": [
+   "Ouvre Flag Hunter pour lancer ta série.",
+   "Abre Flag Hunter para empezar tu racha.",
+   "Öffne Flag Hunter, um deine Serie zu starten.",
+   "Abra o Flag Hunter para começar sua sequência."
+  ],
+  "Known": [
+   "Connu",
+   "Conocida",
+   "Bekannt",
+   "Conhecida"
+  ],
+  "Regional": [
+   "Régional",
+   "Regional",
+   "Regional",
+   "Regional"
+  ],
+  "Niche": [
+   "Niche",
+   "De nicho",
+   "Nische",
+   "De nicho"
+  ],
+  "Deep cut": [
+   "Pépite",
+   "Joya oculta",
+   "Geheimtipp",
+   "Joia rara"
+  ],
+  "Singular": [
+   "Unique",
+   "Singular",
+   "Einzigartig",
+   "Singular"
+  ],
+  "Depth": [
+   "Profondeur",
+   "Profundidad",
+   "Tiefe",
+   "Profundidade"
+  ],
+  "More niche than {n}%": [
+   "Plus rare que {n} %",
+   "Más rara que el {n} %",
+   "Seltener als {n} %",
+   "Mais rara que {n}%"
+  ],
+  "Open Flag Hunter to load today's flag.": [
+   "Ouvre Flag Hunter pour charger le drapeau du jour.",
+   "Abre Flag Hunter para cargar la bandera de hoy.",
+   "Öffne Flag Hunter, um die Flagge des Tages zu laden.",
+   "Abra o Flag Hunter para carregar a bandeira de hoje."
+  ],
+  "Open Flag Hunter to load the flags.": [
+   "Ouvre Flag Hunter pour charger les drapeaux.",
+   "Abre Flag Hunter para cargar las banderas.",
+   "Öffne Flag Hunter, um die Flaggen zu laden.",
+   "Abra o Flag Hunter para carregar as bandeiras."
+  ],
+  "Shows another flag": [
+   "Montre un autre drapeau",
+   "Muestra otra bandera",
+   "Zeigt eine andere Flagge",
+   "Mostra outra bandeira"
+  ],
+  "Shows a fact about this flag": [
+   "Montre une anecdote sur ce drapeau",
+   "Muestra un dato sobre esta bandera",
+   "Zeigt etwas Wissenswertes über diese Flagge",
+   "Mostra uma curiosidade sobre esta bandeira"
+  ]
+ },
+ "system": {
+  "Flag of the Day": [
+   "Drapeau du jour",
+   "Bandera del día",
+   "Flagge des Tages",
+   "Bandeira do dia"
+  ],
+  "Today's specimen from Flag Hunter: the same flag as in the app.": [
+   "Le drapeau du jour de Flag Hunter, le même que dans l’app.",
+   "La bandera de hoy de Flag Hunter, la misma que en la app.",
+   "Die heutige Flagge aus Flag Hunter, dieselbe wie in der App.",
+   "A bandeira de hoje do Flag Hunter, a mesma do app."
+  ],
+  "Daily Streak": [
+   "Série quotidienne",
+   "Racha diaria",
+   "Tägliche Serie",
+   "Sequência diária"
+  ],
+  "Your streak and the last seven days. Practise today to keep it alive.": [
+   "Ta série et les sept derniers jours. Joue aujourd’hui pour la garder.",
+   "Tu racha y los últimos siete días. Practica hoy para mantenerla.",
+   "Deine Serie und die letzten sieben Tage. Übe heute, damit sie weitergeht.",
+   "Sua sequência e os últimos sete dias. Pratique hoje para mantê-la."
+  ],
+  "Flag Facts": [
+   "Anecdotes de drapeaux",
+   "Curiosidades de banderas",
+   "Flaggenwissen",
+   "Curiosidades de bandeiras"
+  ],
+  "A new flag every day. Tap it for a fact, and again for another flag.": [
+   "Un nouveau drapeau chaque jour. Touche-le pour une anecdote, puis encore pour un autre drapeau.",
+   "Una bandera nueva cada día. Tócala para ver un dato, y otra vez para ver otra bandera.",
+   "Jeden Tag eine neue Flagge. Tippe für eine Tatsache und noch einmal für eine andere Flagge.",
+   "Uma bandeira nova por dia. Toque para ver uma curiosidade e de novo para outra bandeira."
+  ],
+  "Choose which flags to see.": [
+   "Choisis les drapeaux à voir.",
+   "Elige qué banderas ver.",
+   "Wähle, welche Flaggen du sehen möchtest.",
+   "Escolha quais bandeiras ver."
+  ],
+  "Turn the flag": [
+   "Retourner le drapeau",
+   "Girar la bandera",
+   "Flagge umdrehen",
+   "Virar a bandeira"
+  ],
+  "Category": [
+   "Catégorie",
+   "Categoría",
+   "Kategorie",
+   "Categoria"
+  ],
+  "All flags": [
+   "Tous les drapeaux",
+   "Todas las banderas",
+   "Alle Flaggen",
+   "Todas as bandeiras"
+  ],
+  "Countries": [
+   "Pays",
+   "Países",
+   "Länder",
+   "Países"
+  ],
+  "Regions and cities": [
+   "Régions et villes",
+   "Regiones y ciudades",
+   "Regionen und Städte",
+   "Regiões e cidades"
+  ],
+  "Historical": [
+   "Histoire",
+   "Históricas",
+   "Historisch",
+   "Históricas"
+  ],
+  "Peoples and disputed": [
+   "Peuples et terres disputées",
+   "Pueblos y territorios en disputa",
+   "Völker und umstrittene Gebiete",
+   "Povos e territórios em disputa"
+  ],
+  "Organisations": [
+   "Organisations",
+   "Organizaciones",
+   "Organisationen",
+   "Organizações"
+  ],
+  "Heads of state": [
+   "Chefs d’État",
+   "Jefes de Estado",
+   "Staatsoberhäupter",
+   "Chefes de Estado"
+  ],
+  "Pirates and micronations": [
+   "Pirates et micronations",
+   "Piratas y micronaciones",
+   "Piraten und Mikronationen",
+   "Piratas e micronações"
+  ]
+ }
+}

@@ -1,7 +1,9 @@
+import { onLanguageChange } from '@/i18n';
 import { NicheIndex, levelFromNumber, type NicheLevel } from '@/lib/niche';
 
 import { packLoaders } from './generated/packs';
 import type { Pack, Region } from './regions';
+import { translateCatalog, translateDailyFlags, translatePack } from './translate';
 import type { CatalogData, CatalogEntry, DailyFlag, NicheIndexData } from './types';
 
 export * from './regions';
@@ -52,10 +54,22 @@ export function loadPack(id: string): Pack | null {
   if (cached) return cached;
   const loader = packLoaders[id];
   if (!loader) return null;
-  const pack = loader();
+  const pack = translatePack(loader());
   packs.set(id, pack);
   return pack;
 }
+
+/** Puts the names, notes and titles into the chosen language: now, and whenever it changes. */
+function translateAll(): void {
+  translateCatalog(catalog);
+  translateDailyFlags(dailyFlags);
+  packs.forEach(translatePack);
+}
+translateAll();
+onLanguageChange(translateAll);
+
+/** A pack's title from its English one, as friends' profiles store it. */
+export const packTitle = (english: string): string => catalogEntries.find((entry) => entry.english === english)?.title ?? english;
 
 export function findRegion(packID: string, regionID: string): Region | undefined {
   return loadPack(packID)?.regions.find((region) => region.id === regionID);

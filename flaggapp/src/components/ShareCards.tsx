@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type ComponentRef, type ReactNode } from '
 import { Platform, ScrollView, StyleSheet, Text, useWindowDimensions, View, type StyleProp, type ViewStyle } from 'react-native';
 import { captureRef } from 'react-native-view-shot';
 
+import { t } from '@/i18n';
 import { Fonts } from '@/theme';
 
 import { BrandMark } from './Brand';
@@ -86,9 +87,9 @@ export function ShareCardPicker({ cards, title }: { cards: ShareCard[]; title: s
         ))}
       </ScrollView>
       {canShare ? (
-        <Button title="Share image" icon="share" busy={busy} onPress={() => void share()} />
+        <Button title={t('Share image')} icon="share" busy={busy} onPress={() => void share()} />
       ) : (
-        <Caption style={{ textAlign: 'center' }}>Sharing images works in the iPhone app. Here, take a screenshot instead.</Caption>
+        <Caption style={{ textAlign: 'center' }}>{t('Sharing images works in the iPhone app. Here, take a screenshot instead.')}</Caption>
       )}
     </Screen>
   );

@@ -4,6 +4,7 @@ import { ScrollView, Share, StyleSheet, Text, View } from 'react-native';
 import { LeaderboardList, resetsIn, useLeaderboard } from '@/components/Social';
 import { Mono } from '@/components/Specimen';
 import { Button, Caption, EmptyState } from '@/components/ui';
+import { t } from '@/i18n';
 import { confirmAction } from '@/services/dialogs';
 import { LEAGUE_LIMIT, leaveLeague, useSocial } from '@/services/social';
 import { Fonts, usePalette } from '@/theme';
@@ -19,19 +20,19 @@ export default function LeagueScreen() {
   if (!league) {
     return (
       <View style={{ flex: 1, backgroundColor: palette.background, padding: 16 }}>
-        <EmptyState icon="trophy" title="League not found" message="It may have been closed, or you’ve left it." />
+        <EmptyState icon="trophy" title={t('League not found')} message={t('It may have been closed, or you’ve left it.')} />
       </View>
     );
   }
 
   const isOwner = league.owner === uid;
-  const invite = () => void Share.share({ message: `Join my Flag Hunter league “${league.name}”! In Friends, enter the code ${league.code}.` });
+  const invite = () => void Share.share({ message: t('Join my Flag Hunter league “{name}”! In Friends, enter the code {code}.', { name: league.name, code: league.code }) });
   const leave = async () => {
     const closes = isOwner || league.members.length <= 1;
     const ok = await confirmAction(
-      closes ? 'Close the league?' : 'Leave the league?',
-      closes ? 'As its founder, leaving closes the league for everyone.' : 'You can join again with its code.',
-      closes ? 'Close' : 'Leave',
+      closes ? t('Close the league?') : t('Leave the league?'),
+      closes ? t('As its founder, leaving closes the league for everyone.') : t('You can join again with its code.'),
+      closes ? t('Close') : t('Leave'),
     );
     if (!ok) return;
     await leaveLeague(league);
@@ -42,28 +43,28 @@ export default function LeagueScreen() {
     <ScrollView style={{ flex: 1, backgroundColor: palette.background }} contentContainerStyle={styles.page} contentInsetAdjustmentBehavior="automatic">
       <Stack.Screen options={{ title: '' }} />
       <View style={{ gap: 4 }}>
-        <Mono style={{ fontSize: 12 }}>Private league · {league.members.length}/{LEAGUE_LIMIT} players</Mono>
+        <Mono style={{ fontSize: 12 }}>{t('Private league · {count}/{limit} players', { count: league.members.length, limit: LEAGUE_LIMIT })}</Mono>
         <Text style={[styles.title, { color: palette.text }]}>{league.name}</Text>
       </View>
 
       <View style={[styles.codeCard, { backgroundColor: palette.tintFill }]}>
         <View style={{ flex: 1 }}>
-          <Mono style={{ fontSize: 11, color: palette.onTint }}>League code</Mono>
+          <Mono style={{ fontSize: 11, color: palette.onTint }}>{t('League code')}</Mono>
           <Text style={[styles.code, { color: palette.onTint }]} selectable>{league.code}</Text>
         </View>
-        <Button title="Invite" icon="share" kind="bordered" size="small" onPress={invite} />
+        <Button title={t('Invite')} icon="share" kind="bordered" size="small" onPress={invite} />
       </View>
 
       <View style={[styles.card, { backgroundColor: palette.card, borderColor: palette.separator }]}>
         <View style={styles.boardHeader}>
-          <Text style={[styles.heading, { color: palette.text }]}>This week</Text>
+          <Text style={[styles.heading, { color: palette.text }]}>{t('This week')}</Text>
           <Mono style={{ fontSize: 11 }}>{resetsIn()}</Mono>
         </View>
         <LeaderboardList board={board} loading={loading} />
       </View>
-      <Caption>Flags learned this week: a flag counts once you get it right twice in a row.</Caption>
+      <Caption>{t('Flags learned this week: a flag counts once you get it right twice in a row.')}</Caption>
 
-      <Button title={isOwner ? 'Close the league' : 'Leave the league'} kind="plain" color={palette.danger} onPress={() => void leave()} />
+      <Button title={isOwner ? t('Close the league') : t('Leave the league')} kind="plain" color={palette.danger} onPress={() => void leave()} />
     </ScrollView>
   );
 }

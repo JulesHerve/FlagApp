@@ -10,6 +10,7 @@ import { Avatar, initials, LeaderboardList, resetsIn, useLeaderboard } from '@/c
 import { Mono } from '@/components/Specimen';
 import { TabTitle } from '@/components/TabTitle';
 import { Button, Caption, EmptyState, Row, Section, SegmentedControl, Separator } from '@/components/ui';
+import { t } from '@/i18n';
 import { nativeChrome } from '@/lib/nativeChrome';
 import { GAME_MODE_INFO } from '@/lib/quiz';
 import { duelWinner, formatCode, FRIEND_CODE_LENGTH, LEAGUE_CODE_LENGTH, normaliseCode } from '@/lib/social';
@@ -22,20 +23,20 @@ import {
 import { Fonts, usePalette } from '@/theme';
 
 const ADD_MESSAGES: Record<AddFriendResult, string> = {
-  sent: 'Friend request sent. You’ll be friends once they accept.',
-  accepted: 'You’re now friends.',
-  notFound: 'No one has that friend code. Check it and try again.',
-  yourself: 'That’s your own friend code!',
-  already: 'You’ve already added them.',
-  failed: 'Couldn’t add a friend just now. Try again.',
+  get sent() { return t('Friend request sent. You’ll be friends once they accept.'); },
+  get accepted() { return t('You’re now friends.'); },
+  get notFound() { return t('No one has that friend code. Check it and try again.'); },
+  get yourself() { return t('That’s your own friend code!'); },
+  get already() { return t('You’ve already added them.'); },
+  get failed() { return t('Couldn’t add a friend just now. Try again.'); },
 };
 
 const JOIN_MESSAGES: Record<JoinLeagueResult, string> = {
-  joined: 'You’ve joined the league.',
-  notFound: 'No league has that code. Check it and try again.',
-  full: 'That league is full (30 players).',
-  already: 'You’re already in that league.',
-  failed: 'Couldn’t join just now. Try again.',
+  get joined() { return t('You’ve joined the league.'); },
+  get notFound() { return t('No league has that code. Check it and try again.'); },
+  get full() { return t('That league is full (30 players).'); },
+  get already() { return t('You’re already in that league.'); },
+  get failed() { return t('Couldn’t join just now. Try again.'); },
 };
 
 /** Friends: your name and friend code, the weekly board, duels, friends and private leagues. */
@@ -45,10 +46,10 @@ export default function FriendsScreen() {
 
   const header = nativeChrome ? (
     <Stack.Toolbar placement="right">
-      <Stack.Toolbar.Button icon="person.crop.circle" accessibilityLabel="Account & settings" onPress={() => router.push('/you/account')} />
+      <Stack.Toolbar.Button icon="person.crop.circle" accessibilityLabel={t('Account & settings')} onPress={() => router.push('/you/account')} />
     </Stack.Toolbar>
   ) : (
-    <TabTitle title="Friends" right={<ProfileButton />} />
+    <TabTitle title={t('Friends')} right={<ProfileButton />} />
   );
 
   return (
@@ -59,15 +60,15 @@ export default function FriendsScreen() {
       keyboardShouldPersistTaps="handled">
       {header}
       {!isConfigured ? (
-        <EmptyState icon="people" title="Play with friends" message="Friends needs sign-in, which isn’t set up in this build." />
+        <EmptyState icon="people" title={t('Play with friends')} message={t('Friends needs sign-in, which isn’t set up in this build.')} />
       ) : !account ? (
         <View style={{ gap: 16 }}>
           <EmptyState
             icon="people"
-            title="Play with friends"
-            message="Sign in to get a friend code, challenge friends to duels, start a private league and join the weekly leaderboard."
+            title={t('Play with friends')}
+            message={t('Sign in to get a friend code, challenge friends to duels, start a private league and join the weekly leaderboard.')}
           />
-          <Button title="Sign in" onPress={() => router.push('/you/account')} />
+          <Button title={t('Sign in')} onPress={() => router.push('/you/account')} />
         </View>
       ) : (
         <SignedIn />
@@ -89,13 +90,13 @@ function SignedIn() {
 
   const shareCode = () => {
     if (!profile?.friendCode) return;
-    void Share.share({ message: `Add me as a friend on Flag Hunter! My friend code is ${formatCode(profile.friendCode)}.` });
+    void Share.share({ message: t('Add me as a friend on Flag Hunter! My friend code is {friendCode}.', { friendCode: formatCode(profile.friendCode) }) });
   };
 
   return (
     <View style={{ gap: 4 }}>
       {error && (
-        <Pressable onPress={clearSocialError} style={[styles.error, { backgroundColor: palette.fill }]} accessibilityRole="button" accessibilityHint="Dismisses the message">
+        <Pressable onPress={clearSocialError} style={[styles.error, { backgroundColor: palette.fill }]} accessibilityRole="button" accessibilityHint={t('Dismisses the message')}>
           <Icon name="info" size={16} color={palette.danger} />
           <Text style={{ flex: 1, color: palette.text, fontFamily: Fonts.body, fontSize: 13 }}>{error}</Text>
           <Icon name="xmark" size={12} color={palette.secondaryText} />
@@ -112,23 +113,23 @@ function SignedIn() {
             <Text style={[styles.avatarText, { color: palette.onTint }]}>{initials(profile?.name ?? null)}</Text>
           </View>
           <View style={{ flex: 1, gap: 2 }}>
-            <Text style={[styles.meName, { color: palette.text }]}>{profile?.name ?? 'Spin for a display name'}</Text>
-            <Caption>{profile?.name ? 'See your profile as friends see it' : 'Needed for the leaderboard and friends'}</Caption>
+            <Text style={[styles.meName, { color: palette.text }]}>{profile?.name ?? t('Spin for a display name')}</Text>
+            <Caption>{profile?.name ? t('See your profile as friends see it') : t('Needed for the leaderboard and friends')}</Caption>
           </View>
           <Icon name="chevronRight" size={14} color={palette.tertiaryText} />
         </Pressable>
         <Separator />
         <View style={styles.codeRow}>
           <View style={{ flex: 1 }}>
-            <Mono style={{ fontSize: 11 }}>Your friend code</Mono>
+            <Mono style={{ fontSize: 11 }}>{t('Your friend code')}</Mono>
             <Text style={[styles.code, { color: palette.text }]} selectable>{profile?.friendCode ? formatCode(profile.friendCode) : '····-····'}</Text>
           </View>
-          <Button title="Share" icon="share" kind="bordered" size="small" onPress={shareCode} disabled={!profile?.friendCode} />
+          <Button title={t('Share')} icon="share" kind="bordered" size="small" onPress={shareCode} disabled={!profile?.friendCode} />
         </View>
         {profile?.name && (
           <>
             <Separator />
-            <Row title="Change display name" icon="name" onPress={() => router.push('/friends/name')} chevron />
+            <Row title={t('Change display name')} icon="name" onPress={() => router.push('/friends/name')} chevron />
           </>
         )}
       </Section>
@@ -137,24 +138,24 @@ function SignedIn() {
       <Section
         header={
           <View style={styles.sectionHeader}>
-            <Text style={[styles.heading, { color: palette.text }]}>Leaderboard</Text>
+            <Text style={[styles.heading, { color: palette.text }]}>{t('Leaderboard')}</Text>
             <Mono style={{ fontSize: 11 }}>{resetsIn()}</Mono>
           </View>
         }
-        footer="Flags learned this week: a flag counts once you get it right twice in a row. Top 10, and you.">
+        footer={t('Flags learned this week: a flag counts once you get it right twice in a row. Top 10, and you.')}>
         <View style={{ padding: 12, gap: 10 }}>
           <SegmentedControl
-            options={[{ value: 'everyone', label: 'Everyone' }, { value: 'friends', label: 'Friends' }]}
+            options={[{ value: 'everyone', label: t('Everyone') }, { value: 'friends', label: t('Friends') }]}
             value={scope}
             onChange={setScope}
           />
           {!profile?.name ? (
-            <Caption>Spin for a display name to appear on the board.</Caption>
+            <Caption>{t('Spin for a display name to appear on the board.')}</Caption>
           ) : (
             <LeaderboardList
               board={board}
               loading={loading}
-              emptyText={scope === 'friends' ? 'Add friends to compare your week.' : undefined}
+              emptyText={scope === 'friends' ? t('Add friends to compare your week.') : undefined}
             />
           )}
         </View>
@@ -162,10 +163,10 @@ function SignedIn() {
 
       {/* Duels */}
       <Section
-        header={<Text style={[styles.heading, { color: palette.text }]}>Duels</Text>}
-        footer="Ten flags, the same for both of you. Most right wins; the faster round breaks a tie. Challenge a friend from their profile.">
+        header={<Text style={[styles.heading, { color: palette.text }]}>{t('Duels')}</Text>}
+        footer={t('Ten flags, the same for both of you. Most right wins; the faster round breaks a tie. Challenge a friend from their profile.')}>
         {duels.length === 0 ? (
-          <Caption style={{ padding: 16 }}>{friends.length === 0 ? 'Add a friend to start a duel.' : 'No duels yet. Open a friend to challenge them.'}</Caption>
+          <Caption style={{ padding: 16 }}>{friends.length === 0 ? t('Add a friend to start a duel.') : t('No duels yet. Open a friend to challenge them.')}</Caption>
         ) : (
           duels.map((duel, i) => (
             <View key={duel.id}>
@@ -177,17 +178,17 @@ function SignedIn() {
       </Section>
 
       {/* Friends */}
-      <Section header={<Text style={[styles.heading, { color: palette.text }]}>Friends</Text>}>
+      <Section header={<Text style={[styles.heading, { color: palette.text }]}>{t('Friends')}</Text>}>
         {requests.map((request) => (
           <View key={request.id}>
             <Row
               icon="person"
               title={names[request.friend] ?? 'Flag Hunter'}
-              subtitle="Wants to be friends"
+              subtitle={t('Wants to be friends')}
               trailing={
                 <View style={{ flexDirection: 'row', gap: 6 }}>
-                  <Button title="Accept" size="small" onPress={() => void acceptFriend(request.id)} />
-                  <Button title="Decline" kind="bordered" size="small" onPress={() => void removeFriend(request.id)} />
+                  <Button title={t('Accept')} size="small" onPress={() => void acceptFriend(request.id)} />
+                  <Button title={t('Decline')} kind="bordered" size="small" onPress={() => void removeFriend(request.id)} />
                 </View>
               }
             />
@@ -211,43 +212,43 @@ function SignedIn() {
               icon="hourglass"
               iconColor={palette.secondaryText}
               title={names[request.friend] ?? 'Flag Hunter'}
-              subtitle="Request sent"
-              trailing={<Button title="Cancel" kind="plain" size="small" onPress={() => void removeFriend(request.id)} />}
+              subtitle={t('Request sent')}
+              trailing={<Button title={t('Cancel')} kind="plain" size="small" onPress={() => void removeFriend(request.id)} />}
             />
             <Separator />
           </View>
         ))}
         <CodeEntry
-          placeholder="Friend code, e.g. ABCD-EFGH"
-          action="Add"
+          placeholder={t('Friend code, e.g. ABCD-EFGH')}
+          action={t('Add')}
           length={FRIEND_CODE_LENGTH}
-          onSubmit={async (code) => showMessage('Add a friend', ADD_MESSAGES[await addFriend(code)])}
+          onSubmit={async (code) => showMessage(t('Add a friend'), ADD_MESSAGES[await addFriend(code)])}
         />
       </Section>
 
       {/* Leagues */}
       <Section
-        header={<Text style={[styles.heading, { color: palette.text }]}>Private leagues</Text>}
-        footer="A weekly leaderboard for up to 30 players. Share its code to invite people.">
+        header={<Text style={[styles.heading, { color: palette.text }]}>{t('Private leagues')}</Text>}
+        footer={t('A weekly leaderboard for up to 30 players. Share its code to invite people.')}>
         {leagues.map((league) => (
           <View key={league.id}>
             <Row
               icon="trophy"
               title={league.name}
-              subtitle={`${league.members.length} player${league.members.length === 1 ? '' : 's'}`}
+              subtitle={t.n('{n} player', '{n} players', league.members.length)}
               onPress={() => router.push({ pathname: '/friends/league/[id]', params: { id: league.id } })}
               chevron
             />
             <Separator />
           </View>
         ))}
-        <Row icon="plusCircle" title="Start a league" onPress={() => router.push({ pathname: '/friends/name', params: { league: '1' } })} disabled={!profile?.name} />
+        <Row icon="plusCircle" title={t('Start a league')} onPress={() => router.push({ pathname: '/friends/name', params: { league: '1' } })} disabled={!profile?.name} />
         <Separator />
         <CodeEntry
-          placeholder="League code, e.g. K7PQ2M"
-          action="Join"
+          placeholder={t('League code, e.g. K7PQ2M')}
+          action={t('Join')}
           length={LEAGUE_CODE_LENGTH}
-          onSubmit={async (code) => showMessage('Join a league', JOIN_MESSAGES[await joinLeague(code)])}
+          onSubmit={async (code) => showMessage(t('Join a league'), JOIN_MESSAGES[await joinLeague(code)])}
         />
       </Section>
     </View>
@@ -261,20 +262,20 @@ function DuelRow({ duel, uid, names }: { duel: Duel; uid: string; names: Record<
   const mine = duel.scores[uid];
   const theirs = duel.scores[other];
   const winner = duelWinner(duel.scores, duel.members);
-  const mode = GAME_MODE_INFO[duel.mode]?.title ?? 'Duel';
+  const mode = GAME_MODE_INFO[duel.mode]?.title ?? t('Duel');
 
   let status: string;
   let trailing: ReactNode = null;
   if (!mine) {
-    status = theirs ? `${otherName} scored ${theirs.correct}/${theirs.total}. Your turn!` : 'Your turn';
-    trailing = <Button title="Play" size="small" onPress={() => playDuel(duel) && router.push('/quiz')} />;
+    status = theirs ? t('{otherName} scored {correct}/{total}. Your turn!', { otherName, correct: theirs.correct, total: theirs.total }) : t('Your turn');
+    trailing = <Button title={t('Play')} size="small" onPress={() => playDuel(duel) && router.push('/quiz')} />;
   } else if (!theirs) {
-    status = `You scored ${mine.correct}/${mine.total}. Waiting for ${otherName}.`;
+    status = t('You scored {correct}/{total}. Waiting for {otherName}.', { correct: mine.correct, total: mine.total, otherName });
   } else {
-    const result = winner === uid ? 'You won' : winner === other ? `${otherName} won` : 'A draw';
+    const result = winner === uid ? t('You won') : winner === other ? t('{otherName} won', { otherName }) : t('A draw');
     status = `${result}: ${mine.correct}–${theirs.correct}`;
     trailing = (
-      <Pressable onPress={() => void deleteDuel(duel.id)} accessibilityRole="button" accessibilityLabel="Clear this duel" hitSlop={10}>
+      <Pressable onPress={() => void deleteDuel(duel.id)} accessibilityRole="button" accessibilityLabel={t('Clear this duel')} hitSlop={10}>
         <Icon name="xmark" size={14} color={palette.tertiaryText} />
       </Pressable>
     );
@@ -283,7 +284,7 @@ function DuelRow({ duel, uid, names }: { duel: Duel; uid: string; names: Record<
     <Row
       icon={!mine ? 'bolt' : !theirs ? 'hourglass' : winner === uid ? 'trophy' : 'checkmarkCircleOutline'}
       iconColor={!mine ? palette.text : palette.secondaryText}
-      title={`vs ${otherName} · ${mode}`}
+      title={`${t('vs {name}', { name: otherName })} · ${mode}`}
       subtitle={status}
       trailing={trailing}
     />

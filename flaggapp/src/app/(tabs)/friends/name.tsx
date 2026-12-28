@@ -5,6 +5,7 @@ import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } fr
 import { NameWheel, useNameWheel } from '@/components/NameWheel';
 import { Mono } from '@/components/Specimen';
 import { Button, Caption } from '@/components/ui';
+import { t } from '@/i18n';
 import { haptics } from '@/lib/haptics';
 import { LEAGUE_SUFFIXES, leagueName, NAME_ADJECTIVES, NAME_NOUNS, randomName, splitName } from '@/lib/social';
 import { createLeague, setDisplayName, useSocial } from '@/services/social';
@@ -39,21 +40,21 @@ function DisplayName() {
 
   return (
     <ScrollView style={{ flex: 1, backgroundColor: palette.background }} contentContainerStyle={styles.page} contentInsetAdjustmentBehavior="automatic">
-      <Stack.Screen options={{ title: 'Display name' }} />
+      <Stack.Screen options={{ title: t('Display name') }} />
       <View style={[styles.preview, { backgroundColor: palette.tintFill }]} accessibilityLiveRegion="polite">
-        <Mono style={{ fontSize: 11, color: palette.onTint }}>{landed || !current ? 'You’ll appear as' : spinning ? 'Your new name' : 'You appear as'}</Mono>
-        <Text style={[styles.name, { color: palette.onTint }]} adjustsFontSizeToFit numberOfLines={1}>{shown ?? (spinning ? '…' : 'Spin to find out')}</Text>
+        <Mono style={{ fontSize: 11, color: palette.onTint }}>{landed || !current ? t('You’ll appear as') : spinning ? t('Your new name') : t('You appear as')}</Mono>
+        <Text style={[styles.name, { color: palette.onTint }]} adjustsFontSizeToFit numberOfLines={1}>{shown ?? (spinning ? '…' : t('Spin to find out'))}</Text>
       </View>
       <NameWheel wheel={wheel} size={Math.min(width - 56, 400)} />
       {landed ? (
         <>
-          <Button title="Use this name" onPress={() => void save()} busy={busy} />
-          <Button title="Spin again" icon="reset" kind="bordered" onPress={spin} disabled={busy} />
+          <Button title={t('Use this name')} onPress={() => void save()} busy={busy} />
+          <Button title={t('Spin again')} icon="reset" kind="bordered" onPress={spin} disabled={busy} />
         </>
       ) : (
-        <Button title={spinning ? 'Spinning…' : 'Spin the wheel'} onPress={spin} disabled={spinning} />
+        <Button title={spinning ? t('Spinning…') : t('Spin the wheel')} onPress={spin} disabled={spinning} />
       )}
-      <Caption style={{ textAlign: 'center' }}>Every name on the wheel is approved, so everyone on the leaderboard plays nice.</Caption>
+      <Caption style={{ textAlign: 'center' }}>{t('Every name on the wheel is approved, so everyone on the leaderboard plays nice.')}</Caption>
     </ScrollView>
   );
 }
@@ -85,19 +86,19 @@ function LeagueName() {
 
   return (
     <ScrollView style={{ flex: 1, backgroundColor: palette.background }} contentContainerStyle={styles.page} contentInsetAdjustmentBehavior="automatic">
-      <Stack.Screen options={{ title: 'New league' }} />
+      <Stack.Screen options={{ title: t('New league') }} />
       <View style={[styles.preview, { backgroundColor: palette.tintFill }]}>
-        <Mono style={{ fontSize: 11, color: palette.onTint }}>Your league</Mono>
+        <Mono style={{ fontSize: 11, color: palette.onTint }}>{t('Your league')}</Mono>
         <Text style={[styles.name, { color: palette.onTint }]} adjustsFontSizeToFit numberOfLines={2}>{name}</Text>
       </View>
-      <Caption style={{ textAlign: 'center' }}>Names are built from approved words. You’ll get a code to share once it’s made.</Caption>
-      <Button title="Shuffle" icon="reset" kind="bordered" onPress={shuffle} />
+      <Caption style={{ textAlign: 'center' }}>{t('Names are built from approved words. You’ll get a code to share once it’s made.')}</Caption>
+      <Button title={t('Shuffle')} icon="reset" kind="bordered" onPress={shuffle} />
 
-      <WordPicker title="First word" words={NAME_ADJECTIVES} value={adjective} onChange={setAdjective} />
-      <WordPicker title="Second word" words={NAME_NOUNS} value={noun} onChange={setNoun} />
-      <WordPicker title="Last word" words={LEAGUE_SUFFIXES} value={suffix} onChange={setSuffix} />
+      <WordPicker title={t('First word')} words={NAME_ADJECTIVES} value={adjective} onChange={setAdjective} />
+      <WordPicker title={t('Second word')} words={NAME_NOUNS} value={noun} onChange={setNoun} />
+      <WordPicker title={t('Last word')} words={LEAGUE_SUFFIXES} value={suffix} onChange={setSuffix} />
 
-      <Button title="Start the league" onPress={() => void save()} busy={busy} />
+      <Button title={t('Start the league')} onPress={() => void save()} busy={busy} />
     </ScrollView>
   );
 }

@@ -2,6 +2,8 @@ import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { packTitle } from '@/data/catalog';
+import { language, t } from '@/i18n';
 import { ACHIEVEMENTS, groupOf } from '@/lib/achievements';
 import { weekEndsIn } from '@/lib/social';
 import { Mastery, MASTERY_COLORS } from '@/lib/srs';
@@ -20,8 +22,8 @@ import { Button, Caption } from './ui';
 /** "Resets in 3 days", for the weekly board. */
 export function resetsIn(now = new Date()): string {
   const { days, hours } = weekEndsIn(now);
-  if (days >= 1) return `Resets in ${days} day${days === 1 ? '' : 's'}`;
-  return `Resets in ${Math.max(1, hours)} hour${hours === 1 ? '' : 's'}`;
+  if (days >= 1) return t.n('Resets in {n} day', 'Resets in {n} days', days);
+  return t.n('Resets in {n} hour', 'Resets in {n} hours', Math.max(1, hours));
 }
 
 /**
@@ -64,7 +66,7 @@ export function LeaderboardList({ board, loading, emptyText }: { board: Leaderbo
     return loading ? <ActivityIndicator style={{ paddingVertical: 20 }} color={palette.secondaryText} /> : null;
   }
   if (board.top.length === 0) {
-    return <Caption style={{ paddingVertical: 12 }}>{emptyText ?? 'Nobody has learned a flag yet this week. Be the first!'}</Caption>;
+    return <Caption style={{ paddingVertical: 12 }}>{emptyText ?? t('Nobody has learned a flag yet this week. Be the first!')}</Caption>;
   }
   const row = (entry: LeaderboardRow) => {
     const isMe = entry.uid === uid;
@@ -74,12 +76,12 @@ export function LeaderboardList({ board, loading, emptyText }: { board: Leaderbo
         key={entry.uid}
         style={[styles.boardRow, isMe && { backgroundColor: palette.tintFill }]}
         accessible
-        accessibilityLabel={`${ordinal(entry.rank)}, ${isMe ? 'you' : entry.name}, ${entry.score} flags`}>
+        accessibilityLabel={t.n('{rank}, {name}, {n} flag', '{rank}, {name}, {n} flags', entry.score, { rank: ordinal(entry.rank), name: isMe ? t('you') : entry.name })}>
         <View style={[styles.rank, medal && !isMe && { backgroundColor: palette.ink }]}>
           <Text style={[styles.rankText, { color: isMe ? palette.onTint : medal ? palette.onInk : palette.secondaryText }]}>{entry.rank}</Text>
         </View>
         <Text style={[styles.boardName, { color: isMe ? palette.onTint : palette.text }]} numberOfLines={1}>
-          {entry.name}{isMe ? ' (you)' : ''}
+          {entry.name}{isMe ? ` (${t('you')})` : ''}
         </Text>
         <Text style={[styles.boardScore, { color: isMe ? palette.onTint : palette.text }]}>{entry.score}</Text>
       </View>
@@ -99,6 +101,7 @@ export function LeaderboardList({ board, loading, emptyText }: { board: Leaderbo
 }
 
 function ordinal(n: number): string {
+  if (language() !== 'en') return language() === 'de' ? `${n}.` : language() === 'fr' ? (n === 1 ? '1er' : `${n}e`) : `${n}.º`;
   const suffixes = ['th', 'st', 'nd', 'rd'];
   const v = n % 100;
   return `${n}${suffixes[(v - 20) % 10] ?? suffixes[v] ?? suffixes[0]}`;
@@ -115,10 +118,10 @@ export function LeaderboardCard() {
   const header = (
     <View style={styles.cardHeader}>
       <Icon name="trophy" size={20} color={palette.text} />
-      <Text style={[styles.cardTitle, { color: palette.text }]}>This week’s leaderboard</Text>
+      <Text style={[styles.cardTitle, { color: palette.text }]}>{t('This week’s leaderboard')}</Text>
       {account && name && (
         <Pressable onPress={() => router.navigate('/friends')} accessibilityRole="button" hitSlop={10}>
-          <Text style={{ fontFamily: Fonts.bold, color: palette.link, fontSize: 14, textDecorationLine: 'underline' }}>See all</Text>
+          <Text style={{ fontFamily: Fonts.bold, color: palette.link, fontSize: 14, textDecorationLine: 'underline' }}>{t('See all')}</Text>
         </Pressable>
       )}
     </View>
@@ -129,17 +132,17 @@ export function LeaderboardCard() {
       {header}
       {!account ? (
         <>
-          <Caption>Sign in to see how many flags everyone learned this week, and to play with friends.</Caption>
-          <Button title="Sign in" kind="bordered" size="small" onPress={() => router.push('/you/account')} />
+          <Caption>{t('Sign in to see how many flags everyone learned this week, and to play with friends.')}</Caption>
+          <Button title={t('Sign in')} kind="bordered" size="small" onPress={() => router.push('/you/account')} />
         </>
       ) : !name ? (
         <>
-          <Caption>Spin the wheel for a display name to join the weekly leaderboard.</Caption>
-          <Button title="Get a name" kind="bordered" size="small" onPress={() => router.navigate('/friends/name')} />
+          <Caption>{t('Spin the wheel for a display name to join the weekly leaderboard.')}</Caption>
+          <Button title={t('Get a name')} kind="bordered" size="small" onPress={() => router.navigate('/friends/name')} />
         </>
       ) : (
         <>
-          <Mono style={{ fontSize: 12 }}>Flags learned · {resetsIn()}</Mono>
+          <Mono style={{ fontSize: 12 }}>{`${t('Flags learned')} · ${resetsIn()}`}</Mono>
           <LeaderboardList board={board} loading={loading} />
         </>
       )}
@@ -164,9 +167,9 @@ export function Avatar({ name, size = 30 }: { name: string | null; size?: number
 }
 
 const MASTERY_ROWS: { key: keyof Passport['mastery']; title: string; mastery: Mastery }[] = [
-  { key: 'mastered', title: 'Mastered', mastery: Mastery.Mastered },
-  { key: 'familiar', title: 'Familiar', mastery: Mastery.Familiar },
-  { key: 'learning', title: 'Learning', mastery: Mastery.Learning },
+  { key: 'mastered', get title() { return t('Mastered'); }, mastery: Mastery.Mastered },
+  { key: 'familiar', get title() { return t('Familiar'); }, mastery: Mastery.Familiar },
+  { key: 'learning', get title() { return t('Learning|a flag'); }, mastery: Mastery.Learning },
 ];
 
 /** The friends-only profile: streak, favourite region, mastery, rarest badges and the flag passport. */
@@ -176,14 +179,14 @@ export function PassportView({ passport }: { passport: Passport }) {
   return (
     <View style={{ gap: 18 }}>
       <View style={styles.statsRow}>
-        <Stat label="Day streak" value={passport.streak} icon="flame" />
-        <Stat label="Best streak" value={passport.longestStreak} icon="crown" />
-        <Stat label="This week" value={passport.weekly} icon="trophy" />
+        <Stat label={t('Day streak')} value={passport.streak} icon="flame" />
+        <Stat label={t('Best streak')} value={passport.longestStreak} icon="crown" />
+        <Stat label={t('This week')} value={passport.weekly} icon="trophy" />
       </View>
 
       {passport.favouriteRegion && (
         <View style={{ gap: 8 }}>
-          <Mono style={{ fontSize: 13 }}>Favourite region</Mono>
+          <Mono style={{ fontSize: 13 }}>{t('Favourite region')}</Mono>
           <View style={[styles.favourite, { backgroundColor: palette.card, borderColor: palette.separator }]}>
             {passport.favouriteRegion.asset ? (
               <ColourTile flag={{ asset: passport.favouriteRegion.asset }} width={74} height={54} radius={10} />
@@ -191,15 +194,15 @@ export function PassportView({ passport }: { passport: Passport }) {
               <Icon name="map" size={28} color={palette.text} />
             )}
             <View style={{ flex: 1 }}>
-              <Text style={[styles.favouriteTitle, { color: palette.text }]} numberOfLines={2}>{passport.favouriteRegion.title}</Text>
-              <Caption>{passport.favouriteRegion.known} flags known</Caption>
+              <Text style={[styles.favouriteTitle, { color: palette.text }]} numberOfLines={2}>{packTitle(passport.favouriteRegion.title)}</Text>
+              <Caption>{t.n('{n} flag known', '{n} flags known', passport.favouriteRegion.known)}</Caption>
             </View>
           </View>
         </View>
       )}
 
       <View style={{ gap: 8 }}>
-        <Mono style={{ fontSize: 13 }}>Mastery</Mono>
+        <Mono style={{ fontSize: 13 }}>{t('Mastery')}</Mono>
         <View style={styles.statsRow}>
           {MASTERY_ROWS.map((row) => (
             <View key={row.key} style={[styles.stat, { backgroundColor: palette.card, borderColor: palette.separator }]} accessible accessibilityLabel={`${row.title}: ${passport.mastery[row.key]}`}>
@@ -212,9 +215,9 @@ export function PassportView({ passport }: { passport: Passport }) {
       </View>
 
       <View style={{ gap: 8 }}>
-        <Mono style={{ fontSize: 13 }}>Rarest badges</Mono>
+        <Mono style={{ fontSize: 13 }}>{t('Rarest badges')}</Mono>
         {badges.length === 0 ? (
-          <Caption>No badges yet.</Caption>
+          <Caption>{t('No badges yet.')}</Caption>
         ) : (
           <View style={styles.badges}>
             {badges.map((badge) => {
@@ -231,9 +234,9 @@ export function PassportView({ passport }: { passport: Passport }) {
       </View>
 
       <View style={{ gap: 8 }}>
-        <Mono style={{ fontSize: 13 }}>Flag passport · {passport.stamps.length} stamp{passport.stamps.length === 1 ? '' : 's'}</Mono>
+        <Mono style={{ fontSize: 13 }}>{t.n('Flag passport · {n} stamp', 'Flag passport · {n} stamps', passport.stamps.length)}</Mono>
         {passport.stamps.length === 0 ? (
-          <Caption>A pack earns a stamp once five of its flags are known.</Caption>
+          <Caption>{t('A pack earns a stamp once five of its flags are known.')}</Caption>
         ) : (
           <View style={[styles.passport, { backgroundColor: palette.card, borderColor: palette.separator }]}>
             {passport.stamps.map((stamp, i) => (
@@ -241,9 +244,9 @@ export function PassportView({ passport }: { passport: Passport }) {
                 key={stamp.packID}
                 style={[styles.stamp, { borderColor: palette.ink, transform: [{ rotate: `${((i * 37) % 11) - 5}deg` }] }]}
                 accessible
-                accessibilityLabel={`${stamp.title}, ${stamp.known} flags known`}>
+                accessibilityLabel={`${packTitle(stamp.title)}, ${t.n('{n} flag known', '{n} flags known', stamp.known)}`}>
                 {stamp.asset ? <FlagImage flag={{ asset: stamp.asset }} width={34} height={23} cornerRadius={2} shadow="none" /> : <Icon name="flag" size={20} color={palette.text} />}
-                <Text style={[styles.stampTitle, { color: palette.text }]} numberOfLines={2}>{stamp.title}</Text>
+                <Text style={[styles.stampTitle, { color: palette.text }]} numberOfLines={2}>{packTitle(stamp.title)}</Text>
                 <Text style={[styles.stampCount, { color: palette.secondaryText }]}>{stamp.known}</Text>
               </View>
             ))}

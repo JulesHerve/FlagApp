@@ -1,6 +1,7 @@
 import { catalog, catalogEntry, packSizes } from '@/data/catalog';
 import { flagDirectory } from '@/data/directory';
 import type { CatalogEntry } from '@/data/types';
+import { locale, onLanguageChange, t } from '@/i18n';
 import type { DirectoryFlag } from '@/lib/directory';
 import { nichePacks } from '@/lib/niches';
 
@@ -9,14 +10,14 @@ import { nichePacks } from '@/lib/niches';
  * Roughly from the best known to the most niche.
  */
 export const CATEGORIES = [
-  { id: 'countries', title: 'Countries', niches: ['countries'] },
-  { id: 'islands', title: 'Islands', niches: ['islands'] },
-  { id: 'bonus', title: 'Bonus', niches: ['micronations', 'pirates', 'antarctic'] },
-  { id: 'subdivisions', title: 'States, counties & towns', niches: ['states', 'counties', 'towns'] },
-  { id: 'lost', title: 'Historical', niches: ['lost'] },
-  { id: 'peoples', title: 'Peoples & disputed lands', niches: ['peoples'] },
-  { id: 'organisations', title: 'Organisations & militaries', niches: ['organisations', 'signals'] },
-  { id: 'heads', title: 'Heads of state', niches: ['royals'] },
+  { id: 'countries', get title() { return t('Countries'); }, niches: ['countries'] },
+  { id: 'islands', get title() { return t('Islands'); }, niches: ['islands'] },
+  { id: 'bonus', get title() { return t('Bonus'); }, niches: ['micronations', 'pirates', 'antarctic'] },
+  { id: 'subdivisions', get title() { return t('States, counties & towns'); }, niches: ['states', 'counties', 'towns'] },
+  { id: 'lost', get title() { return t('Historical'); }, niches: ['lost'] },
+  { id: 'peoples', get title() { return t('Peoples & disputed lands'); }, niches: ['peoples'] },
+  { id: 'organisations', get title() { return t('Organisations & militaries'); }, niches: ['organisations', 'signals'] },
+  { id: 'heads', get title() { return t('Heads of state'); }, niches: ['royals'] },
 ] as const;
 
 export type CategoryID = (typeof CATEGORIES)[number]['id'];
@@ -29,10 +30,15 @@ export const categoryPacks: Record<CategoryID, CatalogEntry[]> = Object.fromEntr
     item.id,
     [...new Set(item.niches.flatMap((niche) => packsByCategory[niche] ?? []))]
       .map((id) => catalogEntry(id))
-      .filter((entry): entry is CatalogEntry => entry != null)
-      .sort((a, b) => a.title.localeCompare(b.title, 'en', { sensitivity: 'base' })),
+      .filter((entry): entry is CatalogEntry => entry != null),
   ]),
 ) as Record<CategoryID, CatalogEntry[]>;
+
+function sortPacks(): void {
+  for (const packs of Object.values(categoryPacks)) packs.sort((a, b) => a.title.localeCompare(b.title, locale(), { sensitivity: 'base' }));
+}
+sortPacks();
+onLanguageChange(sortPacks);
 
 /** Three flags to show beside each category: the best-known ones, from different packs where it can. */
 export const categoryFlags: Record<CategoryID, DirectoryFlag[]> = Object.fromEntries(

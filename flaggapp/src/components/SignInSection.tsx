@@ -11,6 +11,7 @@ import { usePalette, useScheme } from '@/theme';
 import { showMessage } from '@/services/dialogs';
 import { Button, Caption, Section, SegmentedControl } from './ui';
 import { KEYBOARD_BAR } from '@/components/KeyboardBar';
+import { t } from '@/i18n';
 
 /** Sign in with Apple, Google or email. Optional: the whole app works without an account. */
 export function SignInSection() {
@@ -29,10 +30,8 @@ export function SignInSection() {
 
   if (!isConfigured) {
     return (
-      <Section header="Account">
-        <Text style={[styles.text, { color: palette.secondaryText }]}>
-          Sign-in isn’t set up yet. Add your Firebase keys to a .env file (see .env.example and the setup guide). Everything else works without an account.
-        </Text>
+      <Section header={t('Account')}>
+        <Text style={[styles.text, { color: palette.secondaryText }]}>{t('Sign-in isn’t set up yet. Add your Firebase keys to a .env file (see .env.example and the setup guide). Everything else works without an account.')}</Text>
       </Section>
     );
   }
@@ -41,8 +40,8 @@ export function SignInSection() {
 
   return (
     <Section
-      header="Sign in"
-      footer="Signing in keeps your progress, favourites and achievements in sync across your devices.">
+      header={t('Sign in')}
+      footer={t('Signing in keeps your progress, favourites and achievements in sync across your devices.')}>
       <View style={styles.body}>
         {appleAvailable && (
           <AppleAuthentication.AppleAuthenticationButton
@@ -54,23 +53,23 @@ export function SignInSection() {
           />
         )}
         {isGoogleSignInAvailable() ? (
-          <Button title="Sign in with Google" kind="bordered" busy={isBusy} onPress={() => void signInWithGoogle()} />
+          <Button title={t('Sign in with Google')} kind="bordered" busy={isBusy} onPress={() => void signInWithGoogle()} />
         ) : isExpoGo ? (
-          <Caption>Google sign-in needs a development build (it isn’t in Expo Go).</Caption>
+          <Caption>{t('Google sign-in needs a development build (it isn’t in Expo Go).')}</Caption>
         ) : null}
 
         <SegmentedControl
-          options={[{ value: 'signIn', label: 'Sign in' }, { value: 'create', label: 'Create account' }]}
+          options={[{ value: 'signIn', label: t('Sign in') }, { value: 'create', label: t('Create account') }]}
           value={mode}
           onChange={setMode}
         />
         {mode === 'create' && (
-          <TextInput inputAccessoryViewID={KEYBOARD_BAR} value={name} onChangeText={setName} placeholder="Name (optional)" placeholderTextColor={palette.secondaryText} style={inputStyle} textContentType="name" />
+          <TextInput inputAccessoryViewID={KEYBOARD_BAR} value={name} onChangeText={setName} placeholder={t('Name (optional)')} placeholderTextColor={palette.secondaryText} style={inputStyle} textContentType="name" />
         )}
         <TextInput inputAccessoryViewID={KEYBOARD_BAR}
           value={email}
           onChangeText={setEmail}
-          placeholder="Email"
+          placeholder={t('Email')}
           placeholderTextColor={palette.secondaryText}
           style={inputStyle}
           autoCapitalize="none"
@@ -81,26 +80,26 @@ export function SignInSection() {
         <TextInput inputAccessoryViewID={KEYBOARD_BAR}
           value={password}
           onChangeText={setPassword}
-          placeholder="Password"
+          placeholder={t('Password')}
           placeholderTextColor={palette.secondaryText}
           style={inputStyle}
           secureTextEntry
           textContentType={mode === 'create' ? 'newPassword' : 'password'}
         />
         <Button
-          title={mode === 'create' ? 'Create account' : 'Sign in'}
+          title={mode === 'create' ? t('Create account') : t('Sign in')}
           busy={isBusy}
           disabled={!email.trim() || password.length === 0}
           onPress={() => void (mode === 'create' ? createAccount(name, email, password) : signInWithEmail(email, password))}
         />
         {mode === 'signIn' && (
           <Button
-            title="Forgot password?"
+            title={t('Forgot password?')}
             kind="plain"
             size="small"
             disabled={!email.trim()}
             onPress={async () => {
-              if (await resetPassword(email)) showMessage('Check your email', `We sent a password reset link to ${email.trim()}.`);
+              if (await resetPassword(email)) showMessage(t('Check your email'), t('We sent a password reset link to {email}.', { email: email.trim() }));
             }}
           />
         )}

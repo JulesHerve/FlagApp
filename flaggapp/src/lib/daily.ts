@@ -1,5 +1,6 @@
 import { isQuizzable, type Pack, type Region } from '@/data/regions';
 import type { DailyFlag } from '@/data/types';
+import { t } from '@/i18n';
 
 import type { DirectoryFlag } from './directory';
 import { levelForScore, NicheLevel } from './niche';
@@ -64,7 +65,7 @@ export const AdaptiveDaily = {
     // One flag per name, so two "Georgia"s can't both turn up in one round.
     const names = new Set<string>();
     const sorted = [...flags].sort((a, b) => compareTuples([a.s, a.a], [b.s, b.a])).filter((f) => {
-      const name = f.n.toLowerCase();
+      const name = (f.e ?? f.n).toLowerCase();
       if (names.has(name)) return false;
       names.add(name);
       return true;
@@ -98,7 +99,7 @@ export const AdaptiveDaily = {
     pack: Pack; regions: Region[]; config: QuizConfig; level: NicheLevel; packIDs: string[];
   } {
     const { asked, pool } = AdaptiveDaily.pick(flags, depth, date);
-    const round = buildMixedRound(asked, pool, load, 'daily', 'Daily challenge', {
+    const round = buildMixedRound(asked, pool, load, 'daily', t('Daily challenge'), {
       mode: AdaptiveDaily.mode(date, hard), isDaily: true, isHard: hard,
     });
     return { ...round, level: levelForScore(depth), packIDs: [...new Set(asked.map((f) => f.p))] };

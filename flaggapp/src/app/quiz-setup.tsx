@@ -7,12 +7,13 @@ import { ModeIcon } from '@/components/QuizParts';
 import { Button, EmptyState, Screen, Section, SegmentedControl, Separator, ToggleRow } from '@/components/ui';
 import { CloseButton } from '@/components/SheetButtons';
 import { loadPack } from '@/data/catalog';
+import { t } from '@/i18n';
 import { defaultQuizConfig, GAME_MODE_INFO, gameModesFor, type GameMode, type QuizConfig } from '@/lib/quiz';
 import { nativeChrome } from '@/lib/nativeChrome';
 import { useLaunch } from '@/state/launch';
 import { Fonts, usePalette } from '@/theme';
 
-const FLASHCARDS = { title: 'Flashcards', subtitle: 'Study at your own pace, then rate yourself', icon: 'cards' };
+const FLASHCARDS = { get title() { return t('Flashcards'); }, get subtitle() { return t('Study at your own pace, then rate yourself'); }, icon: 'cards' };
 
 /** The Learn menu for a pack: flashcards or a game mode, and the length of a game. */
 export default function QuizSetupScreen() {
@@ -23,7 +24,7 @@ export default function QuizSetupScreen() {
   const [config, setConfig] = useState<QuizConfig>(() =>
     defaultQuizConfig({ mode: params.mode ?? 'flagToName', questionCount: null, retryMistakes: false }),
   );
-  if (!pack) return <EmptyState icon="info" title="Pack unavailable" message="This pack couldn't be loaded." />;
+  if (!pack) return <EmptyState icon="info" title={t('Pack unavailable')} message={t('This pack couldn\'t be loaded.')} />;
 
   const update = (changes: Partial<QuizConfig>) => setConfig((current) => ({ ...current, ...changes }));
 
@@ -43,18 +44,18 @@ export default function QuizSetupScreen() {
 
   return (
     <Screen>
-      <CloseButton label="Cancel" />
+      <CloseButton label={t('Cancel')} />
       <Stack.Screen
         options={nativeChrome ? { title: pack.title } : {
           title: pack.title,
           headerLeft: () => (
             <Pressable onPress={() => router.back()} accessibilityRole="button" hitSlop={10}>
-              <Text style={{ color: palette.link, fontFamily: Fonts.semibold, fontSize: 17 }}>Cancel</Text>
+              <Text style={{ color: palette.link, fontFamily: Fonts.semibold, fontSize: 17 }}>{t('Cancel')}</Text>
             </Pressable>
           ),
         }}
       />
-      <Section header="How do you want to learn?">
+      <Section header={t('How do you want to learn?')}>
         {options.map((option, i) => {
           const selected = option.id === 'study' ? studying : !studying && config.mode === option.id;
           return (
@@ -83,25 +84,25 @@ export default function QuizSetupScreen() {
         })}
       </Section>
 
-      {!studying && <Section header="Length" footer="Flags that are due for review come first, then new ones, easiest first.">
-        <ToggleRow title="60-second sprint" value={config.isSprint} onValueChange={(isSprint) => update({ isSprint })} />
+      {!studying && <Section header={t('Length')} footer={t('Flags that are due for review come first, then new ones, easiest first.')}>
+        <ToggleRow title={t('60-second sprint')} value={config.isSprint} onValueChange={(isSprint) => update({ isSprint })} />
         {!config.isSprint && (
           <>
             <Separator />
             <View style={{ padding: 12 }}>
               <SegmentedControl
-                options={[{ value: '10', label: '10' }, { value: '20', label: '20' }, { value: 'all', label: `All ${pack.regions.length}` }]}
+                options={[{ value: '10', label: '10' }, { value: '20', label: '20' }, { value: 'all', label: t('All {count}', { count: pack.regions.length }) }]}
                 value={config.questionCount == null ? 'all' : String(config.questionCount)}
                 onChange={(value) => update({ questionCount: value === 'all' ? null : Number(value) })}
               />
             </View>
             <Separator />
-            <ToggleRow title="Repeat mistakes at the end" value={config.retryMistakes} onValueChange={(retryMistakes) => update({ retryMistakes })} />
+            <ToggleRow title={t('Repeat mistakes at the end')} value={config.retryMistakes} onValueChange={(retryMistakes) => update({ retryMistakes })} />
           </>
         )}
       </Section>}
 
-      <Button title="Start" icon="flag" onPress={start} />
+      <Button title={t('Start')} icon="flag" onPress={start} />
     </Screen>
   );
 }

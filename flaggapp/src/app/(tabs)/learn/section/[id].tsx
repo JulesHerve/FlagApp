@@ -10,6 +10,7 @@ import { NICHE_INFO } from '@/lib/niche';
 import { usePackProgress } from '@/state/hooks';
 import { usePalette } from '@/theme';
 import { KEYBOARD_BAR } from '@/components/KeyboardBar';
+import { t } from '@/i18n';
 
 /** Every pack in one group of the Learn tab. */
 export default function SectionScreen() {
@@ -22,17 +23,17 @@ export default function SectionScreen() {
 
   return (
     <Screen>
-      <Stack.Screen options={{ title: group?.title ?? 'Packs' }} />
+      <Stack.Screen options={{ title: group?.title ?? t('Packs') }} />
       <TextInput inputAccessoryViewID={KEYBOARD_BAR}
         value={search}
         onChangeText={setSearch}
         autoCorrect={false}
         spellCheck={false}
         autoCapitalize="none"
-        placeholder="Search"
+        placeholder={t('Search')}
         placeholderTextColor={palette.secondaryText}
         style={[styles.search, { backgroundColor: palette.fill, color: palette.text }]}
-        accessibilityLabel="Search"
+        accessibilityLabel={t('Search')}
       />
       <Section footer={group?.level ? NICHE_INFO[group.level].tagline : undefined}>
         {entries.map((entry, i) => (
