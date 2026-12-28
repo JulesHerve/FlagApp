@@ -360,7 +360,7 @@ function HuntQuestion({ state, question, onGuess }: { state: QuizState; question
               autoCapitalize="words"
               returnKeyType="go"
               accessibilityLabel={t('Your guess')}
-              style={[styles.input, { flex: 1, backgroundColor: palette.card, color: palette.text, borderColor: palette.separator }]}
+              style={[styles.input, { flex: 1, minWidth: 0, backgroundColor: palette.card, color: palette.text, borderColor: palette.separator }]}
             />
             <Button title={t('Guess')} size="small" onPress={() => guess(text)} disabled={!text.trim()} style={{ alignSelf: 'stretch', justifyContent: 'center' }} />
           </View>

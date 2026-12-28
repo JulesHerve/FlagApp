@@ -105,5 +105,5 @@ export function placeOf(packTitle: string, english = packTitle): Place {
   const country = rest ? first : null;
   const subject = english.split(' — ')[1] ?? english;
   const match = KINDS.find(([pattern]) => pattern.test(subject));
-  return { country, kind: t(match?.[1] ?? 'Flag'), tag: t(match?.[2] ?? 'Flag').toUpperCase(), type: match?.[2].split('|')[0] ?? 'Flag' };
+  return { country, kind: t(match?.[1] ?? msg('Flag')), tag: t(match?.[2] ?? 'Flag').toUpperCase(), type: match?.[2].split('|')[0] ?? 'Flag' };
 }

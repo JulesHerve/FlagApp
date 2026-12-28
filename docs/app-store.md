@@ -126,6 +126,8 @@ villages. New: add friends, duel them and race up the weekly leaderboard.
 > Completely free: every flag, every pack, every way to play. No ads, no subscription, nothing
 > to unlock.
 >
+> In English, French, Spanish, German and Portuguese.
+>
 > Sign in with Apple, Google or email to play with friends and keep your progress in sync across
 > your devices. It's optional: everything else works without an account.
 
@@ -138,8 +140,13 @@ villages. New: add friends, duel them and race up the weekly leaderboard.
 >   the weekly leaderboard
 > • Flag Facts: a new widget with a flag a day. Tap it for a fact
 > • A Hard daily challenge, where you type every answer
+> • Now in French, Spanish, German and Portuguese too
 > • Every flag now sits on its own colours, across Today, Learn and Favourites
 > • Smoother map zooming and lots of tidying up
+
+**Languages**: the store page lists the app's five languages by itself, from the build. The page's
+own text can stay English; to translate it, add a language next to the version number and fill
+in that language's description, keywords and screenshots.
 
 **Keywords** (100 max, no spaces after commas):
 flags,flag quiz,vexillology,geography,countries,states,map quiz,learn flags,trivia,flag game

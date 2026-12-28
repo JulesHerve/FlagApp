@@ -374,6 +374,20 @@ flag → Learn), and on a tab's first page scrolls to the top.
   widget`. The pictures are read from the app's own bundle, so they aren't stored twice; a build
   that loads from the dev server only has Flag of the Day's 365.
 
+**Languages**: English, French, Spanish, German and Portuguese (Brazil): every screen, quiz,
+achievement and message, flag and place names, the notes and the widgets with their facts. The
+app follows the phone's language; **You → Account & settings → Language** changes it on the spot.
+Typed answers count in the app's language and in English. Display names and league names stay
+in English, because `firestore.rules` only accepts names from its lists.
+
+- The English text is the key: `t('Next')`, or `msg('Next')` for text outside a function.
+  Translations are in `flaggapp/src/i18n/ui/<language>.json`; a missing one shows in English,
+  and `npm test` lists it.
+- Names, pack titles and notes are in `src/i18n/places/`, and the widgets' words and facts in
+  `flaggapp/targets/widget/assets/words-<language>.json`. Don't edit those: change
+  `tools/languages/` and run `npm run languages` in `tools/`.
+- The translations were written by Claude and haven't been checked by native speakers.
+
 **Onboarding**: *Pick your niche* on first launch: cities & towns, counties & shires,
 islands, states & provinces, countries, lost countries, micronations, signal flags, royal &
 presidential standards, organisations & militaries, pirate flags, peoples & disputed lands,
@@ -513,7 +527,7 @@ Full steps, a testing checklist and troubleshooting are in
 | Run in the Simulator or on your iPhone | `npx expo prebuild --platform ios --clean`, open `ios/FlagHunter.xcworkspace` in Xcode, set the Team, press Run |
 | Turn on sign-in and sync | Fill in the Firebase keys in `flaggapp/.env` |
 | Sign in with Apple | Apple Developer Program; remove `EXPO_PUBLIC_APPLE_SIGN_IN=off` from `.env` and prebuild again |
-| Checks | `npm test` (98 tests; `tools/rules` tests the Firestore rules), `npm run typecheck`, `npm run lint` |
+| Checks | `npm test` (121 tests; `tools/rules` tests the Firestore rules), `npm run typecheck`, `npm run lint` |
 | App Store | Xcode → Product → Archive, or `npx eas-cli@latest build --platform ios --profile production` (see [docs/app-store.md](docs/app-store.md)) |
 
 A free Apple account is enough for the Simulator, your own iPhone (apps last 7 days) and the
@@ -545,6 +559,7 @@ npm run flags               # (or `node rasterize_flags.mjs --missing && npm run
 npm run icons               # redraw the app icons and splash screens from the brand mark
 python3 build_packs.py      # re-run so the gap report sees the new flags
 npm run widget              # the widgets' flags, order, colours and facts
+npm run languages           # names, notes and widget facts in the other languages
 python3 readme_packs.py     # refresh the pack tables in this README
 ```
 
@@ -698,12 +713,13 @@ flaggapp/                 the Expo app
                           favourites and depth, the Atlas's zoom levels, specimens
                           (tinctures, proportions, lookalikes, places), niches
   src/services/           Firebase sign-in and sync, Friends, reminders, remote flags
+  src/i18n/               the app's languages: t(), and the translations
   src/state/              saved progress (zustand + AsyncStorage) and shared hooks
   src/data/               pack loading; generated/ holds the asset import tables
 docs/                     setup guide (Xcode), App Store guide and screenshots, privacy policy
 tools/                    content pipeline (manifests, build_packs.py, rasterize_flags.mjs,
-                          flag_signatures.mjs, widget_data.mjs, make_icons.mjs); rules/ tests
-                          firestore.rules in the emulator
+                          flag_signatures.mjs, widget_data.mjs, make_icons.mjs, build_languages.py with
+                          languages/); rules/ tests firestore.rules in the emulator
 firestore.rules           Firestore security rules for synced data and Friends
 firebase.json             Firebase CLI config: the rules, and the emulators for development
 ```

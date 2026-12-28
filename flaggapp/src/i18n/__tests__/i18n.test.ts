@@ -1,5 +1,6 @@
 import ts from 'typescript';
 
+import { keyedByLanguage } from '@/components/KeyedByLanguage';
 import { catalogEntries } from '@/data/catalog';
 import { packLoaders } from '@/data/generated/packs';
 import { translatePack } from '@/data/translate';
@@ -95,6 +96,11 @@ test.each(OTHERS)('names in %s are as easy to tell apart when typed as in Englis
   const fair = ['extinct-states: Tavolara / Tavolaran Republic', "royal-standards: King of Thailand / King of Thailand (King's Standard)"];
   const inEnglish = [...clashes('en'), ...fair];
   expect(clashes(id).filter((clash) => !inEnglish.includes(clash))).toEqual([]);
+});
+
+test('the screen layout uses no hooks: the stack calls it once per open screen', () => {
+  // A hook throws outside a component.
+  expect(keyedByLanguage({ children: null as never, route: { name: 'quiz' } })).toBeTruthy();
 });
 
 test('the phone’s language is used until one is chosen', () => {

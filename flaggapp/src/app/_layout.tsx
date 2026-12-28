@@ -11,7 +11,7 @@ import { Appearance, AppState } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { AchievementAnnouncer } from '@/components/AchievementUnlocked';
-import { KeyedByLanguage } from '@/components/KeyedByLanguage';
+import { keyedByLanguage } from '@/components/KeyedByLanguage';
 import { useStackOptions } from '@/components/navigation';
 import { checkAchievements } from '@/services/activity';
 import { startAuth } from '@/services/auth';
@@ -88,7 +88,7 @@ function RootLayout() {
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <ThemeProvider value={{ ...theme, colors: { ...theme.colors, primary: palette.tint, background: palette.background, card: palette.background, text: palette.text } }}>
-        <Stack screenOptions={stackOptions} screenLayout={KeyedByLanguage}>
+        <Stack screenOptions={stackOptions} screenLayout={keyedByLanguage}>
           <Stack.Protected guard={onboarded}>
             <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
             <Stack.Screen name="quiz-setup" options={{ presentation: 'modal', title: t('Play') }} />

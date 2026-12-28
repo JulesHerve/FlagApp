@@ -174,7 +174,7 @@ export function ColourFieldCard({ flag, name, place, number, score, percentile, 
           {depth != null && (
             <View style={[styles.row, { justifyContent: 'flex-start', gap: 12, marginTop: 10 }]}>
               <DepthLadder score={depth} color={palette.text} style={{ width: 100 }} />
-              {percentile ? <Text style={{ fontFamily: Fonts.medium, fontSize: 13, color: palette.secondaryText, flexShrink: 1 }} numberOfLines={1} adjustsFontSizeToFit>{t('More niche than {percentile}%', { percentile })}</Text> : null}
+              {percentile ? <Text style={{ fontFamily: Fonts.medium, fontSize: 13, color: palette.secondaryText, flexShrink: 1 }} numberOfLines={2} adjustsFontSizeToFit>{t('More niche than {percentile}%', { percentile })}</Text> : null}
             </View>
           )}
         </View>

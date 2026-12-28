@@ -233,6 +233,9 @@ Work through this on an iPhone, with a **Release** build or TestFlight. ★ mark
 **You, and Account & settings**
 
 - [ ] Streak, stats, achievements, your niches; Light and Dark.
+- [ ] ★ *Language*: go through French, Spanish, German and Portuguese. The screen changes on the
+      spot; look at every tab, a quiz to its results, and the widgets. *Same as this device*
+      goes back to the iPhone's language.
 - [ ] *Daily reminder*: turn it on for a few minutes from now, and it arrives.
 - [ ] Sign in with Apple, with Google (if set up) and with email; sign out; *Sync now*.
 - [ ] ★ There's no *Restore purchases* or *Go deeper* row any more.
@@ -254,7 +257,7 @@ Work through this on an iPhone, with a **Release** build or TestFlight. ★ mark
 - [ ] The smallest iPhone you can find (or an iPhone SE in the Simulator), and large text
       (Settings → Accessibility → Display & Text Size).
 
-Automated checks, in `flaggapp/`: `npm test` (98 tests), `npm run typecheck`, `npm run lint`. The
+Automated checks, in `flaggapp/`: `npm test` (121 tests), `npm run typecheck`, `npm run lint`. The
 Firestore rules have their own, in `tools/rules/` (`npm install && npm test`; needs Java).
 
 ## 9. Getting new versions of the code
@@ -268,6 +271,8 @@ open ios/FlagHunter.xcworkspace
 ```
 
 Then redo signing (part 3) if your Team ID isn't in `.env`, and press ▶.
+
+Never skip the prebuild: widgets, languages and other native parts only get into the app that way.
 
 ## 10. Content pipeline (optional)
 
@@ -326,4 +331,4 @@ App**) or in the cloud with EAS (`npx eas-cli@latest build --platform ios --prof
 | The app stopped opening after a week | Free accounts sign for 7 days: run it from Xcode again. |
 | Account screen says sign-in isn't set up | `.env` Firebase values missing; fill them in and build again. |
 | Sync or Friends says "permission denied" | Firestore not created, or the latest `firestore.rules` not published (part 7). |
-| Widget missing from the widget gallery | Run the app once first; then look under **Flag Hunter**. |
+| Widget missing from the widget gallery | Run the app once first; then look under **Flag Hunter**. If only the newest one is missing, the app was built from an old `ios/` folder: do part 9, prebuild included. Still missing: delete the app and press ▶ again (sign in first if you want to keep your progress), or restart the iPhone, which keeps its own list of widgets. |

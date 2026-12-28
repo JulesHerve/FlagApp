@@ -75,7 +75,7 @@ const translatorFor = (language: Language) => (translators[language] ??= transla
 
 /**
  * Translates into the chosen language. For screens (which start afresh when the language
- * changes, see KeyedByLanguage) and for code outside React. What's drawn around the screens,
+ * changes, see keyedByLanguage) and for code outside React. What's drawn around the screens,
  * such as tab bars and navigation titles, uses `useT` instead, to change on the spot.
  */
 export const t = ((text, params) => translatorFor(current)(text, params)) as Translate;
