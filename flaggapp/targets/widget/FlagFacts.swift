@@ -145,9 +145,11 @@ extension FactLayout {
   init(_ flag: FlagFact, revealed: Bool, in size: CGSize) {
     self = .make(flag, revealed: revealed, in: size) { text, fontSize, weight, width in
       let font = UIFont.systemFont(ofSize: fontSize, weight: weight.uiKit)
-      let widest = text.split(separator: " ").map { ceil((String($0) as NSString).size(withAttributes: [.font: font]).width) }.max() ?? 0
-      // A long hyphenated name can still break at its hyphen.
-      if widest > width, !text.contains(where: { "-–".contains($0) }) { return nil }
+      // Words can break after a hyphen or a dash, and at a soft hyphen (which then shows as one).
+      let pieces = text.replacingOccurrences(of: "\u{AD}", with: "-").replacingOccurrences(of: "-", with: "- ")
+        .replacingOccurrences(of: "–", with: "– ").split(separator: " ")
+      let widest = pieces.map { ceil((String($0) as NSString).size(withAttributes: [.font: font]).width) }.max() ?? 0
+      if widest > width { return nil }
       let bounds = (text as NSString).boundingRect(
         with: CGSize(width: width, height: .greatestFiniteMagnitude),
         options: [.usesLineFragmentOrigin, .usesFontLeading],

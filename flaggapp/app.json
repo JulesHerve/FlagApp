@@ -10,7 +10,7 @@
     "userInterfaceStyle": "automatic",
     "ios": {
       "bundleIdentifier": "com.julesherve.flagapp",
-      "buildNumber": "1",
+      "buildNumber": "2",
       "supportsTablet": false,
       "usesAppleSignIn": true,
       "config": {

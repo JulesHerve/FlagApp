@@ -10,6 +10,7 @@ What it reads, all in tools/languages:
   texts.json   notes and titles written by hand        rules.py     the ones regular enough for a rule
   labels.txt   what a flag is of, in Flag Facts        labels.py    the ones regular enough for a rule
   facts.json   Flag Facts' facts                       widget.json  the widgets' other words
+  german_breaks.txt  where long German words may break in the widgets
 Fails if a pack has a title or note, or a widget flag a label or fact, without a translation. Names without one stay as they are
 in English (most of the world's provinces have one name everywhere): --names lists them.
 """
@@ -53,7 +54,7 @@ LABELS = table('labels.txt')
 TEXTS = json.loads((HERE / 'texts.json').read_text())
 
 # The English in "President of …" and "Navy of …" where it isn't the country's name in the packs.
-CALLED = {'DR Congo': 'Democratic Republic of the Congo', 'the Czech Republic': 'Czechia', 'Bahamas': 'The Bahamas', 'the Bahamas': 'The Bahamas', 'Maldives': 'Maldives'}
+CALLED = {'DR Congo': 'Democratic Republic of the Congo', 'the Czech Republic': 'Czechia', 'Czech Republic': 'Czechia', 'Bahamas': 'The Bahamas', 'the Bahamas': 'The Bahamas', 'Maldives': 'Maldives'}
 
 
 def known(name, pack=None):
@@ -173,6 +174,20 @@ def spaced(lang, text):
     return re.sub(r' (?=[?!;:»%])', '\u00a0', text).replace('« ', '«\u00a0') if lang == 'fr' else text
 
 
+BREAKS = {w.replace('|', ''): w.replace('|', '\u00ad') for w in (HERE / 'german_breaks.txt').read_text().split('\n') if w and w[0] != '#'}
+
+
+def breakable(lang, text):
+    """German words that are too long for the small widget, with soft hyphens to break at."""
+    if lang != 'de':
+        return text
+    text = re.sub(r'\w+', lambda m: BREAKS.get(m[0], m[0]), text)
+    long = [w for w in re.findall(r'[\w]+', text) if len(w) > 20]
+    if long:
+        raise SystemExit(f'Too long for the small widget: {long} (add it to german_breaks.txt)')
+    return text
+
+
 # Words that don't matter in a typed answer. "" is for every pack; the rest by the English word a pack ignores.
 IGNORED = {
     'fr': {'': 'le la les l un une de du des d', 'provinces': 'province', 'states': 'état', 'county': 'comté comitat', 'counties': 'comté comitat', 'regions': 'région',
@@ -223,7 +238,8 @@ def widget():
     in_packs = {}
     for pack in packs():
         for region in pack['regions']:
-            in_packs.setdefault(region['flag']['asset'], []).append((pack['id'], region['name']))
+            if region.get('flag', {}).get('asset'):
+                in_packs.setdefault(region['flag']['asset'], []).append((pack['id'], region['name']))
 
     def called(name, asset):
         pack = next((p for p, n in in_packs[asset] if n == name), None)
@@ -236,7 +252,8 @@ def widget():
         raise SystemExit(f'{len(missing)} facts or labels have no translation')
 
     for i, lang in enumerate(LANGS):
-        rows = {asset: [called(name, asset)[i], spaced(lang, (LABELS.get(of) or label(of, known, of_country))[i]) if of else '', spaced(lang, facts[fact][i])]
+        rows = {asset: [breakable(lang, words) for words in
+                        (called(name, asset)[i], spaced(lang, (LABELS.get(of) or label(of, known, of_country))[i]) if of else '', spaced(lang, facts[fact][i]))]
                 for name, asset, _, _, _, fact, of in source}
         names = {'flag_' + re.sub('[^A-Za-z0-9]', '_', flag['asset']): (name_of(flag['name'], flag['packID']) or [flag['name']] * 4)[i] for flag in daily}
         data = {'words': {k: spaced(lang, v[i]) for k, v in words['words'].items()}, 'names': names, 'facts': rows}

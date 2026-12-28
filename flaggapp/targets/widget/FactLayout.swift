@@ -115,18 +115,19 @@ struct FactLayout {
     return FactLayout(flag: .zero, name: Words(text: "", size: 11, weight: .bold, frame: .zero), of: nil, fact: fact)
   }
 
-  /// The sizes the name can be on the back, best first: on one line, then smaller over a few.
+  /// The sizes the name can be on the back, best first: on one line, smaller over a few, then
+  /// smallest on one (a long single word on a small phone).
   private static func names(_ flag: FlagFact, width: CGFloat, most: CGFloat, measure: Measure) -> [Words] {
     func words(_ size: CGFloat, _ height: CGFloat) -> Words {
       Words(text: flag.name, size: size, weight: .bold, frame: CGRect(x: margin, y: margin - 3, width: width, height: height))
     }
-    let oneLine = ([24, 21, 19, 17, 15, 14, 13] as [CGFloat]).compactMap { size in
-      measure(flag.name, size, .bold, width).flatMap { $0 < size * 1.6 ? words(size, $0) : nil }
+    func oneLine(_ sizes: [CGFloat]) -> [Words] {
+      sizes.compactMap { size in measure(flag.name, size, .bold, width).flatMap { $0 < size * 1.6 ? words(size, $0) : nil } }
     }
     let several = ([15, 14, 13, 12, 11, 10] as [CGFloat]).compactMap { size in
       measure(flag.name, size, .bold, width).flatMap { $0 >= size * 1.6 && $0 <= most ? words(size, $0) : nil }
     }
-    return oneLine + several
+    return oneLine([24, 21, 19, 17, 15, 14, 13]) + several + oneLine([12, 11, 10])
   }
 
   // MARK: Pieces
