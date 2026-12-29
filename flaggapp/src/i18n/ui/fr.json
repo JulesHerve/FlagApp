@@ -66,7 +66,6 @@
  "Couldn’t join just now. Try again.": "Impossible de la rejoindre pour le moment. Réessaie.",
  "Play with friends": "Joue avec tes amis",
  "Social needs sign-in, which isn’t set up in this build.": "Social nécessite la connexion, qui n’est pas configurée dans cette version.",
- "Sign in to get a friend code, challenge friends to duels, start a private league and join the weekly leaderboard.": "Connecte-toi pour obtenir un code ami, défier tes amis en duel, créer une ligue privée et entrer dans le classement de la semaine.",
  "Sign in": "Se connecter",
  "Add me as a friend on Flag Hunter! My friend code is {friendCode}.": "Ajoute-moi en ami sur Flag Hunter ! Mon code ami est {friendCode}.",
  "Dismisses the message": "Ferme le message",
@@ -460,7 +459,6 @@
  ],
  "you": "toi",
  "This week’s leaderboard": "Le classement de la semaine",
- "Sign in to see how many flags everyone learned this week, and to play with friends.": "Connecte-toi pour voir combien de drapeaux chacun a appris cette semaine, et pour jouer avec tes amis.",
  "Spin the wheel for a display name to join the weekly leaderboard.": "Tourne la roue pour avoir un nom et entrer dans le classement de la semaine.",
  "Get a name": "Obtenir un nom",
  "Flags learned": "Drapeaux appris",
@@ -707,5 +705,6 @@
  "Check your connection and try again.": "Vérifie ta connexion et réessaie.",
  "The server turned this down. Its rules need updating: publish the newest firestore.rules in Firebase.": "Le serveur a refusé. Ses règles doivent être mises à jour : publie le dernier firestore.rules dans Firebase.",
  "Pick another name": "Choisis un autre nom",
- "That name has a word in it that isn’t allowed.": "Ce nom contient un mot qui n’est pas autorisé."
+ "That name has a word in it that isn’t allowed.": "Ce nom contient un mot qui n’est pas autorisé.",
+ "Sign in to start hunting.": "Connecte-toi pour partir à la chasse."
 }

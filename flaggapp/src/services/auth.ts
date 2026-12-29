@@ -11,6 +11,8 @@ import { create } from 'zustand';
 
 import { t } from '@/i18n';
 
+import { useAppStore } from '@/state/store';
+
 import { firebase, isFirebaseConfigured } from './firebase';
 import { accountChanged, deleteRemoteData } from './sync';
 
@@ -25,6 +27,8 @@ export interface Account {
 interface AuthState {
   isConfigured: boolean;
   account: Account | null;
+  /** Whether Firebase has said who's signed in yet. At launch it asks its server first, which can be slow. */
+  isKnown: boolean;
   isBusy: boolean;
   errorMessage: string | null;
 }
@@ -32,6 +36,7 @@ interface AuthState {
 export const useAuth = create<AuthState>(() => ({
   isConfigured: isFirebaseConfigured,
   account: null,
+  isKnown: !isFirebaseConfigured,
   isBusy: false,
   errorMessage: null,
 }));
@@ -52,15 +57,39 @@ const toAccount = (user: User): Account => ({
 const accountHooks: { changed: (uid: string | null) => void; deleting: (uid: string) => Promise<void> }[] = [];
 export const addAccountHooks = (hooks: (typeof accountHooks)[number]) => accountHooks.push(hooks);
 
+/** Only once what's saved has loaded: a change before then would be saved over it. */
+function rememberSignedIn(signedIn: boolean): void {
+  if (useAppStore.getState().hasHydrated) useAppStore.setState({ signedIn });
+  else {
+    const stop = useAppStore.persist.onFinishHydration(() => {
+      stop();
+      rememberSignedIn(useAuth.getState().account != null);
+    });
+  }
+}
+
 /** Starts listening for sign-in changes. Call once at launch. */
 export function startAuth(): () => void {
   const services = firebase();
   if (!services) return () => {};
   return onAuthStateChanged(services.auth, (user) => {
-    useAuth.setState({ account: user ? toAccount(user) : null });
+    useAuth.setState({ account: user ? toAccount(user) : null, isKnown: true });
+    rememberSignedIn(user != null);
     void accountChanged(user?.uid ?? null);
     accountHooks.forEach((hooks) => hooks.changed(user?.uid ?? null));
   });
+}
+
+/**
+ * Whether the app may open: everyone needs an account. Null until that's known. Someone who was
+ * signed in last time gets in at once, so a slow connection never holds up the app. A build
+ * without Firebase keys has no sign-in, so it opens for everyone.
+ */
+export function useSignedIn(): boolean | null {
+  const { isConfigured, isKnown, account } = useAuth();
+  const remembered = useAppStore((s) => s.signedIn);
+  if (!isConfigured) return true;
+  return isKnown ? account != null : remembered || null;
 }
 
 export const clearAuthError = () => useAuth.setState({ errorMessage: null });

@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { useEffect } from 'react';
 
 import { useAnnouncements } from '@/services/activity';
+import { useSignedIn } from '@/services/auth';
 import { useAppStore } from '@/state/store';
 
 let showing = false;
@@ -15,15 +16,17 @@ export const setAchievementScreenShowing = (value: boolean) => {
  */
 export function AchievementAnnouncer() {
   const count = useAnnouncements((s) => s.pending.length);
-  const onboarded = useAppStore((s) => s.niches !== null);
+  // Not over the sign-in or welcome pages: it waits until you're in.
+  const signedIn = useSignedIn();
+  const isIn = useAppStore((s) => s.niches !== null) && signedIn === true;
   useEffect(() => {
-    if (count === 0 || !onboarded || showing) return;
+    if (count === 0 || !isIn || showing) return;
     const timer = setTimeout(() => {
       if (showing || useAnnouncements.getState().pending.length === 0) return;
       showing = true;
       router.push('/achievement');
     }, 700);
     return () => clearTimeout(timer);
-  }, [count, onboarded]);
+  }, [count, isIn]);
   return null;
 }

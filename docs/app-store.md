@@ -67,7 +67,10 @@ Matches `ios.privacyManifests` in `flaggapp/app.json`. In App Store Connect → 
 ## 4. Review requirements already handled in the app
 
 - Sign in with Apple is offered alongside Google sign-in (Guideline 4.8).
-- Sign-in is optional; the app works fully without an account (5.1.1).
+- **Not covered: 5.1.1(v).** From 1.2 the app needs an account. Apple says an app without
+  "significant account-based features" must let people use it without signing in, so this could be
+  rejected. The review notes explain what the account is for. If Apple still refuses, sign-in has to
+  become optional again (`useSignedIn` in `flaggapp/src/services/auth.ts` decides).
 - In-app account deletion, which also deletes synced data and revokes the Sign in with Apple
   token (5.1.1(v)).
 - User-generated content (1.2): display names come from a wheel of approved names, which the server
@@ -130,13 +133,16 @@ villages. New: add friends, duel them and race up the weekly leaderboard.
 >
 > In English, French, Spanish, German and Portuguese.
 >
-> Sign in with Apple, Google or email to play with friends and keep your progress in sync across
-> your devices. It's optional: everything else works without an account.
+> You need a free account: sign in with Apple, Google or email. It lets you play with friends and
+> keeps your progress in sync across your devices.
 
 **What's New in This Version** (1.2):
 
 > Everything is free. All 3,600+ flags and every pack are now open to everyone, with nothing to
 > unlock.
+>
+> You now need a free account to play. Sign in with Apple, Google or email, and the progress you
+> already have comes with you.
 >
 > • Social: add friends with a code, challenge them to duels, start a private league and climb
 >   the weekly leaderboard
@@ -193,26 +199,26 @@ screen recording with the **Attachment** button below it. Apple's first rejectio
 PURPOSE AND AUDIENCE
 Flag Hunter helps people learn flags, from the famous ones (countries) to rarely seen ones (US states, Japanese prefectures, Swiss cantons, municipalities, historical flags). Every flag has a "depth", from Known to Singular. It is for anyone curious about geography, flags and trivia (students, travellers, quiz fans). It gives a structured way to learn beyond the flags everyone knows, with flashcards that use spaced repetition, quizzes, and a map that fills in as you learn. No ads, no analytics, no tracking.
 
-HOW TO USE IT (no account needed)
-1. Open the app and pick any interests on the welcome screen.
+HOW TO USE IT
+1. Open the app, sign in with the demo account below, and pick any interests on the welcome screen.
 2. Today: today's flag, the daily challenge (10 flags) and your streak.
 3. Learn: pick a category, open a pack, tap Start and choose a game mode (name the flag, pick the flag, type the name, or find it on the map).
 4. Atlas: the map of the flags you know. Favourites: tap "Add to favourites" on any flag.
-5. Social (needs an account): the weekly leaderboard, friends added by friend code, duels and private leagues. The demo account already has a display name and a friend to duel.
+5. Social: the weekly leaderboard, friends added by friend code, duels and private leagues. The demo account already has a display name and a friend to duel.
 6. Widgets: Flag of the Day, Favourite Flags (needs a favourite or two), Daily Streak and Flag Facts can be added from the Home Screen.
 
 PRICE
 Completely free: every pack is open to everyone. There are no in-app purchases, no subscriptions and no ads. (Earlier versions sold two unlocks; 1.2 removes them.)
 
-ACCOUNT (optional)
-Sign in with Apple, Google or email, under You > Account & settings. It syncs favourites and progress between devices, and turns on the Social tab. Account deletion: Account & settings > Delete account (deletes the account and all synced data).
-Demo account: email DEMO_EMAIL / password DEMO_PASSWORD (the app works fully without signing in).
+ACCOUNT (required)
+The app opens on a sign-in page: Sign in with Apple, Google or email. The account is what the app is built around: every answer counts towards a weekly leaderboard shared by all players, friends, duels, private leagues and friend profiles all belong to it, and favourites, progress, streaks and achievements sync between devices. Account deletion: Account & settings > Delete account (deletes the account and all synced data).
+Demo account: email DEMO_EMAIL / password DEMO_PASSWORD.
 
 USER-GENERATED CONTENT
 Minimal. Display names come from a wheel the player spins, which picks from 2,304 approved names (for example "Crimson Pennant") and the server refuses anything else. The only text a player can type is the name of a private league (up to 30 characters). The app refuses names with offensive words, only people who join with the league's 6-character code can see the name, and they can leave at any time. There is no chat. Friends are added only by exchanging an 8-character friend code, and requests must be accepted. Removing a friend (on their profile) ends their access to your profile and your duels at once. Profiles show only game stats and are visible only to friends; the leaderboard shows display names and scores.
 
 EXTERNAL SERVICES
-- Firebase Authentication and Cloud Firestore (Google): sign-in, syncing and Social, only when signed in.
+- Firebase Authentication and Cloud Firestore (Google): sign-in, syncing and Social.
 - Sign in with Apple and Google Sign-In.
 - Wikimedia Commons and Wikidata: a few flag images that are not bundled are loaded on first view, then cached.
 - Flag images and map boundaries (Natural Earth) are otherwise bundled in the app. Credits: You > Account & settings > Data sources & licences.
@@ -224,12 +230,12 @@ REGULATED INDUSTRY / THIRD-PARTY MATERIAL
 Not a regulated industry. Flags and maps come from public-domain or open-licence sources (Wikimedia Commons, Natural Earth), credited in the app. Disputed territories are shown neutrally, following Natural Earth.
 
 SCREEN RECORDING (attached)
-Recorded on an iPhone: launch the app, welcome screen, Today, a Learn quiz, Atlas, Favourites, creating an account (Sign in with Apple), Social (display name, leaderboard, a duel), then deleting the account.
+Recorded on an iPhone: launch the app, creating an account (Sign in with Apple), welcome screen, Today, a Learn quiz, Atlas, Favourites, Social (display name, leaderboard, a duel), then deleting the account.
 ```
 
 **The recording** (Control Centre → Screen Recording on the iPhone, with the TestFlight build)
-should begin at launching the app and show, in this order: welcome screen → Today → Learn → open a
-pack → play a quiz → Atlas → Favourites → You → Account & settings → sign in with Apple →
+should begin at launching the app and show, in this order: sign in with Apple → welcome screen → Today → Learn → open a
+pack → play a quiz → Atlas → Favourites →
 Social → spin the wheel for a display name → leaderboard → a duel → Account & settings → Delete account. A
 few minutes is enough.
 

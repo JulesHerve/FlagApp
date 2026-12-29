@@ -14,7 +14,7 @@ import { AchievementAnnouncer } from '@/components/AchievementUnlocked';
 import { keyedByLanguage } from '@/components/KeyedByLanguage';
 import { useStackOptions } from '@/components/navigation';
 import { checkAchievements } from '@/services/activity';
-import { startAuth } from '@/services/auth';
+import { startAuth, useSignedIn } from '@/services/auth';
 import { startCrashReports, withCrashReports } from '@/services/crashReports';
 import { shareStreak, startWidgetSync } from '@/services/widgets';
 import { configureNotifications, rescheduleReminders } from '@/services/reminders';
@@ -47,7 +47,8 @@ function RootLayout() {
     BricolageGrotesque_800ExtraBold,
   });
   // Without the fonts the app still works in system type.
-  const ready = hasHydrated && (fontsLoaded || fontError != null);
+  const signedIn = useSignedIn();
+  const ready = hasHydrated && signedIn !== null && (fontsLoaded || fontError != null);
 
   useEffect(() => {
     const stopAuth = startAuth();
@@ -92,7 +93,7 @@ function RootLayout() {
     <GestureHandlerRootView style={{ flex: 1 }}>
       <ThemeProvider value={{ ...theme, colors: { ...theme.colors, primary: palette.tint, background: palette.background, card: palette.background, text: palette.text } }}>
         <Stack screenOptions={stackOptions} screenLayout={keyedByLanguage}>
-          <Stack.Protected guard={onboarded}>
+          <Stack.Protected guard={signedIn === true && onboarded}>
             <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
             <Stack.Screen name="quiz-setup" options={{ presentation: 'modal', title: t('Play') }} />
             <Stack.Screen name="quiz" options={{ presentation: 'fullScreenModal', gestureEnabled: false, headerShown: false }} />
@@ -109,7 +110,11 @@ function RootLayout() {
             <Stack.Screen name="achievement" options={{ presentation: 'fullScreenModal', animation: 'fade', headerShown: false, gestureEnabled: false }} />
             <Stack.Screen name="share-badge" options={{ presentation: 'modal', title: t('Share your badge') }} />
           </Stack.Protected>
-          <Stack.Protected guard={!onboarded}>
+          {/* Nobody gets further without an account. */}
+          <Stack.Protected guard={signedIn === false}>
+            <Stack.Screen name="sign-in" options={{ headerShown: false, animation: 'fade' }} />
+          </Stack.Protected>
+          <Stack.Protected guard={signedIn === true && !onboarded}>
             <Stack.Screen name="welcome" options={{ headerShown: false, animation: 'fade' }} />
           </Stack.Protected>
         </Stack>

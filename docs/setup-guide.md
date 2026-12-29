@@ -153,12 +153,13 @@ Once you've joined, to let everyone sign in with their Apple ID:
    Firebase). For account deletion to revoke Apple's token (an App Store requirement): at
    <https://developer.apple.com/account> → Keys → **+** → *Sign in with Apple*, download the
    `.p8`, and enter your Team ID, the Key ID and the key in the Apple provider's settings.
-4. **You → Account & settings → Sign in with Apple** in the app.
+4. **Sign in with Apple** on the app's first page (sign out first if you're signed in).
 
 ## 7. Sign-in, sync and Social (Firebase)
 
-Without this, the account screen and the Social tab say sign-in isn't set up; everything else
-works.
+From 1.2 everyone has to sign in to use the app. A build without these keys can't offer sign-in, so
+it opens without an account, and the account screen and the Social tab say sign-in isn't set up.
+**Never release a build without them.**
 
 1. <https://console.firebase.google.com> → **Add project** (Google Analytics isn't needed).
 2. In the project, **Add app → Web** (the `</>` icon). Any nickname; no hosting.
@@ -179,7 +180,7 @@ works.
    the new rules still work for people on older versions of the app.
 6. Build and run again from Xcode (the keys are read when the app's code is bundled).
 
-Check: create an account with email (You → Account & settings), add flags to your favourites,
+Check: the app opens on the sign-in page. Create an account with email, add flags to your favourites,
 then sign in on another device or the Simulator: the favourites and progress appear there too.
 
 ## 8. Test the app
@@ -188,9 +189,13 @@ Work through this on an iPhone, with a **Release** build or TestFlight. ★ mark
 
 **First launch**
 
+- [ ] ★ Nothing opens without an account: a new install starts on the sign-in page, with **Sign in with
+      Apple** and email. A widget tap leads there too.
+- [ ] ★ Signed in, close the app fully and open it in aeroplane mode: it opens as usual.
+- [ ] ★ *Sign out* and *Delete account* both lead back to the sign-in page.
 - [ ] The welcome screen: **Skip** works, and so does picking a few niches and **Hoist my feed**.
-- [ ] ★ **Updating from the version you have now**: install 1.2 over it without deleting it.
-      Favourites, streak and progress are all still there.
+- [ ] ★ **Updating from the version you have now**: install 1.2 over it without deleting it,
+      and sign in if it asks. Favourites, streak and progress are all still there.
 
 **Today**
 
@@ -223,7 +228,7 @@ Work through this on an iPhone, with a **Release** build or TestFlight. ★ mark
 
 **★ Social** (two accounts, on two devices or an iPhone and the Simulator)
 
-- [ ] Signed out, it offers sign-in. Signed in, it asks for a display name.
+- [ ] It asks for a display name.
 - [ ] Spin the wheel for a name: it slows to a stop on the name shown at the top, *Spin again*
       gives new names, and *Use this name* saves it.
 - [ ] Add the second account by its friend code; accept on the other device.
@@ -338,6 +343,6 @@ App**) or in the cloud with EAS (`npx eas-cli@latest build --platform ios --prof
 | `Command PhaseScriptExecution failed` mentioning node | Xcode can't find Node. In `flaggapp/ios/.xcode.env.local` put `export NODE_BINARY=$(command -v node)`, or run `which node` and use that path. |
 | "Untrusted Developer" on the iPhone | Settings → General → VPN & Device Management → Trust (part 5). |
 | The app stopped opening after a week | Free accounts sign for 7 days: run it from Xcode again. |
-| Account screen says sign-in isn't set up | `.env` Firebase values missing; fill them in and build again. |
+| The app opens without asking you to sign in, or the account screen says sign-in isn't set up | `.env` Firebase values missing; fill them in and build again. |
 | Sync or Social says the server turned it down, or "permission denied", or a display name isn't saved | Firestore not created, or the latest `firestore.rules` not published (part 7). |
 | Widget missing from the widget gallery | Run the app once first; then look under **Flag Hunter**. If only the newest one is missing, the app was built from an old `ios/` folder: do part 9, prebuild included, and check that `git pull` ended without an error. Still missing: delete the app and press ▶ again (sign in first if you want to keep your progress), or restart the iPhone, which keeps its own list of widgets. |

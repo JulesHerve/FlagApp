@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { StyleSheet, Text, TextInput, View } from 'react-native';
 
 import {
-  createAccount, isAppleSignInAvailable, isExpoGo, isGoogleSignInAvailable, resetPassword, signInWithApple,
+  clearAuthError, createAccount, isAppleSignInAvailable, isExpoGo, isGoogleSignInAvailable, resetPassword, signInWithApple,
   signInWithEmail, signInWithGoogle, useAuth,
 } from '@/services/auth';
 import { usePalette, useScheme } from '@/theme';
@@ -13,13 +13,13 @@ import { Button, Caption, Section, SegmentedControl } from './ui';
 import { KEYBOARD_BAR } from '@/components/KeyboardBar';
 import { t } from '@/i18n';
 
-/** Sign in with Apple, Google or email. Optional: the whole app works without an account. */
-export function SignInSection() {
+/** Sign in with Apple, email, or Google where it's set up. */
+export function SignInSection({ initialMode = 'signIn' }: { initialMode?: 'signIn' | 'create' }) {
   const palette = usePalette();
   const scheme = useScheme();
-  const { isConfigured, isBusy } = useAuth();
+  const { isConfigured, isBusy, errorMessage } = useAuth();
   const [appleAvailable, setAppleAvailable] = useState(false);
-  const [mode, setMode] = useState<'signIn' | 'create'>('signIn');
+  const [mode, setMode] = useState(initialMode);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -27,6 +27,13 @@ export function SignInSection() {
   useEffect(() => {
     void isAppleSignInAvailable().then(setAppleAvailable);
   }, []);
+
+  useEffect(() => {
+    if (errorMessage) {
+      showMessage(t('Something went wrong'), errorMessage);
+      clearAuthError();
+    }
+  }, [errorMessage]);
 
   if (!isConfigured) {
     return (

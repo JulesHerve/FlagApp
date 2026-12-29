@@ -1,7 +1,7 @@
 import * as WebBrowser from 'expo-web-browser';
 import { router } from 'expo-router';
 import { useEffect } from 'react';
-import { Text, View } from 'react-native';
+import { ActivityIndicator, Text, View } from 'react-native';
 
 import { confirmAction, showMessage } from '@/services/dialogs';
 import { Icon } from '@/components/Icon';
@@ -16,16 +16,19 @@ import { useAppStore } from '@/state/store';
 import { usePalette } from '@/theme';
 
 export default function AccountScreen() {
+  const isConfigured = useAuth((s) => s.isConfigured);
   const account = useAuth((s) => s.account);
   const errorMessage = useAuth((s) => s.errorMessage);
   const isBusy = useAuth((s) => s.isBusy);
+  const palette = usePalette();
 
   useEffect(() => {
-    if (errorMessage) {
+    // Without an account, SignInSection shows them.
+    if (errorMessage && account) {
       showMessage(t('Something went wrong'), errorMessage);
       clearAuthError();
     }
-  }, [errorMessage]);
+  }, [errorMessage, account]);
 
   return (
     <Screen>
@@ -50,6 +53,11 @@ export default function AccountScreen() {
               if (confirmed) void deleteAccount();
             }}
           />
+        </Section>
+      ) : isConfigured ? (
+        // Signed in, but Firebase is still checking.
+        <Section header={t('Account')}>
+          <ActivityIndicator style={{ padding: 16 }} color={palette.secondaryText} />
         </Section>
       ) : (
         <SignInSection />

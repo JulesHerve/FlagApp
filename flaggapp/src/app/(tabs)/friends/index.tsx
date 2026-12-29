@@ -1,6 +1,6 @@
 import { router, Stack } from 'expo-router';
 import { useState, type ReactNode } from 'react';
-import { Pressable, ScrollView, Share, StyleSheet, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, Pressable, ScrollView, Share, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useShallow } from 'zustand/react/shallow';
 
 import { Icon } from '@/components/Icon';
@@ -62,14 +62,8 @@ export default function FriendsScreen() {
       {!isConfigured ? (
         <EmptyState icon="people" title={t('Play with friends')} message={t('Social needs sign-in, which isn’t set up in this build.')} />
       ) : !account ? (
-        <View style={{ gap: 16 }}>
-          <EmptyState
-            icon="people"
-            title={t('Play with friends')}
-            message={t('Sign in to get a friend code, challenge friends to duels, start a private league and join the weekly leaderboard.')}
-          />
-          <Button title={t('Sign in')} onPress={() => router.push('/you/account')} />
-        </View>
+        // Signed in, but Firebase is still checking.
+        <ActivityIndicator style={{ marginTop: 48 }} color={palette.secondaryText} />
       ) : (
         <SignedIn />
       )}

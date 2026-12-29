@@ -4,14 +4,10 @@ _Last updated: 29 December 2026_
 
 Flag Hunter is a flag-learning app. This policy explains what data it handles and why.
 
-## Without an account
+## Your account
 
-You can use Flag Hunter without signing in. Your progress, favourites, quiz history and
-achievements are stored only on your device. Nothing is sent to us.
-
-## With an account
-
-If you choose to sign in with Apple, Google or email, we use Google Firebase to:
+You need an account to use Flag Hunter. You can sign in with Apple, Google or email. We use
+Google Firebase to:
 
 - **Authenticate you.** We store your account identifier, your email address and, if you
   provide one, your name.
@@ -65,7 +61,7 @@ stored only on your device is removed when you delete the app.
 
 ## Children
 
-Flag Hunter is suitable for all ages. Signing in is optional, and we do not knowingly collect
+Flag Hunter is suitable for all ages. It needs an account, and we do not knowingly collect
 personal data from children under 13 without parental consent.
 
 ## Contact

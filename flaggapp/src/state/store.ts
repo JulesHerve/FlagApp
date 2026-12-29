@@ -33,6 +33,8 @@ interface StoredState {
   niches: string[] | null;
   /** Light, dark, or follow the system. */
   appearance: 'system' | 'light' | 'dark';
+  /** Someone is signed in on this device: lets the app open before Firebase has checked with its server. */
+  signedIn: boolean;
   /** One of the app's languages, or whichever the phone is set to. */
   language: LanguageSetting;
 }
@@ -73,6 +75,7 @@ export const useAppStore = create<AppState>()(
       favouritesBase: {},
       niches: null,
       appearance: 'system',
+      signedIn: false,
       language: 'system',
       hasHydrated: false,
 
@@ -154,6 +157,7 @@ export const useAppStore = create<AppState>()(
         favouritesBase: state.favouritesBase,
         niches: state.niches,
         appearance: state.appearance,
+        signedIn: state.signedIn,
         language: state.language,
       }),
       onRehydrateStorage: () => () => {

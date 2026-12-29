@@ -480,7 +480,9 @@ answer; known only from multiple choice, it stays Familiar.
 the Favourites tab keeps them together.
 
 **Accounts**: Sign in with Apple, Google, or email/password (with password reset and
-account deletion). Signing in is optional; the whole app works as a guest.
+account deletion). Everyone needs an account: without one the
+app opens on `src/app/sign-in.tsx` and goes no further. Once signed in it also opens offline. A build
+without Firebase keys has no sign-in, so it opens without one.
 
 **Maps**: drawn by the app as SVG (no map service), in an "atlas" look with no place
 names to give answers away, over Natural Earth's 1:50m land (the same scale as the country

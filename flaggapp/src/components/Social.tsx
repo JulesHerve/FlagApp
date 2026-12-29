@@ -113,13 +113,13 @@ export function LeaderboardCard() {
   const { isConfigured, account } = useAuth();
   const name = useSocial((s) => s.profile?.name);
   const { board, loading } = useLeaderboard('everyone', 5);
-  if (!isConfigured) return null;
+  if (!isConfigured || !account) return null;
 
   const header = (
     <View style={styles.cardHeader}>
       <Icon name="trophy" size={20} color={palette.text} />
       <Text style={[styles.cardTitle, { color: palette.text }]}>{t('This week’s leaderboard')}</Text>
-      {account && name && (
+      {name && (
         <Pressable onPress={() => router.navigate('/friends')} accessibilityRole="button" hitSlop={10}>
           <Text style={{ fontFamily: Fonts.bold, color: palette.link, fontSize: 14, textDecorationLine: 'underline' }}>{t('See all')}</Text>
         </Pressable>
@@ -130,12 +130,7 @@ export function LeaderboardCard() {
   return (
     <View style={[styles.card, { backgroundColor: palette.card, borderColor: palette.separator }]}>
       {header}
-      {!account ? (
-        <>
-          <Caption>{t('Sign in to see how many flags everyone learned this week, and to play with friends.')}</Caption>
-          <Button title={t('Sign in')} kind="bordered" size="small" onPress={() => router.push('/you/account')} />
-        </>
-      ) : !name ? (
+      {!name ? (
         <>
           <Caption>{t('Spin the wheel for a display name to join the weekly leaderboard.')}</Caption>
           <Button title={t('Get a name')} kind="bordered" size="small" onPress={() => router.navigate('/friends/name')} />
