@@ -1,5 +1,6 @@
 import { dailyFlags } from '@/data/catalog';
 import { flagDirectory } from '@/data/directory';
+import { widgetFavourites } from '@/data/widgetFavourites';
 
 import { flagOfTheDay } from '../daily';
 import { addDays } from '../random';
@@ -58,4 +59,30 @@ test('Flag Facts has flags for each category the widget offers', () => {
   const swift = readFileSync(`${__dirname}/../../../targets/widget/FactDeck.swift`, 'utf8');
   const offered = swift.match(/case (all, .+)/)![1].split(', ').filter((name: string) => name !== 'all');
   expect([...new Set(facts.map((flag) => flag.category))].sort()).toEqual([...offered].sort());
+});
+
+test('Favourite Flags gets every field the widget reads, as Flag of the Day has it', () => {
+  const swift = readFileSync(`${__dirname}/../../../targets/widget/FlagOfTheDay.swift`, 'utf8');
+  const fields = [...swift.match(/struct DailyFlag: Decodable \{([\s\S]+?)\n\}/)![1].matchAll(/^ {2}(?:let|var) (\w+)/gm)].map((m) => m[1]);
+  // Every flag that has been the flag of the day, as favourites: the app must describe each the same way.
+  const flags = widget.flags as unknown as { name: string; packID: string; regionID: string; depth: number; background: string; level: string; percentile: number; inkText: boolean; image: string }[];
+  const favourites = Object.fromEntries(flags.map((flag, i) => [`${flag.packID}/${flag.regionID}`, { packID: flag.packID, regionID: flag.regionID, createdAt: 1000 - i }]));
+  const own = new Set(flagDirectory.flags.map((flag) => `${flag.p}/${flag.r}`));
+  expect(flags.filter((flag) => own.has(`${flag.packID}/${flag.regionID}`)).length).toBeGreaterThan(300);
+  const sent = widgetFavourites(favourites);
+  expect(sent).toHaveLength(flags.length);
+  sent.forEach((favourite, i) => {
+    expect(Object.keys(favourite).sort()).toEqual([...fields].sort());
+    const { image, name, depth, level, percentile, background, inkText, packID, regionID } = flags[i];
+    expect(favourite).toMatchObject({ image, background, inkText, packID, regionID });
+    // A flag that's in several packs has the best-known one's name and depth, as on Favourites.
+    if (own.has(`${packID}/${regionID}`)) expect(favourite).toMatchObject({ name, depth, level, percentile });
+    expect(`../../assets/flags/${favourite.asset}.png`).toBe(images[image]);
+  });
+});
+
+test('Favourite Flags is newest first, and empty without favourites', () => {
+  expect(widgetFavourites({})).toEqual([]);
+  const record = (regionID: string, createdAt: number) => ({ packID: 'us-states', regionID, createdAt });
+  expect(widgetFavourites({ a: record('US-OH', 1), b: record('US-NM', 2) }).map((flag) => flag.name)).toEqual(['New Mexico', 'Ohio']);
 });

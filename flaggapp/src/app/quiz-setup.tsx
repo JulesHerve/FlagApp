@@ -1,6 +1,7 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Icon } from '@/components/Icon';
 import { ModeIcon } from '@/components/QuizParts';
@@ -18,6 +19,7 @@ const FLASHCARDS = { get title() { return t('Flashcards'); }, get subtitle() { r
 /** The Learn menu for a pack: flashcards or a game mode, and the length of a game. */
 export default function QuizSetupScreen() {
   const palette = usePalette();
+  const insets = useSafeAreaInsets();
   const params = useLocalSearchParams<{ packId: string; mode?: GameMode }>();
   const pack = loadPack(params.packId);
   const [studying, setStudying] = useState(false);
@@ -43,7 +45,8 @@ export default function QuizSetupScreen() {
   ];
 
   return (
-    <Screen>
+    <>
+    <Screen contentStyle={{ paddingTop: 12, paddingBottom: 12 }}>
       <CloseButton label={t('Cancel')} />
       <Stack.Screen
         options={nativeChrome ? { title: pack.title } : {
@@ -71,7 +74,7 @@ export default function QuizSetupScreen() {
                 }}
                 accessibilityRole="radio"
                 accessibilityState={{ selected }}
-                style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, backgroundColor: pressed ? palette.fill : 'transparent' })}>
+                style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 14, paddingVertical: 9, backgroundColor: pressed ? palette.fill : 'transparent' })}>
                 <ModeIcon mode={option.id === 'study' ? 'flagToName' : option.id} icon={option.icon} />
                 <View style={{ flex: 1 }}>
                   <Text style={{ color: palette.text, fontFamily: Fonts.semibold, fontSize: 17 }}>{option.title}</Text>
@@ -102,7 +105,11 @@ export default function QuizSetupScreen() {
         )}
       </Section>}
 
-      <Button title={t('Start')} icon="flag" onPress={start} />
     </Screen>
+    {/* Below the page rather than at its end, so there's never any scrolling to reach it. */}
+    <View style={{ paddingHorizontal: 16, paddingTop: 10, paddingBottom: Math.max(insets.bottom, 16), backgroundColor: palette.background }}>
+      <Button title={t('Start')} icon="flag" onPress={start} />
+    </View>
+    </>
   );
 }

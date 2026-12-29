@@ -18,7 +18,7 @@ const TABS: Record<string, { label: string; icon: string; active: string }> = {
   learn: { label: msg('Learn'), icon: 'book', active: 'learn' },
   atlas: { label: msg('Atlas'), icon: 'globeOutline', active: 'globeOutline' },
   shelf: { label: msg('Favourites'), icon: 'heart', active: 'heartFill' },
-  friends: { label: msg('Friends'), icon: 'peopleOutline', active: 'people' },
+  friends: { label: msg('Social'), icon: 'peopleOutline', active: 'people' },
 };
 
 /** Android and the web: a white tab bar, with an Or pill behind the active tab's icon. */
@@ -99,7 +99,7 @@ function NativeTabsLayout() {
       </NativeTabs.Trigger>
       <NativeTabs.Trigger name="friends" disablePopToTop listeners={backOneStep}>
         <NativeTabs.Trigger.Icon sf={{ default: 'person.2', selected: 'person.2.fill' }} />
-        <NativeTabs.Trigger.Label>{t('Friends')}</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Label>{t('Social')}</NativeTabs.Trigger.Label>
       </NativeTabs.Trigger>
     </NativeTabs>
   );

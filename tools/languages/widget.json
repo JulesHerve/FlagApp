@@ -155,6 +155,18 @@
    "Muestra un dato sobre esta bandera",
    "Zeigt etwas Wissenswertes über diese Flagge",
    "Mostra uma curiosidade sobre esta bandeira"
+  ],
+  "Favourite": [
+   "Favori",
+   "Favorita",
+   "Favorit",
+   "Favorita"
+  ],
+  "Add favourites in Flag Hunter to see them here.": [
+   "Ajoute des favoris dans Flag Hunter pour les voir ici.",
+   "Agrega favoritas en Flag Hunter para verlas aquí.",
+   "Füge in Flag Hunter Favoriten hinzu, um sie hier zu sehen.",
+   "Adicione favoritas no Flag Hunter para vê-las aqui."
   ]
  },
  "system": {
@@ -259,6 +271,18 @@
    "Piratas y micronaciones",
    "Piraten und Mikronationen",
    "Piratas e micronações"
+  ],
+  "Favourite Flags": [
+   "Drapeaux favoris",
+   "Banderas favoritas",
+   "Lieblingsflaggen",
+   "Bandeiras favoritas"
+  ],
+  "The flags in your favourites, a new one every ten minutes.": [
+   "Les drapeaux de tes favoris, un nouveau toutes les dix minutes.",
+   "Las banderas de tus favoritas, una nueva cada diez minutos.",
+   "Die Flaggen aus deinen Favoriten, alle zehn Minuten eine neue.",
+   "As bandeiras das suas favoritas, uma nova a cada dez minutos."
   ]
  }
 }

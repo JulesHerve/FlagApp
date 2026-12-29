@@ -2,7 +2,7 @@
 
 Flag Hunter is a React Native (Expo) app in the `flaggapp/` folder. You don't edit an Xcode
 project by hand: one command (`npx expo prebuild`) generates a normal Xcode project from the
-code, including the three home-screen widgets. You then open it in Xcode and press
+code, including the four home-screen widgets. You then open it in Xcode and press
 Run, for the iPhone Simulator or your own iPhone. No Expo Go needed.
 
 | You want to… | Needs |
@@ -80,7 +80,7 @@ select your Apple ID and the team; or in **Keychain Access**, search "Apple Deve
 read the code in brackets at the end of the certificate's name.
 
 **App Groups**: the app and the widgets share an app group (`group.com.julesherve.flaghunter`, set in `app.config.ts` and `targets/widget/DailyStreak.swift`)
-so the Daily Streak widget can read your streak. Automatic signing registers it for you. If
+so the Daily Streak widget can read your streak, and Favourite Flags your favourites. Automatic signing registers it for you. If
 Xcode shows a signing error about App Groups, add `EXPO_PUBLIC_APP_GROUP=off` to
 `flaggapp/.env` and prebuild again: everything else works, and the streak widget asks you to
 open the app instead.
@@ -112,6 +112,10 @@ the next streak goal and *Practise today*. Play anything in the app and it updat
 **Flag Facts** is the third, small or medium: a flag with its name. Tap it for a fact, tap again
 for another flag. Press and hold it → **Edit Widget** to choose a category. Use a Release build to
 see all the flags; a Debug build only has Flag of the Day's 365.
+
+**Favourite Flags** is the fourth, small or medium: Flag of the Day's look with a heart in the top
+left corner, showing only your favourites, a new one every ten minutes. iOS decides exactly when a
+widget redraws, so a change can come a little late. It needs the app group too, and a Release build.
 
 To work on the widget itself: in Xcode's scheme menu (next to ▶) choose **FlagOfTheDay**,
 press ▶, and pick the app when asked; the widget appears on the home screen. Or open
@@ -151,9 +155,9 @@ Once you've joined, to let everyone sign in with their Apple ID:
    `.p8`, and enter your Team ID, the Key ID and the key in the Apple provider's settings.
 4. **You → Account & settings → Sign in with Apple** in the app.
 
-## 7. Sign-in, sync and Friends (Firebase)
+## 7. Sign-in, sync and Social (Firebase)
 
-Without this, the account screen and the Friends tab say sign-in isn't set up; everything else
+Without this, the account screen and the Social tab say sign-in isn't set up; everything else
 works.
 
 1. <https://console.firebase.google.com> → **Add project** (Google Analytics isn't needed).
@@ -171,7 +175,7 @@ works.
    (and **Apple**, part 6).
 5. **Build → Firestore Database → Create database** (production mode), then paste
    `firestore.rules` from this repo into the **Rules** tab and **Publish**. **Do this again
-   whenever the file changes.** Friends (new in 1.2) shows errors until the 1.2 rules are published;
+   whenever the file changes.** Social (new in 1.2) shows errors, and doesn't save your display name, until the 1.2 rules are published;
    the new rules still work for people on older versions of the app.
 6. Build and run again from Xcode (the keys are read when the app's code is bundled).
 
@@ -217,7 +221,7 @@ Work through this on an iPhone, with a **Release** build or TestFlight. ★ mark
 - [ ] Add and remove flags; your depth, *Unfold*, search, the depth filter, *Rarest flags you
       know*, and share.
 
-**★ Friends** (two accounts, on two devices or an iPhone and the Simulator)
+**★ Social** (two accounts, on two devices or an iPhone and the Simulator)
 
 - [ ] Signed out, it offers sign-in. Signed in, it asks for a display name.
 - [ ] Spin the wheel for a name: it slows to a stop on the name shown at the top, *Spin again*
@@ -247,17 +251,20 @@ Work through this on an iPhone, with a **Release** build or TestFlight. ★ mark
 
 - [ ] Flag of the Day (small and medium): the same flag as Today; tapping opens its page.
 - [ ] Daily Streak (small and medium): turns to *Done* after a round.
+- [ ] ★ Favourite Flags, **small** and **medium**: the heart in the corner, only your favourites, and
+      another one after ten minutes. Add and remove a favourite in the app: the widget follows.
+      Tapping opens that flag. With no favourites it asks you to add some.
 - [ ] ★ Flag Facts, **small** and **medium**: tap for the fact, tap for the next flag. Go through
       ten or so and look for words cut off or a flag in the wrong place. *Edit Widget* → each
       category. Try it with a tinted Home Screen too (long press → Edit → Customise).
 
 **The phone itself**
 
-- [ ] Aeroplane mode: everything but Friends still works.
+- [ ] Aeroplane mode: everything but Social still works.
 - [ ] The smallest iPhone you can find (or an iPhone SE in the Simulator), and large text
       (Settings → Accessibility → Display & Text Size).
 
-Automated checks, in `flaggapp/`: `npm test` (121 tests), `npm run typecheck`, `npm run lint`. The
+Automated checks, in `flaggapp/`: `npm test` (120 tests), `npm run typecheck`, `npm run lint`. The
 Firestore rules have their own, in `tools/rules/` (`npm install && npm test`; needs Java).
 
 ## 9. Getting new versions of the code
@@ -331,5 +338,5 @@ App**) or in the cloud with EAS (`npx eas-cli@latest build --platform ios --prof
 | "Untrusted Developer" on the iPhone | Settings → General → VPN & Device Management → Trust (part 5). |
 | The app stopped opening after a week | Free accounts sign for 7 days: run it from Xcode again. |
 | Account screen says sign-in isn't set up | `.env` Firebase values missing; fill them in and build again. |
-| Sync or Friends says "permission denied" | Firestore not created, or the latest `firestore.rules` not published (part 7). |
+| Sync or Social says the server turned it down, or "permission denied", or a display name isn't saved | Firestore not created, or the latest `firestore.rules` not published (part 7). |
 | Widget missing from the widget gallery | Run the app once first; then look under **Flag Hunter**. If only the newest one is missing, the app was built from an old `ios/` folder: do part 9, prebuild included, and check that `git pull` ended without an error. Still missing: delete the app and press ▶ again (sign in first if you want to keep your progress), or restart the iPhone, which keeps its own list of widgets. |

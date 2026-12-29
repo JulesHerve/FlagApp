@@ -73,8 +73,8 @@ export default function ProfileScreen() {
         <ActivityIndicator color={palette.secondaryText} style={{ paddingVertical: 30 }} />
       ) : passport === null ? (
         <Caption style={{ textAlign: 'center' }}>{name
-              ? t('{name} hasn’t shared a profile yet. It appears after a game with Friends open.', { name })
-              : t('No profile shared yet. It appears after a game with Friends open.')}</Caption>
+              ? t('{name} hasn’t shared a profile yet. It appears after a game with Social open.', { name })
+              : t('No profile shared yet. It appears after a game with Social open.')}</Caption>
       ) : (
         <PassportView passport={passport} />
       )}

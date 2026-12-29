@@ -18,6 +18,8 @@ struct DailyFlag: Decodable {
   let inkText: Bool
   let packID: String
   let regionID: String
+  /// The app's own picture ("Countries/Nepal"), for favourites: they aren't bundled with the widget.
+  var asset: String?
 }
 
 private struct DailyFlagFile: Decodable {
@@ -166,7 +168,7 @@ struct FlagPicture: View {
   let flag: DailyFlag
 
   var body: some View {
-    Image(flag.image)
+    (flag.asset.flatMap { FlagFacts.picture($0) } ?? Image(flag.image))
       .resizable()
       .keepingFullColour()
       .aspectRatio(contentMode: .fit)
@@ -197,22 +199,32 @@ struct FlagName: View {
 }
 
 struct FlagOfTheDayView: View {
-  @Environment(\.widgetFamily) private var family
   let entry: FlagEntry
 
   var body: some View {
     if let flag = entry.flag {
-      content(flag)
-        .widgetURL(URL(string: "flagapp://region?packId=\(flag.packID)&regionId=\(flag.regionID)"))
+      FlagCard(flag: flag)
     } else {
       Text(Words.say("Open Flag Hunter to load today's flag."))
         .font(.caption)
         .foregroundStyle(.white)
     }
   }
+}
+
+/// A flag on its colour field, with its name and depth: Flag of the Day and Favourite Flags.
+/// Tapping it opens the flag in the app.
+struct FlagCard: View {
+  @Environment(\.widgetFamily) private var family
+  let flag: DailyFlag
+
+  var body: some View {
+    content
+      .widgetURL(URL(string: "flagapp://region?packId=\(flag.packID)&regionId=\(flag.regionID)"))
+  }
 
   @ViewBuilder
-  private func content(_ flag: DailyFlag) -> some View {
+  private var content: some View {
     switch family {
     case .systemMedium:
       // Wide: the flag and its name on the left; depth, level, ladder and stats on the right.

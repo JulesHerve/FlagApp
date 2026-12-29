@@ -2,6 +2,7 @@ import { router, Stack } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, useWindowDimensions, View } from 'react-native';
 
+import { ColourTile } from '@/components/ColourField';
 import { FlagFan, FoldAwayButton } from '@/components/FlagFan';
 import { FlagImage } from '@/components/FlagImage';
 import { Icon } from '@/components/Icon';
@@ -261,9 +262,7 @@ function PackAtlas({ packID, onTouchingMap }: { packID: string; onTouchingMap: (
               accessibilityRole="button"
               accessibilityLabel={region.name}
               style={({ pressed }) => [{ width: tileWidth, opacity: pressed ? 0.7 : 1 }]}>
-              <View style={[styles.tile, { height: tileWidth * 0.75, backgroundColor: palette.background }]}>
-                <FlagImage flag={region.flag} width={tileWidth - 18} height={tileWidth * 0.75 - 18} cornerRadius={0} mat={2} />
-              </View>
+              <ColourTile flag={region.flag} width={tileWidth} height={tileWidth * 0.72} radius={14} />
               <Text style={[styles.tileName, { color: palette.text }]} numberOfLines={1}>{region.name}</Text>
             </Pressable>
           ))}
@@ -302,6 +301,5 @@ const styles = StyleSheet.create({
   heading: { flexShrink: 1, fontFamily: Fonts.bold, fontSize: 24, letterSpacing: -0.5 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: GAP },
   known: { borderRadius: 20, padding: 16, borderWidth: 1 },
-  tile: { borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
   tileName: { fontFamily: Fonts.semibold, fontSize: 12, marginTop: 6, marginLeft: 2 },
 });

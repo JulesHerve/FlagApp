@@ -27,19 +27,23 @@ enum FlagFacts {
   /// Pictures in the widget itself (Flag of the Day's), for when the app's aren't there.
   private static let ownImages = Set(DailyFlags.all.map(\.image))
 
-  private static func ownImage(_ flag: FlagFact) -> String {
-    "flag_" + String(flag.asset.map { $0.isASCII && ($0.isLetter || $0.isNumber) ? $0 : "_" })
+  private static func ownImage(_ asset: String) -> String {
+    "flag_" + String(asset.map { $0.isASCII && ($0.isLetter || $0.isNumber) ? $0 : "_" })
   }
 
   static func deck(_ category: FactCategory) -> FactDeck {
-    FactDeck(all, category: category) { appFlags != nil || ownImages.contains(ownImage($0)) }
+    FactDeck(all, category: category) { hasPicture($0.asset) }
   }
 
-  static func picture(_ flag: FlagFact) -> Image? {
-    if let file = appFlags?.appendingPathComponent(flag.asset + ".png"), let image = UIImage(contentsOfFile: file.path) {
+  static func hasPicture(_ asset: String) -> Bool {
+    appFlags != nil || ownImages.contains(ownImage(asset))
+  }
+
+  static func picture(_ asset: String) -> Image? {
+    if let file = appFlags?.appendingPathComponent(asset + ".png"), let image = UIImage(contentsOfFile: file.path) {
       return Image(uiImage: image)
     }
-    return ownImages.contains(ownImage(flag)) ? Image(ownImage(flag)) : nil
+    return ownImages.contains(ownImage(asset)) ? Image(ownImage(asset)) : nil
   }
 
   static func progress(_ category: FactCategory) -> FactProgress {
@@ -208,7 +212,7 @@ struct FactSide: View {
     GeometryReader { geo in
       let layout = FactLayout(flag, revealed: revealed, in: geo.size)
       ZStack(alignment: .topLeading) {
-        if let image = FlagFacts.picture(flag), layout.flag.width > 0 {
+        if let image = FlagFacts.picture(flag.asset), layout.flag.width > 0 {
           image.resizable().keepingFullColour()
             .aspectRatio(contentMode: .fill)
             .frame(width: layout.flag.width, height: layout.flag.height)

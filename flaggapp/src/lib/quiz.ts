@@ -5,25 +5,18 @@ import { AnswerMatcher } from './answerMatcher';
 import { compareTuples, shuffled, type Random } from './random';
 import { ReviewGrade, type ReviewState } from './srs';
 
-export type GameMode = 'flagToName' | 'nameToFlag' | 'typeName' | 'hunt' | 'findOnMap';
+export type GameMode = 'flagToName' | 'nameToFlag' | 'typeName' | 'findOnMap';
 
-export const GAME_MODES: GameMode[] = ['flagToName', 'nameToFlag', 'typeName', 'hunt', 'findOnMap'];
+export const GAME_MODES: GameMode[] = ['flagToName', 'nameToFlag', 'typeName', 'findOnMap'];
 
 export const GAME_MODE_INFO: Record<GameMode, { title: string; subtitle: string; icon: string }> = {
   flagToName: { get title() { return t('Name the Flag'); }, get subtitle() { return t('Multiple choice: flag → name'); }, icon: 'flag' },
   nameToFlag: { get title() { return t('Pick the Flag'); }, get subtitle() { return t('Multiple choice: name → flag'); }, icon: 'grid' },
   typeName: { get title() { return t('Type the Name'); }, get subtitle() { return t('Spell it out, typos forgiven'); }, icon: 'keyboard' },
   findOnMap: { get title() { return t('Find on Map'); }, get subtitle() { return t('Tap where the flag belongs'); }, icon: 'map' },
-  hunt: { get title() { return t('Flag Hunt'); }, get subtitle() { return t('Six tiles: one more shows with every wrong guess'); }, icon: 'puzzle' },
 };
 
 export const usesOptions = (mode: GameMode) => mode === 'flagToName' || mode === 'nameToFlag';
-
-/**
- * Flag Hunt: the flag is cut into six tiles (three across, two down). One shows at the start;
- * each wrong guess turns over another, until you name it or the whole flag is showing.
- */
-export const HUNT_TILES = 6;
 
 export const gameModesFor = (pack: Pack): GameMode[] =>
   showsMap(pack) ? GAME_MODES : GAME_MODES.filter((mode) => mode !== 'findOnMap');
@@ -127,8 +120,6 @@ export interface Question {
   options: Region[];
   /** A repeat of a question the player got wrong earlier in the round. */
   isRetry: boolean;
-  /** Flag Hunt: the order the six tiles turn over in (tile indexes, row by row). */
-  tileOrder: number[];
 }
 
 export interface LogEntry {
@@ -155,8 +146,6 @@ export interface QuizState {
   /** Sprint end time, ms since 1970. */
   deadline: number | null;
   nextQuestionID: number;
-  /** Flag Hunt: the wrong guesses so far for the current question (one tile shows per guess, plus one). */
-  guesses: string[];
 }
 
 /** A spaced-repetition review to store after an answer. */
@@ -181,10 +170,9 @@ function makeQuestions(state: QuizState, count: number | null, now: number, rand
 function withQuestion(state: QuizState, answer: Region, isRetry: boolean, random: Random): QuizState {
   const pool = state.pack.regions.filter(isQuizzable);
   const options = usesOptions(state.config.mode) ? pickOptions(answer, pool, OPTION_COUNT, random) : [];
-  const tileOrder = shuffled(Array.from({ length: HUNT_TILES }, (_, i) => i), random);
   return {
     ...state,
-    questions: [...state.questions, { id: state.nextQuestionID, answer, options, isRetry, tileOrder }],
+    questions: [...state.questions, { id: state.nextQuestionID, answer, options, isRetry }],
     nextQuestionID: state.nextQuestionID + 1,
   };
 }
@@ -213,7 +201,6 @@ export function createQuiz(
     isFinished: false,
     deadline: config.isSprint ? now + SPRINT_DURATION_MS : null,
     nextQuestionID: 1,
-    guesses: [],
   };
   const state = makeQuestions(empty, config.isSprint ? null : config.questionCount, now, random);
   return { ...state, isFinished: state.questions.length === 0 };
@@ -277,43 +264,6 @@ export function answerChoice(state: QuizState, choice: Region, random: Random = 
     correct ? ReviewGrade.Good : ReviewGrade.Again, random);
 }
 
-/** Flag Hunt: how many tiles show for the current question (all of them once it's answered). */
-export const huntTilesShown = (state: QuizState) =>
-  state.outcome ? HUNT_TILES : Math.min(HUNT_TILES, state.guesses.length + 1);
-
-/**
- * Flag Hunt: a guess, typed or picked from the suggestions. Right (or a close spelling) ends
- * the question; wrong turns over another tile, and is wrong for good once all six show.
- * The fewer tiles it took, the better the review.
- */
-export function answerHunt(state: QuizState, text: string, random: Random = Math.random): [QuizState, Review | null] {
-  const question = currentQuestion(state);
-  if (!question || state.outcome || !text.trim()) return [state, null];
-  const matcher = new AnswerMatcher(state.pack.ignoredWords);
-  const otherNames = state.pack.regions.filter((region) => region.id !== question.answer.id).flatMap(allNames);
-  const verdict = matcher.check(text, allNames(question.answer), otherNames);
-  const shown = huntTilesShown(state);
-  if (verdict.kind !== 'wrong') {
-    const outcome: Outcome = verdict.kind === 'exact' ? { kind: 'correct' } : { kind: 'close', spelling: verdict.spelling };
-    return record(state, question, outcome, shown <= 2 ? ReviewGrade.Good : ReviewGrade.Hard, random);
-  }
-  const guesses = [...state.guesses, text.trim()];
-  if (guesses.length < HUNT_TILES) return [{ ...state, guesses }, null];
-  const given = state.pack.regions.find((region) => allNames(region).some((name) => matcher.normalize(name) === matcher.normalize(text))) ?? null;
-  return record({ ...state, guesses }, question, { kind: 'wrong', given }, ReviewGrade.Again, random);
-}
-
-/** Flag Hunt: names from the pack that start with (or contain) what's typed, for quick picking. */
-export function huntSuggestions(state: QuizState, text: string, limit = 5): string[] {
-  const needle = new AnswerMatcher([]).full(text);
-  if (needle.length < 1) return [];
-  const names = [...new Set(state.pack.regions.filter(isQuizzable).map((region) => region.name))];
-  const matcher = new AnswerMatcher([]);
-  const starts = names.filter((name) => matcher.full(name).startsWith(needle));
-  const contains = names.filter((name) => !starts.includes(name) && matcher.full(name).includes(needle));
-  return [...starts, ...contains].filter((name) => !state.guesses.includes(name)).slice(0, limit);
-}
-
 export function answerTyped(state: QuizState, text: string, random: Random = Math.random): [QuizState, Review | null] {
   const question = currentQuestion(state);
   if (!question || state.outcome) return [state, null];
@@ -370,7 +320,7 @@ export function hint(state: QuizState): [QuizState, string | null] {
 
 export function advance(state: QuizState, now = Date.now(), random: Random = Math.random): QuizState {
   if (!state.outcome) return state;
-  let next: QuizState = { ...state, outcome: null, hintLevel: 0, guesses: [], index: state.index + 1 };
+  let next: QuizState = { ...state, outcome: null, hintLevel: 0, index: state.index + 1 };
   if (state.config.isSprint) {
     if (state.deadline != null && now >= state.deadline) next = { ...next, isFinished: true };
     else if (next.index >= next.questions.length) next = makeQuestions(next, null, now, random);

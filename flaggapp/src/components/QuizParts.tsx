@@ -6,13 +6,12 @@ import Animated, {
 import { scheduleOnRN } from 'react-native-worklets';
 
 import type { FlagSource } from '@/data/types';
-import { flagShape, flagTone } from '@/data/directory';
+import { flagTone } from '@/data/directory';
 import { t } from '@/i18n';
-import { HUNT_TILES, type GameMode } from '@/lib/quiz';
-import { Fonts, SWATCHES, usePalette, type Swatch } from '@/theme';
+import type { GameMode } from '@/lib/quiz';
+import { SWATCHES, type Swatch } from '@/theme';
 
 import { FramedFlag } from './ColourField';
-import { FlagImage } from './FlagImage';
 import { Icon } from './Icon';
 
 /** Each game mode's colour, for its icon tile. */
@@ -20,7 +19,6 @@ export const MODE_COLOURS: Record<GameMode, Swatch> = {
   flagToName: SWATCHES[0],
   nameToFlag: SWATCHES[1],
   typeName: SWATCHES[2],
-  hunt: SWATCHES[0],
   findOnMap: SWATCHES[1],
 };
 
@@ -92,46 +90,8 @@ export function AnswerMotion({ look, children, style }: { look: 'idle' | 'correc
   return <Animated.View style={[style, animated]}>{children}</Animated.View>;
 }
 
-/**
- * Flag Hunt: the flag on its colour field, under a 3 × 2 grid of covers. The first `shown`
- * tiles in `order` are turned over; the rest stay covered, numbered in the order they'll go.
- */
-export function HuntBoard({ flag, order, shown, width }: { flag: FlagSource; order: number[]; shown: number; width: number }) {
-  const palette = usePalette();
-  const tone = flagTone(flag.asset);
-  const shape = flag.asset ? flagShape(flag.asset) : undefined;
-  const aspect = shape ? shape[1] / shape[0] : 2 / 3;
-  const imageWidth = Math.min(width - 48, (width * 0.62) / aspect);
-  const imageHeight = imageWidth * aspect;
-  const tileW = imageWidth / 3;
-  const tileH = imageHeight / 2;
-  const open = new Set(order.slice(0, shown));
-  return (
-    <View style={[styles.field, { width, height: imageHeight + 48, backgroundColor: tone.background }]}>
-      <View style={styles.huntFrame} accessible accessibilityLabel={t('{shown} of {total} tiles showing', { shown, total: HUNT_TILES })}>
-        <FlagImage flag={flag} width={imageWidth} height={imageHeight} cornerRadius={0} />
-        {Array.from({ length: HUNT_TILES }, (_, tile) => (open.has(tile) ? null : (
-          <View
-            key={tile}
-            style={[styles.cover, {
-              left: (tile % 3) * tileW, top: Math.floor(tile / 3) * tileH, width: tileW, height: tileH,
-              backgroundColor: palette.fill, borderColor: palette.card,
-            }]}>
-            <Text style={{ fontFamily: Fonts.bold, fontSize: 18, color: palette.tertiaryText }}>{order.indexOf(tile) + 1}</Text>
-          </View>
-        )))}
-      </View>
-    </View>
-  );
-}
-
 const styles = StyleSheet.create({
   field: { borderRadius: 18, alignItems: 'center', justifyContent: 'center', alignSelf: 'center' },
-  huntFrame: {
-    backgroundColor: '#FFFFFF', padding: 2,
-    shadowColor: '#000000', shadowOpacity: 0.28, shadowRadius: 10, shadowOffset: { width: 0, height: 5 }, elevation: 6,
-  },
-  cover: { position: 'absolute', marginLeft: 2, marginTop: 2, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
 });
 
 /**

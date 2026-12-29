@@ -13,7 +13,7 @@ in the `flaggapp/` folder.
       `ios.bundleIdentifier` and `android.package` in `flaggapp/app.json`.
 - [ ] **(you)** Firebase: set up sign-in as described in `docs/setup-guide.md`, then
       **Firestore Database → Create database** (production mode) and paste `firestore.rules` into **Rules**.
-      Paste and publish it again whenever that file changes: 1.2's Friends tab needs the new one.
+      Paste and publish it again whenever that file changes: 1.2's Social tab needs the new one.
 - [ ] **(you)** Give EAS the same keys as your `.env`: `npx eas-cli@latest env:create` for each
       `EXPO_PUBLIC_…` value (environment "production", and "development"/"preview" for those builds).
 - [ ] **(you)** App Store Connect → **My Apps → +** to create the app with the same bundle ID
@@ -47,7 +47,7 @@ Matches `ios.privacyManifests` in `flaggapp/app.json`. In App Store Connect → 
   - Contact Info → **Email Address**
   - Contact Info → **Name**
   - Identifiers → **User ID**
-  - User Content → **Gameplay Content** (progress, quiz results, favourites; with Friends:
+  - User Content → **Gameplay Content** (progress, quiz results, favourites; with Social:
     display name, weekly score, leagues, duels and the profile friends see)
   - Contacts → **Contacts** (**new in 1.2**: Apple counts a "social graph" here, which is the
     list of friends you've added. The app never reads the phone's address book.)
@@ -55,7 +55,7 @@ Matches `ios.privacyManifests` in `flaggapp/app.json`. In App Store Connect → 
   (only once crash reports are switched on with `EXPO_PUBLIC_SENTRY_DSN`):
   - Diagnostics → **Crash Data**
 - Everything else is **not collected**: no Purchases, Location, Browsing or Search History, Device
-  ID, Advertising Data, or Messages (Friends has no chat).
+  ID, Advertising Data, or Messages (Social has no chat).
 - Press **Publish** when you're done: the answers are separate from the version, and don't go
   live with it.
 - Privacy policy URL: `https://github.com/JulesHerve/FlagApp/blob/claude/youthful-feynman-80ds96/docs/privacy-policy.md`
@@ -70,7 +70,7 @@ Matches `ios.privacyManifests` in `flaggapp/app.json`. In App Store Connect → 
 - Sign-in is optional; the app works fully without an account (5.1.1).
 - In-app account deletion, which also deletes synced data and revokes the Sign in with Apple
   token (5.1.1(v)).
-- Friends has no free text: display names (from a wheel) and league names come from approved word lists, which
+- Social has no free text: display names (from a wheel) and league names come from approved word lists, which
   the server checks (1.2, user-generated content). There is no chat.
 - Privacy manifest (`ios.privacyManifests` in `app.json`); `ios.config.usesNonExemptEncryption: false` (export compliance).
 - Terms of use link: Apple's standard EULA (`AppLinks.termsOfUse`).
@@ -97,7 +97,7 @@ villages. New: add friends, duel them and race up the weekly leaderboard.
 > LEARN ANY FLAG
 > • Countries, states and provinces, counties, cities and towns, islands and lost countries
 > • Flashcards with spaced repetition that bring back the flags you're about to forget
-> • Five ways to play: name the flag, pick the flag, type the name, hunt it tile by tile, or find it on the map
+> • Four ways to play: name the flag, pick the flag, type the name, or find it on the map
 > • 60-second sprints, and answers that forgive accents and typos
 >
 > WATCH THE MAP FILL IN
@@ -117,7 +117,8 @@ villages. New: add friends, duel them and race up the weekly leaderboard.
 > • Streaks, achievements and a flag of the day
 >
 > ON YOUR HOME SCREEN
-> • Three widgets: the flag of the day, your streak, and Flag Facts (tap a flag, learn something)
+> • Four widgets: the flag of the day, your favourite flags, your streak, and Flag Facts (tap a
+>   flag, learn something)
 >
 > EVERY FLAG IS A SPECIMEN
 > • Its proportions, its tinctures (the heraldic names of its colours), and the flags it
@@ -136,9 +137,10 @@ villages. New: add friends, duel them and race up the weekly leaderboard.
 > Everything is free. All 3,600+ flags and every pack are now open to everyone, with nothing to
 > unlock.
 >
-> • Friends: add friends with a code, challenge them to duels, start a private league and climb
+> • Social: add friends with a code, challenge them to duels, start a private league and climb
 >   the weekly leaderboard
 > • Flag Facts: a new widget with a flag a day. Tap it for a fact
+> • Favourite Flags: a new widget with the flags you love, a new one every ten minutes
 > • A Hard daily challenge, where you type every answer
 > • Now in French, Spanish, German and Portuguese too
 > • Every flag now sits on its own colours, across Today, Learn and Favourites
@@ -169,7 +171,7 @@ Connect scales down for smaller iPhones):
 3. `03-atlas.png`: "Watch the map fill in." over the Atlas
 4. `04-friends.png`: "Play with your friends." over the leaderboard and duels (**new in 1.2**)
 5. `05-specimen.png`: "Every flag is a specimen." over Ohio's page
-6. `06-play.png`: "Five ways to play." over a quiz
+6. `06-play.png`: "Four ways to play." over a quiz
 7. `07-favourites.png`: "Collect them. Go deeper." over Favourites
 
 All seven were redrawn for 1.2, so replace every old one. They don't say the app is free: Apple
@@ -193,23 +195,23 @@ Flag Hunter helps people learn flags, from the famous ones (countries) to rarely
 HOW TO USE IT (no account needed)
 1. Open the app and pick any interests on the welcome screen.
 2. Today: today's flag, the daily challenge (10 flags) and your streak.
-3. Learn: pick a category, open a pack, tap Start and choose a game mode (name the flag, pick the flag, type the name, hunt it tile by tile, or find it on the map).
+3. Learn: pick a category, open a pack, tap Start and choose a game mode (name the flag, pick the flag, type the name, or find it on the map).
 4. Atlas: the map of the flags you know. Favourites: tap "Add to favourites" on any flag.
-5. Friends (needs an account): the weekly leaderboard, friends added by friend code, duels and private leagues. The demo account already has a display name and a friend to duel.
-6. Widgets: Flag of the Day, Daily Streak and Flag Facts can be added from the Home Screen.
+5. Social (needs an account): the weekly leaderboard, friends added by friend code, duels and private leagues. The demo account already has a display name and a friend to duel.
+6. Widgets: Flag of the Day, Favourite Flags (needs a favourite or two), Daily Streak and Flag Facts can be added from the Home Screen.
 
 PRICE
 Completely free: every pack is open to everyone. There are no in-app purchases, no subscriptions and no ads. (Earlier versions sold two unlocks; 1.2 removes them.)
 
 ACCOUNT (optional)
-Sign in with Apple, Google or email, under You > Account & settings. It syncs favourites and progress between devices, and turns on the Friends tab. Account deletion: Account & settings > Delete account (deletes the account and all synced data).
+Sign in with Apple, Google or email, under You > Account & settings. It syncs favourites and progress between devices, and turns on the Social tab. Account deletion: Account & settings > Delete account (deletes the account and all synced data).
 Demo account: email DEMO_EMAIL / password DEMO_PASSWORD (the app works fully without signing in).
 
 USER-GENERATED CONTENT
 Minimal, and no free text anywhere. Display names come from a wheel the player spins, which picks from 2,304 approved names (for example "Crimson Pennant"); league names are built from the same approved words. The server refuses anything else. Friends are added only by exchanging an 8-character friend code, and requests must be accepted. Removing a friend (on their profile) ends their access to your profile and your duels at once. Profiles show only game stats and are visible only to friends; the leaderboard shows display names and scores.
 
 EXTERNAL SERVICES
-- Firebase Authentication and Cloud Firestore (Google): sign-in, syncing and Friends, only when signed in.
+- Firebase Authentication and Cloud Firestore (Google): sign-in, syncing and Social, only when signed in.
 - Sign in with Apple and Google Sign-In.
 - Wikimedia Commons and Wikidata: a few flag images that are not bundled are loaded on first view, then cached.
 - Flag images and map boundaries (Natural Earth) are otherwise bundled in the app. Credits: You > Account & settings > Data sources & licences.
@@ -221,16 +223,16 @@ REGULATED INDUSTRY / THIRD-PARTY MATERIAL
 Not a regulated industry. Flags and maps come from public-domain or open-licence sources (Wikimedia Commons, Natural Earth), credited in the app. Disputed territories are shown neutrally, following Natural Earth.
 
 SCREEN RECORDING (attached)
-Recorded on an iPhone: launch the app, welcome screen, Today, a Learn quiz, Atlas, Favourites, creating an account (Sign in with Apple), Friends (display name, leaderboard, a duel), then deleting the account.
+Recorded on an iPhone: launch the app, welcome screen, Today, a Learn quiz, Atlas, Favourites, creating an account (Sign in with Apple), Social (display name, leaderboard, a duel), then deleting the account.
 ```
 
 **The recording** (Control Centre → Screen Recording on the iPhone, with the TestFlight build)
 should begin at launching the app and show, in this order: welcome screen → Today → Learn → open a
 pack → play a quiz → Atlas → Favourites → You → Account & settings → sign in with Apple →
-Friends → spin the wheel for a display name → leaderboard → a duel → Account & settings → Delete account. A
+Social → spin the wheel for a display name → leaderboard → a duel → Account & settings → Delete account. A
 few minutes is enough.
 
-**The demo account** needs a friend for the reviewer to see Friends working: make a second
+**The demo account** needs a friend for the reviewer to see Social working: make a second
 account, give both a display name, add one from the other with its friend code and accept.
 
 ## 8. Build and submit

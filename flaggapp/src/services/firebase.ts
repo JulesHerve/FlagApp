@@ -19,7 +19,7 @@ export const isFirebaseConfigured = Boolean(config.apiKey && config.projectId &&
 
 /**
  * For development: the host of the Firebase emulators (Auth on 9099, Firestore on 8080), to
- * try sign-in and Friends without a real project. See .env.example.
+ * try sign-in and Social without a real project. See .env.example.
  */
 const emulatorHost = process.env.EXPO_PUBLIC_FIREBASE_EMULATOR_HOST;
 

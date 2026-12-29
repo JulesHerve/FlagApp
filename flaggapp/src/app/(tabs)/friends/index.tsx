@@ -39,7 +39,7 @@ const JOIN_MESSAGES: Record<JoinLeagueResult, string> = {
   get failed() { return t('Couldn’t join just now. Try again.'); },
 };
 
-/** Friends: your name and friend code, the weekly board, duels, friends and private leagues. */
+/** Social: your name and friend code, the weekly board, duels, friends and private leagues. */
 export default function FriendsScreen() {
   const palette = usePalette();
   const { isConfigured, account } = useAuth();
@@ -49,7 +49,7 @@ export default function FriendsScreen() {
       <Stack.Toolbar.Button icon="person.crop.circle" accessibilityLabel={t('Account & settings')} onPress={() => router.push('/you/account')} />
     </Stack.Toolbar>
   ) : (
-    <TabTitle title={t('Friends')} right={<ProfileButton />} />
+    <TabTitle title={t('Social')} right={<ProfileButton />} />
   );
 
   return (
@@ -60,7 +60,7 @@ export default function FriendsScreen() {
       keyboardShouldPersistTaps="handled">
       {header}
       {!isConfigured ? (
-        <EmptyState icon="people" title={t('Play with friends')} message={t('Friends needs sign-in, which isn’t set up in this build.')} />
+        <EmptyState icon="people" title={t('Play with friends')} message={t('Social needs sign-in, which isn’t set up in this build.')} />
       ) : !account ? (
         <View style={{ gap: 16 }}>
           <EmptyState

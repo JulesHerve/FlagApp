@@ -8,7 +8,8 @@ import { Button, Caption } from '@/components/ui';
 import { t } from '@/i18n';
 import { haptics } from '@/lib/haptics';
 import { LEAGUE_SUFFIXES, leagueName, NAME_ADJECTIVES, NAME_NOUNS, randomName, splitName } from '@/lib/social';
-import { createLeague, setDisplayName, useSocial } from '@/services/social';
+import { showMessage } from '@/services/dialogs';
+import { createLeague, setDisplayName, takeSocialError, useSocial } from '@/services/social';
 import { Fonts, usePalette } from '@/theme';
 
 /**
@@ -36,6 +37,7 @@ function DisplayName() {
     const saved = await setDisplayName(landed);
     setBusy(false);
     if (saved) router.back();
+    else showMessage(t('Your name wasn’t saved'), takeSocialError());
   };
 
   return (
@@ -82,6 +84,7 @@ function LeagueName() {
     const created = await createLeague(name);
     setBusy(false);
     if (created) router.replace({ pathname: '/friends/league/[id]', params: { id: created.id } });
+    else showMessage(t('Your league wasn’t saved'), takeSocialError());
   };
 
   return (

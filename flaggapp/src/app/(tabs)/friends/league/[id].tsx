@@ -26,7 +26,7 @@ export default function LeagueScreen() {
   }
 
   const isOwner = league.owner === uid;
-  const invite = () => void Share.share({ message: t('Join my Flag Hunter league “{name}”! In Friends, enter the code {code}.', { name: league.name, code: league.code }) });
+  const invite = () => void Share.share({ message: t('Join my Flag Hunter league “{name}”! In Social, enter the code {code}.', { name: league.name, code: league.code }) });
   const leave = async () => {
     const closes = isOwner || league.members.length <= 1;
     const ok = await confirmAction(

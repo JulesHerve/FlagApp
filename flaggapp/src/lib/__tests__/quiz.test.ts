@@ -1,6 +1,6 @@
 import {
   advance, answerChoice, answerTapped, answerTyped, answeredCount, correctCount, createQuiz, currentQuestion, isTypedAnswerExact,
-  answerHunt, defaultQuizConfig, giveUp, HUNT_TILES, huntSuggestions, huntTilesShown, mistakes, pickOptions, pickRegions, SPRINT_DURATION_MS, tick,
+  defaultQuizConfig, giveUp, mistakes, pickOptions, pickRegions, SPRINT_DURATION_MS, tick,
 } from '../quiz';
 import { seededRandom } from '../random';
 import { initialReviewState, ReviewGrade } from '../srs';
@@ -140,42 +140,8 @@ describe('quiz session', () => {
   });
 });
 
-describe('flag hunt and typed answers', () => {
+describe('typed answers', () => {
   const regions = ['A', 'B', 'C', 'D', 'E'].map((id) => makeRegion(id, { name: `Place ${id}`, flag: { asset: `X/${id}` } }));
-  const pack = makePack(regions);
-
-  test('each wrong guess turns over another tile, until the sixth', () => {
-    let state = createQuiz(pack, regions, defaultQuizConfig({ mode: 'hunt', questionCount: 1, retryMistakes: false }), {}, now, seededRandom(3n));
-    const question = currentQuestion(state)!;
-    expect([...question.tileOrder].sort()).toEqual([0, 1, 2, 3, 4, 5]);
-    expect(huntTilesShown(state)).toBe(1);
-    const wrong = regions.find((r) => r.id !== question.answer.id)!.name;
-    for (let i = 1; i < HUNT_TILES; i++) {
-      [state] = answerHunt(state, wrong);
-      expect(state.outcome).toBeNull();
-      expect(huntTilesShown(state)).toBe(i + 1);
-    }
-    const [last, review] = answerHunt(state, wrong);
-    expect(last.outcome?.kind).toBe('wrong');
-    expect(review!.grade).toBe(ReviewGrade.Again);
-  });
-
-  test('naming it early is a good review, late is hard', () => {
-    let state = createQuiz(pack, regions, defaultQuizConfig({ mode: 'hunt', questionCount: 1 }), {}, now, seededRandom(4n));
-    const answer = currentQuestion(state)!.answer.name;
-    const [early, goodReview] = answerHunt(state, answer);
-    expect(early.outcome?.kind).toBe('correct');
-    expect(goodReview!.grade).toBe(ReviewGrade.Good);
-    const wrong = regions.find((r) => r.name !== answer)!.name;
-    for (let i = 0; i < 3; i++) [state] = answerHunt(state, wrong);
-    expect(answerHunt(state, answer)[1]!.grade).toBe(ReviewGrade.Hard);
-  });
-
-  test('suggestions come from the pack', () => {
-    const state = createQuiz(pack, regions, defaultQuizConfig({ mode: 'hunt', questionCount: 1 }), {}, now, seededRandom(5n));
-    expect(huntSuggestions(state, 'place')).toHaveLength(5);
-    expect(huntSuggestions(state, 'place c')).toEqual(['Place C']);
-  });
 
   test('typing part of a name never answers by itself', () => {
     const islands = makeRegion('FK', { name: 'Falkland Islands' });

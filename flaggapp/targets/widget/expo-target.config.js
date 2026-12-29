@@ -1,8 +1,8 @@
-// The home-screen widgets (WidgetKit): Flag of the Day, Daily Streak and Flag Facts, linked into
+// The home-screen widgets (WidgetKit): Flag of the Day, Favourite Flags, Daily Streak and Flag Facts, linked into
 // the Xcode project by @bacons/apple-targets when you run `npx expo prebuild`. Flag of the Day's
 // flags and their order come from tools/widget_data.mjs (assets/flags.json and images.json), as
 // do Flag Facts' (assets/facts.json; its pictures are read from the app itself). Daily Streak
-// reads the days you practised from the app group set up in app.config.ts.
+// reads the days you practised, and Favourite Flags your favourites, from the app group set up in app.config.ts.
 /** @type {import('@bacons/apple-targets/app.plugin').ConfigFunction} */
 module.exports = (config) => ({
   type: 'widget',

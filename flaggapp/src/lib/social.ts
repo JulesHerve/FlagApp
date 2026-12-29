@@ -4,7 +4,7 @@ import { compareTuples, seededRandom, shuffled, type Random } from './random';
 import { Mastery, masteryOf } from './srs';
 
 /**
- * The pure parts of Friends: display names, friend and league codes, leaderboard weeks,
+ * The pure parts of the Social tab: display names, friend and league codes, leaderboard weeks,
  * duel rounds and the friends-only profile. Firestore lives in services/social.ts.
  */
 

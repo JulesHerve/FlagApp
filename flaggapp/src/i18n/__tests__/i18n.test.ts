@@ -126,7 +126,7 @@ describe.each(OTHERS)('the widgets in %s', (id) => {
   const words = read(`${widget}/assets/words-${id}.json`) as { words: Record<string, string>; names: Record<string, string>; facts: Record<string, [string, string, string]> };
 
   test('have every text in the Swift', () => {
-    const swift = ['DailyStreak', 'FlagOfTheDay', 'FlagFacts'].map((file) => fs.readFileSync(`${widget}/${file}.swift`, 'utf8')).join('\n');
+    const swift = ['DailyStreak', 'FlagOfTheDay', 'FavouriteFlags', 'FlagFacts'].map((file) => fs.readFileSync(`${widget}/${file}.swift`, 'utf8')).join('\n');
     const said = [...swift.matchAll(/Words\.say\(([^\n]*)/g)].flatMap(([, line]) => {
       const literals = line.match(/^(?:[\w. =]+\? )?("[^"]+")(?: : ("[^"]+"))?/);
       return literals ? literals.slice(1).filter(Boolean).map((text) => text.slice(1, -1)) : [];

@@ -5,6 +5,7 @@ import WidgetKit
 struct FlagHunterWidgets: WidgetBundle {
   var body: some Widget {
     FlagOfTheDayWidget()
+    FavouriteFlagsWidget()
     DailyStreakWidget()
     FlagFactsWidget()
   }

@@ -37,7 +37,7 @@ import { firebase } from './firebase';
  *   leagueCodes/{code}         → league, to join by code
  *   duels/{id}                 ten flags both friends play; each writes only their own score
  *
- * Everything here needs a signed-in account; signed out, the Friends tab explains why.
+ * Everything here needs a signed-in account; signed out, the Social tab explains why.
  */
 
 export interface Profile {
@@ -113,9 +113,15 @@ const DUEL_KEEP_MS = 14 * 86_400_000;
 
 const db = (): Firestore | null => firebase()?.db ?? null;
 const seconds = (ms: number) => Math.round(ms / 1000);
-const message = (error: unknown) => (error instanceof Error ? error.message : String(error));
+const message = (error: unknown) => {
+  // What Firestore says when the rules in the Firebase console are older than the app's.
+  if ((error as { code?: unknown } | null)?.code === 'permission-denied') {
+    return t('The server turned this down. Its rules need updating: publish the newest firestore.rules in Firebase.');
+  }
+  return error instanceof Error ? error.message : String(error);
+};
 
-/** Runs an action, keeping its error for the Friends tab instead of throwing. */
+/** Runs an action, keeping its error for the Social tab instead of throwing. */
 async function attempt<T>(action: () => Promise<T>): Promise<T | null> {
   try {
     useSocial.setState({ error: null });
@@ -127,6 +133,13 @@ async function attempt<T>(action: () => Promise<T>): Promise<T | null> {
 }
 
 export const clearSocialError = () => useSocial.setState({ error: null });
+
+/** The last error, for a screen that shows it itself: the Social tab won't show it again. */
+export function takeSocialError(): string {
+  const { error } = useSocial.getState();
+  clearSocialError();
+  return error ?? t('Check your connection and try again.');
+}
 
 // MARK: - Lifecycle
 
@@ -140,7 +153,7 @@ export function socialAccountChanged(uid: string | null): void {
   useSocial.setState({ uid, profile: null, friendships: [], names: {}, leagues: [], duels: [], error: null });
   const store = db();
   if (!uid || !store) return;
-  const onError = (error: Error) => useSocial.setState({ error: error.message });
+  const onError = (error: Error) => useSocial.setState({ error: message(error) });
 
   listeners.push(onSnapshot(doc(store, 'profiles', uid), (snapshot) => {
     const data = snapshot.data();
@@ -215,7 +228,7 @@ export function nameOf(uid: string): string {
 
 let claimingCode = false;
 
-/** Every player gets a friend code the first time they open Friends signed in. */
+/** Every player gets a friend code the first time they open Social signed in. */
 async function ensureFriendCode(uid: string): Promise<void> {
   const store = db();
   // The profile listener can fire twice (cache, then server) before the first claim lands.

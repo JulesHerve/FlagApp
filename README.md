@@ -325,7 +325,7 @@ flag → Learn), and on a tab's first page scrolls to the top.
   (counting up), the first six fanned out, *Unfold* for all of them (each on its own colour
   field; search, filter by depth), *Rarest flags you know* (the least-known
   flags you've got to Familiar or Mastered, from your answers) and progress by depth.
-- **Friends** (needs an account; `src/services/social.ts`, rules in `firestore.rules`):
+- **Social** (needs an account; `src/services/social.ts`, rules in `firestore.rules`):
   - **Display name**, from a wheel you spin (`src/components/NameWheel.tsx`, as often as you
     like). It picks from approved names (an adjective and a flag word, "Crimson Pennant"), so
     nothing rude reaches the leaderboard. League names are built from the same words. The word
@@ -340,7 +340,7 @@ flag → Learn), and on a tab's first page scrolls to the top.
     the Name. Both play the same ten flags, from the countries, islands, micronations and pirate
     packs (picked from a shared seed);
     most right wins, the faster round breaks a tie. Your turn, waiting and results are listed
-    on Friends.
+    on Social.
   - **Private leagues** of up to 30 players: a weekly board of their own, joined with a
     6-character code. The founder leaving closes the league.
   - **Profile, for friends only**: streak and best streak, flags learned this week, favourite
@@ -365,6 +365,10 @@ flag → Learn), and on a tab's first page scrolls to the top.
   than X%". It shows the same flag as Today: `tools/widget_data.mjs` exports the app's own
   daily order, the flag images and each flag's colours, and a test checks the two agree
   every day. Tapping it opens that flag in the app.
+- *Favourite Flags*: Flag of the Day's card with a heart in the top left corner, for the flags in
+  your favourites, a new one every ten minutes. They come in a mixed order that shows them all
+  before any comes back (`FavouriteOrder.swift`). The app shares the newest 1,000 through the app
+  group whenever they change; the pictures come from the app's bundle, as for Flag Facts.
 - *Flag Facts*: the flag across the top, running to the widget's edges, with its name and what
   it's of on the flag's main colour; in the wide one, side by side. Tap it and it turns over: the
   name, a small flag, and a fact about it. Tap again for another flag; there's a new one every
@@ -459,9 +463,6 @@ all of them. Stats and lists count it once.
   typos (but naming a *different* region, e.g. "Austria" for "Australia", is wrong)
 - **Find on Map**: see a flag, tap its region. Tiny countries get tappable markers. (Not
   in packs without a map, such as signal flags or royal standards.)
-- **Flag Hunt**: the flag is cut into six tiles and one shows to start. Type a guess (or tap
-  a suggestion from the pack); each wrong guess turns over another tile, until you name it
-  or the whole flag is showing. Naming it within two tiles counts as knowing it well.
 - The whole name, typed out, is accepted at once; shorter forms count when you press Check,
   so a keyboard suggestion can never answer for you.
 - A pack's *Learn* button opens one menu: Flashcards or a game mode, then 10 / 20 / all
@@ -506,7 +507,7 @@ their own set (Depth; Favourites; The rarest flags I know).
 **Sync**: when signed in, favourites, review progress, quiz history and achievements sync
 through Firestore and merge with what's already on the device. Rules are in
 `firestore.rules`, tested in the Firestore emulator by `tools/rules` (`npm install && npm
-test` there; needs Java). To try sign-in and Friends without a Firebase project, set
+test` there; needs Java). To try sign-in and Social without a Firebase project, set
 `EXPO_PUBLIC_FIREBASE_EMULATOR_HOST` (see `.env.example`) and run `npx firebase
 emulators:start --only auth,firestore` from the repo's root (`firebase.json`).
 
@@ -527,7 +528,7 @@ Full steps, a testing checklist and troubleshooting are in
 | Run in the Simulator or on your iPhone | `npx expo prebuild --platform ios --clean`, open `ios/FlagHunter.xcworkspace` in Xcode, set the Team, press Run |
 | Turn on sign-in and sync | Fill in the Firebase keys in `flaggapp/.env` |
 | Sign in with Apple | Apple Developer Program; remove `EXPO_PUBLIC_APPLE_SIGN_IN=off` from `.env` and prebuild again |
-| Checks | `npm test` (121 tests; `tools/rules` tests the Firestore rules), `npm run typecheck`, `npm run lint` |
+| Checks | `npm test` (120 tests; `tools/rules` tests the Firestore rules), `npm run typecheck`, `npm run lint` |
 | App Store | Xcode → Product → Archive, or `npx eas-cli@latest build --platform ios --profile production` (see [docs/app-store.md](docs/app-store.md)) |
 
 A free Apple account is enough for the Simulator, your own iPhone (apps last 7 days) and the
@@ -700,10 +701,10 @@ flaggapp/                 the Expo app
   eas.json                EAS build profiles (preview, production)
   .env.example            settings to copy into .env (Apple sign-in switch, Firebase, Google)
   plugins/                config plugin that drops Sign in with Apple for free Apple accounts
-  targets/widget/         the three home-screen widgets (SwiftUI/WidgetKit) and their flag data
+  targets/widget/         the four home-screen widgets (SwiftUI/WidgetKit) and their flag data
   assets/packs/           pack JSON, catalog, nicheness index (generated by tools/)
   assets/flags/           2,197 bundled flag PNGs, one folder per pack (generated by tools/)
-  src/app/                screens (Expo Router): tabs (Today, Learn, Atlas, Favourites, Friends), You,
+  src/app/                screens (Expo Router): tabs (Today, Learn, Atlas, Favourites, Social), You,
                           onboarding, pack and section pages, quiz, flashcards,
                           flag pages, share
   src/components/         map (SVG with pinch/pan/tap), flag images, specimens and depth
@@ -712,7 +713,7 @@ flaggapp/                 the Expo app
                           daily challenge, streaks, achievements, nicheness, map geometry,
                           favourites and depth, the Atlas's zoom levels, specimens
                           (tinctures, proportions, lookalikes, places), niches
-  src/services/           Firebase sign-in and sync, Friends, reminders, remote flags
+  src/services/           Firebase sign-in and sync, Social, reminders, remote flags
   src/i18n/               the app's languages: t(), and the translations
   src/state/              saved progress (zustand + AsyncStorage) and shared hooks
   src/data/               pack loading; generated/ holds the asset import tables
@@ -720,7 +721,7 @@ docs/                     setup guide (Xcode), App Store guide and screenshots, 
 tools/                    content pipeline (manifests, build_packs.py, rasterize_flags.mjs,
                           flag_signatures.mjs, widget_data.mjs, make_icons.mjs, build_languages.py with
                           languages/); rules/ tests firestore.rules in the emulator
-firestore.rules           Firestore security rules for synced data and Friends
+firestore.rules           Firestore security rules for synced data and Social
 firebase.json             Firebase CLI config: the rules, and the emulators for development
 ```
 
