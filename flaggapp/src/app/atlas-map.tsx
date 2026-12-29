@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Icon } from '@/components/Icon';
 import { MasteryLegend } from '@/components/MasteryLegend';
 import { PackMap } from '@/components/PackMap';
+import { closeScreen } from '@/components/navigation';
 import { CloseButton } from '@/components/SheetButtons';
 import { EmptyState } from '@/components/ui';
 import { loadPack, showsMap } from '@/data/catalog';
@@ -38,7 +39,7 @@ export default function AtlasMapScreen() {
         options={nativeChrome ? { title: pack.title } : {
           title: pack.title,
           headerLeft: () => (
-            <Pressable onPress={() => router.back()} accessibilityRole="button" hitSlop={10}>
+            <Pressable onPress={closeScreen} accessibilityRole="button" hitSlop={10}>
               <Text style={{ color: palette.link, fontFamily: Fonts.semibold, fontSize: 17 }}>{t('Close')}</Text>
             </Pressable>
           ),

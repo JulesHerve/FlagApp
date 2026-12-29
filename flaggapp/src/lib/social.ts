@@ -1,5 +1,6 @@
 import type { DirectoryFlag } from './directory';
 import type { ReviewRecord } from './records';
+import { isRude } from './rudeWords';
 import { compareTuples, seededRandom, shuffled, type Random } from './random';
 import { Mastery, masteryOf } from './srs';
 
@@ -52,15 +53,19 @@ export function randomName(random: Random = Math.random): string {
   return makeName(pick(NAME_ADJECTIVES), pick(NAME_NOUNS));
 }
 
-/** League names are a display name and one of these: "Crimson Pennant Club". */
-export const LEAGUE_SUFFIXES = ['Club', 'Crew', 'League', 'Society', 'Squad'] as const;
+// MARK: - League names
 
-export const leagueName = (adjective: string, noun: string, suffix: string) => `${adjective} ${noun} ${suffix}`;
+/** The founder types a league's name. firestore.rules has the same limits. */
+export const LEAGUE_NAME_MIN = 2;
+export const LEAGUE_NAME_MAX = 30;
 
-export function isApprovedLeagueName(name: unknown): name is string {
-  if (typeof name !== 'string') return false;
-  const space = name.lastIndexOf(' ');
-  return (LEAGUE_SUFFIXES as readonly string[]).includes(name.slice(space + 1)) && splitName(name.slice(0, space)) != null;
+/** What's typed, as it's saved: no spaces at the ends, and one at a time in between. */
+export const tidyLeagueName = (text: string) => text.replace(/\s+/g, ' ').trim();
+
+/** Whether a tidied name can be used, and if not, why. */
+export function checkLeagueName(name: string): 'ok' | 'length' | 'rude' {
+  if (name.length < LEAGUE_NAME_MIN || name.length > LEAGUE_NAME_MAX) return 'length';
+  return isRude(name) ? 'rude' : 'ok';
 }
 
 // MARK: - Codes

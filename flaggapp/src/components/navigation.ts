@@ -1,3 +1,5 @@
+import { router } from 'expo-router';
+
 import { nativeChrome } from '@/lib/nativeChrome';
 import { Fonts, usePalette } from '@/theme';
 
@@ -14,6 +16,15 @@ export function useStackOptions() {
     headerLargeTitleStyle: { fontFamily: Fonts.display, color: palette.text },
     contentStyle: { backgroundColor: palette.background },
   };
+}
+
+/**
+ * Closes a sheet or full-screen page. Back to what's under it, or to Today when nothing is:
+ * a widget or a link can open a page before the rest of the app.
+ */
+export function closeScreen() {
+  if (router.canGoBack()) router.back();
+  else router.replace('/');
 }
 
 /**

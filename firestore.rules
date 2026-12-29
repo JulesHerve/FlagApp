@@ -29,11 +29,10 @@ service cloud.firestore {
       return name is string && name.size() <= 30 && name.split(' ').size() == 2
         && approvedWords(name.split(' ')[0], name.split(' ')[1]);
     }
-    // League names are a display name and a suffix: "Crimson Pennant Club".
-    function approvedLeagueName(name) {
-      return name is string && name.size() <= 40 && name.split(' ').size() == 3
-        && approvedWords(name.split(' ')[0], name.split(' ')[1])
-        && name.split(' ')[2] in ['Club', 'Crew', 'League', 'Society', 'Squad'];
+    // A league's founder types its name: 2 to 30 characters on one line. Only members see it.
+    // (The app also refuses rude words: src/lib/rudeWords.ts.)
+    function validLeagueName(name) {
+      return name is string && name.matches('.{2,30}') && name.trim() == name;
     }
     function friendshipID(a, b) { return a < b ? a + '_' + b : b + '_' + a; }
     function areFriends(a, b) {
@@ -112,7 +111,7 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['name', 'code', 'owner', 'members', 'createdAt'])
         && request.resource.data.owner == request.auth.uid
         && request.resource.data.members == [request.auth.uid]
-        && approvedLeagueName(request.resource.data.name);
+        && validLeagueName(request.resource.data.name);
       allow update: if signedIn() && onlyChanges(['members'])
         && request.resource.data.members.size() <= 30
         && (

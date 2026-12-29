@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Icon } from '@/components/Icon';
 import { ModeIcon } from '@/components/QuizParts';
 import { Button, EmptyState, Screen, Section, SegmentedControl, Separator, ToggleRow } from '@/components/ui';
+import { closeScreen } from '@/components/navigation';
 import { CloseButton } from '@/components/SheetButtons';
 import { loadPack } from '@/data/catalog';
 import { t } from '@/i18n';
@@ -52,7 +53,7 @@ export default function QuizSetupScreen() {
         options={nativeChrome ? { title: pack.title } : {
           title: pack.title,
           headerLeft: () => (
-            <Pressable onPress={() => router.back()} accessibilityRole="button" hitSlop={10}>
+            <Pressable onPress={closeScreen} accessibilityRole="button" hitSlop={10}>
               <Text style={{ color: palette.link, fontFamily: Fonts.semibold, fontSize: 17 }}>{t('Cancel')}</Text>
             </Pressable>
           ),

@@ -1,6 +1,6 @@
 # Flag Hunter Privacy Policy
 
-_Last updated: 27 December 2026_
+_Last updated: 29 December 2026_
 
 Flag Hunter is a flag-learning app. This policy explains what data it handles and why.
 
@@ -23,7 +23,7 @@ If you choose to sign in with Apple, Google or email, we use Google Firebase to:
   - your **friend code**;
   - your **friends** and friend requests;
   - how many flags you **learned each week**, shown on the weekly leaderboard with your display name;
-  - the **private leagues** you start or join;
+  - the **private leagues** you start or join, and the names you give them (only their members see them);
   - your **duels** and their scores;
   - a **profile that only your friends can see**: your streak, mastery counts, rarest badges,
     favourite region and flag passport stamps.

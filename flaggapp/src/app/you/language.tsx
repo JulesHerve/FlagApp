@@ -14,7 +14,7 @@ export default function LanguageScreen() {
   const options: { id: LanguageSetting; title: string }[] = [{ id: 'system', title: t('Same as this device') }, ...LANGUAGES];
   return (
     <Screen>
-      <Section footer={t('Display names and league names stay in English, so they look the same to everyone.')}>
+      <Section footer={t('Display names stay in English, so they look the same to everyone.')}>
         {options.map(({ id, title }, i) => (
           <View key={id} accessible accessibilityRole="radio" accessibilityLabel={title} accessibilityState={{ checked: chosen === id }} onAccessibilityTap={() => setLanguage(id)}>
             {i > 0 && <Separator />}

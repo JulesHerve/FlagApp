@@ -28,6 +28,9 @@ startCrashReports();
 SplashScreen.preventAutoHideAsync().catch(() => {});
 configureNotifications();
 
+// A widget or a link opens its page over the tabs, so closing it always leads into the app.
+export const unstable_settings = { initialRouteName: '(tabs)' };
+
 function RootLayout() {
   const t = useT();
   const scheme = useScheme();

@@ -13,7 +13,7 @@ import type { DirectoryFlag } from '@/lib/directory';
 import { nichePacks } from '@/lib/niches';
 import type { GameMode } from '@/lib/quiz';
 import {
-  DUEL_LENGTH, DUEL_NICHES, earnsStamp, FRIEND_CODE_LENGTH, isApprovedLeagueName, isApprovedName, LEAGUE_CODE_LENGTH, makeCode,
+  DUEL_LENGTH, DUEL_NICHES, earnsStamp, FRIEND_CODE_LENGTH, checkLeagueName, isApprovedName, LEAGUE_CODE_LENGTH, makeCode,
   masteryCounts, pairID, pickDuel, rarestBadges, weekID, weeklyLearned,
   type DuelScore, type MasteryCounts,
 } from '@/lib/social';
@@ -395,7 +395,7 @@ function leagueFromData(id: string, data: DocumentData): League | null {
 export async function createLeague(name: string): Promise<League | null> {
   const store = db();
   const uid = useSocial.getState().uid;
-  if (!store || !uid || !isApprovedLeagueName(name)) return null;
+  if (!store || !uid || checkLeagueName(name) !== 'ok') return null;
   return attempt(async () => {
     const leagueRef = doc(collection(store, 'leagues'));
     for (let tries = 0; tries < 5; tries++) {

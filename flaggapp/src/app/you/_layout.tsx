@@ -1,8 +1,8 @@
-import { router, Stack } from 'expo-router';
+import { Stack } from 'expo-router';
 import { Pressable, Text } from 'react-native';
 
 import { keyedByLanguage } from '@/components/KeyedByLanguage';
-import { useStackOptions } from '@/components/navigation';
+import { closeScreen, useStackOptions } from '@/components/navigation';
 import { useT } from '@/i18n';
 import { nativeChrome } from '@/lib/nativeChrome';
 import { Fonts, usePalette } from '@/theme';
@@ -12,7 +12,7 @@ function DoneText() {
   const t = useT();
   const palette = usePalette();
   return (
-    <Pressable onPress={() => router.back()} accessibilityRole="button" hitSlop={10}>
+    <Pressable onPress={closeScreen} accessibilityRole="button" hitSlop={10}>
       <Text style={{ color: palette.link, fontFamily: Fonts.semibold, fontSize: 17 }}>{t('Done')}</Text>
     </Pressable>
   );

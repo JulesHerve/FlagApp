@@ -231,7 +231,7 @@ Work through this on an iPhone, with a **Release** build or TestFlight. ★ mark
       see the same result.
 - [ ] Learn a flag (right twice in a row): the leaderboard goes up on both devices, under
       *Everyone* and *Friends*.
-- [ ] Start a league, join it with its code from the other account, then leave it.
+- [ ] ★ Start a league with a name you type (a rude word is refused), join it with its code from the other account, then leave it.
 - [ ] *Remove friend*: the profile and duels go from both devices.
 
 **You, and Account & settings**
@@ -243,13 +243,14 @@ Work through this on an iPhone, with a **Release** build or TestFlight. ★ mark
 - [ ] *Daily reminder*: turn it on for a few minutes from now, and it arrives.
 - [ ] Sign in with Apple, with Google (if set up) and with email; sign out; *Sync now*.
 - [ ] ★ There's no *Restore purchases* or *Go deeper* row any more.
-- [ ] *Privacy Policy*, *Terms of Use* and *Support* open. The policy should be dated 27 December
+- [ ] *Privacy Policy*, *Terms of Use* and *Support* open. The policy should be dated 29 December
       2026; an older date means the 1.2 branch isn't merged yet.
 - [ ] *Delete account* on the second account: it disappears from the first one's friends.
 
 **Widgets** (part 4)
 
-- [ ] Flag of the Day (small and medium): the same flag as Today; tapping opens its page.
+- [ ] Flag of the Day (small and medium): the same flag as Today; tapping opens its page. ★ Do it
+      with the app fully closed too: ✕ goes to Today.
 - [ ] Daily Streak (small and medium): turns to *Done* after a round.
 - [ ] ★ Favourite Flags, **small** and **medium**: the heart in the corner, only your favourites, and
       another one after ten minutes. Add and remove a favourite in the app: the widget follows.
@@ -264,7 +265,7 @@ Work through this on an iPhone, with a **Release** build or TestFlight. ★ mark
 - [ ] The smallest iPhone you can find (or an iPhone SE in the Simulator), and large text
       (Settings → Accessibility → Display & Text Size).
 
-Automated checks, in `flaggapp/`: `npm test` (120 tests), `npm run typecheck`, `npm run lint`. The
+Automated checks, in `flaggapp/`: `npm test` (122 tests), `npm run typecheck`, `npm run lint`. The
 Firestore rules have their own, in `tools/rules/` (`npm install && npm test`; needs Java).
 
 ## 9. Getting new versions of the code

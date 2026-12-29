@@ -7,7 +7,6 @@ import { flagDirectory } from '@/data/directory';
 import { t } from '@/i18n';
 import { AdaptiveDaily, recentDays, streakSummary } from '@/lib/daily';
 import { levelForScore, NICHE_INFO } from '@/lib/niche';
-import { GAME_MODE_INFO } from '@/lib/quiz';
 import { dayNumber } from '@/lib/random';
 import { useNow } from '@/state/hooks';
 import { useLaunch } from '@/state/launch';
@@ -21,8 +20,8 @@ import { Button, SegmentedControl } from './ui';
 /** Streak goals, for "4 more days to a 7-day streak". */
 const STREAK_MILESTONES = [3, 7, 14, 30, 50, 100, 200, 365, 500, 1000];
 
-/** The current streak, front and centre: today's status, your best, and the last 7 days. */
-export function StreakHero({ compact = false }: { compact?: boolean }) {
+/** The current streak, front and centre: your best, the last 7 days, and (on You) today's status. */
+export function StreakHero({ compact = false, showStatus = true }: { compact?: boolean; showStatus?: boolean }) {
   const palette = usePalette();
   const now = useNow();
   const results = useAppStore((s) => s.results);
@@ -70,12 +69,12 @@ export function StreakHero({ compact = false }: { compact?: boolean }) {
           );
         })}
       </View>
-      <View style={styles.inline}>
+      {showStatus && <View style={styles.inline}>
         <View style={[styles.statusDot, { backgroundColor: streak.practisedToday ? palette.tintFill : palette.fill }]}>
           <Icon name={streak.practisedToday ? 'checkmark' : 'flame'} size={10} color={streak.practisedToday ? palette.onTint : palette.secondaryText} />
         </View>
         <Text style={{ color: palette.secondaryText, fontFamily: Fonts.medium, fontSize: 14, flexShrink: 1 }}>{status}</Text>
-      </View>
+      </View>}
     </View>
   );
 }
@@ -93,14 +92,7 @@ export function DailyChallengeCard() {
   const normalDepth = AdaptiveDaily.depth(results, now);
   const depth = hard ? AdaptiveDaily.hardDepth(normalDepth) : normalDepth;
   const level = levelForScore(depth);
-  const mode = AdaptiveDaily.mode(now, hard);
   const info = NICHE_INFO[level];
-  // Which packs today's flags come from, without loading them until you play.
-  const packCount = useMemo(
-    () => new Set(AdaptiveDaily.pick(flagDirectory.flags, depth, now).asked.map((f) => f.p)).size,
-    [depth, today], // eslint-disable-line react-hooks/exhaustive-deps
-  );
-
   const start = () => {
     const round = AdaptiveDaily.build(flagDirectory.flags, depth, now, loadPack, hard);
     if (round.config.questionCount === 0) return;
@@ -112,15 +104,9 @@ export function DailyChallengeCard() {
 
   return (
     <View style={styles.card}>
-      <View style={{ gap: 4 }}>
-        <View style={styles.header}>
-          <Text style={[styles.title, { color: palette.text, flex: 1 }]}>{t('Daily challenge')}</Text>
-          <NicheBadge level={level} compact />
-        </View>
-        <View style={styles.inline}>
-          <Icon name={GAME_MODE_INFO[mode].icon} size={14} color={palette.secondaryText} />
-          <Text style={{ color: palette.secondaryText, fontFamily: Fonts.body, fontSize: 14 }}>{t('10 flags from {packCount} packs · {title}', { packCount, title: GAME_MODE_INFO[mode].title })}</Text>
-        </View>
+      <View style={styles.header}>
+        <Text style={[styles.title, { color: palette.text, flex: 1 }]}>{t('Daily challenge')}</Text>
+        <NicheBadge level={level} compact />
       </View>
 
       <SegmentedControl
@@ -148,7 +134,7 @@ export function DailyChallengeCard() {
       )}
 
       <View style={[styles.divider, { backgroundColor: palette.separator }]} />
-      <StreakHero />
+      <StreakHero showStatus={false} />
     </View>
   );
 }

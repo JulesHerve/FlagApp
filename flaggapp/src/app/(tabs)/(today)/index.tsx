@@ -1,4 +1,4 @@
-import { router, Stack } from 'expo-router';
+import { router } from 'expo-router';
 import { useMemo } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -47,36 +47,23 @@ export default function TodayScreen() {
     : null;
 
   return (
+    <View style={{ flex: 1, backgroundColor: palette.background }}>
     <ScrollView
-      style={{ flex: 1, backgroundColor: palette.background }}
-      // iOS: under the native bar, which insets the page. Elsewhere the page adds the safe
-      // area itself, so the date sits right under the status bar.
+      style={{ flex: 1 }}
+      // No navigation bar, so the date and title sit right under the status bar. iOS insets the
+      // page for that (and the tab bar) itself; elsewhere the page adds the safe area.
       contentInsetAdjustmentBehavior={nativeChrome ? 'automatic' : 'never'}
       scrollIndicatorInsets={nativeChrome ? undefined : { top: insets.top }}
-      contentContainerStyle={[styles.page, !nativeChrome && { paddingTop: insets.top + 4 }]}>
-      {nativeChrome ? (
-        <>
-          {/* The large title "Today" is the navigation bar's; Settings and You are its buttons. */}
-          <Stack.Toolbar placement="right">
-            <Stack.Toolbar.Button icon="trophy" accessibilityLabel={t('Your streak, achievements and stats')} onPress={() => router.push('/you')} />
-            <Stack.Toolbar.Button icon="person.crop.circle" accessibilityLabel={t('Account & settings')} onPress={() => router.push('/you/account')} />
-          </Stack.Toolbar>
-          <View style={styles.header}>
-            <Mono style={{ flex: 1 }}>{date}</Mono>
-            <StreakPill />
-          </View>
-        </>
-      ) : (
-        <View style={styles.header}>
-          <View style={{ flex: 1 }}>
-            <Mono>{date}</Mono>
-            <Display style={{ fontSize: 34, lineHeight: 38 }}>{t('Today')}</Display>
-          </View>
-          <StreakPill />
-          <StatsButton />
-          <ProfileButton />
+      contentContainerStyle={[styles.page, { paddingTop: nativeChrome ? 4 : insets.top + 4 }]}>
+      <View style={styles.header}>
+        <View style={{ flex: 1 }}>
+          <Mono>{date}</Mono>
+          <Display style={{ fontSize: 34, lineHeight: 38 }}>{t('Today')}</Display>
         </View>
-      )}
+        <StreakPill />
+        <StatsButton />
+        <ProfileButton />
+      </View>
 
       {specimen && (
         <View style={{ gap: 10 }}>
@@ -136,6 +123,9 @@ export default function TodayScreen() {
         <Caption>{t('Pick some niches to get a few of their flags here every day.')}</Caption>
       )}
     </ScrollView>
+    {/* Keeps the page from running under the clock as it scrolls. After it, so iOS still finds the page to scroll. */}
+    <View pointerEvents="none" style={[styles.statusBar, { height: insets.top, backgroundColor: palette.background }]} />
+    </View>
   );
 }
 
@@ -160,6 +150,7 @@ function StreakPill() {
 
 const styles = StyleSheet.create({
   page: { paddingHorizontal: 16, paddingBottom: 32, gap: 12 },
+  statusBar: { position: 'absolute', top: 0, left: 0, right: 0 },
   header: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 2 },
   card: { borderRadius: 20, borderWidth: 1, overflow: 'hidden' },
   note: { fontFamily: Fonts.body, fontSize: 14, lineHeight: 19, paddingHorizontal: 4 },

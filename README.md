@@ -328,7 +328,7 @@ flag → Learn), and on a tab's first page scrolls to the top.
 - **Social** (needs an account; `src/services/social.ts`, rules in `firestore.rules`):
   - **Display name**, from a wheel you spin (`src/components/NameWheel.tsx`, as often as you
     like). It picks from approved names (an adjective and a flag word, "Crimson Pennant"), so
-    nothing rude reaches the leaderboard. League names are built from the same words. The word
+    nothing rude reaches the leaderboard. The word
     lists are in `src/lib/social.ts` and `firestore.rules`, which refuses any other name; a test
     keeps them the same.
   - **Weekly leaderboard**: flags learned this week (a flag counts the first time it becomes
@@ -342,7 +342,8 @@ flag → Learn), and on a tab's first page scrolls to the top.
     most right wins, the faster round breaks a tie. Your turn, waiting and results are listed
     on Social.
   - **Private leagues** of up to 30 players: a weekly board of their own, joined with a
-    6-character code. The founder leaving closes the league.
+    6-character code. The founder types its name (2 to 30 characters, checked for rude words by
+    `src/lib/rudeWords.ts`); leaving closes the league.
   - **Profile, for friends only**: streak and best streak, flags learned this week, favourite
     region (the pack you know best beyond the countries), mastery counts, three rarest badges
     and a **flag passport** with a stamp for every pack where you know five flags (or all of a
@@ -381,8 +382,8 @@ flag → Learn), and on a tab's first page scrolls to the top.
 **Languages**: English, French, Spanish, German and Portuguese (Brazil): every screen, quiz,
 achievement and message, flag and place names, the notes and the widgets with their facts. The
 app follows the phone's language; **You → Account & settings → Language** changes it on the spot.
-Typed answers count in the app's language and in English. Display names and league names stay
-in English, because `firestore.rules` only accepts names from its lists.
+Typed answers count in the app's language and in English. Display names stay in English,
+because `firestore.rules` only accepts names from its lists.
 
 - The English text is the key: `t('Next')`, or `msg('Next')` for text outside a function.
   Translations are in `flaggapp/src/i18n/ui/<language>.json`; a missing one shows in English,
@@ -528,7 +529,7 @@ Full steps, a testing checklist and troubleshooting are in
 | Run in the Simulator or on your iPhone | `npx expo prebuild --platform ios --clean`, open `ios/FlagHunter.xcworkspace` in Xcode, set the Team, press Run |
 | Turn on sign-in and sync | Fill in the Firebase keys in `flaggapp/.env` |
 | Sign in with Apple | Apple Developer Program; remove `EXPO_PUBLIC_APPLE_SIGN_IN=off` from `.env` and prebuild again |
-| Checks | `npm test` (120 tests; `tools/rules` tests the Firestore rules), `npm run typecheck`, `npm run lint` |
+| Checks | `npm test` (122 tests; `tools/rules` tests the Firestore rules), `npm run typecheck`, `npm run lint` |
 | App Store | Xcode → Product → Archive, or `npx eas-cli@latest build --platform ios --profile production` (see [docs/app-store.md](docs/app-store.md)) |
 
 A free Apple account is enough for the Simulator, your own iPhone (apps last 7 days) and the

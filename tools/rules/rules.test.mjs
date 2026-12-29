@@ -59,8 +59,11 @@ await check('top 10', getDocs(query(collection(C, 'weeks/w1/scores'), orderBy('s
 await check('rank count', getCountFromServer(query(collection(C, 'weeks/w1/scores'), where('score', '>', 12))), true);
 
 // Leagues
-await check('create league', setDoc(doc(A, 'leagues/L1'), { name: 'Crimson Pennant Club', code: 'K7PQ2M', owner: 'alice', members: ['alice'], createdAt: 1 }), true);
-await check('bad league name', setDoc(doc(A, 'leagues/L2'), { name: 'Rude Word Club', code: 'K7PQ2N', owner: 'alice', members: ['alice'], createdAt: 1 }), false);
+await check('create league', setDoc(doc(A, 'leagues/L1'), { name: 'Família & Friends 🏴 2026', code: 'K7PQ2M', owner: 'alice', members: ['alice'], createdAt: 1 }), true);
+for (const [why, name] of [['too long', 'x'.repeat(31)], ['too short', 'x'], ['blank', '   '], ['two lines', 'Our\nleague'], ['spaces at the ends', ' Our league '], ['not text', 42]]) {
+  await check(`league name: ${why}`, setDoc(doc(A, 'leagues/L2'), { name, code: 'K7PQ2N', owner: 'alice', members: ['alice'], createdAt: 1 }), false);
+}
+await check('longest league name', setDoc(doc(A, 'leagues/L3'), { name: 'x'.repeat(30), code: 'K7PQ2P', owner: 'alice', members: ['alice'], createdAt: 1 }), true);
 await check('league code', setDoc(doc(A, 'leagueCodes/K7PQ2M'), { leagueID: 'L1', owner: 'alice' }), true);
 await check('look up league code', getDoc(doc(C, 'leagueCodes/K7PQ2M')), true);
 await check('outsider reads league', getDoc(doc(C, 'leagues/L1')), false);

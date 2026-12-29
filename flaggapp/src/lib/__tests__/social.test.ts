@@ -1,8 +1,8 @@
 import { ACHIEVEMENTS } from '../achievements';
 import type { ReviewRecord } from '../records';
 import {
-  BADGE_RARITY, CODE_ALPHABET, duelWinner, earnsStamp, formatCode, isApprovedLeagueName, isApprovedName, LEAGUE_SUFFIXES,
-  makeCode, masteryCounts, NAME_ADJECTIVES, NAME_NOUNS, normaliseCode, pairID, pickDuel, randomName, rarestBadges,
+  BADGE_RARITY, CODE_ALPHABET, duelWinner, earnsStamp, formatCode, checkLeagueName, isApprovedName, LEAGUE_NAME_MAX, LEAGUE_NAME_MIN,
+  makeCode, masteryCounts, NAME_ADJECTIVES, NAME_NOUNS, normaliseCode, pairID, pickDuel, randomName, tidyLeagueName, rarestBadges,
   weekID, weekNumber, weekStart, weeklyLearned,
 } from '../social';
 import { initialReviewState } from '../srs';
@@ -28,12 +28,6 @@ describe('display names', () => {
     for (let i = 0; i < 50; i++) expect(isApprovedName(randomName())).toBe(true);
   });
 
-  it('names leagues with a suffix', () => {
-    expect(isApprovedLeagueName('Crimson Pennant Club')).toBe(true);
-    expect(isApprovedLeagueName('Crimson Pennant')).toBe(false);
-    expect(isApprovedLeagueName('Crimson Pennant Gang')).toBe(false);
-  });
-
   it('has no duplicates, and every name fits the 30-character limit', () => {
     expect(new Set(NAME_ADJECTIVES).size).toBe(NAME_ADJECTIVES.length);
     expect(new Set(NAME_NOUNS).size).toBe(NAME_NOUNS.length);
@@ -50,7 +44,29 @@ describe('display names', () => {
     };
     expect(list('adjective in')).toEqual([...NAME_ADJECTIVES]);
     expect(list('noun in')).toEqual([...NAME_NOUNS]);
-    expect(list("name.split(' ')[2] in")).toEqual([...LEAGUE_SUFFIXES]);
+  });
+});
+
+describe('league names', () => {
+  it('takes what people type, tidied', () => {
+    expect(tidyLeagueName('  The   Smiths ')).toBe('The Smiths');
+    for (const name of ['The Smiths', 'Form 7B', 'Família & Co.', 'Scunthorpe United', 'Essex Class!', 'Moby Dickens', 'A B C', 'Sussex 1955', 'Bite Club', 'Cono Sur', 'Los Zorras', 'Bass Classes', '国旗部']) {
+      expect([name, checkLeagueName(name)]).toEqual([name, 'ok']);
+    }
+  });
+
+  it('refuses names that are too short, too long or rude', () => {
+    expect(checkLeagueName('')).toBe('length');
+    expect(checkLeagueName('A')).toBe('length');
+    expect(checkLeagueName('x'.repeat(31))).toBe('length');
+    for (const name of ['Shit Club', 'The SHITS', 'sh1t', 's h i t', 's.h.i.t. club', 'Enculé', 'Scheiße!', 'Los cabrones', 'a$$hole']) {
+      expect([name, checkLeagueName(name)]).toEqual([name, 'rude']);
+    }
+  });
+
+  it('has the same limits as firestore.rules', () => {
+    const rules = readFileSync(`${__dirname}/../../../../firestore.rules`, 'utf8');
+    expect(rules).toContain(`name.matches('.{${LEAGUE_NAME_MIN},${LEAGUE_NAME_MAX}}')`);
   });
 });
 

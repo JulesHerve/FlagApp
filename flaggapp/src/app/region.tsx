@@ -10,6 +10,7 @@ import { NicheSummary } from '@/components/NicheViews';
 import { AddToShelfButton } from '@/components/ShelfButton';
 import { Mono } from '@/components/Specimen';
 import { EmptyState, Section, Separator, ValueRow } from '@/components/ui';
+import { closeScreen } from '@/components/navigation';
 import { CloseButton } from '@/components/SheetButtons';
 import { catalog, catalogEntry, findRegion, loadPack, regionKey } from '@/data/catalog';
 import { directoryFlag, flagDirectory, flagShape, flagSignatures, packsWithFlag } from '@/data/directory';
@@ -49,7 +50,7 @@ export default function RegionScreen() {
     .map((id) => catalogEntry(id))
     .filter((e): e is NonNullable<typeof e> => e != null);
   const openPack = (id: string) => {
-    router.dismissAll();
+    if (router.canDismiss()) router.dismissAll();
     router.navigate({ pathname: '/learn/pack/[id]', params: { id } });
   };
 
@@ -69,7 +70,7 @@ export default function RegionScreen() {
         options={nativeChrome ? { headerTitle: () => <Mono>{number ?? ''}</Mono> } : {
           headerTitle: () => <Mono>{number ?? ''}</Mono>,
           headerLeft: () => (
-            <Pressable onPress={() => router.back()} accessibilityRole="button" accessibilityLabel={t('Close')} hitSlop={10} style={[styles.headerButton, { backgroundColor: palette.card, borderColor: palette.separator }]}>
+            <Pressable onPress={closeScreen} accessibilityRole="button" accessibilityLabel={t('Close')} hitSlop={10} style={[styles.headerButton, { backgroundColor: palette.card, borderColor: palette.separator }]}>
               <Icon name="xmark" size={14} color={palette.text} />
             </Pressable>
           ),
