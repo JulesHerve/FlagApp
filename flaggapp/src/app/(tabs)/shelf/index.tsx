@@ -1,18 +1,18 @@
-import { router, Stack } from 'expo-router';
+import { router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, useWindowDimensions, View } from 'react-native';
 
 import { FlagFan, FoldAwayButton } from '@/components/FlagFan';
 import { CountUp } from '@/components/QuizParts';
+import { GlassIconButton } from '@/components/Glass';
 import { Icon } from '@/components/Icon';
 import { ProfileButton } from '@/components/ProfileButton';
 import { Chip, DepthBar, DepthTag, LEVEL_TAGS, LevelTag, Mono } from '@/components/Specimen';
-import { TabTitle } from '@/components/TabTitle';
-import { Button, ProgressBar, Screen, Section, Separator } from '@/components/ui';
+import { TabScreen } from '@/components/TabTitle';
+import { Button, ProgressBar, Section, Separator } from '@/components/ui';
 import { flagDirectory, knownFlags, shelfFlags } from '@/data/directory';
 import { ColourTile } from '@/components/ColourField';
 import { fold } from '@/lib/answerMatcher';
-import { nativeChrome } from '@/lib/nativeChrome';
 import { levelOf, matchesName, shelfDepth, shelfSummary } from '@/lib/directory';
 import { formatCount, NICHE_INFO, NICHE_LEVELS, NicheLevel } from '@/lib/niche';
 import { nicheSummary } from '@/lib/niches';
@@ -53,26 +53,15 @@ export default function ShelfScreen() {
   const share = () => router.push('/share-shelf');
 
   return (
-    <Screen>
-      {nativeChrome ? (
-        <Stack.Toolbar placement="right">
-          <Stack.Toolbar.Button icon="square.and.arrow.up" accessibilityLabel={t('Share your favourites')} onPress={share} />
-          <Stack.Toolbar.Button icon="person.crop.circle" accessibilityLabel={t('Account & settings')} onPress={() => router.push('/you/account')} />
-        </Stack.Toolbar>
-      ) : (
-        <TabTitle
-          title={t('Favourites')}
-          right={
-            <>
-              <Pressable onPress={share} accessibilityRole="button" accessibilityLabel={t('Share your favourites')} hitSlop={10} style={[styles.round, { backgroundColor: palette.card, borderColor: palette.separator }]}>
-                <Icon name="share" size={18} color={palette.text} />
-              </Pressable>
-              <ProfileButton />
-            </>
-          }
-        />
-      )}
-
+    <TabScreen
+      title={t('Favourites')}
+      right={
+        <>
+          <GlassIconButton icon="share" label={t('Share your favourites')} onPress={share} size={44} iconSize={18} />
+          <ProfileButton />
+        </>
+      }
+      contentContainerStyle={styles.page}>
       <View style={[styles.depthCard, { backgroundColor: Tinctures.or }]}>
         <View style={styles.depthTop}>
           <Mono style={{ color: Tinctures.sable, opacity: 0.6, fontSize: 13 }}>{t('Your depth')}</Mono>
@@ -215,12 +204,12 @@ export default function ShelfScreen() {
           );
         })}
       </Section>
-    </Screen>
+    </TabScreen>
   );
 }
 
 const styles = StyleSheet.create({
-  round: { width: 44, height: 44, borderRadius: 22, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  page: { padding: 16, paddingBottom: 48, gap: 4 },
   depthCard: { borderRadius: 20, padding: 18, gap: 14, marginBottom: 20 },
   depthTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   depthMiddle: { flexDirection: 'row', alignItems: 'flex-end', gap: 12 },

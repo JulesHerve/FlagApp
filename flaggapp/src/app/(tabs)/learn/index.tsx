@@ -1,14 +1,14 @@
-import { router, Stack } from 'expo-router';
+import { router } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, TextInput, useWindowDimensions, View } from 'react-native';
+import { Pressable, StyleSheet, Text, TextInput, useWindowDimensions, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { FlagCard } from '@/components/FlagCard';
 import { FlagImage } from '@/components/FlagImage';
 import { Icon } from '@/components/Icon';
 import { PackRow } from '@/components/PackRow';
 import { ProfileButton } from '@/components/ProfileButton';
-import { Mono } from '@/components/Specimen';
-import { TabTitle } from '@/components/TabTitle';
+import { TabScreen } from '@/components/TabTitle';
 import { Caption, Section, Separator } from '@/components/ui';
 import { catalogEntries, catalogEntry } from '@/data/catalog';
 import { CATEGORIES, categoryFlags, categoryLearned, categoryPacks, type CategoryID } from '@/data/learnCategories';
@@ -42,7 +42,9 @@ export default function LearnScreen() {
   const palette = usePalette();
   const { width } = useWindowDimensions();
   const [query, setQuery] = useState('');
-  const [searching, setSearching] = useState(false);
+  const [pageHeight, setPageHeight] = useState(0);
+  // On iOS the page runs on under the tab bar.
+  const tabBar = useSafeAreaInsets().bottom * (nativeChrome ? 1 : 0);
   const progress = usePackProgress();
   const cardWidth = (Math.min(width, 700) - 32 - 10) / 2;
 
@@ -52,48 +54,11 @@ export default function LearnScreen() {
   const learned = (item: CategoryID) => categoryLearned(item, progress);
 
   return (
-    <ScrollView
-      style={{ flex: 1, backgroundColor: palette.background }}
-      contentContainerStyle={styles.page}
-      contentInsetAdjustmentBehavior="automatic"
-      keyboardShouldPersistTaps="handled">
-      {nativeChrome ? (
-        <>
-          {/* iOS: the system search bar (pull down to reveal it) and the You button, in the navigation bar. */}
-          <Stack.SearchBar
-            placeholder={t('Search a flag, place or pack')}
-            autoCapitalize="none"
-            onChangeText={(event) => setQuery(event.nativeEvent.text)}
-            onCancelButtonPress={() => setQuery('')}
-          />
-          <Stack.Toolbar placement="right">
-            <Stack.Toolbar.Button icon="person.crop.circle" accessibilityLabel={t('Account & settings')} onPress={() => router.push('/you/account')} />
-          </Stack.Toolbar>
-        </>
-      ) : (
-        <TabTitle
-          title={t('Learn')}
-          right={
-            <>
-              <Pressable
-                onPress={() => {
-                  setSearching(!searching);
-                  setQuery('');
-                }}
-                accessibilityRole="button"
-                accessibilityLabel={searching ? t('Close search') : t('Search a flag, place or pack')}
-                hitSlop={6}
-                style={({ pressed }) => [styles.round, { backgroundColor: searching ? palette.tintFill : palette.card, borderColor: searching ? palette.tintFill : palette.separator, opacity: pressed ? 0.6 : 1 }]}>
-                <Icon name={searching ? 'xmark' : 'magnifier'} size={18} color={searching ? palette.onTint : palette.text} />
-              </Pressable>
-              <ProfileButton />
-            </>
-          }
-        />
-      )}
-
-      {!nativeChrome && searching && (
-        <View style={[styles.search, { backgroundColor: palette.card, borderColor: palette.separator }]}>
+    <TabScreen
+      title={t('Learn')}
+      right={<ProfileButton />}
+      below={
+        <View style={[styles.search, { backgroundColor: palette.card }]}>
           <Icon name="magnifier" size={16} color={palette.secondaryText} />
           <TextInput inputAccessoryViewID={KEYBOARD_BAR}
             value={query}
@@ -102,14 +67,20 @@ export default function LearnScreen() {
             placeholderTextColor={palette.secondaryText}
             style={[styles.searchInput, { color: palette.text }]}
             clearButtonMode="while-editing"
-            autoFocus
+            autoCapitalize="none"
             autoCorrect={false}
             spellCheck={false}
+            returnKeyType="search"
             accessibilityLabel={t('Search a flag, place or pack')}
           />
         </View>
-      )}
-
+      }
+      onLayout={(event) => setPageHeight(event.nativeEvent.layout.height)}
+      contentContainerStyle={[styles.page, !needle && { gap: 6, paddingVertical: 10, minHeight: Math.floor(pageHeight - tabBar) }]}
+      // The kinds of flag fill the page exactly, so it holds still. It only scrolls for search
+      // results, or when large text makes the rows taller than the screen.
+      alwaysBounceVertical={needle !== ''}
+      automaticallyAdjustKeyboardInsets={needle !== ''}>
       {needle ? (
         <>
           {packResults.length > 0 && (
@@ -134,34 +105,29 @@ export default function LearnScreen() {
           )}
         </>
       ) : (
-        <>
-          <View>
-            <Mono style={{ fontSize: 13, marginBottom: 6 }}>{t('Browse')}</Mono>
-            {CATEGORIES.map((item) => {
-              const share = learned(item.id);
-              return (
-                <View key={item.id}>
-                  {/* The divider doubles as the category's progress: Sable for the part you've learned. */}
-                  <View style={[styles.divider, { backgroundColor: palette.separator }]}>
-                    <View style={{ width: `${Math.round(share * 100)}%`, height: 2, backgroundColor: palette.ink }} />
-                  </View>
-                  <Pressable
-                    onPress={() => router.push({ pathname: '/learn/category/[id]', params: { id: item.id } })}
-                    accessibilityRole="button"
-                    accessibilityLabel={t.n('{title}, {n} pack, {percent} percent learned', '{title}, {n} packs, {percent} percent learned', categoryPacks[item.id].length, { title: item.title, percent: Math.round(share * 100) })}
-                    style={({ pressed }) => [styles.categoryRow, { opacity: pressed ? 0.6 : 1 }]}>
-                    <FlagStack flags={categoryFlags[item.id]} />
-                    <Text style={[styles.categoryName, { color: palette.text }]} numberOfLines={2}>{item.title}</Text>
-                    <Text style={[styles.count, { color: palette.secondaryText }]}>{categoryPacks[item.id].length}</Text>
-                    <Icon name="chevronRight" size={13} color={palette.tertiaryText} />
-                  </Pressable>
-                </View>
-              );
-            })}
-          </View>
-        </>
+        CATEGORIES.map((item) => {
+          const share = learned(item.id);
+          return (
+            <Pressable
+              key={item.id}
+              onPress={() => router.push({ pathname: '/learn/category/[id]', params: { id: item.id } })}
+              accessibilityRole="button"
+              accessibilityLabel={t.n('{title}, {n} pack, {percent} percent learned', '{title}, {n} packs, {percent} percent learned', categoryPacks[item.id].length, { title: item.title, percent: Math.round(share * 100) })}
+              style={({ pressed }) => [styles.category, { backgroundColor: palette.card, borderColor: palette.separator, opacity: pressed ? 0.6 : 1 }]}>
+              <FlagStack flags={categoryFlags[item.id]} />
+              <Text style={[styles.categoryName, { color: palette.text }]} numberOfLines={2}>{item.title}</Text>
+              <View style={[styles.count, { backgroundColor: palette.tintFill }]}>
+                <Text maxFontSizeMultiplier={1.4} style={[styles.countText, { color: palette.onTint }]}>{categoryPacks[item.id].length}</Text>
+              </View>
+              {/* Along the bottom: how much of it you've learned. */}
+              <View style={[styles.learned, { backgroundColor: palette.fill }]}>
+                <View style={{ width: `${Math.round(share * 100)}%`, height: '100%', backgroundColor: palette.tintFill }} />
+              </View>
+            </Pressable>
+          );
+        })
       )}
-    </ScrollView>
+    </TabScreen>
   );
 }
 
@@ -170,8 +136,8 @@ function FlagStack({ flags }: { flags: DirectoryFlag[] }) {
   return (
     <View style={styles.stack} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
       {flags.map((flag, i) => (
-        <View key={flag.a} style={[styles.stackFlag, { marginLeft: i === 0 ? 0 : -4, zIndex: 3 - i }]}>
-          <FlagImage flag={{ asset: flag.a }} width={20} height={14} cornerRadius={0} />
+        <View key={flag.a} style={[styles.stackFlag, { marginLeft: i === 0 ? 0 : -8, zIndex: 3 - i }]}>
+          <FlagImage flag={{ asset: flag.a }} width={30} height={20} cornerRadius={0} />
         </View>
       ))}
     </View>
@@ -180,20 +146,18 @@ function FlagStack({ flags }: { flags: DirectoryFlag[] }) {
 
 const styles = StyleSheet.create({
   page: { padding: 16, paddingBottom: 32, gap: 14 },
-  round: { width: 44, height: 44, borderRadius: 22, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
-  search: { flexDirection: 'row', alignItems: 'center', gap: 8, borderRadius: 14, borderWidth: 1, paddingHorizontal: 14 },
+  search: { flexDirection: 'row', alignItems: 'center', gap: 8, borderRadius: 14, paddingHorizontal: 14 },
   searchInput: { flex: 1, fontFamily: Fonts.body, fontSize: 16, paddingVertical: 11 },
   heading: { fontFamily: Fonts.bold, fontSize: 22, letterSpacing: -0.4 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
-  divider: { height: 2, borderRadius: 1, overflow: 'hidden' },
-  categoryRow: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 14, minHeight: 58 },
-  categoryName: { flex: 1, fontFamily: Fonts.bold, fontSize: 18, letterSpacing: -0.3 },
-  count: { fontFamily: Fonts.semibold, fontSize: 13, fontVariant: ['tabular-nums'] },
-  stack: { flexDirection: 'row', width: 64 },
+  category: { flex: 1, minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 14, paddingHorizontal: 14, paddingVertical: 2, borderRadius: 16, borderWidth: 1, overflow: 'hidden' },
+  categoryName: { flex: 1, fontFamily: Fonts.bold, fontSize: 18, lineHeight: 21, letterSpacing: -0.3 },
+  count: { minWidth: 34, height: 26, borderRadius: 13, paddingHorizontal: 9, alignItems: 'center', justifyContent: 'center' },
+  countText: { fontFamily: Fonts.bold, fontSize: 14, fontVariant: ['tabular-nums'] },
+  learned: { position: 'absolute', left: 0, right: 0, bottom: 0, height: 4 },
+  stack: { flexDirection: 'row', width: 83 },
   stackFlag: {
     backgroundColor: '#FFFFFF', padding: 1.5,
     shadowColor: '#000000', shadowOpacity: 0.15, shadowRadius: 2, shadowOffset: { width: 0, height: 1 }, elevation: 1,
   },
-  back: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start' },
-  categoryTitle: { fontFamily: Fonts.bold, fontSize: 28, letterSpacing: -0.8 },
 });

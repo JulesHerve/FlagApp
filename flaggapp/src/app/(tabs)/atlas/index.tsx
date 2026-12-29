@@ -1,4 +1,4 @@
-import { router, Stack } from 'expo-router';
+import { router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, useWindowDimensions, View } from 'react-native';
 
@@ -10,12 +10,11 @@ import { MasteryLegend } from '@/components/MasteryLegend';
 import { PackMap } from '@/components/PackMap';
 import { ProfileButton } from '@/components/ProfileButton';
 import { Chip, Mono } from '@/components/Specimen';
-import { TabTitle } from '@/components/TabTitle';
+import { TabScreen } from '@/components/TabTitle';
 import { Button, Caption, Separator } from '@/components/ui';
 import { catalog, catalogEntry, loadPack, showsMap } from '@/data/catalog';
 import { directoryFlag, flagDirectory } from '@/data/directory';
 import { fold } from '@/lib/answerMatcher';
-import { nativeChrome } from '@/lib/nativeChrome';
 import { ATLAS_TIERS, atlasPacks, learnedByPack, packsByLearned, type AtlasTier } from '@/lib/atlas';
 import { matchesName, type DirectoryFlag } from '@/lib/directory';
 import { placeOf } from '@/lib/specimen';
@@ -71,19 +70,7 @@ export default function AtlasScreen() {
   };
 
   return (
-    <ScrollView
-      style={{ flex: 1, backgroundColor: palette.background }}
-      contentContainerStyle={styles.page}
-      contentInsetAdjustmentBehavior="automatic"
-      scrollEnabled={scrollEnabled}
-      keyboardShouldPersistTaps="handled">
-      {nativeChrome ? (
-        <Stack.Toolbar placement="right">
-          <Stack.Toolbar.Button icon="person.crop.circle" accessibilityLabel={t('Account & settings')} onPress={() => router.push('/you/account')} />
-        </Stack.Toolbar>
-      ) : (
-        <TabTitle title={t('Atlas')} right={<ProfileButton />} />
-      )}
+    <TabScreen title={t('Atlas')} right={<ProfileButton />} contentContainerStyle={styles.page} scrollEnabled={scrollEnabled}>
       <View style={styles.depthHeader}>
         <Mono style={{ fontSize: 13 }}>{t('Zoom level')}</Mono>
         <Text style={{ fontFamily: Fonts.semibold, fontSize: 13, color: palette.secondaryText }}>{t('{known} of {total} learned', { known: totalLearned, total: totalFlags })}</Text>
@@ -169,7 +156,7 @@ export default function AtlasScreen() {
           {packID ? <PackAtlas key={packID} packID={packID} onTouchingMap={(touching) => setScrollEnabled(!touching)} /> : <Caption>{t('No maps at this level yet.')}</Caption>}
         </>
       )}
-    </ScrollView>
+    </TabScreen>
   );
 }
 

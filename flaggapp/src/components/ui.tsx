@@ -78,7 +78,11 @@ export function Row({ title, subtitle, icon, iconColor, leading, trailing, onPre
   const content = (
     <View style={styles.row}>
       {leading ? <View style={styles.rowIcon}>{leading}</View> : null}
-      {!leading && icon && <Icon name={icon} size={20} color={iconColor ?? (destructive ? palette.danger : palette.tint)} style={styles.rowIcon} />}
+      {!leading && icon && (iconColor || destructive ? (
+        <View style={styles.rowTile}><Icon name={icon} size={20} color={iconColor ?? palette.danger} /></View>
+      ) : (
+        <View style={[styles.rowTile, { backgroundColor: palette.tintFill }]}><Icon name={icon} size={17} color={palette.onTint} /></View>
+      ))}
       <View style={{ flex: 1 }}>
         {children ?? (
           <>
@@ -218,7 +222,7 @@ export function ProgressBar({ value, color, height = 4, style }: { value: number
       style={[{ height, borderRadius: height / 2, backgroundColor: palette.fill, overflow: 'hidden' }, style]}
       accessibilityRole="progressbar"
       accessibilityValue={{ min: 0, max: 100, now: Math.round(fraction * 100) }}>
-      <View style={{ width: `${fraction * 100}%`, height, backgroundColor: color ?? palette.tint }} />
+      <View style={{ width: `${fraction * 100}%`, height, backgroundColor: color ?? palette.tintFill }} />
     </View>
   );
 }
@@ -240,8 +244,8 @@ export function SegmentedControl<T extends string | number>({ options, value, on
             onPress={() => onChange(option.value)}
             accessibilityRole="tab"
             accessibilityState={{ selected }}
-            style={[styles.segment, selected && { backgroundColor: palette.card, shadowOpacity: 0.12 }]}>
-            <Text style={{ color: palette.text, fontFamily: selected ? Fonts.semibold : Fonts.body, fontSize: 14 }}>{option.label}</Text>
+            style={[styles.segment, selected && { backgroundColor: palette.tintFill, shadowOpacity: 0.12 }]}>
+            <Text style={{ color: selected ? palette.onTint : palette.text, fontFamily: selected ? Fonts.semibold : Fonts.body, fontSize: 14 }}>{option.label}</Text>
           </Pressable>
         );
       })}
@@ -284,6 +288,7 @@ const styles = StyleSheet.create({
   sectionFooterView: { marginHorizontal: 16, marginTop: 6 },
   row: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingVertical: 12, minHeight: 48 },
   rowIcon: { marginRight: 12 },
+  rowTile: { width: 32, height: 32, borderRadius: 10, marginRight: 12, alignItems: 'center', justifyContent: 'center' },
   rowTitle: { fontFamily: Fonts.body, fontSize: 16 },
   rowSubtitle: { fontFamily: Fonts.body, fontSize: 13, marginTop: 2 },
   button: { borderRadius: 999, paddingVertical: 15, paddingHorizontal: 20, alignItems: 'center', justifyContent: 'center' },

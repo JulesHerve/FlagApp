@@ -1,7 +1,6 @@
 import { router } from 'expo-router';
 import { useMemo } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ColourFieldCard } from '@/components/ColourField';
 import { GlassIconButton } from '@/components/Glass';
@@ -9,15 +8,14 @@ import { FlagCard } from '@/components/FlagCard';
 import { Icon } from '@/components/Icon';
 import { ProfileButton, StatsButton } from '@/components/ProfileButton';
 import { AddToShelfButton } from '@/components/ShelfButton';
-import { Display, Mono } from '@/components/Specimen';
 import { LeaderboardCard } from '@/components/Social';
+import { TabScreen } from '@/components/TabTitle';
 import { DailyChallengeCard } from '@/components/TodayCards';
 import { Caption } from '@/components/ui';
 import { catalog, catalogEntry, dailyFlags } from '@/data/catalog';
 import { flagDirectory } from '@/data/directory';
 import { locale, t } from '@/i18n';
 import { flagOfTheDay, streakSummary } from '@/lib/daily';
-import { nativeChrome } from '@/lib/nativeChrome';
 import { dexNumber } from '@/lib/directory';
 import { nicheFeed, nichePacks } from '@/lib/niches';
 import { placeOf } from '@/lib/specimen';
@@ -31,7 +29,6 @@ const packsByNiche = nichePacks(catalog);
 /** Today: your streak, the flag of the day on its own colour, the daily challenge, and picks from your niches. */
 export default function TodayScreen() {
   const palette = usePalette();
-  const insets = useSafeAreaInsets();
   const { width: windowWidth } = useWindowDimensions();
   const now = useNow();
   const niches = useAppStore((s) => s.niches) ?? [];
@@ -47,24 +44,17 @@ export default function TodayScreen() {
     : null;
 
   return (
-    <View style={{ flex: 1, backgroundColor: palette.background }}>
-    <ScrollView
-      style={{ flex: 1 }}
-      // No navigation bar, so the date and title sit right under the status bar. iOS insets the
-      // page for that (and the tab bar) itself; elsewhere the page adds the safe area.
-      contentInsetAdjustmentBehavior={nativeChrome ? 'automatic' : 'never'}
-      scrollIndicatorInsets={nativeChrome ? undefined : { top: insets.top }}
-      contentContainerStyle={[styles.page, { paddingTop: nativeChrome ? 4 : insets.top + 4 }]}>
-      <View style={styles.header}>
-        <View style={{ flex: 1 }}>
-          <Mono>{date}</Mono>
-          <Display style={{ fontSize: 34, lineHeight: 38 }}>{t('Today')}</Display>
-        </View>
-        <StreakPill />
-        <StatsButton />
-        <ProfileButton />
-      </View>
-
+    <TabScreen
+      title={t('Today')}
+      eyebrow={date}
+      right={
+        <>
+          <StreakPill />
+          <StatsButton />
+          <ProfileButton />
+        </>
+      }
+      contentContainerStyle={styles.page}>
       {specimen && (
         <View style={{ gap: 10 }}>
           <Pressable
@@ -122,10 +112,7 @@ export default function TodayScreen() {
       ) : (
         <Caption>{t('Pick some niches to get a few of their flags here every day.')}</Caption>
       )}
-    </ScrollView>
-    {/* Keeps the page from running under the clock as it scrolls. After it, so iOS still finds the page to scroll. */}
-    <View pointerEvents="none" style={[styles.statusBar, { height: insets.top, backgroundColor: palette.background }]} />
-    </View>
+    </TabScreen>
   );
 }
 
@@ -141,17 +128,15 @@ function StreakPill() {
     <View
       accessible
       accessibilityLabel={streak.practisedToday ? t.n('{n}-day streak', '{n}-day streak', streak.current) : t.n('{n}-day streak. Play today to keep it', '{n}-day streak. Play today to keep it', streak.current)}
-      style={[styles.streakPill, { backgroundColor: lit ? palette.tintFill : palette.card, borderColor: lit ? palette.tintFill : palette.separator }]}>
-      <Icon name="flame" size={17} color={lit ? palette.onTint : palette.secondaryText} />
-      <Text maxFontSizeMultiplier={1.6} style={{ fontFamily: Fonts.bold, fontSize: 18, color: lit ? palette.onTint : palette.text, fontVariant: ['tabular-nums'] }}>{streak.current}</Text>
+      style={[styles.streakPill, { backgroundColor: lit ? palette.onBar : palette.card, borderColor: lit ? palette.onBar : palette.separator }]}>
+      <Icon name="flame" size={17} color={lit ? palette.bar : palette.secondaryText} />
+      <Text maxFontSizeMultiplier={1.6} style={{ fontFamily: Fonts.bold, fontSize: 18, color: lit ? palette.bar : palette.text, fontVariant: ['tabular-nums'] }}>{streak.current}</Text>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  page: { paddingHorizontal: 16, paddingBottom: 32, gap: 12 },
-  statusBar: { position: 'absolute', top: 0, left: 0, right: 0 },
-  header: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 2 },
+  page: { paddingHorizontal: 16, paddingTop: 14, paddingBottom: 32, gap: 12 },
   card: { borderRadius: 20, borderWidth: 1, overflow: 'hidden' },
   note: { fontFamily: Fonts.body, fontSize: 14, lineHeight: 19, paddingHorizontal: 4 },
   actions: { flexDirection: 'row', alignItems: 'center', gap: 10 },

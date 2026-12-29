@@ -56,6 +56,9 @@ export interface Palette {
   onInk: string;
   /** A soft accent background. */
   blush: string;
+  /** The bar at the top of each tab: Or with Sable text in light mode, Sable with Or text in dark. */
+  bar: string;
+  onBar: string;
 }
 
 const light: Palette = {
@@ -78,6 +81,8 @@ const light: Palette = {
   ink: Tinctures.sable,
   onInk: Tinctures.white,
   blush: Tinctures.blush,
+  bar: Tinctures.or,
+  onBar: Tinctures.sable,
 };
 
 const dark: Palette = {
@@ -100,6 +105,8 @@ const dark: Palette = {
   ink: Tinctures.paper,
   onInk: Tinctures.sable,
   blush: '#3A3320',
+  bar: Tinctures.sable,
+  onBar: Tinctures.or,
 };
 
 export type Appearance = 'system' | 'light' | 'dark';

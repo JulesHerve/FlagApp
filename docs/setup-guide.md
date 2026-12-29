@@ -113,8 +113,8 @@ the next streak goal and *Practise today*. Play anything in the app and it updat
 for another flag. Press and hold it → **Edit Widget** to choose a category. Use a Release build to
 see all the flags; a Debug build only has Flag of the Day's 365.
 
-**Favourite Flags** is the fourth, small or medium: Flag of the Day's look with a heart in the top
-left corner, showing only your favourites, a new one every ten minutes. iOS decides exactly when a
+**Favourite Flags** is the fourth, small or medium: Flag of the Day's look with a thin line around
+the edge (yellow, or black on pale flags), showing only your favourites, a new one every ten minutes. iOS decides exactly when a
 widget redraws, so a change can come a little late. It needs the app group too, and a Release build.
 
 To work on the widget itself: in Xcode's scheme menu (next to ▶) choose **FlagOfTheDay**,
@@ -199,6 +199,8 @@ Work through this on an iPhone, with a **Release** build or TestFlight. ★ mark
 
 **Today**
 
+- [ ] ★ On all five tabs the title is level with the buttons, in a yellow bar that also fills the area
+      behind the clock (black with yellow text in dark mode).
 - [ ] The flag of the day, *Add to favourites* and share.
 - [ ] ★ The daily challenge: play **Normal**, then **Hard** (every answer typed). Each gets a ✓ and
       says *Come back tomorrow!*; the streak goes up by one, not two.
@@ -209,6 +211,8 @@ Work through this on an iPhone, with a **Release** build or TestFlight. ★ mark
 
 **Learn**
 
+- [ ] ★ The search box is always there, and the eight kinds of flag fill the page without scrolling
+      (search results do scroll).
 - [ ] Search for "ohio" and "brittany" (flags) and "japan" (a pack).
 - [ ] ★ **Nothing is locked**: open a pack of every kind, such as Japan — Prefectures, a signal
       flag pack and Royal & Presidential Standards. No prices and no *Unlock* anywhere.
@@ -257,7 +261,7 @@ Work through this on an iPhone, with a **Release** build or TestFlight. ★ mark
 - [ ] Flag of the Day (small and medium): the same flag as Today; tapping opens its page. ★ Do it
       with the app fully closed too: ✕ goes to Today.
 - [ ] Daily Streak (small and medium): turns to *Done* after a round.
-- [ ] ★ Favourite Flags, **small** and **medium**: the heart in the corner, only your favourites, and
+- [ ] ★ Favourite Flags, **small** and **medium**: a thin line around the edge, only your favourites, and
       another one after ten minutes. Add and remove a favourite in the app: the widget follows.
       Tapping opens that flag. With no favourites it asks you to add some.
 - [ ] ★ Flag Facts, **small** and **medium**: tap for the fact, tap for the next flag. Go through

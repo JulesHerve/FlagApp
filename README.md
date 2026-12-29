@@ -18,14 +18,15 @@ throughout (see *Design system* below). Flags are shown as catalogue specimens w
 the widget put the flag on a *colour field*: its own main colour, with white or ink text.
 
 **On iPhone the frame is native**, following Apple's Human Interface Guidelines: the system
-tab bar (it shrinks while you scroll down), navigation bars with large titles that fold away as
-you scroll, toolbar buttons and the system search bar (Learn), ✕ and ✓ buttons in sheets, and
+tab bar (it shrinks while you scroll down), navigation bars on the pages you open from
+a tab, ✕ and ✓ buttons in sheets, and
 long-press previews with a menu on packs. Built with Xcode 26 or later, these are drawn in
 **Liquid Glass**, as are the controls that float over content (the map's zoom buttons, the
 quiz's top bar, via `expo-glass-effect`), and on iOS 26 the app's own buttons, filter chips
 and the round share button (prominent ones tinted Or). Content itself (cards, flags, answer
-buttons) keeps the Flag Hunter look and Bricolage everywhere. Android and the web keep the custom tab bar and
-in-page titles. The switch is `src/lib/nativeChrome.ts`; the pieces are `src/app/(tabs)/_layout.tsx`
+buttons) keeps the Flag Hunter look and Bricolage everywhere. Each tab's first page starts with the same yellow bar
+(Sable with yellow text in dark mode): title and buttons on one line, and Learn's search box
+(`TabScreen` in `src/components/TabTitle.tsx`). Android and the web keep the custom tab bar. The switch is `src/lib/nativeChrome.ts`; the pieces are `src/app/(tabs)/_layout.tsx`
 (tab bar), `src/components/navigation.ts` (bars), `src/components/SheetButtons.tsx` and
 `src/components/Glass.tsx`.
 
@@ -366,7 +367,7 @@ flag → Learn), and on a tab's first page scrolls to the top.
   than X%". It shows the same flag as Today: `tools/widget_data.mjs` exports the app's own
   daily order, the flag images and each flag's colours, and a test checks the two agree
   every day. Tapping it opens that flag in the app.
-- *Favourite Flags*: Flag of the Day's card with a heart in the top left corner, for the flags in
+- *Favourite Flags*: Flag of the Day's card with a thin line around the edge, for the flags in
   your favourites, a new one every ten minutes. They come in a mixed order that shows them all
   before any comes back (`FavouriteOrder.swift`). The app shares the newest 1,000 through the app
   group whenever they change; the pictures come from the app's bundle, as for Flag Facts.

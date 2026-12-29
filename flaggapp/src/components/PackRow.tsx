@@ -28,7 +28,7 @@ export function PackRow({ entry, progress }: { entry: CatalogEntry; progress?: n
         <Text style={[styles.title, { color: entry.available ? palette.text : palette.secondaryText }]}>{entry.title}</Text>
         {entry.subtitle ? <Text style={{ color: palette.secondaryText, fontFamily: Fonts.body, fontSize: 14 }} numberOfLines={2}>{entry.subtitle}</Text> : null}
         {entry.available ? (
-          <ProgressBar value={progress ?? 0} color={palette.ink} height={4} style={{ marginTop: 2 }} />
+          <ProgressBar value={progress ?? 0} height={4} style={{ marginTop: 2 }} />
         ) : (
           <View style={[styles.soon, { backgroundColor: palette.fill }]}>
             <Text style={{ color: palette.secondaryText, fontSize: 12, fontFamily: Fonts.semibold }}>{t('Coming soon')}</Text>

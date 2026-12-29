@@ -1,6 +1,6 @@
-import { router, Stack } from 'expo-router';
+import { router } from 'expo-router';
 import { useState, type ReactNode } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, Share, StyleSheet, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, Pressable, Share, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useShallow } from 'zustand/react/shallow';
 
 import { Icon } from '@/components/Icon';
@@ -8,10 +8,9 @@ import { KEYBOARD_BAR } from '@/components/KeyboardBar';
 import { ProfileButton } from '@/components/ProfileButton';
 import { Avatar, initials, LeaderboardList, resetsIn, useLeaderboard } from '@/components/Social';
 import { Mono } from '@/components/Specimen';
-import { TabTitle } from '@/components/TabTitle';
+import { TabScreen } from '@/components/TabTitle';
 import { Button, Caption, EmptyState, Row, Section, SegmentedControl, Separator } from '@/components/ui';
 import { t } from '@/i18n';
-import { nativeChrome } from '@/lib/nativeChrome';
 import { GAME_MODE_INFO } from '@/lib/quiz';
 import { duelWinner, formatCode, FRIEND_CODE_LENGTH, LEAGUE_CODE_LENGTH, normaliseCode } from '@/lib/social';
 import { useAuth } from '@/services/auth';
@@ -44,21 +43,8 @@ export default function FriendsScreen() {
   const palette = usePalette();
   const { isConfigured, account } = useAuth();
 
-  const header = nativeChrome ? (
-    <Stack.Toolbar placement="right">
-      <Stack.Toolbar.Button icon="person.crop.circle" accessibilityLabel={t('Account & settings')} onPress={() => router.push('/you/account')} />
-    </Stack.Toolbar>
-  ) : (
-    <TabTitle title={t('Social')} right={<ProfileButton />} />
-  );
-
   return (
-    <ScrollView
-      style={{ flex: 1, backgroundColor: palette.background }}
-      contentContainerStyle={styles.page}
-      contentInsetAdjustmentBehavior="automatic"
-      keyboardShouldPersistTaps="handled">
-      {header}
+    <TabScreen title={t('Social')} right={<ProfileButton />} contentContainerStyle={styles.page}>
       {!isConfigured ? (
         <EmptyState icon="people" title={t('Play with friends')} message={t('Social needs sign-in, which isn’t set up in this build.')} />
       ) : !account ? (
@@ -67,7 +53,7 @@ export default function FriendsScreen() {
       ) : (
         <SignedIn />
       )}
-    </ScrollView>
+    </TabScreen>
   );
 }
 

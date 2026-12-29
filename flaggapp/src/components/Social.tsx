@@ -77,8 +77,8 @@ export function LeaderboardList({ board, loading, emptyText }: { board: Leaderbo
         style={[styles.boardRow, isMe && { backgroundColor: palette.tintFill }]}
         accessible
         accessibilityLabel={t.n('{rank}, {name}, {n} flag', '{rank}, {name}, {n} flags', entry.score, { rank: ordinal(entry.rank), name: isMe ? t('you') : entry.name })}>
-        <View style={[styles.rank, medal && !isMe && { backgroundColor: palette.ink }]}>
-          <Text style={[styles.rankText, { color: isMe ? palette.onTint : medal ? palette.onInk : palette.secondaryText }]}>{entry.rank}</Text>
+        <View style={[styles.rank, medal && !isMe && { backgroundColor: palette.tintFill }]}>
+          <Text style={[styles.rankText, { color: isMe || medal ? palette.onTint : palette.secondaryText }]}>{entry.rank}</Text>
         </View>
         <Text style={[styles.boardName, { color: isMe ? palette.onTint : palette.text }]} numberOfLines={1}>
           {entry.name}{isMe ? ` (${t('you')})` : ''}

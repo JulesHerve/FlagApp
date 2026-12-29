@@ -1,7 +1,7 @@
 import SwiftUI
 import WidgetKit
 
-// Favourite Flags: Flag of the Day's card with a heart on it, for the flags you've added to your
+// Favourite Flags: Flag of the Day's card with a thin line around it, for the flags you've added to your
 // favourites, a new one every ten minutes. The app shares the list (src/services/widgets.ts).
 
 // MARK: - Data
@@ -49,22 +49,16 @@ struct FavouriteProvider: TimelineProvider {
 
 private let favouriteInk = Color(red: 0x14 / 255, green: 0x13 / 255, blue: 0x12 / 255)
 
-/// The heart in the top left corner: white on ink, so it shows on any flag.
-struct FavouriteHeart: View {
-  @Environment(\.widgetRenderingMode) private var renderingMode
+/// The one difference from Flag of the Day: a thin line around the edge. Yellow, or ink on the
+/// pale colours where yellow wouldn't show.
+struct FavouriteBackground: View {
+  let flag: DailyFlag?
 
   var body: some View {
-    let heart = Image(systemName: "heart.fill")
-      .font(.system(size: 10, weight: .bold))
-      .frame(width: 22, height: 22)
-    if renderingMode.isTinted {
-      // One tint: a filled circle would hide the heart.
-      heart.background(Circle().stroke(lineWidth: 1))
-    } else {
-      heart
-        .foregroundStyle(.white)
-        .background(Circle().fill(favouriteInk))
-        .overlay(Circle().stroke(Color.white, lineWidth: 1.5))
+    let line = flag?.inkText == true ? favouriteInk : Color(hex: "FFD21E")
+    ZStack {
+      flag?.fieldColour ?? favouriteInk
+      ContainerRelativeShape().strokeBorder(line, lineWidth: 4)
     }
   }
 }
@@ -76,19 +70,12 @@ struct FavouriteFlagsView: View {
     if let flag = entry.flag {
       FlagCard(flag: flag)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .overlay(alignment: .topLeading) {
-          FavouriteHeart()
-            .offset(x: -10, y: -10)
-            .accessibilityLabel(Words.say("Favourite"))
-        }
+        .accessibilityHint(Words.say("Favourite"))
     } else {
-      VStack(alignment: .leading, spacing: 8) {
-        FavouriteHeart()
-        Text(Words.say("Add favourites in Flag Hunter to see them here."))
-          .font(.system(size: 13, weight: .semibold))
-          .foregroundStyle(.white)
-      }
-      .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+      Text(Words.say("Add favourites in Flag Hunter to see them here."))
+        .font(.system(size: 13, weight: .semibold))
+        .foregroundStyle(.white)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     }
   }
 }
@@ -97,7 +84,7 @@ struct FavouriteFlagsWidget: Widget {
   var body: some WidgetConfiguration {
     StaticConfiguration(kind: "FavouriteFlags", provider: FavouriteProvider()) { entry in
       FavouriteFlagsView(entry: entry)
-        .containerBackground(for: .widget) { entry.flag.map { $0.fieldColour } ?? favouriteInk }
+        .containerBackground(for: .widget) { FavouriteBackground(flag: entry.flag) }
     }
     .configurationDisplayName("Favourite Flags")
     .description("The flags in your favourites, a new one every ten minutes.")

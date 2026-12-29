@@ -148,11 +148,9 @@
   "{n} colecciones · {learned} % aprendido"
  ],
  "Search a flag, place or pack": "Buscar una bandera, un lugar o una colección",
- "Close search": "Cerrar la búsqueda",
  "Packs": "Colecciones",
  "Flags": "Banderas",
  "No flags match “{query}”.": "Ninguna bandera coincide con «{query}».",
- "Browse": "Explorar",
  "{title}, {n} pack, {percent} percent learned": [
   "{title}, {n} colección, {percent} por ciento aprendido",
   "{title}, {n} colecciones, {percent} por ciento aprendido"

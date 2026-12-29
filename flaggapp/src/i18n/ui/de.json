@@ -148,11 +148,9 @@
   "{n} Pakete · {learned} % gelernt"
  ],
  "Search a flag, place or pack": "Flagge, Ort oder Paket suchen",
- "Close search": "Suche schließen",
  "Packs": "Pakete",
  "Flags": "Flaggen",
  "No flags match “{query}”.": "Keine Flagge passt zu „{query}“.",
- "Browse": "Stöbern",
  "{title}, {n} pack, {percent} percent learned": [
   "{title}, {n} Paket, {percent} Prozent gelernt",
   "{title}, {n} Pakete, {percent} Prozent gelernt"

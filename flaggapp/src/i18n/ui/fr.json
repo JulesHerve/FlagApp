@@ -148,11 +148,9 @@
   "{n} packs · {learned} % appris"
  ],
  "Search a flag, place or pack": "Chercher un drapeau, un lieu ou un pack",
- "Close search": "Fermer la recherche",
  "Packs": "Packs",
  "Flags": "Drapeaux",
  "No flags match “{query}”.": "Aucun drapeau pour « {query} ».",
- "Browse": "Parcourir",
  "{title}, {n} pack, {percent} percent learned": [
   "{title}, {n} pack, {percent} pour cent appris",
   "{title}, {n} packs, {percent} pour cent appris"
